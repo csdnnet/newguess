@@ -11,7 +11,7 @@ use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
 
-class JewelController extends Controller {
+class JewelController extends \yii\web\Controller {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
 
