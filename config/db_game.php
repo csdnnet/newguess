@@ -3,7 +3,7 @@
 return [
     'class' => 'yii\db\Connection',
 //    'commandClass' => 'app\components\Command',
-    'dsn'        => 'mysql:127.0.0.1;dbname=db_guess_game',
+    'dsn'        => 'mysql:host=127.0.0.1;dbname=db_guess_game',
     // 'dsn' => 'mysql:host=rm-bp10qc36o3cloovi4.mysql.rds.aliyuncs.com;dbname=db_game',
     'username'   => 'root',
     'password'   => 'PdUsern!@#198p',
