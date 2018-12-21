@@ -89,15 +89,6 @@ class CFrequency {
                         'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                     ];
                 }
-            case self::CMD_CHECK_FUNC_GAME_PAOPAO_INFO_CALL:
-                return [
-                    'fix'       => 'func_' . $cmd . "_", //前缀名
-                    'time'      => 60, //时间，秒
-                    'count'     => 300, //限制次数
-                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
-                    'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
-                ];
-                break;
             default:
                 return FALSE;
                 break;
