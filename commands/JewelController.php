@@ -14,6 +14,8 @@ use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
 use app\modules\mineraward\models\TGameConfig;
 use app\modules\mineraward\models\TGuessJewelRound;
+use app\modules\mineraward\models\TGameGuessJewelTotal;
+use app\modules\mineraward\models\TGuessJewel;
 
 class JewelController extends Controller {
 
@@ -465,7 +467,7 @@ class JewelController extends Controller {
             }
             echo '运行后内存：' . memory_get_usage() . "\n";
             echo '消耗内存：' . (memory_get_usage() - $startmem) . "\n";
-            CGameActiveRecord::getDb()->setActive(false);
+            //         CGameActiveRecord::getDb()->setActive(false);
         }
     }
 

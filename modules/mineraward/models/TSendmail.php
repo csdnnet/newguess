@@ -3,6 +3,7 @@
 namespace app\modules\mineraward\models;
 
 use Yii;
+use app\modules\mineraward\components\CGameActiveRecord;
 
 /**
  * This is the model class for table "t_user".
