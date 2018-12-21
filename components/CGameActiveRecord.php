@@ -18,6 +18,8 @@
 
 namespace app\components;
 
+use Yii;
+
 class CGameActiveRecord {
 
     public static $_db;
