@@ -19,7 +19,7 @@ class JewelController extends Controller {
 
     const GAME_NAME = 'guessjewel';
 
-    public function actionRun($args) {
+    public function actionRun() {
         $console = system('ps -ef|grep php|grep -w jewel|wc -l');
         $count   = intval($console);
         if ($count > 2) {
@@ -32,7 +32,7 @@ class JewelController extends Controller {
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel begin\n";
-        $this->getCommand($args);
+        $this->getCommand();
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel end\n\n";
     }
 
@@ -121,7 +121,7 @@ class JewelController extends Controller {
         }
     }
 
-    public function getCommand($args) {
+    public function getCommand() {
         $start    = microtime(true);
         $overtime = 0;
         $startmem = memory_get_usage();
