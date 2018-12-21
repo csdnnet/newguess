@@ -17,6 +17,7 @@ use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
+use app\modules\mineraward\models\TGuessJewelRoundTotal;
 
 class JewelController extends Controller {
 
