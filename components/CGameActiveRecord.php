@@ -30,7 +30,7 @@ class CGameActiveRecord {
         if (self::$_db !== null)
             return self::$_db;
         else {
-            self::$_db = self::dbConnection();
+            self::$_db = self::getDb();
             if (self::$_db instanceof CDbConnection)
                 return self::$_db;
             else
@@ -38,7 +38,7 @@ class CGameActiveRecord {
         }
     }
 
-    public static function dbConnection() {
+    public static function getDb() {
         return Yii::$app->db_game;
     }
 
