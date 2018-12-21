@@ -18,6 +18,8 @@
 
 namespace app\modules\mineraward\components;
 
+use Yii;
+
 class CGameActiveRecord {
 
     public static $_db;
