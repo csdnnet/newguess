@@ -105,7 +105,7 @@ class TGameConfig extends ActiveRecord {
             'hisincome'   => '系统历史营收'
         );
     }
-
+//insert into t_game_config value('guessjewel','Guess Jewel','','','')
     /**
      * Retrieves a list of models based on the current search/filter conditions.
      *

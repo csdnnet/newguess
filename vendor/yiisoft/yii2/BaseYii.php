@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @link http://www.yiiframework.com/
  * @copyright Copyright (c) 2008 Yii Software LLC
@@ -13,6 +14,10 @@ use yii\base\UnknownClassException;
 use yii\di\Container;
 use yii\log\Logger;
 
+defined('GANDROID_ID') or define('GANDROID_ID', 1);
+defined('GIOS_ID') or define('GIOS_ID', 2);
+defined('GBROWSER_ID') or define('GBROWSER_ID', 3);
+defined('GOTHER_ID') or define('GOTHER_ID', 0);
 /**
  * Gets the application start timestamp.
  */
@@ -57,8 +62,8 @@ defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', true);
  * @author Qiang Xue <qiang.xue@gmail.com>
  * @since 2.0
  */
-class BaseYii
-{
+class BaseYii {
+
     /**
      * @var array class map used by the Yii autoloading mechanism.
      * The array keys are the class names (without leading backslashes), and the array values
@@ -67,16 +72,19 @@ class BaseYii
      * @see autoload()
      */
     public static $classMap = [];
+
     /**
      * @var \yii\console\Application|\yii\web\Application the application instance
      */
     public static $app;
+
     /**
      * @var array registered path aliases
      * @see getAlias()
      * @see setAlias()
      */
-    public static $aliases = ['@yii' => __DIR__];
+    public static $aliases  = ['@yii' => __DIR__];
+
     /**
      * @var Container the dependency injection (DI) container used by [[createObject()]].
      * You may use [[Container::set()]] to set up the needed dependencies of classes and
@@ -86,13 +94,11 @@ class BaseYii
      */
     public static $container;
 
-
     /**
      * Returns a string representing the current version of the Yii framework.
      * @return string the version of Yii framework
      */
-    public static function getVersion()
-    {
+    public static function getVersion() {
         return '2.0.15.1';
     }
 
@@ -128,14 +134,13 @@ class BaseYii
      * @throws InvalidArgumentException if the alias is invalid while $throwException is true.
      * @see setAlias()
      */
-    public static function getAlias($alias, $throwException = true)
-    {
+    public static function getAlias($alias, $throwException = true) {
         if (strncmp($alias, '@', 1)) {
             // not an alias
             return $alias;
         }
 
-        $pos = strpos($alias, '/');
+        $pos  = strpos($alias, '/');
         $root = $pos === false ? $alias : substr($alias, 0, $pos);
 
         if (isset(static::$aliases[$root])) {
@@ -164,9 +169,8 @@ class BaseYii
      * @param string $alias the alias
      * @return string|bool the root alias, or false if no root alias is found
      */
-    public static function getRootAlias($alias)
-    {
-        $pos = strpos($alias, '/');
+    public static function getRootAlias($alias) {
+        $pos  = strpos($alias, '/');
         $root = $pos === false ? $alias : substr($alias, 0, $pos);
 
         if (isset(static::$aliases[$root])) {
@@ -214,12 +218,11 @@ class BaseYii
      * @throws InvalidArgumentException if $path is an invalid alias.
      * @see getAlias()
      */
-    public static function setAlias($alias, $path)
-    {
+    public static function setAlias($alias, $path) {
         if (strncmp($alias, '@', 1)) {
             $alias = '@' . $alias;
         }
-        $pos = strpos($alias, '/');
+        $pos  = strpos($alias, '/');
         $root = $pos === false ? $alias : substr($alias, 0, $pos);
         if ($path !== null) {
             $path = strncmp($path, '@', 1) ? rtrim($path, '\\/') : static::getAlias($path);
@@ -235,7 +238,7 @@ class BaseYii
                 } else {
                     static::$aliases[$root] = [
                         $alias => $path,
-                        $root => static::$aliases[$root],
+                        $root  => static::$aliases[$root],
                     ];
                 }
             } else {
@@ -274,8 +277,7 @@ class BaseYii
      * @param string $className the fully qualified class name without a leading backslash "\"
      * @throws UnknownClassException if the class does not exist in the class file
      */
-    public static function autoload($className)
-    {
+    public static function autoload($className) {
         if (isset(static::$classMap[$className])) {
             $classFile = static::$classMap[$className];
             if ($classFile[0] === '@') {
@@ -339,8 +341,7 @@ class BaseYii
      * @throws InvalidConfigException if the configuration is invalid.
      * @see \yii\di\Container
      */
-    public static function createObject($type, array $params = [])
-    {
+    public static function createObject($type, array $params = []) {
         if (is_string($type)) {
             return static::$container->get($type, $params);
         } elseif (is_array($type) && isset($type['class'])) {
@@ -361,8 +362,7 @@ class BaseYii
     /**
      * @return Logger message logger
      */
-    public static function getLogger()
-    {
+    public static function getLogger() {
         if (self::$_logger !== null) {
             return self::$_logger;
         }
@@ -374,8 +374,7 @@ class BaseYii
      * Sets the logger object.
      * @param Logger $logger the logger object.
      */
-    public static function setLogger($logger)
-    {
+    public static function setLogger($logger) {
         self::$_logger = $logger;
     }
 
@@ -389,8 +388,7 @@ class BaseYii
      * @param string $category the category of the message.
      * @since 2.0.14
      */
-    public static function debug($message, $category = 'application')
-    {
+    public static function debug($message, $category = 'application') {
         if (YII_DEBUG) {
             static::getLogger()->log($message, Logger::LEVEL_TRACE, $category);
         }
@@ -403,8 +401,7 @@ class BaseYii
      * @param string $category the category of the message.
      * @deprecated since 2.0.14. Use [[debug()]] instead.
      */
-    public static function trace($message, $category = 'application')
-    {
+    public static function trace($message, $category = 'application') {
         static::debug($message, $category);
     }
 
@@ -416,8 +413,7 @@ class BaseYii
      * complex data structure, such as array.
      * @param string $category the category of the message.
      */
-    public static function error($message, $category = 'application')
-    {
+    public static function error($message, $category = 'application') {
         static::getLogger()->log($message, Logger::LEVEL_ERROR, $category);
     }
 
@@ -429,8 +425,7 @@ class BaseYii
      * complex data structure, such as array.
      * @param string $category the category of the message.
      */
-    public static function warning($message, $category = 'application')
-    {
+    public static function warning($message, $category = 'application') {
         static::getLogger()->log($message, Logger::LEVEL_WARNING, $category);
     }
 
@@ -442,8 +437,7 @@ class BaseYii
      * complex data structure, such as array.
      * @param string $category the category of the message.
      */
-    public static function info($message, $category = 'application')
-    {
+    public static function info($message, $category = 'application') {
         static::getLogger()->log($message, Logger::LEVEL_INFO, $category);
     }
 
@@ -465,8 +459,7 @@ class BaseYii
      * @param string $category the category of this log message
      * @see endProfile()
      */
-    public static function beginProfile($token, $category = 'application')
-    {
+    public static function beginProfile($token, $category = 'application') {
         static::getLogger()->log($token, Logger::LEVEL_PROFILE_BEGIN, $category);
     }
 
@@ -477,8 +470,7 @@ class BaseYii
      * @param string $category the category of this log message
      * @see beginProfile()
      */
-    public static function endProfile($token, $category = 'application')
-    {
+    public static function endProfile($token, $category = 'application') {
         static::getLogger()->log($token, Logger::LEVEL_PROFILE_END, $category);
     }
 
@@ -487,11 +479,9 @@ class BaseYii
      * @return string an HTML hyperlink that can be displayed on your Web page showing "Powered by Yii Framework" information
      * @deprecated since 2.0.14, this method will be removed in 2.1.0.
      */
-    public static function powered()
-    {
+    public static function powered() {
         return \Yii::t('yii', 'Powered by {yii}', [
-            'yii' => '<a href="http://www.yiiframework.com/" rel="external">' . \Yii::t('yii',
-                    'Yii Framework') . '</a>',
+                    'yii' => '<a href="http://www.yiiframework.com/" rel="external">' . \Yii::t('yii', 'Yii Framework') . '</a>',
         ]);
     }
 
@@ -520,8 +510,7 @@ class BaseYii
      * [[\yii\base\Application::language|application language]] will be used.
      * @return string the translated message.
      */
-    public static function t($category, $message, $params = [], $language = null)
-    {
+    public static function t($category, $message, $params = [], $language = null) {
         if (static::$app !== null) {
             return static::$app->getI18n()->translate($category, $message, $params, $language ?: static::$app->language);
         }
@@ -540,8 +529,7 @@ class BaseYii
      * @param array $properties the property initial values given in terms of name-value pairs.
      * @return object the object itself
      */
-    public static function configure($object, $properties)
-    {
+    public static function configure($object, $properties) {
         foreach ($properties as $name => $value) {
             $object->$name = $value;
         }
@@ -557,8 +545,8 @@ class BaseYii
      * @param object $object the object to be handled
      * @return array the public member variables of the object
      */
-    public static function getObjectVars($object)
-    {
+    public static function getObjectVars($object) {
         return get_object_vars($object);
     }
+
 }
