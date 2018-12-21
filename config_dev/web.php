@@ -3,23 +3,23 @@
 $params = require(__DIR__ . '/params.php');
 
 $config = [
-    'id' => 'basic',
-    'language' => 'zh-CN',
-    'name' => "",
-    'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
-    'modules' => require(__DIR__ . '/modules.php'),
+    'id'         => 'basic',
+    'language'   => 'zh-CN',
+    'name'       => "",
+    'basePath'   => dirname(__DIR__),
+    'bootstrap'  => ['log'],
+    'modules'    => require(__DIR__ . '/modules.php'),
     'components' => [
-        'request' => [
+        'request'      => [
             'enableCookieValidation' => false,
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-            'cookieValidationKey' => 'fgvsafad',
+            'cookieValidationKey'    => 'fgvsafad',
         ],
-        'cache' => [
+        'cache'        => [
             'class' => 'yii\caching\FileCache',
         ],
-        'user' => [
-            'identityClass' => 'app\models\User',
+        'user'         => [
+            'identityClass'   => 'app\models\User',
             'enableAutoLogin' => true,
         ],
 //        'errorHandler' => [
@@ -27,76 +27,73 @@ $config = [
 //            'errorAction' => 'site/error',
 //        ],
         'assetManager' => [
-            'class' => 'yii\web\AssetManager',
+            'class'           => 'yii\web\AssetManager',
             'appendTimestamp' => true,
         ],
-        'mailer' => [
-            'class' => 'yii\swiftmailer\Mailer',
+        'mailer'       => [
+            'class'            => 'yii\swiftmailer\Mailer',
             // send all mails to a file by default. You have to set
             // 'useFileTransport' to false and configure a transport
             // for the mailer to send real emails.
             'useFileTransport' => true,
         ],
-        'log' => [
+        'log'          => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
-            'targets' => [
+            'targets'    => [
                 [
-                    'class' => 'yii\log\FileTarget',
+                    'class'  => 'yii\log\FileTarget',
                     'levels' => ['error', 'warning'],
                 ],
                 [
-                    'class' => 'app\components\CMyDbTarget',
-                    'levels' => ['error', 'warning'],
-                    'db' => 'db_logcenter',
-                    'logTable' => 'userlogs',
+                    'class'      => 'app\components\CMyDbTarget',
+                    'levels'     => ['error', 'warning'],
+                    'db'         => 'db_logcenter',
+                    'logTable'   => 'userlogs',
                     'categories' => ["app\\*"],
                 ],
             ],
         ],
-        'db' => require(__DIR__ . '/db_log.php'),
-        'db_act' => require(__DIR__ . '/db_game.php'),
-        'db_paopao' => require(__DIR__ . '/db_paopao.php'),
-        'db_statis' => require(__DIR__ . '/db_statis.php'),
-        'db_log' => require(__DIR__ . '/db_log.php'),
-        'db_user' => require(__DIR__ . '/db_user.php'),
-        'db_user_pro' => require(__DIR__ . '/db_user_pro.php'),
+        'db'           => require(__DIR__ . '/db_log.php'),
+        'db_act'       => require(__DIR__ . '/db_game.php'),
+        'db_game'      => require(__DIR__ . '/db_guess_game.php'),
+        'db_statis'    => require(__DIR__ . '/db_statis.php'),
+        'db_log'       => require(__DIR__ . '/db_log.php'),
+        'db_user'      => require(__DIR__ . '/db_user.php'),
         'db_logcenter' => require(__DIR__ . '/db_logcenter.php'),
-        'db_lottery' => require(__DIR__ . '/db_lottery.php'),
-        'db_guesspets' => require(__DIR__ . '/db_guesspets.php'),
-        'redis' => require(__DIR__ . '/redis.php'),
-        'redis_1' => require(__DIR__ . '/redis_1.php'),
-        'urlManager' => [
-            'enablePrettyUrl' => true,
+        'redis'        => require(__DIR__ . '/redis.php'),
+        'redis_1'      => require(__DIR__ . '/redis_1.php'),
+        'urlManager'   => [
+            'enablePrettyUrl'     => true,
             'enableStrictParsing' => false, //不启用严格解析
-            'showScriptName' => false, //隐藏index.php
-            'rules' => [
+            'showScriptName'      => false, //隐藏index.php
+            'rules'               => [
                 '<module:\w+>/<controller:\w+>/<id:\d+>' => '<module>/<controller>/view',
-                '<controller:\w+>/<id:\d+>' => '<controller>/view',
+                '<controller:\w+>/<id:\d+>'              => '<controller>/view',
             ],
         ],
-        'authManager' => [
-            'class' => 'yii\rbac\DbManager',
+        'authManager'  => [
+            'class'        => 'yii\rbac\DbManager',
             'defaultRoles' => ['guest'],
-            //'cache' => 'filecache'
+        //'cache' => 'filecache'
         ],
-        'filecache' => array(
-            'class' => 'yii\caching\FileCache',
+        'filecache'    => array(
+            'class'          => 'yii\caching\FileCache',
             'directoryLevel' => '2', //缓存文件的目录深度 使用FileCache实现缓存,缓存文件存放在runtime文件夹中
         ),
     ],
-    'params' => $params,
-    'timeZone' => 'Asia/Chongqing',
+    'params'     => $params,
+    'timeZone'   => 'Asia/Chongqing',
 ];
 
 if (YII_ENV_DEV) {
     // configuration adjustments for 'dev' environment
-    $config['bootstrap'][] = 'debug';
+    $config['bootstrap'][]      = 'debug';
     $config['modules']['debug'] = [
-        'class' => 'yii\debug\Module',
-        'allowedIPs'=>['*']
+        'class'      => 'yii\debug\Module',
+        'allowedIPs' => ['*']
     ];
 
-    $config['bootstrap'][] = 'gii';
+    $config['bootstrap'][]    = 'gii';
     $config['modules']['gii'] = [
         'class' => 'yii\gii\Module',
     ];
