@@ -190,4 +190,8 @@ class CMyController extends Controller {
         return array('r' => 0, 'rd' => 'ok', 'userid' => 1111);
     }
 
+    public function get_user_id() {
+        return 1111;
+    }
+
 }
