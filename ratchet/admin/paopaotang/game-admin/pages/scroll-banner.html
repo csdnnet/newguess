@@ -1,0 +1,230 @@
+<style type="text/css">
+    .table>tbody>tr>td{
+        vertical-align: middle;
+    }
+</style>
+<div>
+    <section class="content">
+        <div class="box">
+            <div class="box-header with-border">
+                <button type="button" class="btn btn-primary pull-left" id="btn_add">添加广告图</button>
+            </div>
+            <div class="box-body" id="scroll_ad_list">
+            </div>
+            <div class="box-footer">
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="modal fade" id="add_dialog">
+    <div class="modal-dialog" style="width:900px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                    &times;
+                </button>
+                <h4 class="modal-title" id="myModalLabel">添加广告图</h4>
+            </div>
+            <div class="modal-body">
+                <table>
+                    <tr><td style="width:100px;text-align: right;padding-right:10px">广告图:</td><td><input type="text" style="width:700px" id="add_ad_pic"/></td></tr>
+                    <tr><td><div style="height:10px"></div></td><td></td></tr>
+                    <tr><td style="width:100px;text-align: right;padding-right:10px">跳转链接:</td><td><input type="text" style="width:700px" id="add_ad_link"/></td></tr>
+                    <tr><td><div style="height:10px"></div></td><td></td></tr>
+                    <tr><td style="width:100px;text-align: right;padding-right:10px">排序:</td><td><input type="number" style="width:100px" id="add_ad_order"/></td></tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="add_button_ok">确定</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>
+
+<script type="text/javascript">
+$(function(){
+        var m_records = {};
+        function onUpdateAd(ad_id){
+            function onUpdateAdRet(rsp){
+                if (rsp.iRet != 0){
+                    alert(rsp.sMsg);
+                    return;
+                }
+                $("#add_dialog").modal('hide');
+                onGetAllAds();
+            }
+            function onUpdateAdSubmit(){
+                var ad_pic = $("#add_ad_pic").val();
+                var ad_link = $("#add_ad_link").val();
+                var ad_order = parseInt($("#add_ad_order").val());
+                if (ad_pic == "" || !ad_pic.match(/https?:\/\//)){
+                    alert("请填写广告图");
+                    $("#add_ad_pic").focus();
+                    return;
+                }
+                if (ad_link == "" || !ad_link.match(/https?:\/\//)){
+                    //alert("请填写跳转链接");
+                    //$("#add_ad_link").focus();
+                    //return;
+                }
+                if (isNaN(ad_order)){
+                    alert("请填写排序序号");
+                    $("#add_ad_order").focus();
+                    return;
+                }
+                var post_data = {
+                    action: "UpdateScrollBanner",
+                    "data": {
+                        id : record["id"],
+                        ad_pic : ad_pic,
+                        ad_link : ad_link,
+                        ad_order : ad_order
+                    }
+                };
+                var post_data_str = JSON.stringify(post_data);
+                $.post("mod.php", post_data_str, function(data) {
+                    onUpdateAdRet(data);
+                }, "json");
+            }
+            var record = m_records[ad_id];
+            $("#add_ad_pic").val(record["ad_pic"]);
+            $("#add_ad_link").val(record["ad_link"]);
+            $("#add_ad_order").val(record["ad_order"]);
+            $("#myModalLabel").html("修改广告图");
+            document.getElementById("add_button_ok").onclick = function() {
+                onUpdateAdSubmit();
+            }
+            $('#add_dialog').modal({
+                keyboard: true
+            })
+        }
+        function onOnOffLine(ad_id){
+            function onOnOffLineRet(rsp){
+                if (rsp.iRet != 0){
+                    alert(rsp.sMsg);
+                    return;
+                }
+                onGetAllAds();
+            }
+            var record = m_records[ad_id];
+            var post_data = {
+                action: "OnlineScrollBanner",
+                "data": {
+                    id:record["id"]
+                }
+            }
+            if (record["status"] == 1){
+                post_data["action"] = "OfflineScrollBanner";
+            };
+            var post_data_str = JSON.stringify(post_data);
+            $.post("mod.php", post_data_str, function(data) {
+                onOnOffLineRet(data);
+            }, "json");
+        }
+        function onGetAllAds(){
+            function onGetAllAdsRet(rsp){
+                if (rsp.iRet != 0){
+                    alert(rsp.sMsg);
+                    return;
+                }
+                var records = rsp.records;
+                var html_table = '<table class="table table-bordered"><thead><th>广告ID</th><th>广告图</th><th>跳转链接</th><th>排序</th><th>管理</th></thead><tbody>';
+                m_records = {};
+                for (var i = 0; i < records.length; i++) {
+                    var record = records[i];
+                    m_records[record["id"]] = record;
+                }
+                for (var i = 0; i < records.length; i++) {
+                    var record = records[i];
+                    html_table += '<tr>';
+                    html_table += '<td>' + record["id"] + '</td>';
+                    html_table += '<td>' + record["ad_pic"] + '<br/><img src="'+record["ad_pic"]+'"></td>';
+                    html_table += '<td><a href="' + record["ad_link"] + '" target="_blank">' + record["ad_link"] + '</a></td>';
+                    html_table += '<td>' + record["ad_order"] + '</td>';
+                    html_table += '<td><button type="button" button_type="modify" ad_id="' + record["id"] + '">修改</button><br/><br/>';
+                    html_table += '<button type="button" button_type="onoffline" ad_id="' + record["id"] + '">'+(record["status"]==0?"上架":"下架")+'</button></td>';
+                    html_table += '</tr>';
+                }
+                html_table += '</tbody></table>';
+                $("#scroll_ad_list").html(html_table);
+                $("#scroll_ad_list button[button_type]").each(function(){
+                    var button_type = $(this).attr("button_type");
+                    var ad_id = $(this).attr("ad_id");
+                    if (button_type == "modify"){
+                        this.onclick = function(){onUpdateAd(ad_id);}
+                        return;
+                    }
+                    if (button_type == "onoffline"){
+                        this.onclick = function(){onOnOffLine(ad_id)};
+                        return;
+                    }
+                })
+            }
+            var post_data = {
+                action: "GetAllScrollBanner",
+                "data": {
+                    
+                }
+            };
+            var post_data_str = JSON.stringify(post_data);
+            $.post("mod.php", post_data_str, function(data) {
+                onGetAllAdsRet(data);
+            }, "json");
+        }
+        function onAddSubmit(){
+            function onAddSubmitRet(rsp){
+                if (rsp.iRet != 0){
+                    alert(rsp.sMsg);
+                    return;
+                }
+                $("#add_dialog").modal('hide');
+                onGetAllAds();
+            }
+            var ad_pic = $("#add_ad_pic").val();
+            var ad_link = $("#add_ad_link").val();
+            var ad_order = parseInt($("#add_ad_order").val());
+            if (ad_pic == "" || !ad_pic.match(/https?:\/\//)){
+                alert("请填写广告图");
+                $("#add_ad_pic").focus();
+                return;
+            }
+            if (ad_link == "" || !ad_link.match(/https?:\/\//)){
+                //alert("请填写跳转链接");
+                //$("#add_ad_link").focus();
+                //return;
+            }
+            if (isNaN(ad_order)){
+                alert("请填写排序序号");
+                $("#add_ad_order").focus();
+                return;
+            }
+            var post_data = {
+                action: "AddScrollBanner",
+                "data": {
+                    ad_pic : ad_pic,
+                    ad_link : ad_link,
+                    ad_order : ad_order
+                }
+            };
+            var post_data_str = JSON.stringify(post_data);
+            $.post("mod.php", post_data_str, function(data) {
+                onAddSubmitRet(data);
+            }, "json");
+        }
+        
+        $("#btn_add").click(function(){
+            $("#myModalLabel").html("添加广告图");
+            document.getElementById("add_button_ok").onclick = function() {
+                onAddSubmit();
+            }
+            $('#add_dialog').modal({
+                keyboard: true
+            })
+        })
+        
+        onGetAllAds();
+});
+//-->
+</script>

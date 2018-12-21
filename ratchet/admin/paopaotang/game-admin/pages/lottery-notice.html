@@ -1,0 +1,54 @@
+<div id="get_whitelist">
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="box">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-lg-2">
+						<div class="input-group"><div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_query_bcp">刷新</button></div>&nbsp;
+						<div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_add_bcp">添加</button></div></div>
+					</div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <div class="box-header with-border">
+                <h3 class="box-title">公告</h3>
+            </div>
+            <div class="box-body" id="notice_list_tab_wrap">
+            </div>
+            <!-- /.box-body -->
+            <div class="box-footer">
+            </div>
+            <!-- /.box-footer-->
+        </div>
+    </section>
+</div>
+<div class="modal fade" id="myModal">
+    <div class="modal-dialog" style="width:500px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                    &times;
+                </button>
+                <h4 class="modal-title" id="myModalLabel">添加公告</h4>
+            </div>
+            <div class="modal-body"><input type="text" value="" id="dialog_input_value_edit" style="width:400px"/></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="dialog_button_ok">确定</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>
+
+<script type="text/javascript">
+$(function(){
+	g_LotteryNotice = new LotteryNotice();
+	g_LotteryNotice.init();
+	
+	$("#btn_query_bcp").click(function(){g_LotteryNotice.queryLotteryNotice();})
+	$("#btn_add_bcp").click(function(){g_LotteryNotice.addLotteryNotice();})
+});
+//-->
+</script>

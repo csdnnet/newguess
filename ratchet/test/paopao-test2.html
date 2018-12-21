@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+</head>
+<body>
+
+<div>
+<textarea  id="messages" cols="200" rows="30"></textarea><br/><hr/>
+<table>
+<tr> <td><button onclick="onGenMonestor()">生成怪物</button></td><td></td></tr>
+<tr> <td><button onclick="onAttackMonestor()">打怪物</button></td><td><input type="text" id="monestor-id"></input></td></tr>
+<tr> <td><button onclick="onBroadCast()">广播</button></td><td></td></tr>
+</table>
+</div>
+<script type="text/javascript">
+function $id(id){
+	return document.getElementById(id);
+}
+function json_encode(data){
+	return JSON.stringify(data);
+}
+function json_decode(data_str){
+	return eval('('+data_str+')');
+}
+
+function sendServerData(operator,data){
+	var req_data = {op:operator,body:{userid:user_id, sessionid:sessionid}};
+	if (typeof data != "undefined" && data){
+                for (x in data)
+		req_data.body[x] = data[x];
+	}
+	var req_data_str = json_encode(req_data);
+	g_conn.send(req_data_str);
+}
+/////////////////////////////////////////////////////////////////////////////////
+var user_id = 2088902001740000+Math.round(Math.random()*1000);
+var sessionid = "fa22df72a078730355a67830ccea5f12";
+var g_conn = null;
+
+function onOpen(){
+	//g_conn = new WebSocket('ws://116.62.184.21:8080/paopao'); 
+	g_conn = new WebSocket('ws://116.62.173.110:8080/paopao');
+	g_conn.onopen = function(e) { 
+		sendServerData(1000);//login
+	};
+    g_conn.onclose = function(e) { 
+		console.log(e.data); 
+	};
+	g_conn.onmessage = function(e) {
+		console.log(e.data);
+	    var value = $id("messages").value;
+		value += "\n";
+		value += e.data;
+		$id("messages").value = value;
+	};
+}
+
+function onGenMonestor(){
+	sendServerData(10001,{line:1});
+}
+
+function onAttackMonestor(){
+	var mid  = $id("monestor-id").value ;
+	var tid = 2;
+	sendServerData(10002,{tid:tid, mid:mid});
+}
+
+function onBroadCast(){
+	sendServerData(10003,{broadcast_type:1, broadcast_msg:"XXXX击杀了XX得到10000金币！"});
+}
+
+
+onOpen();
+
+</script>
+
+</body>
+</html>

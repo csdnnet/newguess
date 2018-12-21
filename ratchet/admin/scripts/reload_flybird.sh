@@ -1,0 +1,1 @@
+ps aux|grep 'FlappyBird.php'; kill -9 `ps aux|grep 'FlappyBird.php'|grep -v grep|awk '{print $2}'`

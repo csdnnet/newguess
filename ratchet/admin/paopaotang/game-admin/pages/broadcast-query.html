@@ -1,0 +1,39 @@
+<div class="col-lg-10" style="margin-top:10px">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="input-group">
+                <span class="input-group-addon">用户ID</span>
+                <input type="text" class="form-control" id="user_id" value="" style="width:200px">
+                <span class="input-group-addon">类型</span>
+                <select id="broadcast_type" type="text" class="form-control" style="width:100px">
+                    <option value="0">所有</option>
+                    <option value="1" selected="selected">金币</option>
+                    <option value="2">击杀</option>
+                    <option value="3">暴击</option>
+                </select>
+                <span class="input-group-addon">开始时间</span>
+                <input type="text" class="form-control" id="start_tm" value="" style="width:180px">
+                <span class="input-group-addon">结束时间</span>
+                <input type="text" class="form-control" id="end_tm" value="" style="width:180px">
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="input-group" style="margin-left:10px">
+                <button type="button" class="btn btn-default btn-primary" id="btnRefresh" style="margin-bottom:10px">刷新</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="box-body" id="broadcast_tab_wrap">
+        </div>
+    </div>
+</div>
+<div class="clearfix"></div>
+<script type="text/javascript">
+$(function(){
+	g_BroadcastQuery = new BroadcastQuery();
+	g_BroadcastQuery.init();
+});
+
+//-->
+</script>

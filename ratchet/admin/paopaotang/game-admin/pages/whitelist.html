@@ -1,0 +1,55 @@
+<div id="get_whitelist">
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="box">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_query_whitelist">刷新</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <div class="box-header with-border">
+                <h3 class="box-title">白名单列表</h3>
+            </div>
+            <div class="box-body" id="whitelist_list_tab_wrap">
+            </div>
+            <!-- /.box-body -->
+            <div class="box-footer">
+            </div>
+            <!-- /.box-footer-->
+        </div>
+    </section>
+</div>
+<div class="modal fade" id="myModal">
+    <div class="modal-dialog" style="width:250px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                    &times;
+                </button>
+                <h4 class="modal-title" id="myModalLabel">设置盈亏</h4>
+            </div>
+            <div class="modal-body"><input type="number" value="" id="dialog_input_value_edit"/></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="dialog_button_ok">确定</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal -->
+</div>
+
+<script type="text/javascript">
+$(function(){
+	g_PaopaoWhitelist = new PaopaoWhitelist();
+	g_PaopaoWhitelist.init();
+        
+        $("#btn_query_whitelist").click(function(){g_PaopaoWhitelist.queryWhitelist();})
+});
+
+//-->
+</script>

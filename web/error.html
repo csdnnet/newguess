@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="format-detection" content="telephone=no, address=no, email=no" />
+        <meta name="description" content="" />
+        <meta name="keywords" content="" />
+        <title>温馨提示</title>
+        <link rel="stylesheet" type="text/css" href="/css/h5/error.css" />
+    </head>
+    <body>
+        
+        <div class="wp">
+            <div class="feedback">
+                <div class="feedback-none">
+                    <i class="i-net-err"></i>
+                    <h2>网络连接故障，请稍后再试</h2>
+                    <a href="/h5/guess" id="back" style="display: inline-block; line-height: 30px; margin-top: 5px; padding: 0 10px; color: #666; border: 1px solid #ccc; border-radius: 5px;">点我刷新</a>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            (function(){
+             var a=document.getElementsByTagName('a');
+             for(var i=0;i<a.length;i++){
+             a[i].addEventListener('touchstart',function(){},false);
+             }
+             })()
+            </script>
+        
+    </body>
+</html>

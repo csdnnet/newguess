@@ -1,0 +1,41 @@
+<div class="col-lg-5" style="margin-top:10px">
+    <table><tbody>
+				<tr>
+                <td style="padding-bottom:10px"><span >标题:</span></td>
+                <td style="padding-bottom:10px"><input type="text" id="title" value="" style="width:600px"></td>
+				</tr>
+				<tr>
+                <td style="padding-bottom:10px"><span >内容:</span></td>
+                <td style="padding-bottom:10px"><input type="text" id="content" value="" style="width:600px"></td>
+				</tr>
+				<tr>
+				<td style="padding-bottom:10px"><span >金币:</span></td>
+                <td style="padding-bottom:10px"><input type="text" id="gold_add" value="" style="width:600px"></td>
+				</tr>
+				<tr>
+				<td style="padding-bottom:10px"><span >用户ID:&nbsp;&nbsp;&nbsp;</span></td>
+                <td style="padding-bottom:10px"><textarea id="user_ids" rows="10" style="width:600px"></textarea></td>
+				</tr>
+				<tr>
+				<td colspan="2" style="text-align:center"><button type="button" class="btn btn-default btn-primary" id="btnAdd_goldmsg" style="margin-bottom:10px">添加</button></td>
+				</tr>
+				</tbody>
+            </table>
+</div>
+<div class="col-lg-5" style="margin-top:10px;display:none" id="user_ids_fail_wrap">
+    <table><tbody>
+				<td style="padding-bottom:10px"><span >添加失败用户ID:&nbsp;&nbsp;&nbsp;</span></td>
+                <td style="padding-bottom:10px"><textarea id="user_ids_fail" rows="10" cols="30"></textarea></td>
+				</tr>
+				</tbody>
+            </table>
+</div>
+
+<div class="clearfix"></div>
+
+<script type="text/javascript">
+$(function(){
+	g_GoldMsg = new GoldMsg();
+	g_GoldMsg.init();
+});
+</script>

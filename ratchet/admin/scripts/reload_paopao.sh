@@ -1,0 +1,1 @@
+ps aux|grep 'paopaotang.php'; kill -9 `ps aux|grep 'paopaotang.php'|grep -v grep|awk '{print $2}'`

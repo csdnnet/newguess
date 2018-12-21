@@ -1,0 +1,276 @@
+body,h1,h2,h3,h4,h5,h6,hr,p,blockquote,dl,dt,dd,ul,ol,li,pre,form,legend,button,input,textarea,th,td,html{margin:0;padding:0;}h1,h2,h3,h4,h5,h6{font-size:100%; font-weight:normal;}address,cite,dfn,em,var,i{font-style:normal;}ul,ol,li{list-style:none;}sup{vertical-align:inherit;}sub{vertical-align:inherit;}
+section,article,aside,address,fieldset,header,footer,nav,dialog,figure,time,video,mark,canvas{ display:block; margin:0; padding:0;}
+img,fieldset{display:block; width:100%; border:0;}
+table{width:100%;border-collapse:collapse;border-spacing:0;}
+a{text-decoration:none; color:#333;}
+a,button,button:active,input,span,label{ -webkit-tap-highlight-color:rgba(0,0,0,0); -webkit-tap-highlight-color:transparent;}
+button{ background:none; border:none;}
+html,body,input,textarea{ font-family:"Helvetica Neue", Helvetica, STHeiTi, sans-serif;}
+html,body{ max-width:750px; height:100%; -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; background:#e5bc8c;}
+a,button,input,select,textarea{ outline:none;}
+input,textarea{ line-height:normal; color:#333; background:none; resize:none; border:0; -webkit-appearance:none; border-radius:0;}
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder{ line-height:normal;}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button{ margin:0; -webkit-appearance:none!important;}
+
+.hid{ position:absolute; left:0; top:-1000px;}
+.abs{ position:absolute; right:.96rem; top:50%; -webkit-transform:translateY(-50%);transform:translateY(-50%);}
+
+.flex{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;}
+.flex-v{-webkit-box-orient:vertical;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;}
+.flex-u{-webkit-box-flex:1;-webkit-flex:1;-ms-flex:1;flex:1;}
+.flex-align-center{-webkit-box-align:center;-webkit-align-items:center;-ms-flex-align:center;align-items:center;}
+.flex-pack-center{-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;}
+.flex-pack-justify{-webkit-box-pack:justify;-webkit-justify-content:space-between;-ms-flex-pack:justify;justify-content:space-between;}
+
+body{ background:#e5bc8c url(/img/luckypets/bg.jpg) no-repeat; background-size:cover;}
+.wp{ position:relative; margin:0 auto; box-sizing:border-box; padding-top:1.72rem; max-width:750px; height:100%;}
+
+.btn{ position:relative; display:inline-block; vertical-align:middle; width:1.5rem; height:.7rem; line-height:.7rem; font-size:.3rem; text-align:center; color:#fff; border:1px solid #183b4b; background-clip:padding-box; border-radius:.15rem;}
+.btn:before{ position:absolute; left:0; top:0; content:""; width:.25rem; height:.25rem; background:url(/img/luckypets/highlight.png) no-repeat; background-size:100%;}
+.btn-1{ text-shadow:0 -1px #a95d00,1px 0 #a95d00,0 1px #a95d00,-1px 0 #a95d00; border:2px solid #a95d00; background:-webkit-linear-gradient(bottom,#ffae1a,#ffe939); box-shadow:inset 0 8px 0 rgba(255,255,255,.2);}
+.btn-1:active{ background:-webkit-linear-gradient(top,#ffae1a,#ffe939);}
+.btn-2{ text-shadow:0 -1px #358b08,1px 0 #358b08,0 1px #358b08,-1px 0 #358b08; border:2px solid #358b08; background:-webkit-linear-gradient(bottom,#3ab718,#73e627); box-shadow:inset 0 8px 0 rgba(255,255,255,.2);}
+.btn-2:active{ background:-webkit-linear-gradient(top,#3ab718,#73e627);}
+
+
+.close{ position:absolute; right:0; top:.1rem; padding:.15rem; width:.7rem; height:.7rem; background:url(/img/luckypets/close.png) no-repeat center center; background-size:.7rem; text-indent:-500%; overflow:hidden;}
+.phase{ position:absolute; left:.15rem; top:.36rem; font-size:.26rem; color:#204c74;}
+
+.logo{ position:absolute; left:50%; top:.36rem; margin-left:-1.2rem; width:2.4rem; height:1rem; background:url(/img/luckypets/logo.png) no-repeat; background-size:100%; text-indent:-500%; overflow:hidden;}
+
+.i-egg{ display:block; margin:0 auto; width:1.14rem; height:1.3rem; background:url(/img/luckypets/egg.png) no-repeat; background-size:100%;}
+.i-egg-broken{ background-image:url(/img/luckypets/egg_break.png); }
+.i-chicken{ background:url(/img/luckypets/chicken.png) no-repeat;}
+.i-duck{ background:url(/img/luckypets/duck.png) no-repeat;}
+.i-goose{ background:url(/img/luckypets/goose.png) no-repeat;}
+.i-peacock{ background:url(/img/luckypets/peacock.png) no-repeat;}
+.i-chicken,.i-duck,.i-goose,.i-peacock{ display:block; margin:0 auto; width:1.2rem; height:1.2rem; background-size:100%;}
+.i-prev{ background:url(/img/luckypets/prev.png) no-repeat;}
+.i-next{ background:url(/img/luckypets/next.png) no-repeat;}
+.i-prev,.i-next{ display:block; width:.7rem; height:.7rem; background-size:100%;}
+
+.results{ font-size:.22rem; line-height:.35rem;}
+.results .flex-u{ padding-right:.14rem;}
+.results .flex-u:first-child{-webkit-box-flex:.5;-webkit-flex:.5;-ms-flex:.5;flex:.5; padding:.05rem 0 .05rem .14rem; text-align:right; white-space:nowrap; color:#204c74;}
+.results-unit{ position:relative; height:.8rem; color:#fff; text-align:center; background-color:#3599f3; border-radius:.05rem;}
+.results-type{ position:absolute; left:.04rem; top:.04rem; width:.72rem; height:.72rem; background-color:#2178ff; border-radius:.05rem;}
+.results-type i{ width:100%; height:100%;}
+.results-num{ position:relative; padding:.05rem .06rem .05rem .8rem;}
+.results-num p:first-child{ border-bottom:1px solid #5676cd;}
+
+.game{ margin-top:.35rem;}
+.game h1{ margin-bottom:.3rem; font-size:.36rem; color:#386b9a; text-align:center;}
+.gamebox{ position:relative; padding:0 .8rem;}
+.gamelist{ position:relative; height:1.8rem; overflow:hidden; overflow-x:auto;}
+.gamelist ul{ white-space:nowrap; font-size:0;}
+.gamelist ul:after{ display:table; content:""; clear:both;}
+.gamelist li{ position:relative; display:inline-block; width:25%; min-height:1.8rem;}
+.eggtxt{ position:absolute; left:0; bottom:.1rem; right:0; height:.36rem; line-height:.36rem; font-size:.22rem; text-align:center; color:#fff; background-color:#50cfe0; border-radius:.36rem;}
+.eggtxt em{ color:#fff100;}
+.prev,.next{ position:absolute; top:0; padding:.3rem .05rem;}
+.prev{ left:0;}
+.next{ right:0;}
+
+.notice{ margin-top:.5rem; padding-left:.8rem; position:relative; height:.54rem; line-height:.54rem; font-size:.28rem; color:#fff; background:-webkit-linear-gradient(left,rgba(0,0,0,.3) 60%,rgba(0,0,0,.1)); overflow:hidden;}
+.i-notice{ position:absolute; left:.1rem; top:-.08rem; width:.7rem; height:.7rem; background:url(/img/luckypets/notice.png) no-repeat; background-size:100%;}
+.noticebox{ position:relative; height:100%; overflow:hidden;}
+.noticebox p{ position:absolute; left:-1rem; top:0;}
+
+.handler{ margin-top:1.7rem; padding-bottom:.2rem; background:url(/img/luckypets/handler_bg.png) no-repeat center 1.1rem; background-size:8.6rem auto;}
+.item-list{ position:relative; padding:0 .4rem .2rem; z-index:2;}
+.item-list:after{ display:table; content:""; clear:both;}
+.item-list li{ float:left; position:relative; width:25%; font-size:.22rem;}
+.item-list li.on:after{ position:absolute; left:50%; bottom:-.28rem; margin-left:-.19rem; width:.38rem; height:.2rem; content:""; background:url(/img/luckypets/sj.png) no-repeat; background-size:100%;}
+.item-list li.on h3{ font-weight:bold; font-size:.3rem; line-height:1; color:#fff; text-shadow:1px 0 0 #60c1f7, 0 1px 0 #60c1f7, -1px 0 0 #60c1f7, 0 -1px 0 #60c1f7;}
+.item-list h3{ height:.36rem; line-height:.36rem; font-size:.26rem; color:#26a730; text-align:center;}
+.itembox{ position:relative; box-sizing:border-box; margin:.2rem auto 0; padding:1.52rem .08rem .1rem; width:1.4rem; line-height:1.3; color:#73f4c5; background-color:#de9031; background-clip:padding-box; border-radius:.2rem; white-space:nowrap;}
+.itembox p{ margin-bottom:.02rem;}
+.itembox p.col-yellow{ color:#fadd4a;}
+.on .itembox{ background-color:#b36d2c;}
+.item-type{ position:absolute; left:-.05rem; top:-.1rem; width:1.5rem; height:1.6rem; background:url(/img/luckypets/head_bg.png) no-repeat; background-size:100%;}
+.item-type i{ margin:-.1rem auto .1rem;}
+.item-type p{ margin-top:-.05rem; font-size:.22rem; line-height:1; color:#1f4c54; text-align:center;}
+.handlerbox{ position:relative; margin:0 .7rem; padding:.22rem 2.2rem .22rem .2rem; background-color:#b36d2c; background-clip:padding-box; border-radius:.12rem; box-shadow:inset 0 2px 2px #a95d00, 0 2px 0 #d7901b;}
+.handler-input{ position:relative; padding-right:1.92rem; height:1rem; background-color:#eac071; background-clip:padding-box; border-radius:1rem; box-shadow:inset 0 3px 1px #a95d00;}
+.handler-input strong{ display:block; font-size:.4rem; line-height:1.1rem; text-align:center; color:#a55b00;}
+.btn-refresh{ position:absolute; right:0; top:0; box-sizing:border-box; width:1rem; height:.96rem; text-indent:-500%; overflow:hidden; border:2px solid #a95d00; background:-webkit-linear-gradient(bottom,#ffae1a,#ffe939); background-clip:padding-box; border-radius:0 .15rem .15rem 0; box-shadow:0 3px 0 #965300,inset 0 8px 0 rgba(255,255,255,.2);;}
+.btn-refresh:before{ position:absolute; left:50%; top:50%; margin:-.35rem 0 0 -.35rem; content:""; width:.7rem; height:.7rem; background:url(/img/luckypets/refresh.png?v=1) no-repeat; background-size:100%;}
+.btn-refresh:after{ position:absolute; left:0; top:0; content:""; width:.25rem; height:.25rem; background:url(/img/luckypets/highlight.png) no-repeat; background-size:100%;}
+.btn-refresh:active{ background:-webkit-linear-gradient(top,#ffae1a,#ffe939);}
+.btn-double{ position:absolute; right:.95rem; top:0; box-sizing:border-box; width:1rem; height:.96rem; text-indent:-500%; overflow:hidden; border:2px solid #a95d00; background:-webkit-linear-gradient(bottom,#ff411c,#ff773a); background-clip:padding-box; border-radius:.15rem 0 0 .15rem; box-shadow:0 3px 0 #965300,inset 0 8px 0 rgba(255,255,255,.2);;}
+.btn-double:before{ position:absolute; left:50%; top:50%; margin:-.35rem 0 0 -.35rem; content:""; width:.7rem; height:.7rem; background:url(/img/luckypets/double.png?v=1) no-repeat; background-size:100%;}
+.btn-double:after{ position:absolute; left:0; top:0; content:""; width:.25rem; height:.25rem; background:url(/img/luckypets/highlight.png) no-repeat; background-size:100%;}
+.btn-double:active{ background:-webkit-linear-gradient(top,#ff411c,#ff773a);}
+.btn-in{ position:absolute; right:.22rem; top:.24rem; box-sizing:border-box; width:1.8rem; height:.96rem; text-indent:-500%; overflow:hidden; border:2px solid #358b08; background:-webkit-linear-gradient(bottom,#3ab718,#73e627); background-clip:padding-box; border-radius:.15rem; box-shadow:0 3px 0 #965300,inset 0 8px 0 rgba(255,255,255,.2);;}
+.btn-in:before{ position:absolute; left:0; top:-1px; content:""; width:100%; height:100%; background:url(/img/luckypets/tr.png?v=1) no-repeat; background-size:100%;}
+.btn-in:after{ position:absolute; left:0; top:0; content:""; width:.25rem; height:.25rem; background:url(/img/luckypets/highlight.png) no-repeat; background-size:100%;}
+.btn-in:active{ background:-webkit-linear-gradient(top,#3ab718,#73e627);}
+.btn-grey{ background:-webkit-linear-gradient(bottom,#999,#f1f1f1)!important; border-color:#666; box-shadow:0 3px 0 #555;}
+
+.handler-aside{ position:relative; margin:.7rem .25rem 0; height:.6rem; line-height:.6rem;}
+.coinbox{ position:absolute; right:.25rem; top:0; box-sizing:border-box; padding:0 .6rem; width:2.5rem; height:.6rem; line-height:.6rem; font-size:.22rem; color:#fff; background-color:#d69f6c; background-clip:padding-box; border-radius:.2rem;}
+.link-rule{ display:block; width:1.5rem; height:.6rem; line-height:.6rem; font-size:.24rem; color:#fff; text-align:center; background:url(/img/luckypets/btn.png) no-repeat; background-size:100%;}
+.link-rule:active{ -webkit-transform:scale(.9);}
+.i-coin{ position:absolute; left:0; top:0; width:.6rem; height:.6rem; background:url(/img/luckypets/coin.png) no-repeat; background-size:100%;}
+.btn-recharge{ position:absolute; right:0; top:0; width:.6rem; height:.6rem; background:url(/img/luckypets/add.png) no-repeat; background-size:100%; text-indent:-500%; overflow:hidden;}
+.btn-recharge:active{ -webkit-transform:scale(.9);}
+
+.pop{ position:absolute; left:0; top:0; right:0; bottom:0; background-color:rgba(0,0,0,.5); z-index:1000;}
+.pop-big{ position:absolute; left:.8rem; top:50%; right:.8rem; -webkit-transform:translateY(-50%); transform:translateY(-50%); box-sizing:border-box; padding:.04rem; width:5.9rem; height:6.9rem; background-color:#e7b67b; background-clip:padding-box; border-radius:.2rem; border:1px solid #f7d1a3;}
+.pop-main{ box-sizing:border-box; height:100%; font-size:.24rem; background-color:#fff; border-radius:.2rem; border:1px solid #bc8a4f;}
+.pop-tit{ position:relative; height:1rem; background-image:-webkit-linear-gradient(top,#a7e048,#85cf30); border-radius:.2rem .2rem 0 0;}
+.pop-tit h2{ font-weight:bold; font-size:.5rem; line-height:1rem; color:#fff; text-align:center; text-shadow:1px 0 0 #60a522, 0 1px 0 #60a522, -1px 0 0 #60a522, 0 -1px 0 #60a522;}
+.pop-normal{ position:absolute; position:fixed; left:.8rem; top:50%; right:.8rem; -webkit-transform:translateY(-50%); transform:translateY(-50%); min-height:3.7rem; background-color:#fff; background-clip:padding-box; border-radius:.2rem;}
+.pop-close{ position:absolute; right:.1rem; top:.15rem; width:.7rem; height:.7rem; text-indent:-500%; background:url(/img/luckypets/pop_close.png) no-repeat center center; background-size:100%; overflow:hidden; z-index:10;}
+
+.pop-rule{ padding:.4rem .4rem 0; font-size:.3rem; line-height:1.8; letter-spacing:2px;}
+.pop-rule-example:after{ display:table; content:""; clear:both;}
+.pop-rule-example{ padding:.1rem 0;}
+.pop-rule-example li{ float:left; box-sizing:border-box; padding:.1rem 0 .1rem .3rem; width:50%; color:#376b9a;}
+.pop-rule-example i{ display:inline-block; vertical-align:middle; margin:0 .05rem; width:.6rem; height:.6rem;}
+
+.pop-confirm{ padding:.3rem .6rem; font-size:.3rem; text-align:center;}
+.pop-txtbox{ min-height:2.2rem;}
+.checkbox{ margin-top:.2rem;}
+.lblbox{ position:relative; display:inline-block; font-size:.28rem; color:#666;}
+.lblbox input{ position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; visibility:hidden;}
+.lblcheck{ position:relative; display:inline-block; vertical-align:middle; margin-right:.1rem; width:.5rem; height:.5rem; background-color:#b36e2d; background-clip:padding-box; border-radius:.1rem; box-shadow:inset 0 2px 0 #a56213;}
+input[type="checkbox"]:checked + .lbltip .lblcheck::after{ position:absolute; left:0; bottom:0; width:.6rem; height:.6rem; content:""; background:url(/img/luckypets/check.png) no-repeat center center; background-size:100%;}
+.popbtn a:nth-child(2){ margin-left:.8rem;}
+
+.pop-start{ position:absolute; left:50%; top:50%; box-sizing:border-box; margin:-2.35rem 0 0 -2.55rem; display:table; width:5.1rem; height:4.7rem; font-size:.32rem; text-align:center; background:url(/img/luckypets/begin_bg.png) no-repeat center center; background-size:100%;}
+.pop-start-txt{ display:table-cell; height:100%; vertical-align:middle;}
+.pop-start-txt .logo{ position:static; margin:0 auto .2rem;}
+
+.pop-result{ position:relative; padding-top:.5rem; text-align:center;}
+.pop-result .item-type{ position:relative; left:auto; top:auto; margin:0 auto .3rem; width:1.8rem; height:2rem; font-size:.26rem;}
+.pop-result .item-type i{ margin:0 auto .1rem; width:1.4rem; height:1.4rem;}
+.pop-result h3{ margin-bottom:.3rem; font-size:.34rem; color:#ff9301;}
+.pop-result > p{ font-size:.26rem; color:#666;}
+.nextgame{ position:absolute; left:0; bottom:.4rem; right:0; font-size:.28rem; text-align:center;}
+.nextgame span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
+.nextgame span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
+.nextgame span:nth-child(3){ -webkit-animation:loadingdot3 1.5s linear infinite both;}
+@-webkit-keyframes loadingdot{
+	0%,75%{opacity:1;}
+	76%,100%{opacity:0;}
+}
+@-webkit-keyframes loadingdot2{
+	0%,25%,76%,100%{opacity:0;}
+	26%,75%{opacity:1;}
+}
+@-webkit-keyframes loadingdot3{
+	0%,50%,76%,100%{opacity:0;}
+	51%,75%{opacity:1;}
+}
+
+.pop-egg{ position:absolute; left:50%; top:50%; margin:-3.75rem 0 0 -3.75rem; width:7.5rem; height:7.5rem; z-index:1000;}
+.i-lightbg{ display:block; width:7.5rem; height:7.5rem; background:url(/img/luckypets/lightbg.png) no-repeat; background-size:100%; -webkit-animation:fadeIn 1s 1s linear both infinite alternate; animation:fadeIn 1s 1s linear both infinite alternate;}
+.i-light{ position:absolute; left:50%; top:50%; margin:-2rem 0 0 -2rem; width:4rem; height:4rem; background:url(/img/luckypets/light.png) no-repeat; background-size:100%; -webkit-animation:roll 3s linear both infinite; animation:roll 3s linear both infinite;}
+.open-egg,.pop-eggbox{ position:absolute; left:50%; top:50%; margin:-1.7rem 0 0 -1.8rem; width:2.8rem; height:2.8rem;}
+.i-egg-back,.i-egg-front{ position:absolute; left:0; top:0; width:2.8rem; height:2.8rem; background:url(/img/luckypets/spr_bigegg.png) no-repeat; background-size:5.6rem auto}
+.i-egg-back{ background-position:0 0; z-index:1;}
+.i-egg-front{ background-position:-2.8rem 0; z-index:3;}
+.pop-egg-result{ position:absolute; left:1.12rem; top:.8rem; width:1.32rem; height:1.32rem; z-index:2;}
+.pop-egg-result i{ width:1.2rem; height:1.2rem; -webkit-animation:bounce 2s 1s ease both infinite; animation:bounce 2s 1s ease both infinite;}
+.open-egg{ background:url(/img/luckypets/bigegg.png) no-repeat; background-size:2.8rem auto; -webkit-animation:openegg .75s steps(15); animation:openegg .75s steps(15); -webkit-animation-fill-mode:forwards; animation-fill-mode:forwards; z-index:4;}
+
+.gamelist li i{ -webkit-animation:float .8s linear both infinite alternate; animation:float .8s linear both infinite alternate;}
+.gamelist li:nth-child(2n)>i{ -webkit-animation-duration:1.7s; animation-duration:1.7s;}
+.gamelist li:nth-child(3n)>i{ -webkit-animation-duration:1.3s; animation-duration:1.3s;}
+.gamelist li:nth-child(4n)>i{ -webkit-animation-duration:1.5s; animation-duration:1.5s;}
+.gamelist li i.i-egg{ -webkit-animation:none; animation:none; -webkit-transform-origin:bottom center;}
+.gamelist li i.i-egg-swing{ -webkit-animation:swing 2s linear both infinite alternate; animation:swing 2s linear both infinite alternate;}
+
+@-webkit-keyframes openegg{
+	0%{ background-position:0 0;}
+	100%{ background-position:0 -42rem;}
+}
+@keyframes openegg{
+	0%{ background-position:0 0;}
+	100%{ background-position:0 -42rem;}
+}
+
+@-webkit-keyframes bounce{
+	0%,10%,25%,40%,50%{ -webkit-transform:translateY(0)}
+	20%{ -webkit-transform:translateY(-12px)}
+	30%{ -webkit-transform:translateY(-6px)}
+}
+@keyframes bounce{
+	0%,10%,25%,40%,50%{ transform:translateY(0)}
+	20%{ transform:translateY(-12px)}
+	30%{ transform:translateY(-6px)}
+}
+
+@-webkit-keyframes float{
+	0%{ -webkit-transform:translateY(0)}
+	100%{ -webkit-transform:translateY(10px)}
+}
+@keyframes float{
+	0%{ transform:translateY(0)}
+	100%{ transform:translateY(10px)}
+}
+
+@-webkit-keyframes fadeIn{
+	0%{ opacity:1;}
+	100%{ opacity:.9;}
+}
+@keyframes fadeIn{
+	0%{ opacity:1;}
+	100%{ opacity:.9;}
+}
+
+@-webkit-keyframes roll{
+	0%{ -webkit-transform:rotate(0deg);}
+	100%{ -webkit-transform:rotate(360deg);}
+}
+@keyframes roll{
+	0%{ transform:rotate(0deg);}
+	100%{ transform:rotate(360deg);}
+}
+
+@-webkit-keyframes swing{
+	10%{-webkit-transform:rotate(15deg)}
+	20%{-webkit-transform:rotate(-10deg)}
+	30%{-webkit-transform:rotate(5deg)}
+	40%{-webkit-transform:rotate(-5deg)}
+	50%{-webkit-transform:rotate(0deg)}
+}
+@keyframes swing{
+	10%{ transform:rotate(15deg)}
+	20%{ transform:rotate(-10deg)}
+	30%{ transform:rotate(5deg)}
+	40%{ transform:rotate(-5deg)}
+	50%{ transform:rotate(0deg)}
+}
+
+.plus_num{ position:absolute; right:-.1rem; top:0; font-size:.4rem; color:#fff; text-shadow:1px 0 0 #ff1414, 0 1px 0 #ff1414, -1px 0 0 #ff1414, 0 -1px 0 #ff1414; z-index:1001; text-align:center; -webkit-animation:num 1s linear both;}
+@-webkit-keyframes num{
+	0%{-webkit-transform:translate(-50%,100%); opacity:0;}
+	50%{-webkit-transform:translate(-50%,0); opacity:1;}
+	100%{-webkit-transform:translate(-50%,-100%); opacity:0;}
+}
+
+@media only screen and (max-width:414px){
+	html,body{ font-size:55px; font-size:calc(100vw/750*100);}
+}
+@media only screen and (max-width:375px){
+	html,body{ font-size:50px; font-size:calc(100vw/750*100);}
+}
+@media only screen and (max-width:320px){
+	html,body{ font-size:42px; font-size:calc(100vw/750*100);}
+}
+
+/* iphoneX */
+@media only screen and (width: 375px) and (height: 812px){
+	body{ background:#e5bc8c url(/img/luckypets/bg_ipx.jpg) no-repeat; background-size:cover;}
+	.wp{ padding-top:2.4rem;}
+	.logo{ top:.95rem;}
+	.game{ margin-top:.9rem;}
+	.game h1{ margin-bottom:.9rem;}
+	.eggtxt{ bottom:0;}
+	.handler{ margin-top:2.3em;}
+	.handler-aside{ margin-top:1rem;}
+}

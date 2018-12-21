@@ -1,0 +1,1123 @@
+2018-11-28 20:05:40 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "favicon.ico". in D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php:537
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('favicon.ico', Array)
+#1 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: é¡µé¢æœªæ‰¾åˆ°ã€‚ in D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php:115
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#2 {main}
+2018-11-28 20:05:40 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36'
+    'HTTP_ACCEPT' => 'image/webp,image/apng,image/*,*/*;q=0.8'
+    'HTTP_REFERER' => 'http://game.localhost.com/'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '60204'
+    'REDIRECT_URL' => '/favicon.ico'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/favicon.ico'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543406740.039
+    'REQUEST_TIME' => 1543406740
+]
+2018-11-28 20:06:05 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "guesspets/guesspets/login". in D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php:537
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('guesspets/guess...', Array)
+#1 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: é¡µé¢æœªæ‰¾åˆ°ã€‚ in D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php:115
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#2 {main}
+2018-11-28 20:06:05 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '60351'
+    'REDIRECT_URL' => '/guesspets/guesspets/login'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/guesspets/guesspets/login'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543406765.697
+    'REQUEST_TIME' => 1543406765
+]
+2018-11-28 20:06:05 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "favicon.ico". in D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php:537
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('favicon.ico', Array)
+#1 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: é¡µé¢æœªæ‰¾åˆ°ã€‚ in D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php:115
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#2 {main}
+2018-11-28 20:06:05 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36'
+    'HTTP_ACCEPT' => 'image/webp,image/apng,image/*,*/*;q=0.8'
+    'HTTP_REFERER' => 'http://game.localhost.com/404.html'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '60352'
+    'REDIRECT_URL' => '/favicon.ico'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/favicon.ico'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543406765.79
+    'REQUEST_TIME' => 1543406765
+]
+2018-11-28 20:06:47 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "favicon.ico". in D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php:537
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('favicon.ico', Array)
+#1 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: é¡µé¢æœªæ‰¾åˆ°ã€‚ in D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php:115
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#2 {main}
+2018-11-28 20:06:47 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36'
+    'HTTP_ACCEPT' => 'image/webp,image/apng,image/*,*/*;q=0.8'
+    'HTTP_REFERER' => 'http://game.localhost.com/404.html'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '60598'
+    'REDIRECT_URL' => '/favicon.ico'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/favicon.ico'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543406807.978
+    'REQUEST_TIME' => 1543406807
+]
+2018-11-28 20:08:09 [127.0.0.1][-][-][error][yii\web\HttpException:404] yii\base\InvalidRouteException: Unable to resolve the request "guesspets/guesspets/login". in D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php:537
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('guesspets/guess...', Array)
+#1 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#2 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#3 {main}
+
+Next yii\web\NotFoundHttpException: é¡µé¢æœªæ‰¾åˆ°ã€‚ in D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php:115
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#1 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#2 {main}
+2018-11-28 20:08:09 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '61070'
+    'REDIRECT_URL' => '/guesspets/guesspets/login'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/guesspets/guesspets/login'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543406889.209
+    'REQUEST_TIME' => 1543406889
+]
+2018-11-29 10:08:12 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(96): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(96): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGuessv2()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:08:12 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52395'
+    'REDIRECT_URL' => '/h5/guessv2'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/guessv2'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457292.59
+    'REQUEST_TIME' => 1543457292
+]
+2018-11-29 10:08:38 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:08:38 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52547'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457318.856
+    'REQUEST_TIME' => 1543457318
+]
+2018-11-29 10:10:22 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:10:22 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53132'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457422.051
+    'REQUEST_TIME' => 1543457422
+]
+2018-11-29 10:10:25 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:10:25 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53133'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457425.508
+    'REQUEST_TIME' => 1543457425
+]
+2018-11-29 10:10:27 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:10:27 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53150'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457427.205
+    'REQUEST_TIME' => 1543457427
+]
+2018-11-29 10:10:39 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:10:39 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53230'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457439.11
+    'REQUEST_TIME' => 1543457439
+]
+2018-11-29 10:10:41 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:10:41 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53231'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457441.582
+    'REQUEST_TIME' => 1543457441
+]
+2018-11-29 10:11:42 [127.0.0.1][-][-][error][yii\redis\Connection] Failed to open redis DB connection (127.0.0.1:6379, database=1): 10060 - ÓÉÓÚÁ¬½Ó·½ÔÚÒ»¶ÎÊ±¼äºóÃ»ÓÐÕýÈ·´ð¸´»òÁ¬½ÓµÄÖ÷»úÃ»ÓÐ·´Ó¦£¬Á¬½Ó³¢ÊÔÊ§°Ü¡£
+
+    in D:\work\source\newguess\components\CRedis.php:82
+    in D:\work\source\newguess\models\CUtil.php:1322
+    in D:\work\source\newguess\controllers\H5Controller.php:175
+2018-11-29 10:11:42 [127.0.0.1][-][-][error][yii\db\Exception] yii\db\Exception: Failed to open redis DB connection (127.0.0.1:6379, database=1): 10060 - ÓÉÓÚÁ¬½Ó·½ÔÚÒ»¶ÎÊ±¼äºóÃ»ÓÐÕýÈ·´ð¸´»òÁ¬½ÓµÄÖ÷»úÃ»ÓÐ·´Ó¦£¬Á¬½Ó³¢ÊÔÊ§°Ü¡£
+ in D:\work\source\newguess\vendor\yiisoft\yii2-redis\Connection.php:294
+Stack trace:
+#0 D:\work\source\newguess\vendor\yiisoft\yii2-redis\Connection.php(383): yii\redis\Connection->open()
+#1 D:\work\source\newguess\vendor\yiisoft\yii2-redis\Connection.php(355): yii\redis\Connection->executeCommand('get', Array)
+#2 [internal function]: yii\redis\Connection->__call('get', Array)
+#3 D:\work\source\newguess\components\CRedis.php(82): call_user_func_array(Array, Array)
+#4 D:\work\source\newguess\models\CUtil.php(1322): app\components\CRedis->__call('get', Array)
+#5 D:\work\source\newguess\controllers\H5Controller.php(175): app\models\CUtil::get_used_status_read()
+#6 [internal function]: app\controllers\H5Controller->actionGameguess()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): call_user_func_array(Array, Array)
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams(Array)
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): yii\base\Controller->runAction('gameguess', Array)
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\base\Module->runAction('h5/gameguess', Array)
+#11 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest(Object(yii\web\Request))
+#12 D:\work\source\newguess\web\index.php(21): yii\base\Application->run()
+#13 {main}
+Additional Information:
+ÓÉÓÚÁ¬½Ó·½ÔÚÒ»¶ÎÊ±¼äºóÃ»ÓÐÕýÈ·´ð¸´»òÁ¬½ÓµÄÖ÷»úÃ»ÓÐ·´Ó¦£¬Á¬½Ó³¢ÊÔÊ§°Ü¡£
+
+2018-11-29 10:11:41 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '53580'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543457501.13
+    'REQUEST_TIME' => 1543457501
+]
+2018-11-29 10:21:14 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:21:14 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '56934'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543458074.42
+    'REQUEST_TIME' => 1543458074
+]
+2018-11-29 10:56:20 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:56:20 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52757'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543460180.576
+    'REQUEST_TIME' => 1543460180
+]
+2018-11-29 10:56:21 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:56:21 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52758'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543460181.262
+    'REQUEST_TIME' => 1543460181
+]
+2018-11-29 10:56:21 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:56:21 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52764'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543460181.647
+    'REQUEST_TIME' => 1543460181
+]
+2018-11-29 10:56:21 [127.0.0.1][-][-][error][yii\base\ErrorException:1024] yii\base\ErrorException: invalid [default store dir]: /tmp/ in D:\work\source\newguess\components\Alipay\lotusphp_runtime\Lotus.php:61
+Stack trace:
+#0 D:\work\source\newguess\components\Alipay\AopSdk.php(43): Lotus->init()
+#1 D:\work\source\newguess\models\CAccount.php(18): yii\BaseYii->unknown()
+#2 D:\work\source\newguess\vendor\yiisoft\yii2\BaseYii.php(293): yii\BaseYii->unknown()
+#3 D:\work\source\newguess\controllers\H5Controller.php(174): yii\BaseYii::autoload()
+#4 D:\work\source\newguess\controllers\H5Controller.php(174): ::spl_autoload_call()
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): app\controllers\H5Controller->actionGameguess()
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): ::call_user_func_array:{D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php:57}()
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams()
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): app\controllers\H5Controller->runAction()
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\web\Application.php(103): yii\web\Application->runAction()
+#10 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\web\Application->handleRequest()
+#11 D:\work\source\newguess\web\index.php(21): yii\web\Application->run()
+#12 {main}
+2018-11-29 10:56:21 [127.0.0.1][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'REDIRECT_STATUS' => '200'
+    'HTTP_HOST' => 'game.localhost.com'
+    'HTTP_CONNECTION' => 'keep-alive'
+    'HTTP_CACHE_CONTROL' => 'max-age=0'
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1'
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36'
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8'
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate'
+    'HTTP_ACCEPT_LANGUAGE' => 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7'
+    'PATH' => 'C:\\Python37\\Scripts\\;C:\\Python37\\;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client\\;C:\\Program Files\\Intel\\iCLS Client\\;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\maven\\bin;;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\WINDOWS\\system32\\config\\systemprofile\\AppData\\Local\\Microsoft\\WindowsApps'
+    'SystemRoot' => 'C:\\WINDOWS'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'WINDIR' => 'C:\\WINDOWS'
+    'SERVER_SIGNATURE' => '<address>Apache/2.4.33 (Win64) PHP/7.2.4 Server at game.localhost.com Port 80</address>
+'
+    'SERVER_SOFTWARE' => 'Apache/2.4.33 (Win64) PHP/7.2.4'
+    'SERVER_NAME' => 'game.localhost.com'
+    'SERVER_ADDR' => '127.0.0.1'
+    'SERVER_PORT' => '80'
+    'REMOTE_ADDR' => '127.0.0.1'
+    'DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'REQUEST_SCHEME' => 'http'
+    'CONTEXT_PREFIX' => ''
+    'CONTEXT_DOCUMENT_ROOT' => 'D:/work/source/newguess/web'
+    'SERVER_ADMIN' => 'wampserver@wampserver.invalid'
+    'SCRIPT_FILENAME' => 'D:/work/source/newguess/web/index.php'
+    'REMOTE_PORT' => '52765'
+    'REDIRECT_URL' => '/h5/gameguess'
+    'GATEWAY_INTERFACE' => 'CGI/1.1'
+    'SERVER_PROTOCOL' => 'HTTP/1.1'
+    'REQUEST_METHOD' => 'GET'
+    'QUERY_STRING' => ''
+    'REQUEST_URI' => '/h5/gameguess'
+    'SCRIPT_NAME' => '/index.php'
+    'PHP_SELF' => '/index.php'
+    'REQUEST_TIME_FLOAT' => 1543460181.917
+    'REQUEST_TIME' => 1543460181
+]

@@ -1,0 +1,51 @@
+<style type="text/css">
+.table_report td {
+    border: 1px solid #ddd
+}
+.table-bordered>thead>tr>td {
+	border: 1px solid #ddd
+}
+.table-bordered>thead>tr>th {
+	border: 1px solid #ddd
+}
+.table-bordered>tbody>tr>td{
+	border: 1px solid #ddd
+}
+</style>
+<div id="get_whitelist">
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="box" style="overflow-x:scroll">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_query_active_new">刷新</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <div class="box-header with-border">
+                <h3 class="box-title">日活跃&新增人数</h3>
+            </div>
+            <div class="box-body" id="active_new_list_tab_wrap">
+            </div>
+            <!-- /.box-body -->
+            <div class="box-footer">
+            </div>
+            <!-- /.box-footer-->
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+$(function(){
+	g_ActiveNewReport = new ActiveNewReport();
+	g_ActiveNewReport.init();
+	
+	$("#btn_query_active_new").click(function(){g_ActiveNewReport.onQueryActiveNew();})
+});
+//-->
+</script>

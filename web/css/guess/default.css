@@ -1,0 +1,55 @@
+@charset "utf-8";
+body, html, div, blockquote, img, label, p, h1, h2, h3, h4, h5, h6, pre, ul, ol,header,footer,section,
+li, dl, dt, dd, form, a, fieldset, input, th, td,button
+{margin: 0; padding: 0; border: 0; outline: none;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;}
+ul, ol{list-style: none;}
+input::-webkit-input-placeholder{color:#999 ;}
+::-moz-range-progress{color:#999; }
+:-ms-input-placeholder{color:#999;}
+button{background:none;border:none;}
+a{color: #333;text-decoration: none;}
+a,dl,li,div{-webkit-tap-highlight-color:rgba(255,0,0,0);}
+img{vertical-align: middle;max-width:100%;}
+html{
+    -webkit-font-smoothing:antialiased;font-family: "Microsoft YaHei",Arial,"黑体";
+
+}
+html,body{height:100%;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+}
+i, em, b { font-style:normal; font-weight:normal;}
+
+
+.clearfix:after{content:".";display:block;height:0;clear:both;visibility:hidden;}
+.clearfix{*zoom:1}
+
+
+.ht_click-active:active{ filter:Alpha(opacity=80);opacity: 0.8;  }
+.ht_nowrap{ overflow: hidden;  text-overflow:ellipsis;  white-space: nowrap; }
+
+.ht_hide{display:none!important;  }
+.ht_show{ display:block!important; }
+
+.ht_disappear{visibility: hidden!important;}
+.ht_appear{visibility:visible!important;}
+
+.float-lt{ float:left; }
+.float-rt{ float:right;}
+
+.click_btn:active{opacity: 0.6;filter:Alpha(opacity=60);
+    -webkit-box-shadow: 0px 0px 230px #999 inset;
+    box-shadow: 0px -0px 230px #999 inset;
+    border-radius:10px;}
+.click_btn_style1:active{
+    -webkit-box-shadow: 0px 0px 230px #999 inset;
+    box-shadow: 0px -0px 230px #999 inset;
+    border-radius:10px;
+   /*opacity:.7;*/
+}
+

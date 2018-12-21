@@ -1,0 +1,170 @@
+<div id="get_whitelist">
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="box">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_query_bcp">刷新</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <div class="box-header with-border">
+                <h3 class="box-title">实物奖品收货地址</h3>
+            </div>
+            <div class="box-body" id="bcp_list_tab_wrap">
+            </div>
+            <!-- /.box-body -->
+            <div class="box-footer">
+            </div>
+            <!-- /.box-footer-->
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+function ComeKindAddress() {
+    var m_this = this;
+    this.init = function () {
+        window.document.title = '来抽奖--实物奖品收货地址';
+        getKindAddressFromDb();
+    }
+
+    this.queryKindAddress = function () {
+        getKindAddressFromDb();
+    }
+
+    function getKindAddressFromDb() {
+        var m_this = this;
+        var post_data = {action: "GetComeKindAddress", token: g_token, "data": {}};
+        var post_data_str = JSON.stringify(post_data);
+        $.post("mod.php", post_data_str, function (data) {
+            onGetComeKindAddressRet(data);
+        }, "json");
+    }
+    function setFlag(ID, send_status){
+        if (send_status == 0){
+            send_status = 1;
+        }
+        else{
+            send_status = 0;
+        }
+        var post_data = {action: "SetComeKindFlag", token: g_token, "data": {exchange_id:ID, send_status:send_status}};
+        var post_data_str = JSON.stringify(post_data);
+        $.post("mod.php", post_data_str, function (data) {
+            onSetFlagRet(data);
+        }, "json");
+    }
+    function onSetFlagRet(rsp){
+        if (rsp.iRet != 0){
+            alert(rsp.sMsg);
+            return;
+        }
+        var data = rsp.data;
+        var exchange_id = data["exchange_id"];
+        var send_status = data["send_status"];
+        var tr_class = send_status?"success":"active";
+        $("#bcp_list_tab_wrap tr[exchange_id='"+exchange_id+"']").each(function(){
+            this.className = tr_class;
+            $("td[send_status]", this).html((send_status?'已发货':'未发货'));
+            $("button", this).html("标记为"+(send_status?'未发货':'已发货'));
+            $("button", this).attr("send_status", send_status);
+            $("button", this).each(function(){
+                this.onclick = function () {
+                    setFlag(exchange_id, send_status);
+                }
+            })
+        })
+    }
+    /*function onGetComeKindAddressRet(data) {
+        var ret = data['iRet'];
+        if (data['iRet'] != 0) {
+            alert("拉取数据失败:" + data['sMsg']);
+            return;
+        }
+        var records = data["data"];
+        var html_table = '<table class="table table-bordered"><thead>';
+        for (var x in records[0]){
+            html_table += '<th>'+x+'</th>';
+        }
+        //html_table += '<th>标记</th>';
+        html_table += '</thead><tbody>';
+        for (var records_index in records) {
+            var record = records[records_index];
+            var send_status = record["发货状态"]=="已发货"?1:0;
+            var tr_class = send_status?"success":"active";
+            html_table += '<tr class="'+tr_class+'" exchange_id="'+record["ID"]+'">';
+            for (var x in record){
+                if (x == "发货状态"){
+                    html_table += '<td send_status="'+send_status+ '">'+record[x]+'</td>';
+                    continue;
+                }
+                html_table += '<td>'+record[x]+'</td>';
+            }
+            //var operation = '<button record_id="'+record["ID"]+'" send_status="'+send_status+ '">标记为'+(send_status?'未发货':'已发货')+'</button>';
+            //html_table += '<td>'+operation+'</td>';
+            html_table += '</tr>';
+        }
+        html_table += '</tbody></table>';
+        $("#bcp_list_tab_wrap").html(html_table);
+        $("#bcp_list_tab_wrap button[record_id]").each(function () {
+            var record_id = $(this).attr("record_id");
+            var send_status = $(this).attr("send_status");
+            this.onclick = function () {
+                setFlag(record_id, send_status);
+            }
+        });
+    }*/
+    function onGetComeKindAddressRet(data) {
+        var ret = data['iRet'];
+        if (data['iRet'] != 0) {
+            alert("拉取数据失败:" + data['sMsg']);
+            return;
+        }
+        var records = data["data"];
+        var html_table = '<table class="table table-bordered"><thead>';
+        for (var x in records[0]){
+            html_table += '<th>'+x+'</th>';
+        }
+        html_table += '<th>标记</th>';
+        html_table += '</thead><tbody>';
+        for (var records_index in records) {
+            var record = records[records_index];
+            var send_status = record["发货状态"]=="已发货"?1:0;
+            var tr_class = send_status?"success":"active";
+            html_table += '<tr class="'+tr_class+'" exchange_id="'+record["ID"]+'">';
+            for (var x in record){
+                if (x == "发货状态"){
+                    html_table += '<td send_status="'+send_status+ '">'+record[x]+'</td>';
+                    continue;
+                }
+                html_table += '<td>'+record[x]+'</td>';
+            }
+            var operation = '<button record_id="'+record["ID"]+'" send_status="'+send_status+ '">标记为'+(send_status?'未发货':'已发货')+'</button>';
+            html_table += '<td>'+operation+'</td>';
+            html_table += '</tr>';
+        }
+        html_table += '</tbody></table>';
+        $("#bcp_list_tab_wrap").html(html_table);
+        $("#bcp_list_tab_wrap button[record_id]").each(function () {
+            var record_id = $(this).attr("record_id");
+            var send_status = $(this).attr("send_status");
+            this.onclick = function () {
+                setFlag(record_id, send_status);
+            }
+        });
+    }
+}
+
+$(function(){
+	g_ComeKindAddress = new ComeKindAddress();
+	g_ComeKindAddress.init();
+	
+	$("#btn_query_bcp").click(function(){g_ComeKindAddress.queryKindAddress();})
+});
+//-->
+</script>

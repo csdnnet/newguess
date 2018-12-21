@@ -1,0 +1,1 @@
+ps aux|grep 'SeesawTop.php'; kill -9 `ps aux|grep 'SeesawTop.php'|grep -v grep|awk '{print $2}'`

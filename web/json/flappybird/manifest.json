@@ -1,0 +1,13 @@
+{
+	"initial": [
+		"/js/egret/egret.min_001.js",
+		"/js/egret/egret.web.min_001.js",
+		"/js/egret/res.min_001.js",
+		"/js/egret/tween.min_001.js",
+		"/js/egret/game.min_001.js",
+		"/js/egret/promise.min_001.js"
+	],
+	"game": [
+		"/js/flappybird/main.min_046.js?v=0.0.7"
+	]
+}

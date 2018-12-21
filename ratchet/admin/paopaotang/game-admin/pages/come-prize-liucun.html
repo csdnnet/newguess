@@ -1,0 +1,80 @@
+<div id="get_whitelist">
+    <!-- Main content -->
+    <section class="content">
+        <!-- Default box -->
+        <div class="box">
+            <div class="box-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="input-group">
+                            <div class="btn-group" role="group"><button type="button" class="btn btn-primary pull-left" id="btn_query_bcp">刷新</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.box-body -->
+            <div class="box-header with-border">
+                <h3 class="box-title">抽奖留存</h3>
+            </div>
+            <div class="box-body" id="bcp_list_tab_wrap">
+            </div>
+            <!-- /.box-body -->
+            <div class="box-footer">
+            </div>
+            <!-- /.box-footer-->
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+function ComePrizeLiucun() {
+    var m_this = this;
+    this.init = function () {
+        window.document.title = '来抽奖--抽奖留存';
+        getDataReportFromDb();
+    }
+
+    this.queryDataReport = function () {
+        getDataReportFromDb();
+    }
+
+    function getDataReportFromDb() {
+        var m_this = this;
+        var post_data = {action: "GetPrizeLiucunAll", "data": {}};
+        var post_data_str = JSON.stringify(post_data);
+        $.post("mod.php", post_data_str, function (data) {
+            ongetDataReportFromDbRet(data);
+        }, "json");
+    }
+
+    function ongetDataReportFromDbRet(data) {
+        var ret = data['iRet'];
+        if (data['iRet'] != 0) {
+            alert("拉取数据失败:" + data['sMsg']);
+            return;
+        }
+        var records = data["data"];
+        var html_table = '<table class="table table-bordered"><thead>';
+        for (var x in records[0]){
+            html_table += '<th>'+x+'</th>';
+        }
+        html_table += '</thead><tbody>';
+        for (var records_index in records) {
+            var record = records[records_index];
+            html_table += '<tr>';
+            for (var x in record){
+                html_table += '<td>'+record[x]+'</td>';
+            }
+            html_table += '</tr>';
+        }
+        html_table += '</tbody></table>';
+        $("#bcp_list_tab_wrap").html(html_table);
+    }
+}
+
+var g_ComePrizeLiucun = new ComePrizeLiucun();
+g_ComePrizeLiucun.init();
+$("#btn_query_bcp").click(function(){g_ComePrizeLiucun.queryDataReport();})
+
+//-->
+</script>

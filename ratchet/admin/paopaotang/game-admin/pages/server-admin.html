@@ -1,0 +1,62 @@
+<div class="col-lg-9" style="margin-top:10px">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="input-group">
+                <span class="input-group-addon">服务器</span>
+                <select id="server_id" type="text" class="form-control" style="width:180px">
+                    <option value="">所有服务器</option>
+                    <option value="116.62.173.110">test-116.62.173.110</option>
+
+                    <option value="47.96.165.111">server-172.16.141.110</option>
+                    <option value="47.96.165.162">server-172.16.141.111</option>
+                    <option value="47.96.162.194">server-172.16.141.112</option>
+                    <option value="47.96.29.91">server-172.16.141.113</option>
+                    <option value="116.62.69.58">server-172.16.141.114</option>
+                    <option value="118.31.40.55">server-172.16.141.115</option>
+                    <option value="47.96.31.93">server-172.16.141.116</option>
+                    <option value="116.62.189.129">server-172.16.141.117</option>
+
+                    <option value="116.62.184.21">server-116.62.184.21</option>
+                    <option value="116.62.212.100">server-172.16.141.99</option>
+                    <option value="116.62.227.80">server-172.16.141.100</option>
+                    <option value="116.62.123.220">server-172.16.141.101</option>
+                    <option value="116.62.219.29">server-172.16.141.102</option>
+                    <option value="116.62.175.97">server-172.16.141.103</option>
+                    <option value="116.62.243.59">server-172.16.141.104</option>
+                    <option value="116.62.239.130">server-172.16.141.105</option>
+                    <option value="121.196.214.110">server-172.16.141.106</option>
+                    <option value="116.62.71.244">server-172.16.141.107</option>
+                    <option value="116.62.217.106">server-172.16.141.108</option>
+                    <option value="116.62.168.19">server-172.16.141.92</option>
+                    <option value="116.62.174.101">server-172.16.141.93</option>
+                    <option value="116.62.139.52">server-172.16.141.94</option>
+                    <option value="116.62.231.32">server-172.16.141.98</option>
+                    <option value="116.62.174.20">server-172.16.216.144</option>
+                    <option value="116.62.116.217">server-172.16.216.145</option>
+
+
+                </select>
+                <span class="input-group-addon">开始时间</span>
+                <input type="text" class="form-control" id="start_tm" value="" style="width:180px">
+                <span class="input-group-addon">结束时间</span>
+                <input type="text" class="form-control" id="end_tm" value="" style="width:180px">
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="input-group">
+                <button type="button" class="btn btn-default btn-primary" id="btnRefresh" style="margin-bottom:10px">刷新</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <h3 style="margin-left:100px">今日活跃人数：<span class="label label-success" id="active_today"></span></h3>
+    </div>
+    <div class="row">
+        <div id="container" style="margin-top: 10px; min-width:980px;height:400px;border: 1px solid #e1e1e8;" data-highcharts-chart="0"></div>
+    </div>
+</div>
+<div class="clearfix"></div>
+<script type="text/javascript">
+    var g_server_admin = new server_admin();
+    g_server_admin.init();
+</script>
