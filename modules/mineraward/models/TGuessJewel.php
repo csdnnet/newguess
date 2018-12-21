@@ -114,7 +114,7 @@ class TGuessJewel extends CGameActiveRecord {
 
             if ($lastguessJewel && $alluser && count($alluser) > 0) {
                 foreach ($alluser as $i => $item) {
-                    $cost = intval($this->transformBoxData($item["box{$resultboxid}"])) * $lastguessJewel['cost'] * $lastguessJewel["mul{$resultboxid}"]; //获得奖励
+                    $cost = $item["box{$resultboxid}"] * $lastguessJewel["mul{$resultboxid}"]; //获得奖励
                     CrystalTMS::report($item['userid'], CrystalTMS::TMS_GAME_ID_GUESS_SILVER, $cost > 0 ? 1 : -1, 0, $cost, 0);
                 }
             }

@@ -48,7 +48,6 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'box2chance'   => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'   => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
                     'box4chance'   => "float(8,4) DEFAULT '0.0000' COMMENT 'box4 概率'",
-                    'cost'         => "int(11) DEFAULT '0' COMMENT '每个box押注一次成本'",
                     'box1'         => "int(11) DEFAULT '0'",
                     'box2'         => "int(11) DEFAULT '0'",
                     'box3'         => "int(11) DEFAULT '0'",
