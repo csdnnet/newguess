@@ -187,7 +187,7 @@ class CMyController extends Controller {
     protected function authCheck($gamename) {
         $start = microtime(true);
         $ret   = $this->checkAccess();
-        return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => 1111);
+        return array('r' => 0, 'rd' => 'ok', 'userid' => 1111);
     }
 
 }
