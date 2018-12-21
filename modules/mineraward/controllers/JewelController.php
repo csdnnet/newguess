@@ -16,7 +16,7 @@ class JewelController extends \yii\web\Controller {
     const GAME_NAME = TGuessJewel::GAME_NAME;
 
     // 宝石猜猜秘银
-    public function actionGemquizslv() {
+    public function actionGemquiz() {
         $this->layout = false;
         $this->render('gemquizslv');
     }
