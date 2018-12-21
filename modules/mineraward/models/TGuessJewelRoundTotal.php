@@ -26,7 +26,6 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
     public static function getTableName() {
         $tableName = 't_game_guess_jewel_round_total';
         if (self::$tablename != $tableName) {
-
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
@@ -44,8 +43,8 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
                     'extint2'    => "int(11) DEFAULT NULL COMMENT '扩展字段11位'",
                     'extstr1'    => "varchar(64) CHARACTER SET utf8 DEFAULT NULL COMMENT '扩展字段string1,64位'",
                     'extstr2'    => "varchar(255) DEFAULT NULL COMMENT '扩展字段string2,255位'",
-                ));
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid'));
+                ))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid'))->execute();
             }
         }
 

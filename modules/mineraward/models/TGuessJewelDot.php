@@ -58,9 +58,9 @@ class TGuessJewelDot extends CGameActiveRecord {
                     'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
                     'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
                     'dot'     => "int(1) NOT NULL DEFAULT '0' COMMENT 'dot 0:false,1:true'",
-                ));
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'));
-                $command->createIndex("index_userid", $tableName, array('userid'));
+                ))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
+                $command->createIndex("index_userid", $tableName, array('userid'))->execute();
             }
         }
 

@@ -46,7 +46,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'des'     => 'text CHARACTER SET utf8',
                     'ctime'   => 'int(11)',
                     'orderid' => 'varchar(64)',
-                ));
+                ))->execute();
             }
         }
         return self::$tablename = $logTableName;

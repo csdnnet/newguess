@@ -85,8 +85,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'extstr'     => "varchar(32)  DEFAULT NULL",
                     'extstr1'    => "varchar(64)  DEFAULT NULL",
                     'exttext'    => "text COLLATE utf8_bin",
-                ));
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('id'));
+                ))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('id'))->execute();
             }
         }
 

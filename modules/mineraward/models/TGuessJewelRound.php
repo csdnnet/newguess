@@ -33,15 +33,14 @@ class TGuessJewelRound extends CGameActiveRecord {
     private static $tablename = '';
 
     public static function getTableName() {
-
         $tableName = 't_game_guess_jewel_round';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
             } catch (Exception $e) {
-                $command = $db->createCommand();
-                $command->createTable($tableName, array(
+                $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
+                $db->createCommand()->createTable($tableName, array(
                     'roundid'      => "int(11) NOT NULL DEFAULT '0' COMMENT 'Round ID'",
                     'turnid'       => "int(11) NOT NULL DEFAULT '0' COMMENT 'Turn ID 1-60'",
                     'resultboxid'  => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
@@ -71,10 +70,10 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'dot3'         => "int(11) DEFAULT NULL",
                     'dot4'         => "int(11) DEFAULT NULL",
                     'dotincome'    => "int(11) DEFAULT NULL COMMENT 'dot收入'",
-                ));
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'));
-                $command->createIndex("index_resultboxid", $tableName, array('resultboxid', 'start'));
-                $command->createIndex("index_start", $tableName, array('start', 'ctime'));
+                        ), $tableOptions)->execute();
+                $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
+                $db->createCommand()->createIndex("index_resultboxid", $tableName, array('resultboxid', 'start'))->execute();
+                $db->createCommand()->createIndex("index_start", $tableName, array('start', 'ctime'))->execute();
             }
         }
 

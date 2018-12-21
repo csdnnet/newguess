@@ -16,7 +16,9 @@
  */
 
 namespace app\modules\mineraward\models;
+
 use yii\base\Exception;
+
 class ActionRecord {
 
     public static $ACCOUNTDESID = array(
@@ -73,9 +75,9 @@ class ActionRecord {
                 'handcount' => 'int(11) default 0', //0为自动操作，非0为手动操作
                 'ext'       => 'varchar(255) default NULL',
                 'time_id'   => 'int(11) unsigned DEFAULT NULL',
-            ));
+            ))->execute();
 //创建索引
-            self::getDbConnection()->createCommand()->createIndex('uid_actid_timeid_index', $tableName, 'userid,actionid,time_id');
+            self::getDbConnection()->createCommand()->createIndex('uid_actid_timeid_index', $tableName, 'userid,actionid,time_id')->execute();
         } catch (\yii\db\Exception $exc) {
             CUtil::writeLog('getTableName', 0, 'table name:' . $tableName . ' is create failed!!!!', 1, 'error', 'db');
 //return false;

@@ -16,7 +16,9 @@
  */
 
 namespace app\modules\mineraward\models;
+
 use yii\base\Exception;
+
 class CollectRecord extends \yii\db\ActiveRecord {
 
     const ERROR                  = 0;
@@ -108,7 +110,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
                         'remarks'   => "varchar(255)  DEFAULT NULL COMMENT 'descript of collect record'",
                         'ext'       => 'varchar(255) DEFAULT NULL',
                         'device_id' => 'varchar(32) COLLATE utf8_bin DEFAULT NULL',
-                    ));
+                    ))->execute();
                 } catch (\yii\db\Exception $exc) {
                     CUtil::writeLog('getTableName', 0, 'table name:' . $tableName . ' is create failed!!!!', 1, 'error', 'db');
                     return self::$tableexist;

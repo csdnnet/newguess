@@ -42,7 +42,7 @@ class TSendmail extends CGameActiveRecord {
                 'mailto'   => "text COLLATE utf8_bin",
                 'mailfrom' => "text COLLATE utf8_bin",
                 'exttext'  => "text COLLATE utf8_bin",
-            ));
+            ))->execute();
         }
         return $tableName;
     }

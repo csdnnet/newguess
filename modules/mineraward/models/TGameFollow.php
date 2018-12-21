@@ -39,7 +39,7 @@ class TGameFollow extends CGameActiveRecord {
                 'ctime'   => 'int(11)',
                 'orderid' => 'varchar(64)',
                 'extint'  => 'int(11)'
-            ));
+            ))->execute();
         }
         return $logTableName;
     }
