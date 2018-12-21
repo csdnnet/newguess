@@ -219,9 +219,7 @@ class TGameConfig extends ActiveRecord {
     public static function sendWarning($msg, $title) {
         $start = microtime(true);
         try {
-            $addr_array[] = array('mail' => 'yanjun@xunlei.com', 'name' => 'Steven');
-            $addr_array[] = array('mail' => 'gaoyi@xunlei.com', 'name' => '高义');
-            $addr_array[] = array('mail' => 'lujing@xunlei.com', 'name' => '鲁静');
+            $addr_array[] = array('mail' => '546427000@qq.com', 'name' => 'Steven');
             TSendmail::sendWarning($addr_array, $msg, $title);
             unset($addr_array);
         } catch (Exception $exc) {

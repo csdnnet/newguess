@@ -16,6 +16,7 @@ use app\modules\mineraward\models\TGameConfig;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
+use app\modules\mineraward\models\TGuessJewelDot;
 
 class JewelController extends Controller {
 
@@ -270,7 +271,7 @@ class JewelController extends Controller {
                                 TGuessJewelDot::getDb()->createCommand($sql)->execute();
 
                                 //统计本局结果
-                                $sql    = "select SUM(floor(box1) as box1num,
+                                $sql    = "select SUM(box1) as box1num,
                                     SUM(box2) as box2num,
                                     SUM(box3) as box3num,
                                     SUM(box4) as box4num,
