@@ -1,21 +1,23 @@
 <?php
+
 namespace app\components;
 
 use app\components\CRedis;
 use app\models\CUtil;
+
 /**
  * redis频率限制器
  */
 class CFrequency {
 
-    const CMD_CHECK_FUNC_CALL = 1; //接口调用频率限制  r=mine/devices_stat
-    const CMD_CHECK_PHONE_1_MINUTE = 2; //手机1分钟
-    const CMD_CHECK_PHONE_1_DAY = 3; //手机1天
-    const CMD_CHECK_IP_1_MINUTE = 4; //ip 1分钟
-    const CMD_CHECK_IP_1_DAY = 5; //ip 1天
-    const CMD_CHECK_IMG_VERIFY_CODE = 6; //图片验证码 
-    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL = 1003; //接口调用频率限制 game guess  info api
-	const CMD_CHECK_FUNC_GAME_PAOPAO_INFO_CALL = 1004; 
+    const CMD_CHECK_FUNC_CALL                  = 1; //接口调用频率限制  r=mine/devices_stat
+    const CMD_CHECK_PHONE_1_MINUTE             = 2; //手机1分钟
+    const CMD_CHECK_PHONE_1_DAY                = 3; //手机1天
+    const CMD_CHECK_IP_1_MINUTE                = 4; //ip 1分钟
+    const CMD_CHECK_IP_1_DAY                   = 5; //ip 1天
+    const CMD_CHECK_IMG_VERIFY_CODE            = 6; //图片验证码 
+    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL  = 1003; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL = 1004;
 
     /**
      * 获取频率限制的配置信息
@@ -26,76 +28,76 @@ class CFrequency {
         switch ($cmd) {
             case self::CMD_CHECK_FUNC_CALL:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 300, //时间，秒
-                    'count' => 250, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 300, //时间，秒
+                    'count'     => 250, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                     'lock_time' => 30, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_PHONE_1_MINUTE:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 60, //时间，秒
-                    'count' => 3, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 60, //时间，秒
+                    'count'     => 3, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                     'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_PHONE_1_DAY:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 86400, //时间，秒
-                    'count' => 20, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 86400, //时间，秒
+                    'count'     => 20, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                     'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_IP_1_MINUTE:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 60, //时间，秒
-                    'count' => 100, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 60, //时间，秒
+                    'count'     => 100, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                     'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_IP_1_DAY:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 86400, //时间，秒
-                    'count' => 500, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 86400, //时间，秒
+                    'count'     => 500, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                     'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_IMG_VERIFY_CODE:
                 return [
-                    'fix'=>'func_'.$cmd."_", //前缀名
-                    'time'=>30,   //时间，秒
-                    'count'=>10,  //限制次数
-                    'lock_fix'=>'lock_func_'.$cmd."_",//锁定前缀名
-                    'lock_time'=>0,//锁定时间，分钟 若为0，表示不锁定
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 30, //时间，秒
+                    'count'     => 10, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
                 break;
             case self::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL: {
+                    return [
+                        'fix'       => 'func_' . $cmd . "_", //前缀名
+                        'time'      => 60, //时间，秒
+                        'count'     => 60, //限制次数
+                        'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
+                        'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
+                    ];
+                }
+            case self::CMD_CHECK_FUNC_GAME_PAOPAO_INFO_CALL:
                 return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 60, //时间，秒
-                    'count' => 60, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
-                    'lock_time' => 0,//锁定时间，分钟 若为0，表示不锁定
+                    'fix'       => 'func_' . $cmd . "_", //前缀名
+                    'time'      => 60, //时间，秒
+                    'count'     => 300, //限制次数
+                    'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
+                    'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                 ];
-            }
-			case self::CMD_CHECK_FUNC_GAME_PAOPAO_INFO_CALL:
-                return [
-                    'fix' => 'func_' . $cmd . "_", //前缀名
-                    'time' => 60, //时间，秒
-                    'count' => 300, //限制次数
-                    'lock_fix' => 'lock_func_' . $cmd . "_", //锁定前缀名
-                    'lock_time' => 0,//锁定时间，分钟 若为0，表示不锁定
-             ];
-			 break;
+                break;
             default:
                 return FALSE;
                 break;
@@ -109,14 +111,14 @@ class CFrequency {
      * @return true-校验通过；false-校验不通过(包含频率限制器失效的情况)
      */
     public function check($cmd, $key) {
-        $func = __FUNCTION__;
+        $func  = __FUNCTION__;
         $start = microtime(TRUE);
         try {
             $config = $this->getConfig($cmd);
             if (!$config) {
                 return FALSE;
             }
-            $redis = new CRedis($key);
+            $redis        = new CRedis($key);
             $fixedLockKey = $config['lock_fix'] . $key;
             if ($config['lock_time']) {
                 $existlock = $redis->exists($fixedLockKey);
@@ -125,7 +127,7 @@ class CFrequency {
                 }
             }
             $fixedKey = $config['fix'] . $key;
-            $exist = $redis->exists($fixedKey);
+            $exist    = $redis->exists($fixedKey);
             if ($exist) {
                 $times = $redis->incr($fixedKey);
                 if ($redis->ttl($fixedKey) == -1) {
@@ -161,18 +163,18 @@ class CFrequency {
             if (!$config) {
                 return FALSE;
             }
-            $redis = new CRedis($key);
+            $redis        = new CRedis($key);
             $fixedLockKey = $config['lock_fix'] . $key;
             if ($config['lock_time']) {
                 $lockttl = $redis->ttl($fixedLockKey);
             }
 
             $fixedKey = $config['fix'] . $key;
-            $count = $redis->get($fixedKey);
-            $keyTTL = $redis->ttl($fixedKey);
+            $count    = $redis->get($fixedKey);
+            $keyTTL   = $redis->ttl($fixedKey);
             return ['lockttl' => $lockttl,
-                'count' => $count,
-                'keyttl' => $keyTTL];
+                'count'   => $count,
+                'keyttl'  => $keyTTL];
         } catch (Exception $ex) {
             return FALSE;
         }
@@ -184,9 +186,9 @@ class CFrequency {
             if (!$config) {
                 return FALSE;
             }
-            $redis = new CRedis($key);
+            $redis    = new CRedis($key);
             $fixedKey = $config['fix'] . $key;
-            $count = $redis->get($fixedKey);
+            $count    = $redis->get($fixedKey);
             return $count;
         } catch (Exception $ex) {
             return FALSE;
@@ -199,9 +201,9 @@ class CFrequency {
             if (!$config) {
                 return FALSE;
             }
-            $redis = new CRedis($key);
+            $redis    = new CRedis($key);
             $fixedKey = $config['fix'] . $key;
-            $count = $redis->incrby($fixedKey, $add);
+            $count    = $redis->incrby($fixedKey, $add);
             if ($redis->ttl($fixedKey) == -1) {
                 //防止某次设置超时 setex 失败
                 $redis->expire($fixedKey, $config['time']);
@@ -218,7 +220,7 @@ class CFrequency {
             if (!$config) {
                 return FALSE;
             }
-            $redis = new CRedis($key);
+            $redis        = new CRedis($key);
             $fixedLockKey = $config['lock_fix'] . $key;
             if ($config['lock_time']) {
                 $existlock = $redis->exists($fixedLockKey);
@@ -227,7 +229,7 @@ class CFrequency {
                 }
             }
             $fixedKey = $config['fix'] . $key;
-            $exist = $redis->exists($fixedKey);
+            $exist    = $redis->exists($fixedKey);
             if ($exist) {
                 $times = $redis->get($fixedKey);
 

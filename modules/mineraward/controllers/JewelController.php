@@ -279,7 +279,7 @@ class JewelController extends \app\components\CMyController {
             $ret       = array();
             $userid    = $this->get_user_id();
             $server    = new \app\components\CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_INFO_CALL, $userid);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid);
             if (!$frequency) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 echo $this->getCallbackJson($ret);
@@ -556,7 +556,7 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] == 0 || $ret['r'] == -100) {
             $userid = $this->get_user_id();
             $server = new CFrequency();
-            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_CRYSTAL_CALL, $userid)) {
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 echo $this->getCallbackJson($ret);
                 Yii::$app->end();
