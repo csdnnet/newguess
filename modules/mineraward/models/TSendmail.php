@@ -26,7 +26,7 @@ class TSendmail extends CGameActiveRecord {
         $tableName = 't_sendmailboxer';
         $db = self::getDb();
         try {
-            $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+            $db->createCommand("select * from {$tableName} limit 1")->queryOne();
         } catch (Exception $e) {
             $command = $db->createCommand();
             $command->createTable($tableName, array(

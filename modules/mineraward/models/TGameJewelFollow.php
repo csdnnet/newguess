@@ -48,7 +48,7 @@ class TGameJewelFollow extends CGameActiveRecord {
 
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$logTableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$logTableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $db->createCommand()->createTable($logTableName, array(
                     'id'      => 'pk',

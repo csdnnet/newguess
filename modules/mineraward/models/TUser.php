@@ -132,7 +132,7 @@ class TUser extends \yii\db\ActiveRecord {
             $sql        = "select minerid from {$this->tableName()}  where user_id=:userid";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
-            $data       = $cmd->queryRow();
+            $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');
             }
@@ -149,7 +149,7 @@ class TUser extends \yii\db\ActiveRecord {
             $sql        = "select miner_id from {$tablename}  where user_id=:userid";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
-            $data       = $cmd->queryRow();
+            $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');
             }
@@ -167,7 +167,7 @@ class TUser extends \yii\db\ActiveRecord {
             $sql        = "select crystal from {$tablename}  where user_id=:userid";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
-            $data       = $cmd->queryRow();
+            $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');
             }

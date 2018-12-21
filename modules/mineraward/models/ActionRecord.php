@@ -135,7 +135,7 @@ class ActionRecord {
             $arf       = array();
             try {
                 $sql = "select id,count,userid,action from {$tablename} where userid={$userid} and actionid={$actionid} and time_id={$time_id}";
-                $arf = self::getDbConnection()->createCommand($sql)->queryRow();
+                $arf = self::getDbConnection()->createCommand($sql)->queryOne();
             } catch (Exception $ex) {
                 if (preg_match("/Base table or view not found/", $ex->getMessage())) { // 表不存在
                     self::createTable($tablename);

@@ -64,7 +64,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
@@ -105,7 +105,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     public function getLastRecord() {
         try {
             $sql = "select id,status from " . self::getTableName() . "  order by id desc limit 1";
-            $row = self::getDb()->createCommand($sql)->queryRow();
+            $row = self::getDb()->createCommand($sql)->queryOne();
             if ($row) {
                 return array(
                     'id'     => $row['id'],
@@ -121,7 +121,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     public function getToplist($last = true) {
         try {
             $sql = "select * from " . self::getTableName() . " where " . ($last ? ("status=" . self::STATUS_OVER) : ("status<" . self::STATUS_OVER)) . " and id>100 order by id desc limit 1";
-            $row = self::getDb()->createCommand($sql)->queryRow();
+            $row = self::getDb()->createCommand($sql)->queryOne();
             if ($row) {
                 return array(
                     'id'      => $row['id'],
@@ -139,7 +139,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     public function getSettlementlist() {
         try {
             $sql = "select * from " . self::getTableName() . " where status=" . self::STATUS_OVER . " and id>100 order by id desc limit 1";
-            $row = self::getDb()->createCommand($sql)->queryRow();
+            $row = self::getDb()->createCommand($sql)->queryOne();
             if ($row) {
                 return array(
                     'id'      => $row['id'],
@@ -162,7 +162,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $cacheid   = $filecache->get(__CLASS__ . 'lastid');
         if (!$cacheid || $cacheid['id'] != $id) {
             $sql     = "select id,status,starthour,endhour,off,extint from " . self::getTableName() . " where id=$id";
-            $cacheid = self::getDb()->createCommand($sql)->queryRow();
+            $cacheid = self::getDb()->createCommand($sql)->queryOne();
             if ($cacheid) {
                 $filecache->set(__CLASS__ . 'lastid', $cacheid, 60);
             }
@@ -234,9 +234,9 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $endtime   = strtotime(date("$id " . $endhour . ':00:00'));
 
                 $sql     = "select sum(income) income from t_game_guess_jewel_sliver where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $user    = CGameActiveRecord::getDb()->createCommand($sql)->queryRow();
+                $user    = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
                 $sql     = "select sum(income) income from t_game_guess_jewel_sliver_ios where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $userios = CGameActiveRecord::getDb()->createCommand($sql)->queryRow();
+                $userios = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
                 return intval((($user && isset($user['income'])) ? intval($user['income']) : 0) + (($userios && isset($userios['income'])) ? intval($userios['income']) : 0));
             } catch (Exception $ex) {
                 echo "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
@@ -257,10 +257,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $off       = 1;
         $day       = -1; //星期几，-1则不限制
         $sql       = "select status,starthour,endhour,off,extint from " . self::getTableName() . " where id=$id";
-        $row       = self::getDb()->createCommand($sql)->queryRow();
+        $row       = self::getDb()->createCommand($sql)->queryOne();
         if (!$row || !isset($row['status'])) {
             $sql   = "select * from " . self::getTableName() . " where id=1";
-            $row   = self::getDb()->createCommand($sql)->queryRow();
+            $row   = self::getDb()->createCommand($sql)->queryOne();
             $ctime = time();
             if (!$row || !isset($row['status'])) {
                 $sql = "insert HIGH_PRIORITY into " . self::getTableName() .
@@ -425,7 +425,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             if ($hour >= $endhour) {
                 try {
                     $sql = "select status,toplist from " . self::getTableName() . " where id=$id";
-                    $row = self::getDb()->createCommand($sql)->queryRow();
+                    $row = self::getDb()->createCommand($sql)->queryOne();
                     if ($row && $row['status'] == self::STATUS_SETTLEMENT) {
 
                         $this->settelment();
@@ -451,7 +451,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $dateid = date("Ymd");
 
         $sql       = "select status,toplist from t_game_guess_jewel_sliver_top_award where id=$dateid";
-        $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryRow();
+        $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
         $luckusers = array();
         $toplist   = array();
 
@@ -493,7 +493,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 //                            $gamename = $user['type'] == GANDROID_ID ? "guessjewelsliver" : "guessjewelsliverios";
 //                            $transaction = TGameConfig::getDb()->beginTransaction();
 //                            $sql = "select income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE name='{$gamename}'";
-//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryRow();
+//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 //
 //                            $outmax = intval($guessjewelconfig['outmax']);
 //                            if ((intval($guessjewelconfig['income']) - $cost) < intval($guessjewelconfig['maxloss'])) {
@@ -549,7 +549,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 //                            $gamename = $user['type'] == GANDROID_ID ? "guessjewelsliver" : "guessjewelsliverios";
 //                            $transaction = TGameConfig::getDb()->beginTransaction();
 //                            $sql = "select income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE name='{$gamename}'";
-//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryRow();
+//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 //
 //                            $outmax = intval($guessjewelconfig['outmax']);
 //                            if ((intval($guessjewelconfig['income']) - $cost) < intval($guessjewelconfig['maxloss'])) {

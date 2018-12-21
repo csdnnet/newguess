@@ -58,7 +58,7 @@ class TGuessJewel extends CGameActiveRecord {
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
@@ -120,7 +120,7 @@ class TGuessJewel extends CGameActiveRecord {
     public function report($roundid, $turnid, $resultboxid) {
         try {
             $sql            = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-            $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryRow();
+            $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
 
             $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status>=" . TGuessJewel::STATUS_UNREAD_BY_USER;
             $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();

@@ -56,7 +56,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
 
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
@@ -108,7 +108,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
     public static function getRecord($roundid, $turnid) {
         $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
         $command   = self::getDb()->createCommand($sql);
-        $topresult = $command->queryRow();
+        $topresult = $command->queryOne();
         return $topresult;
     }
 

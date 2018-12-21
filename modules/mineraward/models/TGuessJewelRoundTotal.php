@@ -43,7 +43,7 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
 
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
@@ -84,7 +84,7 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
     public function getRoundResultList($roundid) {
         $resultlist  = '';
         $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$roundid}";
-        $resultarray = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryRow();
+        $resultarray = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
         if ($resultarray && count($resultarray)) {
             $resultlist = strval($resultarray['resultlist']);
         } else {

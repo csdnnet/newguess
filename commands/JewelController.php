@@ -86,7 +86,7 @@ class JewelController extends Controller {
         $start      = microtime(true);
         $connection = CGameActiveRecord::getDb();
         $sql        = "select * from " . TGuessJewelRound::getTableName() . " where roundid=1 AND turnid=1";
-        $result     = $connection->createCommand($sql)->queryRow();
+        $result     = $connection->createCommand($sql)->queryOne();
 
         list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($result['box1chance']), floatval($result['box2chance']), floatval($result['box3chance']), floatval($result['box4chance']));
         list($mul1, $mul2, $mul3, $mul4) = array(intval($result['mul1']), intval($result['mul2']), intval($result['mul3']), intval($result['mul4']));
@@ -132,14 +132,14 @@ class JewelController extends Controller {
             $time = time();
 
             $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryRow();
+            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
             echo date('H:i:s') . " \t" . ($step++) . " 新一轮游戏准备 \n";
             if ($guessjewelconfig && $guessjewelconfig['status'] == 1) {
                 echo date('H:i:s') . " \t" . ($step++) . " 允许开始! \n";
                 try {
                     $sql            = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
-                    $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryRow();
+                    $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
 
                     if ($lastguessJewel && ($lastguessJewel['roundid'] != 1 || $lastguessJewel['turnid'] != 1)) { //非首轮首局（首轮首局是）
                         $status = $lastguessJewel['status'];
@@ -274,11 +274,11 @@ class JewelController extends Controller {
                                     SUM(floor(box4/" . TGuessJewel::SUPER_STEP . ")*" . TGuessJewel::SUPER_MULTI . "+box4%" . TGuessJewel::SUPER_STEP . ") as box4num,
                                     COUNT(userid) as usercount 
                                   from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND  status>" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-                                $boxsum = TGuessJewel::getDb()->createCommand($sql)->queryRow();
+                                $boxsum = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                 $sql       = "select SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,COUNT(userid) as usercount
                                   from " . TGuessJewelDot::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                $dotboxsum = TGuessJewelDot::getDb()->createCommand($sql)->queryRow();
+                                $dotboxsum = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
 
                                 if ($boxsum && count($boxsum)) {
                                     list($box1, $box2, $box3, $box4) = $boxsum ? array(intval($boxsum['box1num']), intval($boxsum['box2num']), intval($boxsum['box3num']), intval($boxsum['box4num'])) : array(0, 0, 0, 0);
@@ -306,9 +306,9 @@ class JewelController extends Controller {
                                     $endtime   = time();
 //获取头奖
                                     $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                    $max       = TGuessJewel::getDb()->createCommand($sql)->queryRow();
+                                    $max       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                                     $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewelDot::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                    $dotmax    = TGuessJewel::getDb()->createCommand($sql)->queryRow();
+                                    $dotmax    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                     $maxid = ($dotmax && $max) ? max(intval($dotmax['max']), intval(floor(intval($max['max']) / TGuessJewel::SUPER_STEP) * TGuessJewel::SUPER_MULTI + $max['max'] % TGuessJewel::SUPER_STEP)) :
                                             ($max ? intval($max['max']) : ($dotmax ? intval($dotmax['max']) : 0));
@@ -337,7 +337,7 @@ class JewelController extends Controller {
                                         $transaction = TGameConfig::getDb()->beginTransaction();
 
                                         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-                                        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryRow();
+                                        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
                                         $sysincome = ($income - $cost);
                                         $outmax    = intval($guessjewelconfig['outmax']);
@@ -366,7 +366,7 @@ class JewelController extends Controller {
                             echo date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
                             //轮统计
                             $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
-                            $roundtotal = TGuessJewelDot::getDb()->createCommand($sql)->queryRow();
+                            $roundtotal = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
                             try {
                                 $resultlist = '';
                                 if ($turnid > 1 && (!$roundtotal || ($roundtotal && strlen($roundtotal['resultlist']) < $turnid - 1))) {
@@ -428,7 +428,7 @@ class JewelController extends Controller {
                             }
 
                             $sql     = "select ctime from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                            $timerow = TGuessJewelRound::getDb()->createCommand($sql)->queryRow();
+                            $timerow = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                             $ctime   = ($timerow && $timerow['ctime']) ? $timerow['ctime'] : time();
                             $this->runEndExt($roundid, $turnid);
                             unset($timerow);
@@ -495,14 +495,14 @@ class JewelController extends Controller {
 
         //以下做风控措施
         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryRow();
+        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
         $sql       = "select SUM(floor(box1/" . TGuessJewel::SUPER_STEP . ")*" . TGuessJewel::SUPER_MULTI . "+box1%" . TGuessJewel::SUPER_STEP . ") AS box1num,"
                 . "SUM(floor(box2/" . TGuessJewel::SUPER_STEP . ")*" . TGuessJewel::SUPER_MULTI . "+box2%" . TGuessJewel::SUPER_STEP . ")  AS box2num ,"
                 . "SUM(floor(box3/" . TGuessJewel::SUPER_STEP . ")*" . TGuessJewel::SUPER_MULTI . "+box3%" . TGuessJewel::SUPER_STEP . ") AS box3num,"
                 . "SUM(floor(box4/" . TGuessJewel::SUPER_STEP . ")*" . TGuessJewel::SUPER_MULTI . "+box4%" . TGuessJewel::SUPER_STEP . ") AS box4num "
                 . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-        $sum       = TGuessJewel::getDb()->createCommand($sql)->queryRow();
+        $sum       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
         $usercost  = ($sum["box1num"] + $sum["box2num"] + $sum["box3num"] + $sum["box4num"]) * $lastguessJewel['cost'];
         $cost1     = ($sum["box1num"] * $lastguessJewel['cost'] * $lastguessJewel["mul1"]); //
         $cost2     = ($sum["box2num"] * $lastguessJewel['cost'] * $lastguessJewel["mul2"]); //
@@ -556,7 +556,7 @@ class JewelController extends Controller {
         $gamename         = self::GAME_NAME;
         $sql              = "select income,hisincome,maxloss,resetincome from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
         $command          = TGameConfig::getDb()->createCommand($sql);
-        $guessjewelconfig = $command->queryRow();
+        $guessjewelconfig = $command->queryOne();
 //原设计：如果当前盈利大于maxloss+3*daystepincome，则将maxloss调整到当前盈利-5000000；意思就是系统盈利1500RMB以上时，将系统允许下限提升到当前盈利-500RMB的位置；保证系统吃足利润，又有一定亏损空间；
 //现设计：直接重置
         $resetincome      = isset($guessjewelconfig['resetincome']) ? intval($guessjewelconfig['resetincome']) : 5000000;
@@ -592,7 +592,7 @@ class JewelController extends Controller {
             $start    = time();
             $gamename = self::GAME_NAME;
             $sql      = "select dot,dotstart,minusers,dotstatus from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-            $config   = TGameConfig::getDb()->createCommand($sql)->queryRow();
+            $config   = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
             if (!$config || (!$config['dotstatus'] || $config['dot'] < 1)) {
                 return $expire - (time() - $start);
@@ -600,11 +600,11 @@ class JewelController extends Controller {
             list($dots, $dotstart, $usercountmin) = array(intval($config['dot']), intval($config['dotstart']), intval($config['minusers']));
 
             $sql   = "select roundid,turnid from " . TGuessJewelRound::getTableName() . " WHERE status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by ctime desc limit 1";
-            $last  = TGuessJewelRound::getDb()->createCommand($sql)->queryRow();
+            $last  = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
             $count = 1;
             if ($last) {
                 $sql    = "select count(userid) num from " . TGuessJewel::getTableName() . " where roundid={$last['roundid']} AND turnid={$last['turnid']} AND dot=0";
-                $result = TGuessJewel::getDb()->createCommand($sql)->queryRow();
+                $result = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                 $count  = $result ? ($result['num'] > 0 ? $result['num'] : 1) : 1;
                 unset($result);
                 unset($last);
@@ -638,7 +638,7 @@ class JewelController extends Controller {
                         }
                         $userid    = $user['userid'];
                         $sql       = "select status from " . TGuessJewelDot::getTableName() . " where userid={$userid} AND roundid={$roundid} AND turnid={$turnid}";
-                        $comresult = TGuessJewelDot::getDb()->createCommand($sql)->queryRow();
+                        $comresult = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
                         if (!!$comresult && $comresult['status'] == TGuessJewelRound::STATUS_GUESSING) {
                             $id     = mt_rand(1, 4);
                             $sql    = "update " . TGuessJewelDot::getTableName() . " set box{$id}=box{$id}+1,dot=1 where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} AND box{$id}<" . TGuessJewel::MAX_CLICK;
@@ -695,7 +695,7 @@ class JewelController extends Controller {
                 $roundid = $item['roundid'];
                 $turnid  = $item['turnid'];
                 $sql     = "select resultboxid,mul1,mul2,mul3,mul4,cost from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
-                $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryRow();
+                $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                 $idcount = $item["box{$last['resultboxid']}"];
                 $cost    = intval(floor($idcount / TGuessJewel::SUPER_STEP) * TGuessJewel::SUPER_MULTI + intval($idcount) % TGuessJewel::SUPER_STEP) * $last['cost'] * $last["mul{$last['resultboxid']}"]; //获得奖励
                 if ($cost > 0) {

@@ -52,7 +52,7 @@ class TGuessJewelRound extends CGameActiveRecord {
 
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryRow();
+                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
@@ -116,7 +116,7 @@ class TGuessJewelRound extends CGameActiveRecord {
         if ($comresult == false) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
-            $comresult = $command->queryRow();
+            $comresult = $command->queryOne();
             $filecache->set(__CLASS__ . 'lastresultround', $comresult, 1);
         }
         return $comresult;

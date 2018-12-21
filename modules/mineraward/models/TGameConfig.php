@@ -168,7 +168,7 @@ class TGameConfig extends ActiveRecord {
                 $configtable = self::tableName();
                 $sql         = "select chname,url,status,whitelist,wlist,blacklist,blist from {$configtable} WHERE trim(name)='{$gamename}'";
                 $command     = TGameConfig::getDb()->createCommand($sql);
-                $gameconfig  = $command->queryRow();
+                $gameconfig  = $command->queryOne();
                 if ($gameconfig && ($gameconfig['whitelist'] || $gameconfig['blacklist'])) {
                     preg_match_all('/[0-9]+/', $gameconfig['wlist'], $warr);
                     preg_match_all('/[0-9]+/', $gameconfig['blist'], $barr);

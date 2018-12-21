@@ -138,7 +138,7 @@ class TGameDots extends ActiveRecord {
             } else {
                 return false;
             }
-            $user = self::getDb()->createCommand($sql)->queryRow();
+            $user = self::getDb()->createCommand($sql)->queryOne();
             if ($user && $userid && isset($user['minerid']) || ($minerid && isset($user['userid']))) {
                 return true;
             }
