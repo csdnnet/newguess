@@ -18,7 +18,7 @@ class JewelController extends \yii\web\Controller {
     // 宝石猜猜秘银
     public function actionGemquiz() {
         $this->layout = false;
-        $this->render('gemquiz');
+        return $this->render('gemquiz');
     }
 
     private $devtype = 0;

@@ -22,6 +22,7 @@ $bundler->js[]  = 'js/common/bdhm.js';
         <meta name="keywords" content=""/>
         <title>宝石竞猜</title>
         <style></style>
+        <?php $this->head() ?>
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
