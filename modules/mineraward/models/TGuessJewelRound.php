@@ -25,31 +25,16 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_GAME_OVER            = 2;
     const MAXROUNDID                  = 84;
 
-    public function tableName($type = self::ANDRIOD_ID) {
-        return self::getTableName($type);
+    public function tableName() {
+        return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName($type = self::ANDRIOD_ID) {
+    public static function getTableName() {
 
-        $tableName = 't_game_guess_jewel_sliver_round';
-        switch (intval($type)) {
-            case self::ANDRIOD_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_round';
-                    break;
-                }
-            case self::IOS_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_ios_round';
-                    break;
-                }
-            case self::OTHER_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_round';
-                    break;
-                }
-        }
+        $tableName = 't_game_guess_jewel_round';
         if (self::$tablename != $tableName) {
-
             $db = self::getDb();
             try {
                 $db->createCommand("select * from {$tableName} limit 1")->queryOne();
