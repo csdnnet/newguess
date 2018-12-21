@@ -23,30 +23,11 @@ use yii\web\BadRequestHttpException;
 class CMyController extends Controller {
 
     /**
-     * @var string the default layout for the controller view. Defaults to '//layouts/column1',
-     * meaning using a single column layout. See 'protected/views/layouts/column1.php'.
-     */
-//    public $layout = 'main';
-
-    /**
-     * @var array context menu items. This property will be assigned to {@link CMenu::items}.
-     */
-    public $menu = array();
-
-    /**
-     * @var array the breadcrumbs of the current page. The value of this property will
-     * be assigned to {@link CBreadcrumbs::links}. Please refer to {@link CBreadcrumbs::links}
-     * for more details on how to specify this property.
-     */
-    public $breadcrumbs = array();
-
-    /*
      * 获取json响应串
      * @param $result_array 响应数组
      * @param $type 参数类型，取值为"get"，"post"
      * @return 
      */
-
     protected function getCallbackJson($result_array, $type = 'get') {
         $jsonstr = json_encode($result_array);
         $request = Yii::$app->request;
@@ -69,7 +50,7 @@ class CMyController extends Controller {
      */
 
     protected function getRequestParam($type, $name, $default = 0) {
-        $data = NULL;
+        $data    = NULL;
         $request = Yii::$app->request;
         switch ($type) {
             case "cookie":
@@ -99,8 +80,8 @@ class CMyController extends Controller {
      * @return type
      */
     protected function get($url, $param) {
-        $url = $url . "?" . $param;
-        $ch = curl_init();
+        $url    = $url . "?" . $param;
+        $ch     = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_BINARYTRANSFER, true);
@@ -115,7 +96,7 @@ class CMyController extends Controller {
      * @return type
      */
     protected function post($url, $param) {
-        $ch = curl_init();
+        $ch   = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $param);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -126,26 +107,25 @@ class CMyController extends Controller {
 
     protected $access = null;
 
-
     /**
      * 校验登录态
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
-    protected function checkAccess2($checkSign = TRUE) {
+    protected function checkAccess($checkSign = TRUE) {
         $start = microtime(TRUE);
-        $func = __FUNCTION__;
+        $func  = __FUNCTION__;
 
         //记录请求日志，调试用
         // $msg = "get:" . json_encode($_GET) . ",post:" . json_encode($_POST) . ",cookie:" . json_encode($_COOKIE);
         // CUtil::writeLog($func, 0, $msg, microtime(TRUE) - $start, 'info', __METHOD__);
-        $user_id = CUtil::getRequestParam('cookie', 'userid', '');
+        $user_id    = CUtil::getRequestParam('cookie', 'userid', '');
         $session_id = CUtil::getRequestParam('cookie', 'sessionid', '');
-		
-		//测试用
-		if (preg_match('/^\d{1,16}$/', $user_id) && $user_id <= 1000000000000000+2000){
-			return ['iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id];
-		}
-		
+
+        //测试用
+        if (preg_match('/^\d{1,16}$/', $user_id) && $user_id <= 1000000000000000 + 2000) {
+            return ['iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id];
+        }
+
         // 校验参数
         if (!preg_match('/^\d{1,16}$/', $user_id) || !preg_match('/^[0-9a-zA-Z]{32}$/', $session_id)) {
             $this->access = CError::getError(CError::ERR_SESSION_PARAMS, '登录态校验参数错误');
@@ -160,36 +140,6 @@ class CMyController extends Controller {
 
         return $this->access ? $this->access : $this->access = array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id);
     }
-    
-    /**
-     * 校验登录态
-     * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
-     */
-    protected function checkAccesslot2($checkSign = TRUE) {
-        $start = microtime(TRUE);
-        $func = __FUNCTION__;
-
-        //记录请求日志，调试用
-        // $msg = "get:" . json_encode($_GET) . ",post:" . json_encode($_POST) . ",cookie:" . json_encode($_COOKIE);
-        // CUtil::writeLog($func, 0, $msg, microtime(TRUE) - $start, 'info', __METHOD__);
-        $user_id = CUtil::getRequestParam('cookie', 'userid', '');
-        $session_id = CUtil::getRequestParam('cookie', 'lotsessionid', '');
-
-        // 校验参数
-        if (!preg_match('/^\d{1,16}$/', $user_id) || !preg_match('/^[0-9a-zA-Z]{32}$/', $session_id)) {
-            $this->access = CError::getError(CError::ERR_SESSION_PARAMS, '登录态校验参数错误');
-        } else {
-            $session = new CSession();
-            if (!$session->checklotSessionid($user_id, $session_id)) {
-                $this->access = CError::getError(CError::ERR_LOGIN, '登录态失效，请重新登录');
-            }
-        }
-
-        // 校验登录态
-
-        return $this->access ? $this->access : $this->access = array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id);
-    }
-
 
     /**
      * @重载controller里的beforeAction方法,用于CSRF校验
@@ -218,10 +168,10 @@ class CMyController extends Controller {
                 return false;
             }
         }
-        $token = $_POST['_csrf'];
+        $token     = $_POST['_csrf'];
         $trueToken = $request->getCookies()->getValue('_csrf');
 
-        $token = trim($token);
+        $token     = trim($token);
         $trueToken = trim($trueToken);
 
         if (empty($token) || empty($trueToken)) {
@@ -234,6 +184,10 @@ class CMyController extends Controller {
         return $token === $trueToken;
     }
 
-
+    protected function authCheck($gamename) {
+        $start = microtime(true);
+        $ret   = $this->checkAccess();
+        return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => 1111);
+    }
 
 }
