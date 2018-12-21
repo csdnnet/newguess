@@ -17,34 +17,19 @@ use yii\base\Exception;
  */
 class TGuessJewelRoundTotal extends CGameActiveRecord {
 
-    public function tableName($type = self::ANDRIOD_ID) {
-        return self::getTableName($type);
+    public function tableName() {
+        return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName($type = self::ANDRIOD_ID) {
-
-        $tableName = 't_game_guess_jewel_sliver_round_total';
-        switch (intval($type)) {
-            case self::ANDRIOD_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_round_total';
-                    break;
-                }
-            case self::IOS_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_ios_round_total';
-                    break;
-                }
-            case self::OTHER_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_round_total';
-                    break;
-                }
-        }
+    public static function getTableName() {
+        $tableName = 't_game_guess_jewel_round_total';
         if (self::$tablename != $tableName) {
 
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
+                $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(

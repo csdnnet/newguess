@@ -19,37 +19,22 @@ use yii\base\Exception;
  */
 class TGameJewelFollow extends CGameActiveRecord {
 
-    public function tableName($type = self::ANDRIOD_ID) {
-        return self::getTableName($type);
+    public function tableName() {
+        return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName($type = self::ANDRIOD_ID) {
+    public static function getTableName() {
 
-        $tableName = 't_game_guess_jewel_sliver_follow';
-        switch (intval($type)) {
-            case self::ANDRIOD_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_follow';
-                    break;
-                }
-            case self::IOS_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_ios_follow';
-                    break;
-                }
-            case self::OTHER_ID: {
-                    $tableName = 't_game_guess_jewel_sliver_follow';
-                    break;
-                }
-        }
+        $tableName = 't_game_guess_jewel_follow';
 
         $date         = date('_Ymd', time());
         $logTableName = $tableName . $date;
         if (self::$tablename != $logTableName) {
-
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$logTableName} limit 1")->queryOne();
+                $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
             } catch (Exception $e) {
                 $db->createCommand()->createTable($logTableName, array(
                     'id'      => 'pk',

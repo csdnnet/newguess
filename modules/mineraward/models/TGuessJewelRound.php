@@ -38,7 +38,7 @@ class TGuessJewelRound extends CGameActiveRecord {
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
-                $db->createCommand("select * from {$tableName} limit 1")->queryOne();
+                $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(

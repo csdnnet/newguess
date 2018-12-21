@@ -18,13 +18,6 @@ use yii\base\Exception;
  */
 class TGameDots extends ActiveRecord {
 
-    /**
-     * @return string the associated database table name
-     */
-    public function tableName() {
-        return self::tableName();
-    }
-
     public static function tableName() {
         return 't_game_dots';
     }
