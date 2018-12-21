@@ -208,7 +208,7 @@ class JewelController extends \app\components\CMyController {
         }
 
         if (!$turn || !$cache) {
-            $sql     = "select SUM(floor(box1) AS box1sum, SUM(floor(box2)  AS box2sum , SUM(floor(box3) AS box3sum, SUM(floor(box4) AS box4sum "
+            $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
                     . "from " . TGuessJewel::getTableName()
                     . " where roundid={$roundid} AND turnid={$turnid}";
             $command = TGuessJewel::getDb()->createCommand($sql);
