@@ -17,6 +17,8 @@ Thumbs.db
 # composer itself is not needed
 composer.phar
 
+runtime
+
 # Mac DS_Store Files
 .DS_Store
 
