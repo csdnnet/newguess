@@ -45,7 +45,7 @@ class JewelController extends Controller {
         $connection  = CGameActiveRecord::getDb();
         $transaction = $connection->beginTransaction();
         try {
-            $guessjewelconfig = TGameConfig::model()->findByPk(self::GAME_NAME);
+            $guessjewelconfig = TGameConfig::findOne(['name' => self::GAME_NAME]);
             $config           = $guessjewelconfig->config ? json_decode($guessjewelconfig->config, true) : false;
             if (!$config) {
                 throw new Exception("Game Gewel error, please set config data!");
