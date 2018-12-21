@@ -2,24 +2,28 @@
 
 namespace app\modules\mineraward\controllers;
 
+use Yii;
+use app\modules\mineraward\components\CGameActiveRecord;
+use app\modules\mineraward\models\TGameConfig;
+use app\modules\mineraward\models\TGuessJewelRound;
+use app\modules\mineraward\models\TGameGuessJewelTotal;
+use app\modules\mineraward\models\TGuessJewel;
+use app\modules\mineraward\models\TGuessJewelDot;
+use app\modules\mineraward\models\TGuessJewelRoundTotal;
+
 class JewelController extends Controller {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
 
     // 宝石猜猜秘银
-    public function actionGemQuizSlv() {
-        $type = intval($this->get_device_typeid() == GIOS_ID ? GIOS_ID : GANDROID_ID);
-        if ($type == GIOS_ID) {
-            $this->redirect("/?r=guessjewelsliverios/jewel/gemquizslv");
-        } else {
-            $this->loadCssFile('/css/kcv3/public');
-            $this->loadCssFile('/css/kcv3/gemquizslv');
-            $this->loadScriptFile('/js/common/zepto.min');
-            $this->loadScriptFile('/js/kcv3/gemquizslv');
-            $this->loadScriptFile('/js/common/bdhm');
-            $this->layout = false;
-            $this->render('gemquizslv');
-        }
+    public function actionGemquizSlv() {
+        $this->loadCssFile('/css/kcv3/public');
+        $this->loadCssFile('/css/kcv3/gemquizslv');
+        $this->loadScriptFile('/js/common/zepto.min');
+        $this->loadScriptFile('/js/kcv3/gemquizslv');
+        $this->loadScriptFile('/js/common/bdhm');
+        $this->layout = false;
+        $this->render('gemquizslv');
     }
 
     private $devtype = 0;
