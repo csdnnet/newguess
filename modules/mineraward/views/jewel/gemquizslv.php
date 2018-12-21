@@ -3,12 +3,6 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$this->loadCssFile('/css/kcv3/public');
-$this->loadCssFile('/css/kcv3/gemquizslv');
-$this->loadScriptFile('/js/common/zepto.min');
-$this->loadScriptFile('/js/kcv3/gemquizslv');
-$this->loadScriptFile('/js/common/bdhm');
-
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
