@@ -10,6 +10,7 @@ use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
+use app\components\CFrequency;
 
 class JewelController extends \app\components\CMyController {
 
@@ -277,7 +278,7 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] == 0 || $ret['r'] == -100) {
             $ret       = array();
             $userid    = $this->get_user_id();
-            $server    = new CFrequency();
+            $server    = new \app\components\CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_INFO_CALL, $userid);
             if (!$frequency) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
