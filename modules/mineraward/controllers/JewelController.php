@@ -17,11 +17,6 @@ class JewelController extends \yii\web\Controller {
 
     // 宝石猜猜秘银
     public function actionGemquizslv() {
-        $this->loadCssFile('/css/kcv3/public');
-        $this->loadCssFile('/css/kcv3/gemquizslv');
-        $this->loadScriptFile('/js/common/zepto.min');
-        $this->loadScriptFile('/js/kcv3/gemquizslv');
-        $this->loadScriptFile('/js/common/bdhm');
         $this->layout = false;
         $this->render('gemquizslv');
     }

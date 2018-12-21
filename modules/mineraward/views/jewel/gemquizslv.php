@@ -1,3 +1,22 @@
+<?php
+
+use app\assets\AppAssetN;
+use yii\helpers\Html;
+
+$this->loadCssFile('/css/kcv3/public');
+$this->loadCssFile('/css/kcv3/gemquizslv');
+$this->loadScriptFile('/js/common/zepto.min');
+$this->loadScriptFile('/js/kcv3/gemquizslv');
+$this->loadScriptFile('/js/common/bdhm');
+
+$bundler        = AppAssetN::register($this);
+$bundler->css[] = 'css/kcv3/public.css';
+$bundler->css[] = 'css/kcv3/gemquizslv.css';
+$bundler->js[]  = 'js/common/zepto.min.js';
+$bundler->js[]  = 'js/kcv3/gemquizslv.js';
+$bundler->js[]  = 'js/common/bdhm.js';
+?>
+<?php $this->beginPage() ?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -11,7 +30,6 @@
         <style></style>
     </head>
     <body>
-
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" id='quiz-GG'>
             <dl class="calc calc-pre wbox" id="roc">
@@ -541,5 +559,7 @@
             <iframe class="pay-iframe" frameborder="0"></iframe>   
         </div>
 
+        <?php $this->endBody() ?>
     </body>
 </html>
+<?php $this->endPage() ?> 
