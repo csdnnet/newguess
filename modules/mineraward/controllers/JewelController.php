@@ -1,5 +1,7 @@
 <?php
 
+namespace app\modules\mineraward\controllers;
+
 class JewelController extends Controller {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;

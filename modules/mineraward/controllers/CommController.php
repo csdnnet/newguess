@@ -6,10 +6,10 @@
  * Time: 11:57
  */
 
-namespace app\modules\guesspets\controllers;
+namespace app\modules\mineraward\controllers;
 
 use app\models\CUtil;
-use app\modules\guesspets\models\LoginModel;
+use app\modules\mineraward\models\LoginModel;
 use Yii;
 use yii\web\Controller;
 

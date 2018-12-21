@@ -55,12 +55,10 @@ $config = [
         ],
         'db_act'       => require(__DIR__ . '/db_game.php'),
         'db_game'      => require(__DIR__ . '/db_guess_game.php'),
-        'db_paopao'    => require(__DIR__ . '/db_paopao.php'),
         'db_statis'    => require(__DIR__ . '/db_statis.php'),
         'db_log'       => require(__DIR__ . '/db_log.php'),
         'db_user'      => require(__DIR__ . '/db_user.php'),
         'db_logcenter' => require(__DIR__ . '/db_logcenter.php'),
-        'db_lottery'   => require(__DIR__ . '/db_lottery.php'),
         'redis'        => require(__DIR__ . '/redis.php'),
         'redis_1'      => require(__DIR__ . '/redis_1.php'),
         'urlManager'   => [

@@ -7,7 +7,7 @@
  * Time: 11:03
  */
 
-namespace app\modules\guesspets\controllers;
+namespace app\modules\mineraward\controllers;
 
 use Yii;
 use app\modules\guesspets\controllers\CommController;
