@@ -4,6 +4,7 @@ namespace app\modules\mineraward\models;
 
 use Yii;
 use yii\db\ActiveRecord;
+use yii\base\Exception;
 
 /**
  * This is the model class for table "t_game_dots".

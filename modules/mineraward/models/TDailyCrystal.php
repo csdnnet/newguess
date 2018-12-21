@@ -16,16 +16,13 @@ namespace app\modules\mineraward\models;
  * @property integer $ctime
  * @property integer $update
  */
+use yii\base\Exception;
+
 class TDailyCrystal extends \yii\db\ActiveRecord {
 
     /**
      * @return string the associated database table name
      */
-    public function tableName() {
-        return self::tableName();
-        //return 't_user';
-    }
-
     public static function tableName() {
         return 't_daily_cryst';
     }

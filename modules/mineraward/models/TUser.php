@@ -2,6 +2,8 @@
 
 namespace app\modules\mineraward\models;
 
+use Yii;
+
 /**
  * This is the model class for table "t_user".
  *
@@ -16,13 +18,6 @@ namespace app\modules\mineraward\models;
  * @property string $weixin
  */
 class TUser extends \yii\db\ActiveRecord {
-
-    /**
-     * @return string the associated database table name
-     */
-    public function tableName() {
-        return self::tableName();
-    }
 
     public static function tableName() {
         return 't_user';

@@ -4,6 +4,7 @@ namespace app\modules\mineraward\models;
 
 use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
+use yii\base\Exception;
 
 /**
  * This is the model class for table "t_game_guess_jewel_total".

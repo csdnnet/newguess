@@ -16,7 +16,7 @@
  */
 
 namespace app\modules\mineraward\models;
-
+use yii\base\Exception;
 class CollectRecord extends \yii\db\ActiveRecord {
 
     const ERROR                  = 0;

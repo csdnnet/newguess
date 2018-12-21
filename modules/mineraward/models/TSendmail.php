@@ -1,5 +1,9 @@
 <?php
 
+namespace app\modules\mineraward\models;
+
+use Yii;
+
 /**
  * This is the model class for table "t_user".
  *
@@ -24,20 +28,20 @@ class TSendmail extends CGameActiveRecord {
 
     public static function getTableName($type = self::ANDRIOD_ID) {
         $tableName = 't_sendmailboxer';
-        $db = self::getDb();
+        $db        = self::getDb();
         try {
             $db->createCommand("select * from {$tableName} limit 1")->queryOne();
         } catch (Exception $e) {
             $command = $db->createCommand();
             $command->createTable($tableName, array(
-                'id' => "pk",
-                'status' => "int(5) unsigned DEFAULT '0'",
-                'ctime' => "int(11) unsigned DEFAULT '0' COMMENT 'create time'",
-                'content' => "text COLLATE utf8_bin",
-                'title' => "text COLLATE utf8_bin",
-                'mailto' => "text COLLATE utf8_bin",
+                'id'       => "pk",
+                'status'   => "int(5) unsigned DEFAULT '0'",
+                'ctime'    => "int(11) unsigned DEFAULT '0' COMMENT 'create time'",
+                'content'  => "text COLLATE utf8_bin",
+                'title'    => "text COLLATE utf8_bin",
+                'mailto'   => "text COLLATE utf8_bin",
                 'mailfrom' => "text COLLATE utf8_bin",
-                'exttext' => "text COLLATE utf8_bin",
+                'exttext'  => "text COLLATE utf8_bin",
             ));
         }
         return $tableName;
@@ -83,8 +87,8 @@ class TSendmail extends CGameActiveRecord {
                 }
             }
             $mailto = json_encode($array_mail);
-            $time = time();
-            $sql = "insert into " . self::getTableName() . "(status,content,mailto,title,ctime)value(0,'{$msg}','{$mailto}','{$title}',{$time})";
+            $time   = time();
+            $sql    = "insert into " . self::getTableName() . "(status,content,mailto,title,ctime)value(0,'{$msg}','{$mailto}','{$title}',{$time})";
             self::getDb()->createCommand($sql)->execute();
             unset($addr_array);
         } catch (Exception $exc) {

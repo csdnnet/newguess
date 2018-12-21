@@ -16,7 +16,7 @@
  */
 
 namespace app\modules\mineraward\models;
-
+use yii\base\Exception;
 class ActionRecord {
 
     public static $ACCOUNTDESID = array(
