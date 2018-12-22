@@ -61,7 +61,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
     /**
      * @return string the associated database table name
      */
-    public function tableName() {
+    public static function tableName() {
         //$tablename = $this->getTableName();
         return self::getTableName();
     }
