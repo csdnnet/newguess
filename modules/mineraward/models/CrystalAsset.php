@@ -288,9 +288,6 @@ class CrystalAsset extends CollectRecord {
     protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            $addr_array[] = array('mail' => 'yanjun@xunlei.com', 'name' => 'Steven');
-            $addr_array[] = array('mail' => 'gaoyi@xunlei.com', 'name' => '高义');
-            $addr_array[] = array('mail' => 'lujing@xunlei.com', 'name' => '鲁静');
             $addr_array[] = array('mail' => '546427000@qq.com', 'name' => 'Steven');
             TSendmail::sendWarning($addr_array, $msg, $title);
         } catch (Exception $exc) {

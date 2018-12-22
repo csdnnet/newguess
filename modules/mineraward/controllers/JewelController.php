@@ -11,10 +11,25 @@ use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\components\CFrequency;
+use app\modules\mineraward\models\CrystalAsset;
 
 class JewelController extends \app\components\CMyController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
+
+    public function afterAction($action, $result) {
+        if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
+            $r         = [];
+            $r['r']    = $result['r'];
+            $r['rd']   = $result['rd'];
+            unset($result['r']);
+            unset($result['rd']);
+            $r['data'] = $result;
+        } else {
+            $r = $result;
+        }
+        return parent::afterAction($action, $r);
+    }
 
     // 宝石猜猜秘银
     public function actionGemquiz() {
@@ -196,7 +211,7 @@ class JewelController extends \app\components\CMyController {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
         }
         //处理签到任务,2016-06-02 hudengqi添加
-        echo json_encode($ret);
+        return $ret;
     }
 
     private function getTurn($roundid, $turnid, $cache = true) {
@@ -282,8 +297,7 @@ class JewelController extends \app\components\CMyController {
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid);
             if (!$frequency) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                echo json_encode($ret);
-                Yii::$app->end();
+                return $ret;
 //throw new CHttpException(403);
             }
 
@@ -421,7 +435,6 @@ class JewelController extends \app\components\CMyController {
                             $command->execute();
                         }
 
-
                         if ($guessjewelconfig && !$guessjewelconfig['status'] && $status == TGuessJewelRound::STATUS_GAME_OVER) {
                             $ret['status'] = -2;
                         } else {
@@ -448,7 +461,7 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
         }
-        return json_encode($ret);
+        return $ret;
     }
 
     private function getToplist($userid, $roundid, $turnid, $status, $lastround, $num = 2) {
@@ -558,8 +571,7 @@ class JewelController extends \app\components\CMyController {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                echo json_encode($ret);
-                Yii::$app->end();
+                return $ret;
 //throw new CHttpException(403);
             }
             try {
@@ -573,7 +585,7 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
         }
-        echo json_encode($ret);
+        return $ret;
     }
 
     /**
@@ -596,8 +608,7 @@ class JewelController extends \app\components\CMyController {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                echo json_encode($ret);
-                Yii::$app->end();
+                return $ret;
             }
             try {
                 $filecache  = Yii::$app->filecache;
@@ -634,7 +645,7 @@ class JewelController extends \app\components\CMyController {
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        echo json_encode($ret);
+        return $ret;
     }
 
     public function actionAwardlist() {
@@ -645,8 +656,7 @@ class JewelController extends \app\components\CMyController {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                echo json_encode($ret);
-                Yii::$app->end();
+                return $ret;
             }
             try {
                 $filecache  = Yii::$app->filecache;
@@ -737,7 +747,7 @@ class JewelController extends \app\components\CMyController {
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        echo json_encode($ret);
+        return $ret;
     }
 
     public function actionAward() {
@@ -748,8 +758,7 @@ class JewelController extends \app\components\CMyController {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                echo json_encode($ret);
-                Yii::$app->end();
+                return $ret;
             }
             try {
                 $last       = intval($this->getRequestParam('get', 'last', 0));
@@ -839,7 +848,7 @@ class JewelController extends \app\components\CMyController {
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        echo json_encode($ret);
+        return $ret;
     }
 
 }
