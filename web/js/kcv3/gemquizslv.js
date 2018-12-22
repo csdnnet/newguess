@@ -438,13 +438,13 @@ var gemTap = function (_typeid) {
             _taskid: _taskid,
             _taskr: _taskr
         },
-        success: function (data) {
-            var _crystal;
+        success: function (ret) {
+            var _crystal, data = ret.data;
             _turn = data.turn;
             _crystal = data.crystal;
             _myturn = data.myturn;
             quizPop.hide();
-            switch (data.r) {
+            switch (ret.r) {
                 case 0:
                     Ani.gemTap(parseInt(_cid));
                     render.gemConut({
@@ -519,8 +519,9 @@ function getRank(type, isFir) {
         type: 'get',
         dataType: 'json',
         data: {},
-        success: function (data) {
-            switch (data.r) {
+        success: function (ret) {
+            var data = ret.data;
+            switch (ret.r) {
                 case 0:
                     render.renderRank(data.top, data.my, data.left, data.myid, isFir);
                     if (last) {
@@ -564,10 +565,11 @@ function getRankType(type) {
         type: 'get',
         dataType: 'json',
         data: {},
-        success: function (data) {
+        success: function (ret) {
+            var data = ret.data;
             var left = data.left;
             rankType = data.r;
-            if (data.r !== 0) {
+            if (ret.r !== 0) {
                 if (!$("#rank").is(":hidden")) {
                     getRank(1, type);
                 }
@@ -597,9 +599,9 @@ var getPep = function () {
         type: "get",
         dataType: "json",
         data: {},
-        success: function (data) {
-            var _crystal;
-            switch (data.r) {
+        success: function (ret) {
+            var _crystal, data = ret.data;
+            switch (ret.r) {
                 case 0:
                     _crystal = data.crystal;
                     gemRem.text(_crystal);
@@ -622,8 +624,9 @@ var getGemCount = function () {
             type: "get",
             dataType: "json",
             data: {},
-            success: function (data) {
-                switch (data.r) {
+            success: function (ret) {
+                var data = ret.data;
+                switch (ret.r) {
                     case 0:
                         sumGem = data.turn;
                         render.gemAllConut({
@@ -653,10 +656,10 @@ var getGemCount = function () {
  roundid: roundId,
  turnid: turnId
  },
- success: function(data) {
- var _crystal;
+ success: function(ret) {
+ var _crystal,data = ret.data;
  _crystal = data.crystal;
- switch (data.r) {
+ switch (ret.r) {
  case 0:
  sumGem = data.turn;
  render.gemAllConut({
@@ -850,11 +853,11 @@ var dataRender = function () {
         type: "get",
         dataType: "json",
         data: {},
-        success: function (data) {
-            switch (data.r) {
+        success: function (ret) {
+            switch (ret.r) {
                 case 0:
                     var _topData, _roundLen, _godNum, _useridLen, _rid, _tid, _round, _dLeft, _myturn,
-                            _useridList = "";
+                            _useridList = "", data = ret.data;
                     sta = parseInt(data.status);
                     _rid = parseInt(data.roundid);
                     _tid = parseInt(data.turnid);
