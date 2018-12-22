@@ -23,32 +23,11 @@ use yii\web\BadRequestHttpException;
 class CMyController extends Controller {
 
     /**
-     * 获取json响应串
-     * @param $result_array 响应数组
-     * @param $type 参数类型，取值为"get"，"post"
-     * @return 
-     */
-    protected function getCallbackJson($result_array, $type = 'get') {
-        $jsonstr = json_encode($result_array);
-        $request = Yii::$app->request;
-        $prejson = $request->getParam('jsoncallback', 0);
-        if (!!$prejson) {
-            if ($type == 'post') {
-                return '<script>window.parent.' . $prejson . "(" . $jsonstr . ")" . '</script>';
-            } else {
-                return $prejson . "(" . $jsonstr . ")";
-            }
-        }
-        return $jsonstr;
-    }
-
-    /*
      * 获取请求的参数
      * @param $type 参数类型，取值为"cookie"，"get"，"post"
      * @param $name 参数名字
      * @return 返回参数值，如果没有该参数，返回null
      */
-
     protected function getRequestParam($type, $name, $default = 0) {
         $data    = NULL;
         $request = Yii::$app->request;
@@ -61,14 +40,16 @@ class CMyController extends Controller {
                 }
                 break;
             case "get":
-                $data = $request->getQuery($name, $default);
+                $data = $request->get($name, $default);
                 break;
             case "post":
-                $data = $request->getPost($name, $default);
+                $data = $request->post($name, $default);
                 break;
-            default:
-                $data = $request->getParam($name, $default);
-                break;
+            default: //先获取post参数，如果为空，再获取get参数。
+                $data = $request->post($name);
+                if (!($data)) {
+                    $data = $request->get($name, $default);
+                }
         }
         return $data;
     }
