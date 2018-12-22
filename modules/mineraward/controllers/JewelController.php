@@ -25,6 +25,7 @@ class JewelController extends \app\components\CMyController {
             unset($result['r']);
             unset($result['rd']);
             $r['data'] = $result;
+            $r         = json_encode($r);
         } else {
             $r = $result;
         }
