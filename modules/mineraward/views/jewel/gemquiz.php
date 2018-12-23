@@ -8,7 +8,7 @@ $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
 $bundler->js[]  = 'js/common/zepto.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
-$bundler->js[]  = 'js/common/bdhm.js';
+// $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

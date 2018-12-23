@@ -1131,12 +1131,12 @@ var Pay = {
             typeof p.closeFn !== 'undefined' && Pay.__closeFn(p.closeFn);
     },
     // 打开充值弹窗
-    __popPay: function () {
-        var pop_pay = $('#pop_iframe_pay');
-        pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
-        pop_pay.show();
-        return false;
-    },
+    // __popPay: function () {
+    //     var pop_pay = $('#pop_iframe_pay');
+    //     pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
+    //     pop_pay.show();
+    //     return false;
+    // },
     // 页面支付成功回调函数
     __doSuccesCallFn: function (fn) {
         window.PaySuccessCallFn = function (p) {
@@ -1205,7 +1205,6 @@ if (isNewV) {
     }
 
     $('body').append('<iframe src="crystalcmd://settitle/?title=宝石猜猜" style="display:none;"/>');
-    document.domain !== '10.10.30.107' && (document.domain = "xunlei.com");
 })();
 
 window.common = {
