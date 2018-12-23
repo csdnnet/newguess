@@ -9,6 +9,9 @@
 
 namespace app\modules\mineraward\models;
 
+use app\models\CUtil;
+use app\modules\mineraward\models\CollectRecord;
+
 class CrystalAsset extends CollectRecord {
 
     /**
@@ -25,22 +28,14 @@ class CrystalAsset extends CollectRecord {
     /**
      * type of the action (games)
      */
-    const OSS_CRYSTAL_GAME_JEWEL_GUESS    = 1;
-    const OSS_SILVER_GAME_JEWEL_GUESS     = 2;
-    const OSS_SILVER_GAME_JEWEL_GUESS_PER = 3;
-    const OSS_SILVER_GAME_JEWEL_GUESS_PC  = 4;
-    const OSS_SILVER_GAME_GUESS           = 10;
+    const OSS_CRYSTAL_GAME_JEWEL_GUESS = 1;
 
     /**
      *
      * the action id
      */
     protected static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS    => '1',
-        self::OSS_SILVER_GAME_JEWEL_GUESS     => '2',
-        self::OSS_SILVER_GAME_JEWEL_GUESS_PER => '9',
-        self::OSS_SILVER_GAME_JEWEL_GUESS_PC  => '1',
-        self::OSS_SILVER_GAME_GUESS           => '3',
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => '1',
     );
 
     /**
@@ -48,20 +43,13 @@ class CrystalAsset extends CollectRecord {
      * the private key
      */
     protected static $OSS_CRYSTAL_PRIVATE_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS    => '59a1f9d544b740335f860b716e9f3d36',
-        self::OSS_SILVER_GAME_JEWEL_GUESS     => '83b8a302454ffdb191f7c146b6c13993',
-        self::OSS_SILVER_GAME_JEWEL_GUESS_PER => 'e0048964d9e21c8723c4e26797c303b4',
-        self::OSS_SILVER_GAME_JEWEL_GUESS_PC  => '20d5655f74a0f7712319b1da24841762',
-        self::OSS_SILVER_GAME_GUESS           => '1d6b3603a00628d0c7e35a5cebdb03b5'
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => '59a1f9d544b740335f860b716e9f3d36',
     );
 
     /**
      * pay type
      */
-    const OSS_CRYSTAL_PAY_CRYSTAL        = 1; //pay crystal
-    const OSS_CRYSTAL_PAY_DIAMOND        = 2; // pay diamond
-    const OSS_CRYSTAL_PAY_SILVER         = 3; // pay silver
-    const OSS_CRYSTAL_PAY_VIRTUAL_SILVER = 4; // pay virtual silver
+    const OSS_CRYSTAL_PAY_CRYSTAL = 1; //pay crystal
 
     /**
      *
@@ -70,8 +58,6 @@ class CrystalAsset extends CollectRecord {
 
     protected static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
         self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/add',
-        self::OSS_CRYSTAL_PAY_DIAMOND => 'crystal/addDiamond',
-        self::OSS_CRYSTAL_PAY_SILVER  => 'crystal/addSilver',
     );
 
     /**
@@ -80,8 +66,6 @@ class CrystalAsset extends CollectRecord {
      */
     protected static $OSS_CRYSTAL_QUERY_ACTION = array(
         self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/query',
-        self::OSS_CRYSTAL_PAY_DIAMOND => 'crystal/queryDiamond',
-        self::OSS_CRYSTAL_PAY_SILVER  => 'crystal/querySilver',
     );
 
     /**
@@ -273,14 +257,6 @@ class CrystalAsset extends CollectRecord {
                     CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', 'asset');
                     $this->sendWarning(date('Y-m-d H:i:s') . " " . $exc->getMessage(), "出入账异常");
                 }
-                break;
-            case self::OSS_CRYSTAL_PAY_SILVER:
-                if (!$withdraw) {
-                    CSilverUser::getInstance()->updateDailySilverIncome2($userid, abs($amount), $origin);
-                }
-                break;
-            case self::OSS_CRYSTAL_PAY_DIAMOND:
-            case self::OSS_CRYSTAL_PAY_VIRTUAL_SILVER:
                 break;
         }
     }

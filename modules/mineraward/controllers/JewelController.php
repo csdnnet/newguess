@@ -297,9 +297,8 @@ class JewelController extends \app\components\CMyController {
             $server    = new \app\components\CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid);
             if (!$frequency) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = ['r' => 403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
-//throw new CHttpException(403);
             }
 
             try {

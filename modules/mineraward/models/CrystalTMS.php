@@ -18,10 +18,7 @@ class CrystalTMS {
     const TMS_REPORT_URL              = 'http://act-red.xunlei.com/index.php?r=taskPlatform/report';
 
     public $TMS_KEY = array(
-        self::TMS_GAME_ID_JEWEL_GUESS     => '981b7e45e762f6be5c9525e5ad1df4f8',
-        self::TMS_GAME_ID_JEWEL_GUESS_PER => '256b11049b23426d97b0fd489cc14eaa',
-        self::TMS_GAME_ID_GUESS_SILVER    => '7bb6057dad2e695b547c5ff06240462b',
-        self::TMS_GAME_ID_JEWEL_GUESS_PC  => '',
+        self::TMS_GAME_ID_JEWEL_GUESS => '981b7e45e762f6be5c9525e5ad1df4f8',
     );
     private $game_id;
     private $game_key;

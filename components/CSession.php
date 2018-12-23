@@ -114,7 +114,7 @@ class CSession {
             $ret           = $redis->set($sessionid_key, $session_id, "EX", self::SESSION_EXPIRE);
             if ($ret) {
                 //设置cookie sessionid
-                $expire  = time() + self::SESSION_EXPIRE;
+                $expire = time() + self::SESSION_EXPIRE;
                 Yii::$app->response->cookies->add(new Cookie([
                     'name'     => self::COOKIE_SESSIONID_KEY,
                     'value'    => $session_id,
