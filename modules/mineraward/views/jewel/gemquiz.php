@@ -29,13 +29,13 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
         <div class="quiz" id='quiz-GG'>
             <!-- 滚动消息 -->
             <header class="header-msg">
-                <img src="./img/icon_notice.png" />
+                <img src="/img/kcv3/gemquiz/icon_notice.png" />
                 <p>恭喜XXX获得了大奖66666666</p>
             </header>
             <div class="header-per">
-                <img class="header-center" src="./img/own.png" />
+                <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 <p> 奖池金额已达 <span class="header-pool-num">100000</span> GXS</p>
-                <img class="header-share" src="./img/share.png">
+                <img class="header-share" src="/img/kcv3/gemquiz/share.png">
             </div>
             <!-- <a class="prize"> -->
            <!--      <i class="i-prize-cup">????</i>
