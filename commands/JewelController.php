@@ -24,7 +24,7 @@ class JewelController extends Controller {
     const GAME_NAME = 'guessjewel';
 
     public function actionRun() {
-        $console = system('ps -ef|grep php|grep -w jewel|wc -l');
+        $console = system('ps -ef|grep php|grep -w jewel/run|wc -l');
         $count   = intval($console);
         if ($count > 2) {
             //当只有一个任务执行时，$count = 3,
