@@ -27,63 +27,46 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" id='quiz-GG'>
-            <dl class="calc calc-pre wbox" id="roc">
-                <dt>上轮统计：</dt>
-                <dd class="calcbox lastred">
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox lastgreen">
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox lastblue">
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox lastpurple">
-                    <span>0</span>
-                </dd>
-            </dl>
-            <dl class="calc calc-now wbox" id="toc">
-                <dt>本轮统计：</dt>
-                <dd class="calcbox thisred">
-                    <i class="i-jewel i-jewel-red"></i>
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox thisgreen">
-                    <i class="i-jewel i-jewel-green"></i>
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox thisblue">
-                    <i class="i-jewel i-jewel-blue"></i>
-                    <span>0</span>
-                </dd>
-                <dd class="calcbox thispurple">
-                    <i class="i-jewel i-jewel-purple"></i>
-                    <span>0</span>
-                </dd>
-            </dl>
-            <a class="prize"><!--灰掉加 prize-none-->
-                <i class="i-prize-cup"></i>
-                <span class="i-prize-num" style="display:none;"></span>
-                <em class="i-prize-ing" style="display:none;"></em>
-            </a>
+            <!-- 滚动消息 -->
+            <header class="header-msg">
+                <img src="./img/icon_notice.png" />
+                <p>恭喜XXX获得了大奖66666666</p>
+            </header>
+            <div class="header-per">
+                <img class="header-center" src="./img/own.png" />
+                <p> 奖池金额已达 <span class="header-pool-num">100000</span> GXS</p>
+                <img class="header-share" src="./img/share.png">
+            </div>
+            <!-- <a class="prize"> -->
+           <!--      <i class="i-prize-cup">????</i>
+                <span class="i-prize-num" style="display:;"> 88888</span>
+                <em class="i-prize-ing" style="display:;">aaa</em>
+            </a> -->
             <div class="gamebox">
+                <!-- 开矿倒数时间 -->
                 <div class="cutstone">
-                    <div class="ani_stone_wp"><!--添加类名ani_stone_wp ani展示动画-->
-                        <div class="ani_stone_box">
+                    <!-- <div class="ani_stone_wp">添加类名ani_stone_wp ani展示动画 -->
+                        <!-- <div class="ani_stone_box">
                             <div class="ani_stone3"></div>
                             <div class="ani_stone2"></div>
                             <div class="ani_stone1"></div>
-                        </div>
+                        </div> -->
                         <!--.ani_light_center:竖切；.ani_light_right:右切；.ani_light_left:左切；-->
-                        <div class="ani_light"></div>
-                    </div>
-                    <i class="i-jewel gem"></i>
+                        <!-- <div class="ani_light"></div> -->
+                    <!-- </div> -->
+                    <!-- <i class="i-jewel gem"></i> -->
 
-                    <p class="countDown"><em></em>秒后切开</p>
+                    <p class="countDown">距下一颗矿石开采还剩 <span>30</span> 秒</p>
+                    <!-- <p class="waitCut" style="display: ;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p> -->
 
-                    <p class="waitCut" style="display: none;">等待切割中<span>.</span><span>.</span><span>.</span></p>
                 </div>
-                <ul class="gamelist">
+                <div>
+                    <i class="i-kuanggong">
+                        
+                    </i>
+                </div>
+
+             <!--    <ul class="gamelist">
                 </ul>
                 <div class="jewelsum">
                     <ul class="wbox" id="alc">
@@ -92,10 +75,42 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span>0</span></li>
                         <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span>0</span></li>
                     </ul>
-                </div>
+                </div> -->
             </div>
+
+            <!-- 分界线 -->
+            <div class="icon-box">
+                <ul>
+                    <li><i class="i-jewel i-jewel-red"></i></li>
+                    <li><i class="i-jewel i-jewel-red"></i></li>
+                    <li><i class="i-jewel i-jewel-red"></i></li>
+                    <li><i class="i-jewel i-jewel-red"></i></li>
+                    <li><i class="i-jewel i-jewel-red"></i></li>
+                    <li><i class="i-jewel i-jewel-green"></i></li>
+                    <li><i class="i-jewel i-jewel-green"></i></li>
+                    <li><i class="i-jewel i-jewel-green"></i></li>
+                    <li><i class="i-jewel i-jewel-green"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-purple"></i></li>
+                    <li><i class="i-jewel i-jewel-purple"></i></li>
+                    <li><i class="i-jewel i-jewel-purple"></i></li>
+                    <li><i class="i-jewel i-jewel-purple"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                </ul>
+            </div>
+
+            <!-- 图标猜测区 -->
             <div class="handler">
-                <div class="handler-notice">
+                <!-- <div class="handler-notice">
                     <div class="stagebox">
                         <div class="stage">
                             <p class="stageInfo">普通模式，单次花费5000秘银</p>
@@ -109,50 +124,111 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         <em class="" id='supbet' >超 级</em>
                         <em class="on" id='norbet'>普 通</em>
                     </div>
-                </div>
+                </div> -->
                 <ul class="handler-list wbox" id="cot">
                     <li class="redgem">
-                        <div class="bet-num"></div>
+                        <p>猜中赚<span id="mul2">2倍</span></p>
+                        <!-- icon -->
                         <a class="jewelbg" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
+                        <div class="bet-num">铜矿</div>
 
-                        <p>猜中赚<em id="mul2">2倍</em></p>
-
-                        <div class="addnumbox rednumbox" style="display:none;"><i class="i-jewel i-jewel-red"></i></div>
+                        <div class="addnumbox rednumbox" style="display:;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
                     <li class="greengem">
-                        <div class="bet-num"></div>
+                        <p>猜中赚<span id="mul3">3倍</span></p>
                         <a class="jewelbg" data-typeId="2"><i class="i-jewel i-jewel-green"></i></a>
+                        <div class="bet-num">银矿</div>
 
-                        <p>猜中赚<em id="mul3">3倍</em></p>
-
-                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                        <div class="addnumbox greennumbox" style="display: ;"><i class="i-jewel i-jewel-green"></i>
                         </div>
                     </li>
                     <li class="bluegem">
-                        <div class="bet-num"></div>
+                        <p>猜中赚<span id="mul4">6倍</span></p>
                         <a class="jewelbg" data-typeId="3"><i class="i-jewel i-jewel-blue"></i></a>
-
-                        <p>猜中赚<em id="mul4">6倍</em></p>
+                        <div class="bet-num">金矿</div>
 
                         <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                     </li>
                     <li class="purplegem">
-                        <div class="bet-num"></div>
+                        <p>猜中赚<span id="mul30">50倍</span></p>
                         <a class="jewelbg" data-typeId="4"><i class="i-jewel i-jewel-purple"></i></a>
-
-                        <p>猜中赚<em id="mul30">50倍</em></p>
+                        <div class="bet-num">钻石</div>
 
                         <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
                         </div>
                     </li>
                 </ul>
-                <div class="quizbtn">
+              <!--   <div class="quizbtn">
                     <span class="quiz-sumbox">秘银余额：<em>-</em></span>
                     <a class="rulelink">规则<i class="i-question"></i></a>
                     <a class="btn-quiz-recharge" data-type="0">充值秘银 &gt;</a>
-                    <!-- <a class="btn btn-3 reBtn">重 置</a> -->
-                </div>
+                    <a class="btn btn-3 reBtn">重 置</a>
+                </div> -->
             </div>
+
+            <!-- 按钮 -->
+            <div class="bet-btn-box">
+                <div class="btn-box btn-box-top">
+                    <button class="btn-harf"> 1/2 </button>
+                    <div class="btn-num-wrap">10000 GXS</div>
+                    <button class="btn-double"> 2倍 </button>
+                    <button class="btn-max"> MAX </button>
+                </div>
+                <div class="btn-box btn-box-bot">
+                    <button class="btn-reset"> 重置 </button>
+                    <button class="btn-pay"> 投入 </button>
+                </div>
+                <!-- <button></button> -->
+            </div>
+
+            <div class="account-box">
+                <p class="account-num"><span>账户余额：</span> <span>10000GXS</span></p>
+                <button class="account-pay">充值</button>
+                <p class="account-rule-box">
+                    <i class="rule-icon"></i>
+                    规则
+                </p>
+
+            </div>
+
+            <!-- 统计 -->
+            <div class="cale-box">
+                <dl class="calc calc-pre wbox" id="roc">
+                    <dt>昨日：</dt>
+                    <dd class="calcbox lastred">
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox lastgreen">
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox lastblue">
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox lastpurple">
+                        <span>0</span>
+                    </dd>
+                </dl>
+                <dl class="calc calc-now wbox" id="toc">
+                    <dt>今日：</dt>
+                    <dd class="calcbox thisred">
+                        <i class="i-jewel i-jewel-red"></i>
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox thisgreen">
+                        <i class="i-jewel i-jewel-green"></i>
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox thisblue">
+                        <i class="i-jewel i-jewel-blue"></i>
+                        <span>0</span>
+                    </dd>
+                    <dd class="calcbox thispurple">
+                        <i class="i-jewel i-jewel-purple"></i>
+                        <span>0</span>
+                    </dd>
+                </dl>
+            </div>
+            <!-- main end -->
         </div>
 
         <!--文字浮层-->

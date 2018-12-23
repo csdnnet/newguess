@@ -1,18 +1,15 @@
 html,body{ height:100%;}
-.quiz{ padding-bottom:10px; width:540px; height:100%; background-color:#89725a; overflow-y:auto;display: none;}
-.i-jewel{ display:inline-block; vertical-align:middle; width:100px; height:100px; background-repeat:no-repeat; background-position:center center; background-size:100%; -webkit-transform: translateZ(0);}
-.gem{ position: absolute; }
-.i-jewel-red{ background-image:url(/img/kcv3/gemquiz/stone_red.png?v=8);}
-.i-jewel-green{ background-image:url(/img/kcv3/gemquiz/stone_green.png?v=8);}
-.i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/stone_blue.png?v=8);}
-.i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/stone_purple.png?v=8);}
-.jewelbg{ display:inline-block; vertical-align:middle; width:100px; height:100px; background:url(/img/kcv3/gemquiz/spr_quiz.png?v=8) no-repeat; background-size:100px auto; overflow:hidden;}
-.jewelbg:active{ background-position:0 -100px;}
-.handler-decalist .jewelbg{ background-position:0 -300px;}/*20160309*/
-.handler-decalist .jewelbg:active{ background-position:0 -400px;}/*20160309*/
-.jewelbg-disable,.jewelbg-disable:active,.handler-decalist .jewelbg-disable,.handler-decalist .jewelbg-disable:active{ background-position:0 -200px;}/*20160309*/
-.handler-list .jewelbg:active .i-jewel{ margin-top:27px;}
-.handler-list .jewelbg-disable:active .i-jewel{ margin-top:25px;}
+.quiz{ padding-bottom:10px; width:750px; height:100%; background-image: url(/img/kcv3/gemquiz/bg.png); overflow-y:auto; display: block; background-size:100%;}
+
+.header-msg{display: block; margin: 14px 28px 9px; height: 62px; width: calc(100% - 56px); background-color: #2e332e; border-radius: 10px; position: relative;}
+.header-msg img{display: block; position: absolute; float: left; left: 15px; top: 10px; width: 45px; height: 42px; }
+.header-msg p{ display: block; position: absolute; float: left; width: 574px; height: 42px; left: 80px; top: 10px; font-size: 29px; color: #fff; text-align: center;}
+.header-per{ padding: 15px 21px; width:calc(100% - 42px); height: 75px; position: absolute; top: 76px; }
+.header-center{ float: left; width: 52px; height: 51px;  }
+.header-per p{ float: left; width: 601px; height: 52px; font-size: 30px; color: #fff; line-height: 52px; text-align: center; }
+.header-per p span{ font-size: 30px; color: #ff0000; }
+.header-share{float: left; width: 52px; height: 51px;}
+
 
 .prize{ position:absolute; right:4px; top:0; z-index:100;} /*20160317*/
 .i-prize-cup{ display:block; width:72px; height:66px; background:url(/img/kcv3/gemquiz/prize.png?v=8) no-repeat center center; background-size:100%; -webkit-animation:prize-cup .3s linear infinite both alternate; -webkit-transform-origin:bottom center;} 
@@ -28,28 +25,42 @@ html,body{ height:100%;}
 }
 .prize-none .i-prize-cup{ -webkit-animation:none; background-image:url(/img/kcv3/gemquiz/prize_grey.png?v=8);} 
 .prize-none .i-prize-num{ -webkit-animation:none; color:#cfc6b4;} 
-.calc{ padding:0 70px 0 22px; height:24px; font-size:15px; line-height:24px; color:#edc7a2;} 
+
+
+/* 统计 */
+.cale-box{ width: 100%; height: 100px; }
+.calc{ padding:0 10px; height:50px; font-size:30px; line-height:50px; color:#fff;} 
 .calc-pre{ padding-top:5px;}
 .calc-now{ padding-bottom:5px;}
-.calc dd{ position:relative; box-sizing:border-box; -webkit-box-flex:1; margin-right:8px; padding:0 0 0 36px; width:88px; height:24px; text-align:center; background-color:#60503f;}
+.calc dd{ position:relative; box-sizing:border-box; -webkit-box-flex:1; margin-right:8px; padding:0 0 0 36px; width:87px; height:50px; text-align:center; background-color:#9b9489; border-radius: 10px; text-align: center; }
+.calc dd span{ position: absolute; left: 75px; width: 73px; }
 .calc dd:last-child{ margin-right:0;} 
 .calc-pre dd{ border-radius:4px 4px 0 0;}
-.calc-pre dd::after{ position:absolute; left:38px; right:4px; bottom:0; height:1px; content:""; background-color:#473c2b;}
+.calc-pre dd::after{ position:absolute; left:38px; right:4px; bottom:0; height:1px; content:""; background-color:#fff;}
 .calc-now dd{ border-radius:0 0 4px 4px;}
-.calc .i-jewel{ position:absolute; left:2px; top:-22px; width:32px; height:44px; background-color:#524436; background-size:contain; border-radius:4px;}
-.calc .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/stone_red_2.png?v=8);}
-.calc .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/stone_green_2.png?v=8);}
-.calc .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/stone_blue_2.png?v=8);}
-.calc .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/stone_purple_2.png?v=8);}
-.gamebox{ position:relative; box-sizing:border-box; margin:0 auto; padding:8px 10px 0 14px; width:507px; height:540px; background:url(/img/kcv3/gemquiz/frame_bg.png?v=8) no-repeat; background-size:100%;}
-.gamebox::after{ position:absolute; left:0; top:0; width:100%; height:100%; content:""; background:url(/img/kcv3/gemquiz/frame.png?v=8) no-repeat; background-size:100%; z-index:11;}
-.cutstone{ position:absolute; left:0; top:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; width:210px; height:210px; background:url(/img/kcv3/gemquiz/cut_bg.png?v=8) no-repeat; background-size:100%; z-index:10;}
-.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}
-.cutstone p{ position:absolute; left:9px; right:9px; bottom:11px; height:40px; line-height:40px; font-size:20px; text-align:center; color:#fff; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000; background-color:rgba(0,0,0,.3);}
-.cutstone p em{ margin-right:6px; color:#f00;}
+.calc .i-jewel{ position:absolute; left:1px; top:-50px; width:70px; height:100px; background-color:#00deff; background-size:140%; border-radius:4px;}
+.calc .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
+.calc .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
+.calc .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
+.calc .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
 
+/* game box */
+.gamebox{ margin: 79px 18px 0px; width:calc(100% - 36px); height:422px; background:url(/img/kcv3/gemquiz/bg2.png) no-repeat; background-size:100%; }
+.i-kuanggong{ display:block; margin-left: 180px; margin-top:-30px; width:430px; height:408px; background:url(/img/kcv3/gemquiz/ani.png?v=7) no-repeat; background-size:100%; -webkit-animation:m1 1s steps(4) infinite;}
+.cutstone{ width:100%; height:60px; }
+.countDown{ padding: 0 20px; color: #fff; font-size: 30px; text-align: center; line-height: 60px; }
+/*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/
+.cutstone p{ height: 100%; line-height:60px; font-size:30px; text-align:center; color:#fff; }
+.cutstone p span{ margin-right:6px; color:#ffde00;}
 
-.cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
+.icon-box{ width: 100%; height: 125px; margin-top: 20px; background: url(/img/kcv3/gemquiz/bg1.png) no-repeat; background-size: 100%; }
+.icon-box ul li {width: 62.5px; height: 62.5px; float: left;}
+.icon-box ul li i.i-jewel-red{background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
+.icon-box ul li i.i-jewel-green{background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
+.icon-box ul li i.i-jewel-blue{background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
+.icon-box ul li i.i-jewel-purple{background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
+
+/*.cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
 .cutstone p span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
 .cutstone p span:nth-child(3){ -webkit-animation:loadingdot3 1.5s linear infinite both;}
 @-webkit-keyframes loadingdot{
@@ -63,7 +74,7 @@ html,body{ height:100%;}
 @-webkit-keyframes loadingdot3{
 	0%,50%,76%,100%{opacity:0;}
 	51%,75%{opacity:1;}
-}
+}*/
 
 .gamelist{ height:480px; overflow:hidden;}
 .gamelist li{ float:left; position:relative; width:48px; height:48px; overflow:hidden;}
@@ -74,26 +85,53 @@ html,body{ height:100%;}
 .jewelsum li{ -webkit-box-flex:1; width:25%; font-size:18px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}
 .jewelsum .i-jewel{ margin-top:-4px; width:35px; height:35px;}
 
-.handler{ position:relative; margin:6px auto 0; padding-bottom:5px; width:507px; background-color:#635445; border:1px solid #524538; border-radius:6px;}
-.handler-notice{ position:relative; height:46px; line-height:46px; font-size:22px; text-align:center; color:#fff; background-color:#453b30; border-radius:6px 6px 0 0; /* overflow: hidden; */}/*20160309*/
+/* 猜中赚part */
+.handler{ position:relative; width:100%px; height: 262px; }
+
+.handler-notice{ position:relative; height:46px; line-height:46px; font-size:22px; text-align:center; color:#fff; background-color:#453b30; border-radius:6px 6px 0 0; } /*20160309*/ /* overflow: hidden; */
 .handler-notice-pbox{ position:relative; width:100% ;right:0; white-space:nowrap;}/*20160309*/
 .stage{position: absolute;top: 0;left: 0; bottom: 0;right: 0; overflow: hidden;}
 .stagebox{position: absolute;top: 0;left: 0; bottom: 0;right: 145px; overflow: hidden;}
 .stageInfo{ height: 46px; }
 .stageWait{ display:inline-block;}
 .stageWait em{ color: #ff2b2b;}
-.handler-list{ margin:6px 0 10px; font-size:18px; text-align:center; color:#fff;}
+
+.handler-list{ font-size:30px; height: 262px; text-align:center; color:#fff;}
 .handler-list li{ position:relative; -webkit-box-flex:1;}
-.handler-list .i-jewel{ margin-top:25px; width:50px; height:50px;}
-.handler-list .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/stone_red_2.png?v=8);}
-.handler-list .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/stone_green_2.png?v=8);}
-.handler-list .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/stone_blue_2.png?v=8);}
-.handler-list .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/stone_purple_2.png?v=8);}
-.handler-list p em{ color: #fff550;}
-.jewelbg-disable .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/stone_red_grey.png?v=8);}
-.jewelbg-disable .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/stone_green_grey.png?v=8);}
-.jewelbg-disable .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/stone_blue_grey.png?v=8);}
-.jewelbg-disable .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/stone_purple_grey.png?v=8);}
+/* 金银铜矿 图标*/
+.jewelbg{ display: block; margin-top: 3px; margin-left: 16px; width:153px; height:158px; background: url(/img/kcv3/gemquiz/bon.png) no-repeat; background-size: 100%;}
+.i-jewel{ display: inline-block; vertical-align:middle; width:100%; height:100%; background-repeat:no-repeat; background-position:center center; background-size:100%; -webkit-transform: translateZ(0);}
+
+.handler-list .i-jewel{ width:100%; height:100%;}
+.handler-list .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
+.handler-list .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
+.handler-list .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
+.handler-list .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
+.handler-list p{ margin-top: 18px; width: 100%; height: 45px; }
+.bet-num{ box-sizing:border-box; margin:5px auto 5px; width:100px; height:30px; line-height:30px; font-size: 22px; color:#fff; text-align: center;}
+.actived .bet-num{ color:#4fe5f7;}
+/*投注按钮*/
+.bet-btn-box{ padding: 0 10px; margin-top: 10px; width: calc(100% - 20px); height: 160px; }
+.btn-box{ width: 100%; height: 70px; border-radius: 10px; }
+.btn-box-top{ margin-bottom: 15px; background-color: #8b9091; }
+.btn-box-top button{ outline: none; border: none; font-size: 28px; color: #fff; background-color: #8b9091; }
+.btn-harf{ float: left; width: 146px; height: 100%; border-radius: 10px 0 0 10px; }
+.btn-harf:active{ background-color: #666; }
+.btn-num-wrap{ float: left; width: 276px; height: 100%; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 70px; }
+.btn-double{ width: 153px; }
+.btn-max{ width: 140px; height: 100%; }
+.btn-box-bot button{ width: 333px; height: 100%; border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
+.btn-reset{ float: left; background-color: #8b9091; }
+.btn-pay{ float: right;  background-color: #3c4243; }
+/*账户 规则*/
+.account-box{ padding: 0 10px; width: calc(100% - 20px); height: 65px; }
+.account-num{ float: left; display: block; width: 46%; }
+.account-num span{  height: 100%; font-size: 30px; text-align: center; line-height: 65px; color: #fff; }
+/*.account-num span:nth-child(2){ float: right; }*/
+.account-pay{ float: left; width: 150px; margin-left: 63px; height: 100%; outline: none; border: none; background-color: #3c4243; border-radius: 10px; font-size: 30px; color: #fff;}
+.account-rule-box{ float: left; position: relative; width: 130px; height: 100%; margin-left: 50px; font-size: 30px; line-height: 65px; text-align: right; color: #fff;}
+.rule-icon{ position: absolute; left: 0; width: 43px; height: 43px; margin-top: 11px; background: url(/img/kcv3/gemquiz/rule.png) no-repeat; background-size: 100%;}
+
 .addnumbox{ position:absolute; left:0; right:0; top:0; font-size:24px; color:#4fe5f7; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000; -webkit-animation:fadeOut .6s linear both;}
 .addnumbox .i-jewel{ margin-top:-4px; width:35px; height:35px;}
 @-webkit-keyframes fadeOut{
@@ -105,8 +143,7 @@ html,body{ height:100%;}
 /*.quiz-sumbox .btn-quiz-recharge{ position:absolute; right:5px; top:4px; }*/
 .rulelink{ margin:0 10px; display:inline-block; font-size:20px; color:#fff; text-decoration:underline;}
 .rulelink:active{ color:#fff550;}
-.bet-num{ box-sizing:border-box; margin:0 auto 5px; padding:0 14px; width:100px; height:30px; line-height:30px; color:#74604b; background-color:#89725a;}
-.actived .bet-num{ color:#4fe5f7;}
+
 .quizbtn{ position:relative; text-align:center;}
 .quizbtn .btn{ margin:0; vertical-align:middle;}
 
@@ -326,3 +363,9 @@ html,body{ height:100%;}
 .quiz-rank-intro dt::before{ position:absolute; right:-23px; top:0; width:0; height:0; content:""; border-bottom:34px solid #c24444; border-right:24px solid transparent;}
 .quiz-rank-intro dt::after{ position:absolute; left:0; right:-23px; bottom:0; content:""; height:1px; background-color:rgba(0,0,0,.8);}
 .quiz-rank-intro dd{ padding:0 14px; font-size:16px; line-height:1.4;}
+
+
+@-webkit-keyframes m1{
+	0%{ background-position:0 0;}
+	100%{ background-position:0 -1632px;}
+}

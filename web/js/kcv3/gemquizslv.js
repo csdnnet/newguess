@@ -1204,15 +1204,4 @@ if (isNewV) {
         a[i].addEventListener('touchstart', function () {}, false);
     }
 
-    $('body').append('<iframe src="crystalcmd://settitle/?title=宝石猜猜" style="display:none;"/>');
 })();
-
-window.common = {
-    action: {
-        slideBack: function () {
-            var url = location.href,
-                    menu = url.indexOf('&menu=') !== -1 ? url.slice(url.indexOf('&menu=') + 6) : '';
-            location.href = menu ? menu : 'crystalcmd://closeWebview/';
-        }
-    }
-};
