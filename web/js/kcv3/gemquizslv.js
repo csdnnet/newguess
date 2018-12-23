@@ -95,7 +95,7 @@ var config = {
 };
 
 (function () {
-    var zoom = $(window).width() / 540,
+    var zoom = $(window).width() / 750,
             winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
