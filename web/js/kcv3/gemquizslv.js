@@ -437,9 +437,9 @@ var gemTap = function (_typeid) {
             _taskr: _taskr
         },
         success: function (ret) {
-            var _crystal, data = ret.data;
+            var _crypto, data = ret.data;
             _turn = data.turn;
-            _crystal = data.crystal;
+            _crypto = data.crypto;
             _myturn = data.myturn;
             quizPop.hide();
             switch (ret.r) {
@@ -465,7 +465,7 @@ var gemTap = function (_typeid) {
                     });
                     // rBtn.addClass('btn-1').removeClass('btn-3');
                     location.href = config.refresh;
-                    gemRem.text(_crystal);
+                    gemRem.text(_crypto);
                     break;
                     /*本局结束*/
                 case 1:

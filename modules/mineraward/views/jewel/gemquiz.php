@@ -257,7 +257,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                             <label for="tip" class="g-lbltip">今日不再提示</label>
                         </p>
                     </div>
-                    <div class="g-popbtn">
+                    <div class="g-popbtn g-margin-30">
                         <a class="btn btn-2 quiz-pop-bg-btn">取消</a>
                         <a class="btn btn-1 quiz-pop-bg-btn" id='conCash'>确 定</a>
                     </div>
@@ -277,7 +277,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                             <label for="tip1" class="g-lbltip">7天之内不再提示</label>
                         </p>
                     </div>
-                    <div class="g-popbtn">
+                    <div class="g-popbtn g-margin-30">
                         <a class="btn btn-1 quiz-pop-bg-my">确 定</a>
                     </div>
                     <a class="g-close quiz-pop-bg-my"></a>
@@ -334,7 +334,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <div class="g-pop-txt">
                         <p class="text_cent ctr"></p>
                     </div>
-                    <div class="g-popbtn">
+                    <div class="g-popbtn g-margin-30">
                         <a class="err-hide btn btn-1">确定</a>
                     </div>
                     <a class="g-close err-hide"></a>

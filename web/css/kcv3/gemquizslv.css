@@ -60,7 +60,7 @@ html,body{ height:100%;}
 .icon-box ul li i.i-jewel-blue{background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .icon-box ul li i.i-jewel-purple{background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
 
-/*.cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
+.cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
 .cutstone p span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
 .cutstone p span:nth-child(3){ -webkit-animation:loadingdot3 1.5s linear infinite both;}
 @-webkit-keyframes loadingdot{
@@ -74,7 +74,7 @@ html,body{ height:100%;}
 @-webkit-keyframes loadingdot3{
 	0%,50%,76%,100%{opacity:0;}
 	51%,75%{opacity:1;}
-}*/
+}
 
 .gamelist{ height:480px; overflow:hidden;}
 .gamelist li{ float:left; position:relative; width:48px; height:48px; overflow:hidden;}
@@ -245,15 +245,19 @@ html,body{ height:100%;}
 .close-btn{ font-family: '黑体'; color: '#888888'; position:absolute; font-weight: 800; font-size: 36px; right: 25px; display: inline-block; width: 30px;}
 .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
 .z-1001{ z-index: 1001; }
-.quiz-pop-scroll{ position:absolute; left:0; top:32%; right:0; z-index:1001;}
+.quiz-pop-scroll{ position:absolute; left:0; top:52%; right:0; z-index:1001;}
 .quiz-pop-scroll .g-popwp{ height: auto!important; }
-.quiz-pop .g-pop-txt{ padding:30px 30px 10px;}
-.poptxt,.poptxt-loading{ position:absolute; left:50%; top:0; padding:20px 25px; background-color:rgba(0,0,0,.5); border-radius:6px; z-index:100;}
+.quiz-pop .g-pop-txt{ padding:74px 30px 10px;}
+.g-margin-30{ top: 30px; }
+.g-pop-txt p{ text-align: center;  }
+.g-lblbox{ height: 30px; }
+.g-lbltip::after{ top: 7px; }
+.poptxt,.poptxt-loading{ position:absolute; left:50%; top:0; padding:20px 25px; background-color:rgba(57,62,63,.9); border-radius:10px; z-index:100;}
 .poptxt-loading{ -webkit-transform:translateX(-50%); transform:translateX(-50%);}
-.poptxt{ margin-left:-170px; padding:20px 0; width:340px; text-align:center; -webkit-animation:bottomIn .6s linear both; animation:bottomIn .6s linear both;}
+.poptxt{ margin-left:-197px; padding:20px 0; width:394px; text-align:center; -webkit-animation:bottomIn .6s linear both; animation:bottomIn .6s linear both;}
 .poptxt-1{ font-size:30px; color:#e5e330;}
 .poptxt-1 em{ color:#ff2b2b;}
-.poptxt-2{ font-size:24px; color:#fff;}
+.poptxt-2{ font-size:28px; color:#fff;}
 @-webkit-keyframes bottomIn{
 	0%{-webkit-transform:translateY(0); opacity:0;}
 	100%{-webkit-transform:translateY(-50px); opacity:1;}
@@ -262,7 +266,7 @@ html,body{ height:100%;}
 	0%{ transform:translateY(0); opacity:0;}
 	100%{ transform:translateY(-50px); opacity:1;}
 }
-.quiz-help-list{ margin-bottom:20px; padding:20px 30px 0; height:420px; font-size:18px; line-height:1.4; color:#555147; overflow:hidden; overflow-y:auto;}
+.quiz-help-list{ margin-bottom:20px; padding:20px 30px 0; height:420px; font-size:20px; line-height:1.4; color:#555147; overflow:hidden; overflow-y:auto;}
 .quiz-help-list li{ margin-bottom:5px;}
 
 @font-face {
@@ -272,11 +276,12 @@ html,body{ height:100%;}
     font-style: normal;
     font-weight: normal;
 }
-.quiz-pop .g-pop-main-mid{ top:105px; -webkit-transform:translate(-50%,0);}
+.quiz-pop .g-pop-main-mid{ top:340px; -webkit-transform:translate(-50%,0);}
+.quiz-pop .g-pop-main{ width: 525px; height: 352px; }
 .quiz-pop-result{ position:relative; height:100%; font-size:18px; color:#52483b; text-align:center;}
-.quiz-pop-result .imgbox-3,.quiz-pop-result .imgbox-4{ width:395px; height:257px;}
+.quiz-pop-result .imgbox-3,.quiz-pop-result .imgbox-4{ width:395px; height:284px;}
 .quiz-pop-result h1{ margin-bottom:10px; padding-top:10px; height:56px; font:35px/56px "MNHZGB"; color:#685c4e;}
-.quiz-pop-result h2{ margin-top:5px; font-size:25px;}
+.quiz-pop-result h2{ margin-top:5px; margin-bottom: 10px; font-size:28px;}
 .quiz-pop-result h2 em{ color:#f00;}
 .quiz-pop-result .imgbox-4 + h2{ margin-top:20px;}
 .quiz-nextgame{ position:absolute; left:0; right:0; bottom:25px; font-weight:bold; font-size:25px;}
