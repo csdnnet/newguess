@@ -55,11 +55,13 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
         stage = $('div.stage'),
         cir = stage.find('div.handler-notice-pbox'),
         stageWait = stage.find('p.stageWait'),
+        textNotice = $('#text_notice'),
         stageInfo = stage.find('p.stageInfo'),
         countDownP = $('p.countDown'),
         countDown = $('p.countDown em'),
         maxGemNum = $('div.maxGemNum'),
-        gemRem = $('span.quiz-sumbox em'),
+        gemRem = $('#text_balance'),
+        // gemRem = $('span.quiz-sumbox em'),
         aniLight = $('div.ani_light'),
         errPop = $('div.errPop'),
         errHide = $('a.err-hide'),
@@ -109,7 +111,6 @@ var config = {
     });
     // getRankType(0);
     $('#quiz-GG').show();
-    gemBtn.on('click', judCash);
 })();
 
 
@@ -437,7 +438,8 @@ var gemTap = function (_typeid) {
             clickid: _cid,
             roundid: roundId,
             turnid: turnId,
-            super: isSupBet,
+            money: turncost,
+            // super: isSupBet,
             _taskdate: _taskdate,
             _taskid: _taskid,
             _taskr: _taskr
@@ -647,44 +649,6 @@ var getGemCount = function () {
     }
 };
 
-/*重置*/
-/*var reset = function() {
- if(rBtn.hasClass('btn-1')){
- $.ajax({
- url: config.reset,
- type: "get",
- dataType: "json",
- data: {
- roundid: roundId,
- turnid: turnId
- },
- success: function(ret) {
- var _crystal,data = ret.data;
- _crystal = data.crystal;
- switch (ret.r) {
- case 0:
- sumGem = data.turn;
- render.gemAllConut({
- red: sumGem[1] || 0,
- green: sumGem[2] || 0,
- blue: sumGem[3] || 0,
- purple: sumGem[4] || 0
- });
- render.gemCashReset();
- gemRem.text(_crystal);
- rBtn.addClass('btn-3').removeClass('btn-1');
- location.href = config.refresh;
- break;
- default:
- popTip(data.rd);
- }
- },
- error: function() {
- popTip('重置失败，请重试');
- }
- });
- }
- };*/
 
 /*动画效果*/
 var Ani = {
@@ -962,8 +926,8 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    //             stageWait.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) / 10000 + '万' + '</em>秘银');
-                                    //             Ani.info();
+                                                textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXS');
+                                                // Ani.info();
                                     //             getPep();
                                     //         });
                                     //     }, 3000);
@@ -1058,7 +1022,17 @@ $('.close-btn').on('click', function () {
 });
 
 /*规则tap*/
-$('a.rulelink').on('click', function () {
+// $('a.rulelink').on('click', function () {
+//     helpHint.show();
+//     /*隐藏规则tap*/
+//     helpHintBtn.on('click', function () {
+//         helpHint.hide();
+//         helpHintBtn.off('click');
+//     });
+// });
+
+//规则
+$('#btn_rule').on('click', function () {
     helpHint.show();
     /*隐藏规则tap*/
     helpHintBtn.on('click', function () {
@@ -1151,6 +1125,7 @@ function setTurnReset(){
     renderTurnCost(); 
 }
 
+function showPaypop(){}
 
 //加倍
 $('#turn_double').on('click', setTurnDouble);
@@ -1160,62 +1135,19 @@ $('#turn_max').on('click', setTurnMax);
 $('#turn_halve').on('click', setTurnHalve);
 //重置
 $('#turn_reset').on('click', setTurnReset);
+//充值
+$('#btn_pay').on('click', showPaypop);
 
 //投入
 $('#btn_turn').on('click',function () {
     gemTap(typeId);
 });
 
-// var Pay = {
-//     init: function (btnId, callFn, wxFn, p) {
-//         // 绑定“充值xx按钮”事件
-//         btnId.on('click', Pay.__popPay);
-//
-//         // 定义支付成功回调函数
-//         Pay.__doSuccesCallFn(callFn);
-//         Pay.__doSuccessWxFn(wxFn);
-//
-//         // 为 Pay类新增方法
-//         if (p)
-//             typeof p.closeFn !== 'undefined' && Pay.__closeFn(p.closeFn);
-//     },
-//     // 打开充值弹窗
-//     // __popPay: function () {
-//     //     var pop_pay = $('#pop_iframe_pay');
-//     //     pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
-//     //     pop_pay.show();
-//     //     return false;
-//     // },
-//     // 页面支付成功回调函数
-//     __doSuccesCallFn: function (fn) {
-//         window.PaySuccessCallFn = function (p) {
-//             typeof fn === 'function' && fn(p);
-//         };
-//     },
-//     // 微信支付成功回调函数
-//     __doSuccessWxFn: function (fn) {
-//         window.PaySuccessWxFn = function (diamond) {
-//             typeof fn === 'function' && fn(diamond);
-//             // 更新充值组件数据
-//             $('#pop_iframe_pay').find('iframe')[0].contentWindow.PaySuccessWxFn(diamond);
-//         };
-//     }
-// };
-
-// if (isNewV) {
-//     Pay.init($('a.btn-quiz-recharge,#yCharge'), function () {
-//         getPep();
-//         location.href = config.refresh;
-//     });
-// } else {
-//     $('a.btn-quiz-recharge,#yCharge').on('click', function () {
-//         popTip('您的app版本较低，请更新到最新版本，再使用充值功能');
-//     });
-// }
+//下注
+gemBtn.on('click', judCash);
 
 (function () {
     var gemCash = getCookie('gemCashMl'),
-            // gemHelp = getCookie('gemHelpMl'),
             a = document.getElementsByTagName('a'),
             aLen = a.length;
     /*本地存储点击状态*/
@@ -1225,28 +1157,6 @@ $('#btn_turn').on('click',function () {
 
     setInterval(getGemCount, 5000);
     render.cashAni(cost);
-
-    /*本地存储帮助界面展示状态*/
-    // if (!gemHelp) {
-    // 宝石下注提示隐藏tap
-    // gemMy.on('click', function() {
-    //     if (($("#g-lbl-my input[type='checkbox']").is(':checked'))) {
-    //         setCookie('gemHelpMl', true, 7);
-    //         isGemHint = false;
-    //         gemMy.off('click');
-    //     }
-    //     quizPopMy.hide();
-    // });
-    // quizPopMy.show();
-
-    // setCookie('gemHelp', true/*, 365*/);
-
-    // 隐藏规则tap
-    // helpHintBtn.on('click', function() {
-    //     quizPopMy.hide();
-    //     helpHintBtn.off('click');
-    // });
-    // }
 
     /*a标签 active样式*/
     for (var i = 0; i < aLen; i++) {

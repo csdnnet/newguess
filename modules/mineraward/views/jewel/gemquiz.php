@@ -30,11 +30,11 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
-                <p>恭喜XXX获得了大奖66666666</p>
+                <p id="text_notice">恭喜XXX获得了大奖66666666</p>
             </header>
             <div class="header-per">
                 <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
-                <p> 奖池金额已达 <span class="header-pool-num">100000</span> GXS</p>
+                <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
                 <img class="header-share" src="/img/kcv3/gemquiz/share.png">
             </div>
             <!-- <a class="prize"> -->
@@ -56,7 +56,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <!-- </div> -->
                     <!-- <i class="i-jewel gem"></i> -->
 
-                    <p class="countDown">距下一颗矿石开采还剩 <span>30</span> 秒</p>
+                    <p class="countDown">距下一颗矿石开采还剩 <em>-</em> 秒</p>
                     <!-- <p class="waitCut" style="display: ;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p> -->
 
                 </div>
@@ -131,14 +131,14 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         <a class="jewelbg jewelbg-on" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
                         <div class="bet-num">铜矿</div>
 
-                        <div class="addnumbox rednumbox" style="display:;"><i class="i-jewel i-jewel-red"></i></div>
+                        <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
                     <li class="greengem">
                         <p>猜中赚<span id="mul3">3倍</span></p>
                         <a class="jewelbg" data-typeId="2"><i class="i-jewel i-jewel-green"></i></a>
                         <div class="bet-num">银矿</div>
 
-                        <div class="addnumbox greennumbox" style="display: ;"><i class="i-jewel i-jewel-green"></i>
+                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                         </div>
                     </li>
                     <li class="bluegem">
@@ -169,7 +169,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
-                    <div class="btn-num-wrap" id="turn_cost">10000 GXS</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">100</span> GXS</div>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                 </div>
@@ -181,13 +181,11 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             </div>
 
             <div class="account-box">
-                <p class="account-num"><span>账户余额：</span> <span>10000GXS</span></p>
-                <button class="account-pay">充值</button>
-                <p class="account-rule-box">
-                    <i class="rule-icon"></i>
-                    规则
+                <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
+                <button class="account-pay" id="btn_pay">充值</button>
+                <p class="account-rule-box" id="btn_rule">
+                    <i class="rule-icon"></i>规则
                 </p>
-
             </div>
 
             <!-- 统计 -->

@@ -51,7 +51,7 @@ html,body{ height:100%;}
 .countDown{ padding: 0 20px; color: #fff; font-size: 30px; text-align: center; line-height: 60px; }
 /*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/
 .cutstone p{ height: 100%; line-height:60px; font-size:30px; text-align:center; color:#fff; }
-.cutstone p span{ margin-right:6px; color:#ffde00;}
+.cutstone p em{ margin-right:6px; color:#ffde00;}
 
 .icon-box{ width: 100%; height: 125px; margin-top: 62px; background: url(/img/kcv3/gemquiz/bg1.png) no-repeat; background-size: 100%; }
 .icon-box ul li {width: 62.5px; height: 62.5px; float: left;}
