@@ -1,6 +1,5 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
         typeId = 1,
-        isSupBet = 0,
         supmul = 40,
         turncost = 100,
         turnMax = 102400,
@@ -145,25 +144,21 @@ var render = {
     /*当前用户投注宝石数量*/
     gemConut: function (obj) {
         if (obj.red === 0) {
-            isSupBet ? obj.red = supmul : obj.red = 1;
             rli.removeClass('actived');
         } else {
             rli.addClass('actived');
         }
         if (obj.green === 0) {
-            isSupBet ? obj.green = supmul : obj.green = 1;
             gli.removeClass('actived');
         } else {
             gli.addClass('actived');
         }
         if (obj.blue === 0) {
-            isSupBet ? obj.blue = supmul : obj.blue = 1;
             bli.removeClass('actived');
         } else {
             bli.addClass('actived');
         }
         if (obj.purple === 0) {
-            isSupBet ? obj.purple = supmul : obj.purple = 1;
             pli.removeClass('actived');
         } else {
             pli.addClass('actived');
@@ -492,7 +487,6 @@ var gemTap = function (_typeid) {
                     /*投注次数达到上限*/
                 case - 1:
                     var _cashType;
-                    isSupBet ? _cashType = '超级' : _cashType = '普通';
                     maxGemNum.find('#maxmet p').text(_cashType + '模式最高不能超过 400 次');
                     maxGemNum.show();
                     setTimeout(function () {
@@ -1055,7 +1049,6 @@ $('.prize').on('click', function () {
 //     $(this).addClass('on');
 //     $('#norbet').removeClass('on');
 //     cot.addClass('handler-decalist');
-//     isSupBet = 1;
 //     render.cashAni(cost * supmul);
 //     render.gemConutAni(1);
 //     stageW = '超级模式，单次花费' + cost * supmul + '秘银';
@@ -1067,7 +1060,6 @@ $('.prize').on('click', function () {
 //     $(this).addClass('on');
 //     $('#supbet').removeClass('on');
 //     cot.removeClass('handler-decalist');
-//     isSupBet = 0;
 //     render.cashAni(cost);
 //     render.gemConutAni(0);
 //     stageW = '普通模式，单次花费' + cost + '秘银';
