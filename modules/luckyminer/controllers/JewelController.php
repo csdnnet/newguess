@@ -1,0 +1,847 @@
+<?php
+
+namespace app\modules\luckyminer\controllers;
+
+use Yii;
+use app\modules\luckyminer\components\CGameActiveRecord;
+use app\modules\luckyminer\models\TGameConfig;
+use app\modules\luckyminer\models\TGuessJewelRound;
+use app\modules\luckyminer\models\TGameGuessJewelTotal;
+use app\modules\luckyminer\models\TGuessJewel;
+use app\modules\luckyminer\models\TGuessJewelDot;
+use app\modules\luckyminer\models\TGuessJewelRoundTotal;
+use app\components\CFrequency;
+use app\modules\luckyminer\models\CrystalAsset;
+
+class JewelController extends \app\components\CMyController {
+
+    const GAME_NAME = TGuessJewel::GAME_NAME;
+
+    public function afterAction($action, $result) {
+        if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
+            $r         = [];
+            $r['r']    = $result['r'];
+            $r['rd']   = $result['rd'];
+            unset($result['r']);
+            unset($result['rd']);
+            $r['data'] = $result;
+            $r         = json_encode($r);
+        } else {
+            $r = $result;
+        }
+        return parent::afterAction($action, $r);
+    }
+
+    // 宝石猜猜秘银
+    public function actionGemquiz() {
+        $this->layout = false;
+        return $this->render('gemquiz');
+    }
+
+    private $devtype = 0;
+
+    private function getDevType() {
+        return $this->devtype ? $this->devtype : GANDROID_ID;
+    }
+
+    public function actionClick() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        $id    = intval($this->getRequestParam('get', 'clickid', 0));
+        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
+            $roundid = intval($this->getRequestParam('get', 'roundid', 0));
+            $money   = intval($this->getRequestParam('get', 'money', 0));
+            try {
+                $userid     = $this->get_user_id();
+                $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid}";
+                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $guessJewel = $command->queryOne();
+
+                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
+                if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
+                    $status    = TGuessJewel::STATUS_GUESSING;
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND userid={$userid}";
+                    $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $comresult = $command->queryOne();
+                    if ($money < 1) {
+                        $ret = array(
+                            'r'       => -1,
+                            'rd'      => '投入最低为1GXC',
+                            'roundid' => $roundid,
+                            'myturn'  => array(
+                                '1' => intval(floor($comresult['box1'])),
+                                '2' => intval(floor($comresult['box2'])),
+                                '3' => intval(floor($comresult['box3'])),
+                                '4' => intval(floor($comresult['box4'])),
+                            )
+                        );
+                    } else {
+                        $cost          = 0 - $money;
+                        $consumeresult = $crystalAsset->harvest($userid, $cost, CrystalAsset::GAME_GUESS_GEWEL_COST, $this->getDevType());
+                        if ($consumeresult['r'] == 0) {
+                            TGameJewelFollow::saveFollow($roundid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
+                            if (!!$comresult && $comresult['status'] == $status) {
+                                $comresult["box{$id}"] = intval($comresult["box{$id}"]) + $money;
+                                $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND  userid={$userid}";
+                                $command               = TGuessJewel::getDb()->createCommand($sql);
+                                $result                = $command->execute();
+                                if ($result) {
+                                    $ret = [
+                                        'r'       => 0,
+                                        'rd'      => 'ok',
+                                        'roundid' => $roundid,
+                                        'myturn'  => [
+                                            '1' => floor($comresult['box1']),
+                                            '2' => floor($comresult['box2']),
+                                            '3' => floor($comresult['box3']),
+                                            '4' => floor($comresult['box4'])
+                                    ]];
+                                } else {
+                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
+                                }
+                            } elseif (!$comresult) {
+                                list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
+                                $box[$id]  = $money;
+                                $status    = TGuessJewel::STATUS_GUESSING;
+                                $time      = time();
+                                $sql       = "insert into  " . TGuessJewel::getTableName()
+                                        . "(roundid,  userid, box1, box2, box3, box4, status, ctime, expire,type)
+                                         value(:roundid, :userid, :box1, :box2, :box3, :box4, :status, :ctime, :expire,:type)
+                                         ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
+                                $command   = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(':roundid', $roundid);
+                                $command->bindParam(':userid', $userid);
+                                $command->bindParam(':box1', $box[1]);
+                                $command->bindParam(':box2', $box[2]);
+                                $command->bindParam(':box3', $box[3]);
+                                $command->bindParam(':box4', $box[4]);
+                                $command->bindParam(':status', $status);
+                                $command->bindParam(':time', $time);
+                                $command->bindParam(':expire', $guessJewel['expire']);
+                                $type      = $this->getDevType();
+                                $command->bindParam(':type', $type);
+                                $comresult = $command->execute();
+                                if ($comresult) {
+                                    $status  = TGuessJewel::STATUS_GUESSING;
+                                    $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid}  AND userid={$userid}";
+                                    $command = TGuessJewel::getDb()->createCommand($sql);
+                                    $result  = $command->queryOne();
+                                    $ret     = [
+                                        'r'       => 0,
+                                        'rd'      => 'ok',
+                                        'roundid' => $roundid,
+                                        'myturn'  => [
+                                            '1' => (floor($result['box1'])),
+                                            '2' => (floor($result['box2'])),
+                                            '3' => (floor($result['box3'])),
+                                            '4' => (floor($result['box4'])),
+                                    ]];
+                                } else {
+                                    $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                                }
+                            } else {
+                                if ($comresult && $comresult['status'] !== $status) {
+                                    switch (intval($comresult['status'])) {
+                                        case TGuessJewelRound::STATUS_GUESSING: {
+                                                $ret = array('r' => 1, 'rd' => '游戏已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                                break;
+                                            }
+                                        case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                                $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                                break;
+                                            }
+                                        case TGuessJewelRound::STATUS_GAME_OVER: {
+                                                $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                                break;
+                                            }
+                                        default:
+                                            $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                                    }
+                                }
+                            }
+                        } else {
+                            $ret = $consumeresult['r'] == -2001 || $consumeresult['r'] == 10600 ? array('r' => -2, 'rd' => '余额不足') : array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                        }
+                    }
+
+                    if ($ret['r'] === 0) {
+                        $ret['turn'] = $this->getRound($roundid, false);
+                        $asset       = $crystalAsset->getAssertByUserid($userid, $this->getDevType());
+                        if ($asset && $asset['r'] == 0) {
+                            $ret['asset'] = intval($asset['asset']);
+                        } else {
+                            $ret['asset'] = 0;
+                        }
+                    }
+                } else {
+                    if ($guessJewel) {
+                        switch (intval($guessJewel['status'])) {
+                            case TGuessJewelRound::STATUS_GUESSING: {
+                                    $ret = array('r' => 1, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                    $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            case TGuessJewelRound::STATUS_GAME_OVER: {
+                                    $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            default:
+                                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                        }
+                    } else {
+                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                    }
+                }
+
+                if ($guessJewel && isset($guessJewel['status'])) {
+                    $ret['status'] = intval($guessJewel['status']);
+                }
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        if ((microtime(TRUE) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
+        }
+        //处理签到任务,2016-06-02 hudengqi添加
+        return $ret;
+    }
+
+    private function getRound($roundid, $cache = true) {
+        $filecache = Yii::$app->filecache;
+        if ($cache) {
+            $round = $filecache->get(self::GAME_NAME . 'round');
+        } else {
+            $round = FALSE;
+        }
+
+        if (!$round || !$cache) {
+            $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
+                    . "from " . TGuessJewel::getTableName()
+                    . " where roundid={$roundid} ";
+            $command = TGuessJewel::getDb()->createCommand($sql);
+            $result  = $command->queryOne();
+
+            $sql       = 'select SUM(box1) AS box1sum,SUM(box2)  AS box2sum ,SUM(box3) AS box3sum,SUM(box4) AS box4sum from ' . TGuessJewelDot::getTableName()
+                    . " where roundid={$roundid}";
+            $command   = TGuessJewel::getDb()->createCommand($sql);
+            $dotresult = $command->queryOne();
+
+            $round = $result ?
+                    array('1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum']),) : array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
+            $round = $dotresult ?
+                    array('1' => $round['1'] + floatval($dotresult['box1sum']), '2' => $round['2'] + floatval($dotresult['box2sum']), '3' => $round['3'] + floatval($dotresult['box3sum']), '4' => $round['4'] + floatval($dotresult['box4sum']),) : $turn;
+            $filecache->set(self::GAME_NAME . 'round', $round, 5);
+        }
+        return $turn;
+    }
+
+    private function getRoundResultStatic($begintime, $endtime) {
+        $filecache   = Yii::$app->filecache;
+        $lastroundid = intval($roundid);
+        $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$lastroundid}";
+        $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+        $last        = $command->queryOne();
+        $lastround   = array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
+        if ($last && isset($last['resultlist']) && strlen($last['resultlist']) == TGuessJewelRound::MAXROUNDID) {
+            $resultliststr  = $last['resultlist'];
+            $lastround["1"] = substr_count($resultliststr, '1');
+            $lastround["2"] = substr_count($resultliststr, '2');
+            $lastround["3"] = substr_count($resultliststr, '3');
+            $lastround["4"] = substr_count($resultliststr, '4');
+        } else {
+            $sql             = "select box1,box2 ,box3,box4,resultboxid from " . TGuessJewelRound::getTableName() . "  where roundid={$lastroundid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER;
+            $command         = TGuessJewelRound::getDb()->createCommand($sql);
+            $lastroundresult = $command->queryAll();
+            if ($lastroundresult && count($lastroundresult) > 0) {
+                foreach ($lastroundresult as $i => $item) {
+                    if (isset($lastround["{$item['resultboxid']}"])) {
+                        $lastround["{$item['resultboxid']}"] += 1;
+                    }
+                }
+            }
+        }
+        return $lastround;
+    }
+
+    private function getLastResultRound() {
+        $filecache = Yii::$app->filecache;
+        $comresult = $filecache->get(self::GAME_NAME . 'lastresultround');
+        if ($comresult == false) {
+            $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc limit 1";
+            $command   = TGuessJewelRound::getDb()->createCommand($sql);
+            $comresult = $command->queryOne();
+            $filecache->set(self::GAME_NAME . 'lastresultround', $comresult, 1);
+        }
+        return $comresult;
+    }
+
+    /**
+     * 获取最新一局状态信息
+     * @throws CHttpException
+     */
+    public function actionInfo() {
+        $start = microtime(true);
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $ret       = array();
+            $userid    = $this->get_user_id();
+            $server    = new \app\components\CFrequency();
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid);
+            if (!$frequency) {
+                $ret = ['r' => 403, 'rd' => '访问过于频繁，请稍后再试'];
+                return $ret;
+            }
+
+            try {
+                $filecache = Yii::$app->filecache;
+                $comresult = $this->getLastResultRound();
+
+                if ($comresult && isset($comresult['roundid'])) {
+                    $status = intval($comresult['status']);
+
+                    $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
+                    if ($guessjewelconfig == false) {
+                        $gamename         = self::GAME_NAME;
+                        $sql              = "select status from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+                        $command          = TGameConfig::getDb()->createCommand($sql);
+                        $guessjewelconfig = $command->queryOne();
+                        $filecache->set(self::GAME_NAME . 'config', $guessjewelconfig, 1);
+                    }
+
+                    if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
+                        if (!$guessjewelconfig || !$guessjewelconfig['status']) {
+                            $ret['r']  = -2;
+                            $ret['rd'] = "系统正在维护";
+                        } else {
+                            $ret['r']  = -2;
+                            $ret['rd'] = "游戏出现异常";
+                        }
+                    } else {
+                        if ($status == TGuessJewelRound::STATUS_GAME_WAITING) {
+                            $rid = ($tid == TGuessJewelRound::MAXROUNDID) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
+
+                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid={$rid}";
+                            $command  = TGuessJewelRound::getDb()->createCommand($sql);
+                            $lastsult = $command->queryOne();
+
+                            if ($lastsult['status'] != TGuessJewelRound::STATUS_GAME_OVER) {
+                                $status = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
+                                $left   = intval($lastsult['settleexpire']) + intval($lastsult['settletime']) - time();
+                            } else {
+                                $left   = $lastsult['overtime'] + $comresult['nextturn'] - time();
+                                $status = TGuessJewelRound::STATUS_GAME_OVER;
+                            }
+                        } elseif ($status == TGuessJewelRound::STATUS_GUESSING || $status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                            $rid = $comresult['roundid'];
+
+                            $lastsult = $comresult;
+                            $now      = time();
+                            if ($status == TGuessJewelRound::STATUS_GUESSING) {
+                                $left = intval($lastsult['start']) + intval($lastsult['expire']) - $now;
+                            } elseif ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                                $left = intval($lastsult['settleexpire']) + intval($lastsult['settletime']) - $now;
+                            }
+                        }
+                        $cost        = intval($lastsult['cost']);
+                        $resultboxid = intval($lastsult['resultboxid']);
+
+                        $roundiddata = $filecache->get(self::GAME_NAME . 'roundiddata');
+                        if ($roundiddata == false || $roundiddata['roundid'] != $rid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
+                            $lastday = $filecache->get(self::GAME_NAME . 'lastround');
+                            if ($lastday == false || $roundiddata == false || $roundiddata['roundid'] != $rid) {
+//lastday
+                                $begintime = mktime(0, 0, 0, date('m'), date('d') - 1, date('Y'));
+                                $endtime   = mktime(0, 0, 0, date('m'), date('d'), date('Y')) - 1;
+
+                                $lastday = array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
+                                if (intval($rid) > 1) {
+                                    $lastday = $this->getRoundResultStatic($begintime, $endtime);
+                                    $filecache->set(self::GAME_NAME . 'lastday', $lastday, 120);
+                                }
+                            }
+//top
+                            $top = $filecache->get(self::GAME_NAME . 'top');
+                            if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
+                                $top = $this->getToplist($userid, $rid, $tid, $status, $lastsult, 2);
+                                $filecache->set(self::GAME_NAME . 'top', $top, 120);
+                            }
+// round
+                            $resultlist = $filecache->get(self::GAME_NAME . 'round');
+                            if (!$resultlist || $roundiddata['roundid'] != $rid || $roundiddata == false || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
+                                $resultlist  = '';
+                                $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+                                $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+                                $resultarray = $command->queryOne();
+                                if ($resultarray && count($resultarray)) {
+                                    $resultlist = strval($resultarray['resultlist']);
+                                } else {
+                                    $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$rid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
+                                    $command     = TGuessJewelRound::getDb()->createCommand($sql);
+                                    $resultarray = $command->queryAll();
+                                    if ($resultarray && count($resultarray)) {
+                                        foreach ($resultarray as $i => $item) {
+                                            $resultlist .= $item['resultboxid'];
+                                        }
+                                    }
+                                }
+                                $filecache->set(self::GAME_NAME . 'round', $resultlist, 120);
+                            }
+
+                            $roundiddata = array(
+                                'lastday' => $lastround,
+                                'roundid' => $rid,
+                                'cost'    => $cost,
+                                'top'     => $top ? $top : '',
+                                'round'   => $resultlist,
+                                'status'  => $status,
+                                'chess'   => $resultboxid
+                            );
+                            $filecache->set(self::GAME_NAME . 'roundiddata', $roundiddata, 120);
+                        }
+
+                        $ret  = $roundiddata;
+//本轮所有人投注情况（包含机器人）
+                        $turn = $this->getTurn($rid, $tid, true);
+
+                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid}  and userid={$userid}";
+                        $command  = TGuessJewel::getDb()->createCommand($sql);
+                        $myresult = $command->queryOne();
+
+//我的投注情况
+                        $myturn = $myresult ?
+                                array(
+                            '1' => floor($myresult['box1']),
+                            '2' => floor($myresult['box2']),
+                            '3' => floor($myresult['box3']),
+                            '4' => floor($myresult['box4'])
+                                ) : array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
+
+//我的得奖
+                        $ret['my'] = ($myresult && $resultboxid) ?
+                                float($myresult["box{$resultboxid}"]) * $lastsult["mul{$resultboxid}"] : 0; //;
+
+                        if ($status != TGuessJewelRound::STATUS_GUESSING && $status != TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING && $myresult && $myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
+                            $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid={$rid}  AND userid={$userid} AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
+                            $command = TGuessJewel::getDb()->createCommand($sql);
+                            $command->execute();
+                        }
+
+                        if ($guessjewelconfig && !$guessjewelconfig['status'] && $status == TGuessJewelRound::STATUS_GAME_OVER) {
+                            $ret['status'] = -2;
+                        } else {
+                            $ret['status'] = $status;
+                        }
+
+                        $ret['left']   = $left >= 0 ? $left : 0;
+                        $ret['r']      = 0;
+                        $ret['rd']     = "OK";
+                        $ret['myturn'] = $myturn;
+                        $ret['turn']   = $turn;
+                        $ret['smul']   = TGuessJewel::SUPER_MULTI;
+                    }
+                } else {
+                    $ret['r']  = 99;
+                    $ret['rd'] = "网络异常，请稍候再试";
+                    CUtil::writeLog(__FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid  data!", microtime(TRUE) - $start, 'error', 'jewelinfo');
+                }
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
+        }
+        return $ret;
+    }
+
+    private function getToplist($userid, $roundid, $status, $lastround, $num = 2) {
+        $top = array();
+        if ($status == TGuessJewelRound::STATUS_GUESSING || $status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING || !$lastround) {
+            $r       = ($t === TGuessJewelRound::MAXROUNDID) ? ($roundid - 1) : $roundid;
+            $sql     = "select cost,resultboxid,mul1,mul2,mul3,mul4  from " . TGuessJewelRound::getTableName() . " where roundid={$r}";
+            $command = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $last    = $command->queryOne();
+        } else {
+            $r    = $roundid;
+            $last = $lastround;
+        }
+
+        $sql       = "select toplist,resultid from " . TGameGuessJewelTotal::getTableName() . " where roundid={$r}";
+        $command   = TGameGuessJewelTotal::getDb()->createCommand($sql);
+        $topresult = $command->queryOne();
+        if ($topresult && isset($topresult['toplist'])) {
+            $toplist = json_decode($topresult['toplist'], true);
+            if ($toplist && count($toplist)) {
+                foreach ($toplist as $key => $item) {
+                    if ($item["box"] > 0) {
+                        if ($userid == $item['userid']) {
+                            if (isset($top['minerid'][0])) {
+                                $top['minerid'][] = $top['minerid'][0];
+                            }
+                            $top['minerid'][0] = TUser::getMinerIDByUserid($item['userid']);
+                        } else {
+                            $top['minerid'][] = TUser::getMinerIDByUserid($item['userid']);
+                        }
+                        $top['god'] = floatval($item["box"]) * intval($last["mul{$last['resultboxid']}"]);
+                        if (count($top['minerid']) > $num - 1) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                }
+            }
+        } else {
+            $sql     = "select MAX(box{$last['resultboxid']}) max from " . TGuessJewel::getTableName() . " where roundid={$r}";
+            $command = TGuessJewel::getDb()->createCommand($sql);
+            $max     = $command->queryOne();
+            $maxid   = $max ? intval($max['max']) : 0;
+
+            $sql     = "select MAX(box{$last['resultboxid']}) max from " . TGuessJewelDot::getTableName() . " where roundid={$r}";
+            $command = TGuessJewelDot::getDb()->createCommand($sql);
+            $dotmax  = $command->queryOne();
+
+            $maxid = $dotmax ? (floatval($dotmax['max']) > $maxid ? floatval($dotmax['max']) : $maxid) : $maxid;
+
+            $sql       = "select userid,box{$last['resultboxid']} from " . TGuessJewel::getTableName()
+                    . " where roundid={$r} AND box{$last['resultboxid']} ={$maxid} ";
+            $command   = TGuessJewel::getDb()->createCommand($sql);
+            $topresult = $command->queryAll();
+            if ($topresult && count($topresult) > 0) {
+                foreach ($topresult as $key => $item) {
+                    if ($item["box{$last['resultboxid']}"] > 0) {
+                        $mid = TUser::getMinerIDByUserid($item['userid']);
+                        if ($userid == $item['userid']) {
+                            if (isset($top['minerid'][0])) {
+                                $top['minerid'][1] = $top['minerid'][0];
+                            }
+                            $top['minerid'][0] = $mid;
+                        } else {
+                            $top['minerid'][] = $mid;
+                        }
+                        $count      = $item["box{$last['resultboxid']}"];
+                        $top['god'] = floatval($count) * intval($last["mul{$last['resultboxid']}"]);
+                        if (count($top['minerid']) > $num - 1) {
+                            break;
+                        }
+                    }
+                }
+            }
+            if (!isset($top['minerid']) || count($top['minerid']) < $num) {
+                $sql       = "select userid,box{$last['resultboxid']} from " . TGuessJewelDot::getTableName()
+                        . " where roundid={$r}  AND box{$last['resultboxid']}={$maxid} ";
+                $command   = TGuessJewel::getDb()->createCommand($sql);
+                $topresult = $command->queryAll();
+                if ($topresult && count($topresult) > 0) {
+                    foreach ($topresult as $key => $item) {
+                        if ($item["box{$last['resultboxid']}"] > 0) {
+                            $mid              = TUser::getMinerIDByUserid($item['userid']);
+                            $top['minerid'][] = $mid;
+                            $count            = $item["box{$last['resultboxid']}"];
+                            $top['god']       = floatval($count) * intval($last["mul{$last['resultboxid']}"]);
+                            if (count($top['minerid']) > $num - 1) {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            unset($topresult);
+        }
+        return $top;
+    }
+
+    public function actionCrystal() {
+        $start = microtime(true);
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $userid = $this->get_user_id();
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
+                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                return $ret;
+//throw new CHttpException(403);
+            }
+            try {
+                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER)->getAssertByUserid($userid, $this->getDevType());
+                $ret   = ($asset && $asset['r'] == 0) ? array('crystal' => intval($asset['crystal']), 'r' => 0, 'rd' => 'ok') : array('crystal' => 0, 'r' => -1, 'rd' => 'get crystal failed！');
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
+        }
+        return $ret;
+    }
+
+    /**
+     * 热度指数计算方法
+     * @param type $inparam
+     * @return int
+     */
+    private function exchangeFunc($inparam) {
+        $param = floatval($inparam);
+        if ($param < 1)
+            return 0;
+        return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2, log($param, 2) - log($param, 7) - log($param, 8)) + 3000);
+    }
+
+    public function actionAwardstatus() {
+        $start = microtime(true);
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $userid = $this->get_user_id();
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
+                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                return $ret;
+            }
+            try {
+                $filecache  = Yii::$app->filecache;
+                $awardmodel = TGuessJewelTopAward::model();
+                $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
+                if (!$lastrecord) {
+                    $lastrecord = $awardmodel->getLastRecord();
+                    $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
+                }
+
+                $ret['r']  = 0;
+                $ret['rd'] = "ok";
+                if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
+                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
+                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
+                    $left        = $awardmodel->awardLefttime();
+                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    if ($lefttime < 0) {
+                        $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
+                        $ret['status'] = 2; //等待结算
+                    } else {
+                        $ret['left']   = $lefttime;
+                        $ret['status'] = 1; //活动进行中
+                    }
+                } else {
+                    $working       = $awardmodel->awardWorking();
+                    $left          = $working ? 0 : $awardmodel->awardLefttime();
+                    $ret['left']   = ( $left && isset($left['left'])) ? intval($left['left']) : 0;
+                    $ret['status'] = -1; //活动进行中
+                }
+                $ret['id'] = date('Ymd');
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        return $ret;
+    }
+
+    public function actionAwardlist() {
+        $start = microtime(true);
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $userid = $this->get_user_id();
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
+                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                return $ret;
+            }
+            try {
+                $filecache  = Yii::$app->filecache;
+                $awardmodel = TGuessJewelTopAward::model();
+                $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
+                if (!$lastrecord) {
+                    $lastrecord = $awardmodel->getLastRecord();
+                    $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
+                }
+                $working = $awardmodel->awardWorking();
+                if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
+                    $lastround = $this->getLastResultRound();
+                    $award     = $filecache->get(self::GAME_NAME . 'awardlist');
+                    if ($award || $lastround['roundid'] != $award['roundid']) {
+                        $toplist = $awardmodel->getToplist(false);
+                        $top     = array();
+                        if ($toplist && isset($toplist['toplist'])) {
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
+                            if ($list && is_array($list) && count($list)) {
+                                foreach ($list as $rank => $user) {
+                                    if (!isset($user['luck']) || $user['luck'] == 0) {
+                                        $top[] = array('rank' => $rank + 1, 'minerid' => $user['minerid'], 'income' => intval($this->exchangeFunc($user['income'])), 'will' => $user['will']);
+                                    }
+                                }
+                            }
+                        }
+                        $award['top']     = $top;
+                        $award['id']      = date('Ymd');
+                        $award['roundid'] = $lastround['roundid'];
+                        $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
+                    }
+                    $left     = $awardmodel->awardLefttime();
+                    $lefttime = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    if ($lefttime < 0) {
+                        $lefttime = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
+                        $status   = 2; //等待结算
+                    } else {
+                        $lefttime = $lefttime;
+                        $status   = 1; //活动进行中
+                    }
+                } else {
+                    $award = $filecache->get(self::GAME_NAME . 'lastawardlist');
+                    if (!$award || $lastrecord['id'] != $award['id'] || $lastrecord['status'] != $award['status']) {
+                        $toplist = $awardmodel->getSettlementlist();
+                        $top     = array();
+                        if ($toplist && isset($toplist['toplist'])) {
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
+                            if ($list && is_array($list) && count($list)) {
+                                foreach ($list as $rank => $user) {
+                                    $top[] = array('rank' => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'], 'income' => intval($this->exchangeFunc($user['income'])), 'award' => isset($user['award']) ? $user['award'] : 0);
+                                }
+                            }
+                        }
+                        $award['id']     = $toplist['id'];
+                        $award['top']    = $top;
+                        $award['status'] = $lastrecord['status'];
+                        $filecache->set(self::GAME_NAME . 'lastawardlist', $award, 60);
+                    }
+                    $left     = $working ? 0 : $awardmodel->awardLefttime();
+                    $lefttime = ($left && isset($left['left'])) ? intval($left['left']) : 0;
+                    $status   = -1; //未开始
+                }
+
+                $dbcache = Yii::$app->redisCache;
+                $my      = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
+                if (!$my || !isset($my[$award['id']])) {
+                    $mye = intval($this->exchangeFunc($awardmodel->getUserSilver($userid, $award['id'])));
+                    if ($mye > 0) {
+                        $my[$award['id']] = $mye;
+                        $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
+                    } else {
+                        $my[$award['id']] = 0;
+                    }
+                }
+                $ret = array(
+                    'r'      => 0,
+                    'rd'     => 'ok',
+                    'my'     => $my[$award['id']],
+                    'top'    => $award['top'],
+                    'id'     => $award['id'],
+                    'status' => $status,
+                    'myid'   => TUser::getMinerIDByUserid($userid),
+                    'left'   => $lefttime
+                );
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        return $ret;
+    }
+
+    public function actionAward() {
+        $start = microtime(true);
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $userid = $this->get_user_id();
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
+                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                return $ret;
+            }
+            try {
+                $last       = intval($this->getRequestParam('get', 'last', 0));
+                $filecache  = Yii::$app->filecache;
+                $awardmodel = TGuessJewelTopAward::model();
+                $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
+                if (!$lastrecord) {
+                    $lastrecord = $awardmodel->getLastRecord();
+                    $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
+                }
+                if ($last) {
+                    $lastaward = $filecache->get(self::GAME_NAME . 'lastawardlist');
+                    if (!$lastaward || $lastrecord['id'] != $lastaward['id'] || $lastrecord['status'] != $lastaward['status']) {
+                        $toplist = $awardmodel->getSettlementlist();
+                        $top     = array();
+                        if ($toplist && isset($toplist['toplist'])) {
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
+                            if ($list && is_array($list) && count($list)) {
+                                foreach ($list as $rank => $user) {
+                                    $top[] = array('rank' => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'], 'income' => intval($this->exchangeFunc($user['income'])), 'award' => isset($user['award']) ? $user['award'] : 0);
+                                }
+                            }
+                        }
+                        $lastaward['id']     = $toplist['id'];
+                        $lastaward['top']    = $top;
+                        $lastaward['status'] = $lastrecord['status'];
+                        $filecache->set(self::GAME_NAME . 'lastawardlist', $lastaward, 60);
+                    }
+                }
+
+                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
+                    $lastround = $this->getLastResultRound();
+                    $award     = $filecache->get(self::GAME_NAME . 'awardlist');
+                    if ($award || $lastround['roundid'] != $award['roundid']) {
+                        $toplist = $awardmodel->getToplist($last);
+                        $top     = array();
+                        if ($toplist && isset($toplist['toplist'])) {
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
+                            if ($list && is_array($list) && count($list)) {
+                                foreach ($list as $rank => $user) {
+                                    if (!isset($user['luck']) || $user['luck'] == 0) {
+                                        $top[] = array('rank' => $rank + 1, 'minerid' => $user['minerid'], 'income' => intval($this->exchangeFunc($user['income'])), 'will' => $user['will']);
+                                    }
+                                }
+                            }
+                        }
+                        $award['top']     = $top;
+                        $award['roundid'] = $lastround['roundid'];
+                        $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
+                    }
+                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
+                    $ret['top']  = $award['top'];
+                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
+                    $left        = $awardmodel->awardLefttime();
+                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    if ($lefttime < 0) {
+                        $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
+                        $ret['status'] = 2; //等待结算
+                    } else {
+                        $ret['left']   = $lefttime;
+                        $ret['status'] = 1; //活动进行中
+                    }
+                    $ret['id'] = date('Ymd');
+                } elseif ($last) {
+                    $working     = $awardmodel->awardWorking();
+                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
+                    $ret['top']  = $lastaward['top'];
+                    $ret['id']   = $lastaward['id'];
+                    $dbcache     = Yii::$app->redisCache;
+                    $my          = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
+                    if (!$my) {
+                        $my = intval($this->exchangeFunc($awardmodel->getUserSilver($userid, $lastaward['id'])));
+                        $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
+                    }
+                    $ret['my']   = $my;
+                    $left        = $working ? 0 : $awardmodel->awardLefttime();
+                    $ret['left'] = ($left && isset($left['left'])) ? intval($left['left']) : 0;
+                } else {
+                    $working   = $awardmodel->awardWorking();
+                    $left      = $working ? 0 : $awardmodel->awardLefttime();
+                    $ret       = array('r' => -1, 'rd' => '未到活动时间', 'left' => ($left && isset($left['left']) ? intval($left['left']) : 0));
+                    $ret['id'] = date('Ymd');
+                }
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+            }
+        }
+        return $ret;
+    }
+
+}
