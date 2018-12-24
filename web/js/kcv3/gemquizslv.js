@@ -135,10 +135,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-        obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 + '万');
-        obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 + '万');
-        obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 + '万');
-        obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 + '万');
+        obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 .toFixed(2) + '万');
+        obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 .toFixed(2) + '万');
+        obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 .toFixed(2) + '万');
+        obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 .toFixed(2) + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -173,10 +173,10 @@ var render = {
     /*宝石倍数*/
     gemMul: function (obj) {
         cot.hide();
-        mul2.text(obj.red ? obj.red / 10000 * 2 + '万' : '2倍');
-        mul3.text(obj.green ? obj.green / 10000 * 3 + '万' : '3倍');
-        mul4.text(obj.blue ? obj.blue / 10000 * 6 + '万' : '6倍');
-        mul30.text(obj.purple ? obj.purple / 10000 * 50 + '万' : '50倍');
+        mul2.text(obj.red ? (obj.red / 10000 * 2).toFixed(2) + '万' : '2倍');
+        mul3.text(obj.green ? (obj.green / 10000 * 3) .toFixed(2) + '万' : '3倍');
+        mul4.text(obj.blue ? (obj.blue / 10000 * 6) .toFixed(2) + '万' : '6倍');
+        mul30.text(obj.purple ? (obj.purple / 10000 * 50) .toFixed(2) + '万' : '50倍');
         cot.show();
     },
     /*宝石数量重置*/
@@ -738,7 +738,7 @@ var Ani = {
             }
             ngetGem.show();
         } else {
-            var _gemNum = gemNum / 10000 + '万';
+            var _gemNum = gemNum / 10000 .toFixed(2) + '万';
             getGem.show();
             getGem.find('em').text(_gemNum);
         }
