@@ -84,6 +84,10 @@ html,body{ height:100%;}
 .jewelsum{ position:absolute; left:14px; right:14px; height:45px; line-height:45px; color:#fff; background-color:rgba(0,0,0,.2);}
 .jewelsum li{ -webkit-box-flex:1; width:25%; font-size:18px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}
 .jewelsum .i-jewel{ margin-top:-4px; width:35px; height:35px;}
+.jewelsum .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
+.jewelsum .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
+.jewelsum .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
+.jewelsum .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
 
 /* 猜中赚part */
 .handler{ position:relative; width:100%px; height: 222px; }
