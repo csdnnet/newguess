@@ -1,6 +1,5 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
         typeId = 1,
-        cost = 5000,
         isSupBet = 0,
         supmul = 40,
         turncost = 100,
@@ -137,10 +136,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-        obj.red * cost < 1000000 ? rjw.text(obj.red * cost) : rjw.text(obj.red * cost / 10000 + '万');
-        obj.green * cost < 1000000 ? gjw.text(obj.green * cost) : gjw.text(obj.green * cost / 10000 + '万');
-        obj.blue * cost < 1000000 ? bjw.text(obj.blue * cost) : bjw.text(obj.blue * cost / 10000 + '万');
-        obj.purple * cost < 1000000 ? pjw.text(obj.purple * cost) : pjw.text(obj.purple * cost / 10000 + '万');
+        obj.red  < 1000000 ? rjw.text(obj.red ) : rjw.text(obj.red  / 10000 + '万');
+        obj.green  < 1000000 ? gjw.text(obj.green ) : gjw.text(obj.green  / 10000 + '万');
+        obj.blue  < 1000000 ? bjw.text(obj.blue ) : bjw.text(obj.blue  / 10000 + '万');
+        obj.purple  < 1000000 ? pjw.text(obj.purple ) : pjw.text(obj.purple  / 10000 + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -170,19 +169,19 @@ var render = {
             pli.addClass('actived');
         }
         cot.hide();
-        rgem.text(obj.red * cost);
-        ggem.text(obj.green * cost);
-        bgem.text(obj.blue * cost);
-        pgem.text(obj.purple * cost);
+        rgem.text(obj.red);
+        ggem.text(obj.green);
+        bgem.text(obj.blue);
+        pgem.text(obj.purple);
         cot.show();
     },
     /*宝石倍数*/
     gemMul: function (obj) {
         cot.hide();
-        mul2.text(obj.red ? obj.red * cost / 10000 * 2 + '万' : '2倍');
-        mul3.text(obj.green ? obj.green * cost / 10000 * 3 + '万' : '3倍');
-        mul4.text(obj.blue ? obj.blue * cost / 10000 * 6 + '万' : '6倍');
-        mul30.text(obj.purple ? obj.purple * cost / 10000 * 50 + '万' : '50倍');
+        mul2.text(obj.red ? obj.red / 10000 * 2 + '万' : '2倍');
+        mul3.text(obj.green ? obj.green / 10000 * 3 + '万' : '3倍');
+        mul4.text(obj.blue ? obj.blue / 10000 * 6 + '万' : '6倍');
+        mul30.text(obj.purple ? obj.purple / 10000 * 50 + '万' : '50倍');
         cot.show();
     },
     /*宝石数量重置*/
@@ -340,34 +339,34 @@ var render = {
         render.thisRoundCount(_thisround);
     },
     /*投注动画数量*/
-    cashAni: function (num) {
-        rnb.text('+' + num);
-        gnb.text('+' + num);
-        bnb.text('+' + num);
-        pnb.text('+' + num);
-    },
+    // cashAni: function (num) {
+    //     rnb.text('+' + num);
+    //     gnb.text('+' + num);
+    //     bnb.text('+' + num);
+    //     pnb.text('+' + num);
+    // },
     /*超级投注普通投注改变样式*/
-    gemConutAni: function (sup) {
-        if (sup) {
-            if (!rli.hasClass('actived'))
-                rgem.text(supmul * cost);
-            if (!gli.hasClass('actived'))
-                ggem.text(supmul * cost);
-            if (!bli.hasClass('actived'))
-                bgem.text(supmul * cost);
-            if (!pli.hasClass('actived'))
-                pgem.text(supmul * cost);
-        } else {
-            if (!rli.hasClass('actived'))
-                rgem.text(cost);
-            if (!gli.hasClass('actived'))
-                ggem.text(cost);
-            if (!bli.hasClass('actived'))
-                bgem.text(cost);
-            if (!pli.hasClass('actived'))
-                pgem.text(cost);
-        }
-    },
+    // gemConutAni: function (sup) {
+    //     if (sup) {
+    //         if (!rli.hasClass('actived'))
+    //             rgem.text(supmul);
+    //         if (!gli.hasClass('actived'))
+    //             ggem.text(supmul);
+    //         if (!bli.hasClass('actived'))
+    //             bgem.text(supmul);
+    //         if (!pli.hasClass('actived'))
+    //             pgem.text(supmul);
+    //     } else {
+    //         if (!rli.hasClass('actived'))
+    //             rgem.text(1);
+    //         if (!gli.hasClass('actived'))
+    //             ggem.text(1);
+    //         if (!bli.hasClass('actived'))
+    //             bgem.text(1);
+    //         if (!pli.hasClass('actived'))
+    //             pgem.text(1);
+    //     }
+    // },
     /*渲染排行榜数据*/
     renderRank: function (data, my, left, myid, isFir) {
         var top1 = $('.quiz-rank-top1 .quiz-rank-detail');
@@ -832,7 +831,6 @@ var dataRender = function () {
                     _myturn = data.myturn;
                     sumGem = data.turn;
                     lsround = data.lastround;
-                    cost = data.cost;
                     /*如果轮数改变了那么更新上一轮总的数据*/
                     if (roundId !== _rid) {
                         render.lastRoundCount({
@@ -1156,7 +1154,6 @@ gemBtn.on('click', judCash);
     }
 
     setInterval(getGemCount, 5000);
-    render.cashAni(cost);
 
     /*a标签 active样式*/
     for (var i = 0; i < aLen; i++) {
