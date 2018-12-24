@@ -59,7 +59,7 @@ class JewelController extends \app\components\CMyController {
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
+                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -575,7 +575,7 @@ class JewelController extends \app\components\CMyController {
 //throw new CHttpException(403);
             }
             try {
-                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER)->getAssertByUserid($userid, $this->getDevType());
+                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL)->getAssertByUserid($userid, $this->getDevType());
                 $ret   = ($asset && $asset['r'] == 0) ? array('crystal' => intval($asset['crystal']), 'r' => 0, 'rd' => 'ok') : array('crystal' => 0, 'r' => -1, 'rd' => 'get crystal failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
