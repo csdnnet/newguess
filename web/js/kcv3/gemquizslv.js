@@ -1127,38 +1127,39 @@ function renderTurnCost(){
     $('#turn_cost').text(turncost);
 }
 
-function turnDouble(){
+function setTurnDouble(){
     if(turncost < turnMax){
         turncost *= 2;
         renderTurnCost(); 
     }
 }
 
-function turnMax(){
+function setTurnMax(){
     turncost = turnMax;
     renderTurnCost(); 
 }
 
-function turnHalve(){
+function setTurnHalve(){
     if(turncost > turnMin){
         turncost /= 2;
         renderTurnCost(); 
     }
 }
 
-function turnReset(){
+function setTurnReset(){
     turncost = turnMin;
+    renderTurnCost(); 
 }
 
 
 //加倍
-$('#turn_double').on('click', turnDouble);
+$('#turn_double').on('click', setTurnDouble);
 //max
-$('#turn_max').on('click',turnMax);
+$('#turn_max').on('click', setTurnMax);
 //1/2
-$('#turn_halve').on('click',turnHalve);
+$('#turn_halve').on('click', setTurnHalve);
 //重置
-$('#turn_reset').on('click',turnReset);
+$('#turn_reset').on('click', setTurnReset);
 
 //投入
 $('#btn_turn').on('click',function () {
