@@ -59,7 +59,8 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
         countDownP = $('p.countDown'),
         countDown = $('p.countDown em'),
         maxGemNum = $('div.maxGemNum'),
-        gemRem = $('span.quiz-sumbox em'),
+        gemRem = $('#text_balance'),
+        // gemRem = $('span.quiz-sumbox em'),
         aniLight = $('div.ani_light'),
         errPop = $('div.errPop'),
         errHide = $('a.err-hide'),
@@ -1058,7 +1059,17 @@ $('.close-btn').on('click', function () {
 });
 
 /*规则tap*/
-$('a.rulelink').on('click', function () {
+// $('a.rulelink').on('click', function () {
+//     helpHint.show();
+//     /*隐藏规则tap*/
+//     helpHintBtn.on('click', function () {
+//         helpHint.hide();
+//         helpHintBtn.off('click');
+//     });
+// });
+
+//规则
+$('#btn_rule').on('click', function () {
     helpHint.show();
     /*隐藏规则tap*/
     helpHintBtn.on('click', function () {
@@ -1151,6 +1162,7 @@ function setTurnReset(){
     renderTurnCost(); 
 }
 
+function showPaypop(){}
 
 //加倍
 $('#turn_double').on('click', setTurnDouble);
@@ -1160,11 +1172,15 @@ $('#turn_max').on('click', setTurnMax);
 $('#turn_halve').on('click', setTurnHalve);
 //重置
 $('#turn_reset').on('click', setTurnReset);
+//充值
+$('#btn_pay').on('click', showPaypop);
 
 //投入
 $('#btn_turn').on('click',function () {
     gemTap(typeId);
 });
+
+
 
 // var Pay = {
 //     init: function (btnId, callFn, wxFn, p) {
