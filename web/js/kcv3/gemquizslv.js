@@ -598,8 +598,8 @@ var getPep = function () {
             var _crystal, data = ret.data;
             switch (ret.r) {
                 case 0:
-                    _crystal = data.crystal;
-                    gemRem.text(_crystal);
+                    _crypto = data.crypto;
+                    gemRem.text(_crypto);
                     break;
                 default:
                     console.log(data.rd);

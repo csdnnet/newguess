@@ -157,6 +157,7 @@ class CrystalAsset extends CollectRecord {
      * @return int  the result
      */
     public function getAssertByUserid($userid, $devtype = GANDROID_ID) {
+        return array('r' => 0, 'rd' => 'OK', 'crypto' => 100000);
         try {
             $param = "r=" . self::$OSS_CRYSTAL_QUERY_ACTION[$this->pay_type] . "&uid={$userid}";
             foreach ($this->oss_crystal_domain as $item) {
@@ -164,7 +165,7 @@ class CrystalAsset extends CollectRecord {
                     $r = json_decode(CUtil::curl_get($item . "?{$param}", self::OSS_TIMEOUT), true);
                     if ($r && $r['iRet'] == 0) {
                         if (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_CRYSTAL) {
-                            return array('r' => 0, 'rd' => 'OK', 'unget_crystal' => $r['result']['unget_crystal'], 'crystal' => $r['result']['crystal']);
+                            return array('r' => 0, 'rd' => 'OK', 'crypto' => $r['result']['crypto']);
                         }
                     }
                 }

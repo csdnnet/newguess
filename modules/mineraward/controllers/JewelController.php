@@ -176,7 +176,7 @@ class JewelController extends \app\components\CMyController {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
                         $asset       = $crystalAsset->getAssertByUserid($userid, $this->getDevType());
                         if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = intval($asset['crystal']);
+                            $ret['crypto'] = intval($asset['crypto']);
                         } else {
                             $ret['crypto'] = 0;
                         }
@@ -577,7 +577,7 @@ class JewelController extends \app\components\CMyController {
             }
             try {
                 $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL)->getAssertByUserid($userid, $this->getDevType());
-                $ret   = ($asset && $asset['r'] == 0) ? array('crystal' => intval($asset['crystal']), 'r' => 0, 'rd' => 'ok') : array('crystal' => 0, 'r' => -1, 'rd' => 'get crystal failed！');
+                $ret   = ($asset && $asset['r'] == 0) ? array('crypto' => intval($asset['crypto']), 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
