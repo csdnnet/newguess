@@ -142,10 +142,6 @@ class CrystalAsset extends CollectRecord {
     public function getSign($add, $uid, $origin = '') {
         if ($this->action_id && $this->private_key) {
             $args = array('uid' => $uid, 'act_id' => $this->action_id, 'add' => $add);
-            if ($this->pay_type == self::OSS_CRYSTAL_PAY_SILVER) {
-                $type         = $origin ? $origin : Controller::device_typeid();
-                $args['type'] = $type;
-            }
             ksort($args); //签名步骤一：按字典序排序参数
             //$string = $this->formatUrlParams($args, ['sign', 'r']); //r、sign不参与签名            
             $string = $this->formatUrlParams($args, ['sign', 'r']) . "&sign={$this->private_key}"; //签名步骤二：在string后加入KEY            
@@ -162,20 +158,12 @@ class CrystalAsset extends CollectRecord {
     public function getAssertByUserid($userid, $devtype = GANDROID_ID) {
         try {
             $param = "r=" . self::$OSS_CRYSTAL_QUERY_ACTION[$this->pay_type] . "&uid={$userid}";
-            if ($this->pay_type == self::OSS_CRYSTAL_PAY_SILVER) {
-                $param .= "&type=" . ($devtype) . "&act_id={$this->action_id}"; // android or ios
-            }
             foreach ($this->oss_crystal_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $r = json_decode(CUtil::curl_get($item . "?{$param}", self::OSS_TIMEOUT), true);
                     if ($r && $r['iRet'] == 0) {
-                        if (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_SILVER) {
-                            $asset = (isset($r['result']['sm']) ? $r['result']['sm'] : 0) + ( $devtype == GIOS_ID ? (isset($r['result']['sf_ios']) ? $r['result']['sf_ios'] : 0) : (isset($r['result']['sf_android']) ? $r['result']['sf_android'] : 0));
-                            return array('r' => 0, 'rd' => 'OK', 'crystal' => $asset);
-                        } elseif (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_CRYSTAL) {
+                        if (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_CRYSTAL) {
                             return array('r' => 0, 'rd' => 'OK', 'unget_crystal' => $r['result']['unget_crystal'], 'crystal' => $r['result']['crystal']);
-                        } elseif (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_VIRTUAL_SILVER) {
-                            return array('r' => 0, 'rd' => 'OK', 'crystal' => $r['result']['silver']);
                         }
                     }
                 }
@@ -211,9 +199,6 @@ class CrystalAsset extends CollectRecord {
                 return array('r' => 0, 'rd' => 'OK');
             }
             $args = array('uid' => $userid, 'act_id' => $this->action_id, 'add' => $number, 'sign' => $this->getSign($number, $userid, $origin));
-            if ($this->pay_type == self::OSS_CRYSTAL_PAY_SILVER) {
-                $args['type'] = $origin; // android and ios or other
-            }
             $param    = "r=" . self::$OSS_CRYSTAL_SETTLEMENT_ACTION[$this->pay_type] . "&" . $this->formatUrlParams($args);
             $oldcryst = $this->getAssertByUserid($userid);
             foreach ($this->oss_crystal_domain as $item) {
