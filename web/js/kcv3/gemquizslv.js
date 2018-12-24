@@ -282,13 +282,13 @@ var render = {
     },
     /*初始化宝石位置及样式*/
     initGem: function () {
-        jewelBg.attr('class', 'i-jewel').css({
-            left: 0,
-            top: 0,
-            height: '210px',
-            width: '210px',
-            backgroundSize: '50%'
-        });
+        // jewelBg.attr('class', 'i-jewel').css({
+        //     left: 0,
+        //     top: 0,
+        //     height: '210px',
+        //     width: '210px',
+        //     backgroundSize: '50%'
+        // });
     },
     /*随机产生切割方式*/
     randomCut: function () {
@@ -765,33 +765,8 @@ var Ani = {
             _row = Math.ceil((turnId - 24) / 10) + 4;
             _line = (turnId - 24) % 10 + end * 10;
         }
-        jewelBg.animate({
-            left: (_line - 1) * 48 + 14,
-            top: (_row - 1) * 48 + 11,
-            height: '46px',
-            width: '46px',
-            backgroundSize: '100%'
-        }, 1000, 'ease-out', function () {
-            setTimeout(function () {
-                if (gemNum === 0) {
-                    if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-                        tipResult.text('很遗憾，您没有获得收益');
-                    } else {
-                        tipResult.text('真可惜，您没有参与本局游戏');
-                    }
-                    ngetGem.show();
-                } else {
-                    var _gemNum = gemNum / 10000 + '万';
-                    getGem.show();
-                    getGem.find('em').text(_gemNum);
-                }
-                stAni.removeClass('ani').addClass('fadeIn_stone');
-                if (turnId === 84) {
-                    render.fintimeDown(60);
-                    timecal.show();
-                    setTimeout(Ani.remove, 1000);
-                }
-            }, 1000);
+
+
         });
     }
 };
@@ -938,20 +913,20 @@ var dataRender = function () {
                                 waitCut.hide();
                                 /*根据开奖结果添加水晶样式*/
                                 setTimeout(function () {
-                                    switch (data.chess) {
-                                        case 1:
-                                            jewelBg.addClass('i-jewel-red');
-                                            break;
-                                        case 2:
-                                            jewelBg.addClass('i-jewel-green');
-                                            break;
-                                        case 3:
-                                            jewelBg.addClass('i-jewel-blue');
-                                            break;
-                                        case 4:
-                                            jewelBg.addClass('i-jewel-purple');
-                                            break;
-                                    }
+                                    // switch (data.chess) {
+                                    //     case 1:
+                                    //         jewelBg.addClass('i-jewel-red');
+                                    //         break;
+                                    //     case 2:
+                                    //         jewelBg.addClass('i-jewel-green');
+                                    //         break;
+                                    //     case 3:
+                                    //         jewelBg.addClass('i-jewel-blue');
+                                    //         break;
+                                    //     case 4:
+                                    //         jewelBg.addClass('i-jewel-purple');
+                                    //         break;
+                                    // }
                                     /*水晶飞入动画*/
                                     setTimeout(function () {
                                         Ani.gem(turnId, data.my, _myturn);
