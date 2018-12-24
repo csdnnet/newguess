@@ -193,6 +193,7 @@ class CrystalAsset extends CollectRecord {
      * @throws Exception
      */
     public function harvest($userid, $number, $type, $origin = GANDROID_ID, $device_id = null, $ext = '') {
+        return array('r' => 0, 'rd' => 'OK', 'orderid' => "1111111111111111111");
         try {
             if (!is_numeric($number)) {
                 throw new Exception('Param $number must be a numeric!');
