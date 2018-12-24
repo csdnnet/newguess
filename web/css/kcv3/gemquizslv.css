@@ -254,7 +254,7 @@ html,body{ height:100%;}
 .g-lbltip::after{ top: 7px; }
 .poptxt,.poptxt-loading{ position:absolute; left:50%; top:0; padding:20px 25px; background-color:rgba(57,62,63,.9); border-radius:10px; z-index:100;}
 .poptxt-loading{ -webkit-transform:translateX(-50%); transform:translateX(-50%);}
-.poptxt{ margin-left:-170px; padding:20px 0; width:394px; text-align:center; -webkit-animation:bottomIn .6s linear both; animation:bottomIn .6s linear both;}
+.poptxt{ margin-left:-197px; padding:20px 0; width:394px; text-align:center; -webkit-animation:bottomIn .6s linear both; animation:bottomIn .6s linear both;}
 .poptxt-1{ font-size:30px; color:#e5e330;}
 .poptxt-1 em{ color:#ff2b2b;}
 .poptxt-2{ font-size:28px; color:#fff;}
