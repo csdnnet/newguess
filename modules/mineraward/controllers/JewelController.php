@@ -124,7 +124,7 @@ class JewelController extends \app\components\CMyController {
                                 $command->bindParam(':box3', $box[3]);
                                 $command->bindParam(':box4', $box[4]);
                                 $command->bindParam(':status', $status);
-                                $command->bindParam(':time', $time);
+                                $command->bindParam(':ctime', $time);
                                 $command->bindParam(':expire', $guessJewel['expire']);
                                 $type      = $this->getDevType();
                                 $command->bindParam(':type', $type);
