@@ -66,8 +66,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     </i>
                 </div>
 
-             <!--    <ul class="gamelist">
-                </ul>
+<!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
                     <ul class="wbox" id="alc">
                         <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span>0</span></li>
@@ -75,7 +74,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span>0</span></li>
                         <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span>0</span></li>
                     </ul>
-                </div> -->
+                </div>
             </div>
 
             <!-- 分界线 -->
