@@ -1,8 +1,12 @@
-var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, typeId, rankType, rankTiIn,
+var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
+        typeId = 1,
         cost = 5000,
         isSupBet = 0,
         supmul = 40,
-        stageW = '普通模式，单次花费' + cost + '秘银',
+        turncost = 100,
+        turnMax = 102400,
+        turnMin = 100,
+        // stageW = '普通模式，单次花费' + cost + '秘银',
         roc = $('#roc'),
         alc = $('#alc'),
         cot = $('#cot'),
@@ -103,8 +107,9 @@ var config = {
         "-webkit-transform": "scale(" + zoom + ")",
         "height": winH / zoom
     });
-    getRankType(0);
+    // getRankType(0);
     $('#quiz-GG').show();
+    gemBtn.on('click', judCash);
 })();
 
 
@@ -268,7 +273,6 @@ var render = {
                 getGem.hide();
                 ngetGem.hide();
                 countDownP.show();
-                gemBtn.on('tap', judCash).removeClass('jewelbg-disable');
                 stAni.removeClass('fadeIn_stone');
                 break;
             case 1:
@@ -276,7 +280,7 @@ var render = {
                 ngetGem.hide();
             case 2:
                 countDownP.hide();
-                gemBtn.off('tap').addClass('jewelbg-disable');
+                gemBtn.off('click').addClass('jewelbg-disable');
                 break;
         }
     },
@@ -421,8 +425,8 @@ var render = {
 /*宝石投注*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
-            _cid = _typeid;
-    gemBtn.off('tap');
+        _cid = _typeid;
+    gemBtn.off('click');
     quizPop.show();
     /*投注请求*/
     $.ajax({
@@ -501,11 +505,9 @@ var gemTap = function (_typeid) {
                 default:
                     popTip(data.rd);
             }
-            gemBtn.on('tap', judCash);
         },
         error: function () {
             quizPop.hide();
-            gemBtn.on('tap', judCash);
             popTip('网络不好，请稍后再试');
         }
     });
@@ -888,7 +890,7 @@ var dataRender = function () {
                         render.currentRoundGem(round);
                         isRe = true;
                         render.calThisRound(_round);
-                        getRankType(0);
+                        // getRankType(0);
                     }
                     render.changeStatus(sta);
                     switch (sta) {
@@ -1023,82 +1025,82 @@ var dataRender = function () {
 };
 dataRender();
 
-$("#conCash").on('tap', function () {
-    gemTap(typeId);
-});
+// $("#conCash").on('click', function () {
+//     gemTap(typeId);
+// });
 
 /*宝石下注提示隐藏tap*/
-gemTBtn.on('tap', function () {
+gemTBtn.on('click', function () {
     if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
         setCookie('gemCashMl', true);
         isGemHint = false;
-        gemTBtn.off('tap');
+        gemTBtn.off('click');
     }
     gemTapHint.hide();
 });
 
 
 /*错误提示框隐藏并且重新刷新数据*/
-errHide.on('tap', function () {
+errHide.on('click', function () {
     popid.hide();
 });
 
-// rBtn.on('tap', reset);
+// rBtn.on('click', reset);
 
-$('#nCharge,#yCharge').on('tap', function () {
+$('#nCharge,#yCharge').on('click', function () {
     myrecharge.hide();
 });
 
 /*关闭获奖界面*/
-$('.close-btn').on('tap', function () {
+$('.close-btn').on('click', function () {
     getGem.hide();
     ngetGem.hide();
 });
 
 /*规则tap*/
-$('a.rulelink').on('tap', function () {
+$('a.rulelink').on('click', function () {
     helpHint.show();
     /*隐藏规则tap*/
-    helpHintBtn.on('tap', function () {
+    helpHintBtn.on('click', function () {
         helpHint.hide();
-        helpHintBtn.off('tap');
+        helpHintBtn.off('click');
     });
 });
 
 /*关闭排行榜*/
-$('#reGemBtn').on('tap', function () {
+$('#reGemBtn').on('click', function () {
     $('#rank').hide();
 });
 
 /*打开排行榜*/
-$('.prize').on('tap', function () {
+$('.prize').on('click', function () {
     $('#rank').show();
     getRank(rankType, 0);
 });
 
 /*十倍投注*/
-$('#supbet').on('tap', function () {
-    $(this).addClass('on');
-    $('#norbet').removeClass('on');
-    cot.addClass('handler-decalist');
-    isSupBet = 1;
-    render.cashAni(cost * supmul);
-    render.gemConutAni(1);
-    stageW = '超级模式，单次花费' + cost * supmul + '秘银';
-    stageInfo.text(stageW);
-});
+// $('#supbet').on('click', function () {
+//     $(this).addClass('on');
+//     $('#norbet').removeClass('on');
+//     cot.addClass('handler-decalist');
+//     isSupBet = 1;
+//     render.cashAni(cost * supmul);
+//     render.gemConutAni(1);
+//     stageW = '超级模式，单次花费' + cost * supmul + '秘银';
+//     stageInfo.text(stageW);
+// });
 
 /*正常投注*/
-$('#norbet').on('tap', function () {
-    $(this).addClass('on');
-    $('#supbet').removeClass('on');
-    cot.removeClass('handler-decalist');
-    isSupBet = 0;
-    render.cashAni(cost);
-    render.gemConutAni(0);
-    stageW = '普通模式，单次花费' + cost + '秘银';
-    stageInfo.text(stageW);
-});
+// $('#norbet').on('click', function () {
+//     $(this).addClass('on');
+//     $('#supbet').removeClass('on');
+//     cot.removeClass('handler-decalist');
+//     isSupBet = 0;
+//     render.cashAni(cost);
+//     render.gemConutAni(0);
+//     stageW = '普通模式，单次花费' + cost + '秘银';
+//     stageInfo.text(stageW);
+// });
 
 function getURLP(name) {
     var url = window.location.search,
@@ -1108,61 +1110,107 @@ function getURLP(name) {
 }
 
 function judCash() {
-    var _typeId = $(this).attr('data-typeid');
-    if (isGemHint) {
-        gemTapHint.show();
-        typeId = _typeId;
-    } else {
-        gemTap(_typeId);
+    chooseGems(this);
+}
+
+function chooseGems(btn) {
+    typeId = $(btn).attr('data-typeid');
+    updateGemsTtnStyle(btn);
+}
+
+function updateGemsTtnStyle(btn) {
+    gemBtn.attr('class','jewelbg');
+    $(btn).addClass(' jewelbg-on');
+}
+
+function renderTurnCost(){
+    $('#turn_cost').text(turncost);
+}
+
+function turnDouble(){
+    if(turncost < turnMax){
+        turncost *= 2;
+        renderTurnCost(); 
     }
 }
 
-var Pay = {
-    init: function (btnId, callFn, wxFn, p) {
-        // 绑定“充值xx按钮”事件
-        btnId.on('tap', Pay.__popPay);
-
-        // 定义支付成功回调函数
-        Pay.__doSuccesCallFn(callFn);
-        Pay.__doSuccessWxFn(wxFn);
-
-        // 为 Pay类新增方法
-        if (p)
-            typeof p.closeFn !== 'undefined' && Pay.__closeFn(p.closeFn);
-    },
-    // 打开充值弹窗
-    // __popPay: function () {
-    //     var pop_pay = $('#pop_iframe_pay');
-    //     pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
-    //     pop_pay.show();
-    //     return false;
-    // },
-    // 页面支付成功回调函数
-    __doSuccesCallFn: function (fn) {
-        window.PaySuccessCallFn = function (p) {
-            typeof fn === 'function' && fn(p);
-        };
-    },
-    // 微信支付成功回调函数
-    __doSuccessWxFn: function (fn) {
-        window.PaySuccessWxFn = function (diamond) {
-            typeof fn === 'function' && fn(diamond);
-            // 更新充值组件数据
-            $('#pop_iframe_pay').find('iframe')[0].contentWindow.PaySuccessWxFn(diamond);
-        };
-    }
-};
-
-if (isNewV) {
-    Pay.init($('a.btn-quiz-recharge,#yCharge'), function () {
-        getPep();
-        location.href = config.refresh;
-    });
-} else {
-    $('a.btn-quiz-recharge,#yCharge').on('tap', function () {
-        popTip('您的app版本较低，请更新到最新版本，再使用充值功能');
-    });
+function turnMax(){
+    turncost = turnMax;
+    renderTurnCost(); 
 }
+
+function turnHalve(){
+    if(turncost > turnMin){
+        turncost /= 2;
+        renderTurnCost(); 
+    }
+}
+
+function turnReset(){
+    turncost = turnMin;
+}
+
+
+//加倍
+$('#turn_double').on('click', turnDouble);
+//max
+$('#turn_max').on('click',turnMax);
+//1/2
+$('#turn_halve').on('click',turnHalve);
+//重置
+$('#turn_reset').on('click',turnReset);
+
+//投入
+$('#btn_turn').on('click',function () {
+    gemTap(typeId);
+});
+
+// var Pay = {
+//     init: function (btnId, callFn, wxFn, p) {
+//         // 绑定“充值xx按钮”事件
+//         btnId.on('click', Pay.__popPay);
+//
+//         // 定义支付成功回调函数
+//         Pay.__doSuccesCallFn(callFn);
+//         Pay.__doSuccessWxFn(wxFn);
+//
+//         // 为 Pay类新增方法
+//         if (p)
+//             typeof p.closeFn !== 'undefined' && Pay.__closeFn(p.closeFn);
+//     },
+//     // 打开充值弹窗
+//     // __popPay: function () {
+//     //     var pop_pay = $('#pop_iframe_pay');
+//     //     pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
+//     //     pop_pay.show();
+//     //     return false;
+//     // },
+//     // 页面支付成功回调函数
+//     __doSuccesCallFn: function (fn) {
+//         window.PaySuccessCallFn = function (p) {
+//             typeof fn === 'function' && fn(p);
+//         };
+//     },
+//     // 微信支付成功回调函数
+//     __doSuccessWxFn: function (fn) {
+//         window.PaySuccessWxFn = function (diamond) {
+//             typeof fn === 'function' && fn(diamond);
+//             // 更新充值组件数据
+//             $('#pop_iframe_pay').find('iframe')[0].contentWindow.PaySuccessWxFn(diamond);
+//         };
+//     }
+// };
+
+// if (isNewV) {
+//     Pay.init($('a.btn-quiz-recharge,#yCharge'), function () {
+//         getPep();
+//         location.href = config.refresh;
+//     });
+// } else {
+//     $('a.btn-quiz-recharge,#yCharge').on('click', function () {
+//         popTip('您的app版本较低，请更新到最新版本，再使用充值功能');
+//     });
+// }
 
 (function () {
     var gemCash = getCookie('gemCashMl'),
@@ -1180,11 +1228,11 @@ if (isNewV) {
     /*本地存储帮助界面展示状态*/
     // if (!gemHelp) {
     // 宝石下注提示隐藏tap
-    // gemMy.on('tap', function() {
+    // gemMy.on('click', function() {
     //     if (($("#g-lbl-my input[type='checkbox']").is(':checked'))) {
     //         setCookie('gemHelpMl', true, 7);
     //         isGemHint = false;
-    //         gemMy.off('tap');
+    //         gemMy.off('click');
     //     }
     //     quizPopMy.hide();
     // });
@@ -1193,9 +1241,9 @@ if (isNewV) {
     // setCookie('gemHelp', true/*, 365*/);
 
     // 隐藏规则tap
-    // helpHintBtn.on('tap', function() {
+    // helpHintBtn.on('click', function() {
     //     quizPopMy.hide();
-    //     helpHintBtn.off('tap');
+    //     helpHintBtn.off('click');
     // });
     // }
 
@@ -1203,5 +1251,4 @@ if (isNewV) {
     for (var i = 0; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () {}, false);
     }
-
 })();

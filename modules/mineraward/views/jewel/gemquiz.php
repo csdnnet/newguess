@@ -6,7 +6,7 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
-$bundler->js[]  = 'js/common/zepto.min.js';
+$bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
@@ -128,7 +128,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <li class="redgem">
                         <p>猜中赚<span id="mul2">2倍</span></p>
                         <!-- icon -->
-                        <a class="jewelbg" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
+                        <a class="jewelbg jewelbg-on" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
                         <div class="bet-num">铜矿</div>
 
                         <div class="addnumbox rednumbox" style="display:;"><i class="i-jewel i-jewel-red"></i></div>
@@ -168,14 +168,14 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <!-- 按钮 -->
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
-                    <button class="btn-harf"> 1/2 </button>
-                    <div class="btn-num-wrap">10000 GXS</div>
-                    <button class="btn-double"> 2倍 </button>
-                    <button class="btn-max"> MAX </button>
+                    <button class="btn-harf" id="turn_halve"> 1/2 </button>
+                    <div class="btn-num-wrap" id="turn_cost">10000 GXS</div>
+                    <button class="btn-double" id="turn_double"> 2倍 </button>
+                    <button class="btn-max" id="turn_max"> MAX </button>
                 </div>
                 <div class="btn-box btn-box-bot">
-                    <button class="btn-reset"> 重置 </button>
-                    <button class="btn-pay"> 投入 </button>
+                    <button class="btn-reset" id="turn_reset"> 重置 </button>
+                    <button class="btn-pay" id="btn_turn"> 投入 </button>
                 </div>
                 <!-- <button></button> -->
             </div>
