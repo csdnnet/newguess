@@ -14,6 +14,7 @@ use app\components\CFrequency;
 use app\modules\mineraward\models\CrystalAsset;
 use app\models\CUtil;
 use app\modules\mineraward\models\TGameJewelFollow;
+use app\modules\mineraward\models\TUser;
 
 class JewelController extends \app\components\CMyController {
 
@@ -371,11 +372,11 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
 //top
-                            $top = $filecache->get(self::GAME_NAME . 'top');
-                            if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
-                                $top = $this->getToplist($userid, $rid, $tid, $status, $lastsult, 2);
-                                $filecache->set(self::GAME_NAME . 'top', $top, 120);
-                            }
+//                            $top = $filecache->get(self::GAME_NAME . 'top');
+//                            if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
+//                                $top = $this->getToplist($userid, $rid, $tid, $status, $lastsult, 2);
+//                                $filecache->set(self::GAME_NAME . 'top', $top, 120);
+//                            }
 // round
                             $resultlist = $filecache->get(self::GAME_NAME . 'round');
                             if (!$resultlist || $roundiddata['roundid'] != $rid || $roundiddata == false || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
@@ -402,7 +403,7 @@ class JewelController extends \app\components\CMyController {
                                 'lastround' => $lastround,
                                 'roundid'   => $rid,
                                 'turnid'    => $tid,
-                                'top'       => $top ? $top : '',
+                                // 'top'       => $top ? $top : '',
                                 'round'     => $resultlist,
                                 'status'    => $status,
                                 'chess'     => $resultboxid
