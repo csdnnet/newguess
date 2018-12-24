@@ -688,21 +688,21 @@ var getGemCount = function () {
 var Ani = {
     /*大奖跑马灯效果*/
     info: function (time) {
-        cir.show();
-        var _cirW = parseInt(stageWait.css('width'));
-        $('head style').eq(0).text(
-                '.handler-notice-pbox{ -webkit-animation:roll_p 10s linear both;}' +
-                '@-webkit-keyframes roll_p{' +
-                '0%{-webkit-transform:translateX(100%);}' +
-                '100%{-webkit-transform:translateX(' + (-_cirW) + 'px);}' +
-                '}');
-        setTimeout(function () {
-            stage.animate({
-                top: 0
-            }, 300, 'ease-out');
-            stageInfo.text(stageW);
-            cir.hide();
-        }, 10000);
+        // cir.show();
+        // var _cirW = parseInt(stageWait.css('width'));
+        // $('head style').eq(0).text(
+        //         '.handler-notice-pbox{ -webkit-animation:roll_p 10s linear both;}' +
+        //         '@-webkit-keyframes roll_p{' +
+        //         '0%{-webkit-transform:translateX(100%);}' +
+        //         '100%{-webkit-transform:translateX(' + (-_cirW) + 'px);}' +
+        //         '}');
+        // setTimeout(function () {
+        //     stage.animate({
+        //         top: 0
+        //     }, 300, 'ease-out');
+        //     stageInfo.text(stageW);
+        //     cir.hide();
+        // }, 10000);
     },
     /*宝石动画下注*/
     gemTap: function (id) {
@@ -953,20 +953,20 @@ var dataRender = function () {
                                     //         break;
                                     // }
                                     /*水晶飞入动画*/
-                                    setTimeout(function () {
-                                        Ani.gem(turnId, data.my, _myturn);
-                                        /*显示获奖信息代替状态栏*/
-                                        setTimeout(function () {
-                                            stage.animate({
-                                                top: -46
-                                            }, 300, 'ease-out', function () {
-                                                stageWait.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) / 10000 + '万' + '</em>秘银');
-                                                Ani.info();
-                                                getPep();
-                                            });
-                                        }, 3000);
-                                        render.calThisRound(_round);
-                                    }, 700);
+                                    // setTimeout(function () {
+                                    //     Ani.gem(turnId, data.my, _myturn);
+                                    //     /*显示获奖信息代替状态栏*/
+                                    //     setTimeout(function () {
+                                    //         stage.animate({
+                                    //             top: -46
+                                    //         }, 300, 'ease-out', function () {
+                                    //             stageWait.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) / 10000 + '万' + '</em>秘银');
+                                    //             Ani.info();
+                                    //             getPep();
+                                    //         });
+                                    //     }, 3000);
+                                    //     render.calThisRound(_round);
+                                    // }, 700);
                                 }, 1800);
                                 // rBtn.removeClass('btn-1').addClass('btn-3');
                                 location.href = config.refresh;
