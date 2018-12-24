@@ -55,6 +55,7 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
         stage = $('div.stage'),
         cir = stage.find('div.handler-notice-pbox'),
         stageWait = stage.find('p.stageWait'),
+        textNotice = $('#text_notice'),
         stageInfo = stage.find('p.stageInfo'),
         countDownP = $('p.countDown'),
         countDown = $('p.countDown em'),
@@ -110,7 +111,6 @@ var config = {
     });
     // getRankType(0);
     $('#quiz-GG').show();
-    gemBtn.on('click', judCash);
 })();
 
 
@@ -648,44 +648,6 @@ var getGemCount = function () {
     }
 };
 
-/*重置*/
-/*var reset = function() {
- if(rBtn.hasClass('btn-1')){
- $.ajax({
- url: config.reset,
- type: "get",
- dataType: "json",
- data: {
- roundid: roundId,
- turnid: turnId
- },
- success: function(ret) {
- var _crystal,data = ret.data;
- _crystal = data.crystal;
- switch (ret.r) {
- case 0:
- sumGem = data.turn;
- render.gemAllConut({
- red: sumGem[1] || 0,
- green: sumGem[2] || 0,
- blue: sumGem[3] || 0,
- purple: sumGem[4] || 0
- });
- render.gemCashReset();
- gemRem.text(_crystal);
- rBtn.addClass('btn-3').removeClass('btn-1');
- location.href = config.refresh;
- break;
- default:
- popTip(data.rd);
- }
- },
- error: function() {
- popTip('重置失败，请重试');
- }
- });
- }
- };*/
 
 /*动画效果*/
 var Ani = {
@@ -963,8 +925,8 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    //             stageWait.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) / 10000 + '万' + '</em>秘银');
-                                    //             Ani.info();
+                                                textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXS');
+                                                // Ani.info();
                                     //             getPep();
                                     //         });
                                     //     }, 3000);
@@ -1180,6 +1142,8 @@ $('#btn_turn').on('click',function () {
     gemTap(typeId);
 });
 
+//下注
+gemBtn.on('click', judCash);
 
 
 // var Pay = {

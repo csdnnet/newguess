@@ -30,7 +30,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
-                <p>恭喜XXX获得了大奖66666666</p>
+                <p id="text_notice">恭喜XXX获得了大奖66666666</p>
             </header>
             <div class="header-per">
                 <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
@@ -169,7 +169,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
-                    <div class="btn-num-wrap"><span id="turn_cost">-</span> GXS</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">100</span> GXS</div>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                 </div>
