@@ -1115,9 +1115,9 @@ function chooseGems(btn) {
     updateGemsTtnStyle(btn);
 }
 
-function updateGemsTtnStyle(this) {
+function updateGemsTtnStyle(btn) {
     gemBtn.attr('class','jewelbg');
-    $(this).addClass(' jewelbg-on');
+    $(btn).addClass(' jewelbg-on');
 }
 
 // var Pay = {
