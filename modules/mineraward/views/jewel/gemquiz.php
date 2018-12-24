@@ -128,7 +128,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <li class="redgem">
                         <p>猜中赚<span id="mul2">2倍</span></p>
                         <!-- icon -->
-                        <a class="jewelbg" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
+                        <a class="jewelbg jewelbg-on" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
                         <div class="bet-num">铜矿</div>
 
                         <div class="addnumbox rednumbox" style="display:;"><i class="i-jewel i-jewel-red"></i></div>
