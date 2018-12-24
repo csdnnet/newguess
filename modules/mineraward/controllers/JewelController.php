@@ -13,6 +13,7 @@ use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\components\CFrequency;
 use app\modules\mineraward\models\CrystalAsset;
 use app\models\CUtil;
+use app\modules\mineraward\models\TGameJewelFollow;
 
 class JewelController extends \app\components\CMyController {
 
