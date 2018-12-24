@@ -223,7 +223,7 @@ class JewelController extends Controller {
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
                                 if ($alluser && count($alluser) > 0) {
-                                    $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
+                                    $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                                     foreach ($alluser as $i => $item) {
                                         $count = $item["box{$resultboxid}"];
                                         $cost  = floatval($item["box{$resultboxid}"]);
@@ -695,7 +695,7 @@ class JewelController extends Controller {
 
         echo date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
         if ($alluser && count($alluser) > 0) {
-            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
+            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
             foreach ($alluser as $i => $item) {
                 $roundid = $item['roundid'];
                 $turnid  = $item['turnid'];
