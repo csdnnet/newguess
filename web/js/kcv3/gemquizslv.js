@@ -1,7 +1,5 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
         typeId = 1,
-        cost = 5000,
-        isSupBet = 0,
         supmul = 40,
         turncost = 100,
         turnMax = 102400,
@@ -137,52 +135,48 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-        obj.red * cost < 1000000 ? rjw.text(obj.red * cost) : rjw.text(obj.red * cost / 10000 + '万');
-        obj.green * cost < 1000000 ? gjw.text(obj.green * cost) : gjw.text(obj.green * cost / 10000 + '万');
-        obj.blue * cost < 1000000 ? bjw.text(obj.blue * cost) : bjw.text(obj.blue * cost / 10000 + '万');
-        obj.purple * cost < 1000000 ? pjw.text(obj.purple * cost) : pjw.text(obj.purple * cost / 10000 + '万');
+        obj.red  < 1000000 ? rjw.text(obj.red ) : rjw.text(obj.red  / 10000 + '万');
+        obj.green  < 1000000 ? gjw.text(obj.green ) : gjw.text(obj.green  / 10000 + '万');
+        obj.blue  < 1000000 ? bjw.text(obj.blue ) : bjw.text(obj.blue  / 10000 + '万');
+        obj.purple  < 1000000 ? pjw.text(obj.purple ) : pjw.text(obj.purple  / 10000 + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
     gemConut: function (obj) {
         if (obj.red === 0) {
-            isSupBet ? obj.red = supmul : obj.red = 1;
             rli.removeClass('actived');
         } else {
             rli.addClass('actived');
         }
         if (obj.green === 0) {
-            isSupBet ? obj.green = supmul : obj.green = 1;
             gli.removeClass('actived');
         } else {
             gli.addClass('actived');
         }
         if (obj.blue === 0) {
-            isSupBet ? obj.blue = supmul : obj.blue = 1;
             bli.removeClass('actived');
         } else {
             bli.addClass('actived');
         }
         if (obj.purple === 0) {
-            isSupBet ? obj.purple = supmul : obj.purple = 1;
             pli.removeClass('actived');
         } else {
             pli.addClass('actived');
         }
         cot.hide();
-        rgem.text(obj.red * cost);
-        ggem.text(obj.green * cost);
-        bgem.text(obj.blue * cost);
-        pgem.text(obj.purple * cost);
+        rgem.text(obj.red);
+        ggem.text(obj.green);
+        bgem.text(obj.blue);
+        pgem.text(obj.purple);
         cot.show();
     },
     /*宝石倍数*/
     gemMul: function (obj) {
         cot.hide();
-        mul2.text(obj.red ? obj.red * cost / 10000 * 2 + '万' : '2倍');
-        mul3.text(obj.green ? obj.green * cost / 10000 * 3 + '万' : '3倍');
-        mul4.text(obj.blue ? obj.blue * cost / 10000 * 6 + '万' : '6倍');
-        mul30.text(obj.purple ? obj.purple * cost / 10000 * 50 + '万' : '50倍');
+        mul2.text(obj.red ? obj.red / 10000 * 2 + '万' : '2倍');
+        mul3.text(obj.green ? obj.green / 10000 * 3 + '万' : '3倍');
+        mul4.text(obj.blue ? obj.blue / 10000 * 6 + '万' : '6倍');
+        mul30.text(obj.purple ? obj.purple / 10000 * 50 + '万' : '50倍');
         cot.show();
     },
     /*宝石数量重置*/
@@ -281,7 +275,6 @@ var render = {
                 ngetGem.hide();
             case 2:
                 countDownP.hide();
-                gemBtn.off('click').addClass('jewelbg-disable');
                 break;
         }
     },
@@ -340,34 +333,34 @@ var render = {
         render.thisRoundCount(_thisround);
     },
     /*投注动画数量*/
-    cashAni: function (num) {
-        rnb.text('+' + num);
-        gnb.text('+' + num);
-        bnb.text('+' + num);
-        pnb.text('+' + num);
-    },
+    // cashAni: function (num) {
+    //     rnb.text('+' + num);
+    //     gnb.text('+' + num);
+    //     bnb.text('+' + num);
+    //     pnb.text('+' + num);
+    // },
     /*超级投注普通投注改变样式*/
-    gemConutAni: function (sup) {
-        if (sup) {
-            if (!rli.hasClass('actived'))
-                rgem.text(supmul * cost);
-            if (!gli.hasClass('actived'))
-                ggem.text(supmul * cost);
-            if (!bli.hasClass('actived'))
-                bgem.text(supmul * cost);
-            if (!pli.hasClass('actived'))
-                pgem.text(supmul * cost);
-        } else {
-            if (!rli.hasClass('actived'))
-                rgem.text(cost);
-            if (!gli.hasClass('actived'))
-                ggem.text(cost);
-            if (!bli.hasClass('actived'))
-                bgem.text(cost);
-            if (!pli.hasClass('actived'))
-                pgem.text(cost);
-        }
-    },
+    // gemConutAni: function (sup) {
+    //     if (sup) {
+    //         if (!rli.hasClass('actived'))
+    //             rgem.text(supmul);
+    //         if (!gli.hasClass('actived'))
+    //             ggem.text(supmul);
+    //         if (!bli.hasClass('actived'))
+    //             bgem.text(supmul);
+    //         if (!pli.hasClass('actived'))
+    //             pgem.text(supmul);
+    //     } else {
+    //         if (!rli.hasClass('actived'))
+    //             rgem.text(1);
+    //         if (!gli.hasClass('actived'))
+    //             ggem.text(1);
+    //         if (!bli.hasClass('actived'))
+    //             bgem.text(1);
+    //         if (!pli.hasClass('actived'))
+    //             pgem.text(1);
+    //     }
+    // },
     /*渲染排行榜数据*/
     renderRank: function (data, my, left, myid, isFir) {
         var top1 = $('.quiz-rank-top1 .quiz-rank-detail');
@@ -427,7 +420,6 @@ var render = {
 var gemTap = function (_typeid) {
     var _turn, _myturn,
         _cid = _typeid;
-    gemBtn.off('click');
     quizPop.show();
     /*投注请求*/
     $.ajax({
@@ -493,7 +485,6 @@ var gemTap = function (_typeid) {
                     /*投注次数达到上限*/
                 case - 1:
                     var _cashType;
-                    isSupBet ? _cashType = '超级' : _cashType = '普通';
                     maxGemNum.find('#maxmet p').text(_cashType + '模式最高不能超过 400 次');
                     maxGemNum.show();
                     setTimeout(function () {
@@ -739,18 +730,18 @@ var Ani = {
         //     backgroundSize: '100%'
         // }, 1000, 'ease-out', function () {
         //     setTimeout(function () {
-        //         if (gemNum === 0) {
-        //             if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-        //                 tipResult.text('很遗憾，您没有获得收益');
-        //             } else {
-        //                 tipResult.text('真可惜，您没有参与本局游戏');
-        //             }
-        //             ngetGem.show();
-        //         } else {
-        //             var _gemNum = gemNum / 10000 + '万';
-        //             getGem.show();
-        //             getGem.find('em').text(_gemNum);
-        //         }
+                if (gemNum === 0) {
+                    if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
+                        tipResult.text('很遗憾，您没有获得收益');
+                    } else {
+                        tipResult.text('真可惜，您没有参与本局游戏');
+                    }
+                    ngetGem.show();
+                } else {
+                    var _gemNum = gemNum / 10000 + '万';
+                    getGem.show();
+                    getGem.find('em').text(_gemNum);
+                }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
         //             render.fintimeDown(60);
@@ -832,7 +823,6 @@ var dataRender = function () {
                     _myturn = data.myturn;
                     sumGem = data.turn;
                     lsround = data.lastround;
-                    cost = data.cost;
                     /*如果轮数改变了那么更新上一轮总的数据*/
                     if (roundId !== _rid) {
                         render.lastRoundCount({
@@ -920,7 +910,7 @@ var dataRender = function () {
                                     // }
                                     /*水晶飞入动画*/
                                     // setTimeout(function () {
-                                    //     Ani.gem(turnId, data.my, _myturn);
+                                        Ani.gem(turnId, data.my, _myturn);
                                     //     /*显示获奖信息代替状态栏*/
                                     //     setTimeout(function () {
                                     //         stage.animate({
@@ -994,14 +984,14 @@ dataRender();
 // });
 
 /*宝石下注提示隐藏tap*/
-gemTBtn.on('click', function () {
-    if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
-        setCookie('gemCashMl', true);
-        isGemHint = false;
-        gemTBtn.off('click');
-    }
-    gemTapHint.hide();
-});
+// gemTBtn.on('click', function () {
+//     if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
+//         setCookie('gemCashMl', true);
+//         isGemHint = false;
+//         gemTBtn.off('click');
+//     }
+//     gemTapHint.hide();
+// });
 
 
 /*错误提示框隐藏并且重新刷新数据*/
@@ -1057,7 +1047,6 @@ $('.prize').on('click', function () {
 //     $(this).addClass('on');
 //     $('#norbet').removeClass('on');
 //     cot.addClass('handler-decalist');
-//     isSupBet = 1;
 //     render.cashAni(cost * supmul);
 //     render.gemConutAni(1);
 //     stageW = '超级模式，单次花费' + cost * supmul + '秘银';
@@ -1069,7 +1058,6 @@ $('.prize').on('click', function () {
 //     $(this).addClass('on');
 //     $('#supbet').removeClass('on');
 //     cot.removeClass('handler-decalist');
-//     isSupBet = 0;
 //     render.cashAni(cost);
 //     render.gemConutAni(0);
 //     stageW = '普通模式，单次花费' + cost + '秘银';
@@ -1156,7 +1144,6 @@ gemBtn.on('click', judCash);
     }
 
     setInterval(getGemCount, 5000);
-    render.cashAni(cost);
 
     /*a标签 active样式*/
     for (var i = 0; i < aLen; i++) {
