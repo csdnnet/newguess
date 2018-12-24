@@ -1110,9 +1110,9 @@ function judCash() {
     chooseGems(this);
 }
 
-function chooseGems(this) {
-    typeId = $(this).attr('data-typeid');
-    updateGemsTtnStyle(this);
+function chooseGems(btn) {
+    typeId = $(btn).attr('data-typeid');
+    updateGemsTtnStyle(btn);
 }
 
 function updateGemsTtnStyle(this) {
