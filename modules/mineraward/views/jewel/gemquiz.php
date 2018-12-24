@@ -131,14 +131,14 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         <a class="jewelbg jewelbg-on" data-typeId="1"><i class="i-jewel i-jewel-red"></i></a>
                         <div class="bet-num">铜矿</div>
 
-                        <div class="addnumbox rednumbox" style="display:;"><i class="i-jewel i-jewel-red"></i></div>
+                        <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
                     <li class="greengem">
                         <p>猜中赚<span id="mul3">3倍</span></p>
                         <a class="jewelbg" data-typeId="2"><i class="i-jewel i-jewel-green"></i></a>
                         <div class="bet-num">银矿</div>
 
-                        <div class="addnumbox greennumbox" style="display: ;"><i class="i-jewel i-jewel-green"></i>
+                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                         </div>
                     </li>
                     <li class="bluegem">
@@ -184,8 +184,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                 <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
                 <button class="account-pay" id="btn_pay">充值</button>
                 <p class="account-rule-box" id="btn_rule">
-                    <i class="rule-icon"></i>
-                    规则
+                    <i class="rule-icon"></i>规则
                 </p>
             </div>
 

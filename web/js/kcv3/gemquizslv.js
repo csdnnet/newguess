@@ -438,7 +438,8 @@ var gemTap = function (_typeid) {
             clickid: _cid,
             roundid: roundId,
             turnid: turnId,
-            super: isSupBet,
+            money: turncost,
+            // super: isSupBet,
             _taskdate: _taskdate,
             _taskid: _taskid,
             _taskr: _taskr
@@ -1145,57 +1146,8 @@ $('#btn_turn').on('click',function () {
 //下注
 gemBtn.on('click', judCash);
 
-
-// var Pay = {
-//     init: function (btnId, callFn, wxFn, p) {
-//         // 绑定“充值xx按钮”事件
-//         btnId.on('click', Pay.__popPay);
-//
-//         // 定义支付成功回调函数
-//         Pay.__doSuccesCallFn(callFn);
-//         Pay.__doSuccessWxFn(wxFn);
-//
-//         // 为 Pay类新增方法
-//         if (p)
-//             typeof p.closeFn !== 'undefined' && Pay.__closeFn(p.closeFn);
-//     },
-//     // 打开充值弹窗
-//     // __popPay: function () {
-//     //     var pop_pay = $('#pop_iframe_pay');
-//     //     pop_pay.find('iframe').attr('src', 'https://1-api-red.xunlei.com/index.php?r=kcv3/pay&tab=' + ($(this).data('type') || 0) + '&srcid=7');
-//     //     pop_pay.show();
-//     //     return false;
-//     // },
-//     // 页面支付成功回调函数
-//     __doSuccesCallFn: function (fn) {
-//         window.PaySuccessCallFn = function (p) {
-//             typeof fn === 'function' && fn(p);
-//         };
-//     },
-//     // 微信支付成功回调函数
-//     __doSuccessWxFn: function (fn) {
-//         window.PaySuccessWxFn = function (diamond) {
-//             typeof fn === 'function' && fn(diamond);
-//             // 更新充值组件数据
-//             $('#pop_iframe_pay').find('iframe')[0].contentWindow.PaySuccessWxFn(diamond);
-//         };
-//     }
-// };
-
-// if (isNewV) {
-//     Pay.init($('a.btn-quiz-recharge,#yCharge'), function () {
-//         getPep();
-//         location.href = config.refresh;
-//     });
-// } else {
-//     $('a.btn-quiz-recharge,#yCharge').on('click', function () {
-//         popTip('您的app版本较低，请更新到最新版本，再使用充值功能');
-//     });
-// }
-
 (function () {
     var gemCash = getCookie('gemCashMl'),
-            // gemHelp = getCookie('gemHelpMl'),
             a = document.getElementsByTagName('a'),
             aLen = a.length;
     /*本地存储点击状态*/
@@ -1205,28 +1157,6 @@ gemBtn.on('click', judCash);
 
     setInterval(getGemCount, 5000);
     render.cashAni(cost);
-
-    /*本地存储帮助界面展示状态*/
-    // if (!gemHelp) {
-    // 宝石下注提示隐藏tap
-    // gemMy.on('click', function() {
-    //     if (($("#g-lbl-my input[type='checkbox']").is(':checked'))) {
-    //         setCookie('gemHelpMl', true, 7);
-    //         isGemHint = false;
-    //         gemMy.off('click');
-    //     }
-    //     quizPopMy.hide();
-    // });
-    // quizPopMy.show();
-
-    // setCookie('gemHelp', true/*, 365*/);
-
-    // 隐藏规则tap
-    // helpHintBtn.on('click', function() {
-    //     quizPopMy.hide();
-    //     helpHintBtn.off('click');
-    // });
-    // }
 
     /*a标签 active样式*/
     for (var i = 0; i < aLen; i++) {
