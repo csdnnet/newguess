@@ -11,6 +11,7 @@ namespace app\modules\mineraward\models;
 
 use app\models\CUtil;
 use app\modules\mineraward\models\CollectRecord;
+use yii\base\Exception;
 
 class CrystalAsset extends CollectRecord {
 
@@ -141,7 +142,7 @@ class CrystalAsset extends CollectRecord {
      */
     public function getSign($add, $uid, $origin = '') {
         if ($this->action_id && $this->private_key) {
-            $args = array('uid' => $uid, 'act_id' => $this->action_id, 'add' => $add);
+            $args   = array('uid' => $uid, 'act_id' => $this->action_id, 'add' => $add);
             ksort($args); //签名步骤一：按字典序排序参数
             //$string = $this->formatUrlParams($args, ['sign', 'r']); //r、sign不参与签名            
             $string = $this->formatUrlParams($args, ['sign', 'r']) . "&sign={$this->private_key}"; //签名步骤二：在string后加入KEY            
@@ -198,7 +199,7 @@ class CrystalAsset extends CollectRecord {
             } elseif ($number == 0) {
                 return array('r' => 0, 'rd' => 'OK');
             }
-            $args = array('uid' => $userid, 'act_id' => $this->action_id, 'add' => $number, 'sign' => $this->getSign($number, $userid, $origin));
+            $args     = array('uid' => $userid, 'act_id' => $this->action_id, 'add' => $number, 'sign' => $this->getSign($number, $userid, $origin));
             $param    = "r=" . self::$OSS_CRYSTAL_SETTLEMENT_ACTION[$this->pay_type] . "&" . $this->formatUrlParams($args);
             $oldcryst = $this->getAssertByUserid($userid);
             foreach ($this->oss_crystal_domain as $item) {
