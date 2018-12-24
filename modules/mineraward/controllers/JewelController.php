@@ -429,7 +429,7 @@ class JewelController extends \app\components\CMyController {
 
 //我的得奖
                         $ret['my'] = ($myresult && $resultboxid) ?
-                                float($myresult["box{$resultboxid}"]) * $lastsult["mul{$resultboxid}"] : 0; //;
+                                floatval($myresult["box{$resultboxid}"]) * $lastsult["mul{$resultboxid}"] : 0; //;
 
                         if ($status != TGuessJewelRound::STATUS_GUESSING && $status != TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING && $myresult && $myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
                             $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid={$rid} AND turnid={$tid} AND userid={$userid} AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
