@@ -275,7 +275,6 @@ var render = {
                 ngetGem.hide();
             case 2:
                 countDownP.hide();
-                gemBtn.off('click').addClass('jewelbg-disable');
                 break;
         }
     },
@@ -421,7 +420,6 @@ var render = {
 var gemTap = function (_typeid) {
     var _turn, _myturn,
         _cid = _typeid;
-    gemBtn.off('click');
     quizPop.show();
     /*投注请求*/
     $.ajax({
