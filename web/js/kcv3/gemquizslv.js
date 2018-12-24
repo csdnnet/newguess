@@ -1120,6 +1120,10 @@ function updateGemsTtnStyle(btn) {
     $(btn).addClass(' jewelbg-on');
 }
 
+$('#btn_turn').on('tap',function () {
+    gemTap(typeId);
+});
+
 // var Pay = {
 //     init: function (btnId, callFn, wxFn, p) {
 //         // 绑定“充值xx按钮”事件

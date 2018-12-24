@@ -104,7 +104,7 @@ html,body{ height:100%;}
 .handler-list li{ position:relative; -webkit-box-flex:1;}
 /* 金银铜矿 图标*/
 .jewelbg{ display: block; margin-top: 3px; margin-left: 34px; width:120px; height:120px; background: url(/img/kcv3/gemquiz/bon.png) no-repeat; background-size: 100%;}
-.jewelbg-on {background: url(/img/kcv3/gemquiz/boff.png) no-repeat;}
+.jewelbg-on {background: url(/img/kcv3/gemquiz/boff.png) no-repeat; background-size: 100%;}
 .i-jewel{ display: inline-block; vertical-align:middle; width:100%; height:100%; background-repeat:no-repeat; background-position:center center; background-size:100%; -webkit-transform: translateZ(0);}
 
 .handler-list .i-jewel{ width:100%; height:100%;}
