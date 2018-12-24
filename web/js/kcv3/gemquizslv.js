@@ -173,10 +173,10 @@ var render = {
     /*宝石倍数*/
     gemMul: function (obj) {
         cot.hide();
-        mul2.text(obj.red ? obj.red / 10000 * 2 .toFixed(2) + '万' : '2倍');
-        mul3.text(obj.green ? obj.green / 10000 * 3 .toFixed(2) + '万' : '3倍');
-        mul4.text(obj.blue ? obj.blue / 10000 * 6 .toFixed(2) + '万' : '6倍');
-        mul30.text(obj.purple ? obj.purple / 10000 * 50 .toFixed(2) + '万' : '50倍');
+        mul2.text(obj.red ? (obj.red / 10000 * 2).toFixed(2) + '万' : '2倍');
+        mul3.text(obj.green ? (obj.green / 10000 * 3) .toFixed(2) + '万' : '3倍');
+        mul4.text(obj.blue ? (obj.blue / 10000 * 6) .toFixed(2) + '万' : '6倍');
+        mul30.text(obj.purple ? (obj.purple / 10000 * 50) .toFixed(2) + '万' : '50倍');
         cot.show();
     },
     /*宝石数量重置*/
