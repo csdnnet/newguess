@@ -34,7 +34,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             </header>
             <div class="header-per">
                 <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
-                <p> 奖池金额已达 <span class="header-pool-num">100000</span> GXS</p>
+                <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
                 <img class="header-share" src="/img/kcv3/gemquiz/share.png">
             </div>
             <!-- <a class="prize"> -->
@@ -56,7 +56,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <!-- </div> -->
                     <!-- <i class="i-jewel gem"></i> -->
 
-                    <p class="countDown">距下一颗矿石开采还剩 <em>30</em> 秒</p>
+                    <p class="countDown">距下一颗矿石开采还剩 <em>-</em> 秒</p>
                     <!-- <p class="waitCut" style="display: ;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p> -->
 
                 </div>
@@ -169,7 +169,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
-                    <div class="btn-num-wrap"><span id="turn_cost">10000</span> GXS</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">-</span> GXS</div>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                 </div>
@@ -181,7 +181,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             </div>
 
             <div class="account-box">
-                <p class="account-num"><span>账户余额：</span> <span id="text_balance">-</span>GXS</p>
+                <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
                 <button class="account-pay" id="btn_pay">充值</button>
                 <p class="account-rule-box" id="btn_rule">
                     <i class="rule-icon"></i>
