@@ -730,18 +730,18 @@ var Ani = {
         //     backgroundSize: '100%'
         // }, 1000, 'ease-out', function () {
         //     setTimeout(function () {
-        //         if (gemNum === 0) {
-        //             if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-        //                 tipResult.text('很遗憾，您没有获得收益');
-        //             } else {
-        //                 tipResult.text('真可惜，您没有参与本局游戏');
-        //             }
-        //             ngetGem.show();
-        //         } else {
-        //             var _gemNum = gemNum / 10000 + '万';
-        //             getGem.show();
-        //             getGem.find('em').text(_gemNum);
-        //         }
+                if (gemNum === 0) {
+                    if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
+                        tipResult.text('很遗憾，您没有获得收益');
+                    } else {
+                        tipResult.text('真可惜，您没有参与本局游戏');
+                    }
+                    ngetGem.show();
+                } else {
+                    var _gemNum = gemNum / 10000 + '万';
+                    getGem.show();
+                    getGem.find('em').text(_gemNum);
+                }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
         //             render.fintimeDown(60);
@@ -910,7 +910,7 @@ var dataRender = function () {
                                     // }
                                     /*水晶飞入动画*/
                                     // setTimeout(function () {
-                                    //     Ani.gem(turnId, data.my, _myturn);
+                                        Ani.gem(turnId, data.my, _myturn);
                                     //     /*显示获奖信息代替状态栏*/
                                     //     setTimeout(function () {
                                     //         stage.animate({
