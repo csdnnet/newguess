@@ -30,7 +30,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
-                <p id="text_notice">恭喜XXX获得了大奖66666666</p>
+                <p id="text_notice">开出钻石可获得高额30倍收益哦！</p>
             </header>
             <div class="header-per">
                 <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
@@ -57,8 +57,7 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                     <!-- <i class="i-jewel gem"></i> -->
 
                     <p class="countDown">距下一颗矿石开采还剩 <em>-</em> 秒</p>
-                    <!-- <p class="waitCut" style="display: ;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p> -->
-
+                    <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div>
                     <i class="i-kuanggong">

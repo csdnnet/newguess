@@ -984,14 +984,14 @@ dataRender();
 // });
 
 /*宝石下注提示隐藏tap*/
-gemTBtn.on('click', function () {
-    if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
-        setCookie('gemCashMl', true);
-        isGemHint = false;
-        gemTBtn.off('click');
-    }
-    gemTapHint.hide();
-});
+// gemTBtn.on('click', function () {
+//     if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
+//         setCookie('gemCashMl', true);
+//         isGemHint = false;
+//         gemTBtn.off('click');
+//     }
+//     gemTapHint.hide();
+// });
 
 
 /*错误提示框隐藏并且重新刷新数据*/
