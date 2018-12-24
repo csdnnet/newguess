@@ -92,7 +92,7 @@ var config = {
     reset: "/index.php/" + gamename + "/jewel/reset", //重置下注接口
     gemTap: "/index.php/" + gamename + "/jewel/click", //下注接口
     getData: "/index.php/" + gamename + "/jewel/info", //获得各种信息接口
-    getPep: "/index.php/" + gamename + "/jewel/crystal", //单独获取用户水晶数量接口
+    getPep: "/index.php/" + gamename + "/jewel/crypto", //单独获取用户水晶数量接口
     getRank: "/index.php/" + gamename + "/jewel/award",
     wtcok: 'crystalcmd://writecookie/', //重写cookie
     refresh: 'crystalcmd://refreshmain/?close=0'                        //刷新矿场内水晶数量
@@ -135,10 +135,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-        obj.red  < 1000000 ? rjw.text(obj.red ) : rjw.text(obj.red  / 10000 + '万');
-        obj.green  < 1000000 ? gjw.text(obj.green ) : gjw.text(obj.green  / 10000 + '万');
-        obj.blue  < 1000000 ? bjw.text(obj.blue ) : bjw.text(obj.blue  / 10000 + '万');
-        obj.purple  < 1000000 ? pjw.text(obj.purple ) : pjw.text(obj.purple  / 10000 + '万');
+        obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 + '万');
+        obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 + '万');
+        obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 + '万');
+        obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -419,7 +419,7 @@ var render = {
 /*宝石投注*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
-        _cid = _typeid;
+            _cid = _typeid;
     quizPop.show();
     /*投注请求*/
     $.ajax({
@@ -730,18 +730,18 @@ var Ani = {
         //     backgroundSize: '100%'
         // }, 1000, 'ease-out', function () {
         //     setTimeout(function () {
-                if (gemNum === 0) {
-                    if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-                        tipResult.text('很遗憾，您没有获得收益');
-                    } else {
-                        tipResult.text('真可惜，您没有参与本局游戏');
-                    }
-                    ngetGem.show();
-                } else {
-                    var _gemNum = gemNum / 10000 + '万';
-                    getGem.show();
-                    getGem.find('em').text(_gemNum);
-                }
+        if (gemNum === 0) {
+            if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
+                tipResult.text('很遗憾，您没有获得收益');
+            } else {
+                tipResult.text('真可惜，您没有参与本局游戏');
+            }
+            ngetGem.show();
+        } else {
+            var _gemNum = gemNum / 10000 + '万';
+            getGem.show();
+            getGem.find('em').text(_gemNum);
+        }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
         //             render.fintimeDown(60);
@@ -910,14 +910,14 @@ var dataRender = function () {
                                     // }
                                     /*水晶飞入动画*/
                                     // setTimeout(function () {
-                                        Ani.gem(turnId, data.my, _myturn);
+                                    Ani.gem(turnId, data.my, _myturn);
                                     //     /*显示获奖信息代替状态栏*/
                                     //     setTimeout(function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                                textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXS');
-                                                // Ani.info();
+                                    textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXS');
+                                    // Ani.info();
                                     //             getPep();
                                     //         });
                                     //     }, 3000);
@@ -1081,39 +1081,39 @@ function chooseGems(btn) {
 }
 
 function updateGemsTtnStyle(btn) {
-    gemBtn.attr('class','jewelbg');
+    gemBtn.attr('class', 'jewelbg');
     $(btn).addClass(' jewelbg-on');
 }
 
-function renderTurnCost(){
+function renderTurnCost() {
     $('#turn_cost').text(turncost);
 }
 
-function setTurnDouble(){
-    if(turncost < turnMax){
+function setTurnDouble() {
+    if (turncost < turnMax) {
         turncost *= 2;
-        renderTurnCost(); 
+        renderTurnCost();
     }
 }
 
-function setTurnMax(){
+function setTurnMax() {
     turncost = turnMax;
-    renderTurnCost(); 
+    renderTurnCost();
 }
 
-function setTurnHalve(){
-    if(turncost > turnMin){
+function setTurnHalve() {
+    if (turncost > turnMin) {
         turncost /= 2;
-        renderTurnCost(); 
+        renderTurnCost();
     }
 }
 
-function setTurnReset(){
+function setTurnReset() {
     turncost = turnMin;
-    renderTurnCost(); 
+    renderTurnCost();
 }
 
-function showPaypop(){}
+function showPaypop() {}
 
 //加倍
 $('#turn_double').on('click', setTurnDouble);
@@ -1127,7 +1127,7 @@ $('#turn_reset').on('click', setTurnReset);
 $('#btn_pay').on('click', showPaypop);
 
 //投入
-$('#btn_turn').on('click',function () {
+$('#btn_turn').on('click', function () {
     gemTap(typeId);
 });
 
