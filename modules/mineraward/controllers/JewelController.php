@@ -12,6 +12,7 @@ use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\components\CFrequency;
 use app\modules\mineraward\models\CrystalAsset;
+use app\models\CUtil;
 
 class JewelController extends \app\components\CMyController {
 
@@ -89,16 +90,20 @@ class JewelController extends \app\components\CMyController {
                                 $command               = TGuessJewel::getDb()->createCommand($sql);
                                 $result                = $command->execute();
                                 if ($result) {
-                                    $ret = array('r'       => 0, 'rd'      => 'ok', 'roundid' => $roundid, 'turnid'  => $turnid,
-                                        'myturn'  => array(
+                                    $ret = [
+                                        'r'       => 0,
+                                        'rd'      => 'ok',
+                                        'roundid' => $roundid,
+                                        'turnid'  => $turnid,
+                                        'myturn'  => [
                                             '1' => floor($comresult['box1']),
                                             '2' => floor($comresult['box2']),
                                             '3' => floor($comresult['box3']),
                                             '4' => floor($comresult['box4'])
-                                        )
-                                    );
+                                        ]
+                                    ];
                                 } else {
-                                    $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
                                 }
                             } elseif (!$comresult) {
                                 list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
@@ -140,25 +145,25 @@ class JewelController extends \app\components\CMyController {
                                             '4' => (floor($result['box4'])),
                                     ]];
                                 } else {
-                                    $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
                                 }
                             } else {
                                 if ($comresult && $comresult['status'] !== $status) {
                                     switch (intval($comresult['status'])) {
                                         case TGuessJewelRound::STATUS_GUESSING: {
-                                                $ret = array('r' => 1, 'rd' => '游戏已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                                $ret = ['r' => 1, 'rd' => '游戏已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
                                                 break;
                                             }
                                         case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                                $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                                $ret = ['r' => 2, 'rd' => '正在切割，停止购买'];                // 'expire' => $jewel->expire, //超时时间校对
                                                 break;
                                             }
                                         case TGuessJewelRound::STATUS_GAME_OVER: {
-                                                $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                                $ret = ['r' => 3, 'rd' => '本局已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
                                                 break;
                                             }
                                         default:
-                                            $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
                                     }
                                 }
                             }
@@ -169,12 +174,11 @@ class JewelController extends \app\components\CMyController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $ret['cost'] = intval($guessJewel['cost']); //cost
                         $asset       = $crystalAsset->getAssertByUserid($userid, $this->getDevType());
                         if ($asset && $asset['r'] == 0) {
-                            $ret['crystal'] = intval($asset['crystal']);
+                            $ret['crypto'] = intval($asset['crystal']);
                         } else {
-                            $ret['crystal'] = 0;
+                            $ret['crypto'] = 0;
                         }
                     }
                 } else {
@@ -211,7 +215,6 @@ class JewelController extends \app\components\CMyController {
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
         }
-        //处理签到任务,2016-06-02 hudengqi添加
         return $ret;
     }
 
@@ -353,7 +356,6 @@ class JewelController extends \app\components\CMyController {
                                 $left = intval($lastsult['settleexpire']) + intval($lastsult['settletime']) - $now;
                             }
                         }
-                        $cost        = intval($lastsult['cost']);
                         $resultboxid = intval($lastsult['resultboxid']);
 
                         $roundiddata = $filecache->get(self::GAME_NAME . 'roundiddata');
@@ -399,7 +401,6 @@ class JewelController extends \app\components\CMyController {
                                 'lastround' => $lastround,
                                 'roundid'   => $rid,
                                 'turnid'    => $tid,
-                                'cost'      => $cost,
                                 'top'       => $top ? $top : '',
                                 'round'     => $resultlist,
                                 'status'    => $status,
@@ -563,7 +564,7 @@ class JewelController extends \app\components\CMyController {
         return $top;
     }
 
-    public function actionCrystal() {
+    public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {

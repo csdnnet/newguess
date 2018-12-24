@@ -80,34 +80,19 @@ class TGameConfig extends ActiveRecord {
      */
     public function attributeLabels() {
         return array(
-            'name'        => '游戏名',
-            'chname'      => '游戏中文名',
-            'iconurl'     => '图标ID',
-            'url'         => '游戏Url',
-            'config'      => '初始配置内容',
-            'status'      => '是否开启',
-            'type'        => '游戏类型',
-            'ext'         => '扩展信息(开发人员、维护人员、更新信息等)',
-            'ctime'       => '创建时间',
-            'update'      => '更新时间',
-            'dot'         => '机器人数',
-            'dotstatus'   => '机器人状态',
-            'minusers'    => '最少真实用户数控制',
-            'position'    => '游戏位置',
-            'dotstart'    => '机器人开始时间',
-            'maxloss'     => '系统盈利底线',
-            'outmax'      => '系统底线警告',
-            'resetincome' => '重置系统收入额',
-            'whitelist'   => '启用白名单',
-            'wlist'       => '白名单',
-            'blacklist'   => '启用黑名单',
-            'blist'       => '黑名单',
-            'income'      => '系统营收',
-            'hisincome'   => '系统历史营收'
+            'name'      => '游戏名',
+            'config'    => '初始配置内容',
+            'status'    => '是否开启',
+            'dotstatus' => '机器人状态',
+            'minusers'  => '最少真实用户数控制',
+            'dotstart'  => '机器人开始时间',
+            'income'    => '系统营收',
+            'dot'       => '机器人数',
+            'maxloss'   => '系统盈利底线',
+            'outmax'    => '系统底线警告',
         );
     }
 
-//insert into t_game_config value('guessjewel','Guess Jewel','','','')
     /**
      * Retrieves a list of models based on the current search/filter conditions.
      *
@@ -126,22 +111,11 @@ class TGameConfig extends ActiveRecord {
         $criteria = new CDbCriteria;
 
         $criteria->compare('name', $this->name, true);
-        $criteria->compare('chname', $this->chname, true);
-        $criteria->compare('iconurl', $this->iconurl, true);
-        $criteria->compare('url', $this->url, true);
         $criteria->compare('config', $this->config, true);
         $criteria->compare('status', $this->status);
-        $criteria->compare('type', $this->type);
-        $criteria->compare('ext', $this->ext, true);
-        $criteria->compare('ctime', $this->ctime);
-        $criteria->compare('update', $this->update);
         $criteria->compare('dot', $this->dot);
         $criteria->compare('dotstatus', $this->dotstatus);
         $criteria->compare('minusers', $this->minusers);
-        $criteria->compare('whitelist', $this->whitelist);
-        $criteria->compare('wlist', $this->wlist);
-        $criteria->compare('blacklist', $this->blacklist);
-        $criteria->compare('blist', $this->blist);
         return new CActiveDataProvider($this, array(
             'criteria' => $criteria,
         ));

@@ -30,8 +30,6 @@ class CSession {
     public function checkSessionid($user_id, $session_id) {
         $start = microtime(TRUE);
         $func  = __FUNCTION__;
-        //CUtil::writeLog('checkSessionid', 0, $params, 0, 'info', 'session'); //TODO:
-        //CUtil::writeLog($func, 0, 'checkSessionid: ' . $params, microtime(TRUE) - $start, 'info', __METHOD__);
         try {
 
             //测试用
