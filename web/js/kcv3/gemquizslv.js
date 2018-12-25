@@ -461,7 +461,7 @@ var gemTap = function (_typeid) {
                 case 1:
                 /*正在切割*/
                 case 2:
-                    errPop.find('p').text(data.rd);
+                    errPop.find('p').text(ret.rd);
                     errPop.show();
                     setTimeout(function () {
                         errPop.hide();
@@ -469,7 +469,7 @@ var gemTap = function (_typeid) {
                     break;
                 /*本局结束*/
                 case 3:
-                    popTip(data.rd);
+                    popTip(ret.rd);
                     dataRender();
                     break;
                 /*投注次数达到上限*/
@@ -485,7 +485,7 @@ var gemTap = function (_typeid) {
                     myrecharge.show();
                     break;
                 default:
-                    popTip(data.rd);
+                    popTip(ret.rd);
             }
         },
         error: function () {
@@ -532,7 +532,7 @@ function getRank(type, isFir) {
                     }
                     break;
                 default:
-                    console.log(data.rd);
+                    console.log(ret.rd);
             }
         },
         error: function (err) {
@@ -551,7 +551,7 @@ function getRankType(type) {
         success: function (ret) {
             var data = ret.data;
             var left = data.left;
-            rankType = data.r;
+            rankType = ret.r;
             if (ret.r !== 0) {
                 if (!$("#rank").is(":hidden")) {
                     getRank(1, type);
@@ -564,7 +564,7 @@ function getRankType(type) {
                     $('.i-prize-ing').text('即将开启');
                 }
             } else {
-                getRank(data.r, type);
+                getRank(ret.r, type);
                 $('.i-prize-num').show();
                 $('.i-prize-ing').hide();
             }
@@ -590,7 +590,7 @@ var getPep = function () {
                     gemRem.text(_crypto);
                     break;
                 default:
-                    console.log(data.rd);
+                    console.log(ret.rd);
             }
         },
         error: function (err) {
@@ -923,7 +923,7 @@ var dataRender = function () {
                             }
                             break;
                         default:
-                            popTip(data.rd);
+                            popTip(ret.rd);
                     }
                     render.gemAllConut({
                         red: sumGem[1] || 0,
@@ -948,10 +948,10 @@ var dataRender = function () {
                 case 131: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    loseSession('ss_gem_count', data.r, dataRender);
+                    loseSession('ss_gem_count', ret.r, dataRender);
                     break;
                 default:
-                    popTip(data.rd);
+                    popTip(ret.rd);
                     setTimeout(dataRender, 5000);
             }
         },
