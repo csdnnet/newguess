@@ -5,6 +5,7 @@ namespace app\modules\mineraward\components;
 use Yii;
 use app\modules\mineraward\components\Encrypt;
 use app\modules\mineraward\components\SignData;
+use yii\base\Exception;
 
 class AopClient {
 
