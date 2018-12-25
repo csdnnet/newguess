@@ -877,7 +877,7 @@ var dataRender = function () {
                             _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
                             isTimeDown = false;
                             if (isRe) {
-                                _topData = data.top;
+                                _topData = data.top || {};
                                 userid = _topData.minerid || "";
                                 _useridLen = userid.length;
                                 _godNum = _topData.god || 0;
