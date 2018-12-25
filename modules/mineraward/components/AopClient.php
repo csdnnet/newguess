@@ -110,7 +110,6 @@ class AopClient {
             openssl_sign($data, $sign, $res);
         }
 
-        openssl_free_key($res);
         $sign = base64_encode($sign);
         return $sign;
     }
