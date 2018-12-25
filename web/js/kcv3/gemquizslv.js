@@ -190,6 +190,7 @@ var render = {
      },*/
     /*渲染宝石界面*/
     currentRoundGem: function (round) {
+        console.log(2)
         var _dom = "";
         var _rLen = round.length;
         for (var i = 0; i < _rLen; i++) {
@@ -208,6 +209,7 @@ var render = {
                     break;
             }
         }
+        console.log(_dom)
         $('ul.gamelist').html(_dom);
     },
     /*倒计时*/
@@ -825,6 +827,7 @@ var dataRender = function () {
                             round = _round;
                         }
                         turnId = _tid;
+                        console.log(1)
                         render.currentRoundGem(round);
                         isRe = true;
                         render.calThisRound(_round);
