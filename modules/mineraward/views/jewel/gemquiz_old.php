@@ -7,7 +7,7 @@ $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv_old.css';
 $bundler->js[]  = 'js/common/zepto.min.js';
-$bundler->js[]  = 'js/kcv3/gemquizslv.js';
+$bundler->js[]  = 'js/kcv3/gemquizslv_old.js';
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
