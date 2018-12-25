@@ -373,11 +373,11 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
 //top
-//                            $top = $filecache->get(self::GAME_NAME . 'top');
-//                            if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
-//                                $top = $this->getToplist($userid, $rid, $tid, $status, $lastsult, 2);
-//                                $filecache->set(self::GAME_NAME . 'top', $top, 120);
-//                            }
+                            $top = $filecache->get(self::GAME_NAME . 'top');
+                            if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
+                                $top = $this->getToplist($userid, $rid, $tid, $status, $lastsult, 2);
+                                $filecache->set(self::GAME_NAME . 'top', $top, 120);
+                            }
 // round
                             $resultlist = $filecache->get(self::GAME_NAME . 'round');
                             if (!$resultlist || $roundiddata['roundid'] != $rid || $roundiddata == false || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
