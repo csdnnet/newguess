@@ -6,6 +6,7 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
+$bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
 if ($agent          = "blockcity") {
@@ -624,12 +625,12 @@ if ($agent          = "blockcity") {
                 </div>
             </div>
         </div>
-
-        <div class="g-pop-iframe" id="pop_iframe_pay" style="display: none;z-index: 100000;">    
-            <iframe class="pay-iframe" frameborder="0"></iframe>   
-        </div>
-
         <?php $this->endBody() ?>
+        <script>
+          // 初始化
+          var vConsole = new VConsole();
+          console.log('VConsole');
+        </script>
     </body>
 </html>
 <?php $this->endPage() ?> 

@@ -132,10 +132,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-                obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000.toFixed(2) + '万');
-                obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000.toFixed(2) + '万');
-                obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000.toFixed(2) + '万');
-                obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000.toFixed(2) + '万');
+                obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 .toFixed(2) + '万');
+                obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 .toFixed(2) + '万');
+                obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 .toFixed(2) + '万');
+                obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 .toFixed(2) + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -733,7 +733,7 @@ var Ani = {
         }
         ngetGem.show();
         } else {
-        var _gemNum = gemNum / 10000.toFixed(2) + '万';
+        var _gemNum = gemNum / 10000 .toFixed(2) + '万';
         getGem.show();
         getGem.find('em').text(_gemNum);
     }
