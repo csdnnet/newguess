@@ -210,16 +210,16 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
-                                $blockinfo   = $this->getBlockInfo();
-                                $blockid     = $blockinfo['blockid'];
-                                $blockhash   = $blockinfo['blockhash'];
-                                $sql         = "update " . TGuessJewelRound::getTableName() . " set blockid=:blockid,blockhash=:blockhash WHERE roundid=:roundid AND turnid=:turnid";
-                                $command     = TGuessJewelRound::getDb()->createCommand($sql);
-                                $command->bindParam(':blockid', $blockid);
-                                $command->bindParam(':blockhash', $blockhash);
-                                $command->bindParam(':roundid', $roundid);
-                                $command->bindParam(':turnid', $turnid);
-                                $command->execute();
+//                                $blockinfo   = $this->getBlockInfo();
+//                                $blockid     = $blockinfo['blockid'];
+//                                $blockhash   = $blockinfo['blockhash'];
+//                                $sql         = "update " . TGuessJewelRound::getTableName() . " set blockid=:blockid,blockhash=:blockhash WHERE roundid=:roundid AND turnid=:turnid";
+//                                $command     = TGuessJewelRound::getDb()->createCommand($sql);
+//                                $command->bindParam(':blockid', $blockid);
+//                                $command->bindParam(':blockhash', $blockhash);
+//                                $command->bindParam(':roundid', $roundid);
+//                                $command->bindParam(':turnid', $turnid);
+//                                $command->execute();
                                 sleep(4); //等待可能存在的押注失败延迟2秒
                                 //计算中奖结果（得到中奖盒子ID）
                                 $resultboxid = $this->getResultId($lastguessJewel);
