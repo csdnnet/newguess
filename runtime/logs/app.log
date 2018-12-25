@@ -1121,3 +1121,369 @@ $_SERVER = [
     'REQUEST_TIME_FLOAT' => 1543460181.917
     'REQUEST_TIME' => 1543460181
 ]
+2018-12-25 17:01:51 [-][-][-][error][yii\base\ErrorException:8] yii\base\ErrorException: Undefined variable: paytype in D:\work\source\newguess\modules\mineraward\models\CrystalAsset.php:120
+Stack trace:
+#0 D:\work\source\newguess\modules\mineraward\models\CrystalAsset.php(120): yii\base\ErrorHandler->handleError(8, 'Undefined varia...', 'D:\\work\\source\\...', 120, Array)
+#1 D:\work\source\newguess\commands\JewelController.php(919): app\modules\mineraward\models\CrystalAsset::getInstance(1)
+#2 [internal function]: app\commands\JewelController->actionTest()
+#3 D:\work\source\newguess\vendor\yiisoft\yii2\base\InlineAction.php(57): call_user_func_array(Array, Array)
+#4 D:\work\source\newguess\vendor\yiisoft\yii2\base\Controller.php(157): yii\base\InlineAction->runWithParams(Array)
+#5 D:\work\source\newguess\vendor\yiisoft\yii2\console\Controller.php(148): yii\base\Controller->runAction('test', Array)
+#6 D:\work\source\newguess\vendor\yiisoft\yii2\base\Module.php(528): yii\console\Controller->runAction('test', Array)
+#7 D:\work\source\newguess\vendor\yiisoft\yii2\console\Application.php(180): yii\base\Module->runAction('jewel/test', Array)
+#8 D:\work\source\newguess\vendor\yiisoft\yii2\console\Application.php(147): yii\console\Application->runAction('jewel/test', Array)
+#9 D:\work\source\newguess\vendor\yiisoft\yii2\base\Application.php(386): yii\console\Application->handleRequest(Object(yii\console\Request))
+#10 D:\work\source\newguess\yii(23): yii\base\Application->run()
+#11 {main}
+2018-12-25 17:01:51 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACLOCAL_PATH' => 'C:\\Program Files\\Git\\mingw64\\share\\aclocal;C:\\Program Files\\Git\\usr\\share\\aclocal'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\13986\\AppData\\Roaming'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-1K46TIV'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DISPLAY' => 'needs-to-be-defined'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GOPATH' => 'C:\\Users\\13986\\go'
+    'GOROOT' => 'C:\\Go\\'
+    'HOME' => 'C:\\Users\\13986'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\13986'
+    'HOSTNAME' => 'DESKTOP-1K46TIV'
+    'INFOPATH' => 'C:\\Program Files\\Git\\usr\\local\\info;C:\\Program Files\\Git\\usr\\share\\info;C:\\Program Files\\Git\\usr\\info;C:\\Program Files\\Git\\share\\info'
+    'LANG' => 'zh_CN.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\13986\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-1K46TIV'
+    'MANPATH' => 'C:\\Program Files\\Git\\mingw64\\share\\man;C:\\Program Files\\Git\\usr\\local\\man;C:\\Program Files\\Git\\usr\\share\\man;C:\\Program Files\\Git\\usr\\man;C:\\Program Files\\Git\\share\\man'
+    'MAVEN_HOME' => 'D:\\maven'
+    'MAVEN_OPTS' => ' -Xms128m -Xmx512m -Duser.language=zh -Dfile.encoding=UTF-8'
+    'MSYSTEM' => 'MINGW64'
+    'NUMBER_OF_PROCESSORS' => '4'
+    'OLDPWD' => 'D:/work/source/newguess/web'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\13986\\OneDrive'
+    'PATH' => 'C:\\Users\\13986\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\13986\\bin;C:\\Python37\\Scripts;C:\\Python37;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client;C:\\Program Files\\Intel\\iCLS Client;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH;D:\\maven\\bin;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\Users\\13986\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\13986\\AppData\\Roaming\\Composer\\vendor\\bin;%GOPATH%\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PKG_CONFIG_PATH' => 'C:\\Program Files\\Git\\mingw64\\lib\\pkgconfig;C:\\Program Files\\Git\\mingw64\\share\\pkgconfig'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PRINTER' => 'Microsoft Print to PDF'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 158 Stepping 9, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9e09'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'PS1' => '\\[\\033]0;$TITLEPREFIX:${PWD//[^[:ascii:]]/?}\\007\\]\\n\\[\\033[32m\\]\\u@\\h \\[\\033[35m\\]$MSYSTEM \\[\\033[33m\\]\\w\\[\\033[36m\\]`__git_ps1`\\[\\033[0m\\]\\n$ '
+    'PSModulePath' => '%ProgramFiles%\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => 'D:/work/source/newguess'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SHELL' => 'C:\\Program Files\\Git\\usr\\bin\\bash'
+    'SHLVL' => '1'
+    'SSH_ASKPASS' => 'C:/Program Files/Git/mingw64/libexec/git-core/git-gui--askpass'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TERM' => 'xterm'
+    'TMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TMPDIR' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-1K46TIV'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-1K46TIV'
+    'USERNAME' => '13986'
+    'USERPROFILE' => 'C:\\Users\\13986'
+    'VBOX_MSI_INSTALL_PATH' => 'D:\\Program Files\\Oracle\\VirtualBox\\'
+    'WINDIR' => 'C:\\WINDOWS'
+    '_' => './yii'
+    'PHP_SELF' => './yii'
+    'SCRIPT_NAME' => './yii'
+    'SCRIPT_FILENAME' => './yii'
+    'PATH_TRANSLATED' => './yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1545728511.5933
+    'REQUEST_TIME' => 1545728511
+    'argv' => [
+        0 => './yii'
+        1 => 'jewel/test'
+    ]
+    'argc' => 2
+]
+2018-12-25 17:02:31 [-][-][-][error][asset] {"f":"harvest","r":"0","rd":"Exception:"Param $number must be a numeric!"","t":1}
+2018-12-25 17:02:31 [-][-][-][error][email] {"f":"sendWarning","r":"0","rd":"Email Exception:"SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES)"","t":0.02219295501709}
+2018-12-25 17:02:31 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACLOCAL_PATH' => 'C:\\Program Files\\Git\\mingw64\\share\\aclocal;C:\\Program Files\\Git\\usr\\share\\aclocal'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\13986\\AppData\\Roaming'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-1K46TIV'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DISPLAY' => 'needs-to-be-defined'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GOPATH' => 'C:\\Users\\13986\\go'
+    'GOROOT' => 'C:\\Go\\'
+    'HOME' => 'C:\\Users\\13986'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\13986'
+    'HOSTNAME' => 'DESKTOP-1K46TIV'
+    'INFOPATH' => 'C:\\Program Files\\Git\\usr\\local\\info;C:\\Program Files\\Git\\usr\\share\\info;C:\\Program Files\\Git\\usr\\info;C:\\Program Files\\Git\\share\\info'
+    'LANG' => 'zh_CN.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\13986\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-1K46TIV'
+    'MANPATH' => 'C:\\Program Files\\Git\\mingw64\\share\\man;C:\\Program Files\\Git\\usr\\local\\man;C:\\Program Files\\Git\\usr\\share\\man;C:\\Program Files\\Git\\usr\\man;C:\\Program Files\\Git\\share\\man'
+    'MAVEN_HOME' => 'D:\\maven'
+    'MAVEN_OPTS' => ' -Xms128m -Xmx512m -Duser.language=zh -Dfile.encoding=UTF-8'
+    'MSYSTEM' => 'MINGW64'
+    'NUMBER_OF_PROCESSORS' => '4'
+    'OLDPWD' => 'D:/work/source/newguess/web'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\13986\\OneDrive'
+    'PATH' => 'C:\\Users\\13986\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\13986\\bin;C:\\Python37\\Scripts;C:\\Python37;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client;C:\\Program Files\\Intel\\iCLS Client;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH;D:\\maven\\bin;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\Users\\13986\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\13986\\AppData\\Roaming\\Composer\\vendor\\bin;%GOPATH%\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PKG_CONFIG_PATH' => 'C:\\Program Files\\Git\\mingw64\\lib\\pkgconfig;C:\\Program Files\\Git\\mingw64\\share\\pkgconfig'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PRINTER' => 'Microsoft Print to PDF'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 158 Stepping 9, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9e09'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'PS1' => '\\[\\033]0;$TITLEPREFIX:${PWD//[^[:ascii:]]/?}\\007\\]\\n\\[\\033[32m\\]\\u@\\h \\[\\033[35m\\]$MSYSTEM \\[\\033[33m\\]\\w\\[\\033[36m\\]`__git_ps1`\\[\\033[0m\\]\\n$ '
+    'PSModulePath' => '%ProgramFiles%\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => 'D:/work/source/newguess'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SHELL' => 'C:\\Program Files\\Git\\usr\\bin\\bash'
+    'SHLVL' => '1'
+    'SSH_ASKPASS' => 'C:/Program Files/Git/mingw64/libexec/git-core/git-gui--askpass'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TERM' => 'xterm'
+    'TMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TMPDIR' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-1K46TIV'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-1K46TIV'
+    'USERNAME' => '13986'
+    'USERPROFILE' => 'C:\\Users\\13986'
+    'VBOX_MSI_INSTALL_PATH' => 'D:\\Program Files\\Oracle\\VirtualBox\\'
+    'WINDIR' => 'C:\\WINDOWS'
+    '_' => './yii'
+    'PHP_SELF' => './yii'
+    'SCRIPT_NAME' => './yii'
+    'SCRIPT_FILENAME' => './yii'
+    'PATH_TRANSLATED' => './yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1545728551.8083
+    'REQUEST_TIME' => 1545728551
+    'argv' => [
+        0 => './yii'
+        1 => 'jewel/test'
+    ]
+    'argc' => 2
+]
+2018-12-25 17:02:52 [-][-][-][error][asset] {"f":"harvest","r":"0","rd":"Exception:"Param $number must be a numeric!"","t":1}
+2018-12-25 17:02:52 [-][-][-][error][email] {"f":"sendWarning","r":"0","rd":"Email Exception:"SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES)"","t":0.0069658756256104}
+2018-12-25 17:02:52 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACLOCAL_PATH' => 'C:\\Program Files\\Git\\mingw64\\share\\aclocal;C:\\Program Files\\Git\\usr\\share\\aclocal'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\13986\\AppData\\Roaming'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-1K46TIV'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DISPLAY' => 'needs-to-be-defined'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GOPATH' => 'C:\\Users\\13986\\go'
+    'GOROOT' => 'C:\\Go\\'
+    'HOME' => 'C:\\Users\\13986'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\13986'
+    'HOSTNAME' => 'DESKTOP-1K46TIV'
+    'INFOPATH' => 'C:\\Program Files\\Git\\usr\\local\\info;C:\\Program Files\\Git\\usr\\share\\info;C:\\Program Files\\Git\\usr\\info;C:\\Program Files\\Git\\share\\info'
+    'LANG' => 'zh_CN.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\13986\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-1K46TIV'
+    'MANPATH' => 'C:\\Program Files\\Git\\mingw64\\share\\man;C:\\Program Files\\Git\\usr\\local\\man;C:\\Program Files\\Git\\usr\\share\\man;C:\\Program Files\\Git\\usr\\man;C:\\Program Files\\Git\\share\\man'
+    'MAVEN_HOME' => 'D:\\maven'
+    'MAVEN_OPTS' => ' -Xms128m -Xmx512m -Duser.language=zh -Dfile.encoding=UTF-8'
+    'MSYSTEM' => 'MINGW64'
+    'NUMBER_OF_PROCESSORS' => '4'
+    'OLDPWD' => 'D:/work/source/newguess/web'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\13986\\OneDrive'
+    'PATH' => 'C:\\Users\\13986\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\13986\\bin;C:\\Python37\\Scripts;C:\\Python37;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client;C:\\Program Files\\Intel\\iCLS Client;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH;D:\\maven\\bin;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\Users\\13986\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\13986\\AppData\\Roaming\\Composer\\vendor\\bin;%GOPATH%\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PKG_CONFIG_PATH' => 'C:\\Program Files\\Git\\mingw64\\lib\\pkgconfig;C:\\Program Files\\Git\\mingw64\\share\\pkgconfig'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PRINTER' => 'Microsoft Print to PDF'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 158 Stepping 9, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9e09'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'PS1' => '\\[\\033]0;$TITLEPREFIX:${PWD//[^[:ascii:]]/?}\\007\\]\\n\\[\\033[32m\\]\\u@\\h \\[\\033[35m\\]$MSYSTEM \\[\\033[33m\\]\\w\\[\\033[36m\\]`__git_ps1`\\[\\033[0m\\]\\n$ '
+    'PSModulePath' => '%ProgramFiles%\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => 'D:/work/source/newguess'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SHELL' => 'C:\\Program Files\\Git\\usr\\bin\\bash'
+    'SHLVL' => '1'
+    'SSH_ASKPASS' => 'C:/Program Files/Git/mingw64/libexec/git-core/git-gui--askpass'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TERM' => 'xterm'
+    'TMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TMPDIR' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-1K46TIV'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-1K46TIV'
+    'USERNAME' => '13986'
+    'USERPROFILE' => 'C:\\Users\\13986'
+    'VBOX_MSI_INSTALL_PATH' => 'D:\\Program Files\\Oracle\\VirtualBox\\'
+    'WINDIR' => 'C:\\WINDOWS'
+    '_' => './yii'
+    'PHP_SELF' => './yii'
+    'SCRIPT_NAME' => './yii'
+    'SCRIPT_FILENAME' => './yii'
+    'PATH_TRANSLATED' => './yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1545728572.1024
+    'REQUEST_TIME' => 1545728572
+    'argv' => [
+        0 => './yii'
+        1 => 'jewel/test'
+    ]
+    'argc' => 2
+]
+2018-12-25 17:03:17 [-][-][-][error][yii\redis\Connection] Failed to open redis DB connection (127.0.0.1:6379, database=1): 10060 - 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。
+
+2018-12-25 17:03:17 [-][-][-][error][asset] {"f":"harvest","r":"0","rd":"Exception:"Failed to open DB connection."","t":1}
+2018-12-25 17:03:17 [-][-][-][error][email] {"f":"sendWarning","r":"0","rd":"Email Exception:"SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES)"","t":0.0045969486236572}
+2018-12-25 17:03:16 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACLOCAL_PATH' => 'C:\\Program Files\\Git\\mingw64\\share\\aclocal;C:\\Program Files\\Git\\usr\\share\\aclocal'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\13986\\AppData\\Roaming'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-1K46TIV'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'DISPLAY' => 'needs-to-be-defined'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GOPATH' => 'C:\\Users\\13986\\go'
+    'GOROOT' => 'C:\\Go\\'
+    'HOME' => 'C:\\Users\\13986'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\13986'
+    'HOSTNAME' => 'DESKTOP-1K46TIV'
+    'INFOPATH' => 'C:\\Program Files\\Git\\usr\\local\\info;C:\\Program Files\\Git\\usr\\share\\info;C:\\Program Files\\Git\\usr\\info;C:\\Program Files\\Git\\share\\info'
+    'LANG' => 'zh_CN.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\13986\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-1K46TIV'
+    'MANPATH' => 'C:\\Program Files\\Git\\mingw64\\share\\man;C:\\Program Files\\Git\\usr\\local\\man;C:\\Program Files\\Git\\usr\\share\\man;C:\\Program Files\\Git\\usr\\man;C:\\Program Files\\Git\\share\\man'
+    'MAVEN_HOME' => 'D:\\maven'
+    'MAVEN_OPTS' => ' -Xms128m -Xmx512m -Duser.language=zh -Dfile.encoding=UTF-8'
+    'MSYSTEM' => 'MINGW64'
+    'NUMBER_OF_PROCESSORS' => '4'
+    'OLDPWD' => 'D:/work/source/newguess/web'
+    'OS' => 'Windows_NT'
+    'OneDrive' => 'C:\\Users\\13986\\OneDrive'
+    'PATH' => 'C:\\Users\\13986\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\13986\\bin;C:\\Python37\\Scripts;C:\\Python37;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client;C:\\Program Files\\Intel\\iCLS Client;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH;D:\\maven\\bin;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\Users\\13986\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\13986\\AppData\\Roaming\\Composer\\vendor\\bin;%GOPATH%\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PKG_CONFIG_PATH' => 'C:\\Program Files\\Git\\mingw64\\lib\\pkgconfig;C:\\Program Files\\Git\\mingw64\\share\\pkgconfig'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PRINTER' => 'Microsoft Print to PDF'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 158 Stepping 9, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9e09'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'PS1' => '\\[\\033]0;$TITLEPREFIX:${PWD//[^[:ascii:]]/?}\\007\\]\\n\\[\\033[32m\\]\\u@\\h \\[\\033[35m\\]$MSYSTEM \\[\\033[33m\\]\\w\\[\\033[36m\\]`__git_ps1`\\[\\033[0m\\]\\n$ '
+    'PSModulePath' => '%ProgramFiles%\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => 'D:/work/source/newguess'
+    'ProgramData' => 'C:\\ProgramData'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'SHELL' => 'C:\\Program Files\\Git\\usr\\bin\\bash'
+    'SHLVL' => '1'
+    'SSH_ASKPASS' => 'C:/Program Files/Git/mingw64/libexec/git-core/git-gui--askpass'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TERM' => 'xterm'
+    'TMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TMPDIR' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-1K46TIV'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-1K46TIV'
+    'USERNAME' => '13986'
+    'USERPROFILE' => 'C:\\Users\\13986'
+    'VBOX_MSI_INSTALL_PATH' => 'D:\\Program Files\\Oracle\\VirtualBox\\'
+    'WINDIR' => 'C:\\WINDOWS'
+    '_' => './yii'
+    'PHP_SELF' => './yii'
+    'SCRIPT_NAME' => './yii'
+    'SCRIPT_FILENAME' => './yii'
+    'PATH_TRANSLATED' => './yii'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1545728596.4744
+    'REQUEST_TIME' => 1545728596
+    'argv' => [
+        0 => './yii'
+        1 => 'jewel/test'
+    ]
+    'argc' => 2
+]
