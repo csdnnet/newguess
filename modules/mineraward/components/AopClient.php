@@ -145,9 +145,11 @@ class AopClient {
         if ($postFields) {
             $response = $curl->setOption(CURLOPT_TIMEOUT, $timeout)
                     ->setOption(CURLOPT_SSL_VERIFYPEER, false)
-                    ->setOption(CURLOPT_POST, true)
-                    ->setRawPostData(
-                            json_encode($postFields))
+                    ->setOption(CURLOPT_POST, true)->setRequestBody(json_encode($postFields))
+                    ->setHeaders([
+                        'Content-Type'   => 'application/json',
+                        'Content-Length' => strlen(json_encode($postFields))
+                    ])
                     ->post($url);
             return $response;
         } else {

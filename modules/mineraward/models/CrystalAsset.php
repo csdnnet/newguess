@@ -237,8 +237,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     $params["userId"]    = $userid;
                     $params["timestamp"] = time();
                     $result              = $aop->execute([], $params);
-                    if ($result && $result->code == "success") {
-                        $datalist = $result->data;
+                    if ($result && $result['code'] == "success") {
+                        $datalist = $result['data'];
                         foreach ($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
                                 return array('r' => 0, 'rd' => 'OK', 'crypto' => $value['avalibleAmount']);
