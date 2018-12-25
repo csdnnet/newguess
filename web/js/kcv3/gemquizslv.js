@@ -379,7 +379,6 @@ var gemTap = function (_typeid) {
                         blue: _myturn[3] || 0,
                         purple: _myturn[4] || 0
                     });
-                    location.href = config.refresh;
                     gemRem.text(_crypto);
                     break;
                 /*本局结束*/
@@ -742,7 +741,6 @@ var dataRender = function () {
                                     // }, 700);
                                 }, 1800);
                                 // rBtn.removeClass('btn-1').addClass('btn-3');
-                                location.href = config.refresh;
                                 isRe = false;
                             }
                             /*判断是否系统维护中*/
