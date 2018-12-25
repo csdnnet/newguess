@@ -350,7 +350,7 @@ class AopClient {
         $postList   = $postParams;
         //发起HTTP请求
         $resp       = $this->curl($requestUrl, $postList);
-
+        $resp       = json_decode($resp, true);
         return $resp;
     }
 
