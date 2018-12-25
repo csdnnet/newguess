@@ -41,11 +41,17 @@ class JewelController extends \app\components\CMyController {
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('gemquiz', ['agent' => $agent]);
     }
-
+    //老版宝石猜猜
     public function actionGemquizOld() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('gemquiz_old', ['agent' => $agent]);
+    }
+    //个人中心
+    public function actionUsercenter(){
+        $this->layout = false;
+        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        return $this->render('usercenter', ['agent' => $agent]);
     }
 
     private $devtype = 0;
