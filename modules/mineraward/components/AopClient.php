@@ -37,7 +37,7 @@ class AopClient {
     private $ENCRYPT_XML_NODE_NAME = "response_encrypted";
     private $needEncrypt           = false;
     //签名类型
-    public $signType               = "RSA";
+    public $signType               = "RSA2";
     //加密密钥和类型
 
     public $encryptKey;
@@ -59,13 +59,8 @@ class AopClient {
         foreach ($params as $k => $v) {
             if (false === $this->checkEmpty($v) && "@" != substr($v, 0, 1)) {
                 // 转换成目标字符集
-                $v = $this->characet($v, $this->postCharset);
-                if ($i == 0) {
-                    $stringToBeSigned .= "$k" . "=" . "$v";
-                } else {
-                    $stringToBeSigned .= "&" . "$k" . "=" . "$v";
-                }
-                $i++;
+                $v                = $this->characet($v, $this->postCharset);
+                $stringToBeSigned .= "$v";
             }
         }
 
@@ -76,15 +71,12 @@ class AopClient {
     //此方法对value做urlencode
     public function getSignContentUrlencode($params) {
         ksort($params);
-
         $stringToBeSigned = "";
         $i                = 0;
         foreach ($params as $k => $v) {
             if (false === $this->checkEmpty($v) && "@" != substr($v, 0, 1)) {
-
                 // 转换成目标字符集
                 $v = $this->characet($v, $this->postCharset);
-
                 if ($i == 0) {
                     $stringToBeSigned .= "$k" . "=" . urlencode($v);
                 } else {
@@ -93,7 +85,6 @@ class AopClient {
                 $i++;
             }
         }
-
         unset($k, $v);
         return $stringToBeSigned;
     }
@@ -353,10 +344,10 @@ class AopClient {
         foreach ($sysParams as $sysParamKey => $sysParamValue) {
             $requestUrl .= "$sysParamKey=" . urlencode($this->characet($sysParamValue, $this->postCharset)) . "&";
         }
-        $requestUrl     = substr($requestUrl, 0, -1);
-        $postList       = $postParams;
+        $requestUrl = substr($requestUrl, 0, -1);
+        $postList   = $postParams;
         //发起HTTP请求
-        $resp           = $this->curl($requestUrl, $postList);
+        $resp       = $this->curl($requestUrl, $postList);
 
         return $resp;
     }
@@ -373,11 +364,8 @@ class AopClient {
             $fileType = $this->fileCharset;
             if (strcasecmp($fileType, $targetCharset) != 0) {
                 $data = mb_convert_encoding($data, $targetCharset, $fileType);
-                //				$data = iconv($fileType, $targetCharset.'//IGNORE', $data);
             }
         }
-
-
         return $data;
     }
 
