@@ -625,12 +625,12 @@ if ($agent          = "blockcity") {
                 </div>
             </div>
         </div>
+        <?php $this->endBody() ?>
         <script>
           // 初始化
           var vConsole = new VConsole();
           console.log('VConsole');
         </script>
-        <?php $this->endBody() ?>
     </body>
 </html>
 <?php $this->endPage() ?> 
