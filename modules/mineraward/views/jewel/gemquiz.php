@@ -91,7 +91,7 @@ if ($agent          = "blockcity") {
                 <!-- <div class="handler-notice">
                     <div class="stagebox">
                         <div class="stage">
-                            <p class="stageInfo">普通模式，单次花费5000秘银</p>
+                            <p class="stageInfo">普通模式，单次花费5000</p>
                             <div class="handler-notice-pbox">
                                 <p class="stageWait"></p>
                             </div>
@@ -137,9 +137,9 @@ if ($agent          = "blockcity") {
                     </li>
                 </ul>
                 <!--   <div class="quizbtn">
-                      <span class="quiz-sumbox">秘银余额：<em>-</em></span>
+                      <span class="quiz-sumbox">余额：<em>-</em></span>
                       <a class="rulelink">规则<i class="i-question"></i></a>
-                      <a class="btn-quiz-recharge" data-type="0">充值秘银 &gt;</a>
+                      <a class="btn-quiz-recharge" data-type="0">充值 &gt;</a>
                       <a class="btn btn-3 reBtn">重 置</a>
                   </div> -->
             </div>
@@ -230,7 +230,7 @@ if ($agent          = "blockcity") {
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p>您确定花费秘银猜宝石种类？<br/></p>
+                        <p>您确定花费猜矿石种类？<br/></p>
 
                         <p class="g-lblbox" id='g-lbl'>
                             <input id="tip" type="checkbox"/>
@@ -252,14 +252,14 @@ if ($agent          = "blockcity") {
                 <div class="g-pop-main-big-tit">
                     <h1>游戏规则</h1>
                     <ul class="quiz-help-list">
-                        <li>1.每个原石含有4类宝石中的一种。</li>
-                        <li>2.点击每种宝石按钮即选择猜宝石种类。</li>
-                        <li>3.每次猜宝石需要花费一定的秘银，猜中即可获得相应的秘银奖励。</li>
-                        <li>4.每次切开原石后，宝石商人(系统)都会自动发放奖励。</li>
-                        <li>红宝石：猜中赚2倍</li>
-                        <li>绿宝石：猜中赚3倍</li>
-                        <li>蓝宝石：猜中赚6倍</li>
-                        <li>紫宝石：猜中赚50倍</li>
+                        <li>1.每个原石含有4类矿石中的一种。</li>
+                        <li>2.点击每种矿石按钮即选择猜矿石种类。</li>
+                        <li>3.每次猜矿石需要花费一定的GXS，猜中即可获得相应的GXS奖励。</li>
+                        <li>4.每次切开原石后，矿石商人(系统)都会自动发放奖励。</li>
+                        <li>铁矿：猜中赚2倍</li>
+                        <li>银矿：猜中赚3倍</li>
+                        <li>金矿：猜中赚6倍</li>
+                        <li>钻石：猜中赚50倍</li>
                         <li>小提示：
                             游戏过程中可能会因网络波动原因而导致极少数用户奖励入账未成功，请不要担心，系统会在24小时内自动返还至您的账户。
                         </li>
@@ -346,239 +346,6 @@ if ($agent          = "blockcity") {
 
                         <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- rank -->
-        <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" id='rank' style="display:none;">
-            <div class="quiz-rank">
-                <div class="quiz-rank-tit">
-                    <div class="quiz-rank-titbox">
-                        <div class="vbox quiz-rank-tit-txt1" style="display:;">
-                            <p>上期获奖名单</p>
-                            <h2>我的收益指数：</h2>
-                            <p>每周三（10:00-22:00）1亿大奖等你来拿！</p>
-                        </div>
-                        <div class="vbox quiz-rank-tit-txt2" style="display:none;">
-                            <p id='rankTime'>02:00:00</p>
-                            <h2>我的收益指数：</h2>
-                            <p>排名实时变动，最终结果以系统结束时间为准</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="quiz-rank-main">
-                    <ol class="quiz-rank-toplist">
-                        <li class="quiz-rank-top1">
-                            <div class="quiz-rank-ubox">
-                                <i class="i-quiz-rank i-quiz-rank-1">1</i>
-                                <div class="quiz-rank-content">
-                                    <h3></h3>
-                                    <div class="quiz-rank-detail">
-                                        <dl>
-                                            <dt>矿主ID</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                        <dl>
-                                            <dt>收益指数</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="quiz-rank-top2">
-                            <div class="quiz-rank-ubox">
-                                <i class="i-quiz-rank i-quiz-rank-2">2</i>
-                                <div class="quiz-rank-content">
-                                    <h3></h3>
-                                    <div class="quiz-rank-detail">
-                                        <dl>
-                                            <dt>矿主ID</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                        <dl>
-                                            <dt>收益指数</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="quiz-rank-top3">
-                            <div class="quiz-rank-ubox">
-                                <i class="i-quiz-rank i-quiz-rank-3">3</i>
-                                <div class="quiz-rank-content">
-                                    <h3></h3>
-                                    <div class="quiz-rank-detail">
-                                        <dl>
-                                            <dt>矿主ID</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                        <dl>
-                                            <dt>收益指数</dt>
-                                            <dd>-</dd>
-                                        </dl>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                    </ol>
-                    <div class="quiz-rank-listbox">
-                        <h3></h3>
-                        <ol class="quiz-rank-list">
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-4">4</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-5">5</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-6">6</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-7">7</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-8">8</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-9">9</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-10">10</i>
-                                    <div class="quiz-rank-content">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="quiz-rank-ubox">
-                                    <i class="i-quiz-rank i-quiz-rank-lucky">幸运</i>
-                                    <div class="quiz-rank-content" id='luckyPrize' style="display: ;">
-                                        <div class="quiz-rank-finish">结束后抽取</div>
-                                    </div>
-                                    <div class="quiz-rank-content" id='luckyPrizeC' style="display: none;">
-                                        <div class="quiz-rank-detail">
-                                            <dl>
-                                                <dt>矿主ID</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                            <dl>
-                                                <dt>收益指数</dt>
-                                                <dd>-</dd>
-                                            </dl>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-                <div class="quiz-rank-intro">
-                    <dl>
-                        <dt>活动介绍：</dt>
-                        <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
-                        <dd id='awardRule'></dd>
-                        <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
-                        <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
-                    </dl>
-                    <a class="btn btn-1" id="reGemBtn">进入宝石猜猜</a>
                 </div>
             </div>
         </div>
