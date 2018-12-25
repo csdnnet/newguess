@@ -203,22 +203,27 @@ class CrystalAsset extends CollectRecord {
                     if ($result && $result['code'] == "success") {
                         $datalist = $result['data'];
                         foreach ($datalist as $value) {
-                            
+                            if ($value['assetCode'] == $crypto) {
+                                return array('r' => 0, 'rd' => 'OK', 'crypto' => $value['avalibleAmount']);
+                            }
                         }
-                        return array('r' => 0, 'rd' => 'OK', 'crypto' => $result['data']);
                     }
                 }
             }
-            if (isset($r) && $r) {
-                CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($r), 1, 'error', 'asset');
-                return array('r' => $r['iRet'], 'rd' => $r['result']);
-            }
-            throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($r));
+            throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
             return array('r' => 99, 'rd' => '系统错误');
         }
+    }
+
+    public function getAmountByUserid($userid, $crypto = "GXC") {
+        $r = $this->getAssertByUserid($userid, $crypto);
+        if ($r['r'] == 0) {
+            return $r['crypto'];
+        }
+        return 0;
     }
 
     /**
@@ -247,7 +252,7 @@ class CrystalAsset extends CollectRecord {
             if (!$orderId) {
                 $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
             }
-            $oldcryst = $this->getAssertByUserid($userid, $assetCode);
+            $oldamount = $this->getAmountByUserid($userid, $assetCode);
             foreach ($this->oss_crystal_domain as $item) {
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
@@ -260,7 +265,7 @@ class CrystalAsset extends CollectRecord {
                 $params["bizId"]     = $orderId;
                 $result              = $aop->execute([], $params);
                 var_dump($result);
-                if (!$result && ($this->getAssertByUserid($userid) != $oldcryst)) {// time out and crystal is changed
+                if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
                 } elseif ($result && $result['code'] == "success") { //0:OK，-2001:crystal is not enough
                     $this->saveAccount($userid, ($amount > 0 ? 0 : 1), abs($amount), $type, $ext . " \torder id:" . $orderId);
