@@ -26,6 +26,13 @@ if ($agent          = "blockcity") {
         <meta name="keywords" content=""/>
         <title>宝石竞猜</title>
         <style></style>
+        <script type="text/javascript">
+<?php
+if ($agent = "blockcity") {
+    echo "var agent=blockcity;";
+}
+?>
+        </script>
         <?php $this->head() ?>
     </head>
     <body>
@@ -351,8 +358,8 @@ if ($agent          = "blockcity") {
         </div>
         <?php $this->endBody() ?>
         <script>
-          // 初始化
-          var vConsole = new VConsole();
+            // 初始化
+            var vConsole = new VConsole();
         </script>
     </body>
 </html>

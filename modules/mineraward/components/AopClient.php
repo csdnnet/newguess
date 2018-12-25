@@ -99,10 +99,7 @@ class AopClient {
 
     protected function sign($data, $signType = "RSA") {
         $priKey = $this->rsaPrivateKey;
-        $res    = "-----BEGIN RSA PRIVATE KEY-----\n" .
-                wordwrap($priKey, 64, "\n", true) .
-                "\n-----END RSA PRIVATE KEY-----";
-
+        $res    = openssl_get_privatekey($priKey);
         ($res) or die('您使用的私钥格式错误，请检查RSA私钥配置');
 
         if ("RSA2" == $signType) {
@@ -110,7 +107,7 @@ class AopClient {
         } else {
             openssl_sign($data, $sign, $res);
         }
-
+        openssl_free_key($res);
         $sign = base64_encode($sign);
         return $sign;
     }
@@ -382,7 +379,11 @@ class AopClient {
 
     public function execute($sysParams, $postParams = null) {
         //签名
-        $sysParams["sign"] = $this->generateSign(array_merge($sysParams, $postParams), $this->signType);
+        if ($postParams) {
+            $postParams["sign"] = $this->generateSign(array_merge($sysParams, $postParams), $this->signType);
+        } else {
+            $sysParams["sign"] = $this->generateSign(array_merge($sysParams, $postParams), $this->signType);
+        }
 
         //系统参数放入GET请求串
         $requestUrl = $this->gatewayUrl . "?";
