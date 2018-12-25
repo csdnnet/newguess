@@ -99,9 +99,6 @@ class AopClient {
 
     protected function sign($data, $signType = "RSA") {
         $priKey = $this->rsaPrivateKey;
-//        $res    = "-----BEGIN RSA PRIVATE KEY-----\n" .
-//                wordwrap($priKey, 64, "\n", true) .
-//                "\n-----END RSA PRIVATE KEY-----";
         $res    = openssl_get_privatekey($priKey);
         ($res) or die('您使用的私钥格式错误，请检查RSA私钥配置');
 
