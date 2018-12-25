@@ -227,7 +227,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
-            $aop->signType      = "RSA2";
             $result             = null;
             $params             = [];
             foreach ($this->oss_crystal_domain as $item) {
@@ -285,7 +284,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
-            $aop->signType      = "RSA2";
             $result             = null;
             $params             = [];
             if (!$orderId) {
