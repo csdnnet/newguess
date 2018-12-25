@@ -76,7 +76,7 @@ html,body{ height:100%;}
 	51%,75%{opacity:1;}
 }
 
-.gamelist{ height:480px; overflow:hidden;}
+.gamelist{ height:125px; overflow:hidden;}
 .gamelist li{ float:left; position:relative; width:48px; height:48px; overflow:hidden;}
 .gamelist .i-jewel{ position:absolute; left:0; top:3px; width:46px; height:46px; background-size:100%;}
 .gamelist::before{ float:left; box-sizing:border-box; width:192px; height:192px; content:"";}
