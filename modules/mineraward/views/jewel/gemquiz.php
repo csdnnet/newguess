@@ -82,31 +82,7 @@ if ($agent          = "blockcity") {
 
             <!-- 分界线 -->
             <div class="icon-box">
-                <ul>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                <ul class="gamelist">
                 </ul>
             </div>
 
@@ -270,25 +246,6 @@ if ($agent          = "blockcity") {
             </div>
         </div>
 
-        <!--不再提示-->
-        <div class="quiz-pop " id="quiz-pop-my" style="display:none;">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p>宝石猜猜收益为<em style="color: red;">永久秘银</em>，不会被进攻，请放心进行游戏。</p>
-                        <p class="g-lblbox" id='g-lbl-my'>
-                            <input id="tip1" type="checkbox"/>
-                            <label for="tip1" class="g-lbltip">7天之内不再提示</label>
-                        </p>
-                    </div>
-                    <div class="g-popbtn g-margin-30">
-                        <a class="btn btn-1 quiz-pop-bg-my">确 定</a>
-                    </div>
-                    <a class="g-close quiz-pop-bg-my"></a>
-                </div>
-            </div>
-        </div>
-
         <!--帮助-->
         <div class="quiz-pop helpHint" style="display:none;">
             <div class="g-popwp">
@@ -308,7 +265,7 @@ if ($agent          = "blockcity") {
                         </li>
                     </ul>
                     <div class="g-popbtn">
-                        <a class="btn btn-1 helpHintBtn">朕知道了</a>
+                        <a class="btn btn-1 helpHintBtn">知道了</a>
                     </div>
                     <a class="g-close helpHintBtn"></a>
                 </div>
@@ -320,7 +277,7 @@ if ($agent          = "blockcity") {
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ctr">秘银余额不足</p>
+                        <p class="ctr">余额不足</p>
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" id='nCharge'>取消</a>
@@ -363,9 +320,9 @@ if ($agent          = "blockcity") {
                         <h1>本局结果<span class="close-btn">×</span></h1>
 
                         <div class="imgbox-3"><i class="miyinpic"></i></div>
-                        <h2>我的收益：<em></em>秘银</h2>
+                        <h2>我的收益：<em></em>GXS</h2>
 
-                        <p>(秘银已经自动入账)</p>
+                        <p>(GXS已经自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
@@ -629,7 +586,6 @@ if ($agent          = "blockcity") {
         <script>
           // 初始化
           var vConsole = new VConsole();
-          console.log('VConsole');
         </script>
     </body>
 </html>
