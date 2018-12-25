@@ -1,80 +1,75 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
-        typeId = 1,
-        supmul = 40,
-        turncost = 100,
-        turnMax = 102400,
-        turnMin = 100,
-        // stageW = '普通模式，单次花费' + cost + '秘银',
-        roc = $('#roc'),
-        alc = $('#alc'),
-        cot = $('#cot'),
-        toc = $('#toc'),
-        lsr = roc.find('dd.lastred span'),
-        lsg = roc.find('dd.lastgreen span'),
-        lsb = roc.find('dd.lastblue span'),
-        lsp = roc.find('dd.lastpurple span'),
-        tsr = toc.find('dd.thisred span'),
-        tsg = toc.find('dd.thisgreen span'),
-        tsb = toc.find('dd.thisblue span'),
-        tsp = toc.find('dd.thispurple span'),
-        rjw = alc.find('li.redjewel span'),
-        gjw = alc.find('li.greenjewel span'),
-        bjw = alc.find('li.bluejewel span'),
-        pjw = alc.find('li.purplejewel span'),
-        rgem = cot.find('li.redgem div.bet-num'),
-        ggem = cot.find('li.greengem div.bet-num'),
-        bgem = cot.find('li.bluegem div.bet-num'),
-        pgem = cot.find('li.purplegem div.bet-num'),
-        rli = cot.find('li.redgem'),
-        gli = cot.find('li.greengem'),
-        bli = cot.find('li.bluegem'),
-        pli = cot.find('li.purplegem'),
-        rnb = cot.find('div.rednumbox'),
-        gnb = cot.find('div.greennumbox'),
-        bnb = cot.find('div.bluenumbox'),
-        pnb = cot.find('div.purplenumbox'),
-        mul2 = cot.find('#mul2'),
-        mul3 = cot.find('#mul3'),
-        mul4 = cot.find('#mul4'),
-        mul30 = cot.find('#mul30'),
-        stAni = $('div.ani_stone_wp'),
-        // rBtn = $('a.reBtn'),
-        gemBtn = $('a.jewelbg'),
-        quizPop = $('div.pop-loading'),
-        jewelBg = $('div.cutstone .i-jewel'),
-        helpHint = $('div.helpHint'),
-        helpHintBtn = helpHint.find('a.helpHintBtn'),
-        gemTapHint = $('#quiz-pop-bg'),
-        gemTBtn = $('a.quiz-pop-bg-btn'),
-        gemMy = $('a.quiz-pop-bg-my'),
-        getGem = $('div.getGem'),
-        ngetGem = $('div.ngetGem'),
-        waitCut = $('p.waitCut'),
-        stage = $('div.stage'),
-        cir = stage.find('div.handler-notice-pbox'),
-        stageWait = stage.find('p.stageWait'),
-        textNotice = $('#text_notice'),
-        stageInfo = stage.find('p.stageInfo'),
-        countDownP = $('p.countDown'),
-        countDown = $('p.countDown em'),
-        maxGemNum = $('div.maxGemNum'),
-        gemRem = $('#text_balance'),
-        // gemRem = $('span.quiz-sumbox em'),
-        aniLight = $('div.ani_light'),
-        errPop = $('div.errPop'),
-        errHide = $('a.err-hide'),
-        popid = $('#quiz-pop'),
-        myrecharge = $('#myrecharge'),
-        quizPopMy = $('#quiz-pop-my'),
-        tipResult = $('#tipResult'),
-        timecal = $('p.timecal'),
-        timecalem = timecal.find('em'),
-        rankLast = $('.quiz-rank-tit-txt1'),
-        rankTime = $('.quiz-rank-tit-txt2'),
-        luckyPrizeC = $('#luckyPrizeC'),
-        _taskdate = getURLP('_taskdate') || "", // 游戏中心任务参数
-        _taskid = getURLP('_taskid') || "", // 游戏中心任务参数
-        _taskr = getURLP('_taskr') || ""; // 游戏中心任务参数
+    typeId = 1,
+    supmul = 40,
+    turncost = 100,
+    turnMax = 102400,
+    turnMin = 100,
+    roc = $('#roc'),
+    alc = $('#alc'),
+    cot = $('#cot'),
+    toc = $('#toc'),
+    lsr = roc.find('dd.lastred span'),
+    lsg = roc.find('dd.lastgreen span'),
+    lsb = roc.find('dd.lastblue span'),
+    lsp = roc.find('dd.lastpurple span'),
+    tsr = toc.find('dd.thisred span'),
+    tsg = toc.find('dd.thisgreen span'),
+    tsb = toc.find('dd.thisblue span'),
+    tsp = toc.find('dd.thispurple span'),
+    rjw = alc.find('li.redjewel span'),
+    gjw = alc.find('li.greenjewel span'),
+    bjw = alc.find('li.bluejewel span'),
+    pjw = alc.find('li.purplejewel span'),
+    rgem = cot.find('li.redgem div.bet-num'),
+    ggem = cot.find('li.greengem div.bet-num'),
+    bgem = cot.find('li.bluegem div.bet-num'),
+    pgem = cot.find('li.purplegem div.bet-num'),
+    rli = cot.find('li.redgem'),
+    gli = cot.find('li.greengem'),
+    bli = cot.find('li.bluegem'),
+    pli = cot.find('li.purplegem'),
+    rnb = cot.find('div.rednumbox'),
+    gnb = cot.find('div.greennumbox'),
+    bnb = cot.find('div.bluenumbox'),
+    pnb = cot.find('div.purplenumbox'),
+    mul2 = cot.find('#mul2'),
+    mul3 = cot.find('#mul3'),
+    mul4 = cot.find('#mul4'),
+    mul30 = cot.find('#mul30'),
+    stAni = $('div.ani_stone_wp'),
+    // rBtn = $('a.reBtn'),
+    gemBtn = $('a.jewelbg'),
+    quizPop = $('div.pop-loading'),
+    jewelBg = $('div.cutstone .i-jewel'),
+    helpHint = $('div.helpHint'),
+    helpHintBtn = helpHint.find('a.helpHintBtn'),
+    // gemTapHint = $('#quiz-pop-bg'),
+    gemTBtn = $('a.quiz-pop-bg-btn'),
+    gemMy = $('a.quiz-pop-bg-my'),
+    getGem = $('div.getGem'),
+    ngetGem = $('div.ngetGem'),
+    waitCut = $('p.waitCut'),
+    stage = $('div.stage'),
+    cir = stage.find('div.handler-notice-pbox'),
+    stageWait = stage.find('p.stageWait'),
+    textNotice = $('#text_notice'),
+    stageInfo = stage.find('p.stageInfo'),
+    countDownP = $('p.countDown'),
+    countDown = $('p.countDown em'),
+    maxGemNum = $('div.maxGemNum'),
+    gemRem = $('#text_balance'),
+    // gemRem = $('span.quiz-sumbox em'),
+    aniLight = $('div.ani_light'),
+    errPop = $('div.errPop'),
+    errHide = $('a.err-hide'),
+    popid = $('#quiz-pop'),
+    myrecharge = $('#myrecharge'),
+    tipResult = $('#tipResult'),
+    timecal = $('p.timecal'),
+    timecalem = timecal.find('em'),
+    rankLast = $('.quiz-rank-tit-txt1'),
+    rankTime = $('.quiz-rank-tit-txt2'),
+    luckyPrizeC = $('#luckyPrizeC');
 
 /*配置信息*/
 var ua = navigator.userAgent.toLowerCase(), gamename = 'mineraward';
@@ -89,17 +84,18 @@ var ua = navigator.userAgent.toLowerCase(), gamename = 'mineraward';
 //        isNewV = (parseInt(getURLP('version')) >= 3);
 //    }
 var config = {
-    reset: "/index.php/" + gamename + "/jewel/reset", //重置下注接口
-    gemTap: "/index.php/" + gamename + "/jewel/click", //下注接口
-    getData: "/index.php/" + gamename + "/jewel/info", //获得各种信息接口
+    reset: "/index.php/" + gamename + "/jewel/reset",   //重置下注接口
+    gemTap: "/index.php/" + gamename + "/jewel/click",  //下注接口
+    getData: "/index.php/" + gamename + "/jewel/info",  //获得各种信息接口
     getPep: "/index.php/" + gamename + "/jewel/crypto", //单独获取用户水晶数量接口
     getRank: "/index.php/" + gamename + "/jewel/award",
-    wtcok: 'crystalcmd://writecookie/', //重写cookie
-    refresh: 'crystalcmd://refreshmain/?close=0'                        //刷新矿场内水晶数量
+    wtcok: 'crystalcmd://writecookie/',                 //重写cookie
+    refresh: 'crystalcmd://refreshmain/?close=0',       //刷新矿场内水晶数量
 };
+
 (function () {
     var zoom = $(window).width() / 750,
-            winH = $(window).height();
+        winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
@@ -109,6 +105,7 @@ var config = {
     // getRankType(0);
     $('#quiz-GG').show();
 })();
+
 /*页面渲染*/
 var render = {
     /*上一轮统计宝石数量*/
@@ -132,10 +129,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-                obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 .toFixed(2) + '万');
-                obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 .toFixed(2) + '万');
-                obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 .toFixed(2) + '万');
-                obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 .toFixed(2) + '万');
+        obj.red < 1000000 ? rjw.text(obj.red) : rjw.text((obj.red / 10000).toFixed(2) + '万');
+        obj.green < 1000000 ? gjw.text(obj.green) : gjw.text((obj.green / 10000).toFixed(2) + '万');
+        obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text((obj.blue / 10000).toFixed(2) + '万');
+        obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text((obj.purple / 10000).toFixed(2) + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -288,7 +285,7 @@ var render = {
     /*随机产生切割方式*/
     randomCut: function () {
         var _type,
-                _ran = Math.random() * 3;
+            _ran = Math.random() * 3;
         aniLight.attr('class', 'ani_light');
         switch (true) {
             case 3 > _ran && _ran >= 2:
@@ -310,7 +307,7 @@ var render = {
     /*统计本轮各种宝石数量*/
     calThisRound: function (_round) {
         var _thisround = [0, 0, 0, 0],
-                _roundLen = _round.length;
+            _roundLen = _round.length;
         for (var i = 0; i < _roundLen; i++) {
             switch (_round[i]) {
                 case '1':
@@ -415,7 +412,7 @@ var render = {
 /*宝石投注*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
-            _cid = _typeid;
+        _cid = _typeid;
     quizPop.show();
     /*投注请求*/
     $.ajax({
@@ -428,9 +425,6 @@ var gemTap = function (_typeid) {
             turnid: turnId,
             money: turncost,
             // super: isSupBet,
-            _taskdate: _taskdate,
-            _taskid: _taskid,
-            _taskr: _taskr
         },
         success: function (ret) {
             var _crypto, data = ret.data;
@@ -463,31 +457,28 @@ var gemTap = function (_typeid) {
                     location.href = config.refresh;
                     gemRem.text(_crypto);
                     break;
-                    /*本局结束*/
+                /*本局结束*/
                 case 1:
                 /*正在切割*/
                 case 2:
-                    errPop.find('p').text(data.rd);
-                    errPop.show();
+                    errPop.find('p').text(data.rd).show();
                     setTimeout(function () {
                         errPop.hide();
                     }, 600);
                     break;
-                    /*本局结束*/
+                /*本局结束*/
                 case 3:
                     popTip(data.rd);
                     dataRender();
                     break;
-                    /*投注次数达到上限*/
-                case - 1:
-                    var _cashType;
-                    maxGemNum.find('#maxmet p').text(_cashType + '模式最高不能超过 400 次');
-                    maxGemNum.show();
+                /*投注次数达到上限*/
+                case -1:
+                    maxGemNum.find('#maxmet p').text('投注次数达到上限').show();
                     setTimeout(function () {
                         maxGemNum.hide();
                     }, 600);
                     break;
-                    /*余额不足*/
+                /*余额不足*/
                 case - 2:
                     myrecharge.show();
                     break;
@@ -636,6 +627,7 @@ var getGemCount = function () {
         });
     }
 };
+
 /*动画效果*/
 var Ani = {
     /*大奖跑马灯效果*/
@@ -703,7 +695,7 @@ var Ani = {
     /*宝石飞入动画效果*/
     gem: function (turnId, gemNum, myturn) {
         var _line, _row,
-                end = 0;
+            end = 0;
         if (turnId <= 24) {
             if (turnId % 6 === 0) {
                 end = 1;
@@ -726,31 +718,30 @@ var Ani = {
         // }, 1000, 'ease-out', function () {
         //     setTimeout(function () {
         if (gemNum === 0) {
-        if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-        tipResult.text('很遗憾，您没有获得收益');
+            if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
+                tipResult.text('很遗憾，您没有获得收益');
+            } else {
+                tipResult.text('真可惜，您没有参与本局游戏');
+            }
+            ngetGem.show();
         } else {
-        tipResult.text('真可惜，您没有参与本局游戏');
+            var _gemNum = (gemNum / 10000).toFixed(2) + '万';
+            getGem.show();
+            getGem.find('em').text(_gemNum);
         }
-        ngetGem.show();
-        } else {
-        var _gemNum = gemNum / 10000 .toFixed(2) + '万';
-        getGem.show();
-        getGem.find('em').text(_gemNum);
-    }
-    //         stAni.removeClass('ani').addClass('fadeIn_stone');
-    //         if (turnId === 84) {
-    //             render.fintimeDown(60);
-    //             timecal.show();
-    //             setTimeout(Ani.remove, 1000);
-    //         }
-    //     }, 1000);
-    // });
+        //         stAni.removeClass('ani').addClass('fadeIn_stone');
+        //         if (turnId === 84) {
+        //             render.fintimeDown(60);
+        //             timecal.show();
+        //             setTimeout(Ani.remove, 1000);
+        //         }
+        //     }, 1000);
+        // });
     }
 };
 /*错误提示框*/
 var popTip = function (msg) {
-    popid.find('p.text_cent').html(msg);
-    popid.show();
+    popid.find('p.text_cent').html(msg).show();
 };
 /*app登录态重写*/
 var loseSession = function (name, r, callFn) {
@@ -804,7 +795,7 @@ var dataRender = function () {
             switch (ret.r) {
                 case 0:
                     var _topData, _roundLen, _godNum, _useridLen, _rid, _tid, _round, _dLeft, _myturn,
-                            _useridList = "", data = ret.data;
+                        _useridList = "", data = ret.data;
                     sta = parseInt(data.status);
                     _rid = parseInt(data.roundid);
                     _tid = parseInt(data.turnid);
@@ -950,7 +941,7 @@ var dataRender = function () {
                         purple: _myturn[4] || 0
                     });
                     break;
-                case - 501:
+                case -501:
                 case 131: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
@@ -992,11 +983,13 @@ errHide.on('click', function () {
 $('#nCharge,#yCharge').on('click', function () {
     myrecharge.hide();
 });
-/*关闭获奖界面*/
+
+//关闭获奖界面//
 $('.close-btn').on('click', function () {
     getGem.hide();
     ngetGem.hide();
 });
+
 /*规则tap*/
 // $('a.rulelink').on('click', function () {
 //     helpHint.show();
@@ -1016,15 +1009,18 @@ $('#btn_rule').on('click', function () {
         helpHintBtn.off('click');
     });
 });
+
 /*关闭排行榜*/
 $('#reGemBtn').on('click', function () {
     $('#rank').hide();
 });
+
 /*打开排行榜*/
 $('.prize').on('click', function () {
     $('#rank').show();
     getRank(rankType, 0);
 });
+
 /*十倍投注*/
 // $('#supbet').on('click', function () {
 //     $(this).addClass('on');
@@ -1049,8 +1045,8 @@ $('.prize').on('click', function () {
 
 function getURLP(name) {
     var url = window.location.search,
-            reg = new RegExp('[\\?&]' + name + '=([^&]*)'),
-            v = url.match(reg);
+        reg = new RegExp('[\\?&]' + name + '=([^&]*)'),
+        v = url.match(reg);
     return v === null ? null : v[1];
 }
 
@@ -1115,17 +1111,15 @@ $('#btn_turn').on('click', function () {
 //下注
 gemBtn.on('click', judCash);
 (function () {
-    var gemCash = getCookie('gemCashMl'),
-            a = document.getElementsByTagName('a'),
-            aLen = a.length;
     /*本地存储点击状态*/
-    if (!gemCash) {
-        isGemHint = true;
-    }
+    // var gemCash = getCookie('gemCashMl');
+    // if (!gemCash) {
+    //     isGemHint = true;
+    // }
 
     setInterval(getGemCount, 5000);
     /*a标签 active样式*/
-    for (var i = 0; i < aLen; i++) {
-        a[i].addEventListener('touchstart', function () {}, false);
+    for (var i = 0 , a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
+        a[i].addEventListener('touchstart', function () { }, false);
     }
 })();
