@@ -3,38 +3,37 @@
 namespace app\models;
 
 use Yii;
+
 /**
  * 处理redis相关操作
  */
 class CRedis {
+
     private $_redis;
-    
+
     public function __construct() {
         $this->_redis = Yii::$app->redis;
     }
 
     public function __call($method, $args) {
-        if(isset($args[1]) && is_array($args[1])){
-            $newArgs = [];
+        if (isset($args[1]) && is_array($args[1])) {
+            $newArgs   = [];
             $newArgs[] = $args[0];
-            if(array_keys($args[1]) !== range(0, count($args[1]) - 1)){
+            if (array_keys($args[1]) !== range(0, count($args[1]) - 1)) {
                 foreach ($args[1] as $key => $value) {
                     $newArgs[] = $key;
                     $newArgs[] = $value;
                 }
-            }
-            else{
+            } else {
                 foreach ($args[1] as $key => $value) {
                     $newArgs[] = $value;
                 }
             }
-        }
-        else{
+        } else {
             $newArgs = $args;
         }
         return call_user_func_array(array($this->_redis, $method), $newArgs);
     }
-
 
     /**
      * 设置一个值
@@ -70,4 +69,5 @@ class CRedis {
      * @param $timeout
      */
     //BLPOP key timeout
+
 }

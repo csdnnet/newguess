@@ -34,7 +34,7 @@ if ($agent          = "blockcity") {
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
-                <p id="text_notice">开出钻石可获得高额30倍收益哦！</p>
+                <p id="text_notice">开出钻石可获得高额50倍收益哦！</p>
             </header>
             <div class="header-per">
                 <img class="header-center" src="/img/kcv3/gemquiz/own.png" />

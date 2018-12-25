@@ -5,6 +5,7 @@ namespace app\modules\mineraward\components;
 use Yii;
 use app\modules\mineraward\components\Encrypt;
 use app\modules\mineraward\components\SignData;
+use yii\base\Exception;
 
 class AopClient {
 
@@ -51,16 +52,13 @@ class AopClient {
     }
 
     public function getSignContent($params) {
-        ksort($params);
-
+        //ksort($params);
         $stringToBeSigned = "";
         $i                = 0;
         foreach ($params as $k => $v) {
             if (false === $this->checkEmpty($v) && "@" != substr($v, 0, 1)) {
-
                 // 转换成目标字符集
                 $v = $this->characet($v, $this->postCharset);
-
                 if ($i == 0) {
                     $stringToBeSigned .= "$k" . "=" . "$v";
                 } else {
@@ -100,15 +98,10 @@ class AopClient {
     }
 
     protected function sign($data, $signType = "RSA") {
-        if ($this->checkEmpty($this->rsaPrivateKeyFilePath)) {
-            $priKey = $this->rsaPrivateKey;
-            $res    = "-----BEGIN RSA PRIVATE KEY-----\n" .
-                    wordwrap($priKey, 64, "\n", true) .
-                    "\n-----END RSA PRIVATE KEY-----";
-        } else {
-            $priKey = file_get_contents($this->rsaPrivateKeyFilePath);
-            $res    = openssl_get_privatekey($priKey);
-        }
+        $priKey = $this->rsaPrivateKey;
+        $res    = "-----BEGIN RSA PRIVATE KEY-----\n" .
+                wordwrap($priKey, 64, "\n", true) .
+                "\n-----END RSA PRIVATE KEY-----";
 
         ($res) or die('您使用的私钥格式错误，请检查RSA私钥配置');
 
@@ -118,9 +111,6 @@ class AopClient {
             openssl_sign($data, $sign, $res);
         }
 
-        if (!$this->checkEmpty($this->rsaPrivateKeyFilePath)) {
-            openssl_free_key($res);
-        }
         $sign = base64_encode($sign);
         return $sign;
     }
@@ -161,9 +151,10 @@ class AopClient {
         return $sign;
     }
 
-    protected function curl($url, $postFields = null) {
+    protected function curl($url, $postFields = null, $timeout = 5) {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($ch, CURLOPT_FAILONERROR, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -192,14 +183,11 @@ class AopClient {
         }
 
         if ($postMultipart) {
-
             $headers = array('content-type: multipart/form-data;charset=' . $this->postCharset . ';boundary=' . $this->getMillisecond());
         } else {
-
             $headers = array('content-type: application/x-www-form-urlencoded;charset=' . $this->postCharset);
         }
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
 
         $reponse = curl_exec($ch);
 
@@ -392,133 +380,48 @@ class AopClient {
         return $sHtml;
     }
 
-    public function execute($request, $authToken = null, $appInfoAuthtoken = null) {
-        $this->setupCharsets($request);
-        //		//  如果两者编码不一致，会出现签名验签或者乱码
-        if (strcasecmp($this->fileCharset, $this->postCharset)) {
-            // writeLog("本地文件字符集编码与表单提交编码不一致，请务必设置成一样，属性名分别为postCharset!");
-            throw new Exception("文件编码：[" . $this->fileCharset . "] 与表单提交编码：[" . $this->postCharset . "]两者不一致!");
-        }
-        $iv = null;
-        if (!$this->checkEmpty($request->getApiVersion())) {
-            $iv = $request->getApiVersion();
-        } else {
-            $iv = $this->apiVersion;
-        }
-
-        //组装系统参数
-        $sysParams["app_id"]         = $this->appId;
-        $sysParams["version"]        = $iv;
-        $sysParams["format"]         = $this->format;
-        $sysParams["sign_type"]      = $this->signType;
-        $sysParams["method"]         = $request->getApiMethodName();
-        $sysParams["timestamp"]      = date("Y-m-d H:i:s");
-        $sysParams["auth_token"]     = $authToken;
-        $sysParams["alipay_sdk"]     = $this->alipaySdkVersion;
-        $sysParams["terminal_type"]  = $request->getTerminalType();
-        $sysParams["terminal_info"]  = $request->getTerminalInfo();
-        $sysParams["prod_code"]      = $request->getProdCode();
-        $sysParams["notify_url"]     = $request->getNotifyUrl();
-        $sysParams["charset"]        = $this->postCharset;
-        $sysParams["app_auth_token"] = $appInfoAuthtoken;
-
-        //获取业务参数
-        $apiParams = $request->getApiParas();
-        if (method_exists($request, "getNeedEncrypt") && $request->getNeedEncrypt()) {
-            $sysParams["encrypt_type"] = $this->encryptType;
-            if ($this->checkEmpty($apiParams['biz_content'])) {
-                throw new Exception(" api request Fail! The reason : encrypt request is not supperted!");
-            }
-            if ($this->checkEmpty($this->encryptKey) || $this->checkEmpty($this->encryptType)) {
-                throw new Exception(" encryptType and encryptKey must not null! ");
-            }
-            if ("AES" != $this->encryptType) {
-                throw new Exception("加密类型只支持AES");
-            }
-            // 执行加密
-            $enCryptContent           = encrypt($apiParams['biz_content'], $this->encryptKey);
-            $apiParams['biz_content'] = $enCryptContent;
-        }
-
+    public function execute($sysParams, $postParams = null) {
         //签名
-        $sysParams["sign"] = $this->generateSign(array_merge($apiParams, $sysParams), $this->signType);
+        $sysParams["sign"] = $this->generateSign(array_merge($sysParams, $postParams), $this->signType);
 
         //系统参数放入GET请求串
         $requestUrl = $this->gatewayUrl . "?";
         foreach ($sysParams as $sysParamKey => $sysParamValue) {
             $requestUrl .= "$sysParamKey=" . urlencode($this->characet($sysParamValue, $this->postCharset)) . "&";
         }
-        $requestUrl = substr($requestUrl, 0, -1);
-
-
+        $requestUrl     = substr($requestUrl, 0, -1);
+        $postList       = $postParams;
         //发起HTTP请求
-        try {
-            $resp = $this->curl($requestUrl, $apiParams);
-        } catch (Exception $e) {
-
-            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_ERROR_" . $e->getCode(), $e->getMessage());
-            return false;
-        }
-
+//        try {
+        $resp           = $this->curl($requestUrl, $postList);
+//        } catch (Exception $e) {
+//
+//            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_ERROR_" . $e->getCode(), $e->getMessage());
+//            return false;
+//        }
         //解析AOP返回结果
         $respWellFormed = false;
-
-
         // 将返回结果转换本地文件编码
-        $r = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
-
-
-
-        $signData = null;
+        $r              = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
 
         if ("json" == $this->format) {
-
             $respObject = json_decode($r);
             if (null !== $respObject) {
                 $respWellFormed = true;
-                $signData       = $this->parserJSONSignData($request, $resp, $respObject);
             }
         } else if ("xml" == $this->format) {
             $disableLibxmlEntityLoader = libxml_disable_entity_loader(true);
             $respObject                = @ simplexml_load_string($resp);
             if (false !== $respObject) {
                 $respWellFormed = true;
-
-                $signData = $this->parserXMLSignData($request, $resp);
             }
             libxml_disable_entity_loader($disableLibxmlEntityLoader);
         }
-
 
         //返回的HTTP文本不是标准JSON或者XML，记下错误日志
         if (false === $respWellFormed) {
             $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_RESPONSE_NOT_WELL_FORMED", $resp);
             return false;
-        }
-
-        // 验签
-        $this->checkResponseSign($request, $signData, $resp, $respObject);
-
-        // 解密
-        if (method_exists($request, "getNeedEncrypt") && $request->getNeedEncrypt()) {
-
-            if ("json" == $this->format) {
-
-
-                $resp = $this->encryptJSONSignSource($request, $resp);
-
-                // 将返回结果转换本地文件编码
-                $r          = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
-                $respObject = json_decode($r);
-            } else {
-
-                $resp = $this->encryptXMLSignSource($request, $resp);
-
-                $r                         = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
-                $disableLibxmlEntityLoader = libxml_disable_entity_loader(true);
-                $respObject                = @ simplexml_load_string($r);
-                libxml_disable_entity_loader($disableLibxmlEntityLoader);
-            }
         }
 
         return $respObject;

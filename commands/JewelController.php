@@ -914,4 +914,11 @@ class JewelController extends Controller {
 //            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'gamejewel');
 //        }
 //    }
+
+    public function actionTest() {
+        $ca = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+        $r = $ca->harvest(100000, 1, "GXC", floatval(100));
+        var_dump($r);
+    }
+
 }
