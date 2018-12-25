@@ -356,39 +356,9 @@ class AopClient {
         $requestUrl     = substr($requestUrl, 0, -1);
         $postList       = $postParams;
         //发起HTTP请求
-//        try {
         $resp           = $this->curl($requestUrl, $postList);
-//        } catch (Exception $e) {
-//
-//            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_ERROR_" . $e->getCode(), $e->getMessage());
-//            return false;
-//        }
-        //解析AOP返回结果
-        $respWellFormed = false;
-        // 将返回结果转换本地文件编码
-        $r              = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
 
-        if ("json" == $this->format) {
-            $respObject = json_decode($r);
-            if (null !== $respObject) {
-                $respWellFormed = true;
-            }
-        } else if ("xml" == $this->format) {
-            $disableLibxmlEntityLoader = libxml_disable_entity_loader(true);
-            $respObject                = @ simplexml_load_string($resp);
-            if (false !== $respObject) {
-                $respWellFormed = true;
-            }
-            libxml_disable_entity_loader($disableLibxmlEntityLoader);
-        }
-
-        //返回的HTTP文本不是标准JSON或者XML，记下错误日志
-        if (false === $respWellFormed) {
-            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_RESPONSE_NOT_WELL_FORMED", $resp);
-            return false;
-        }
-
-        return $respObject;
+        return $resp;
     }
 
     /**
