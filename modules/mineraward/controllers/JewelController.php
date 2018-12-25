@@ -42,6 +42,12 @@ class JewelController extends \app\components\CMyController {
         return $this->render('gemquiz', ['agent' => $agent]);
     }
 
+    public function actionGemquizOld() {
+        $this->layout = false;
+        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        return $this->render('gemquiz_old', ['agent' => $agent]);
+    }
+
     private $devtype = 0;
 
     private function getDevType() {
