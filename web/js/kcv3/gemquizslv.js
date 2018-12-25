@@ -461,7 +461,8 @@ var gemTap = function (_typeid) {
                 case 1:
                 /*正在切割*/
                 case 2:
-                    errPop.find('p').text(data.rd).show();
+                    errPop.find('p').text(data.rd);
+                    errPop.show();
                     setTimeout(function () {
                         errPop.hide();
                     }, 600);
@@ -473,7 +474,8 @@ var gemTap = function (_typeid) {
                     break;
                 /*投注次数达到上限*/
                 case -1:
-                    maxGemNum.find('#maxmet p').text('投注次数达到上限').show();
+                    maxGemNum.find('#maxmet p').text('投注次数达到上限');
+                    maxGemNum.show();
                     setTimeout(function () {
                         maxGemNum.hide();
                     }, 600);
@@ -741,7 +743,8 @@ var Ani = {
 };
 /*错误提示框*/
 var popTip = function (msg) {
-    popid.find('p.text_cent').html(msg).show();
+    popid.find('p.text_cent').html(msg);
+    popid.show();
 };
 /*app登录态重写*/
 var loseSession = function (name, r, callFn) {
