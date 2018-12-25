@@ -41,14 +41,16 @@ class JewelController extends \app\components\CMyController {
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('gemquiz', ['agent' => $agent]);
     }
+
     //老版宝石猜猜
     public function actionGemquizOld() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('gemquiz_old', ['agent' => $agent]);
     }
+
     //个人中心
-    public function actionUsercenter(){
+    public function actionUsercenter() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('usercenter', ['agent' => $agent]);
@@ -96,7 +98,7 @@ class JewelController extends \app\components\CMyController {
                         );
                     } else {
                         $cost          = 0 - $money;
-                        $consumeresult = $crystalAsset->harvest($userid, $cost, CrystalAsset::GAME_GUESS_GEWEL_COST, $this->getDevType()); //t_user::harvestCrystal($userid, $cost);
+                        $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $cost);
                         if ($consumeresult['r'] == 0) {
                             TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
                             if (!!$comresult && $comresult['status'] == $status) {
@@ -183,7 +185,7 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
                         } else {
-                            $ret = $consumeresult['r'] == -2001 || $consumeresult['r'] == 10600 ? array('r' => -2, 'rd' => '余额不足') : array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                            $ret = $consumeresult['r'] == -2001 || $consumeresult['r'] == 10600 ? array('r' => -2, 'rd' => '余额不足') : array('r' => 99, 'rd' => '网络异常6，请稍候再试');
                         }
                     }
 

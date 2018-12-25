@@ -233,12 +233,13 @@ class JewelController extends Controller {
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
                                 if ($alluser && count($alluser) > 0) {
-                                    $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                                    $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
                                         $count = $item["box{$resultboxid}"];
                                         $cost  = floatval($item["box{$resultboxid}"]);
                                         if ($cost > 0) {
-                                            $r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID);
+                                            // $r = $crystalassetinstance->harvest($item['userid'],CrystalAsset::HAVEST_TYPE_GET, $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD);                                            
+                                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                                             if ($r['r'] == 0) {
                                                 TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                                                 try {
@@ -248,7 +249,8 @@ class JewelController extends Controller {
                                                     //echo date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
                                                 } catch (Exception $ex) {
                                                     CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
-                                                    $r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
+                                                    //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
+                                                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
                                                     if ($r['r'] != 0) {
                                                         echo "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}秘银失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                                         CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}秘银失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
@@ -792,7 +794,8 @@ class JewelController extends Controller {
                 $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                 $cost    = $item["box{$last['resultboxid']}"] * $last["mul{$last['resultboxid']}"]; //获得奖励
                 if ($cost > 0) {
-                    $r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID);
+                    //$r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID); 
+                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                     if ($r['r'] == 0) {
                         TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                         try {
@@ -815,7 +818,8 @@ class JewelController extends Controller {
                             echo date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
                         } catch (Exception $ex) {
                             CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
-                            $r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
+                            //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
+                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
                             if ($r['r'] != 0) {
                                 echo "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                 CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
@@ -914,6 +918,4 @@ class JewelController extends Controller {
 //            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'gamejewel');
 //        }
 //    }
-
-
 }
