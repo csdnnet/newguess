@@ -89,7 +89,7 @@ class CrystalAsset extends CollectRecord {
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    protected $appid = null;
+    protected $appid = "gxcminer";
 
     /**
      *
