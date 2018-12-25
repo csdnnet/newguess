@@ -28,25 +28,25 @@ html,body{ height:100%;}
 
 
 /* 统计 */
-.cale-box{ width: 100%; height: 100px; }
-.calc{ padding:0 10px; height:50px; font-size:30px; line-height:50px; color:#fff;} 
+.cale-box{ width: 100%; height: 90px; }
+.calc{ padding:0 10px; height:45px; font-size:30px; line-height:50px; color:#fff;} 
 .calc-pre{ padding-top:5px;}
 .calc-now{ padding-bottom:5px;}
-.calc dd{ position:relative; box-sizing:border-box; -webkit-box-flex:1; margin-right:8px; padding:0 0 0 36px; width:87px; height:50px; text-align:center; background-color:#9b9489; border-radius: 10px; text-align: center; }
+.calc dd{ position:relative; box-sizing:border-box; -webkit-box-flex:1; margin-right:8px; padding:0 0 0 36px; width:87px; height:45px; text-align:center; background-color:#9b9489; border-radius: 10px; text-align: center; }
 .calc dd span{ position: absolute; left: 75px; width: 73px; }
 .calc dd:last-child{ margin-right:0;} 
 .calc-pre dd{ border-radius:4px 4px 0 0;}
 .calc-pre dd::after{ position:absolute; left:38px; right:4px; bottom:0; height:1px; content:""; background-color:#fff;}
 .calc-now dd{ border-radius:0 0 4px 4px;}
-.calc .i-jewel{ position:absolute; left:1px; top:-50px; width:70px; height:100px; background-color:#00deff; background-size:140%; border-radius:4px;}
+.calc .i-jewel{ position:absolute; left:1px; top:-45px; width:70px; height:90px; background-color:#00deff; background-size:140%; border-radius:4px;}
 .calc .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
 .calc .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
 .calc .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .calc .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
 
 /* game box */
-.gamebox{ margin: 79px 18px 0px; width:calc(100% - 36px); height:422px; background:url(/img/kcv3/gemquiz/bg2.png) no-repeat; background-size:100%; }
-.i-kuanggong{ display:block; margin-left: 180px; margin-top:-30px; width:430px; height:408px; background:url(/img/kcv3/gemquiz/ani.png?v=7) no-repeat; background-size:100%; -webkit-animation:m1 1s steps(4) infinite;}
+.gamebox{ margin: 79px 18px 0px; width:calc(100% - 36px); height:400px; background:url(/img/kcv3/gemquiz/bg2.png) no-repeat; background-size:100% 400px; }
+.i-kuanggong{ display:block; margin-left: 180px; margin-top:-40px; width:430px; height:408px; background:url(/img/kcv3/gemquiz/ani.png?v=7) no-repeat; background-size:100%; -webkit-animation:m1 1s steps(4) infinite;}
 .cutstone{ width:100%; height:60px; }
 .countDown{ padding: 0 20px; color: #fff; font-size: 30px; text-align: center; line-height: 60px; }
 /*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/
@@ -82,7 +82,7 @@ html,body{ height:100%;}
 /*.gamelist .i-jewel{ position:absolute; left:0; top:3px; width:46px; height:46px; background-size:100%;}*/
 /*.gamelist::before{ float:left; box-sizing:border-box; width:192px; height:192px; content:"";}*/
 .gamelist::after{ display:table; content:""; clear:both;}
-.jewelsum{ position:absolute; left:14px; right:14px; height:45px; line-height:45px; color:#fff; background-color:rgba(0,0,0,.2);}
+.jewelsum{ position:absolute; margin-top: -20px; left:14px; right:14px; height:45px; line-height:45px; color:#fff; background-color:rgba(0,0,0,.2);}
 .jewelsum li{ -webkit-box-flex:1; width:25%; font-size:22px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}
 .jewelsum .i-jewel{ width:45px; height:45px; margin-right: 10px;}
 .jewelsum .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
@@ -117,13 +117,13 @@ html,body{ height:100%;}
 .bet-num{ box-sizing:border-box; margin:5px auto 5px; width:120px; height:30px; line-height:30px; font-size: 22px; background-color: #0b3e6f; color:#fff; text-align: center;}
 .actived .bet-num{ color:#4fe5f7;}
 /*投注按钮*/
-.bet-btn-box{ padding: 0 10px; margin-top: 10px; width: calc(100% - 20px); height: 160px; }
-.btn-box{ width: 100%; height: 70px; border-radius: 10px; }
-.btn-box-top{ margin-bottom: 15px; background-color: #8b9091; }
+.bet-btn-box{ padding: 0 10px; margin-top: 5px; width: calc(100% - 20px); height: 140px; }
+.btn-box{ width: 100%; height: 60px; border-radius: 10px; }
+.btn-box-top{ margin-bottom: 10px; background-color: #8b9091; }
 .btn-box-top button{ outline: none; border: none; font-size: 28px; color: #fff; background-color: #8b9091; }
 .btn-harf{ float: left; width: 146px; height: 100%; border-radius: 10px 0 0 10px; }
 .btn-harf:active{ background-color: #666; }
-.btn-num-wrap{ float: left; width: 276px; height: 100%; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 70px; }
+.btn-num-wrap{ float: left; width: 276px; height: 100%; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 60px; }
 .btn-double{ width: 153px; }
 .btn-max{ width: 140px; height: 100%; }
 .btn-box-bot button{ width: 333px; height: 100%; border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
@@ -134,7 +134,7 @@ html,body{ height:100%;}
 .account-num{ float: left; display: block; width: 46%; }
 .account-num span{  height: 100%; font-size: 30px; text-align: center; line-height: 65px; color: #fff; }
 /*.account-num span:nth-child(2){ float: right; }*/
-.account-pay{ float: left; width: 150px; margin-left: 63px; height: 100%; outline: none; border: none; background-color: #3c4243; border-radius: 10px; font-size: 30px; color: #fff;}
+.account-pay{ float: left; width: 150px; margin-left: 63px; height: 60px; outline: none; border: none; background-color: #3c4243; border-radius: 10px; font-size: 30px; color: #fff;}
 .account-rule-box{ float: left; position: relative; width: 130px; height: 100%; margin-left: 50px; font-size: 30px; line-height: 65px; text-align: right; color: #fff;}
 .rule-icon{ position: absolute; left: 0; width: 43px; height: 43px; margin-top: 11px; background: url(/img/kcv3/gemquiz/rule.png) no-repeat; background-size: 100%;}
 
