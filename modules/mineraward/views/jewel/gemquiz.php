@@ -44,7 +44,7 @@ if ($agent = "blockcity") {
                 <p id="text_notice">开出钻石可获得高额50倍收益哦！</p>
             </header>
             <div class="header-per">
-                <a href='/index.php/mineraward/jewel/gemquiz?v=1'>
+                <a href='/index.php/mineraward/jewel/usercenter'>
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
                 <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
