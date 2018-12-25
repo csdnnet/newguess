@@ -208,9 +208,18 @@ class JewelController extends Controller {
                                 $this->beforeSettlement($roundid, $turnid);
                                 $status = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                             }
-
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                                $blockinfo   = $this->getBlockInfo();
+                                $blockid     = $blockinfo['blockid'];
+                                $blockhash   = $blockinfo['blockhash'];
+                                $sql         = "update " . TGuessJewelRound::getTableName() . " set blockid=:blockid,blockhash=:blockhash WHERE roundid=:roundid AND turnid=:turnid";
+                                $command     = TGuessJewelRound::getDb()->createCommand($sql);
+                                $command->bindParam(':blockid', $blockid);
+                                $command->bindParam(':blockhash', $blockhash);
+                                $command->bindParam(':roundid', $roundid);
+                                $command->bindParam(':turnid', $turnid);
+                                $command->execute();
                                 sleep(4); //等待可能存在的押注失败延迟2秒
                                 //计算中奖结果（得到中奖盒子ID）
                                 $resultboxid = $this->getResultId($lastguessJewel);
@@ -486,6 +495,85 @@ class JewelController extends Controller {
         $turnid   = $lastguessJewel['turnid'];
         if (!$lastguessJewel['resultboxid']) {
             $rand = mt_rand(0, 1000000) / 1000000;
+            if ($rand <= $lastguessJewel['box1chance']) {
+                $resultboxid = 1;
+            } elseif ($rand <= ($lastguessJewel['box1chance'] + $lastguessJewel['box2chance'])) {
+                $resultboxid = 2;
+            } elseif ($rand <= ($lastguessJewel['box1chance'] + $lastguessJewel['box2chance'] + $lastguessJewel['box3chance'])) {
+                $resultboxid = 3;
+            } elseif ($rand <= ($lastguessJewel['box1chance'] + $lastguessJewel['box2chance'] + $lastguessJewel['box3chance'] + $lastguessJewel['box4chance'])) {
+                $resultboxid = 4;
+            }
+        } else {
+            $resultboxid = intval($lastguessJewel['resultboxid']);
+        }
+
+        //以下做风控措施
+        $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
+
+        $sql       = "select SUM(box1) AS box1num,"
+                . "SUM(box2)  AS box2num ,"
+                . "SUM(box3) AS box3num,"
+                . "SUM(box4) AS box4num "
+                . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+        $sum       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+        $usercost  = ($sum["box1num"] + $sum["box2num"] + $sum["box3num"] + $sum["box4num"]);
+        $cost1     = ($sum["box1num"] * $lastguessJewel["mul1"]); //
+        $cost2     = ($sum["box2num"] * $lastguessJewel["mul2"]); //
+        $cost3     = ($sum["box3num"] * $lastguessJewel["mul3"]); //
+        $cost4     = ($sum["box4num"] * $lastguessJewel["mul4"]); //
+        $syscost   = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
+        $sysincome = intval($guessjewelconfig['income']);
+        $maxlost   = intval($guessjewelconfig['maxloss']);
+        if ($sysincome <= $maxlost) {
+            TGameConfig::sendWarning("警告：系统收入为{$sysincome},最大允许亏损额为{$maxlost}", "Game Guess Jewel Warning!");
+        }
+        if (!!intval($guessjewelconfig['outmax']) || ($sysincome + $usercost - $syscost) < $maxlost) {
+            $costarray   = array('1' => $cost1, '2' => $cost2, '3' => $cost3, '4' => $cost4);
+            unset($costarray[$resultboxid]);
+            $resultboxid = array_rand($costarray);
+            $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
+            if (($sysincome + $usercost - $syscost) < $maxlost) {
+                unset($costarray[$resultboxid]);
+                $resultboxid = array_rand($costarray);
+                $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
+                if (($sysincome + $usercost - $syscost) < $maxlost) {
+                    unset($costarray[$resultboxid]);
+                    $resultboxid = array_rand($costarray);
+                    $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
+                    if (($sysincome + $usercost - $syscost) < $maxlost) {
+                        $costarray = array('1' => $cost1, '2' => $cost2, '3' => $cost3, '4' => $cost4);
+                        $max       = array_search(max($costarray), $costarray);
+                        unset($costarray[$max]);
+                        $max       = max($costarray);
+                        if ($max > $usercost) {
+                            $max = array_search(max($costarray), $costarray);
+                            unset($costarray[$max]);
+                        }
+                        $resultboxid = array_rand($costarray);
+                    }
+                }
+            }
+            unset($costarray);
+        }
+
+        unset($sum);
+        return $resultboxid;
+    }
+
+    /**
+     * 获取开奖结果1-4
+     * @param array $lastguessJewel
+     * @return int result box id
+     */
+    private function getResultId2(array $lastguessJewel) {
+        $gamename = self::GAME_NAME;
+        $roundid  = $lastguessJewel['roundid'];
+        $turnid   = $lastguessJewel['turnid'];
+        if (!$lastguessJewel['resultboxid']) {
+            $crc16 = \app\models\CUtil::genCRC($this->getHash());
+            $rand  = $crc16 / 65536;
             if ($rand <= $lastguessJewel['box1chance']) {
                 $resultboxid = 1;
             } elseif ($rand <= ($lastguessJewel['box1chance'] + $lastguessJewel['box2chance'])) {

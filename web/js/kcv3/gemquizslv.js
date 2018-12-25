@@ -97,7 +97,6 @@ var config = {
     wtcok: 'crystalcmd://writecookie/', //重写cookie
     refresh: 'crystalcmd://refreshmain/?close=0'                        //刷新矿场内水晶数量
 };
-
 (function () {
     var zoom = $(window).width() / 750,
             winH = $(window).height();
@@ -110,8 +109,6 @@ var config = {
     // getRankType(0);
     $('#quiz-GG').show();
 })();
-
-
 /*页面渲染*/
 var render = {
     /*上一轮统计宝石数量*/
@@ -135,10 +132,10 @@ var render = {
     /*所有用户投注宝石数量*/
     gemAllConut: function (obj) {
         alc.hide();
-        obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000 .toFixed(2) + '万');
-        obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000 .toFixed(2) + '万');
-        obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000 .toFixed(2) + '万');
-        obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000 .toFixed(2) + '万');
+                obj.red < 1000000 ? rjw.text(obj.red) : rjw.text(obj.red / 10000.toFixed(2) + '万');
+                obj.green < 1000000 ? gjw.text(obj.green) : gjw.text(obj.green / 10000.toFixed(2) + '万');
+                obj.blue < 1000000 ? bjw.text(obj.blue) : bjw.text(obj.blue / 10000.toFixed(2) + '万');
+                obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text(obj.purple / 10000.toFixed(2) + '万');
         alc.show();
     },
     /*当前用户投注宝石数量*/
@@ -174,9 +171,9 @@ var render = {
     gemMul: function (obj) {
         cot.hide();
         mul2.text(obj.red ? (obj.red / 10000 * 2).toFixed(2) + '万' : '2倍');
-        mul3.text(obj.green ? (obj.green / 10000 * 3) .toFixed(2) + '万' : '3倍');
-        mul4.text(obj.blue ? (obj.blue / 10000 * 6) .toFixed(2) + '万' : '6倍');
-        mul30.text(obj.purple ? (obj.purple / 10000 * 50) .toFixed(2) + '万' : '50倍');
+        mul3.text(obj.green ? (obj.green / 10000 * 3).toFixed(2) + '万' : '3倍');
+        mul4.text(obj.blue ? (obj.blue / 10000 * 6).toFixed(2) + '万' : '6倍');
+        mul30.text(obj.purple ? (obj.purple / 10000 * 50).toFixed(2) + '万' : '50倍');
         cot.show();
     },
     /*宝石数量重置*/
@@ -415,7 +412,6 @@ var render = {
         }
     }
 };
-
 /*宝石投注*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
@@ -505,7 +501,6 @@ var gemTap = function (_typeid) {
         }
     });
 };
-
 /*获取排行榜*/
 function getRank(type, isFir) {
     var last = (type === 0) ? 0 : 1;
@@ -595,7 +590,7 @@ var getPep = function () {
         dataType: "json",
         data: {},
         success: function (ret) {
-            var _crystal, data = ret.data;
+            var _crypto, data = ret.data;
             switch (ret.r) {
                 case 0:
                     _crypto = data.crypto;
@@ -610,7 +605,6 @@ var getPep = function () {
         }
     });
 };
-
 /*获得宝石总数统计*/
 var getGemCount = function () {
     if (sta === 0) {
@@ -631,6 +625,9 @@ var getGemCount = function () {
                             purple: sumGem[4] || 0
                         });
                         break;
+                    default:
+                        window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                        break;
                 }
             },
             error: function (err) {
@@ -639,8 +636,6 @@ var getGemCount = function () {
         });
     }
 };
-
-
 /*动画效果*/
 var Ani = {
     /*大奖跑马灯效果*/
@@ -731,34 +726,32 @@ var Ani = {
         // }, 1000, 'ease-out', function () {
         //     setTimeout(function () {
         if (gemNum === 0) {
-            if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
-                tipResult.text('很遗憾，您没有获得收益');
-            } else {
-                tipResult.text('真可惜，您没有参与本局游戏');
-            }
-            ngetGem.show();
+        if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
+        tipResult.text('很遗憾，您没有获得收益');
         } else {
-            var _gemNum = gemNum / 10000 .toFixed(2) + '万';
-            getGem.show();
-            getGem.find('em').text(_gemNum);
+        tipResult.text('真可惜，您没有参与本局游戏');
         }
-        //         stAni.removeClass('ani').addClass('fadeIn_stone');
-        //         if (turnId === 84) {
-        //             render.fintimeDown(60);
-        //             timecal.show();
-        //             setTimeout(Ani.remove, 1000);
-        //         }
-        //     }, 1000);
-        // });
+        ngetGem.show();
+        } else {
+        var _gemNum = gemNum / 10000.toFixed(2) + '万';
+        getGem.show();
+        getGem.find('em').text(_gemNum);
+    }
+    //         stAni.removeClass('ani').addClass('fadeIn_stone');
+    //         if (turnId === 84) {
+    //             render.fintimeDown(60);
+    //             timecal.show();
+    //             setTimeout(Ani.remove, 1000);
+    //         }
+    //     }, 1000);
+    // });
     }
 };
-
 /*错误提示框*/
 var popTip = function (msg) {
     popid.find('p.text_cent').html(msg);
     popid.show();
 };
-
 /*app登录态重写*/
 var loseSession = function (name, r, callFn) {
     var _count = sessionStorage.getItem(name);
@@ -770,7 +763,6 @@ var loseSession = function (name, r, callFn) {
         popTip('网络不好，请稍后再试');
     }
 };
-
 /*写cookie*/
 var setCookie = function (name, value, daysToLive) {
     var _cookie = name + "=" + encodeURIComponent(value);
@@ -785,7 +777,6 @@ var setCookie = function (name, value, daysToLive) {
     }
     document.cookie = _cookie;
 };
-
 /*得到cookie*/
 var getCookie = function (name) {
     var _start, _end;
@@ -802,7 +793,6 @@ var getCookie = function (name) {
     }
     return "";
 };
-
 /*页面加载时数据渲染*/
 var dataRender = function () {
     $.ajax({
@@ -978,7 +968,6 @@ var dataRender = function () {
     });
 };
 dataRender();
-
 // $("#conCash").on('click', function () {
 //     gemTap(typeId);
 // });
@@ -998,19 +987,16 @@ dataRender();
 errHide.on('click', function () {
     popid.hide();
 });
-
 // rBtn.on('click', reset);
 
 $('#nCharge,#yCharge').on('click', function () {
     myrecharge.hide();
 });
-
 /*关闭获奖界面*/
 $('.close-btn').on('click', function () {
     getGem.hide();
     ngetGem.hide();
 });
-
 /*规则tap*/
 // $('a.rulelink').on('click', function () {
 //     helpHint.show();
@@ -1030,18 +1016,15 @@ $('#btn_rule').on('click', function () {
         helpHintBtn.off('click');
     });
 });
-
 /*关闭排行榜*/
 $('#reGemBtn').on('click', function () {
     $('#rank').hide();
 });
-
 /*打开排行榜*/
 $('.prize').on('click', function () {
     $('#rank').show();
     getRank(rankType, 0);
 });
-
 /*十倍投注*/
 // $('#supbet').on('click', function () {
 //     $(this).addClass('on');
@@ -1125,15 +1108,12 @@ $('#turn_halve').on('click', setTurnHalve);
 $('#turn_reset').on('click', setTurnReset);
 //充值
 $('#btn_pay').on('click', showPaypop);
-
 //投入
 $('#btn_turn').on('click', function () {
     gemTap(typeId);
 });
-
 //下注
 gemBtn.on('click', judCash);
-
 (function () {
     var gemCash = getCookie('gemCashMl'),
             a = document.getElementsByTagName('a'),
@@ -1144,7 +1124,6 @@ gemBtn.on('click', judCash);
     }
 
     setInterval(getGemCount, 5000);
-
     /*a标签 active样式*/
     for (var i = 0; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () {}, false);

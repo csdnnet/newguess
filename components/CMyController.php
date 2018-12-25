@@ -99,9 +99,10 @@ class CMyController extends Controller {
         //记录请求日志，调试用
         // $msg = "get:" . json_encode($_GET) . ",post:" . json_encode($_POST) . ",cookie:" . json_encode($_COOKIE);
         // CUtil::writeLog($func, 0, $msg, microtime(TRUE) - $start, 'info', __METHOD__);
-        $user_id    = CUtil::getRequestParam('cookie', 'userid', '');
-        $session_id = CUtil::getRequestParam('cookie', 'sessionid', '');
-
+        $user_id      = CUtil::getRequestParam('cookie', 'userid', '');
+        $session_id   = CUtil::getRequestParam('cookie', 'sessionid', '');
+        $access_token = CUtil::getRequestParam('cookie', 'access_token', '');
+        
         //测试用
         if (preg_match('/^\d{1,16}$/', $user_id) && $user_id <= 1000000000000000 + 2000) {
             return ['iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id];

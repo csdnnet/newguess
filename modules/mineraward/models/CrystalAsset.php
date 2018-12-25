@@ -36,7 +36,7 @@ class CrystalAsset extends CollectRecord {
      * the action id
      */
     protected static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => '1',
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'gxcminer',
     );
 
     /**
@@ -44,7 +44,48 @@ class CrystalAsset extends CollectRecord {
      * the private key
      */
     protected static $OSS_CRYSTAL_PRIVATE_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => '59a1f9d544b740335f860b716e9f3d36',
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
+        'MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/
+1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2
+xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQ
+kzJzpdvMpdsoruQboPuA3H6FkjDklllO6rptRxYbbMBj8GG7toLI7DIa9fKdV1os
+3jfajaLlBsL/WWvGwZeQ0cQudgZ5ymB7aAT4ZwHrwQUbBKb89dm/qIsl3rO7Ks10
+8s4MShYJIKOTzIWB5RMA7oR1IiNrpGAjk8SSfyK2VF2O6ScAS5Glztg/UbaJwzih
+fvxPbibfAgMBAAECggEAWCX5mCtyiQpgFrfcEFAeClolYavFC/cOToZWSSwJhmMA
+5fMp47D0Dm145GMxZM3py61Z1qhO5+jtwYPEBAEArY7fsrrmFO6YbOF+1FUUZB9w
+wVFXwAC0mzv6YkwRd6k/Dt5R5fdzysr86lP7OM/aUDZ4p9locYOdFNBUku5JWH4K
+O5Bm2Jy5kMNbTgClp+9SDeI7sFb5mdZMnagXkLwXMbCBny+u/e1U3t58/0GlZn6G
+L00JZj/6t0cFLHO6jfI647WlcWiQYIas3dblEC25cZq/mlGBJpDbZ880K8s2ASsE
+dDHpLN+tTDWqSdXewjdPEDaQnEgnS3MqPFRbNlsSQQKBgQD1NoXlgzMF+78gLl4J
+UK0wrZQG1U1PftGuQvRb5s1awYbTTvxWgsQW4KAIJmO7pTWtfOKPumGdiGLoxRzG
+EO2nxsA5sSZsUCJDlMzZ+AAosk4bBjgZk73wpi7b2KJWCuk9mm+tB/tVJZT/UQ04
+wKD7v9SscwBVI9DYa8muDED4LwKBgQDlgwEH3+R2PogoT6RGIu+pElIOI1JN422f
+t5lW6FE+SCvomYj/i3RO55zqy6oz1oKwe4TE61FP0gAOn73DkBRYVjsENg8t+xts
+qgEtqdcSnlihP5MaE9C5GHVO1sMpC9lMvuTLbdN9pKuWSE0MgahuCe3FcMZT0l7i
+mfyLKZJgUQKBgA/n0HmZsAaUVMpml4ztIb7Fk5N55IDijgFKsIUBjJJ1eSRdvDp0
+UvnU6ix9KPzz825kamG+SjSosxm8J2ilknTOjItxdTeTXxWZIkyFLKV3I1/XYG4w
+SiLA9Msn2yfPn19ylAnaObBFNsv02vGydP6/a7Ef6IadQx+2pidW/iPbAoGAHg0C
+JIrPOiBD6atL4hcO9D8+2TUMwMAHiYMbo8J1aMdAYItB4dvblb1D0YZrObBbmkoB
+/1qkYeQoN8H4sdN6pnpb7dg6MpYPaDH2R4lWbMyo5CwT0bVIfgPS0EjUctpnUGIq
+SOyPZYMbKGk9FWcgq4/HPzPd8/m2jMsGwx3lWZECgYBJiYCNSWbWfSkhwGQTCnJC
+UGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Ji
+b9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9
+H8Od6FpR3G8+B3khagwl0w==',
+    );
+
+    /**
+     *
+     * the private key
+     */
+    protected static $OSS_CRYSTAL_PUBLIC_KEY = array(
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
+        'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHl
+BO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5l
+Q4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6Xb
+zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
+5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoW
+CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
+3wIDAQAB',
     );
 
     /**
@@ -79,13 +120,14 @@ class CrystalAsset extends CollectRecord {
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    protected $action_id = null;
+    protected $appid = null;
 
     /**
      *
      * private key ,every game or other action ,you can get a private key from OSS SERVER (lujing)
      */
     protected $private_key = null;
+    protected $public_key  = null;
 
     /**
      * type id
@@ -111,8 +153,9 @@ class CrystalAsset extends CollectRecord {
         }
 
         $instance                     = new CrystalAsset();
-        $instance->action_id          = self::$OSS_CRYSTAL_ACTION[$typeid];
+        $instance->appid              = self::$OSS_CRYSTAL_ACTION[$typeid];
         $instance->private_key        = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
+        $instance->public_key         = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
         $instance->pay_type           = intval($paytype);
         $instance->typeid             = intval($typeid);
         $instance->oss_crystal_domain = YII_DEBUG ?
@@ -141,8 +184,8 @@ class CrystalAsset extends CollectRecord {
      * @return 签名
      */
     public function getSign($add, $uid, $origin = '') {
-        if ($this->action_id && $this->private_key) {
-            $args   = array('uid' => $uid, 'act_id' => $this->action_id, 'add' => $add);
+        if ($this->appid && $this->private_key) {
+            $args   = array('uid' => $uid, 'act_id' => $this->appid, 'add' => $add);
             ksort($args); //签名步骤一：按字典序排序参数
             //$string = $this->formatUrlParams($args, ['sign', 'r']); //r、sign不参与签名            
             $string = $this->formatUrlParams($args, ['sign', 'r']) . "&sign={$this->private_key}"; //签名步骤二：在string后加入KEY            
@@ -162,7 +205,13 @@ class CrystalAsset extends CollectRecord {
             $param = "r=" . self::$OSS_CRYSTAL_QUERY_ACTION[$this->pay_type] . "&uid={$userid}";
             foreach ($this->oss_crystal_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
-                    $r = json_decode(CUtil::curl_get($item . "?{$param}", self::OSS_TIMEOUT), true);
+                    $aop                  = new \app\modules\mineraward\components\AopClient();
+                    $aop->alipayPublicKey = $this->public_key; //
+                    $aop->rsaPrivateKey   = $this->private_key; //
+                    $aop->gatewayUrl      = "http://domain/blockcity/assetList";
+                    $aop->appId           = $this->appid;
+
+                    // $r                    = json_decode(CUtil::curl_get($item . "?{$param}", self::OSS_TIMEOUT), true);
                     if ($r && $r['iRet'] == 0) {
                         if (intval($this->pay_type) == self::OSS_CRYSTAL_PAY_CRYSTAL) {
                             return array('r' => 0, 'rd' => 'OK', 'crypto' => $r['result']['crypto']);
@@ -201,7 +250,7 @@ class CrystalAsset extends CollectRecord {
             } elseif ($number == 0) {
                 return array('r' => 0, 'rd' => 'OK');
             }
-            $args     = array('uid' => $userid, 'act_id' => $this->action_id, 'add' => $number, 'sign' => $this->getSign($number, $userid, $origin));
+            $args     = array('uid' => $userid, 'act_id' => $this->appid, 'add' => $number, 'sign' => $this->getSign($number, $userid, $origin));
             $param    = "r=" . self::$OSS_CRYSTAL_SETTLEMENT_ACTION[$this->pay_type] . "&" . $this->formatUrlParams($args);
             $oldcryst = $this->getAssertByUserid($userid);
             foreach ($this->oss_crystal_domain as $item) {
