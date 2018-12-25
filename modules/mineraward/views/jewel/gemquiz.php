@@ -82,31 +82,7 @@ if ($agent          = "blockcity") {
 
             <!-- 分界线 -->
             <div class="icon-box">
-                <ul>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-red"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-green"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-purple"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
-                    <li><i class="i-jewel i-jewel-blue"></i></li>
+                <ul class="gamelist">
                 </ul>
             </div>
 
