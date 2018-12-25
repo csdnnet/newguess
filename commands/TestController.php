@@ -99,7 +99,7 @@ class TestController extends Controller {
             foreach ($ca->oss_crystal_domain as $item) {
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
-                $params["appId"]     = $this->appid;
+                $params["appId"]     = $ca->appid;
                 $params["userId"]    = $userid;
                 $params["type"]      = $type;
                 $params["assetCode"] = $assetCode;
