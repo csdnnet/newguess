@@ -279,9 +279,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      */
     public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
         try {
-            if (!is_float($amount)) {
-                throw new Exception("Param $amount must be a numeric!");
-            } elseif ($amount == 0) {
+            if ($amount == 0) {
                 return array('r' => 0, 'rd' => 'OK');
             }
             $aop                = new \app\modules\mineraward\components\AopClient();
