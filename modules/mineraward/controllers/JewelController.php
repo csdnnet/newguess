@@ -576,7 +576,6 @@ class JewelController extends \app\components\CMyController {
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
-//throw new CHttpException(403);
             }
             try {
                 $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);

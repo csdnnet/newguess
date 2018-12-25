@@ -89,7 +89,7 @@ class CrystalAsset extends CollectRecord {
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    protected $appid = null;
+    protected $appid = "gxcminer";
 
     /**
      *
@@ -212,9 +212,9 @@ class CrystalAsset extends CollectRecord {
             }
             throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
-            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
-            return array('r' => 99, 'rd' => '系统错误');
+          //  CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
+          //  $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
     }
 
