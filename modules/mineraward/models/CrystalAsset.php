@@ -35,7 +35,7 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    protected static $OSS_CRYSTAL_ACTION = array(
+    public static $OSS_CRYSTAL_ACTION = array(
         self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'gxcminer',
     );
 
@@ -43,7 +43,7 @@ class CrystalAsset extends CollectRecord {
      *
      * the private key
      */
-    protected static $OSS_CRYSTAL_PRIVATE_KEY = array(
+    public static $OSS_CRYSTAL_PRIVATE_KEY = array(
         self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
         'MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQkzJzpdvMpdsoruQboPuA3H6FkjDklllO6rptRxYbbMBj8GG7toLI7DIa9fKdV1os3jfajaLlBsL/WWvGwZeQ0cQudgZ5ymB7aAT4ZwHrwQUbBKb89dm/qIsl3rO7Ks108s4MShYJIKOTzIWB5RMA7oR1IiNrpGAjk8SSfyK2VF2O6ScAS5Glztg/UbaJwzihfvxPbibfAgMBAAECggEAWCX5mCtyiQpgFrfcEFAeClolYavFC/cOToZWSSwJhmMA5fMp47D0Dm145GMxZM3py61Z1qhO5+jtwYPEBAEArY7fsrrmFO6YbOF+1FUUZB9wwVFXwAC0mzv6YkwRd6k/Dt5R5fdzysr86lP7OM/aUDZ4p9locYOdFNBUku5JWH4KO5Bm2Jy5kMNbTgClp+9SDeI7sFb5mdZMnagXkLwXMbCBny+u/e1U3t58/0GlZn6GL00JZj/6t0cFLHO6jfI647WlcWiQYIas3dblEC25cZq/mlGBJpDbZ880K8s2ASsEdDHpLN+tTDWqSdXewjdPEDaQnEgnS3MqPFRbNlsSQQKBgQD1NoXlgzMF+78gLl4JUK0wrZQG1U1PftGuQvRb5s1awYbTTvxWgsQW4KAIJmO7pTWtfOKPumGdiGLoxRzGEO2nxsA5sSZsUCJDlMzZ+AAosk4bBjgZk73wpi7b2KJWCuk9mm+tB/tVJZT/UQ04wKD7v9SscwBVI9DYa8muDED4LwKBgQDlgwEH3+R2PogoT6RGIu+pElIOI1JN422ft5lW6FE+SCvomYj/i3RO55zqy6oz1oKwe4TE61FP0gAOn73DkBRYVjsENg8t+xtsqgEtqdcSnlihP5MaE9C5GHVO1sMpC9lMvuTLbdN9pKuWSE0MgahuCe3FcMZT0l7imfyLKZJgUQKBgA/n0HmZsAaUVMpml4ztIb7Fk5N55IDijgFKsIUBjJJ1eSRdvDp0UvnU6ix9KPzz825kamG+SjSosxm8J2ilknTOjItxdTeTXxWZIkyFLKV3I1/XYG4wSiLA9Msn2yfPn19ylAnaObBFNsv02vGydP6/a7Ef6IadQx+2pidW/iPbAoGAHg0CJIrPOiBD6atL4hcO9D8+2TUMwMAHiYMbo8J1aMdAYItB4dvblb1D0YZrObBbmkoB/1qkYeQoN8H4sdN6pnpb7dg6MpYPaDH2R4lWbMyo5CwT0bVIfgPS0EjUctpnUGIqSOyPZYMbKGk9FWcgq4/HPzPd8/m2jMsGwx3lWZECgYBJiYCNSWbWfSkhwGQTCnJCUGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Jib9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9H8Od6FpR3G8+B3khagwl0w==',
     );
@@ -52,7 +52,7 @@ class CrystalAsset extends CollectRecord {
      *
      * the private key
      */
-    protected static $OSS_CRYSTAL_PUBLIC_KEY = array(
+    public static $OSS_CRYSTAL_PUBLIC_KEY = array(
         self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
         'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHlBO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5lQ4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6XbzKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoWCSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m3wIDAQAB',
     );
@@ -67,7 +67,7 @@ class CrystalAsset extends CollectRecord {
      * settlement action by pay type
      */
 
-    protected static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
+    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
         self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/add',
     );
 
@@ -75,7 +75,7 @@ class CrystalAsset extends CollectRecord {
      *
      * query typy by pay type
      */
-    protected static $OSS_CRYSTAL_QUERY_ACTION = array(
+    public static $OSS_CRYSTAL_QUERY_ACTION = array(
         self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/query',
     );
 
@@ -83,31 +83,31 @@ class CrystalAsset extends CollectRecord {
      *
      * OSS domain
      */
-    protected $oss_crystal_domain;
+    public $oss_crystal_domain;
 
     /**
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    protected $appid = "gxcminer";
+    public $appid = "gxcminer";
 
     /**
      *
      * private key ,every game or other action ,you can get a private key from OSS SERVER (lujing)
      */
-    protected $private_key = null;
-    protected $public_key  = null;
+    public $private_key = null;
+    public $public_key  = null;
 
     /**
      * type id
      */
-    protected $typeid = -1;
+    public $typeid = -1;
 
     /**
      *
      * action pay type 
      */
-    protected $pay_type = null;
+    public $pay_type = null;
 
     /**
      * @param Int game type 1： jewel guess
