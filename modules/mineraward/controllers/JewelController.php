@@ -579,7 +579,7 @@ class JewelController extends \app\components\CMyController {
 //throw new CHttpException(403);
             }
             try {
-                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL)->getAssertByUserid($userid, $this->getDevType());
+                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAmountByUserid($userid);
                 $ret   = ($asset && $asset['r'] == 0) ? array('crypto' => intval($asset['crypto']), 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
