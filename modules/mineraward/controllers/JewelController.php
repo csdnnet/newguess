@@ -70,7 +70,7 @@ class JewelController extends \app\components\CMyController {
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('get', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('get', 'turnid', 0));
-            $money   = intval($this->getRequestParam('get', 'money', 0));
+            $money   = intval($this->getRequestParam('get', 'crypto', 0));
             try {
                 $userid     = $this->get_user_id();
                 $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
@@ -185,7 +185,7 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
                         } else {
-                            $ret = $consumeresult['r'] == -2001 || $consumeresult['r'] == 10600 ? array('r' => -2, 'rd' => '余额不足') : array('r' => 99, 'rd' => '网络异常6，请稍候再试');
+                            $ret = array('r' => -2, 'rd' => '操作失败:' . $consumeresult['rd']);
                         }
                     }
 

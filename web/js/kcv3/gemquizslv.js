@@ -354,7 +354,7 @@ var gemTap = function (_typeid) {
             clickid: _cid,
             roundid: roundId,
             turnid: turnId,
-            money: turncost,
+            crypto: turncost,
         },
         success: function (ret) {
             var _crypto, data = ret.data;
