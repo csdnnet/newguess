@@ -150,9 +150,10 @@ class AopClient {
         return $sign;
     }
 
-    protected function curl($url, $postFields = null) {
+    protected function curl($url, $postFields = null, $timeout = 5) {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($ch, CURLOPT_FAILONERROR, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -181,14 +182,11 @@ class AopClient {
         }
 
         if ($postMultipart) {
-
             $headers = array('content-type: multipart/form-data;charset=' . $this->postCharset . ';boundary=' . $this->getMillisecond());
         } else {
-
             $headers = array('content-type: application/x-www-form-urlencoded;charset=' . $this->postCharset);
         }
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
 
         $reponse = curl_exec($ch);
 
@@ -390,11 +388,11 @@ class AopClient {
         foreach ($sysParams as $sysParamKey => $sysParamValue) {
             $requestUrl .= "$sysParamKey=" . urlencode($this->characet($sysParamValue, $this->postCharset)) . "&";
         }
-        $requestUrl = substr($requestUrl, 0, -1);
-        $postList   = $postParams;
+        $requestUrl     = substr($requestUrl, 0, -1);
+        $postList       = $postParams;
         //发起HTTP请求
 //        try {
-        $resp       = $this->curl($requestUrl, $postList);
+        $resp           = $this->curl($requestUrl, $postList);
 //        } catch (Exception $e) {
 //
 //            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_ERROR_" . $e->getCode(), $e->getMessage());

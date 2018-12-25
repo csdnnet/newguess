@@ -202,7 +202,9 @@ class CrystalAsset extends CollectRecord {
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "success") {
                         $datalist = $result['data'];
-                        
+                        foreach ($datalist as $value) {
+                            
+                        }
                         return array('r' => 0, 'rd' => 'OK', 'crypto' => $result['data']);
                     }
                 }
