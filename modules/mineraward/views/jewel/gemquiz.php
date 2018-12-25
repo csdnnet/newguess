@@ -47,13 +47,13 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
                     <!-- <div class="ani_stone_wp">添加类名ani_stone_wp ani展示动画 -->
-                    <!-- <div class="ani_stone_box">
-                        <div class="ani_stone3"></div>
-                        <div class="ani_stone2"></div>
-                        <div class="ani_stone1"></div>
-                    </div> -->
-                    <!--.ani_light_center:竖切；.ani_light_right:右切；.ani_light_left:左切；-->
-                    <!-- <div class="ani_light"></div> -->
+                        <!-- <div class="ani_stone_box">
+                            <div class="ani_stone3"></div>
+                            <div class="ani_stone2"></div>
+                            <div class="ani_stone1"></div>
+                        </div> -->
+                        <!--.ani_light_center:竖切；.ani_light_right:右切；.ani_light_left:左切；-->
+                        <!-- <div class="ani_light"></div> -->
                     <!-- </div> -->
                     <!-- <i class="i-jewel gem"></i> -->
 
@@ -62,11 +62,11 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                 </div>
                 <div>
                     <i class="i-kuanggong">
-
+                        
                     </i>
                 </div>
 
-                <!--                <ul class="gamelist"></ul>-->
+<!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
                     <ul class="wbox" id="alc">
                         <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span>0</span></li>
@@ -157,12 +157,12 @@ $bundler->js[]  = 'js/kcv3/gemquizslv.js';
                         </div>
                     </li>
                 </ul>
-                <!--   <div class="quizbtn">
-                      <span class="quiz-sumbox">秘银余额：<em>-</em></span>
-                      <a class="rulelink">规则<i class="i-question"></i></a>
-                      <a class="btn-quiz-recharge" data-type="0">充值秘银 &gt;</a>
-                      <a class="btn btn-3 reBtn">重 置</a>
-                  </div> -->
+              <!--   <div class="quizbtn">
+                    <span class="quiz-sumbox">秘银余额：<em>-</em></span>
+                    <a class="rulelink">规则<i class="i-question"></i></a>
+                    <a class="btn-quiz-recharge" data-type="0">充值秘银 &gt;</a>
+                    <a class="btn btn-3 reBtn">重 置</a>
+                </div> -->
             </div>
 
             <!-- 按钮 -->
