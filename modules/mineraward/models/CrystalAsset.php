@@ -199,7 +199,7 @@ class CrystalAsset extends CollectRecord {
                     $params["appId"]     = $this->appid;
                     $params["userId"]    = $userid;
                     $params["timestamp"] = time();
-                    $result              = $aop->execute(null, $params);
+                    $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "success") {
                         $datalist = $result['data'];
                         
@@ -256,7 +256,7 @@ class CrystalAsset extends CollectRecord {
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
                 $params["bizId"]     = $orderId;
-                $result              = $aop->execute(null, $params);
+                $result              = $aop->execute([], $params);
                 var_dump($result);
                 if (!$result && ($this->getAssertByUserid($userid) != $oldcryst)) {// time out and crystal is changed
                     break;
