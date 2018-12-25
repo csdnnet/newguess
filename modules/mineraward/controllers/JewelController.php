@@ -38,7 +38,8 @@ class JewelController extends \app\components\CMyController {
     // 宝石猜猜秘银
     public function actionGemquiz() {
         $this->layout = false;
-        return $this->render('gemquiz');
+        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        return $this->render('gemquiz', ['agent' => $agent]);
     }
 
     private $devtype = 0;
