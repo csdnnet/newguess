@@ -123,7 +123,7 @@ class CrystalAsset extends CollectRecord {
         $instance->public_key         = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
         $instance->typeid             = intval($typeid);
         $instance->oss_crystal_domain = YII_DEBUG ?
-                array("http://gxcgame.vipgz1.idcfengye.com") : array("http://gxcgame.vipgz1.idcfengye.com");
+                array("http://127.0.0.1:19081") : array("http://127.0.0.1:19081");
         return $instance;
     }
 

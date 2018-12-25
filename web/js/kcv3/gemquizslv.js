@@ -468,7 +468,9 @@ var getGemCount = function () {
                         });
                         break;
                     default:
-                        window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                        if (agent === 'blockcity') {
+                            window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                        }
                         break;
                 }
             },
