@@ -915,10 +915,5 @@ class JewelController extends Controller {
 //        }
 //    }
 
-    public function actionTest() {
-        $ca = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-        $r = $ca->harvest(100000, 1, "GXC", floatval(100));
-        var_dump($r);
-    }
 
 }
