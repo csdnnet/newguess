@@ -4,7 +4,7 @@ html,body{ height:100%;}
 .header-msg{display: block; margin: 10px 28px 5px; height: 62px; width: calc(100% - 56px); background-color: #2e332e; border-radius: 10px; position: relative;}
 .header-msg img{display: block; position: absolute; float: left; left: 15px; top: 10px; width: 45px; height: 42px; }
 .header-msg p{ display: block; position: absolute; float: left; width: 574px; height: 42px; left: 80px; top: 10px; font-size: 29px; color: #fff; text-align: center;}
-.header-per{ padding: 10px 21px; width:calc(100% - 42px); height: 75px; position: absolute; top: 76px; }
+.header-per{ padding: 10px 21px; width:calc(100% - 42px); height: 60px; position: absolute; top: 70px; }
 .header-center{ float: left; width: 52px; height: 51px;  }
 .header-per p{ float: left; width: 601px; height: 52px; font-size: 30px; color: #fff; line-height: 52px; text-align: center; }
 .header-per p span{ font-size: 30px; color: #ff0000; }
@@ -29,7 +29,7 @@ html,body{ height:100%;}
 
 /* 统计 */
 .cale-box{ width: 100%; height: 90px; }
-.calc{ padding:0 10px; height:45px; font-size:30px; line-height:50px; color:#fff;} 
+.calc{ padding:0 10px; height:45px; font-size:30px; line-height:45px; color:#fff;} 
 .calc-pre{ padding-top:5px;}
 .calc-now{ padding-bottom:5px;}
 .calc dd{ position:relative; box-sizing:border-box; -webkit-box-flex:1; margin-right:8px; padding:0 0 0 36px; width:87px; height:45px; text-align:center; background-color:#9b9489; border-radius: 10px; text-align: center; }
