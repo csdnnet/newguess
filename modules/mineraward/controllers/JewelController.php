@@ -118,7 +118,7 @@ class JewelController extends \app\components\CMyController {
                                         ]
                                     ];
                                 } else {
-                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
+                                    $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
                                 }
                             } elseif (!$comresult) {
                                 list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
@@ -160,7 +160,7 @@ class JewelController extends \app\components\CMyController {
                                             '4' => (floor($result['box4'])),
                                     ]];
                                 } else {
-                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
+                                    $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                                 }
                             } else {
                                 if ($comresult && $comresult['status'] !== $status) {
@@ -178,7 +178,7 @@ class JewelController extends \app\components\CMyController {
                                                 break;
                                             }
                                         default:
-                                            $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
                                     }
                                 }
                             }
@@ -212,7 +212,7 @@ class JewelController extends \app\components\CMyController {
                                     break;
                                 }
                             default:
-                                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                                $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
                         $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
@@ -224,7 +224,7 @@ class JewelController extends \app\components\CMyController {
                 }
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
-                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
             }
         }
         if ((microtime(TRUE) - $start) > 2000) {

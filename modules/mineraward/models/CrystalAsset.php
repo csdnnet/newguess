@@ -277,7 +277,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     public function harvest($userid, $type, $assetCode = "GXC", $amount = 0, $orderId = null, $ext = '') {
         try {
             if (!is_float($amount)) {
-                throw new Exception('Param $number must be a numeric!');
+                throw new Exception("Param $amount must be a numeric!");
             } elseif ($amount == 0) {
                 return array('r' => 0, 'rd' => 'OK');
             }
@@ -301,7 +301,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $params["timestamp"] = time();
                 $params["bizId"]     = $orderId;
                 $result              = $aop->execute([], $params);
-                var_dump($result);
                 if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
                 } elseif ($result && $result['code'] == "success") { //0:OK，-2001:crystal is not enough
