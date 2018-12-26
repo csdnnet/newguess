@@ -95,7 +95,7 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         //记录请求日志，调试用
-        $access_token = CUtil::getRequestParam('default', 'token', '');
+        $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $url          = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/token?token=" . $access_token;
         $curl         = new \linslin\yii2\curl\Curl();
         $info         = $curl->get($url);
@@ -118,16 +118,6 @@ class CMyController extends Controller {
         }
         // 校验登录态
         return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
-    }
-
-    /**
-     * @重载controller里的beforeAction方法,用于CSRF校验
-     */
-    public function beforeAction($action) {
-        //if ($this->enableCsrfValidation && Yii::$app->getErrorHandler()->exception === null && !$this->validateCsrfToken()) {
-        //    throw new BadRequestHttpException(Yii::t('yii', 'Unable to verify your data submission.'));
-        //}
-        return true;
     }
 
     protected function authCheck($gamename = null) {

@@ -47,19 +47,19 @@ class TGameUser extends CGameActiveRecord {
 
     public static function getGameUserInfoByUid($UID) {
         $sql = "select * from " . self::tableName() . " where userid=`{$UID}` ";
-        $r   = self::getDb()->createCommand($sql)->execute();
+        $r   = self::getDb()->createCommand($sql)->queryOne();
         return $r;
     }
 
     public static function getGameUserInfoByUserid($userid) {
         $sql = "select * from " . self::tableName() . " where id=`{$userid}` ";
-        $r   = self::getDb()->createCommand($sql)->execute();
+        $r   = self::getDb()->createCommand($sql)->queryOne();
         return $r;
     }
 
     public static function getUserIdByUID($UID) {
         $sql = "select * from " . self::tableName() . " where userid=:userid ";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->execute();
+        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
         if ($r) {
             return $r['id'];
         }
@@ -68,7 +68,7 @@ class TGameUser extends CGameActiveRecord {
 
     public static function updateGameUser($UID, $uuid) {
         $sql = "insert into " . self::tableName() . "(userid,uuid)value(:userid,:uuid)ON DUPLICATE KEY UPDATE  uuid=:uuid";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->bindParam(":uuid", $uuid)->execute();
+        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->bindParam(":uuid", $uuid)->queryOne();
         if ($r) {
             return true;
         }
