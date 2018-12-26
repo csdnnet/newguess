@@ -907,17 +907,20 @@ $('#btn_turn').on('click', function () {
 });
 //分享
 $('#btn_share').on('click', function () {
-    BlockCity && BlockCity.shareConfig({
-        title: '幸运矿工',
-        shareDes: '幸运矿工，看看哪个矿工挖到矿石了',
-        url: 'http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?v=1',
-        thumbUrl: '',
+    BlockCity && BlockCity.callShare({
+        contentType: 2,     // contentType: 0分享文字，1分享图片，2分享网页;
+        sceneType: 0,       // sceneType:0 代表分享到微信好友，1代表微信朋友圈;
+        title: '幸运矿工',          // 分享标题
+        shareDes: '幸运矿工，看看哪个矿工挖到矿石了',       // 分享描述
+        url: 'http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?v=1',            // 分享URL
+        thumbUrl: 'http://rouge.lendx.vip/index.php/img/kcv3/gemquiz/icon.png',       // 分享缩略图
         success: function () {
+            alert('分享成功');
         },
         fail: function (error) {
-            console.log('配置失败：' + JSON.stringify(error));
+            alert('分享失败: ' + JSON.stringify(error));
         }
-    })
+    });
 });
 //下注
 gemBtn.on('click', judCash);
