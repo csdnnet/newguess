@@ -210,6 +210,7 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                                echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 $blockinfo        = $this->getHash();
                                 $blockid          = $blockinfo['blockId'];
                                 $locked_block     = json_encode($blockinfo);
@@ -223,6 +224,7 @@ class JewelController extends Controller {
                                 //计算中奖结果（得到中奖盒子ID）
                                 $settlement_block = [];
                                 $blockhash        = null;
+                                echo date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
                                 while (true) {
                                     $blockinfo = $this->getHash($blockid + 1);
                                     if ($blockinfo) {
