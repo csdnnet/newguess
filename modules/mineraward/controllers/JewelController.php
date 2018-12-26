@@ -28,11 +28,7 @@ class JewelController extends \app\components\CMyController {
             unset($result['r']);
             unset($result['rd']);
             $r['data'] = $result;
-            if ($r['r'] == 403) {
-                $r = $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
-            } else {
-                $r = json_encode($r);
-            }
+            $r         = json_encode($r);
         } else {
             $r = $result;
         }
@@ -43,6 +39,10 @@ class JewelController extends \app\components\CMyController {
     public function actionGemquiz() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403 && $agent == "blockcity") {
+            return $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
+        }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
 
