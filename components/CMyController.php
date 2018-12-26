@@ -104,9 +104,10 @@ class CMyController extends Controller {
         if (!$info) {
             $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
         }
-        $user_id      = $info["userId"];
+        $user_id      = $info["data"]["userId"];
+        $uuid         = $info["data"]["uuid"];
         // 校验登录态
-        return $this->access ? $this->access : $this->access = array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id);
+        return $this->access ? $this->access : $this->access = array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id, 'uuid' => $uuid);
     }
 
     /**
