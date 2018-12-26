@@ -86,7 +86,7 @@ if ($agent          = "blockcity") {
         </div>
 
         <!-- 提现 -->
-        <div class="quiz quiz-pay-page" style="display:none;" id="pop_withdraw">
+        <div class="g-popwp quiz-pay-page" style="display:none;" id="pop_withdraw">
             <div class="pay-pop-box">
                 <div class="pay-title">
                     <p>提现</p>
