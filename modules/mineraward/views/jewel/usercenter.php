@@ -25,7 +25,7 @@ if ($agent          = "blockcity") {
         <style>
             /*个人中心*/
             html,body{ height:100%;}
-            .quiz{ width:750px; height:100%; background-image: url(/img/kcv3/usercenter/bg.png); overflow-y:auto; display: block; background-size:100%;}
+            .quiz{ width:750px; height:100%; overflow-y:auto; display: block; background-size:100%;}
             .quiz-center{ background-color: #e4eaeb; }
             .quiz-center-avatar{ width: 628px; height: 334px; margin-left: 61px; margin-top: 50px;background-color: #fff;border-radius: 10px;box-shadow: 4px 6px 10px #b0b5b6; }
             .quiz-avatar-box{width: 100%;height: 100%;}
@@ -107,6 +107,8 @@ if ($agent          = "blockcity") {
         </div>
         <?php $this->endBody() ?>
         <script>
+            /*配置信息*/
+            var gamename = 'mineraward';
             var config = {
                 getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
             };
