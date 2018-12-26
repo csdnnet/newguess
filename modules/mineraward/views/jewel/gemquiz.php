@@ -360,7 +360,7 @@ if ($agent          == "blockcity") {
         </div>
 
         <!-- 充值 -->
-        <div class="quiz quiz-pay-page" style="display:none;" id="pop_recharge">
+        <div class="g-popwp quiz-pay-page" style="display:none;" id="pop_recharge">
             <div class="pay-pop-box">
                 <div class="pay-title">
                     <p>充值</p>
