@@ -164,6 +164,8 @@ if ($agent          = "blockcity") {
                                         }
                                     })
                                     break;
+                                default:
+                                    alert(ret.rd)
                             }
                         },
                         error: function (err) {

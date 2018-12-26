@@ -917,6 +917,8 @@ function recharge(){
                             }
                         })
                         break;
+                    default:
+                        popTip(ret.rd)
                 }
             },
             error: function (err) {
