@@ -884,18 +884,36 @@ function setTurnReset() {
 
 function showPaypop() {
     //支付
-    BlockCity && BlockCity.choosePay({
-        tradeNo: '',
-        success: function () {
-            console.log('支付成功');
+    $.ajax({
+        url: config.getPay,
+        type: "get",
+        dataType: "json",
+        data: {},
+        success: function (ret) {
+            var data = ret.data;
+            switch (ret.r) {
+                case 0:
+                    var trade_no = data.trade_no;
+                    BlockCity && BlockCity.choosePay({
+                        tradeNo: trade_no,
+                        success: function () {
+                            console.log('支付成功');
+                        },
+                        fail: function (error) {
+                            console.log('支付失败：' + JSON.stringify(error));
+                        },
+                        cancel: function () {
+                            console.log('取消支付');
+                        }
+                    })
+                    break;
+            }
         },
-        fail: function (error) {
-            console.log('支付失败：' + JSON.stringify(error));
-        },
-        cancel: function () {
-            console.log('取消支付');
+        error: function (err) {
+            console.log(err);
         }
-    })
+    });
+
 }
 
 //加倍
