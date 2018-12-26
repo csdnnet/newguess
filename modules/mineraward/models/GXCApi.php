@@ -17,7 +17,7 @@ class GXCApi {
 
     const ENV_SENDBOX = TRUE;
 
-    public function getHost() {
+    public static function getHost() {
         if (ENV_SENDBOX) {
             return "http://120.76.56.80";
         }
@@ -25,7 +25,7 @@ class GXCApi {
     }
 
     public static function getAuthUrl() {
-        return $this->getHost() . "/blockcity/auth/authorize";
+        return self::getHost() . "/blockcity/auth/authorize";
     }
 
 }
