@@ -905,4 +905,20 @@ class JewelController extends \app\components\CMyController {
         return $ret;
     }
 
+    public function actionGetUserinfo() {
+        $userid = $this->get_user_id();
+        $r = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getUserInfo($userid);
+        /**
+         * {"code":"success","data":{"id":1076345271136325634,"nickname":"大帅小花","headimg":null},"message":"success"}
+         */
+        if ($r) {
+            $result = json_decode($r, true);
+            if ($result['code'] == "success") {
+                return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['nickname']];
+            }
+            return ['r' => -1, 'rd' => $result['message']];
+        }
+        return ['r' => -1, 'rd' => 'failed'];
+    }
+
 }

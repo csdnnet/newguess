@@ -17,6 +17,7 @@ use yii\base\Exception;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
 use app\modules\mineraward\models\TGameUser;
+use app\modules\mineraward\models\CrystalAsset;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能
@@ -96,12 +97,7 @@ class CMyController extends Controller {
     protected function checkAccess() {
         //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $url          = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/token?token=" . $access_token;
-        $curl         = new \linslin\yii2\curl\Curl();
-        $info         = $curl->get($url);
-        if ($info) {
-            $info = json_decode($info, true);
-        }
+        $info         = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getCheckToken($access_token);
         if (!$info) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }

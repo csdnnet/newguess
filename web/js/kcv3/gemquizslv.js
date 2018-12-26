@@ -82,6 +82,7 @@ var config = {
     getPep: "/" + gamename + "/jewel/crypto", //单独获取用户资产
     getPay: "/" + gamename + "/jewel/pay", //充值
     getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
+    getUserinfo: "/" + gamename + "/jewel/get-userinfo", //获取用户信息
 };
 
 (function () {

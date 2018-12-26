@@ -588,12 +588,14 @@ class JewelController extends Controller {
         return $resultboxid;
     }
 
+    /**
+     * 获取Block number Hash info
+     * @param type $blockNum
+     * @return boolean
+     */
     private function getHash($blockNum = false) {
-        $curl = new \linslin\yii2\curl\Curl();
-        $url  = "http://127.0.0.1:19081/blockcity/blockInfo?blockNum={$blockNum}";
-        $ret  = $curl->get($url);
+        $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
         if ($ret) {
-            $ret = json_decode($ret, TRUE);
             if (isset($ret['headBlockNum'])) {
                 return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId']];
             }
