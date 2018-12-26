@@ -107,7 +107,7 @@ class CMyController extends Controller {
         $user_id      = $info["data"]["userId"];
         $uuid         = $info["data"]["uuid"];
         // 校验登录态
-        return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'userid' => $user_id, 'uuid' => $uuid);
+        return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
     /**
