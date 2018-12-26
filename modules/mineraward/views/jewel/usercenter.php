@@ -36,7 +36,7 @@ if ($agent          = "blockcity") {
             .quiz-per-ul li{width: 100%;height: 110px;border-bottom: 1px solid #9aa2a9;}
             .quiz-per-ul li span{position: relative;top: -20px;left: 80px;font-size: 36px;}
             .quiz-img-icon{position: relative;left: 10px;top: 30px;height: 50px;width: 50px;}
-            .quiz-per-ul li:nth-child(3){ border-bottom: none; }
+            .quiz-per-ul li:nth-child(4){ border-bottom: none; }
             .quiz-arrow {display: inline-block;float: right;background-image: url(/img/kcv3/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
         </style>
         <?php $this->head() ?>
@@ -74,11 +74,42 @@ if ($agent          = "blockcity") {
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
+                    <li id="btn_openwithdrawpop">
+                        <a >
+                            <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_withdraw.png" />
+                            <span>提现</span>
+                            <i class="quiz-arrow"></i>
+                        </a>
+                    </li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- 提现 -->
+        <div class="quiz-pay-page" style="display:none;" id="pop_withdraw">
+            <div class="pay-pop-box">
+                <div class="pay-title">
+                    <p>提现</p>
+                    <i id="btn_closewithdrawpop"> X </i>
+                </div>
+                <!-- 选项 -->
+                <div class="pay-type-box">
+                    <p class="pay-name">提现类型</p>
+                    <p class="pay-select">GXC</p>
+                </div>
+                <!-- 数 -->
+                <div class="pay-num-box">
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要提现的GXC数量"  style="text-indent:10px;" id="input_withdrawnumber" /></div>
+                </div>
+                <!-- 按钮 -->
+                <button class="pay-btn" id="btn_withdraw">立即提现</button>
             </div>
         </div>
         <?php $this->endBody() ?>
         <script>
+            var config = {
+                getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
+            };
             (function () {
                 var zoom = $(window).width() / 750,
                         winH = $(window).height();
@@ -90,6 +121,55 @@ if ($agent          = "blockcity") {
                 });
                 $('#per-center').show();
             })();
+            $('#btn_openwithdrawpop').on('click', function(){
+                $('#pop_withdraw').show();
+            });
+
+            $('#btn_withdraw').on('click', function(){
+                withdraw();
+            });
+
+            $('#btn_closewithdrawpop').on('click', function(){
+                $('#pop_withdraw').hide();
+            });
+
+            function withdraw(){
+                var value = $('#input_withdrawnumber').value()
+                if(value > 0){
+                    //提现
+                    $.ajax({
+                        url: config.getWithdraw,
+                        type: "get",
+                        dataType: "json",
+                        data: {
+                            crypto: value
+                        },
+                        success: function (ret) {
+                            var data = ret.data;
+                            switch (ret.r) {
+                                case 0:
+                                    var trade_no = data.trade_no;
+                                    BlockCity && BlockCity.choosePay({
+                                        tradeNo: trade_no,
+                                        success: function () {
+                                            console.log('提现成功');
+                                        },
+                                        fail: function (error) {
+                                            console.log('提现失败：' + JSON.stringify(error));
+                                        },
+                                        cancel: function () {
+                                            console.log('取消提现');
+                                        }
+                                    })
+                                    break;
+                            }
+                        },
+                        error: function (err) {
+                            console.log(err);
+                        }
+                    });
+                }
+            }
         </script>
     </body>
 </html>
