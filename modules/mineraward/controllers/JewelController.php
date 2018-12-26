@@ -908,7 +908,7 @@ class JewelController extends \app\components\CMyController {
 
     public function actionGetUserinfo() {
         $userid = $this->get_user_id();
-        $r      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getUserInfo($userid);
+        $r      = GXCApi::getUserInfo($userid);
         /**
          * {"code":"success","data":{"id":1076345271136325634,"nickname":"大帅小花","headimg":null},"message":"success"}
          */
