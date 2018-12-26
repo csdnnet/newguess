@@ -88,7 +88,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
      * @param $type
      * @throws CDbException
      */
-    public static function KeepAccount($userid, $type, $amount, $orderid, $status = 0) {
+    public static function KeepAccount($userid, $type, $amount, $orderid, $status = 0, $ctime = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $userid  = intval($userid);
