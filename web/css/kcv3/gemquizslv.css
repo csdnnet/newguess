@@ -385,21 +385,3 @@ html,body{ height:100%;}
 	100%{ background-position:0 -3732.75px;}
 }
 
-/** 充值 **/
-.quiz-pay-page{ width: 750px; height: 100%; background-color: rgba(0, 0, 0, 0.5); }
-.quiz-pay-page p{ color: #000;}
-.pay-pop-box{ position: absolute; bottom: 0px; width: 100%; height: 300px; background-color: #fff; border-radius: 10px 10px 0 0; }
-.pay-title{ width: 100%; height: 40px; background-color: #f5f5f5; border-radius: 10px 10px 0 0; }
-.pay-title p{ width: 100%; height: 100%; font-size: 20px; text-align: center; line-height: 40px; }
-.pay-title i{ position: absolute; right: 0; top: 0; width: 40px; height: 40px; line-height: 40px; text-align: center; }
-.pay-type-box{ padding: 0 20px; width: calc(100% - 40px); height: 40px; border-bottom: 1px solid #ebebeb; }
-.pay-name{ float: left; width: 90px; height: 40px; font-size: 16px; line-height: 40px; }
-.pay-select{ float: left; width: calc(100% - 90px); height: 40px; line-height: 40px; text-align: right;}
-.pay-num-box{ width: calc(100% - 40px); height: 40px; padding: 0 20px; margin-top: 20px; }
-.pay-num-box p{ font-size: 18px; text-align: center; line-height: 36px; }
-.num-box{ height: 34px; float: left;}
-.num-pay{ width: 100%; border: 1px solid #ee5b18; }
-.num-add{ width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.num-pay input { display: inline-block; height: 100%; width:100%; }
-.num-jian{ width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.pay-btn{ margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 40px; background-color: tomato; border: none; outline: none; color: #fff; font-size: 18px; border-radius: 10px; }
