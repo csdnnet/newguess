@@ -17,16 +17,15 @@ class GXCApi {
 
     const ENV_SENDBOX = TRUE;
 
-    public function getHost() {
-        if (ENV_SENDBOX) {
-            return "https://sandbox.blockcity.gxb.io";
+    public static function getHost() {
+        if (self::ENV_SENDBOX) {
+            return "http://120.76.56.80";
         }
         return "https://blockcity.gxb.io";
     }
 
-    public function pay($param) {
-        $url = $this->getHost()."/api/blockpay/api/gateway";
-        
+    public static function getAuthUrl() {
+        return self::getHost() . "/blockcity/auth/authorize";
     }
 
 }

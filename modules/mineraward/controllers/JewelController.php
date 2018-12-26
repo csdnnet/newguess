@@ -15,6 +15,7 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\models\CUtil;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TUser;
+use app\modules\mineraward\models\GXCApi;
 
 class JewelController extends \app\components\CMyController {
 
@@ -41,8 +42,7 @@ class JewelController extends \app\components\CMyController {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
-            $domain = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->oss_domain;
-            return $this->redirect($domain[0] . "/blockcity/auth/authorize");
+            return $this->redirect(GXCApi::getAuthUrl());
         }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
