@@ -16,6 +16,7 @@ use yii\base\InlineAction;
 use yii\base\Exception;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
+use app\modules\mineraward\models\TGameUser;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能
@@ -104,8 +105,13 @@ class CMyController extends Controller {
         if (!$info) {
             $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
         }
-        $user_id      = $info["data"]["userId"];
-        $uuid         = $info["data"]["uuid"];
+        $uid     = $info["data"]["userId"];
+        $uuid    = $info["data"]["uuid"];
+        $user_id = TGameUser::getUserIdByUID($uid);
+        if (!$user_id) {
+            TGameUser::updateGameUser($uid, $uuid);
+            $user_id = TGameUser::getUserIdByUID($uid);
+        }
         // 校验登录态
         return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }

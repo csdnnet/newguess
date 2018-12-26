@@ -1,0 +1,93 @@
+<?php
+
+namespace app\modules\mineraward\models;
+
+use Yii;
+use app\modules\mineraward\components\CGameActiveRecord;
+use yii\base\Exception;
+
+/**
+ * This is the model class for table "t_game_jewel_follow".
+ *
+ * The followings are the available columns in table 't_game_jewel_follow':
+ * @property integer $id
+ * @property integer $roundid
+ * @property integer $turnid
+ * @property integer $userid
+ * @property string $cost
+ * @property string $game
+ */
+class TGameUser extends CGameActiveRecord {
+
+    public static function tableName() {
+        return self::getTableName();
+    }
+
+    public static function getTableName() {
+        $logTableName = 't_game_user';
+        $db           = self::getDb();
+        try {
+            $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
+        } catch (Exception $e) {
+            $command = $db->createCommand();
+            $command->createTable($logTableName, array(
+                'id'     => 'int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT "user ID"',
+                'userid' => 'varchar(64)',
+                'uuid'   => 'varchar(64)',
+                'status' => "int(11) DEFAULT '1'",
+                'cost'   => 'decimal(20,8)',
+                'ctime'  => 'int(11)',
+                'extint' => 'int(11)'
+            ))->execute();
+            $command->addPrimaryKey($logTableName . "_key", $logTableName, array('id'))->execute();
+            $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
+        }
+        return $logTableName;
+    }
+
+    public static function getGameUserInfoByUid($UID) {
+        $sql = "select * from " . self::tableName() . " where userid=`{$UID}` ";
+        $r   = self::getDb()->createCommand($sql)->execute();
+        return $r;
+    }
+
+    public static function getGameUserInfoByUserid($userid) {
+        $sql = "select * from " . self::tableName() . " where id=`{$userid}` ";
+        $r   = self::getDb()->createCommand($sql)->execute();
+        return $r;
+    }
+
+    public static function getUserIdByUID($UID) {
+        $sql = "select * from " . self::tableName() . " where userid=`{$UID}` ";
+        $r   = self::getDb()->createCommand($sql)->execute();
+        if ($r) {
+            return $r['id'];
+        }
+        return false;
+    }
+
+    public static function updateGameUser($UID, $uuid) {
+        $sql = "insert into " . self::tableName() . "(userid,uuid)value(:userid,:uuid)ON DUPLICATE KEY UPDATE  uuid=:uuid";
+        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->bindParam(":uuid", $uuid)->execute();
+        if ($r) {
+            return true;
+        }
+        return false;
+    }
+
+    private static $instance = null;
+
+    /**
+     * Returns the static model of the specified AR class.
+     * Please note that you should have this exact method in all your \yii\db\ActiveRecord descendants!
+     * @param string $className active record class name.
+     * @return TGuessJewelRound the static model class
+     */
+    public static function model() {
+        if (!self::$instance) {
+            self::$instance = new TGameJewelFollow();
+        }
+        return self::$instance;
+    }
+
+}
