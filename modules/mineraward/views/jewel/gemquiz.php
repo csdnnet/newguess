@@ -27,11 +27,11 @@ if ($agent          == "blockcity") {
         <title>宝石竞猜</title>
         <style></style>
         <script type="text/javascript">
-<?php
-if ($agent = "blockcity") {
-    echo "var agent=blockcity;";
-}
-?>
+// <?php
+// if ($agent = "blockcity") {
+//     echo "var agent=blockcity;";
+// }
+// ?>
         </script>
         <?php $this->head() ?>
     </head>
