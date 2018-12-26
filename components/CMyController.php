@@ -103,7 +103,7 @@ class CMyController extends Controller {
             $info = json_decode($info, true);
         }
         if (!$info) {
-            $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
+            return ['r' => 403, 'rd' => '登录态失效'];
         }
         $uid     = $info["data"]["userId"];
         $uuid    = $info["data"]["uuid"];
