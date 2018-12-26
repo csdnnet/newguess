@@ -19,7 +19,7 @@ class GXCApi {
 
     public static function getHost() {
         if (self::ENV_SENDBOX) {
-            return "http://120.76.56.80";
+            return "http://rouge.lendx.vip.com";
         }
         return "https://blockcity.gxb.io";
     }
