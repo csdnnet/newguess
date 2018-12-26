@@ -95,7 +95,7 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         //记录请求日志，调试用
-        $access_token = CUtil::getRequestParam('default', 'access_token', '');
+        $access_token = CUtil::getRequestParam('default', 'token', '');
         $url          = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/token?token=" . $access_token;
         $curl         = new \linslin\yii2\curl\Curl();
         $info         = $curl->get($url);
