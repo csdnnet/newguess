@@ -38,11 +38,10 @@ class JewelController extends \app\components\CMyController {
     // 宝石猜猜秘银
     public function actionGemquiz() {
         $this->layout = false;
-        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
             $domain = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->oss_domain;
-
             return $this->redirect($domain[0] . "/blockcity/auth/authorize");
         }
         return $this->render('gemquiz', ['agent' => $agent]);
@@ -51,7 +50,7 @@ class JewelController extends \app\components\CMyController {
     //老版宝石猜猜
     public function actionGemquizOld() {
         $this->layout = false;
-        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $agent        = $this->getRequestParam('get', 'agent', null);
         return $this->render('gemquiz_old', ['agent' => $agent]);
     }
 
