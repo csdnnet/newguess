@@ -38,10 +38,11 @@ class JewelController extends \app\components\CMyController {
     // 宝石猜猜秘银
     public function actionGemquiz() {
         $this->layout = false;
-        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
-            return $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
+            $domain = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->oss_domain;
+            return $this->redirect($domain[0] . "/blockcity/auth/authorize");
         }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
@@ -49,7 +50,7 @@ class JewelController extends \app\components\CMyController {
     //老版宝石猜猜
     public function actionGemquizOld() {
         $this->layout = false;
-        $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $agent        = $this->getRequestParam('get', 'agent', null);
         return $this->render('gemquiz_old', ['agent' => $agent]);
     }
 
@@ -903,6 +904,22 @@ class JewelController extends \app\components\CMyController {
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
         }
         return $ret;
+    }
+
+    public function actionGetUserinfo() {
+        $userid = $this->get_user_id();
+        $r      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getUserInfo($userid);
+        /**
+         * {"code":"success","data":{"id":1076345271136325634,"nickname":"大帅小花","headimg":null},"message":"success"}
+         */
+        if ($r) {
+            $result = json_decode($r, true);
+            if ($result['code'] == "success") {
+                return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['nickname']];
+            }
+            return ['r' => -1, 'rd' => $result['message']];
+        }
+        return ['r' => -1, 'rd' => 'failed'];
     }
 
 }
