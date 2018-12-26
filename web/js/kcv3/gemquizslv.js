@@ -889,7 +889,21 @@ function setTurnReset() {
     renderTurnCost();
 }
 
-function showPaypop() { }
+function showPaypop() {
+    //支付
+    BlockCity && BlockCity.choosePay({
+        tradeNo: '',
+        success: function () {
+            console.log('支付成功');
+        },
+        fail: function (error) {
+            console.log('支付失败：' + JSON.stringify(error));
+        },
+        cancel: function () {
+            console.log('取消支付');
+        }
+    })
+}
 
 //加倍
 $('#turn_double').on('click', setTurnDouble);
@@ -922,6 +936,7 @@ $('#btn_share').on('click', function () {
         }
     });
 });
+
 //下注
 gemBtn.on('click', judCash);
 (function () {
