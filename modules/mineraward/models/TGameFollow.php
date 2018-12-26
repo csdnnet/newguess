@@ -28,7 +28,7 @@ class TGameFollow extends CGameActiveRecord {
         $logTableName = 't_game_sliver_follow';
         $db           = self::getDb();
         try {
-            $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
+            $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
         } catch (Exception $e) {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',

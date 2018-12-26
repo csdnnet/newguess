@@ -9,7 +9,7 @@ $bundler->css[] = 'css/kcv3/gemquizslv.css';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
-if ($agent          = "blockcity") {
+if ($agent          == "blockcity") {
     $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 }
 // $bundler->js[]  = 'js/common/bdhm.js';
@@ -27,11 +27,11 @@ if ($agent          = "blockcity") {
         <title>宝石竞猜</title>
         <style></style>
         <script type="text/javascript">
-<?php
-if ($agent = "blockcity") {
-    echo "var agent=blockcity;";
-}
-?>
+// <?php
+// if ($agent = "blockcity") {
+//     echo "var agent=blockcity;";
+// }
+// ?>
         </script>
         <?php $this->head() ?>
     </head>
@@ -48,7 +48,7 @@ if ($agent = "blockcity") {
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
                 <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
-                <img class="header-share" src="/img/kcv3/gemquiz/share.png">
+                <img class="header-share" src="/img/kcv3/gemquiz/share.png" id="btn_share">
             </div>
             <!-- <a class="prize"> -->
            <!--      <i class="i-prize-cup">????</i>

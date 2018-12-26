@@ -39,18 +39,30 @@ class JewelController extends \app\components\CMyController {
     public function actionGemquiz() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403 && $agent == "blockcity") {
+            return $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
+        }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
+
     //老版宝石猜猜
     public function actionGemquizOld() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         return $this->render('gemquiz_old', ['agent' => $agent]);
     }
+
     //个人中心
-    public function actionUsercenter(){
+    public function actionUsercenter() {
         $this->layout = false;
         $agent        = intval($this->getRequestParam('get', 'agent', null));
+        return $this->render('usercenter', ['agent' => $agent]);
+    }
+
+    //个人中心
+    public function actionUserInfo() {
+
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
@@ -68,7 +80,7 @@ class JewelController extends \app\components\CMyController {
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('get', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('get', 'turnid', 0));
-            $money   = intval($this->getRequestParam('get', 'money', 0));
+            $money   = intval($this->getRequestParam('get', 'crypto', 0));
             try {
                 $userid     = $this->get_user_id();
                 $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
@@ -96,7 +108,7 @@ class JewelController extends \app\components\CMyController {
                         );
                     } else {
                         $cost          = 0 - $money;
-                        $consumeresult = $crystalAsset->harvest($userid, $cost, CrystalAsset::GAME_GUESS_GEWEL_COST, $this->getDevType()); //t_user::harvestCrystal($userid, $cost);
+                        $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $cost);
                         if ($consumeresult['r'] == 0) {
                             TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
                             if (!!$comresult && $comresult['status'] == $status) {
@@ -118,7 +130,7 @@ class JewelController extends \app\components\CMyController {
                                         ]
                                     ];
                                 } else {
-                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
+                                    $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
                                 }
                             } elseif (!$comresult) {
                                 list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
@@ -160,7 +172,7 @@ class JewelController extends \app\components\CMyController {
                                             '4' => (floor($result['box4'])),
                                     ]];
                                 } else {
-                                    $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];
+                                    $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                                 }
                             } else {
                                 if ($comresult && $comresult['status'] !== $status) {
@@ -178,12 +190,12 @@ class JewelController extends \app\components\CMyController {
                                                 break;
                                             }
                                         default:
-                                            $ret = ['r' => 99, 'rd' => '网络异常，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
                                     }
                                 }
                             }
                         } else {
-                            $ret = $consumeresult['r'] == -2001 || $consumeresult['r'] == 10600 ? array('r' => -2, 'rd' => '余额不足') : array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                            $ret = array('r' => -2, 'rd' => '操作失败:' . $consumeresult['rd']);
                         }
                     }
 
@@ -212,7 +224,7 @@ class JewelController extends \app\components\CMyController {
                                     break;
                                 }
                             default:
-                                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                                $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
                         $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
@@ -224,7 +236,7 @@ class JewelController extends \app\components\CMyController {
                 }
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
-                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
+                $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
             }
         }
         if ((microtime(TRUE) - $start) > 2000) {
@@ -863,6 +875,32 @@ class JewelController extends \app\components\CMyController {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
+        }
+        return $ret;
+    }
+
+    public function actionPay() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $crypto = intval($this->getRequestParam('get', 'crypto', 0));
+            $userid = $this->get_user_id();
+            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+        }
+        return $ret;
+    }
+
+    public function actionWithdraw() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $crypto = intval($this->getRequestParam('get', 'crypto', 0));
+            $userid = $this->get_user_id();
+            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
         }
         return $ret;
     }

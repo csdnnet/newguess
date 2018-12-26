@@ -73,7 +73,6 @@ UGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Ji
 b9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9
 H8Od6FpR3G8+B3khagwl0w==
 -----END PRIVATE KEY-----"
-            //  'MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQkzJzpdvMpdsoruQboPuA3H6FkjDklllO6rptRxYbbMBj8GG7toLI7DIa9fKdV1os3jfajaLlBsL/WWvGwZeQ0cQudgZ5ymB7aAT4ZwHrwQUbBKb89dm/qIsl3rO7Ks108s4MShYJIKOTzIWB5RMA7oR1IiNrpGAjk8SSfyK2VF2O6ScAS5Glztg/UbaJwzihfvxPbibfAgMBAAECggEAWCX5mCtyiQpgFrfcEFAeClolYavFC/cOToZWSSwJhmMA5fMp47D0Dm145GMxZM3py61Z1qhO5+jtwYPEBAEArY7fsrrmFO6YbOF+1FUUZB9wwVFXwAC0mzv6YkwRd6k/Dt5R5fdzysr86lP7OM/aUDZ4p9locYOdFNBUku5JWH4KO5Bm2Jy5kMNbTgClp+9SDeI7sFb5mdZMnagXkLwXMbCBny+u/e1U3t58/0GlZn6GL00JZj/6t0cFLHO6jfI647WlcWiQYIas3dblEC25cZq/mlGBJpDbZ880K8s2ASsEdDHpLN+tTDWqSdXewjdPEDaQnEgnS3MqPFRbNlsSQQKBgQD1NoXlgzMF+78gLl4JUK0wrZQG1U1PftGuQvRb5s1awYbTTvxWgsQW4KAIJmO7pTWtfOKPumGdiGLoxRzGEO2nxsA5sSZsUCJDlMzZ+AAosk4bBjgZk73wpi7b2KJWCuk9mm+tB/tVJZT/UQ04wKD7v9SscwBVI9DYa8muDED4LwKBgQDlgwEH3+R2PogoT6RGIu+pElIOI1JN422ft5lW6FE+SCvomYj/i3RO55zqy6oz1oKwe4TE61FP0gAOn73DkBRYVjsENg8t+xtsqgEtqdcSnlihP5MaE9C5GHVO1sMpC9lMvuTLbdN9pKuWSE0MgahuCe3FcMZT0l7imfyLKZJgUQKBgA/n0HmZsAaUVMpml4ztIb7Fk5N55IDijgFKsIUBjJJ1eSRdvDp0UvnU6ix9KPzz825kamG+SjSosxm8J2ilknTOjItxdTeTXxWZIkyFLKV3I1/XYG4wSiLA9Msn2yfPn19ylAnaObBFNsv02vGydP6/a7Ef6IadQx+2pidW/iPbAoGAHg0CJIrPOiBD6atL4hcO9D8+2TUMwMAHiYMbo8J1aMdAYItB4dvblb1D0YZrObBbmkoB/1qkYeQoN8H4sdN6pnpb7dg6MpYPaDH2R4lWbMyo5CwT0bVIfgPS0EjUctpnUGIqSOyPZYMbKGk9FWcgq4/HPzPd8/m2jMsGwx3lWZECgYBJiYCNSWbWfSkhwGQTCnJCUGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Jib9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9H8Od6FpR3G8+B3khagwl0w==',
     );
 
     /**
@@ -91,7 +90,6 @@ zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
 CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
 3wIDAQAB
 -----END PUBLIC KEY-----"
-            // 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHlBO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5lQ4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6XbzKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoWCSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m3wIDAQAB',
     );
 
     /**
@@ -227,7 +225,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
-            $aop->signType      = "RSA2";
             $result             = null;
             $params             = [];
             foreach ($this->oss_crystal_domain as $item) {
@@ -264,28 +261,30 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         return 0;
     }
 
+    const HAVEST_TYPE_PAY      = 1;
+    const HAVEST_TYPE_WITHDRAW = 2;
+    const HAVEST_TYPE_PUT      = 3;
+    const HAVEST_TYPE_GET      = 4;
+
     /**
      * 
-     * @param int $userid
-     * @param int $number
-     * @param int $type the id from CollectRecord class, example:CollectRecord::ERROR ,if the type of pay is OSS_CRYSTAL_PAY_CRYSTAL this param is needed!
-     * @param int $origin the type of origin device GIOS_ID,GANDROID_ID ,you can get it from YII framework YiiBase.php
-     * @param string $device_id the id of device 
-     * @param string $ext the extend information
-     * @return array array('r'=>0,'rd'=>'OK');
+     * @param type $userid
+     * @param type $type
+     * @param type $assetCode
+     * @param type $amount
+     * @param string $orderId
+     * @param type $ext
+     * @return type
      * @throws Exception
      */
-    public function harvest($userid, $type, $assetCode = "GXC", $amount = 0, $orderId = null, $ext = '') {
+    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
         try {
-            if (!is_float($amount)) {
-                throw new Exception('Param $number must be a numeric!');
-            } elseif ($amount == 0) {
+            if ($amount == 0) {
                 return array('r' => 0, 'rd' => 'OK');
             }
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
-            $aop->signType      = "RSA2";
             $result             = null;
             $params             = [];
             if (!$orderId) {
@@ -303,18 +302,17 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $params["timestamp"] = time();
                 $params["bizId"]     = $orderId;
                 $result              = $aop->execute([], $params);
-                var_dump($result);
                 if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
-                } elseif ($result && $result['code'] == "success") { //0:OK，-2001:crystal is not enough
+                } elseif ($result && $result['code'] == "success") {
                     $this->saveAccount($userid, ($amount > 0 ? 0 : 1), abs($amount), $type, $ext . " \torder id:" . $orderId);
-                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId);
+                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($r['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', 'asset');
                     return array('r' => -1, 'rd' => json_encode($result));
                 }
             }
-            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params));
+            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");

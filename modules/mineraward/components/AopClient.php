@@ -6,6 +6,7 @@ use Yii;
 use app\modules\mineraward\components\Encrypt;
 use app\modules\mineraward\components\SignData;
 use yii\base\Exception;
+use linslin\yii2\curl\Curl;
 
 class AopClient {
 
@@ -36,7 +37,7 @@ class AopClient {
     private $ENCRYPT_XML_NODE_NAME = "response_encrypted";
     private $needEncrypt           = false;
     //签名类型
-    public $signType               = "RSA";
+    public $signType               = "RSA2";
     //加密密钥和类型
 
     public $encryptKey;
@@ -58,13 +59,8 @@ class AopClient {
         foreach ($params as $k => $v) {
             if (false === $this->checkEmpty($v) && "@" != substr($v, 0, 1)) {
                 // 转换成目标字符集
-                $v = $this->characet($v, $this->postCharset);
-                if ($i == 0) {
-                    $stringToBeSigned .= "$k" . "=" . "$v";
-                } else {
-                    $stringToBeSigned .= "&" . "$k" . "=" . "$v";
-                }
-                $i++;
+                $v                = $this->characet($v, $this->postCharset);
+                $stringToBeSigned .= "$v";
             }
         }
 
@@ -75,15 +71,12 @@ class AopClient {
     //此方法对value做urlencode
     public function getSignContentUrlencode($params) {
         ksort($params);
-
         $stringToBeSigned = "";
         $i                = 0;
         foreach ($params as $k => $v) {
             if (false === $this->checkEmpty($v) && "@" != substr($v, 0, 1)) {
-
                 // 转换成目标字符集
                 $v = $this->characet($v, $this->postCharset);
-
                 if ($i == 0) {
                     $stringToBeSigned .= "$k" . "=" . urlencode($v);
                 } else {
@@ -92,7 +85,6 @@ class AopClient {
                 $i++;
             }
         }
-
         unset($k, $v);
         return $stringToBeSigned;
     }
@@ -149,57 +141,21 @@ class AopClient {
     }
 
     protected function curl($url, $postFields = null, $timeout = 5) {
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
-        curl_setopt($ch, CURLOPT_FAILONERROR, false);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-
-        $postBodyString = "";
-        $encodeArray    = Array();
-        $postMultipart  = false;
-        if (is_array($postFields) && 0 < count($postFields)) {
-
-            foreach ($postFields as $k => $v) {
-                if ("@" != substr($v, 0, 1)) { //判断是不是文件上传
-                    $postBodyString  .= "$k=" . urlencode($this->characet($v, $this->postCharset)) . "&";
-                    $encodeArray[$k] = $this->characet($v, $this->postCharset);
-                } else { //文件上传用multipart/form-data，否则用www-form-urlencoded
-                    $postMultipart   = true;
-                    $encodeArray[$k] = new \CURLFile(substr($v, 1));
-                }
-            }
-            unset($k, $v);
-            curl_setopt($ch, CURLOPT_POST, true);
-            if ($postMultipart) {
-                curl_setopt($ch, CURLOPT_POSTFIELDS, $encodeArray);
-            } else {
-                curl_setopt($ch, CURLOPT_POSTFIELDS, substr($postBodyString, 0, -1));
-            }
-        }
-
-        if ($postMultipart) {
-            $headers = array('content-type: multipart/form-data;charset=' . $this->postCharset . ';boundary=' . $this->getMillisecond());
+        $curl = new Curl();
+        if ($postFields) {
+            $response = $curl->setOption(CURLOPT_TIMEOUT, $timeout)
+                    ->setOption(CURLOPT_SSL_VERIFYPEER, false)
+                    ->setOption(CURLOPT_POST, true)->setRequestBody(json_encode($postFields))
+                    ->setHeaders([
+                        'Content-Type'   => 'application/json',
+                        'Content-Length' => strlen(json_encode($postFields))
+                    ])
+                    ->post($url);
+            return $response;
         } else {
-            $headers = array('content-type: application/json;charset=' . $this->postCharset);
+            $curl     = new Curl();
+            $response = $curl->setOption(CURLOPT_TIMEOUT, $timeout)->get($url);
         }
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
-        $reponse = curl_exec($ch);
-
-        if (curl_errno($ch)) {
-
-            throw new Exception(curl_error($ch), 0);
-        } else {
-            $httpStatusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            if (200 !== $httpStatusCode) {
-                throw new Exception($reponse, $httpStatusCode);
-            }
-        }
-
-        curl_close($ch);
-        return $reponse;
     }
 
     protected function getMillisecond() {
@@ -390,42 +346,12 @@ class AopClient {
         foreach ($sysParams as $sysParamKey => $sysParamValue) {
             $requestUrl .= "$sysParamKey=" . urlencode($this->characet($sysParamValue, $this->postCharset)) . "&";
         }
-        $requestUrl     = substr($requestUrl, 0, -1);
-        $postList       = $postParams;
+        $requestUrl = substr($requestUrl, 0, -1);
+        $postList   = $postParams;
         //发起HTTP请求
-//        try {
-        $resp           = $this->curl($requestUrl, $postList);
-//        } catch (Exception $e) {
-//
-//            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_ERROR_" . $e->getCode(), $e->getMessage());
-//            return false;
-//        }
-        //解析AOP返回结果
-        $respWellFormed = false;
-        // 将返回结果转换本地文件编码
-        $r              = iconv($this->postCharset, $this->fileCharset . "//IGNORE", $resp);
-
-        if ("json" == $this->format) {
-            $respObject = json_decode($r);
-            if (null !== $respObject) {
-                $respWellFormed = true;
-            }
-        } else if ("xml" == $this->format) {
-            $disableLibxmlEntityLoader = libxml_disable_entity_loader(true);
-            $respObject                = @ simplexml_load_string($resp);
-            if (false !== $respObject) {
-                $respWellFormed = true;
-            }
-            libxml_disable_entity_loader($disableLibxmlEntityLoader);
-        }
-
-        //返回的HTTP文本不是标准JSON或者XML，记下错误日志
-        if (false === $respWellFormed) {
-            $this->logCommunicationError($sysParams["method"], $requestUrl, "HTTP_RESPONSE_NOT_WELL_FORMED", $resp);
-            return false;
-        }
-
-        return $respObject;
+        $resp       = $this->curl($requestUrl, $postList);
+        $resp       = json_decode($resp, true);
+        return $resp;
     }
 
     /**
@@ -440,11 +366,8 @@ class AopClient {
             $fileType = $this->fileCharset;
             if (strcasecmp($fileType, $targetCharset) != 0) {
                 $data = mb_convert_encoding($data, $targetCharset, $fileType);
-                //				$data = iconv($fileType, $targetCharset.'//IGNORE', $data);
             }
         }
-
-
         return $data;
     }
 

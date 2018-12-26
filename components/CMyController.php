@@ -16,6 +16,7 @@ use yii\base\InlineAction;
 use yii\base\Exception;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
+use app\modules\mineraward\models\TGameUser;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能
@@ -92,88 +93,42 @@ class CMyController extends Controller {
      * 校验登录态
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
-    protected function checkAccess($checkSign = TRUE) {
-        $start = microtime(TRUE);
-        $func  = __FUNCTION__;
-
+    protected function checkAccess() {
         //记录请求日志，调试用
-        // $msg = "get:" . json_encode($_GET) . ",post:" . json_encode($_POST) . ",cookie:" . json_encode($_COOKIE);
-        // CUtil::writeLog($func, 0, $msg, microtime(TRUE) - $start, 'info', __METHOD__);
-        $user_id      = CUtil::getRequestParam('cookie', 'userid', '');
-        $session_id   = CUtil::getRequestParam('cookie', 'sessionid', '');
-        $access_token = CUtil::getRequestParam('cookie', 'access_token', '');
-        
-        //测试用
-        if (preg_match('/^\d{1,16}$/', $user_id) && $user_id <= 1000000000000000 + 2000) {
-            return ['iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id];
+        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $url          = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/token?token=" . $access_token;
+        $curl         = new \linslin\yii2\curl\Curl();
+        $info         = $curl->get($url);
+        if ($info) {
+            $info = json_decode($info, true);
+        }
+        if (!$info) {
+            return ['r' => 403, 'rd' => '登录态失效'];
+        }
+        $uid  = $info["data"]["userId"];
+        $uuid = $info["data"]["uuid"];
+        if (!$uid) {
+            return ['r' => 403, 'rd' => '登录态失效'];
         }
 
-        // 校验参数
-        if (!preg_match('/^\d{1,16}$/', $user_id) || !preg_match('/^[0-9a-zA-Z]{32}$/', $session_id)) {
-            $this->access = CError::getError(CError::ERR_SESSION_PARAMS, '登录态校验参数错误');
-        } else {
-            $session = new CSession();
-            if (!$session->checkSessionid($user_id, $session_id)) {
-                $this->access = CError::getError(CError::ERR_LOGIN, '登录态失效，请重新登录');
-            }
+        $user_id = TGameUser::getUserIdByUID($uid);
+        if (!$user_id) {
+            TGameUser::updateGameUser($uid, $uuid);
+            $user_id = TGameUser::getUserIdByUID($uid);
         }
-
         // 校验登录态
-
-        return $this->access ? $this->access : $this->access = array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id);
+        return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
-    /**
-     * @重载controller里的beforeAction方法,用于CSRF校验
-     */
-    public function beforeAction($action) {
-        //if ($this->enableCsrfValidation && Yii::$app->getErrorHandler()->exception === null && !$this->validateCsrfToken()) {
-        //    throw new BadRequestHttpException(Yii::t('yii', 'Unable to verify your data submission.'));
-        //}
-        return true;
-    }
-
-    public function validateCsrfToken() {
-
-        $request = Yii::$app->request;
-
-        $method = $request->getMethod();
-        // only validate CSRF token on non-"safe" methods http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.1.1
-        if (!$this->enableCsrfValidation || in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
-            return true;
-        }
-
-        if (!isset($_POST['_csrf'])) {
-            if (YII_ENV_DEV) {
-                throw new Exception("lost csrf in cookie or post body");
-            } else {
-                return false;
-            }
-        }
-        $token     = $_POST['_csrf'];
-        $trueToken = $request->getCookies()->getValue('_csrf');
-
-        $token     = trim($token);
-        $trueToken = trim($trueToken);
-
-        if (empty($token) || empty($trueToken)) {
-            if (YII_ENV_DEV) {
-                throw new Exception("lost csrf in cookie or post body");
-            } else {
-                return false;
-            }
-        }
-        return $token === $trueToken;
-    }
-
-    protected function authCheck($gamename) {
-        $start = microtime(true);
-        $ret   = $this->checkAccess();
-        return array('r' => 0, 'rd' => 'ok', 'userid' => 1111);
+    protected function authCheck($gamename = null) {
+        return $this->checkAccess();
     }
 
     public function get_user_id() {
-        return 1111;
+        if (!$this->access) {
+            $this->authCheck();
+        }
+        return $this->access ? $this->access["user_id"] : false;
     }
 
 }
