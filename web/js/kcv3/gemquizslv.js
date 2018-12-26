@@ -889,7 +889,7 @@ function showPaypop() {
 }
 
 function recharge(){
-    var value = $('#input_paynumber').value()
+    var value = $('#input_paynumber').val()
     if(value > 0){
         //支付
         $.ajax({
@@ -917,6 +917,8 @@ function recharge(){
                             }
                         })
                         break;
+                    default:
+                        popTip(ret.rd)
                 }
             },
             error: function (err) {
