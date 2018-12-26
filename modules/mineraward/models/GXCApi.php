@@ -18,7 +18,7 @@ class GXCApi {
     const ENV_SENDBOX = TRUE;
 
     public static function getHost() {
-        if (ENV_SENDBOX) {
+        if (self::ENV_SENDBOX) {
             return "http://120.76.56.80";
         }
         return "https://blockcity.gxb.io";
