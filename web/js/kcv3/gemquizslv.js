@@ -889,14 +889,15 @@ function showPaypop() {
 }
 
 function recharge(){
-    if($('#input_paynumber').value() > 0){
+    var value = $('#input_paynumber').value()
+    if(value > 0){
         //支付
         $.ajax({
             url: config.getPay,
             type: "get",
             dataType: "json",
             data: {
-                crypto: 100
+                crypto: value
             },
             success: function (ret) {
                 var data = ret.data;
