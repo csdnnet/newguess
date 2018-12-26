@@ -19,14 +19,13 @@ class GXCApi {
 
     public function getHost() {
         if (ENV_SENDBOX) {
-            return "https://sandbox.blockcity.gxb.io";
+            return "http://120.76.56.80";
         }
         return "https://blockcity.gxb.io";
     }
 
-    public function pay($param) {
-        $url = $this->getHost()."/api/blockpay/api/gateway";
-        
+    public static function getAuthUrl() {
+        return $this->getHost() . "/blockcity/auth/authorize";
     }
 
 }
