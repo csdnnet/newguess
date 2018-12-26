@@ -236,6 +236,7 @@ class JewelController extends Controller {
                                         $command->execute();
                                         break;
                                     }
+                                    echo "have not get block info...sleep 1s \n";
                                     sleep(1);
                                 }
                                 if (!$blockhash) {

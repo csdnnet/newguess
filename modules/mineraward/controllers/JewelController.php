@@ -56,6 +56,12 @@ class JewelController extends \app\components\CMyController {
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
+    //个人中心
+    public function actionUserInfo() {
+        
+        return $this->render('usercenter', ['agent' => $agent]);
+    }
+
     private $devtype = 0;
 
     private function getDevType() {
