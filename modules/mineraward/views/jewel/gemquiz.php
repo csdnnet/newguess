@@ -360,11 +360,11 @@ if ($agent          == "blockcity") {
         </div>
 
         <!-- 充值 -->
-        <div class="quiz-pay-page" style="display:none;">
+        <div class="quiz-pay-page" style="display:none;" id="pop_recharge">
             <div class="pay-pop-box">
                 <div class="pay-title">
                     <p>充值</p>
-                    <i> X </i>
+                    <i id="btn_closerechargepop"> X </i>
                 </div>
                 <!-- 选项 -->
                 <div class="pay-type-box">
@@ -373,7 +373,7 @@ if ($agent          == "blockcity") {
                 </div>
                 <!-- 数 -->
                 <div class="pay-num-box">
-                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" /></div>
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" id="input_paynumber" /></div>
                 </div>
                 <!-- 按钮 -->
                 <button class="pay-btn" id="btn_pay">立即充值</button>
