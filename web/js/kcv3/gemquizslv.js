@@ -89,11 +89,13 @@ var config = {
     gemTap: "/index.php/" + gamename + "/jewel/click", //下注接口
     getData: "/index.php/" + gamename + "/jewel/info", //获得各种信息接口
     getPep: "/index.php/" + gamename + "/jewel/crypto", //单独获取用户水晶数量接口
+    getPay: "/index.php/" + gamename + "/jewel/pay", //单独获取用户水晶数量接口
+    getWithdraw: "/index.php/" + gamename + "/jewel/withdraw", //单独获取用户水晶数量接口
 };
 
 (function () {
     var zoom = $(window).width() / 750,
-        winH = $(window).height();
+            winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
