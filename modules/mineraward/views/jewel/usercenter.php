@@ -31,7 +31,7 @@ if ($agent          = "blockcity") {
             .quiz-avatar-box{width: 100%;height: 100%;}
             .quiz-avatar-box .quiz-avatar{width: 137px;height: 137px;padding-top: 68px;margin: 0 auto;}
             .quiz-name{text-align: center;height: 100px;margin-top: 20px;font-size: 30px;color: #000;}
-            .quiz-per-box{margin: 66px 20px 0;width: 708px;height: 336px;background-color: #fff;box-shadow: 4px 6px 10px #b0b5b6;border-radius: 10px;}
+            .quiz-per-box{margin: 66px 20px 0;width: 708px;height: 448px;background-color: #fff;box-shadow: 4px 6px 10px #b0b5b6;border-radius: 10px;}
             .quiz-per-ul{padding: 0 20px;width: calc(100% - 40px);height: 100%;}
             .quiz-per-ul li{width: 100%;height: 110px;border-bottom: 1px solid #9aa2a9;}
             .quiz-per-ul li span{position: relative;top: -20px;left: 80px;font-size: 36px;}
@@ -136,7 +136,7 @@ if ($agent          = "blockcity") {
             });
 
             function withdraw(){
-                var value = $('#input_withdrawnumber').value()
+                var value = $('#input_withdrawnumber').val()
                 if(value > 0){
                     //提现
                     $.ajax({
