@@ -28,4 +28,27 @@ class GXCApi {
         return self::getHost() . "/blockcity/auth/authorize";
     }
 
+    public static function getCheckToken($token) {
+        $curl = new \linslin\yii2\curl\Curl();
+        $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
+        $info = $curl->get($url);
+        if ($info) {
+            $info = json_decode($info, true);
+            return $info;
+        }
+        return false;
+    }
+
+    public function getUserInfo($userid) {
+        $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
+        $curl = new \linslin\yii2\curl\Curl();
+        $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
+        $info = $curl->get($url);
+        if ($info) {
+            $info = json_decode($info, true);
+            return $info;
+        }
+        return false;
+    }
+
 }

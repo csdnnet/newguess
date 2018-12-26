@@ -355,38 +355,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         }
     }
 
-    public function getCheckToken($token) {
-        $curl = new \linslin\yii2\curl\Curl();
-        foreach ($this->oss_domain as $item) {
-            $url  = "{$item}/blockcity/auth/token?token=" . $token;
-            $curl = new \linslin\yii2\curl\Curl();
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                return $info;
-            }
-        }
-        return false;
-    }
-
-    public function getUserInfo($userid) {
-        $curl = new \linslin\yii2\curl\Curl();
-        foreach ($this->oss_domain as $item) {
-            $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
-            $url  = "{$item}/blockcity/user/get?userId={$uid}";
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                return $info;
-            }
-        }
-        return false;
-    }
-
     public function getBlock($blockNum = false) {
         $curl = new \linslin\yii2\curl\Curl();
         foreach ($this->oss_domain as $item) {
-            $url  = "http://127.0.0.1:19081/blockcity/blockInfo?blockNum={$blockNum}";
+            $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
             $info = $curl->get($url);
             if ($info) {
                 $info = json_decode($info, true);

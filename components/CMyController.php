@@ -97,7 +97,7 @@ class CMyController extends Controller {
     protected function checkAccess() {
         //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $info         = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getCheckToken($access_token);
+        $info         = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
         if (!$info) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
