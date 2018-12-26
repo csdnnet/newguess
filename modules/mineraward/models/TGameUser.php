@@ -58,8 +58,8 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getUserIdByUID($UID) {
-        $sql = "select * from " . self::tableName() . " where userid=`{$UID}` ";
-        $r   = self::getDb()->createCommand($sql)->execute();
+        $sql = "select * from " . self::tableName() . " where userid=:userid ";
+        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->execute();
         if ($r) {
             return $r['id'];
         }

@@ -105,8 +105,12 @@ class CMyController extends Controller {
         if (!$info) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
-        $uid     = $info["data"]["userId"];
-        $uuid    = $info["data"]["uuid"];
+        $uid  = $info["data"]["userId"];
+        $uuid = $info["data"]["uuid"];
+        if (!$uid) {
+            return ['r' => 403, 'rd' => '登录态失效'];
+        }
+
         $user_id = TGameUser::getUserIdByUID($uid);
         if (!$user_id) {
             TGameUser::updateGameUser($uid, $uuid);
