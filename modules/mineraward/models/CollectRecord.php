@@ -60,7 +60,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
     }
 
     public static function getTableName() {
-        $tableName = 't_' . get_class();
+        $tableName = 't_collect_record';
         try {
             self::getDb()->createCommand('SHOW FULL COLUMNS FROM ' . $tableName)->queryAll();
         } catch (Exception $e) {
