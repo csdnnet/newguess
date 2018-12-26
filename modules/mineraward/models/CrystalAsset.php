@@ -304,9 +304,9 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $result              = $aop->execute([], $params);
                 if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
-                } elseif ($result && $result['code'] == "success") { //0:OK，-2001:crystal is not enough
+                } elseif ($result && $result['code'] == "success") {
                     $this->saveAccount($userid, ($amount > 0 ? 0 : 1), abs($amount), $type, $ext . " \torder id:" . $orderId);
-                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId);
+                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($r['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', 'asset');
                     return array('r' => -1, 'rd' => json_encode($result));

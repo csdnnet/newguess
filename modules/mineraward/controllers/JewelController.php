@@ -56,6 +56,12 @@ class JewelController extends \app\components\CMyController {
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
+    //个人中心
+    public function actionUserInfo() {
+        
+        return $this->render('usercenter', ['agent' => $agent]);
+    }
+
     private $devtype = 0;
 
     private function getDevType() {
@@ -865,6 +871,32 @@ class JewelController extends \app\components\CMyController {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
+        }
+        return $ret;
+    }
+
+    public function actionPay() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $crypto = intval($this->getRequestParam('get', 'crypto', 0));
+            $userid = $this->get_user_id();
+            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+        }
+        return $ret;
+    }
+
+    public function actionWithdraw() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $crypto = intval($this->getRequestParam('get', 'crypto', 0));
+            $userid = $this->get_user_id();
+            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
         }
         return $ret;
     }

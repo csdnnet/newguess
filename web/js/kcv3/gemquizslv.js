@@ -74,26 +74,19 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
 
 /*配置信息*/
 var ua = navigator.userAgent.toLowerCase(), gamename = 'mineraward';
-//    if (/iphone|ipad|ipod/.test(ua)) {
-//        gamename = 'mineraward';    
-//        isNewV = (parseInt(getURLP('version')) >= 3)&&(getURLP('version')!='3.0.0');
-//    } else if (/android/.test(ua)) {
-//        gamename = 'guessjewelsliver'; 
-//        isNewV = (parseInt(getURLP('version')) >= 3);
-//    } else {
-//        gamename = 'guessjewelsliver'; 
-//        isNewV = (parseInt(getURLP('version')) >= 3);
-//    }
+
 var config = {
-    reset: "/index.php/" + gamename + "/jewel/reset", //重置下注接口
-    gemTap: "/index.php/" + gamename + "/jewel/click", //下注接口
-    getData: "/index.php/" + gamename + "/jewel/info", //获得各种信息接口
-    getPep: "/index.php/" + gamename + "/jewel/crypto", //单独获取用户水晶数量接口
+    reset: "/" + gamename + "/jewel/reset", //重置下注接口
+    gemTap: "/" + gamename + "/jewel/click", //下注接口
+    getData: "/" + gamename + "/jewel/info", //获得各种信息接口
+    getPep: "/" + gamename + "/jewel/crypto", //单独获取用户资产
+    getPay: "/" + gamename + "/jewel/pay", //充值
+    getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
 };
 
 (function () {
     var zoom = $(window).width() / 750,
-        winH = $(window).height();
+            winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",

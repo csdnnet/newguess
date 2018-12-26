@@ -210,19 +210,42 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
-//                                $blockinfo   = $this->getBlockInfo();
-//                                $blockid     = $blockinfo['blockid'];
-//                                $blockhash   = $blockinfo['blockhash'];
-//                                $sql         = "update " . TGuessJewelRound::getTableName() . " set blockid=:blockid,blockhash=:blockhash WHERE roundid=:roundid AND turnid=:turnid";
-//                                $command     = TGuessJewelRound::getDb()->createCommand($sql);
-//                                $command->bindParam(':blockid', $blockid);
-//                                $command->bindParam(':blockhash', $blockhash);
-//                                $command->bindParam(':roundid', $roundid);
-//                                $command->bindParam(':turnid', $turnid);
-//                                $command->execute();
-                                sleep(4); //等待可能存在的押注失败延迟2秒
+                                echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
+                                $blockinfo        = $this->getHash();
+                                $blockid          = $blockinfo['blockId'];
+                                $locked_block     = json_encode($blockinfo);
+                                $sql              = "update " . TGuessJewelRound::getTableName() . " set locked_block=:locked_block WHERE roundid=:roundid AND turnid=:turnid";
+                                $command          = TGuessJewelRound::getDb()->createCommand($sql);
+                                $command->bindParam(':locked_block', $locked_block);
+                                $command->bindParam(':roundid', $roundid);
+                                $command->bindParam(':turnid', $turnid);
+                                $command->execute();
+                                sleep(3); //等待可能存在的押注失败延迟2秒
                                 //计算中奖结果（得到中奖盒子ID）
-                                $resultboxid = $this->getResultId($lastguessJewel);
+                                $settlement_block = [];
+                                $blockhash        = null;
+                                echo date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
+                                while (true) {
+                                    $blockinfo = $this->getHash($blockid + 1);
+                                    if ($blockinfo) {
+                                        $settlement_block = json_encode($blockinfo);
+                                        $blockhash        = $blockinfo['blockHash'];
+                                        $sql              = "update " . TGuessJewelRound::getTableName() . " set settlement_block=:settlement_block WHERE roundid=:roundid AND turnid=:turnid";
+                                        $command          = TGuessJewelRound::getDb()->createCommand($sql);
+                                        $command->bindParam(':settlement_block', $settlement_block);
+                                        $command->bindParam(':roundid', $roundid);
+                                        $command->bindParam(':turnid', $turnid);
+                                        $command->execute();
+                                        break;
+                                    }
+                                    echo "have not get block info...sleep 1s \n";
+                                    sleep(1);
+                                }
+                                if (!$blockhash) {
+                                    throw new Exception("get block info error");
+                                }
+                                $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
+
                                 echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
 
                                 $sql     = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
@@ -564,17 +587,27 @@ class JewelController extends Controller {
         return $resultboxid;
     }
 
+    private function getHash($blockNum = false) {
+        $curl = new \linslin\yii2\curl\Curl();
+        $url  = "http://127.0.0.1:19081/blockcity/blockInfo?blockNum={$blockNum}";
+        $ret  = $curl->get($url);
+        if ($ret) {
+            $ret = json_decode($ret, TRUE);
+            if (isset($ret['headBlockNum'])) {
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId']];
+            }
+        }
+        return false;
+    }
+
     /**
      * 获取开奖结果1-4
      * @param array $lastguessJewel
      * @return int result box id
      */
-    private function getResultId2(array $lastguessJewel) {
-        $gamename = self::GAME_NAME;
-        $roundid  = $lastguessJewel['roundid'];
-        $turnid   = $lastguessJewel['turnid'];
+    private function getResultId2(array $lastguessJewel, $blockhash) {
         if (!$lastguessJewel['resultboxid']) {
-            $crc16 = \app\models\CUtil::genCRC($this->getHash());
+            $crc16 = \app\models\CUtil::genCRC($blockhash);
             $rand  = $crc16 / 65536;
             if ($rand <= $lastguessJewel['box1chance']) {
                 $resultboxid = 1;
@@ -588,58 +621,6 @@ class JewelController extends Controller {
         } else {
             $resultboxid = intval($lastguessJewel['resultboxid']);
         }
-
-        //以下做风控措施
-        $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
-
-        $sql       = "select SUM(box1) AS box1num,"
-                . "SUM(box2)  AS box2num ,"
-                . "SUM(box3) AS box3num,"
-                . "SUM(box4) AS box4num "
-                . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-        $sum       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-        $usercost  = ($sum["box1num"] + $sum["box2num"] + $sum["box3num"] + $sum["box4num"]);
-        $cost1     = ($sum["box1num"] * $lastguessJewel["mul1"]); //
-        $cost2     = ($sum["box2num"] * $lastguessJewel["mul2"]); //
-        $cost3     = ($sum["box3num"] * $lastguessJewel["mul3"]); //
-        $cost4     = ($sum["box4num"] * $lastguessJewel["mul4"]); //
-        $syscost   = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
-        $sysincome = intval($guessjewelconfig['income']);
-        $maxlost   = intval($guessjewelconfig['maxloss']);
-        if ($sysincome <= $maxlost) {
-            TGameConfig::sendWarning("警告：系统收入为{$sysincome},最大允许亏损额为{$maxlost}", "Game Guess Jewel Warning!");
-        }
-        if (!!intval($guessjewelconfig['outmax']) || ($sysincome + $usercost - $syscost) < $maxlost) {
-            $costarray   = array('1' => $cost1, '2' => $cost2, '3' => $cost3, '4' => $cost4);
-            unset($costarray[$resultboxid]);
-            $resultboxid = array_rand($costarray);
-            $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
-            if (($sysincome + $usercost - $syscost) < $maxlost) {
-                unset($costarray[$resultboxid]);
-                $resultboxid = array_rand($costarray);
-                $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
-                if (($sysincome + $usercost - $syscost) < $maxlost) {
-                    unset($costarray[$resultboxid]);
-                    $resultboxid = array_rand($costarray);
-                    $syscost     = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
-                    if (($sysincome + $usercost - $syscost) < $maxlost) {
-                        $costarray = array('1' => $cost1, '2' => $cost2, '3' => $cost3, '4' => $cost4);
-                        $max       = array_search(max($costarray), $costarray);
-                        unset($costarray[$max]);
-                        $max       = max($costarray);
-                        if ($max > $usercost) {
-                            $max = array_search(max($costarray), $costarray);
-                            unset($costarray[$max]);
-                        }
-                        $resultboxid = array_rand($costarray);
-                    }
-                }
-            }
-            unset($costarray);
-        }
-
-        unset($sum);
         return $resultboxid;
     }
 
