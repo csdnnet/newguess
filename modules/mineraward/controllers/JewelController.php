@@ -41,7 +41,9 @@ class JewelController extends \app\components\CMyController {
         $agent        = intval($this->getRequestParam('get', 'agent', null));
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
-            return $this->redirect("http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize");
+            $domain = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->oss_domain;
+
+            return $this->redirect($domain[0] . "/blockcity/auth/authorize");
         }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
@@ -907,7 +909,7 @@ class JewelController extends \app\components\CMyController {
 
     public function actionGetUserinfo() {
         $userid = $this->get_user_id();
-        $r = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getUserInfo($userid);
+        $r      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getUserInfo($userid);
         /**
          * {"code":"success","data":{"id":1076345271136325634,"nickname":"大帅小花","headimg":null},"message":"success"}
          */
