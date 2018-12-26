@@ -48,7 +48,7 @@ if ($agent = "blockcity") {
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
                 <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
-                <img class="header-share" src="/img/kcv3/gemquiz/share.png">
+                <img class="header-share" src="/img/kcv3/gemquiz/share.png" id="btn_share">
             </div>
             <!-- <a class="prize"> -->
            <!--      <i class="i-prize-cup">????</i>
