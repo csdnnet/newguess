@@ -170,7 +170,7 @@ if ($agent = "blockcity") {
 
             <div class="account-box">
                 <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
-                <button class="account-pay" id="btn_pay">充值</button>
+                <button class="account-pay" id="btn_openpay">充值</button>
                 <p class="account-rule-box" id="btn_rule">
                     <i class="rule-icon"></i>规则
                 </p>
@@ -356,6 +356,27 @@ if ($agent = "blockcity") {
                         <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 充值 -->
+        <div class="quiz-pay-page" style="display:none;">
+            <div class="pay-pop-box">
+                <div class="pay-title">
+                    <p>充值</p>
+                    <i> X </i>
+                </div>
+                <!-- 选项 -->
+                <div class="pay-type-box">
+                    <p class="pay-name">支付类型</p>
+                    <p class="pay-select">GXC</p>
+                </div>
+                <!-- 数 -->
+                <div class="pay-num-box">
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" /></div>
+                </div>
+                <!-- 按钮 -->
+                <button class="pay-btn" id="btn_pay">立即充值</button>
             </div>
         </div>
         <?php $this->endBody() ?>
