@@ -97,7 +97,10 @@ class CMyController extends Controller {
     protected function checkAccess() {
         //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $info         = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
+        if (!$access_token) {
+            return ['r' => 403, 'rd' => '请登录'];
+        }
+        $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
         if (!$info) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
