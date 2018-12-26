@@ -29,17 +29,17 @@ class TGameUser extends CGameActiveRecord {
         try {
             $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
         } catch (Exception $e) {
-            $command = $db->createCommand();
+            $command      = $db->createCommand();
+            $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($logTableName, array(
-                'id'     => 'int(11) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT "user ID"',
+                'id'     => 'pk',
                 'userid' => 'varchar(64)',
                 'uuid'   => 'varchar(64)',
                 'status' => "int(11) DEFAULT '1'",
                 'cost'   => 'decimal(20,8)',
                 'ctime'  => 'int(11)',
                 'extint' => 'int(11)'
-            ))->execute();
-            $command->addPrimaryKey($logTableName . "_key", $logTableName, array('id'))->execute();
+                    ), $tableOptions)->execute();
             $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
         }
         return $logTableName;
