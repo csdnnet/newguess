@@ -888,7 +888,7 @@ function showPaypop() {
         url: config.getPay,
         type: "get",
         dataType: "json",
-        data: {},
+        data: {crypto:100},
         success: function (ret) {
             var data = ret.data;
             switch (ret.r) {
