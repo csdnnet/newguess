@@ -907,6 +907,7 @@ function recharge(){
                         BlockCity && BlockCity.choosePay({
                             tradeNo: trade_no,
                             success: function () {
+                                getPep();
                                 console.log('支付成功');
                             },
                             fail: function (error) {
