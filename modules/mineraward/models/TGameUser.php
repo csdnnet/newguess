@@ -80,7 +80,7 @@ class TGameUser extends CGameActiveRecord {
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
         $command->bindParam(":uuid", $uuid);
-        $r       = $command->queryOne();
+        $r       = $command->execute();
         if ($r) {
             return true;
         }
