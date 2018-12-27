@@ -21,6 +21,7 @@ use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use yii\base\Exception;
+use app\models\CUtil;
 
 class JewelController extends Controller {
 

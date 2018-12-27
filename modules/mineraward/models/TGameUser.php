@@ -76,8 +76,11 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function updateGameUser($UID, $uuid) {
-        $sql = "insert into " . self::tableName() . "(userid,uuid)value(:userid,:uuid)ON DUPLICATE KEY UPDATE  uuid=:uuid";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->bindParam(":uuid", $uuid)->queryOne();
+        $sql     = "insert into " . self::tableName() . "(userid,uuid)value(:userid,:uuid)ON DUPLICATE KEY UPDATE  uuid=:uuid";
+        $command = self::getDb()->createCommand($sql);
+        $command->bindParam(":userid", $UID);
+        $command->bindParam(":uuid", $uuid);
+        $r       = $command->queryOne();
         if ($r) {
             return true;
         }
