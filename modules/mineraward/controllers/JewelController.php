@@ -964,8 +964,21 @@ class JewelController extends \app\components\CMyController {
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
             $result = GXCApi::getUserInfo($userid);
-            if ($result['code'] == "success") {
+            if ($result['code'] == "success" || $result['code'] == 100) {
                 return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['headimg']];
+            }
+            return ['r' => -1, 'rd' => $result['message']];
+        }
+        return $ret;
+    }
+
+    public function actionGetCode() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $userid = $this->get_user_id();
+            $result = GXCApi::getShareCode($userid);
+            if ($result['code'] == "success" || $result['code'] == 100) {
+                return ['r' => 0, 'rd' => $result['message'], 'code' => $result['data']];
             }
             return ['r' => -1, 'rd' => $result['message']];
         }
