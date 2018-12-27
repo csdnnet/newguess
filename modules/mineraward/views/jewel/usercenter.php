@@ -6,9 +6,8 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
-if ($agent          = "blockcity") {
-    $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
-}
+$bundler->js[]  = 'js/lib/vconsole.min.js';
+$bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
@@ -136,7 +135,8 @@ if ($agent          = "blockcity") {
                                 $('#nickname').text(nickname);
                                 $('#avator').attr("src", avator);
                                 break;
-                            default:break;
+                            default:
+                                break;
                         }
                     },
                     error: function (err) {
@@ -195,6 +195,10 @@ if ($agent          = "blockcity") {
                     });
                 }
             }
+        </script>       
+        <script>
+            // 初始化
+            var vConsole = new VConsole();
         </script>
     </body>
 </html>

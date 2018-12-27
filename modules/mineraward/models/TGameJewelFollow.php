@@ -42,7 +42,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'turnid'  => 'int(11)',
                     'userid'  => 'int(11)',
                     'type'    => "int(11) DEFAULT '1'",
-                    'cost'    => 'decimal(20,2)',
+                    'cost'    => 'decimal(20,8)',
                     'des'     => 'text CHARACTER SET utf8',
                     'ctime'   => 'int(11)',
                     'orderid' => 'varchar(64)',

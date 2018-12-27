@@ -301,7 +301,7 @@ class JewelController extends Controller {
                                 $this->afterSettlement($roundid, $turnid, $resultboxid);
 
                                 //机器人虚拟结算数据
-                                TGuessJewelDot::model()->dotSettlement($roundid, $turnid, $resultboxid, intval($lastguessJewel['cost'] * $lastguessJewel["mul{$resultboxid}"]));
+                                TGuessJewelDot::model()->dotSettlement($roundid, $turnid, $resultboxid, floatval($lastguessJewel['cost'] * $lastguessJewel["mul{$resultboxid}"]));
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 对押注、奖励进行统计\n";
 
@@ -323,8 +323,8 @@ class JewelController extends Controller {
                                 $dotboxsum = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
 
                                 if ($boxsum && count($boxsum)) {
-                                    list($box1, $box2, $box3, $box4) = $boxsum ? array(intval($boxsum['box1num']), intval($boxsum['box2num']), intval($boxsum['box3num']), intval($boxsum['box4num'])) : array(0, 0, 0, 0);
-                                    list($dotbox1, $dotbox2, $dotbox3, $dotbox4, $dotincome, $dotcount) = $dotboxsum ? array(intval($dotboxsum['box1num']), intval($dotboxsum['box2num']), intval($dotboxsum['box3num']), intval($dotboxsum['box4num']), 0, intval($dotboxsum['usercount'])) : array(0, 0, 0, 0, 0, 0);
+                                    list($box1, $box2, $box3, $box4) = $boxsum ? array(floatval($boxsum['box1num']), floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])) : array(0, 0, 0, 0);
+                                    list($dotbox1, $dotbox2, $dotbox3, $dotbox4, $dotincome, $dotcount) = $dotboxsum ? array(floatval($dotboxsum['box1num']), floatval($dotboxsum['box2num']), floatval($dotboxsum['box3num']), floatval($dotboxsum['box4num']), 0, floatval($dotboxsum['usercount'])) : array(0, 0, 0, 0, 0, 0);
                                     list($sumbox1, $sumbox2, $sumbox3, $sumbox4) = array($box1 + $dotbox1, $box2 + $dotbox2, $box3 + $dotbox3, $box4 + $dotbox4);
                                     //保存本局结果
                                     $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid},box1={$sumbox1},box2={$sumbox2},box3={$sumbox3},box4={$sumbox4} WHERE roundid={$roundid} AND turnid={$turnid}";
@@ -353,8 +353,8 @@ class JewelController extends Controller {
                                     $dotmax    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                     $maxid = ($dotmax && $max) ? max(floatval($dotmax['max']), floatval($max['max'])) :
-                                            ($max ? intval($max['max']) : ($dotmax ? intval($dotmax['max']) : 0));
-                                    $maxid = $dotmax && ($maxid > intval($dotmax['max'])) ? intval($max['max']) : $maxid;
+                                            ($max ? floatval($max['max']) : ($dotmax ? floatval($dotmax['max']) : 0));
+                                    $maxid = $dotmax && ($maxid > floatval($dotmax['max'])) ? floatval($max['max']) : $maxid;
                                     unset($max);
                                     unset($dotmax);
 
@@ -382,10 +382,10 @@ class JewelController extends Controller {
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
                                         $sysincome = ($income - $cost);
-                                        $outmax    = intval($guessjewelconfig['outmax']);
-                                        if ((intval($guessjewelconfig['income']) + $sysincome) < intval($guessjewelconfig['maxloss'])) {
+                                        $outmax    = floatval($guessjewelconfig['outmax']);
+                                        if ((floatval($guessjewelconfig['income']) + $sysincome) < floatval($guessjewelconfig['maxloss'])) {
                                             $outmax = 1;
-                                        } elseif (intval($guessjewelconfig['outmax']) && (intval($guessjewelconfig['income']) + $sysincome) > intval($guessjewelconfig['maxloss'])) {
+                                        } elseif (floatval($guessjewelconfig['outmax']) && (floatval($guessjewelconfig['income']) + $sysincome) > floatval($guessjewelconfig['maxloss'])) {
                                             $outmax = 0;
                                         }
                                         $sql = "update " . TGameConfig::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE trim(name)='{$gamename}'";
@@ -551,12 +551,12 @@ class JewelController extends Controller {
         $cost3     = ($sum["box3num"] * $lastguessJewel["mul3"]); //
         $cost4     = ($sum["box4num"] * $lastguessJewel["mul4"]); //
         $syscost   = ($sum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"]); //获得奖励
-        $sysincome = intval($guessjewelconfig['income']);
-        $maxlost   = intval($guessjewelconfig['maxloss']);
+        $sysincome = floatval($guessjewelconfig['income']);
+        $maxlost   = floatval($guessjewelconfig['maxloss']);
         if ($sysincome <= $maxlost) {
             TGameConfig::sendWarning("警告：系统收入为{$sysincome},最大允许亏损额为{$maxlost}", "Game Guess Jewel Warning!");
         }
-        if (!!intval($guessjewelconfig['outmax']) || ($sysincome + $usercost - $syscost) < $maxlost) {
+        if (!!floatval($guessjewelconfig['outmax']) || ($sysincome + $usercost - $syscost) < $maxlost) {
             $costarray   = array('1' => $cost1, '2' => $cost2, '3' => $cost3, '4' => $cost4);
             unset($costarray[$resultboxid]);
             $resultboxid = array_rand($costarray);
@@ -640,10 +640,10 @@ class JewelController extends Controller {
         $guessjewelconfig = $command->queryOne();
 //原设计：如果当前盈利大于maxloss+3*daystepincome，则将maxloss调整到当前盈利-5000000；意思就是系统盈利1500RMB以上时，将系统允许下限提升到当前盈利-500RMB的位置；保证系统吃足利润，又有一定亏损空间；
 //现设计：直接重置
-        $resetincome      = isset($guessjewelconfig['resetincome']) ? intval($guessjewelconfig['resetincome']) : 5000000;
-        $hisincome        = intval($guessjewelconfig['income'] ? ($guessjewelconfig['hisincome'] + $guessjewelconfig['income'] - $resetincome) : $guessjewelconfig['hisincome']);
+        $resetincome      = isset($guessjewelconfig['resetincome']) ? floatvalv($guessjewelconfig['resetincome']) : 5000000;
+        $hisincome        = floatval($guessjewelconfig['income'] ? ($guessjewelconfig['hisincome'] + $guessjewelconfig['income'] - $resetincome) : $guessjewelconfig['hisincome']);
 
-        if ($guessjewelconfig && intval($guessjewelconfig['income']) > $resetincome) {
+        if ($guessjewelconfig && floatval($guessjewelconfig['income']) > $resetincome) {
             $transaction = TGameConfig::getDb()->beginTransaction();
             try {
                 $sql = "update " . TGameConfig::tableName() . " set income={$resetincome},hisincome={$hisincome} WHERE trim(name)='{$gamename}'";
