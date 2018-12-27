@@ -22,10 +22,12 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
         <title>个人中心</title>
+        <?php $this->head() ?>
         <style>
             /*个人中心*/
             html,body{ height:100%;}
             .quiz{ width:750px; height:100%; overflow-y:auto; display: block; background-size:100%;}
+            .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
             .quiz-center{ background-color: #e4eaeb; }
             .quiz-center-avatar{ width: 628px; height: 334px; margin-left: 61px; margin-top: 50px;background-color: #fff;border-radius: 10px;box-shadow: 4px 6px 10px #b0b5b6; }
             .quiz-avatar-box{width: 100%;height: 100%;}
@@ -39,7 +41,6 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             .quiz-per-ul li:nth-child(4){ border-bottom: none; }
             .quiz-arrow {display: inline-block;float: right;background-image: url(/img/kcv3/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
         </style>
-        <?php $this->head() ?>
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
@@ -105,10 +106,26 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <button class="pay-btn" id="btn_withdraw">立即提现</button>
             </div>
         </div>
+
+        <!--文字-->
+        <div id="quiz-pop" class="quiz-pop" style="display:none;">
+            <div class="g-popwp">
+                <div class="g-pop-main">
+                    <div class="g-pop-txt">
+                        <p class="text_cent ctr"></p>
+                    </div>
+                    <div class="g-popbtn g-margin-30">
+                        <a class="err-hide btn btn-1">确定</a>
+                    </div>
+                    <a class="g-close err-hide"></a>
+                </div>
+            </div>
+        </div>
         <?php $this->endBody() ?>
         <script>
             /*配置信息*/
             var gamename = 'mineraward';
+            var popid = $('#quiz-pop');
             var config = {
                 getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
                 getUserInfo: "/" + gamename + "/jewel/get-userinfo", //提现
@@ -158,6 +175,17 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 $('#pop_withdraw').hide();
             });
 
+            /*错误提示框隐藏并且重新刷新数据*/
+            $('a.err-hide').on('click', function () {
+                popid.hide();
+            });
+
+            /*错误提示框*/
+            var popTip = function (msg) {
+                popid.find('p.text_cent').html(msg);
+                popid.show();
+            };
+
             function withdraw() {
                 var value = $('#input_withdrawnumber').val()
                 if (value > 0) {
@@ -173,26 +201,15 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                             var data = ret.data;
                             switch (ret.r) {
                                 case 0:
-                                    var trade_no = data.trade_no;
-                                    BlockCity && BlockCity.choosePay({
-                                        tradeNo: trade_no,
-                                        success: function () {
-                                            console.log('提现成功');
-                                        },
-                                        fail: function (error) {
-                                            console.log('提现失败：' + JSON.stringify(error));
-                                        },
-                                        cancel: function () {
-                                            console.log('取消提现');
-                                        }
-                                    })
+                                    popTip('提现' + value +'GXC成功');
+                                    $('#pop_withdraw').hide();
                                     break;
                                 default:
-                                    alert(ret.rd)
+                                    popTip(ret.rd)
                             }
                         },
                         error: function (err) {
-                            console.log(err);
+                            popTip(err);
                         }
                     });
                 }
