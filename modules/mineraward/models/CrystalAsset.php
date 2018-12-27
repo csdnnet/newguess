@@ -239,7 +239,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     $params["userId"]    = TGameUser::getUIDByUserId($userid);
                     $params["timestamp"] = time();
                     $result              = $aop->execute([], $params);
-                    if ($result && $result['code'] == "success") {
+                    if ($result && $result['code'] == "100") {
                         $datalist = $result['data'];
                         foreach ($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
@@ -308,7 +308,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $result              = $aop->execute([], $params);
                 if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
-                } elseif ($result && $result['code'] == "success") {
+                } elseif ($result && $result['code'] == 100) {
                     $this->saveAccount($userid, ($amount > 0 ? 0 : 1), abs($amount), $type, $ext . " \torder id:" . $orderId);
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
