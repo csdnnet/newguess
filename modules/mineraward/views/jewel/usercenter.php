@@ -124,6 +124,7 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <script>
             /*配置信息*/
             var gamename = 'mineraward';
+            var popid = $('#quiz-pop');
             var config = {
                 getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
                 getUserInfo: "/" + gamename + "/jewel/get-userinfo", //提现
