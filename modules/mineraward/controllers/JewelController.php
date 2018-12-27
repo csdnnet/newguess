@@ -364,7 +364,7 @@ class JewelController extends \app\components\CMyController {
                     $status = intval($comresult['status']);
 
                     $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
-                    if ($guessjewelconfig == false) {
+                    if (!$guessjewelconfig) {
                         $gamename         = self::GAME_NAME;
                         $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                         $command          = TGameConfig::getDb()->createCommand($sql);
