@@ -885,7 +885,7 @@ class JewelController extends \app\components\CMyController {
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = intval($this->getRequestParam('get', 'crypto', 0));
+            $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");

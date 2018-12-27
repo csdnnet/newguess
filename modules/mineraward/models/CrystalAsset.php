@@ -236,7 +236,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     $aop->gatewayUrl     = "{$item}/blockcity/assetList";
                     //组装系统参数
                     $params["appId"]     = $this->appid;
-                    $params["userId"]    = $userid;
+                    $params["userId"]    = TGameUser::getUIDByUserId($userid);
                     $params["timestamp"] = time();
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "success") {
@@ -299,7 +299,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["appId"]     = $this->appid;
-                $params["userId"]    = $userid;
+                $params["userId"]    = TGameUser::getUIDByUserId($userid);
                 $params["type"]      = $type;
                 $params["assetCode"] = $assetCode;
                 $params["amount"]    = $amount;
