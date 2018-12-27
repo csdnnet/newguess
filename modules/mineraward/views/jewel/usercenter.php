@@ -105,6 +105,21 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <button class="pay-btn" id="btn_withdraw">立即提现</button>
             </div>
         </div>
+
+        <!--文字-->
+        <div id="quiz-pop" class="quiz-pop" style="display:none;">
+            <div class="g-popwp">
+                <div class="g-pop-main">
+                    <div class="g-pop-txt">
+                        <p class="text_cent ctr"></p>
+                    </div>
+                    <div class="g-popbtn g-margin-30">
+                        <a class="err-hide btn btn-1">确定</a>
+                    </div>
+                    <a class="g-close err-hide"></a>
+                </div>
+            </div>
+        </div>
         <?php $this->endBody() ?>
         <script>
             /*配置信息*/
@@ -158,6 +173,17 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 $('#pop_withdraw').hide();
             });
 
+            /*错误提示框隐藏并且重新刷新数据*/
+            $('a.err-hide').on('click', function () {
+                popid.hide();
+            });
+
+            /*错误提示框*/
+            var popTip = function (msg) {
+                popid.find('p.text_cent').html(msg);
+                popid.show();
+            };
+
             function withdraw() {
                 var value = $('#input_withdrawnumber').val()
                 if (value > 0) {
@@ -173,26 +199,15 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                             var data = ret.data;
                             switch (ret.r) {
                                 case 0:
-                                    var trade_no = data.trade_no;
-                                    BlockCity && BlockCity.choosePay({
-                                        tradeNo: trade_no,
-                                        success: function () {
-                                            console.log('提现成功');
-                                        },
-                                        fail: function (error) {
-                                            console.log('提现失败：' + JSON.stringify(error));
-                                        },
-                                        cancel: function () {
-                                            console.log('取消提现');
-                                        }
-                                    })
+                                    popTip('提现' + value +'GXC成功');
+                                    $('#pop_withdraw').hide();
                                     break;
                                 default:
-                                    alert(ret.rd)
+                                    popTip(ret.rd)
                             }
                         },
                         error: function (err) {
-                            console.log(err);
+                            popTip(err);
                         }
                     });
                 }
