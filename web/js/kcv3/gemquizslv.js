@@ -3,7 +3,8 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
         supmul = 40,
         turncost = 10,
         mycrypto = 0,
-        turnMax = 102400,
+        turnDefault = 10,
+        turnMax = 1024000,
         turnMin = 1,
         roc = $('#roc'),
         alc = $('#alc'),
@@ -96,6 +97,7 @@ var config = {
         "height": winH / zoom
     });
     $('#quiz-GG').show();
+    $('#turn_cost').text(turnDefault);
 })();
 
 /*页面渲染*/
@@ -839,12 +841,9 @@ function renderTurnCost() {
 }
 
 function setTurnDouble() {
-    if (turncost < turnMax && turncost > turnMin) {
-        if (mycrypto < 2 * turncost) {
-            turncost = mycrypto;
-        } else {
-            turncost *= 2;
-        }
+    var double = 2 * turncost;
+    if (double < turnMax && turncost > turnMin) {
+        turncost *= 2;
         renderTurnCost();
     }
 }
@@ -857,16 +856,15 @@ function setTurnMax() {
 }
 
 function setTurnHalve() {
-    if (turncost > turnMin) {
-        if (mycrypto >= 1 && turncost / 2 >= mycrypto) {
-            turncost /= 2;
-        }
+    var half = turncost / 2;
+    if (half > turnMin) {
+        turncost /= 2;
         renderTurnCost();
     }
 }
 
 function setTurnReset() {
-    turncost = turnMin;
+    turncost = turnDefault;
     renderTurnCost();
 }
 
