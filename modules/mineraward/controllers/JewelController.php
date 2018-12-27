@@ -210,7 +210,7 @@ class JewelController extends \app\components\CMyController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid, $this->getDevType());
+                        $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floatval($asset['crypto']);
                         } else {
@@ -968,6 +968,22 @@ class JewelController extends \app\components\CMyController {
                 return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['headimg']];
             }
             return ['r' => -1, 'rd' => $result['message']];
+        }
+        return $ret;
+    }
+
+    public function actionHistory() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $userid     = $this->get_user_id();
+            $filecache  = Yii::$app->filecache;
+            $lastrecord = $filecache->get(self::GAME_NAME . 'history_' . $userid);
+            if (!$lastrecord) {
+                $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,expire,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 50";
+                $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                $filecache->set(self::GAME_NAME . 'history_' . $userid, $lastrecord, 30);
+            }
+            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
         return $ret;
     }
