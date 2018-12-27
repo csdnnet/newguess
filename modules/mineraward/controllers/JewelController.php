@@ -61,12 +61,6 @@ class JewelController extends \app\components\CMyController {
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
-    //个人中心
-    public function actionUserInfo() {
-
-        return $this->render('usercenter', ['agent' => $agent]);
-    }
-
     private $devtype = 0;
 
     private function getDevType() {
@@ -236,12 +230,12 @@ class JewelController extends \app\components\CMyController {
                     $ret['status'] = intval($guessJewel['status']);
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
             }
         }
         if ((microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewelinfo');
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', 'jewel');
         }
         return $ret;
     }
@@ -670,7 +664,7 @@ class JewelController extends \app\components\CMyController {
                 }
                 $ret['id'] = date('Ymd');
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -772,7 +766,7 @@ class JewelController extends \app\components\CMyController {
                     'left'   => $lefttime
                 );
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -782,7 +776,7 @@ class JewelController extends \app\components\CMyController {
     public function actionAward() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
+        if ($ret['r'] == 0) {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
@@ -873,7 +867,7 @@ class JewelController extends \app\components\CMyController {
                     $ret['id'] = date('Ymd');
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewelinfo');
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -882,9 +876,8 @@ class JewelController extends \app\components\CMyController {
 
     public function actionPay() {
         $start = microtime(true);
-        $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0 || $ret['r'] == -100)) {
+        if (($ret['r'] == 0)) {
             $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
@@ -895,7 +888,6 @@ class JewelController extends \app\components\CMyController {
 
     public function actionWithdraw() {
         $start = microtime(true);
-        $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
             $crypto = intval($this->getRequestParam('get', 'crypto', 0));
@@ -907,19 +899,20 @@ class JewelController extends \app\components\CMyController {
     }
 
     public function actionGetUserinfo() {
-        $userid = $this->get_user_id();
-        $r      = GXCApi::getUserInfo($userid);
-        /**
-         * {"code":"success","data":{"id":1076345271136325634,"nickname":"大帅小花","headimg":null},"message":"success"}
-         */
-        if ($r) {
-            $result = json_decode($r, true);
-            if ($result['code'] == "success") {
-                return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['nickname']];
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $userid = $this->get_user_id();
+            $r      = GXCApi::getUserInfo($userid);
+            if ($r) {
+                $result = json_decode($r, true);
+                if ($result['code'] == 100) {
+                    return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['nickname']];
+                }
+                return ['r' => -1, 'rd' => $result['message']];
             }
-            return ['r' => -1, 'rd' => $result['message']];
+            return ['r' => -1, 'rd' => 'failed'];
         }
-        return ['r' => -1, 'rd' => 'failed'];
+        return $ret;
     }
 
 }

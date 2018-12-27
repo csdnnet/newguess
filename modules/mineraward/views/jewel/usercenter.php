@@ -46,8 +46,8 @@ if ($agent          = "blockcity") {
         <div class="quiz quiz-center" id='per-center' style="display: none">
             <div class="quiz-center-avatar">
                 <div class="quiz-avatar-box">
-                    <img class="quiz-avatar" src="/img/kcv3/usercenter/per_avatar.png" />
-                    <p class="quiz-name">用户名</p>
+                    <img class="quiz-avatar" id="avator" src="/img/kcv3/usercenter/per_avatar.png" />
+                    <p class="quiz-name" id="nickname">用户名</p>
                 </div>
             </div>
 
@@ -111,6 +111,7 @@ if ($agent          = "blockcity") {
             var gamename = 'mineraward';
             var config = {
                 getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
+                getUserInfo: "/" + gamename + "/jewel/get-userinfo", //提现
             };
             (function () {
                 var zoom = $(window).width() / 750,
@@ -122,22 +123,42 @@ if ($agent          = "blockcity") {
                     "height": winH / zoom
                 });
                 $('#per-center').show();
+                $.ajax({
+                    url: config.getUserInfo,
+                    type: "get",
+                    dataType: "json",
+                    data: {},
+                    success: function (ret) {
+                        var data = ret.data;
+                        switch (ret.r) {
+                            case 0:
+                                var nickname = data.nickname, avator = data.nickname;
+                                $('#nickname').text(nickname);
+                                $('#avator').attr("src", avator);
+                                break;
+                            default:break;
+                        }
+                    },
+                    error: function (err) {
+                        console.log(err);
+                    }
+                });
             })();
-            $('#btn_openwithdrawpop').on('click', function(){
+            $('#btn_openwithdrawpop').on('click', function () {
                 $('#pop_withdraw').show();
             });
 
-            $('#btn_withdraw').on('click', function(){
+            $('#btn_withdraw').on('click', function () {
                 withdraw();
             });
 
-            $('#btn_closewithdrawpop').on('click', function(){
+            $('#btn_closewithdrawpop').on('click', function () {
                 $('#pop_withdraw').hide();
             });
 
-            function withdraw(){
+            function withdraw() {
                 var value = $('#input_withdrawnumber').val()
-                if(value > 0){
+                if (value > 0) {
                     //提现
                     $.ajax({
                         url: config.getWithdraw,
