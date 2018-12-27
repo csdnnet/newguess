@@ -82,7 +82,7 @@ class TGameJewelFollow extends CGameActiveRecord {
     );
 
     public static function saveFollow($roundid, $turnid, $userid, $number, $type = 0, $orderid = -1) {
-        $cost = intval($number);
+        $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
         }
@@ -97,9 +97,15 @@ class TGameJewelFollow extends CGameActiveRecord {
             $tablename  = self::tableName();
             $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid, userid, cost,des,ctime,orderid)VALUE ({$roundid},{$turnid},{$uid},{$cost},'{$description}',{$time},'{$orderid}')";
-
-            $cmd = $connection->createCommand($sql);
+            $sql        = "insert into {$tablename}(roundid, turnid, userid, cost,des,ctime,orderid)VALUE (:roundid, :turnid, :userid, :cost,:des,:ctime,:orderid)";
+            $cmd        = $connection->createCommand($sql);
+            $cmd->bindParam(":roundid", $roundid);
+            $cmd->bindParam(":turnid", $turnid);
+            $cmd->bindParam(":uid", $uid);
+            $cmd->bindParam(":cost", $cost);
+            $cmd->bindParam(":description", $description);
+            $cmd->bindParam(":time", $time);
+            $cmd->bindParam(":orderid", $orderid);
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {
