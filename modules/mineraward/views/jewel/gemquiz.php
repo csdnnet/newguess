@@ -45,7 +45,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <a href='/index.php/mineraward/jewel/usercenter'>
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
-                <p> 奖池金额已达 <span class="header-pool-num">-</span> GXS</p>
+                <p> 奖池金额已达 <span class="header-pool-num">-</span> GXC</p>
                 <img class="header-share" src="/img/kcv3/gemquiz/share.png" id="btn_share">
             </div>
             <!-- <a class="prize"> -->
@@ -155,19 +155,19 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
-                    <div class="btn-num-wrap"><span id="turn_cost">10</span> GXS</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">10</span> GXC</div>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                 </div>
                 <div class="btn-box btn-box-bot">
-                    <button class="btn-reset" id="turn_reset"> 重置 </button>
                     <button class="btn-pay" id="btn_turn"> 投入 </button>
+                    <button class="btn-reset" id="turn_reset"> 重置 </button>
                 </div>
                 <!-- <button></button> -->
             </div>
 
             <div class="account-box">
-                <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
+                <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXC</span></p>
                 <button class="account-pay" id="btn_openpay">充值</button>
                 <p class="account-rule-box" id="btn_rule">
                     <i class="rule-icon"></i>规则
@@ -237,7 +237,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p>您确定花费猜矿石种类？<br/></p>
+                        <p>您确定花费GXC猜矿石种类？<br/></p>
 
                         <p class="g-lblbox" id='g-lbl'>
                             <input id="tip" type="checkbox"/>
@@ -282,7 +282,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ctr">余额不足</p>
+                        <p class="ctr">GXC余额不足</p>
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" id='nCharge'>取消</a>
@@ -325,9 +325,9 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <h1>本局结果<span class="close-btn">×</span></h1>
 
                         <div class="imgbox-3"><i class="miyinpic"></i></div>
-                        <h2>我的收益：<em></em>GXS</h2>
+                        <h2>我的收益：<em></em>GXC</h2>
 
-                        <p>(GXS已经自动入账)</p>
+                        <p>(GXC已经自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 

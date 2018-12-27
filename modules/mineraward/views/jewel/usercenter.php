@@ -5,6 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
+$bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
@@ -112,6 +113,7 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
                 getUserInfo: "/" + gamename + "/jewel/get-userinfo", //提现
             };
+            var vConsole = new VConsole();
             (function () {
                 var zoom = $(window).width() / 750,
                         winH = $(window).height();

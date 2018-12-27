@@ -127,8 +127,8 @@ html,body{ height:100%;}
 .btn-double{ width: 153px; }
 .btn-max{ width: 140px; height: 100%; }
 .btn-box-bot button{ width: 333px; height: 100%; border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
-.btn-reset{ float: left; background-color: #8b9091; }
-.btn-pay{ float: right;  background-color: #3c4243; }
+.btn-reset{ float: right; background-color: #8b9091; }
+.btn-pay{ float: left;  background-color: #3c4243; }
 /*账户 规则*/
 .account-box{ padding: 0 10px; width: calc(100% - 20px); height: 65px; }
 .account-num{ float: left; display: block; width: 46%; }
