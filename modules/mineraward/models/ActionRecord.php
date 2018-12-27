@@ -126,10 +126,6 @@ class ActionRecord {
             $action = self::$ACCOUNTDESID[$actionid];
             $userid = intval($uid);
 //记录用户详细行为
-            if ($actionid > 1000) {
-                $userDetailAction = new CUserDetailAction();
-                $userDetailAction->save($userid, $actionid, time());
-            }
 
             $time      = $ctime ? $ctime : time();
             $time_id   = date('Ymd');
