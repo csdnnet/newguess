@@ -406,40 +406,39 @@ var getPep = function () {
     });
 };
 /*获得矿石总数统计*/
-var getGemCount = function () {
-    if (sta === 0) {
-        $.ajax({
-            url: config.getData,
-            type: "get",
-            dataType: "json",
-            data: {},
-            success: function (ret) {
-                var data = ret.data;
-                switch (ret.r) {
-                    case 0:
-                        sumGem = data.turn;
-                        render.poolAmount({ pool: data.pool || 0 });
-                        render.gemAllConut({
-                            red: sumGem[1] || 0,
-                            green: sumGem[2] || 0,
-                            blue: sumGem[3] || 0,
-                            purple: sumGem[4] || 0
-                        });
-                        break;
-                    default:
-                        if (agent === 'blockcity') {
-                            window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
-                        }
-                        break;
-                }
-            },
-            error: function (err) {
-                console.log(err);
-            }
-        });
-    }
-    setTimeout(getGemCount, 5000);
-};
+// var getGemCount = function () {
+//     if (sta === 0) {
+//         $.ajax({
+//             url: config.getData,
+//             type: "get",
+//             dataType: "json",
+//             data: {},
+//             success: function (ret) {
+//                 var data = ret.data;
+//                 switch (ret.r) {
+//                     case 0:
+//                         sumGem = data.turn;
+//                         render.gemAllConut({
+//                             red: sumGem[1] || 0,
+//                             green: sumGem[2] || 0,
+//                             blue: sumGem[3] || 0,
+//                             purple: sumGem[4] || 0
+//                         });
+//                         break;
+//                     default:
+//                         if (agent === 'blockcity') {
+//                             window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+//                         }
+//                         break;
+//                 }
+//             },
+//             error: function (err) {
+//                 console.log(err);
+//             }
+//         });
+//     }
+//     setTimeout(getGemCount, 5000);
+// };
 
 /*动画效果*/
 var Ani = {
@@ -741,11 +740,15 @@ var dataRender = function () {
                         blue: _myturn[3] || 0,
                         purple: _myturn[4] || 0
                     });
+                    render.poolAmount({ pool: data.pool || 0 });
                     break;
                 case - 501:
-                case 131: // useid失效
+                case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
+                    if (agent === 'blockcity') {
+                        window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                    }
                     break;
                 default:
                     popTip(ret.rd);
@@ -940,7 +943,7 @@ $('#btn_pay').on('click', recharge);
 //下注
 gemBtn.on('click', judCash);
 (function () {
-    getGemCount();
+    // getGemCount();
     /*a标签 active样式*/
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () { }, false);
