@@ -157,7 +157,7 @@ if ($agent          == "blockcity") {
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
-                    <div class="btn-num-wrap"><span id="turn_cost">100</span> GXS</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">10</span> GXS</div>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                 </div>

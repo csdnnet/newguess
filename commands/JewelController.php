@@ -598,7 +598,7 @@ class JewelController extends Controller {
         $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
         if ($ret) {
             if (isset($ret['headBlockNum'])) {
-                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId']];
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $ret['timestamp']];
             }
         }
         return false;
