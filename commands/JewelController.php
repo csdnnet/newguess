@@ -279,7 +279,7 @@ class JewelController extends Controller {
                                 $systemincome += $willincome;
 
                                 $mul = $lastguessJewel["mul{$resultboxid}"];
-                                if ($targetcose > ( $systemincome * 0.8)) {
+                                if ($targetcose > 0 &&  $targetcose > ( $systemincome * 0.8)) {
                                     $mul = ($systemincome * 0.8) / $allcost['sumbox'];
                                 }
                                 $mul = round($mul, 4);
@@ -489,7 +489,7 @@ class JewelController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
                             } catch (Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 99, $ex->getMessage(), microtime(true) - $start, 'error', 'gamejewel');
-                                return ['r' => 99, 'rd' => '系统繁忙:'.$ex->getMessage()];
+                                return ['r' => 99, 'rd' => '系统繁忙:' . $ex->getMessage()];
                             }
 
                             if ($roundid % 12 == 0 && $turnid == TGuessJewelRound::MAXROUNDID) {
