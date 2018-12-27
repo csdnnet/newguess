@@ -26,7 +26,36 @@ class TGameConfig extends ActiveRecord {
      * @return string the associated database table name
      */
     public static function tableName() {
-        return 't_game_config';
+        return self::getTableName();
+    }
+
+    /**
+     */
+    public static function getTableName() {
+        $tableName = 't_game_config';
+        $db        = self::getDb();
+        try {
+            $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
+        } catch (Exception $e) {
+            $command = $db->createCommand();
+            $command->createTable($tableName, array(
+                'name'      => 'varchar(255) NOT NULL',
+                'config'    => 'varchar(255) NOT NULL',
+                'status'    => "int(2) DEFAULT '1'",
+                'dotstart'  => 'int(11) DEFAULT 0',
+                'minusers'  => 'int(11) DEFAULT 0',
+                'dotstatus' => "int(2) DEFAULT '0'",
+                'income'    => 'decimal(20,8) default 0',
+                'outmax'    => 'decimal(20,8) default 0',
+                'dot'       => 'int(11) default 0'
+            ))->execute();
+            $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
+            $name    = "guessjewel";
+            $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":60,"settleexpire":10,"nextturn":10}';
+            $db->createCommand("insert into {$tableName}(name,config)value(:name,:config))")
+                    ->bindParam(":name", $name)->bindParam(":config", $config)->execute();
+        }
+        return $tableName;
     }
 
     public static $_db;

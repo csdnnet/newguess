@@ -402,9 +402,9 @@ class JewelController extends Controller {
 
                                     try {
                                         $transaction = TGameConfig::getDb()->beginTransaction();
-                                        
-                                         echo date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
-                                         
+
+                                        echo date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
+
                                         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
@@ -489,7 +489,7 @@ class JewelController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
                             } catch (Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 99, $ex->getMessage(), microtime(true) - $start, 'error', 'gamejewel');
-                                return ['r' => 99, 'rd' => '系统繁忙'];
+                                return ['r' => 99, 'rd' => '系统繁忙:'.$ex->getMessage()];
                             }
 
                             if ($roundid % 12 == 0 && $turnid == TGuessJewelRound::MAXROUNDID) {
@@ -524,7 +524,7 @@ class JewelController extends Controller {
                     unset($lastguessJewel);
                 } catch (Exception $ex) {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', 'gamejewel');
-                    echo json_encode(['r' => 98, 'rd' => '游戏异常退出']);
+                    echo json_encode(['r' => 98, 'rd' => '游戏异常退出' . json_encode($ex->getMessage())]);
                     break;
                 }
             } else {
