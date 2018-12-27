@@ -402,7 +402,9 @@ class JewelController extends Controller {
 
                                     try {
                                         $transaction = TGameConfig::getDb()->beginTransaction();
-
+                                        
+                                         echo date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
+                                         
                                         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
