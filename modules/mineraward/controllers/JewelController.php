@@ -437,14 +437,39 @@ class JewelController extends \app\components\CMyController {
                                 $resultarray = $command->queryOne();
                                 if ($resultarray && count($resultarray)) {
                                     $resultlist = strval($resultarray['resultlist']);
+                                    $l          = strlen($resultlist);
+                                    if ($l < 30) {
+                                        $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=" . ($rid - 1);
+                                        $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+                                        $resultarray = $command->queryOne();
+                                        if ($resultarray && count($resultarray)) {
+                                            $resultlist = strval($resultarray['resultlist']) . $resultlist;
+                                            $resultlist = substr($resultlist, -30);
+                                        }
+                                    }
                                 } else {
-                                    $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$rid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
+                                    $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$rid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid desc limit 50";
                                     $command     = TGuessJewelRound::getDb()->createCommand($sql);
                                     $resultarray = $command->queryAll();
                                     if ($resultarray && count($resultarray)) {
                                         foreach ($resultarray as $i => $item) {
-                                            $resultlist .= $item['resultboxid'];
+                                            $resultlist = $item['resultboxid'] . $resultlist;
                                         }
+                                    }
+                                    $l = strlen($resultlist);
+                                    if ($l < 30) {
+                                        $limit       = 30 - $l;
+                                        $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid=" . ($rid - 1) . " AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid desc limit " . $limit;
+                                        $command     = TGuessJewelRound::getDb()->createCommand($sql);
+                                        $resultarray = $command->queryAll();
+                                        $resultlist2 = '';
+                                        if ($resultarray && count($resultarray)) {
+                                            foreach ($resultarray as $i => $item) {
+                                                $resultlist2 = $item['resultboxid'] . $resultlist2;
+                                            }
+                                        }
+                                        $resultlist = $resultlist2 . $resultlist;
+                                        $resultlist = substr($resultlist, -30);
                                     }
                                 }
                                 $filecache->set(self::GAME_NAME . 'round', $resultlist, 30);

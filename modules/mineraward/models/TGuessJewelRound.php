@@ -66,6 +66,7 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'locked_block'     => "varchar(256) DEFAULT '' COMMENT 'before settlement locked block info json'",
                     'settlement_block' => "varchar(256) DEFAULT '' COMMENT 'settlement locked block info json'",
                     'resultboxid'      => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
+                    'cost'             => "decimal(20,8) DEFAULT 0",
                     'dot1'             => "decimal(20,8) DEFAULT 0",
                     'dot2'             => "decimal(20,8) DEFAULT 0",
                     'dot3'             => "decimal(20,8) DEFAULT 0",
