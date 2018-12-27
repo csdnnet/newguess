@@ -72,6 +72,7 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'dot3'             => "decimal(20,8) DEFAULT 0",
                     'dot4'             => "decimal(20,8) DEFAULT 0",
                     'dotincome'        => "decimal(20,8) DEFAULT 0 COMMENT 'dot收入'",
+                    'resultmul'        => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
                         ), $tableOptions)->execute();
                 $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
                 $db->createCommand()->createIndex("index_resultboxid", $tableName, array('resultboxid', 'start'))->execute();

@@ -548,7 +548,7 @@ class JewelController extends \app\components\CMyController {
         if ($status == TGuessJewelRound::STATUS_GUESSING || $status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING || !$lastround) {
             $t       = $turnid == 1 ? TGuessJewelRound::MAXROUNDID : ($turnid - 1);
             $r       = ($t === TGuessJewelRound::MAXROUNDID) ? ($roundid - 1) : $roundid;
-            $sql     = "select cost,resultboxid,mul1,mul2,mul3,mul4  from " . TGuessJewelRound::getTableName() . " where roundid={$r} AND turnid={$t}";
+            $sql     = "select cost,resultboxid,resultmul  from " . TGuessJewelRound::getTableName() . " where roundid={$r} AND turnid={$t}";
             $command = TGuessJewelRoundTotal::getDb()->createCommand($sql);
             $last    = $command->queryOne();
         } else {
@@ -577,7 +577,7 @@ class JewelController extends \app\components\CMyController {
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                         }
-                        $top['god'] = floatval($item["box"]) * intval($last["mul{$last['resultboxid']}"]);
+                        $top['god'] = floatval($item["box"]) * intval($last["resultmul"]);
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }
@@ -616,7 +616,7 @@ class JewelController extends \app\components\CMyController {
                             $top['minerid'][] = $nickname;
                         }
                         $count      = $item["box{$last['resultboxid']}"];
-                        $top['god'] = floatval($count) * intval($last["mul{$last['resultboxid']}"]);
+                        $top['god'] = floatval($count) * intval($last["resultmul"]);
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }

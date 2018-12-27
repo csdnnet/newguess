@@ -279,10 +279,13 @@ class JewelController extends Controller {
                                 $systemincome += $willincome;
 
                                 $mul = $lastguessJewel["mul{$resultboxid}"];
-                                if ($targetcose > 0 &&  $targetcose > ( $systemincome * 0.8)) {
+                                if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {
                                     $mul = ($systemincome * 0.8) / $allcost['sumbox'];
                                 }
                                 $mul = round($mul, 4);
+
+                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
