@@ -150,9 +150,9 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         var data = ret.data;
                         switch (ret.r) {
                             case 0:
-                                var nickname = data.nickname, avator = data.nickname;
+                                var nickname = data.nickname, avator = data.headimg;
                                 $('#nickname').text(nickname);
-                                $('#avator').attr("src", avator);
+                                avator && $('#avator').attr("src", avator);
                                 break;
                             default:
                                 break;

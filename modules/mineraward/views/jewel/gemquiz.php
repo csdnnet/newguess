@@ -45,7 +45,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <a href='/index.php/mineraward/jewel/usercenter'>
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
-                <p> 奖池金额已达 <span class="header-pool-num">-</span> GXC</p>
+                <p> 奖池金额已达 <span class="header-pool-num">0</span> GXC</p>
                 <img class="header-share" src="/img/kcv3/gemquiz/share.png" id="btn_share">
             </div>
             <!-- <a class="prize"> -->
