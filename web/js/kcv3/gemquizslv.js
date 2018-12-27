@@ -698,7 +698,7 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
+                                    textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
                                     // Ani.info();
                                     //             getPep();
                                     //         });

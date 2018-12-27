@@ -6,6 +6,7 @@ use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
 use app\models\CUtil;
+
 /**
  * This is the model class for table "t_game_jewel_follow".
  *
@@ -38,14 +39,14 @@ class TGameJewelFollow extends CGameActiveRecord {
             } catch (Exception $e) {
                 $db->createCommand()->createTable($logTableName, array(
                     'id'      => 'pk',
-                    'roundid' => 'int(11)',
-                    'turnid'  => 'int(11)',
-                    'userid'  => 'int(11)',
+                    'roundid' => 'int(11) NOT NULL ',
+                    'turnid'  => 'int(11) NOT NULL',
+                    'userid'  => 'int(11) NOT NULL ',
                     'type'    => "int(11) DEFAULT '1'",
-                    'cost'    => 'decimal(20,8)',
-                    'des'     => 'text CHARACTER SET utf8',
-                    'ctime'   => 'int(11)',
-                    'orderid' => 'varchar(64)',
+                    'cost'    => 'decimal(20,8) default 0',
+                    'des'     => 'text CHARACTER SET utf8 default ""',
+                    'ctime'   => 'int(11) default 0',
+                    'orderid' => 'varchar(64) default "" ',
                 ))->execute();
             }
         }

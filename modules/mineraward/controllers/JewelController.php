@@ -16,6 +16,7 @@ use app\models\CUtil;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TUser;
 use app\modules\mineraward\models\GXCApi;
+use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends \app\components\CMyController {
 
@@ -44,9 +45,17 @@ class JewelController extends \app\components\CMyController {
     public function actionGemquiz() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
+        $shared       = $this->getRequestParam('get', 'shared', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
             return $this->redirect(GXCApi::getAuthUrl());
+        }
+        if ($shared) {
+            $user_id = $this->get_user_id();
+            if ($user_id != $shared) {
+                $sql = "update " . TGameUser::getTableName() . " set extint={$shared} where id={$user_id} and extint=0";
+                TGameUser::getDb()->createCommand($sql)->execute();
+            }
         }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
@@ -570,11 +579,11 @@ class JewelController extends \app\components\CMyController {
                                 $top['minerid'][] = $top['minerid'][0];
                             }
                             $info              = GXCApi::getUserInfo($item['userid']);
-                            $nickname          = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname          = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][0] = $nickname;
                         } else {
                             $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                         }
                         $top['god'] = floatval($item["box"]) * intval($last["resultmul"]);

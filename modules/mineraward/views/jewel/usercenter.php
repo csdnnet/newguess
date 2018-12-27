@@ -68,7 +68,7 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
-                    <li id="btn_openshare_content">
+                    <li id="btn_openshare">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_invite.png" />
                             <span>我的邀请</span>

@@ -39,6 +39,11 @@ class GXCApi {
         return false;
     }
 
+    /**
+     * 获取用户信息
+     * @param type $userid
+     * @return boolean
+     */
     public function getUserInfo($userid) {
         $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
         $curl = new \linslin\yii2\curl\Curl();
@@ -73,4 +78,7 @@ class GXCApi {
         return false;
     }
 
+    /**
+      #幸运矿工#复制这条信息，打开布洛克城，即可和你朋友一起[幸运矿工] ¥wehHK45hkoa¥
+     */
 }

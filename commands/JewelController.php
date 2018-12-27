@@ -22,6 +22,7 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use yii\base\Exception;
 use app\models\CUtil;
+use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends Controller {
 
@@ -290,7 +291,10 @@ class JewelController extends Controller {
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
-                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
+
+                                        $shared_id = TGameUser::getSharedByUserId($item['userid']);
+
+                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * ($shared_id ? 0.968 : 0.97); //3%作为平台收益
 
                                         if ($cost > 0) {
                                             $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
