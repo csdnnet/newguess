@@ -714,7 +714,7 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXS');
+                                    textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
                                     // Ani.info();
                                     //             getPep();
                                     //         });
@@ -892,11 +892,12 @@ function recharge() {
                         BlockCity && BlockCity.choosePay({
                             tradeNo: trade_no,
                             success: function () {
-                                getPep();
-                                console.log('支付成功');
+                                getPep();//支付成功刷新gxc数量
+                                popTip('充值' + value + 'GXC成功，已到账');
+                                $('#pop_recharge').hide();
                             },
                             fail: function (error) {
-                                console.log('支付失败：' + JSON.stringify(error));
+                                popTip('支付失败：' + JSON.stringify(error));
                             },
                             cancel: function () {
                                 console.log('取消支付');
@@ -904,11 +905,11 @@ function recharge() {
                         })
                         break;
                     default:
-                        popTip(ret.rd)
+                        popTip(ret.rd);
                 }
             },
             error: function (err) {
-                console.log(err);
+                popTip('支付失败：' + JSON.stringify(err));
             }
         });
     }
@@ -923,8 +924,8 @@ $('#turn_halve').on('click', setTurnHalve);
 //重置
 $('#turn_reset').on('click', setTurnReset);
 //打开充值
-$('#btn_openpay').on('click', showPaypop);
-//关闭充值
+$('#yCharge,#btn_openpay').on('click', showPaypop);
+//关闭充值弹层
 $('#btn_closerechargepop').on('click', function () {
     $('#pop_recharge').hide();
 });
