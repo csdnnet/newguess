@@ -262,11 +262,33 @@ class JewelController extends Controller {
                                 $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                                 $targetcose = $allcost['sumbox'] * $lastguessJewel["mul{$resultboxid}"];
 
+                                $sql          = "select  income  from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+                                $cg           = TGameConfig::getDb()->createCommand($sql)->queryOne();
+                                $systemincome = $cg['income'];
+
+                                //统计本局结果
+                                $sql        = "select SUM(box1) as box1num,
+                                    SUM(box2) as box2num,
+                                    SUM(box3) as box3num,
+                                    SUM(box4) as box4num,
+                                    COUNT(userid) as usercount 
+                                  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $boxall     = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                                $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
+
+                                $systemincome += $willincome;
+
+                                $mul = $lastguessJewel["mul{$resultboxid}"];
+                                if ($targetcose > ( $systemincome * 0.8)) {
+                                    $mul = ($systemincome * 0.8) / $allcost['sumbox'];
+                                }
+                                $mul = round($mul, 4);
 
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
-                                        $cost = floatval($item["box{$resultboxid}"]);
+                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
+
                                         if ($cost > 0) {
                                             $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                                             if ($r['r'] == 0) {
@@ -278,8 +300,7 @@ class JewelController extends Controller {
                                                     //echo date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
                                                 } catch (Exception $ex) {
                                                     CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
-                                                    //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
-                                                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
+                                                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
                                                     if ($r['r'] != 0) {
                                                         echo "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}秘银失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                                         CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}秘银失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
@@ -346,7 +367,7 @@ class JewelController extends Controller {
                                     $box3in    = $box3;
                                     $box4in    = $box4;
                                     $income    = $box1in + $box2in + $box3in + $box4in;
-                                    $cost      = $boxsum["box{$resultboxid}num"] * $lastguessJewel["mul{$resultboxid}"];
+                                    $cost      = $boxsum["box{$resultboxid}num"] * $mul;
                                     $usercount = $boxsum['usercount'];
                                     $statusrd  = TGuessJewelRound::STATUS_GAME_OVER;
                                     $endtime   = time();
