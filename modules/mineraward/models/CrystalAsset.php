@@ -313,7 +313,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', 'asset');
-                    return array('r' => -1, 'rd' => json_encode($result));
+                    return array('r' => -1, 'rd' => $result['message']);
                 }
             }
             throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));

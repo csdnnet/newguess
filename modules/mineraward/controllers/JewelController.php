@@ -109,7 +109,7 @@ class JewelController extends \app\components\CMyController {
                         );
                     } else {
                         $cost          = 0 - $money;
-                        $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $cost);
+                        $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
                         if ($consumeresult['r'] == 0) {
                             TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
                             if (!!$comresult && $comresult['status'] == $status) {
