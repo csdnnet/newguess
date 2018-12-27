@@ -109,7 +109,7 @@ class TGameJewelFollow extends CGameActiveRecord {
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'gameJewel');
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'gamejewel');
             return array('r' => 99, 'rd' => '系统错误');
         }
     }
