@@ -972,16 +972,40 @@ class JewelController extends \app\components\CMyController {
         return $ret;
     }
 
-    public function actionHistory() {
+    /**
+     * 获取历史投返记录
+     * @return type
+     */
+    public function actionUserHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
             $filecache  = Yii::$app->filecache;
             $lastrecord = $filecache->get(self::GAME_NAME . 'history_' . $userid);
             if (!$lastrecord) {
-                $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,expire,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 50";
+                $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 50";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 $filecache->set(self::GAME_NAME . 'history_' . $userid, $lastrecord, 30);
+            }
+            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+        }
+        return $ret;
+    }
+
+    /**
+     * 获取历史投返记录
+     * @return type
+     */
+    public function actionHistory() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $filecache  = Yii::$app->filecache;
+            $lastrecord = $filecache->get(self::GAME_NAME . 'history');
+            if (!$lastrecord) {
+                $sql        = "select roundid,turnid,start,settletime,overtime,status,locked_block,settlement_block,resultboxid,resultmul from "
+                        . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 50";
+                $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+                $filecache->set(self::GAME_NAME . 'history', $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
