@@ -118,7 +118,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      *
      * OSS domain
      */
-    public $oss_crystal_domain;
+    public $oss_domain;
 
     /**
      *
@@ -142,7 +142,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      *
      * action pay type 
      */
-    public $pay_type = null;
+    public $pay_type         = null;
+    private static $instance = [];
 
     /**
      * @param Int game type 1： jewel guess
@@ -152,14 +153,17 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         if (!isset(self::$OSS_CRYSTAL_ACTION[$typeid]) || !isset(self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid])) {
             throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
         }
-        $instance                     = new CrystalAsset();
-        $instance->appid              = self::$OSS_CRYSTAL_ACTION[$typeid];
-        $instance->private_key        = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-        $instance->public_key         = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-        $instance->typeid             = intval($typeid);
-        $instance->oss_crystal_domain = YII_DEBUG ?
-                array("http://127.0.0.1:19081") : array("http://127.0.0.1:19081");
-        return $instance;
+        if (!isset(self::$instance[$typeid])) {
+            $instance                = new CrystalAsset();
+            $instance->appid         = self::$OSS_CRYSTAL_ACTION[$typeid];
+            $instance->private_key   = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
+            $instance->public_key    = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
+            $instance->typeid        = intval($typeid);
+            $instance->oss_domain    = YII_DEBUG ?
+                    array("http://127.0.0.1:19081") : array("http://127.0.0.1:19081");
+            self::$instance[$typeid] = $instance;
+        }
+        return self::$instance[$typeid];
     }
 
     /**
@@ -227,7 +231,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $aop->appId         = $this->appid;
             $result             = null;
             $params             = [];
-            foreach ($this->oss_crystal_domain as $item) {
+            foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/blockcity/assetList";
                     //组装系统参数
@@ -291,7 +295,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
             }
             $oldamount = $this->getAmountByUserid($userid, $assetCode);
-            foreach ($this->oss_crystal_domain as $item) {
+            foreach ($this->oss_domain as $item) {
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["appId"]     = $this->appid;
@@ -349,6 +353,19 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'email');
         }
+    }
+
+    public function getBlock($blockNum = false) {
+        $curl = new \linslin\yii2\curl\Curl();
+        foreach ($this->oss_domain as $item) {
+            $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
+            $info = $curl->get($url);
+            if ($info) {
+                $info = json_decode($info, true);
+                return $info;
+            }
+        }
+        return false;
     }
 
 }

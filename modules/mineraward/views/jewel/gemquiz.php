@@ -170,7 +170,7 @@ if ($agent          == "blockcity") {
 
             <div class="account-box">
                 <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXS</span></p>
-                <button class="account-pay" id="btn_pay">充值</button>
+                <button class="account-pay" id="btn_openpay">充值</button>
                 <p class="account-rule-box" id="btn_rule">
                     <i class="rule-icon"></i>规则
                 </p>
@@ -358,22 +358,25 @@ if ($agent          == "blockcity") {
         </div>
 
         <!-- 充值 -->
-        <!--<div class="quiz-pop ngetGem z-1001" style="display:none;">
-            <div class="g-popwp">
-                <div class="g-pop-main-mid">
-                    <div class="quiz-pop-result">
-                        <h1>本局结果<span class="close-btn">×</span></h1>
-
-                        <div class="imgbox-4"><i class="pitypic"></i></div>
-                        <h2 id="tipResult">很遗憾，您没有获得收益</h2>
-
-                        <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
-
-                        <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
-                    </div>
+        <div class="g-popwp quiz-pay-page" style="display:none;" id="pop_recharge">
+            <div class="pay-pop-box">
+                <div class="pay-title">
+                    <p>充值</p>
+                    <i id="btn_closerechargepop"> X </i>
                 </div>
+                <!-- 选项 -->
+                <div class="pay-type-box">
+                    <p class="pay-name">支付类型</p>
+                    <p class="pay-select">GXC</p>
+                </div>
+                <!-- 数 -->
+                <div class="pay-num-box">
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" id="input_paynumber" /></div>
+                </div>
+                <!-- 按钮 -->
+                <button class="pay-btn" id="btn_pay">立即充值</button>
             </div>
-        </div>-->
+        </div>
         <?php $this->endBody() ?>
         <script>
             // 初始化

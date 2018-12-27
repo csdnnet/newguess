@@ -82,6 +82,7 @@ var config = {
     getPep: "/" + gamename + "/jewel/crypto", //单独获取用户资产
     getPay: "/" + gamename + "/jewel/pay", //充值
     getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
+    getUserinfo: "/" + gamename + "/jewel/get-userinfo", //获取用户信息
 };
 
 (function () {
@@ -882,38 +883,49 @@ function setTurnReset() {
     renderTurnCost();
 }
 
+//充值
 function showPaypop() {
-    //支付
-    $.ajax({
-        url: config.getPay,
-        type: "get",
-        dataType: "json",
-        data: {crypto:100},
-        success: function (ret) {
-            var data = ret.data;
-            switch (ret.r) {
-                case 0:
-                    var trade_no = data.trade_no;
-                    BlockCity && BlockCity.choosePay({
-                        tradeNo: trade_no,
-                        success: function () {
-                            console.log('支付成功');
-                        },
-                        fail: function (error) {
-                            console.log('支付失败：' + JSON.stringify(error));
-                        },
-                        cancel: function () {
-                            console.log('取消支付');
-                        }
-                    })
-                    break;
-            }
-        },
-        error: function (err) {
-            console.log(err);
-        }
-    });
+    $('#pop_recharge').show();
+}
 
+function recharge(){
+    var value = $('#input_paynumber').val()
+    if(value > 0){
+        //支付
+        $.ajax({
+            url: config.getPay,
+            type: "get",
+            dataType: "json",
+            data: {
+                crypto: value
+            },
+            success: function (ret) {
+                var data = ret.data;
+                switch (ret.r) {
+                    case 0:
+                        var trade_no = data.trade_no;
+                        BlockCity && BlockCity.choosePay({
+                            tradeNo: trade_no,
+                            success: function () {
+                                console.log('支付成功');
+                            },
+                            fail: function (error) {
+                                console.log('支付失败：' + JSON.stringify(error));
+                            },
+                            cancel: function () {
+                                console.log('取消支付');
+                            }
+                        })
+                        break;
+                    default:
+                        popTip(ret.rd)
+                }
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        });
+    }
 }
 
 //加倍
@@ -924,8 +936,12 @@ $('#turn_max').on('click', setTurnMax);
 $('#turn_halve').on('click', setTurnHalve);
 //重置
 $('#turn_reset').on('click', setTurnReset);
-//充值
-$('#btn_pay').on('click', showPaypop);
+//打开充值
+$('#btn_openpay').on('click', showPaypop);
+//关闭充值
+$('#btn_closerechargepop').on('click', function(){
+    $('#pop_recharge').hide();
+});
 //投入
 $('#btn_turn').on('click', function () {
     gemTap(typeId);
@@ -947,6 +963,7 @@ $('#btn_share').on('click', function () {
         }
     });
 });
+$('#btn_pay').on('click', recharge);
 
 //下注
 gemBtn.on('click', judCash);
