@@ -939,6 +939,7 @@ $('#btn_pay').on('click', recharge);
 //下注
 gemBtn.on('click', judCash);
 (function () {
+    getGemCount();
     setInterval(getGemCount, 5000);
     /*a标签 active样式*/
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
