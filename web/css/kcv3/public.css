@@ -44,8 +44,8 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .g-pop-main-mid{ width:480px; height:562px; background-image:url(/img/kcv3/public/pop_midtxtbg.png);}
 .g-pop-main-mid-tit{ width:445px; height:457px; background-image:url(/img/kcv3/public/pop_midtitbg.png);}
 .g-pop-main-big{ width:473px; height:588px; background-image:url(/img/kcv3/public/pop_bigtxtbg.png);}
-.g-pop-main-big-tit{ width:468px; height:605px; background-image:url(/img/kcv3/public/pop_tit_bg.png);}
-.g-pop-main-big-tit h1,.g-pop-main-mid-tit h1{ height:59px; line-height:59px; font-size:27px; text-align:center; color:#fff; letter-spacing:6px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}
+.g-pop-main-big-tit{ width:640px; height:900px; background-image:url(/img/kcv3/public/pop_tit_bg.png); background-size:100% 900px;}
+.g-pop-main-big-tit h1,.g-pop-main-mid-tit h1{ height:70px; line-height:70px; font-size:32px; text-align:center; color:#fff; letter-spacing:6px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}
 .g-pop-main-big-th{ width:467px; height:604px; background-image:url(/img/kcv3/public/pop_bg.png);}
 .g-pop-main-big-th h1{ height:60px; font-weight:bold; line-height:60px; font-size:30px; text-align:center; color:#fff; letter-spacing:2px; color:#555147;}
 .g-pop-main-big-th h1 span{ font-weight:normal; font-size:24px;}
