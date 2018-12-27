@@ -34,7 +34,7 @@ $config = [
                     'levels'         => ['error', 'warning'],
                     'db'             => 'db_logcenter',
                     'logTable'       => 'userlogs',
-                    'categories'     => ["app\\*"],
+                    'categories'     => ["app\\*", "asset", "gamejewel"],
                     'exportInterval' => 10,
                 ],
             ],
