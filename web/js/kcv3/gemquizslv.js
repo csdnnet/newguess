@@ -135,7 +135,7 @@ var render = {
     /*当前用户投注矿石数量*/
     gemConut: function (obj) {
         obj.red === 0 ? rli.removeClass('actived') : rli.addClass('actived');
-        obj.green === 0? gli.removeClass('actived') : gli.addClass('actived');
+        obj.green === 0 ? gli.removeClass('actived') : gli.addClass('actived');
         obj.blue === 0 ? bli.removeClass('actived') : bli.addClass('actived');
         obj.purple === 0 ? pli.removeClass('actived') : pli.addClass('actived');
         cot.hide();
@@ -438,6 +438,7 @@ var getGemCount = function () {
             }
         });
     }
+    setTimeout(getGemCount, 5000);
 };
 
 /*动画效果*/
@@ -940,7 +941,6 @@ $('#btn_pay').on('click', recharge);
 gemBtn.on('click', judCash);
 (function () {
     getGemCount();
-    setInterval(getGemCount, 5000);
     /*a标签 active样式*/
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () { }, false);
