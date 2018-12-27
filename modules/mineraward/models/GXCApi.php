@@ -51,14 +51,12 @@ class GXCApi {
         return false;
     }
 
-    public function getShareContent($userid) {
+    public function getShareCode($userid) {
         $curl       = new \linslin\yii2\curl\Curl();
         $url        = self::getHost() . "/blockcity/blockCode";
-        $title      = "幸运矿工，猜对区块链挖矿矿工赢大奖";
-        $content    = "长按复制这段文字后，打开布洛克城APP，可进入「幸运矿工」";
         $postFields = [
-            "title"   => "幸运矿工，猜对区块链挖矿矿工赢大奖",
-            "content" => "长按复制这段文字后，打开布洛克城APP，可进入「幸运矿工」",
+            "title"   => "幸运矿工",
+            "content" => "猜对区块链挖矿矿工赢大奖",
             "url"     => "http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
@@ -70,10 +68,7 @@ class GXCApi {
                 ])
                 ->post($url);
         if ($response) {
-            $info = json_decode($info, true);
-            if (isset($info['data'])) {
-                return "【{$title}】{$content}¥{$info['data']}¥";
-            }
+            return $info = json_decode($info, true);
         }
         return false;
     }

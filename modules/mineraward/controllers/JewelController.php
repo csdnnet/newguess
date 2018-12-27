@@ -976,9 +976,9 @@ class JewelController extends \app\components\CMyController {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
-            $result = GXCApi::getShareContent($userid);
-            if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'share_content' => $result];
+            $result = GXCApi::getShareCode($userid);
+            if ($result['code'] == "success" || $result['code'] == 100) {
+                return ['r' => 0, 'rd' => "OK", 'code' => $result['data']];
             }
             return ['r' => -1, 'rd' => $result['message']];
         }
