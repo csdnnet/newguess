@@ -257,13 +257,17 @@ class JewelController extends Controller {
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
+
+                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                                $targetcose = $allcost['sumbox'] * $lastguessJewel["mul{$resultboxid}"];
+
+
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
-                                        $count = $item["box{$resultboxid}"];
-                                        $cost  = floatval($item["box{$resultboxid}"]);
+                                        $cost = floatval($item["box{$resultboxid}"]);
                                         if ($cost > 0) {
-                                            // $r = $crystalassetinstance->harvest($item['userid'],CrystalAsset::HAVEST_TYPE_GET, $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD);                                            
                                             $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                                             if ($r['r'] == 0) {
                                                 TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
