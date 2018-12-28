@@ -103,7 +103,7 @@ var config = {
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
         "-webkit-transform": "scale(" + zoomW +","+ zoomH + ")",
-        "height": 1334,
+        "height": 1250,
         "width": 750,
     });
 
