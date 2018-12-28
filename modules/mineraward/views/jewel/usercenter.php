@@ -26,7 +26,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
         <?php $this->head() ?>
         <style>
             /*个人中心*/
-            html,body{ height:100%;}
+            html,body{ height:100%; padding: 0; margin: 0; }
             .quiz{ width:750px; height:100%; overflow-y:auto; display: block; background-size:100%;}
             .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
             .quiz-center{ background-color: #e4eaeb; }
@@ -48,6 +48,19 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             .arrowlink h3{ font-size:28px; color:#333;}
 
             .wbox li { margin: 0px 6px; font-size: 30px; }
+
+            /* 纪录 */
+            .g-popwp{ display: block; width:750px; height:100%; }
+            .re-table-box table{ width: 100%; border-collapse: collapse; }
+            /* 每行 */
+            .row-cell{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; }
+            .row-cell:nth-child(6){ width: 22%; }
+            /* thead */
+            .re-thead{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); }
+            .re-thead tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; padding: 0; }
+            /* tbody */
+            .re-table-num{ height: calc(100% - 75px); overflow: hidden; overflow-y:auto; }
+            .re-tbody tr td{ font-size: 28px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd;} 
         </style>
     </head>
     <body>
@@ -130,67 +143,94 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        <div class="g-popwp " style="display: ;">
-            <div class="record">
-                <ul class="wbox ctr">
-                    <li>铁矿</li>
-                    <li>银矿</li>
-                    <li>金矿</li>
-                    <li>钻石</li>
-                    <li>状态</li>
-                    <li>参与时间</li>
-                    <li>奖励</li>
-                </ul>
-                <ul class="record-list ">
-                    <li>
-                        <ul class="wbox">
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li >
-                        <ul class="wbox">
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                            <li class="ctr">
-                                <a class="arrowlink">
-                                    <p>111111</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
+        <div class="g-popwp" style="display: ;">
+            <!-- 表头 固定表头 -->
+            <div class="re-table-box">
+                <table class="re-thead">
+                    <thead>
+                        <tr>
+                            <th class="row-cell">铁矿</th>
+                            <th class="row-cell">银矿</th>
+                            <th class="row-cell">金矿</th>
+                            <th class="row-cell">钻石</th>
+                            <th class="row-cell">状态</th>
+                            <th class="row-cell">参与时间</th>
+                            <th class="row-cell">奖励</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            
+            <!-- 表身 -->
+            <div  class="re-table-box re-table-num">
+                <table>
+                    <tbody class="re-tbody">
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                        <tr>
+                            <td class="row-cell">111</td>
+                            <td class="row-cell">2222</td>
+                            <td class="row-cell">333</td>
+                            <td class="row-cell">444</td>
+                            <td class="row-cell">555</td>
+                            <td class="row-cell">666</td>
+                            <td class="row-cell">777</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
         <?php $this->endBody() ?>     
