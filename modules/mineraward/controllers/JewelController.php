@@ -582,11 +582,11 @@ class JewelController extends \app\components\CMyController {
                                 $top['minerid'][] = $top['minerid'][0];
                             }
                             $info              = GXCApi::getUserInfo($item['userid']);
-                            $nickname          = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
+                            $nickname          = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][0] = $nickname;
                         } else {
                             $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
+                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                         }
                         $top['god'] = floatval($item["box"]) * intval($last["resultmul"]) * 0.97;
@@ -618,7 +618,7 @@ class JewelController extends \app\components\CMyController {
                 foreach ($topresult as $key => $item) {
                     if ($item["box{$last['resultboxid']}"] > 0) {
                         $info     = GXCApi::getUserInfo($item['userid']);
-                        $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                         if ($userid == $item['userid']) {
                             if (isset($top['minerid'][0])) {
                                 $top['minerid'][1] = $top['minerid'][0];
@@ -644,10 +644,10 @@ class JewelController extends \app\components\CMyController {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$last['resultboxid']}"] > 0) {
                             $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$last['resultboxid']}"];
-                            $top['god']       = floatval($count) * intval($last["resultmul"]) * 0.97;
+                            $top['god']       = floatval($count) * intval($last['data']["resultmul"]) * 0.97;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
