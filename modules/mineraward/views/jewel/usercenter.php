@@ -201,15 +201,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             <div  class="re-table-box re-table-num">
                 <table>
                     <tbody class="re-tbody" id="table_history">
-                        <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
-                        </tr>
+                        <tr></tr>
                     </tbody>
                 </table>
             </div>

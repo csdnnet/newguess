@@ -98,7 +98,7 @@ var userHistory = {
             }
         });
     },
-    renderUserHistory: function () {
+    renderUserHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.len; i < len; i++) {
             _html += `<tr>
