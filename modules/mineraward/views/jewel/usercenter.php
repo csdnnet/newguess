@@ -60,7 +60,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             .re-thead tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; padding: 0; }
             /* tbody */
             .re-table-num{ height: calc(100% - 75px); overflow: hidden; overflow-y:auto; }
-            .re-tbody tr td{ font-size: 28px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd;} 
+            .re-tbody tr td{ font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd;} 
         </style>
     </head>
     <body>
@@ -143,18 +143,18 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        <div class="g-popwp" style="display: ;">
+        <div class="g-popwp" style="display: ;" id="pop_userHistory">
             <!-- 表头 固定表头 -->
             <div class="re-table-box">
                 <table class="re-thead">
                     <thead>
                         <tr>
+                            <th class="row-cell">参与时间</th>
                             <th class="row-cell">铁矿</th>
                             <th class="row-cell">银矿</th>
                             <th class="row-cell">金矿</th>
                             <th class="row-cell">钻石</th>
                             <th class="row-cell">状态</th>
-                            <th class="row-cell">参与时间</th>
                             <th class="row-cell">奖励</th>
                         </tr>
                     </thead>
@@ -164,7 +164,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             <!-- 表身 -->
             <div  class="re-table-box re-table-num">
                 <table>
-                    <tbody class="re-tbody">
+                    <tbody class="re-tbody" id="table_userHistory">
                         <tr>
                             <td class="row-cell">111</td>
                             <td class="row-cell">2222</td>
@@ -174,52 +174,33 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                             <td class="row-cell">666</td>
                             <td class="row-cell">777</td>
                         </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
+        <div class="g-popwp" style="display: none;" id="pop_history">
+            <!-- 表头 固定表头 -->
+            <div class="re-table-box">
+                <table class="re-thead">
+                    <thead>
                         <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
+                            <th class="row-cell">结算时间</th>
+                            <th class="row-cell">本局结束时间戳</th>
+                            <th class="row-cell">状态</th>
+                            <th class="row-cell">本局锁定时最新区块信息</th>
+                            <th class="row-cell">开奖box的ID</th>
+                            <th class="row-cell">返奖倍数</th>
+                            <th class="row-cell">奖励</th>
                         </tr>
-                        <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
-                        </tr>
-                        <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
-                        </tr>
-                        <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
-                        </tr>
-                        <tr>
-                            <td class="row-cell">111</td>
-                            <td class="row-cell">2222</td>
-                            <td class="row-cell">333</td>
-                            <td class="row-cell">444</td>
-                            <td class="row-cell">555</td>
-                            <td class="row-cell">666</td>
-                            <td class="row-cell">777</td>
-                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <!--data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数-->
+            <!-- 表身 -->
+            <div  class="re-table-box re-table-num">
+                <table>
+                    <tbody class="re-tbody" id="table_history">
                         <tr>
                             <td class="row-cell">111</td>
                             <td class="row-cell">2222</td>

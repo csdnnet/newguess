@@ -101,9 +101,22 @@ var userHistory = {
         });
     },
     renderHistory: function () {
-
+        _html = '';
+        for (var i = 0, len = data.len; i < len; i++) {
+            _html += `<tr>
+                <td class="row-cell">`+ data[i].ctime + `</td>
+                <td class="row-cell">`+ data[i].box1 + `</td>
+                <td class="row-cell">`+ data[i].box2 + `</td>
+                <td class="row-cell">`+ data[i].box3 + `</td>
+                <td class="row-cell">`+ data[i].box4 + `</td>
+                <td class="row-cell">`+ data[i].status + `</td>
+                <td class="row-cell">`+ data[i].income + `</td>
+            </tr>`
+        }
+        $('#table_history').html(_html);
     },
 }
+userHistory.getHostory();
 
 //投注历史
 var userHistory = {
@@ -119,7 +132,7 @@ var userHistory = {
                 var data = ret.data;
                 switch (ret.r) {
                     case 0:
-                        userHistory.renderHistory(data);
+                        // userHistory.renderHistory(data);
                         break;
                     default:
                 }
@@ -128,8 +141,20 @@ var userHistory = {
             }
         });
     },
-    renderUserHistory: function () {
-
+    renderUserHistory: function (data) {
+        _html = '';
+        for (var i = 0, len = data.len; i < len; i++) {
+            _html += `<tr>
+                <td class="row-cell">`+ data[i].ctime + `</td>
+                <td class="row-cell">`+ data[i].box1 + `</td>
+                <td class="row-cell">`+ data[i].box2 + `</td>
+                <td class="row-cell">`+ data[i].box3 + `</td>
+                <td class="row-cell">`+ data[i].box4 + `</td>
+                <td class="row-cell">`+ data[i].status + `</td>
+                <td class="row-cell">`+ data[i].income + `</td>
+            </tr>`
+        }
+        $('#table_userHistory').html(_html);
     },
 }
 
