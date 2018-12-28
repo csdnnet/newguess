@@ -2,10 +2,10 @@
 var gamename = 'mineraward';
 var popid = $('#quiz-pop');
 var config = {
-    getWithdraw: "/" + gamename + "/jewel/withdraw",        //提现
-    getUserInfo: "/" + gamename + "/jewel/get-userinfo",    //用户信息
-    getHostory: "/" + gamename + "/jewel/history", //开奖历史
-    getUserHostory: "/" + gamename + "/jewel/user-history", //用户投注历史
+    getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1",        //提现
+    getUserInfo: "/" + gamename + "/jewel/get-userinfo?debug=1",    //用户信息
+    getHistory: "/" + gamename + "/jewel/history?debug=1", //开奖历史
+    getUserHistory: "/" + gamename + "/jewel/user-history?debug=1", //用户投注历史
 };
 var vConsole = new VConsole();
 
@@ -96,9 +96,9 @@ function withdraw() {
 
 //用户历史
 var userHistory = {
-    getUserHostory: function () {
+    getUserHistory: function () {
         $.ajax({
-            url: config.getUserHostory,
+            url: config.getUserHistory,
             type: "get",
             dataType: "json",
             data: {},
@@ -118,10 +118,10 @@ var userHistory = {
     renderUserHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.length, box1, box2, box3, box4; i < len; i++) {
-            box1 = data[i].box1 || 0;
-            box2 = data[i].box2 || 0;
-            box3 = data[i].box3 || 0;
-            box4 = data[i].box4 || 0;
+            box1 = parseFloat(data[i].box1) || 0;
+            box2 = parseFloat(data[i].box2) || 0;
+            box3 = parseFloat(data[i].box3) || 0;
+            box4 = parseFloat(data[i].box4) || 0;
             _html += '<tr>' +
                 '<td class="row-cell">' + formatDateTime(data[i].ctime) + '</td>' +
                 '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
@@ -129,17 +129,17 @@ var userHistory = {
                 '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
-                '<td class="row-cell">' + data[i].income.toFixed(2) + '</td>' + 
+                '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' + 
             '</tr>';
         }
         $('#table_userHistory').html(_html);
     },
 }
-userHistory.getUserHostory();
+userHistory.getUserHistory();
 
 //投注历史
 var history = {
-    getHostory: function () {
+    getHistory: function () {
         $.ajax({
             url: config.getHistory,
             type: "get",
@@ -160,7 +160,7 @@ var history = {
     },
     renderHistory: function (data) {
         _html = '';
-        for (var i = 0, len = data.len; i < len; i++) {
+        for (var i = 0, len = data.length; i < len; i++) {
             _html += `<tr>
                 <td class="row-cell">`+ data[i].ctime + `</td>
                 <td class="row-cell">`+ data[i].box1 + `</td>
