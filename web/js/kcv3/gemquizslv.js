@@ -97,7 +97,7 @@ var config = {
         "height": winH / zoom
     });
     // $('#quiz-GG').show();
-    $('#turn_cost').val(turnDefault);
+    $('#turn_cost').text(turnDefault);
 })();
 
 /*页面渲染*/
@@ -833,7 +833,7 @@ function updateGemsTtnStyle(btn) {
 }
 
 function renderTurnCost() {
-    $('#turn_cost').val(turncost);
+    $('#turn_cost').text(turncost);
 }
 
 function setTurnDouble() {
@@ -928,14 +928,6 @@ $('#btn_closerechargepop').on('click', function () {
 //投入
 $('#btn_turn').on('click', function () {
     gemTap(typeId);
-});
-//输入投注数量
-$('#turn_cost').on('change', function(){
-    if(turncost>0){
-        turncost = $('#turn_cost').val();
-    }else{
-        $('#turn_cost').val(1);
-    }
 });
 //分享
 $('#btn_share').on('click', function () {
