@@ -96,6 +96,9 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         //记录请求日志，调试用
+        if (YII_DEBUG) {
+            return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => 65957, 'uuid' => "3wduUqSK29DgvgDwr2y076515654");
+        }
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
@@ -113,7 +116,7 @@ class CMyController extends Controller {
         $user_id = TGameUser::getUserIdByUID($uid);
         if (!$user_id) {
             $shared  = $this->getRequestParam('get', 'shared', null);
-            TGameUser::updateGameUser($uid, $uuid,$shared);
+            TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
         // 校验登录态

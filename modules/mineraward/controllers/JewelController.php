@@ -51,7 +51,7 @@ class JewelController extends \app\components\CMyController {
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
-        $code = TGameUser::getSharedCodeByUserid($user_id);
+        $code    = TGameUser::getSharedCodeByUserid($user_id);
         return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
 
@@ -589,7 +589,7 @@ class JewelController extends \app\components\CMyController {
                             $nickname         = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                         }
-                        $top['god'] = floatval($item["box"]) * intval($last["resultmul"]);
+                        $top['god'] = floatval($item["box"]) * intval($last["resultmul"]) * 0.97;
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }
