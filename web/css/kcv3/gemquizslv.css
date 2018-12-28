@@ -130,8 +130,8 @@ html,body{ height:100%;}
 .btn-num-wrap{ float: left; width: 280px; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; }
 .btn-num-wrap input { float: left; height: 60px; width: 200px; color: #fff; background-color: #3c4243; font-size: 28px; text-indent: 40px; line-height: 60px; }
 .btn-double{ float: right; width: 150px; }
-.btn-add{float: left; width: 50px; background-image: url(/img/kcv3/gemquiz/icon_add.png) no-repeat;}
-.btn-reduce{float: right; width: 50px; background-image: url(/img/kcv3/gemquiz/icon_reduce.png) no-repeat;}
+.btn-add{float: left; width: 50px; background-image: url(/img/kcv3/gemquiz/icon_add.png); background-repeat:no-repeat;}
+.btn-reduce{float: right; width: 50px; background-image: url(/img/kcv3/gemquiz/icon_reduce.png); background-repeat:no-repeat;}
 .btn-max{ float: right; width: 150px; border-radius: 0 10px 10px 0;  }
 .btn-box-bot button{ border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
 .btn-box-bot {height: 120px; }
