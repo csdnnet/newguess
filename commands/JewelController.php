@@ -294,7 +294,7 @@ class JewelController extends Controller {
 
                                         $shared_id = TGameUser::getSharedByUserId($item['userid']);
 
-                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * ($shared_id ? 0.968 : 0.97); //3%作为平台收益
+                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
 
                                         if ($cost > 0) {
                                             $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
@@ -815,9 +815,9 @@ class JewelController extends Controller {
             foreach ($alluser as $i => $item) {
                 $roundid = $item['roundid'];
                 $turnid  = $item['turnid'];
-                $sql     = "select resultboxid,mul1,mul2,mul3,mul4 from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
+                $sql     = "select resultboxid,mul1,mul2,mul3,mul4,resultmul from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
                 $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-                $cost    = $item["box{$last['resultboxid']}"] * $last["mul{$last['resultboxid']}"]; //获得奖励
+                $cost    = $item["box{$last['resultboxid']}"] * $last["resultmul"]; //获得奖励
                 if ($cost > 0) {
                     //$r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID); 
                     $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);

@@ -186,10 +186,10 @@ class JewelController extends \app\components\CMyController {
                                         'roundid' => $roundid,
                                         'turnid'  => $turnid,
                                         'myturn'  => [
-                                            '1' => (floor($result['box1'])),
-                                            '2' => (floor($result['box2'])),
-                                            '3' => (floor($result['box3'])),
-                                            '4' => (floor($result['box4'])),
+                                            '1' => (floatval($result['box1'])),
+                                            '2' => (floatval($result['box2'])),
+                                            '3' => (floatval($result['box3'])),
+                                            '4' => (floatval($result['box4'])),
                                     ]];
                                 } else {
                                     $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];

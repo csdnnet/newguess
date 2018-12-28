@@ -311,7 +311,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ltr f28">复制邀请码后发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请</p>
+                        <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，邀请人能分到0.2%的奖励)</p>
                         <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code;?>¥</p>
                     </div>
                     <div class="g-popbtn g-margin-60">
