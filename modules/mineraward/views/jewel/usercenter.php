@@ -248,7 +248,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
         </div>
         
 
-        <div class="g-popwp quiz-pop" style="display: ; background-color: #fff" id="pop_shared">
+        <div class="g-popwp quiz-pop" style="display: none ; background-color: #fff" id="pop_shared">
             <div class="re-table-title">我的邀请<i id="btn_closesharedpop"> X </i></div>
              <!-- 表头 固定表头  -->
             <div class="re-table-box-x">

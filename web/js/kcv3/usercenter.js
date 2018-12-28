@@ -6,6 +6,8 @@ var config = {
     getUserInfo: "/" + gamename + "/jewel/get-userinfo?debug=1",    //用户信息
     getHistory: "/" + gamename + "/jewel/history?debug=1", //开奖历史
     getUserHistory: "/" + gamename + "/jewel/user-history?debug=1", //用户投注历史
+    getUserShared: "/" + gamename + "/jewel/shared-history?debug=1", //用户邀请历史
+    getUserDelShared: "/" + gamename + "/jewel/shared-detail-history?debug=1", //用户邀请历史详情
 };
 var vConsole = new VConsole();
 
@@ -190,6 +192,41 @@ var gameHistory = {
     },
 }
 
+var userShared = {
+    getUserShared: function () {
+        $.ajax({
+            url: config.getUserShared,
+            type: "get",
+            dataType: "json",
+            data: {},
+            success: function (ret) {
+                var data = ret.data;
+                switch (ret.r) {
+                    case 0:
+                        userShared.renderUserShared(data.history);
+                        break;
+                    default:
+                }
+            },
+            error: function (err) {
+            }
+        });
+    },
+    renderUserShared: function (data) {
+        _html = '';
+        for (var i = 0, len = data.length; i < len; i++) {
+            _html += '<tr>' +
+                '<td class="row-cell">' + data[i].roundid + '</td>' +
+                '<td class="row-cell">' + data[i].turnid + '</td>' +
+                '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].userid + '</td>' +
+                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
+            '</tr>';
+        }
+        $('#table_shared').html(_html);
+    },
+}
 $('#btn_openwithdrawpop').on('click', function () {
     $('#pop_withdraw').show();
 });
@@ -198,10 +235,15 @@ $('#btn_openmyhistory').on('click', function(){
     $('#pop_userHistory').show();
     userHistory.getUserHistory();
 });
-gameHistory.getHistory();
+
 $('#btn_openmy').on('click', function(){
     $('#pop_history').show();
     gameHistory.getHistory();
+});
+
+$('#btn_openshare').on('click', function(){
+    $('#pop_shared').show();
+    userShared.getUserShared()
 });
 
 $('#btn_withdraw').on('click', function () {
@@ -219,6 +261,10 @@ $('#btn_closeuserhispop').on('click', function(){
 $('#btn_closehispop').on('click', function(){
     $('#pop_history').hide();
 });
+
+$('#btn_closesharedpop').on('click', function(){
+    $('#pop_shared').hide();
+})
 
 /*错误提示框隐藏并且重新刷新数据*/
 $('a.err-hide').on('click', function () {
