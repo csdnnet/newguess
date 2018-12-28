@@ -60,6 +60,8 @@ html,body{ height:100%;}
 .icon-box ul li i.i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
 .icon-box ul li i.i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .icon-box ul li i.i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
+.icon-box ul li i.i-jewel-question{ background-image:url(/img/kcv3/gemquiz/icon_question.png);}
+
 
 .cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
 .cutstone p span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
@@ -89,7 +91,6 @@ html,body{ height:100%;}
 .jewelsum .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
 .jewelsum .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .jewelsum .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
-.jewelsum .i-jewel-question{ background-image:url(/img/kcv3/gemquiz/icon_question.png);}
 
 /* 猜中赚part */
 .handler{ position:relative; width:100%px; height: 222px; }
