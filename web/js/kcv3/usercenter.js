@@ -119,16 +119,16 @@ var userHistory = {
         _html = '';
         console.log(data.length);
         for (var i = 0, len = data.length; i < len; i++) {
-        console.log(_html);
-            _html += `<tr>
-                <td class="row-cell">`+ formatDateTime(data[i].ctime) + `</td>
-                <td class="row-cell">`+ data[i].box1.toFixed(2) + `</td>
-                <td class="row-cell">`+ data[i].box2.toFixed(2) + `</td>
-                <td class="row-cell">`+ data[i].box3.toFixed(2) + `</td>
-                <td class="row-cell">`+ data[i].box4.toFixed(2) + `</td>
-                <td class="row-cell">`+ data[i].status == 2? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')  + `</td>
-                <td class="row-cell">`+ data[i].income.toFixed(2) + `</td>
-            </tr>`;
+            console.log(i)
+            // _html += `<tr>
+            //     <td class="row-cell">`+ formatDateTime(data[i].ctime) + `</td>
+            //     <td class="row-cell">`+ data[i].box1.toFixed(2) + `</td>
+            //     <td class="row-cell">`+ data[i].box2.toFixed(2) + `</td>
+            //     <td class="row-cell">`+ data[i].box3.toFixed(2) + `</td>
+            //     <td class="row-cell">`+ data[i].box4.toFixed(2) + `</td>
+            //     <td class="row-cell">`+ data[i].status == 2? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')  + `</td>
+            //     <td class="row-cell">`+ data[i].income.toFixed(2) + `</td>
+            // </tr>`;
         }
         $('#table_userHistory').html(_html);
     },
