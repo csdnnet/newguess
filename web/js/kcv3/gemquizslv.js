@@ -863,9 +863,10 @@ function setTurnMax() {
 }
 
 function setTurnHalve() {
-    var half = turncost / 2 . toFixed(2);
+    var half = (turncost / 2) . toFixed(2);
     if (half > turnMin) {
-        turncost /= 2 . toFixed(2);
+        turncost /= 2;
+        turncost = turncost . toFixed(2)
         renderTurnCost();
     }
 }
