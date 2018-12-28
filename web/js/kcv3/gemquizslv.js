@@ -966,6 +966,9 @@ gemBtn.on('click', judCash);
     }
     getPep();
     clipboard = new ClipboardJS('#btn_copyshare');
-    clipboard.on('success', function (e) {});
+    clipboard.on('success', function (e) {
+        popTip('复制成功');
+        $('#quiz-share-pop').hide();
+    });
     // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
 })();
