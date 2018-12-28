@@ -1130,7 +1130,7 @@ class CUtil {
 
         $crc = 0x0000;
         for ($i = 0; $i < strlen($input); $i++) {
-            $crc = $crc_table[(($crc >> 8) ^ ord($ptr[$i]))] ^ (($crc << 8) & 0x00FFFF);
+            $crc = $crc_table[(($crc >> 8) ^ ord($input[$i]))] ^ (($crc << 8) & 0x00FFFF);
         }
         return $crc;
     }
