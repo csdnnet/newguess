@@ -36,7 +36,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" id='quiz-GG' style="display: none;">
+        <div class="quiz" id='quiz-GG'>
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
@@ -72,7 +72,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div>
-                    <i class="i-kuanggong"></i>
+                    <i class="i-kuanggong" style="display: ;"></i>
                 </div>
 
                 <!--                <ul class="gamelist"></ul>-->
@@ -109,7 +109,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <em class="on" id='norbet'>普 通</em>
                     </div>
                 </div> -->
-                <ul class="handler-list wbox" id="cot">
+                <ul class="handler-list wbox" id="cot" style="display: ;">
                     <li class="redgem">
                         <p>猜中赚<span id="mul2">2倍</span></p>
                         <!-- icon -->
@@ -155,8 +155,8 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
                     <div class="btn-num-wrap"><span id="turn_cost">10</span> GXC</div>
-                    <button class="btn-double" id="turn_double"> 2倍 </button>
                     <button class="btn-max" id="turn_max"> MAX </button>
+                    <button class="btn-double" id="turn_double"> 2倍 </button>
                 </div>
                 <div class="btn-box btn-box-bot">
                     <button class="btn-pay" id="btn_turn"> 投入 </button>
@@ -174,7 +174,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             </div>
 
             <!-- 统计 -->
-            <div class="cale-box">
+            <div class="cale-box" style="display: ;">
                 <dl class="calc calc-pre wbox" id="roc">
                     <dt>昨日：</dt>
                     <dd class="calcbox lastred">
