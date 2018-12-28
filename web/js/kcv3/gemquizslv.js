@@ -800,6 +800,7 @@ function animation(ele, imgArr) {
     var index = 0;
     var imgsLen = imgArr.length;
     (function run() {
+        console.log(imgArr[index])
         ele.style.backgroundImage = imgArr[index];
         index++;
         if (index >= imgsLen) {
@@ -810,7 +811,7 @@ function animation(ele, imgArr) {
 }
 
 function loadImage(arr, callback) {
-    for (var i = 0, len = arr.length, completenum; i < len; i++) {
+    for (var i = 0, len = arr.length, completenum = 0; i < len; i++) {
         var img = new Image();
         img.onload = function () {
             img.onload = null;
