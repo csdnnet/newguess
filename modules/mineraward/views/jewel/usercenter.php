@@ -129,14 +129,37 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        <div class="g-popwp" style="display: ;">
+        <div class="g-popwp " style="display: ;">
             <div class="record">
-                <ul class="record-list">
+                <ul class="record-list ">
                     <li >
-                        <a class="arrowlink">
-                            <h3>1111</h3>
-                            <p>111111</p>
-                        </a>
+                        <ul class="wbox">
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                        </ul>
+
                     </li>
                 </ul>
             </div>
