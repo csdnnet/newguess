@@ -73,7 +73,7 @@ class GXCApi {
                 ])
                 ->post($url);
         if ($response) {
-            return $info = json_decode($info, true);
+            return $info = json_decode($response, true);
         }
         return false;
     }
