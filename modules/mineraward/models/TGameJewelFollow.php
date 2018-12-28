@@ -105,7 +105,7 @@ class TGameJewelFollow extends CGameActiveRecord {
             $cmd->bindParam(":turnid", $turnid);
             $cmd->bindParam(":uid", $uid);
             $cmd->bindParam(":cost", $cost);
-            $cmd->bindParam(":description", $description);
+            $cmd->bindParam(":des", $description);
             $cmd->bindParam(":time", $time);
             $cmd->bindParam(":orderid", $orderid);
             $cmd->bindParam(":extint", $extint); //邀请人奖励
