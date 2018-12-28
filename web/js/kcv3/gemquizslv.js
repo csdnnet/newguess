@@ -800,27 +800,25 @@ function animation(ele, imgArr) {
     var index = 0;
     var imgsLen = imgArr.length;
     (function run() {
-        console.log(imgArr[index])
-        ele.style.backgroundImage = imgArr[index];
+        ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
         index++;
         if (index >= imgsLen) {
             index = 0;
         }
-        setTimeout(run, 50);
+        setTimeout(run, 40);
     })();
 }
 
 function loadImage(arr, callback) {
-    for (var i = 0, len = arr.length, completenum = 0; i < len; i++) {
-        var img = new Image();
-        img.onload = function () {
-            img.onload = null;
+    for (var i = 0, len = arr.length, completenum = 0, arrimg = []; i < len; i++) {
+        arrimg[i] = new Image();
+        arrimg[i].src = arr[i];
+        arrimg[i].onload = function () {
             completenum++;
             if (completenum >= len) {
-                callback(arr);
+                callback(arrimg);
             }
         }
-        img.src = arr[i];
     }
 }
 
@@ -989,6 +987,6 @@ gemBtn.on('click', judCash);
         imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
     }
     loadImage(imgArr, function (newimgArr) {
-        animation(document.getElementById('i-kuanggong'), newimgArr);
+        animation(document.getElementsByClassName('i-kuanggong')[0], newimgArr);
     });
 })();
