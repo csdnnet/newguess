@@ -118,6 +118,7 @@ var userHistory = {
     renderUserHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
+            console.log(data[i].box1)
             _html += '<tr>' +
                 '<td class="row-cell">' + formatDateTime(data[i].ctime) + '</td>' +
                 '<td class="row-cell">' + data[i].box1.toFixed(2) + '</td>' +
