@@ -537,7 +537,7 @@ var Ani = {
             }
             ngetGem.show();
         } else {
-            getGem.show().find('em').text(gemNum.toFixed(2));
+            getGem.show().find('em').text(parseFloat(gemNum));
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
@@ -693,7 +693,7 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
+                                    textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
                                     // Ani.info();
                                     //             getPep();
                                     //         });
