@@ -124,7 +124,7 @@ html,body{ height:100%;}
 .btn-harf{ float: left; width: 146px; height: 100%; border-radius: 10px 0 0 10px; }
 .btn-harf:active{ background-color: #666; }
 .btn-num-wrap{ float: left; width: 276px; height: 100%; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 60px; }
-.btn-double{ width: 153px; }
+.btn-double{ width: 146px; height: 100%; }
 .btn-max{ width: 140px; height: 100%; }
 .btn-box-bot button{ width: 333px; height: 100%; border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
 .btn-reset{ float: right; background-color: #8b9091; }
