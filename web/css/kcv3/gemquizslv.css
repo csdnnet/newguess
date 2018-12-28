@@ -130,8 +130,8 @@ html,body{ height:100%;}
 .btn-num-wrap{ float: left; width: 220px; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; }
 .btn-num-wrap input { float: left; height: 60px; width: 200px; color: #fff; background-color: #3c4243; font-size: 28px; text-indent: 40px; line-height: 60px; }
 .btn-double{ float: right; width: 140px; }
-.btn-add{float: left; height: 80px; width: 50px; background-color: #3c4243; background-image: url(/img/kcv3/gemquiz/icon_add.png); background-repeat:no-repeat; background-size:100% 100%; }
-.btn-reduce{float: left; height: 80px; width: 50px; background-color: #3c4243; background-image: url(/img/kcv3/gemquiz/icon_reduce.png); background-repeat:no-repeat; background-size:100% 100%; }
+.btn-add{float: left; height: 80px; width: 45px; background-color: #3c4243; background-image: url(/img/kcv3/gemquiz/icon_add.png); background-repeat:no-repeat; background-size:100% 100%; }
+.btn-reduce{float: left; height: 80px; width: 45px; background-color: #3c4243; background-image: url(/img/kcv3/gemquiz/icon_reduce.png); background-repeat:no-repeat; background-size:100% 100%; }
 .btn-max{ float: right; width: 140px; border-radius: 0 10px 10px 0;  }
 .btn-box-bot button{ border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }
 .btn-box-bot {height: 120px; }

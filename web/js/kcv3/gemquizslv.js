@@ -870,6 +870,22 @@ function setTurnDouble() {
     }
 }
 
+function setTurnAdd(){
+    var add = turncost + 1;
+    if (add <= mycrypto) {
+        turncost++;
+        renderTurnCost();
+    }
+}
+
+function setTurnReduce(){
+    var reduce = turncost - 1;
+    if (reduce >= turnMin) {
+        turncost--;
+        renderTurnCost();
+    }
+}
+
 function setTurnMax() {
     if (mycrypto >= 1) {
         turncost = mycrypto.toFixed(2);
@@ -938,6 +954,10 @@ function recharge() {
     }
 }
 
+//reduce
+$('#turn_reduce').on('click', setTurnReduce);
+//add
+$('#turn_add').on('click', setTurnAdd);
 //加倍
 $('#turn_double').on('click', setTurnDouble);
 //max
