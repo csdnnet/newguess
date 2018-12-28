@@ -873,7 +873,7 @@ function setTurnDouble() {
 function setTurnAdd() {
     var add = turncost + 1;
     if (add <= mycrypto) {
-        turncost = (ParseFloat(turncost + 1)).toFixed(2);
+        turncost = (parseFloat(turncost + 1)).toFixed(2);
         renderTurnCost();
     }
 }
