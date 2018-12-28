@@ -74,7 +74,9 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <div>
                     <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
                 </div>
-
+                <p class="account-rule-box" id="btn_rule">
+                    <i class="rule-icon"></i>
+                </p>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
                     <ul class="wbox" id="alc">
@@ -159,19 +161,17 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                 </div>
                 <div class="btn-box btn-box-bot">
-                    <button class="btn-pay" id="btn_turn"> 投入 </button>
+                    <button class="account-pay" id="btn_openpay">充值</button>
                     <button class="btn-reset" id="turn_reset"> 重置 </button>
+                    <button class="btn-pay" id="btn_turn"> 投入 </button>
+                    <div class="account-box">
+                        <p class="account-num"><span>账户余额：<em id="text_balance">-</em>GXC</span></p>
+                    </div>
                 </div>
                 <!-- <button></button> -->
             </div>
 
-            <div class="account-box">
-                <p class="account-num"><span>账户余额：</span> <span><em id="text_balance">-</em>GXC</span></p>
-                <button class="account-pay" id="btn_openpay">充值</button>
-                <p class="account-rule-box" id="btn_rule">
-                    <i class="rule-icon"></i>规则
-                </p>
-            </div>
+
 
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">
