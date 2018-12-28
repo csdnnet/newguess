@@ -48,20 +48,20 @@ function popTip(msg) {
     popid.show();
 };
 
-function formatDateTime(inputTime) {    
-    var date = new Date(inputTime);  
-    var y = date.getFullYear();    
-    var m = date.getMonth() + 1;    
-    m = m < 10 ? ('0' + m) : m;    
-    var d = date.getDate();    
-    d = d < 10 ? ('0' + d) : d;    
-    var h = date.getHours();  
-    h = h < 10 ? ('0' + h) : h;  
-    var minute = date.getMinutes();  
-    var second = date.getSeconds();  
-    minute = minute < 10 ? ('0' + minute) : minute;    
-    second = second < 10 ? ('0' + second) : second;   
-    return y + '-' + m + '-' + d+' '+h+':'+minute+':'+second;    
+function formatDateTime(inputTime) {
+    var date = new Date(inputTime);
+    var y = date.getFullYear();
+    var m = date.getMonth() + 1;
+    m = m < 10 ? ('0' + m) : m;
+    var d = date.getDate();
+    d = d < 10 ? ('0' + d) : d;
+    var h = date.getHours();
+    h = h < 10 ? ('0' + h) : h;
+    var minute = date.getMinutes();
+    var second = date.getSeconds();
+    minute = minute < 10 ? ('0' + minute) : minute;
+    second = second < 10 ? ('0' + second) : second;
+    return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
 }
 
 
@@ -117,18 +117,16 @@ var userHistory = {
     },
     renderUserHistory: function (data) {
         _html = '';
-        console.log(data.length);
         for (var i = 0, len = data.length; i < len; i++) {
-            console.log(i)
-            // _html += `<tr>
-            //     <td class="row-cell">`+ formatDateTime(data[i].ctime) + `</td>
-            //     <td class="row-cell">`+ data[i].box1.toFixed(2) + `</td>
-            //     <td class="row-cell">`+ data[i].box2.toFixed(2) + `</td>
-            //     <td class="row-cell">`+ data[i].box3.toFixed(2) + `</td>
-            //     <td class="row-cell">`+ data[i].box4.toFixed(2) + `</td>
-            //     <td class="row-cell">`+ data[i].status == 2? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')  + `</td>
-            //     <td class="row-cell">`+ data[i].income.toFixed(2) + `</td>
-            // </tr>`;
+            _html += '<tr>' +
+                '<td class="row-cell">' + formatDateTime(data[i].ctime) + '</td>' +
+                '<td class="row-cell">' + data[i].box1.toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].box2.toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].box3.toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].box4.toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].status == 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
+                '<td class="row-cell">' + data[i].income.toFixed(2) + '</td>' + 
+            '</tr>';
         }
         $('#table_userHistory').html(_html);
     },
