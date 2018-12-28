@@ -60,7 +60,7 @@ html,body{ height:100%;}
 .icon-box ul li i.i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
 .icon-box ul li i.i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .icon-box ul li i.i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
-.icon-box ul li i.i-jewel-question{ background-image:url(/img/kcv3/gemquiz/icon_question.png);}
+.icon-box ul li i.i-jewel-question{ background-image:url(/img/kcv3/gemquiz/icon_question.png); background-size: 70%; }
 
 
 .cutstone p span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
