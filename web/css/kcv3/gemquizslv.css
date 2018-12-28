@@ -89,6 +89,7 @@ html,body{ height:100%;}
 .jewelsum .i-jewel-green{ background-image:url(/img/kcv3/gemquiz/icon_guess2.png);}
 .jewelsum .i-jewel-blue{ background-image:url(/img/kcv3/gemquiz/icon_guess3.png);}
 .jewelsum .i-jewel-purple{ background-image:url(/img/kcv3/gemquiz/icon_guess4.png);}
+.jewelsum .i-jewel-question{ background-image:url(/img/kcv3/gemquiz/icon_question.png);}
 
 /* 猜中赚part */
 .handler{ position:relative; width:100%px; height: 222px; }
