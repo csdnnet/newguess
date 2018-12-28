@@ -123,22 +123,22 @@ var userHistory = {
             box3 = parseFloat(data[i].box3) || 0;
             box4 = parseFloat(data[i].box4) || 0;
             _html += '<tr>' +
-                '<td class="row-cell">' + formatDateTime(data[i].ctime) + '</td>' +
+                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
                 '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
+                '<td class="row-cell">' + (data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')) + '</td>' +
                 '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' + 
             '</tr>';
         }
         $('#table_userHistory').html(_html);
     },
 }
-userHistory.getUserHistory();
+
 
 //投注历史
-var history = {
+var gameHistory = {
     getHistory: function () {
         $.ajax({
             url: config.getHistory,
@@ -149,7 +149,7 @@ var history = {
                 var data = ret.data;
                 switch (ret.r) {
                     case 0:
-                        // history.renderHistory(data);
+                        gameHistory.renderHistory(data.history);
                         break;
                     default:
                 }
@@ -162,21 +162,46 @@ var history = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += `<tr>
-                <td class="row-cell">`+ data[i].ctime + `</td>
-                <td class="row-cell">`+ data[i].box1 + `</td>
-                <td class="row-cell">`+ data[i].box2 + `</td>
-                <td class="row-cell">`+ data[i].box3 + `</td>
-                <td class="row-cell">`+ data[i].box4 + `</td>
-                <td class="row-cell">`+ data[i].status + `</td>
-                <td class="row-cell">`+ data[i].income + `</td>
+                <td class="row-cell-x">`+ data[i].roundid + `</td>
+                <td class="row-cell-x">`+ data[i].turnid + `</td>
+                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
+                <td class="row-cell-x">`+ data[i].status + `</td>
+                <td class="row-cell-x">`+ data[i].locked_block + `</td>
+                <td class="row-cell-x">`+ data[i].resultboxid + `</td>
+                <td class="row-cell-x">`+ data[i].resultmul + `</td>
+                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
+                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].start) * 1000) + `</td>
+                <td class="row-cell-x">`+ data[i].settlement_block + `</td>
             </tr>`
         }
         $('#table_history').html(_html);
+
+// locked_block: "{"blockId":15881042,"blockHash":"00f253523cd04f023c9c874e415cfffe70ee4eb0","blockTime":"2018-12-28T17:28:54"}"
+// overtime: "1546018144"
+// resultboxid: "2"
+// resultmul: "3.0000"
+// roundid: "15"
+// settlement_block: "{"blockId":15881043,"blockHash":"00f2535351a5361f3aba38193e07b8e26deb2be8","blockTime":"2018-12-28T17:28:57"}"
+// settletime: "1546018134"
+// start: "1546018074"
+// status: "2"
+// turnid: "12"
+        
     },
 }
 
 $('#btn_openwithdrawpop').on('click', function () {
     $('#pop_withdraw').show();
+});
+
+$('#btn_openmyhistory').on('click', function(){
+    $('#pop_userHistory').show();
+    userHistory.getUserHistory();
+});
+gameHistory.getHistory();
+$('#btn_openmy').on('click', function(){
+    $('#pop_history').show();
+    gameHistory.getHistory();
 });
 
 $('#btn_withdraw').on('click', function () {
@@ -185,6 +210,14 @@ $('#btn_withdraw').on('click', function () {
 
 $('#btn_closewithdrawpop').on('click', function () {
     $('#pop_withdraw').hide();
+});
+
+$('#btn_closeuserhispop').on('click', function(){
+    $('#pop_userHistory').hide();
+});
+
+$('#btn_closehispop').on('click', function(){
+    $('#pop_history').hide();
 });
 
 /*错误提示框隐藏并且重新刷新数据*/

@@ -52,20 +52,60 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             /* 纪录 */
             .g-popwp{ display: block; width:750px; height:100%; }
             .re-table-box table{ width: 100%; border-collapse: collapse; }
+            .re-table-title {height: 80px; line-height: 80px; font-size: 40px; text-align: center;}
+            .re-table-title i {position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center;}
             /* 每行 */
-            .row-cell{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; }
-            .row-cell:nth-child(6){ width: 22%; }
+            .row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
             /* thead */
-            .re-thead{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); }
-            .re-thead tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; padding: 0; }
+            .re-thead,.re-thead-x{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
+            .re-thead tr th,.re-thead-x tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; }
+            .re-thead tr th:nth-child(1){ width: 30%; }
+            .re-thead tr th:nth-child(2){ width: 10%; }
+            .re-thead tr th:nth-child(3){ width: 10%; }
+            .re-thead tr th:nth-child(4){ width: 10%; }
+            .re-thead tr th:nth-child(5){ width: 10%; }
+            .re-thead tr th:nth-child(6){ width: 10%; }
+            .re-thead tr th:nth-child(7){ width: 10%; }
             /* tbody */
             .re-table-num{ height: calc(100% - 75px); overflow: hidden; overflow-y:auto; }
-            .re-tbody tr td{ font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd;} 
+            .re-tbody tr td,.re-thead-x tr td{ font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd; } 
+            .re-tbody tr td:nth-child(1){ width: 30%; }
+            .re-tbody tr td:nth-child(2){ width: 10%; }
+            .re-tbody tr td:nth-child(3){ width: 10%; }
+            .re-tbody tr td:nth-child(4){ width: 10%; }
+            .re-tbody tr td:nth-child(5){ width: 10%; }
+            .re-tbody tr td:nth-child(6){ width: 10%; }
+            .re-tbody tr td:nth-child(7){ width: 10%; }
+
+
+            /* 账户详情 */
+            .re-table-box-x{ width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto; }
+            .re-thead-x{ width: 200%; height: 80px;  }
+            .re-thead-x tr th:nth-child(1){ width: 10%; }
+            .re-thead-x tr th:nth-child(2){ width: 10%; }
+            .re-thead-x tr th:nth-child(3){ width: 10%; }
+            .re-thead-x tr th:nth-child(4){ width: 10%; }
+            .re-thead-x tr th:nth-child(5){ width: 10%; }
+            .re-thead-x tr th:nth-child(6){ width: 10%; }
+            .re-thead-x tr th:nth-child(7){ width: 10%; }
+            .re-thead-x tr th:nth-child(8){ width: 10%; }
+            .re-thead-x tr th:nth-child(9){ width: 10%; }
+            .re-thead-x tr th:nth-child(10){ width: 10%; }
+            .re-tbody-x tr td:nth-child(1){ width: 10%; }
+            .re-tbody-x tr td:nth-child(2){ width: 10%; }
+            .re-tbody-x tr td:nth-child(3){ width: 10%; }
+            .re-tbody-x tr td:nth-child(4){ width: 10%; }
+            .re-tbody-x tr td:nth-child(5){ width: 10%; }
+            .re-tbody-x tr td:nth-child(6){ width: 10%; }
+            .re-tbody-x tr td:nth-child(7){ width: 10%; }
+            .re-tbody-x tr td:nth-child(8){ width: 10%; }
+            .re-tbody-x tr td:nth-child(9){ width: 10%; }
+            .re-tbody-x tr td:nth-child(10){ width: 10%; }
         </style>
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz quiz-center" id='per-center' style="display: none">
+        <div class="quiz quiz-center" id='per-center'>
             <div class="quiz-center-avatar">
                 <div class="quiz-avatar-box">
                     <img class="quiz-avatar" id="avator" src="/img/kcv3/usercenter/per_avatar.png" />
@@ -76,7 +116,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             <div class="quiz-per-box">
                 <ul class="quiz-per-ul">
                     <li id="btn_openmyhistory">
-                        <a >
+                        <a>
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
                             <span>游戏历史</span>
                             <i class="quiz-arrow"></i>
@@ -143,7 +183,8 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        <div class="g-popwp" style="display: ;" id="pop_userHistory">
+        <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_userHistory">
+            <div class="re-table-title">游戏历史<i id="btn_closeuserhispop"> X </i></div>
             <!-- 表头 固定表头 -->
             <div class="re-table-box">
                 <table class="re-thead">
@@ -160,7 +201,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                     </thead>
                 </table>
             </div>
-            
+
             <!-- 表身 -->
             <div  class="re-table-box re-table-num">
                 <table>
@@ -170,34 +211,42 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                 </table>
             </div>
         </div>
+        <!--data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，
+        locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，
+        settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数-->
 
-        <div class="g-popwp" style="display: none;" id="pop_history">
-            <!-- 表头 固定表头 -->
-            <div class="re-table-box">
-                <table class="re-thead">
-                    <thead>
+<!--         <div class="accordion" id="pop_history" style="display: none;">
+        </div> -->
+
+
+
+        <div class="g-popwp quiz-pop" style="display: ; background-color: #fff" id="pop_history">
+            <div class="re-table-title">账户详情<i id="btn_closehispop"> X </i></div>
+             <!-- 表头 固定表头  -->
+            <div class="re-table-box-x">
+                <table >
+                    <thead class="re-thead-x">
                         <tr>
-                            <th class="row-cell">结算时间</th>
-                            <th class="row-cell">本局结束时间戳</th>
-                            <th class="row-cell">状态</th>
-                            <th class="row-cell">本局锁定时最新区块信息</th>
-                            <th class="row-cell">开奖box的ID</th>
-                            <th class="row-cell">返奖倍数</th>
-                            <th class="row-cell">奖励</th>
+                            <th class="row-cell-x">局数</th>
+                            <th class="row-cell-x">轮次</th>
+                            <th class="row-cell-x">本局结束时间戳</th>
+                            <th class="row-cell-x">状态</th>
+                            <th class="row-cell-x">本局锁定时最新区块信息</th>
+                            <th class="row-cell-x">开奖box的ID</th>
+                            <th class="row-cell-x">返奖倍数</th>
+                            <th class="row-cell-x">结算时间戳</th>
+                            <th class="row-cell-x">开始时间戳</th>
+                            <th class="row-cell-x">区块信息</th>
                         </tr>
                     </thead>
-                </table>
-            </div>
-            <!--data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数-->
-            <!-- 表身 -->
-            <div  class="re-table-box re-table-num">
-                <table>
                     <tbody class="re-tbody" id="table_history">
                         <tr></tr>
                     </tbody>
                 </table>
             </div>
+<!--             data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数 -->
         </div>
+        
         <?php $this->endBody() ?>     
         <script>
             // 初始化
