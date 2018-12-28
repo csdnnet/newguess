@@ -857,21 +857,21 @@ function setTurnDouble() {
 
 function setTurnMax() {
     if (mycrypto >= 1) {
-        turncost = mycrypto;
+        turncost = mycrypto . toFixed(2);
     }
     renderTurnCost();
 }
 
 function setTurnHalve() {
-    var half = turncost / 2;
+    var half = turncost / 2 . toFixed(2);
     if (half > turnMin) {
-        turncost /= 2;
+        turncost /= 2 . toFixed(2);
         renderTurnCost();
     }
 }
 
 function setTurnReset() {
-    turncost = turnDefault;
+    turncost = turnDefault . toFixed(2);
     renderTurnCost();
 }
 
