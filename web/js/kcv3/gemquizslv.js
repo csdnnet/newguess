@@ -816,10 +816,10 @@ function loadImage(arr, callback) {
             img.onload = null;
             completenum++;
             if (completenum >= len) {
-                callback();
+                callback(arr);
             }
         }
-        img.src = url;
+        img.src = arr[i];
     }
 }
 
@@ -987,7 +987,7 @@ gemBtn.on('click', judCash);
     for (var i = 0; i < imgLen; i++) {
         imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
     }
-    loadImage(imgArr, function () {
-        animation(document.getElementById('i-kuanggong'), imgArr);
+    loadImage(imgArr, function (newimgArr) {
+        animation(document.getElementById('i-kuanggong'), newimgArr);
     });
 })();
