@@ -117,14 +117,17 @@ var userHistory = {
     },
     renderUserHistory: function (data) {
         _html = '';
-        for (var i = 0, len = data.length; i < len; i++) {
-            console.log(data[i].box1)
+        for (var i = 0, len = data.length, box1, box2, box3, box4; i < len; i++) {
+            box1 = data[i].box1 || 0;
+            box2 = data[i].box2 || 0;
+            box3 = data[i].box3 || 0;
+            box4 = data[i].box4 || 0;
             _html += '<tr>' +
                 '<td class="row-cell">' + formatDateTime(data[i].ctime) + '</td>' +
-                '<td class="row-cell">' + (data[i].box1).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (data[i].box2).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (data[i].box3).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (data[i].box4).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + data[i].status == 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
                 '<td class="row-cell">' + data[i].income.toFixed(2) + '</td>' + 
             '</tr>';
