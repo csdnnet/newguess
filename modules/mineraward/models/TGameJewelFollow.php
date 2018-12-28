@@ -5,6 +5,7 @@ namespace app\modules\mineraward\models;
 use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
+use app\models\CUtil;
 
 /**
  * This is the model class for table "t_game_jewel_follow".
@@ -38,14 +39,14 @@ class TGameJewelFollow extends CGameActiveRecord {
             } catch (Exception $e) {
                 $db->createCommand()->createTable($logTableName, array(
                     'id'      => 'pk',
-                    'roundid' => 'int(11)',
-                    'turnid'  => 'int(11)',
-                    'userid'  => 'int(11)',
+                    'roundid' => 'int(11) NOT NULL ',
+                    'turnid'  => 'int(11) NOT NULL',
+                    'userid'  => 'int(11) NOT NULL ',
                     'type'    => "int(11) DEFAULT '1'",
-                    'cost'    => 'decimal(20,8)',
-                    'des'     => 'text CHARACTER SET utf8',
-                    'ctime'   => 'int(11)',
-                    'orderid' => 'varchar(64)',
+                    'cost'    => 'decimal(20,8) default 0',
+                    'des'     => 'text CHARACTER SET utf8 default ""',
+                    'ctime'   => 'int(11) default 0',
+                    'orderid' => 'varchar(64) default "" ',
                 ))->execute();
             }
         }
@@ -82,7 +83,7 @@ class TGameJewelFollow extends CGameActiveRecord {
     );
 
     public static function saveFollow($roundid, $turnid, $userid, $number, $type = 0, $orderid = -1) {
-        $cost = intval($number);
+        $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
         }
@@ -97,13 +98,19 @@ class TGameJewelFollow extends CGameActiveRecord {
             $tablename  = self::tableName();
             $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid, userid, cost,des,ctime,orderid)VALUE ({$roundid},{$turnid},{$uid},{$cost},'{$description}',{$time},'{$orderid}')";
-
-            $cmd = $connection->createCommand($sql);
+            $sql        = "insert into {$tablename}(roundid, turnid, userid, cost,des,ctime,orderid)VALUE (:roundid, :turnid, :userid, :cost,:des,:ctime,:orderid)";
+            $cmd        = $connection->createCommand($sql);
+            $cmd->bindParam(":roundid", $roundid);
+            $cmd->bindParam(":turnid", $turnid);
+            $cmd->bindParam(":uid", $uid);
+            $cmd->bindParam(":cost", $cost);
+            $cmd->bindParam(":description", $description);
+            $cmd->bindParam(":time", $time);
+            $cmd->bindParam(":orderid", $orderid);
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'gameJewel');
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'gamejewel');
             return array('r' => 99, 'rd' => '系统错误');
         }
     }

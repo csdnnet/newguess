@@ -149,9 +149,9 @@ var render = {
     gemMul: function (obj) {
         cot.hide();
         mul2.text(obj.red > 0 ? (obj.red > 10000 ? (obj.red / 10000 * 2).toFixed(2) + '万' : obj.red * 2) : '2倍');
-        mul3.text(obj.green > 0 ? (obj.green > 10000 ? (obj.green / 10000 * 3).toFixed(2) + '万' : obj.red * 3) : '3倍');
-        mul4.text(obj.blue > 0 ? (obj.blue > 10000 ? (obj.blue / 10000 * 6).toFixed(2) + '万' : obj.red * 6) : '6倍');
-        mul30.text(obj.purple > 0 ? (obj.purple > 10000 ? (obj.purple / 10000 * 50).toFixed(2) + '万' : obj.red * 50) : '50倍');
+        mul3.text(obj.green > 0 ? (obj.green > 10000 ? (obj.green / 10000 * 3).toFixed(2) + '万' : obj.green * 3) : '3倍');
+        mul4.text(obj.blue > 0 ? (obj.blue > 10000 ? (obj.blue / 10000 * 6).toFixed(2) + '万' : obj.blue * 6) : '6倍');
+        mul30.text(obj.purple > 0 ? (obj.purple > 10000 ? (obj.purple / 10000 * 50).toFixed(2) + '万' : obj.purple * 50) : '50倍');
         cot.show();
     },
     /*矿石数量重置*/
@@ -693,7 +693,7 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    textNotice.html('恭喜矿主ID：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
+                                    textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseInt(_godNum) + '' + '</em>GXC');
                                     // Ani.info();
                                     //             getPep();
                                     //         });

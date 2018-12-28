@@ -32,7 +32,7 @@ class TGuessJewel extends CGameActiveRecord {
     const SUPER_MULTI                 = 40;
     const SUPER_STEP                  = 10000;
 
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 

@@ -54,21 +54,21 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 
             <div class="quiz-per-box">
                 <ul class="quiz-per-ul">
-                    <li>
+                    <li id="btn_openmyhistory">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
                             <span>我的流水</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
-                    <li>
+                    <li id="btn_openmy">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_account.png" />
                             <span>账户余额</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
-                    <li>
+                    <li id="btn_openshare">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_invite.png" />
                             <span>我的邀请</span>
@@ -201,7 +201,7 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                             var data = ret.data;
                             switch (ret.r) {
                                 case 0:
-                                    popTip('提现' + value +'GXC成功');
+                                    popTip('提现' + value + 'GXC成功');
                                     $('#pop_withdraw').hide();
                                     break;
                                 default:

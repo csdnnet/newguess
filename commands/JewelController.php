@@ -22,6 +22,7 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use yii\base\Exception;
 use app\models\CUtil;
+use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends Controller {
 
@@ -279,15 +280,21 @@ class JewelController extends Controller {
                                 $systemincome += $willincome;
 
                                 $mul = $lastguessJewel["mul{$resultboxid}"];
-                                if ($targetcose > ( $systemincome * 0.8)) {
+                                if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {
                                     $mul = ($systemincome * 0.8) / $allcost['sumbox'];
                                 }
                                 $mul = round($mul, 4);
 
+                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
+
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
-                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
+
+                                        $shared_id = TGameUser::getSharedByUserId($item['userid']);
+
+                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * ($shared_id ? 0.968 : 0.97); //3%作为平台收益
 
                                         if ($cost > 0) {
                                             $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
@@ -403,6 +410,8 @@ class JewelController extends Controller {
                                     try {
                                         $transaction = TGameConfig::getDb()->beginTransaction();
 
+                                        echo date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
+
                                         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
@@ -487,7 +496,7 @@ class JewelController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
                             } catch (Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 99, $ex->getMessage(), microtime(true) - $start, 'error', 'gamejewel');
-                                return ['r' => 99, 'rd' => '系统繁忙'];
+                                return ['r' => 99, 'rd' => '系统繁忙:' . $ex->getMessage()];
                             }
 
                             if ($roundid % 12 == 0 && $turnid == TGuessJewelRound::MAXROUNDID) {
@@ -522,7 +531,7 @@ class JewelController extends Controller {
                     unset($lastguessJewel);
                 } catch (Exception $ex) {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', 'gamejewel');
-                    echo json_encode(['r' => 98, 'rd' => '游戏异常退出']);
+                    echo json_encode(['r' => 98, 'rd' => '游戏异常退出' . json_encode($ex->getMessage())]);
                     break;
                 }
             } else {

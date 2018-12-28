@@ -66,11 +66,13 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'locked_block'     => "varchar(256) DEFAULT '' COMMENT 'before settlement locked block info json'",
                     'settlement_block' => "varchar(256) DEFAULT '' COMMENT 'settlement locked block info json'",
                     'resultboxid'      => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
+                    'cost'             => "decimal(20,8) DEFAULT 0",
                     'dot1'             => "decimal(20,8) DEFAULT 0",
                     'dot2'             => "decimal(20,8) DEFAULT 0",
                     'dot3'             => "decimal(20,8) DEFAULT 0",
                     'dot4'             => "decimal(20,8) DEFAULT 0",
                     'dotincome'        => "decimal(20,8) DEFAULT 0 COMMENT 'dot收入'",
+                    'resultmul'        => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
                         ), $tableOptions)->execute();
                 $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
                 $db->createCommand()->createIndex("index_resultboxid", $tableName, array('resultboxid', 'start'))->execute();

@@ -39,6 +39,11 @@ class GXCApi {
         return false;
     }
 
+    /**
+     * 获取用户信息
+     * @param type $userid
+     * @return boolean
+     */
     public function getUserInfo($userid) {
         $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
         $curl = new \linslin\yii2\curl\Curl();
@@ -51,4 +56,29 @@ class GXCApi {
         return false;
     }
 
+    public function getShareCode($userid) {
+        $curl       = new \linslin\yii2\curl\Curl();
+        $url        = self::getHost() . "/blockcity/blockCode";
+        $postFields = [
+            "title"   => "幸运矿工",
+            "content" => "猜对区块链挖矿矿工赢大奖",
+            "url"     => "http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?shared=" . $userid
+        ];
+        $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
+                ->setOption(CURLOPT_SSL_VERIFYPEER, false)
+                ->setOption(CURLOPT_POST, true)->setRequestBody(json_encode($postFields))
+                ->setHeaders([
+                    'Content-Type'   => 'application/json',
+                    'Content-Length' => strlen(json_encode($postFields))
+                ])
+                ->post($url);
+        if ($response) {
+            return $info = json_decode($info, true);
+        }
+        return false;
+    }
+
+    /**
+      #幸运矿工#复制这条信息，打开布洛克城，即可和你朋友一起[幸运矿工] ¥wehHK45hkoa¥
+     */
 }

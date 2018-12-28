@@ -101,7 +101,7 @@ class CMyController extends Controller {
             return ['r' => 403, 'rd' => '请登录'];
         }
         $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
-        if (!$info) {
+        if (!$info && ($info["code"] == 100 || $info["code"] == "success")) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
         $uid  = $info["data"]["userId"];

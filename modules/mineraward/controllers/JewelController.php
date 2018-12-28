@@ -16,6 +16,7 @@ use app\models\CUtil;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TUser;
 use app\modules\mineraward\models\GXCApi;
+use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends \app\components\CMyController {
 
@@ -44,9 +45,17 @@ class JewelController extends \app\components\CMyController {
     public function actionGemquiz() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
+        $shared       = $this->getRequestParam('get', 'shared', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403 && $agent == "blockcity") {
             return $this->redirect(GXCApi::getAuthUrl());
+        }
+        if ($shared) {
+            $user_id = $this->get_user_id();
+            if ($user_id != $shared) {
+                $sql = "update " . TGameUser::getTableName() . " set extint={$shared} where id={$user_id} and extint=0";
+                TGameUser::getDb()->createCommand($sql)->execute();
+            }
         }
         return $this->render('gemquiz', ['agent' => $agent]);
     }
@@ -210,7 +219,7 @@ class JewelController extends \app\components\CMyController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid, $this->getDevType());
+                        $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floatval($asset['crypto']);
                         } else {
@@ -364,7 +373,7 @@ class JewelController extends \app\components\CMyController {
                     $status = intval($comresult['status']);
 
                     $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
-                    if ($guessjewelconfig == false) {
+                    if (!$guessjewelconfig) {
                         $gamename         = self::GAME_NAME;
                         $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                         $command          = TGameConfig::getDb()->createCommand($sql);
@@ -437,14 +446,39 @@ class JewelController extends \app\components\CMyController {
                                 $resultarray = $command->queryOne();
                                 if ($resultarray && count($resultarray)) {
                                     $resultlist = strval($resultarray['resultlist']);
+                                    $l          = strlen($resultlist);
+                                    if ($l < 30) {
+                                        $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=" . ($rid - 1);
+                                        $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+                                        $resultarray = $command->queryOne();
+                                        if ($resultarray && count($resultarray)) {
+                                            $resultlist = strval($resultarray['resultlist']) . $resultlist;
+                                            $resultlist = substr($resultlist, -30);
+                                        }
+                                    }
                                 } else {
-                                    $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$rid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
+                                    $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$rid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid desc limit 50";
                                     $command     = TGuessJewelRound::getDb()->createCommand($sql);
                                     $resultarray = $command->queryAll();
                                     if ($resultarray && count($resultarray)) {
                                         foreach ($resultarray as $i => $item) {
-                                            $resultlist .= $item['resultboxid'];
+                                            $resultlist = $item['resultboxid'] . $resultlist;
                                         }
+                                    }
+                                    $l = strlen($resultlist);
+                                    if ($l < 30) {
+                                        $limit       = 30 - $l;
+                                        $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid=" . ($rid - 1) . " AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid desc limit " . $limit;
+                                        $command     = TGuessJewelRound::getDb()->createCommand($sql);
+                                        $resultarray = $command->queryAll();
+                                        $resultlist2 = '';
+                                        if ($resultarray && count($resultarray)) {
+                                            foreach ($resultarray as $i => $item) {
+                                                $resultlist2 = $item['resultboxid'] . $resultlist2;
+                                            }
+                                        }
+                                        $resultlist = $resultlist2 . $resultlist;
+                                        $resultlist = substr($resultlist, -30);
                                     }
                                 }
                                 $filecache->set(self::GAME_NAME . 'round', $resultlist, 30);
@@ -523,7 +557,7 @@ class JewelController extends \app\components\CMyController {
         if ($status == TGuessJewelRound::STATUS_GUESSING || $status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING || !$lastround) {
             $t       = $turnid == 1 ? TGuessJewelRound::MAXROUNDID : ($turnid - 1);
             $r       = ($t === TGuessJewelRound::MAXROUNDID) ? ($roundid - 1) : $roundid;
-            $sql     = "select cost,resultboxid,mul1,mul2,mul3,mul4  from " . TGuessJewelRound::getTableName() . " where roundid={$r} AND turnid={$t}";
+            $sql     = "select cost,resultboxid,resultmul  from " . TGuessJewelRound::getTableName() . " where roundid={$r} AND turnid={$t}";
             $command = TGuessJewelRoundTotal::getDb()->createCommand($sql);
             $last    = $command->queryOne();
         } else {
@@ -545,14 +579,14 @@ class JewelController extends \app\components\CMyController {
                                 $top['minerid'][] = $top['minerid'][0];
                             }
                             $info              = GXCApi::getUserInfo($item['userid']);
-                            $nickname          = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname          = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][0] = $nickname;
                         } else {
                             $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                         }
-                        $top['god'] = floatval($item["box"]) * intval($last["mul{$last['resultboxid']}"]);
+                        $top['god'] = floatval($item["box"]) * intval($last["resultmul"]);
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }
@@ -591,7 +625,7 @@ class JewelController extends \app\components\CMyController {
                             $top['minerid'][] = $nickname;
                         }
                         $count      = $item["box{$last['resultboxid']}"];
-                        $top['god'] = floatval($count) * intval($last["mul{$last['resultboxid']}"]);
+                        $top['god'] = floatval($count) * intval($last["resultmul"]);
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }
@@ -939,10 +973,63 @@ class JewelController extends \app\components\CMyController {
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
             $result = GXCApi::getUserInfo($userid);
-            if ($result['code'] == "success") {
+            if ($result['code'] == "success" || $result['code'] == 100) {
                 return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['headimg']];
             }
             return ['r' => -1, 'rd' => $result['message']];
+        }
+        return $ret;
+    }
+
+    public function actionGetCode() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $userid = $this->get_user_id();
+            $result = GXCApi::getShareCode($userid);
+            if ($result['code'] == "success" || $result['code'] == 100) {
+                return ['r' => 0, 'rd' => "OK", 'code' => $result['data']];
+            }
+            return ['r' => -1, 'rd' => $result['message']];
+        }
+        return $ret;
+    }
+
+    /**
+     * 获取历史投返记录
+     * @return type
+     */
+    public function actionUserHistory() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $userid     = $this->get_user_id();
+            $filecache  = Yii::$app->filecache;
+            $lastrecord = $filecache->get(self::GAME_NAME . 'history_' . $userid);
+            if (!$lastrecord) {
+                $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 50";
+                $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                $filecache->set(self::GAME_NAME . 'history_' . $userid, $lastrecord, 30);
+            }
+            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+        }
+        return $ret;
+    }
+
+    /**
+     * 获取历史投返记录
+     * @return type
+     */
+    public function actionHistory() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $filecache  = Yii::$app->filecache;
+            $lastrecord = $filecache->get(self::GAME_NAME . 'history');
+            if (!$lastrecord) {
+                $sql        = "select roundid,turnid,start,settletime,overtime,status,locked_block,settlement_block,resultboxid,resultmul from "
+                        . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 50";
+                $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+                $filecache->set(self::GAME_NAME . 'history', $lastrecord, 30);
+            }
+            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
         return $ret;
     }

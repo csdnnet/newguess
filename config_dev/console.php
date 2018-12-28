@@ -34,7 +34,7 @@ $config = [
                     'levels'         => ['error', 'warning'],
                     'db'             => 'db_logcenter',
                     'logTable'       => 'userlogs',
-                    'categories'     => ["app\\*"],
+                    'categories'     => ["app\\*", "asset", "gamejewel"],
                     'exportInterval' => 10,
                 ],
             ],
@@ -47,7 +47,7 @@ $config = [
             'transport'     => [
                 'class'      => 'Swift_SmtpTransport',
                 'host'       => 'smtp.qq.com',
-                'username'   => '2858449312@qq.com',
+                'username'   => '546427000@qq.com',
                 'password'   => 'vegawrjulmxcdhaj',
                 'port'       => '465',
                 'encryption' => 'ssl',

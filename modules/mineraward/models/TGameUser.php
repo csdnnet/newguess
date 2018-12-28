@@ -33,12 +33,12 @@ class TGameUser extends CGameActiveRecord {
             $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($logTableName, array(
                 'id'     => 'pk',
-                'userid' => 'varchar(64)',
-                'uuid'   => 'varchar(64)',
+                'userid' => 'varchar(64) NOT NULL',
+                'uuid'   => 'varchar(64) NOT NULL',
                 'status' => "int(11) DEFAULT '1'",
-                'cost'   => 'decimal(20,8)',
-                'ctime'  => 'int(11)',
-                'extint' => 'int(11)'
+                'cost'   => 'decimal(20,8) default 0',
+                'ctime'  => 'int(11) default 0',
+                'extint' => 'int(11) default 0'
                     ), $tableOptions)->execute();
             $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
         }
@@ -71,6 +71,15 @@ class TGameUser extends CGameActiveRecord {
         $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
         if ($r) {
             return $r['userid'];
+        }
+        return false;
+    }
+
+    public static function getSharedByUserId($user_id) {
+        $sql = "select extint from " . self::tableName() . " where id=:id ";
+        $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
+        if ($r) {
+            return $r['extint'];
         }
         return false;
     }
