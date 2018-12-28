@@ -101,7 +101,7 @@ html,body{ height:100%;}
 .stageWait{ display:inline-block;}
 .stageWait em{ color: #ff2b2b;}
 
-.handler-list{ font-size:30px; height: 262px; text-align:center; color:#fff;}
+.handler-list{ font-size:30px; height: 220px; text-align:center; color:#fff;}
 .handler-list li{ position:relative; -webkit-box-flex:1; width: 100%;}
 /* 金银铜矿 图标*/
 .jewelbg{ display: block; margin-top: 3px; margin-left: 34px; width:120px; height:120px; background: url(/img/kcv3/gemquiz/bon.png) no-repeat; background-size: 100%;}
