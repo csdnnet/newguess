@@ -5,6 +5,7 @@ namespace app\modules\mineraward\models;
 use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
+use app\modules\mineraward\models\GXCApi;
 
 /**
  * This is the model class for table "t_game_jewel_follow".
@@ -38,7 +39,8 @@ class TGameUser extends CGameActiveRecord {
                 'status' => "int(11) DEFAULT '1'",
                 'cost'   => 'decimal(20,8) default 0',
                 'ctime'  => 'int(11) default 0',
-                'extint' => 'int(11) default 0'
+                'extint' => 'int(11) default 0',
+                'code'   => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
             $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
         }
@@ -92,6 +94,25 @@ class TGameUser extends CGameActiveRecord {
         $r       = $command->execute();
         if ($r) {
             return true;
+        }
+        return false;
+    }
+
+    public static function getSharedCodeByUserid($user_id) {
+        $sql = "select code from " . self::tableName() . " where id=:id ";
+        $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
+        if ($r && $r['code']) {
+            return $r['code'];
+        }
+        $result = GXCApi::getShareCode($user_id);
+        if ($result['code'] == "success" || $result['code'] == 100) {
+            $code    = $result['data'];
+            $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
+            $command = self::getDb()->createCommand($sql);
+            $command->bindParam(":code", $code);
+            $command->bindParam(":id", $user_id);
+            $command->execute();
+            return $code;
         }
         return false;
     }

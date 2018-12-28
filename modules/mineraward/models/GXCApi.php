@@ -44,7 +44,7 @@ class GXCApi {
      * @param type $userid
      * @return boolean
      */
-    public function getUserInfo($userid) {
+    public static function getUserInfo($userid) {
         $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
         $curl = new \linslin\yii2\curl\Curl();
         $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
@@ -56,7 +56,7 @@ class GXCApi {
         return false;
     }
 
-    public function getShareCode($userid) {
+    public static function getShareCode($userid) {
         $curl       = new \linslin\yii2\curl\Curl();
         $url        = self::getHost() . "/blockcity/blockCode";
         $postFields = [
@@ -73,7 +73,7 @@ class GXCApi {
                 ])
                 ->post($url);
         if ($response) {
-            return $info = json_decode($info, true);
+            return $info = json_decode($response, true);
         }
         return false;
     }
