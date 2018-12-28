@@ -537,7 +537,7 @@ var Ani = {
             }
             ngetGem.show();
         } else {
-            getGem.show().find('em').text( gemNum.toFixed(2));
+            getGem.show().find('em').text(gemNum.toFixed(2));
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
@@ -741,7 +741,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if(typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -796,20 +796,31 @@ $('#btn_rule').on('click', function () {
     });
 });
 
-// function animation(ele, imgUrl, imgsLen) {
-//     ele.style.backgroundImage = 'url(' + imgUrl + ')';
-//     var index = 0;
+function animation(ele, imgArr) {
+    var index = 0;
+    var imgsLen = imgArr.length;
+    (function run() {
+        ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+        index++;
+        if (index >= imgsLen) {
+            index = 0;
+        }
+        setTimeout(run, 40);
+    })();
+}
 
-//     function run() {
-//         ele.style.backgroundImage = imgUrl + index + '.png';
-//         index++;
-//         if (index >= imgsLen) {
-//             index = 0;
-//         }
-//         setTimeout(run, 80);
-//     }
-//     run();
-// }
+function loadImage(arr, callback) {
+    for (var i = 0, len = arr.length, completenum = 0, arrimg = []; i < len; i++) {
+        arrimg[i] = new Image();
+        arrimg[i].src = arr[i];
+        arrimg[i].onload = function () {
+            completenum++;
+            if (completenum >= len) {
+                callback(arrimg);
+            }
+        }
+    }
+}
 
 function getURLP(name) {
     var url = window.location.search,
@@ -846,21 +857,22 @@ function setTurnDouble() {
 
 function setTurnMax() {
     if (mycrypto >= 1) {
-        turncost = mycrypto;
+        turncost = mycrypto . toFixed(2);
     }
     renderTurnCost();
 }
 
 function setTurnHalve() {
-    var half = turncost / 2;
+    var half = (turncost / 2) . toFixed(2);
     if (half > turnMin) {
         turncost /= 2;
+        turncost = turncost . toFixed(2)
         renderTurnCost();
     }
 }
 
 function setTurnReset() {
-    turncost = turnDefault;
+    turncost = turnDefault . toFixed(2);
     renderTurnCost();
 }
 
@@ -948,7 +960,7 @@ $('#btn_share').on('click', function () {
     $('#quiz-share-pop').show();
 });
 //关闭分享pop
-$('#btn_hideshare').on('click', function(){
+$('#btn_hideshare').on('click', function () {
     $('#quiz-share-pop').hide();
 })
 //充值
@@ -970,5 +982,12 @@ gemBtn.on('click', judCash);
         popTip('复制成功');
         $('#quiz-share-pop').hide();
     });
-    // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
+    var imgArr = [];
+    var imgLen = 13;
+    for (var i = 0; i < imgLen; i++) {
+        imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+    }
+    loadImage(imgArr, function (newimgArr) {
+        animation(document.getElementsByClassName('i-kuanggong')[0], newimgArr);
+    });
 })();
