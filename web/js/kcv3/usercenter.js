@@ -100,7 +100,7 @@ var userHistory = {
     },
     renderUserHistory: function (data) {
         _html = '';
-        for (var i = 0, len = data.len; i < len; i++) {
+        for (var i = 0, len = data.length; i < len; i++) {
             _html += `<tr>
                 <td class="row-cell">`+ data[i].ctime + `</td>
                 <td class="row-cell">`+ data[i].box1 + `</td>
@@ -109,7 +109,7 @@ var userHistory = {
                 <td class="row-cell">`+ data[i].box4 + `</td>
                 <td class="row-cell">`+ data[i].status + `</td>
                 <td class="row-cell">`+ data[i].income + `</td>
-            </tr>`
+            </tr>`;
         }
         $('#table_history').html(_html);
     },
