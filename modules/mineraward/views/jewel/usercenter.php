@@ -9,6 +9,7 @@ $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
+$bundler->js[]  = 'js/kcv3/usercenter.js';
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
@@ -40,6 +41,12 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             .quiz-img-icon{position: relative;left: 10px;top: 30px;height: 50px;width: 50px;}
             .quiz-per-ul li:nth-child(4){ border-bottom: none; }
             .quiz-arrow {display: inline-block;float: right;background-image: url(/img/kcv3/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
+
+            .record-list li{ position:relative;}
+            .record-list li::after{ position:absolute; left:0; right:0; bottom:0; height:1px; content:""; background-color:#e7e7e7; -webkit-transform:scaleY(.5); -webkit-transform-origin:center bottom;}
+            .arrowlink{ position:relative; display:block; padding:20px; font-size:32px; color:#888;}
+            .arrowlink h3{ font-size:32px; color:#333;}
+            .arrowlink time{ display:inline; margin-right:10px;}
         </style>
     </head>
     <body>
@@ -57,14 +64,14 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <li id="btn_openmyhistory">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
-                            <span>我的流水</span>
+                            <span>游戏历史</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
                     <li id="btn_openmy">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_account.png" />
-                            <span>账户余额</span>
+                            <span>账户详情</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
@@ -121,100 +128,43 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 </div>
             </div>
         </div>
-        <?php $this->endBody() ?>
-        <script>
-            /*配置信息*/
-            var gamename = 'mineraward';
-            var popid = $('#quiz-pop');
-            var config = {
-                getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
-                getUserInfo: "/" + gamename + "/jewel/get-userinfo", //提现
-            };
-            var vConsole = new VConsole();
-            (function () {
-                var zoom = $(window).width() / 750,
-                        winH = $(window).height();
-                /*缩放*/
-                $('div.quiz,div.g-popwp').css({
-                    "-webkit-transform-origin": "top left",
-                    "-webkit-transform": "scale(" + zoom + ")",
-                    "height": winH / zoom
-                });
-                $('#per-center').show();
-                $.ajax({
-                    url: config.getUserInfo,
-                    type: "get",
-                    dataType: "json",
-                    data: {},
-                    success: function (ret) {
-                        var data = ret.data;
-                        switch (ret.r) {
-                            case 0:
-                                var nickname = data.nickname, avator = data.headimg;
-                                $('#nickname').text(nickname);
-                                avator && $('#avator').attr("src", avator);
-                                break;
-                            default:
-                                break;
-                        }
-                    },
-                    error: function (err) {
-                        console.log(err);
-                    }
-                });
-            })();
-            $('#btn_openwithdrawpop').on('click', function () {
-                $('#pop_withdraw').show();
-            });
 
-            $('#btn_withdraw').on('click', function () {
-                withdraw();
-            });
+        <div class="g-popwp " style="display: ;">
+            <div class="record">
+                <ul class="record-list ">
+                    <li >
+                        <ul class="wbox">
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="arrowlink">
+                                    <h3>铁矿</h3>
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                        </ul>
 
-            $('#btn_closewithdrawpop').on('click', function () {
-                $('#pop_withdraw').hide();
-            });
-
-            /*错误提示框隐藏并且重新刷新数据*/
-            $('a.err-hide').on('click', function () {
-                popid.hide();
-            });
-
-            /*错误提示框*/
-            var popTip = function (msg) {
-                popid.find('p.text_cent').html(msg);
-                popid.show();
-            };
-
-            function withdraw() {
-                var value = $('#input_withdrawnumber').val()
-                if (value > 0) {
-                    //提现
-                    $.ajax({
-                        url: config.getWithdraw,
-                        type: "get",
-                        dataType: "json",
-                        data: {
-                            crypto: value
-                        },
-                        success: function (ret) {
-                            var data = ret.data;
-                            switch (ret.r) {
-                                case 0:
-                                    popTip('提现' + value + 'GXC成功');
-                                    $('#pop_withdraw').hide();
-                                    break;
-                                default:
-                                    popTip(ret.rd)
-                            }
-                        },
-                        error: function (err) {
-                            popTip(err);
-                        }
-                    });
-                }
-            }
-        </script>       
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <?php $this->endBody() ?>     
         <script>
             // 初始化
             var vConsole = new VConsole();
