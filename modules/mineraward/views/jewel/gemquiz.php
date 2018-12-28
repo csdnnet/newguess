@@ -156,7 +156,9 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="bet-btn-box">
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
+                    <button class="btn-add" id="turn_add"></button>
                     <div class="btn-num-wrap"><span id="turn_cost">10</span> GXC</div>
+                    <button class="btn-reduce" id="turn_reduce"></button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                 </div>
