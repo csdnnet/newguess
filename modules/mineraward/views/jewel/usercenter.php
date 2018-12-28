@@ -45,8 +45,9 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             .record-list li{ position:relative;}
             .record-list li::after{ position:absolute; left:0; right:0; bottom:0; height:1px; content:""; background-color:#e7e7e7; -webkit-transform:scaleY(.5); -webkit-transform-origin:center bottom;}
             .arrowlink{ position:relative; display:block; padding:20px; font-size:32px; color:#888;}
-            .arrowlink h3{ font-size:32px; color:#333;}
-            .arrowlink time{ display:inline; margin-right:10px;}
+            .arrowlink h3{ font-size:28px; color:#333;}
+
+            .wbox li { margin: 0px 6px; font-size: 30px; }
         </style>
     </head>
     <body>
@@ -131,35 +132,63 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
 
         <div class="g-popwp " style="display: ;">
             <div class="record">
+                <ul class="wbox ctr">
+                    <li>铁矿</li>
+                    <li>银矿</li>
+                    <li>金矿</li>
+                    <li>钻石</li>
+                    <li>状态</li>
+                    <li>参与时间</li>
+                    <li>奖励</li>
+                </ul>
                 <ul class="record-list ">
-                    <li >
+                    <li>
                         <ul class="wbox">
-                            <li>
+                            <li class="ctr">
                                 <a class="arrowlink">
-                                    <h3>铁矿</h3>
                                     <p>111111</p>
                                 </a>
                             </li>
-                            <li>
+                            <li class="ctr">
                                 <a class="arrowlink">
-                                    <h3>铁矿</h3>
                                     <p>111111</p>
                                 </a>
                             </li>
-                            <li>
+                            <li class="ctr">
                                 <a class="arrowlink">
-                                    <h3>铁矿</h3>
                                     <p>111111</p>
                                 </a>
                             </li>
-                            <li>
+                            <li class="ctr">
                                 <a class="arrowlink">
-                                    <h3>铁矿</h3>
                                     <p>111111</p>
                                 </a>
                             </li>
                         </ul>
-
+                    </li>
+                    <li >
+                        <ul class="wbox">
+                            <li class="ctr">
+                                <a class="arrowlink">
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li class="ctr">
+                                <a class="arrowlink">
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li class="ctr">
+                                <a class="arrowlink">
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                            <li class="ctr">
+                                <a class="arrowlink">
+                                    <p>111111</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                 </ul>
             </div>

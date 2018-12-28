@@ -23,7 +23,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <meta name="format-detection" content="telephone=no, address=no, email=no"/>
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
-        <title>宝石竞猜</title>
+        <title>幸运矿工</title>
         <style></style>
         <script type="text/javascript">
 // <?php

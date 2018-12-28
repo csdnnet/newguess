@@ -537,7 +537,7 @@ var Ani = {
             }
             ngetGem.show();
         } else {
-            getGem.show().find('em').text((gemNum / 10000).toFixed(2) + '万');
+            getGem.show().find('em').text( gemNum.toFixed(2));
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
