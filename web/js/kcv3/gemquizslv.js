@@ -88,14 +88,25 @@ var config = {
 };
 
 (function () {
-    var zoom = $(window).width() / 750,
-        winH = $(window).height();
+    // var zoom = $(window).width() / 750,
+    //     winH = $(window).height();
+    // /*缩放*/
+    // $('div.quiz,div.g-popwp').css({
+    //     "-webkit-transform-origin": "top left",
+    //     "-webkit-transform": "scale(" + zoom + ")",
+    //     "height": winH / zoom
+    // });
+    
+    var zoomH = $(window).height() / 1250,
+        zoomW = $(window).width() /750 ;
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
-        "-webkit-transform": "scale(" + zoom + ")",
-        "height": winH / zoom
+        "-webkit-transform": "scale(" + zoomW +","+ zoomH + ")",
+        "height": 1334,
+        "width": 750,
     });
+
     // $('#quiz-GG').show();
     $('#turn_cost').text(turnDefault);
 })();
