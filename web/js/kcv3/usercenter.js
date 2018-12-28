@@ -4,8 +4,8 @@ var popid = $('#quiz-pop');
 var config = {
     getWithdraw: "/" + gamename + "/jewel/withdraw",        //提现
     getUserInfo: "/" + gamename + "/jewel/get-userinfo",    //用户信息
-    getHostory: "/" + gamename + "/jewel/hostory", //开奖历史
-    getUserHostory: "/" + gamename + "/jewel/user-hostory", //用户投注历史
+    getHostory: "/" + gamename + "/jewel/history", //开奖历史
+    getUserHostory: "/" + gamename + "/jewel/user-history", //用户投注历史
 };
 var vConsole = new VConsole();
 
