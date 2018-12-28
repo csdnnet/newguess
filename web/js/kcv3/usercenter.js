@@ -117,7 +117,7 @@ var userHistory = {
     },
     renderUserHistory: function (data) {
         _html = '';
-        console.log(data);
+        console.log(data.length);
         for (var i = 0, len = data.length; i < len; i++) {
         console.log(_html);
             _html += `<tr>
