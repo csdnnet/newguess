@@ -89,7 +89,7 @@ var userHistory = {
                 var data = ret.data;
                 switch (ret.r) {
                     case 0:
-                        userHistory.renderUserHistory(data);
+                        userHistory.renderUserHistory(data.history);
                         break;
                     default:
                 }
