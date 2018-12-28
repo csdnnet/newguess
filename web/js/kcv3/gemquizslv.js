@@ -96,7 +96,7 @@ var config = {
         "-webkit-transform": "scale(" + zoom + ")",
         "height": winH / zoom
     });
-    $('#quiz-GG').show();
+    // $('#quiz-GG').show();
     $('#turn_cost').text(turnDefault);
 })();
 
@@ -741,9 +741,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if (agent === 'blockcity') {
-                        window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
-                    }
+                    if(typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -933,22 +931,30 @@ $('#btn_turn').on('click', function () {
 });
 //分享
 $('#btn_share').on('click', function () {
-    BlockCity && BlockCity.callShare({
-        contentType: 2, // contentType: 0分享文字，1分享图片，2分享网页;
-        sceneType: 0, // sceneType:0 代表分享到微信好友，1代表微信朋友圈;
-        title: '幸运矿工', // 分享标题
-        shareDes: '幸运矿工，看看哪个矿工挖到矿石了', // 分享描述
-        url: 'http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?v=1', // 分享URL
-        thumbUrl: 'http://rouge.lendx.vip/index.php/img/kcv3/gemquiz/icon.png', // 分享缩略图
-        success: function () {
-            alert('分享成功');
-        },
-        fail: function (error) {
-            alert('分享失败: ' + JSON.stringify(error));
-        }
-    });
+    // BlockCity && BlockCity.callShare({
+    //     contentType: 2, // contentType: 0分享文字，1分享图片，2分享网页;
+    //     sceneType: 0, // sceneType:0 代表分享到微信好友，1代表微信朋友圈;
+    //     title: '幸运矿工', // 分享标题
+    //     shareDes: '幸运矿工，看看哪个矿工挖到矿石了', // 分享描述
+    //     url: 'http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?v=1', // 分享URL
+    //     thumbUrl: 'http://rouge.lendx.vip/index.php/img/kcv3/gemquiz/icon.png', // 分享缩略图
+    //     success: function () {
+    //         alert('分享成功');
+    //     },
+    //     fail: function (error) {
+    //         alert('分享失败: ' + JSON.stringify(error));
+    //     }
+    // });
+    $('#quiz-share-pop').show();
 });
+//关闭分享pop
+$('#btn_hideshare').on('click', function(){
+    $('#quiz-share-pop').hide();
+})
+//充值
 $('#btn_pay').on('click', recharge);
+
+//分享复制
 
 //下注
 gemBtn.on('click', judCash);
@@ -958,5 +964,8 @@ gemBtn.on('click', judCash);
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () { }, false);
     }
+
+    clipboard = new ClipboardJS('#btn_copyshare');
+    clipboard.on('success', function (e) {});
     // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
 })();

@@ -36,7 +36,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" id='quiz-GG'>
+        <div class="quiz" id='quiz-GG' style="display: none;">
             <!-- 滚动消息 -->
             <header class="header-msg">
                 <img src="/img/kcv3/gemquiz/icon_notice.png" />
@@ -303,6 +303,21 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <a class="err-hide btn btn-1">确定</a>
                     </div>
                     <a class="g-close err-hide"></a>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-share-pop" class="quiz-pop" style="display:none;">
+            <div class="g-popwp">
+                <div class="g-pop-main">
+                    <div class="g-pop-txt">
+                        <p class="ltr f28">复制邀请码后发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请</p>
+                        <p class="ctr f40" style="margin: 25px 0;">¥wehHK45hkoa¥</p>
+                    </div>
+                    <div class="g-popbtn g-margin-60">
+                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#复制这条信息，打开布洛克城，即可和你朋友一起[幸运矿工] ¥wehHK45hkoa¥" id="btn_copyshare">点击复制</a>
+                    </div>
+                    <a class="g-close" id="btn_hideshare"></a>
                 </div>
             </div>
         </div>
