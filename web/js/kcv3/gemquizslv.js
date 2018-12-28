@@ -796,20 +796,17 @@ $('#btn_rule').on('click', function () {
     });
 });
 
-// function animation(ele, imgUrl, imgsLen) {
-//     ele.style.backgroundImage = 'url(' + imgUrl + ')';
-//     var index = 0;
-
-//     function run() {
-//         ele.style.backgroundImage = imgUrl + index + '.png';
-//         index++;
-//         if (index >= imgsLen) {
-//             index = 0;
-//         }
-//         setTimeout(run, 80);
-//     }
-//     run();
-// }
+function animation(ele, imgUrl, imgsLen) {
+    var index = 0;
+    (function run() {
+    ele.style.backgroundImage = 'url(' + imgUrl + index + '.png)';
+        index++;
+        if (index >= imgsLen) {
+            index = 0;
+        }
+        setTimeout(run, 80);
+    })();
+}
 
 function getURLP(name) {
     var url = window.location.search,
@@ -970,5 +967,5 @@ gemBtn.on('click', judCash);
         popTip('复制成功');
         $('#quiz-share-pop').hide();
     });
-    // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
+    animation(document.getElementById('i-kuanggong'), '/img/kcv3/gemquiz/animate/', 13);
 })();
