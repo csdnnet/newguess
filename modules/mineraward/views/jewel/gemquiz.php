@@ -71,9 +71,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div>
-                    <i class="i-kuanggong">
-
-                    </i>
+                    <i class="i-kuanggong"></i>
                 </div>
 
                 <!--                <ul class="gamelist"></ul>-->

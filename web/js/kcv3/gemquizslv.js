@@ -641,10 +641,6 @@ var dataRender = function () {
                                 render.timeDown(_dLeft);
                             }
                             render.initGem();
-                            /*如果用户未下注过。那么重置按钮不绑定事件。直接灰掉*/
-                            /*                            if(_myturn[1]!==0||_myturn[2]!==0||_myturn[3]!==0||_myturn[4]!==0){
-                             rBtn.addClass('btn-1').removeClass('btn-3');
-                             }*/
                             break;
                         case 1:
                             isTimeDown = false;
@@ -652,7 +648,6 @@ var dataRender = function () {
                             stageInfo.text('即将切原石，请等待');
                             /*循环状态直到状态2*/
                             setTimeout(dataRender, 3000);
-                            // rBtn.removeClass('btn-1').addClass('btn-3');
                             break;
                         case 2:
                         case - 2:
@@ -803,6 +798,21 @@ $('#btn_rule').on('click', function () {
     });
 });
 
+// function animation(ele, imgUrl, imgsLen) {
+//     ele.style.backgroundImage = 'url(' + imgUrl + ')';
+//     var index = 0;
+
+//     function run() {
+//         ele.style.backgroundImage = imgUrl + index + '.png';
+//         index++;
+//         if (index >= imgsLen) {
+//             index = 0;
+//         }
+//         setTimeout(run, 80);
+//     }
+//     run();
+// }
+
 function getURLP(name) {
     var url = window.location.search,
         reg = new RegExp('[\\?&]' + name + '=([^&]*)'),
@@ -948,4 +958,5 @@ gemBtn.on('click', judCash);
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () { }, false);
     }
+    // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
 })();
