@@ -304,7 +304,13 @@ class JewelController extends Controller {
                                                     $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
                                                     $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
                                                     TGuessJewel::getDb()->createCommand($sql)->execute();
-                                                    //echo date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
+                                                    if ($shared_id) {//邀请人奖励
+                                                        $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
+                                                        $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost);
+                                                        if ($r['r'] == 0) {
+                                                            TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $item['userid']);
+                                                        }
+                                                    }
                                                 } catch (Exception $ex) {
                                                     CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
                                                     $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
