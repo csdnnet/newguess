@@ -213,6 +213,14 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
                         } else {
+                            switch ($consumeresult['r']) {
+                                case 104:
+                                    return array('r' => -2, 'rd' => "余额不足");
+                                case 105:
+                                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
+                                case 106:
+                                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+                            }
                             $ret = array('r' => -2, 'rd' => '操作失败:' . $consumeresult['rd']);
                         }
                     }
@@ -952,6 +960,17 @@ class JewelController extends \app\components\CMyController {
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+            switch ($ret['r']) {
+                case 0:
+                    return $ret;
+                case 104:
+                    return array('r' => -2, 'rd' => "余额不足");
+                case 105:
+                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
+                case 106:
+                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+            }
+            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
         }
         return $ret;
     }
@@ -964,6 +983,17 @@ class JewelController extends \app\components\CMyController {
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            switch ($ret['r']) {
+                case 0:
+                    return $ret;
+                case 104:
+                    return array('r' => -2, 'rd' => "余额不足");
+                case 105:
+                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
+                case 106:
+                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+            }
+            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
         }
         return $ret;
     }
