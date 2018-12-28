@@ -518,7 +518,7 @@ class JewelController extends \app\components\CMyController {
 
 //我的得奖
                         $ret['my'] = ($myresult && $resultboxid) ?
-                                floatval($myresult["box{$resultboxid}"]) * $lastsult["mul{$resultboxid}"] : 0; //;
+                                floatval($myresult["box{$resultboxid}"]) * $lastsult["resultmul"] * 0.97 : 0; //; intval($last["resultmul"]) * 0.97;
 
                         if ($status != TGuessJewelRound::STATUS_GUESSING && $status != TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING && $myresult && $myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
                             $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid={$rid} AND turnid={$tid} AND userid={$userid} AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
@@ -1087,16 +1087,19 @@ class JewelController extends \app\components\CMyController {
     public function actionSharedDetailHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $shareid    = floatval($this->getRequestParam('get', 'userid', 0));
-            $userid     = $this->get_user_id();
-            $filecache  = Yii::$app->filecache;
-            $lastrecord = $filecache->get(self::GAME_NAME . 'sharedhistory_' . $shareid);
-            if (!$lastrecord) {
-                $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
-                $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                $filecache->set(self::GAME_NAME . 'sharedhistory_' . $userid, $lastrecord, 60);
+            $shareid = floatval($this->getRequestParam('get', 'userid', 0));
+            if ($shareid) {
+                $userid     = $this->get_user_id();
+                $filecache  = Yii::$app->filecache;
+                $lastrecord = $filecache->get(self::GAME_NAME . 'sharedhistory_' . $shareid);
+                if (!$lastrecord) {
+                    $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
+                    $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                    $filecache->set(self::GAME_NAME . 'sharedhistory_' . $userid, $lastrecord, 60);
+                }
+                return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }
-            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+            return ['r' => 0, 'rd' => "null"];
         }
         return $ret;
     }
