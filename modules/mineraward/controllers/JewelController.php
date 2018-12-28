@@ -57,7 +57,7 @@ class JewelController extends \app\components\CMyController {
                 TGameUser::getDb()->createCommand($sql)->execute();
             }
         }
-        $code = GXCApi::getSharedCodeByUserid($user_id);
+        $code = TGameUser::getSharedCodeByUserid($user_id);
 
         return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
