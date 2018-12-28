@@ -48,6 +48,23 @@ function popTip(msg) {
     popid.show();
 };
 
+function formatDateTime(inputTime) {    
+    var date = new Date(inputTime);  
+    var y = date.getFullYear();    
+    var m = date.getMonth() + 1;    
+    m = m < 10 ? ('0' + m) : m;    
+    var d = date.getDate();    
+    d = d < 10 ? ('0' + d) : d;    
+    var h = date.getHours();  
+    h = h < 10 ? ('0' + h) : h;  
+    var minute = date.getMinutes();  
+    var second = date.getSeconds();  
+    minute = minute < 10 ? ('0' + minute) : minute;    
+    second = second < 10 ? ('0' + second) : second;   
+    return y + '-' + m + '-' + d+' '+h+':'+minute+':'+second;    
+}
+
+
 function withdraw() {
     var value = $('#input_withdrawnumber').val()
     if (value > 0) {
@@ -100,27 +117,29 @@ var userHistory = {
     },
     renderUserHistory: function (data) {
         _html = '';
+        console.log(data);
         for (var i = 0, len = data.length; i < len; i++) {
+        console.log(_html);
             _html += `<tr>
-                <td class="row-cell">`+ data[i].ctime + `</td>
-                <td class="row-cell">`+ data[i].box1 + `</td>
-                <td class="row-cell">`+ data[i].box2 + `</td>
-                <td class="row-cell">`+ data[i].box3 + `</td>
-                <td class="row-cell">`+ data[i].box4 + `</td>
-                <td class="row-cell">`+ data[i].status + `</td>
-                <td class="row-cell">`+ data[i].income + `</td>
+                <td class="row-cell">`+ formatDateTime(data[i].ctime) + `</td>
+                <td class="row-cell">`+ data[i].box1.toFixed(2) + `</td>
+                <td class="row-cell">`+ data[i].box2.toFixed(2) + `</td>
+                <td class="row-cell">`+ data[i].box3.toFixed(2) + `</td>
+                <td class="row-cell">`+ data[i].box4.toFixed(2) + `</td>
+                <td class="row-cell">`+ data[i].status == 2? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')  + `</td>
+                <td class="row-cell">`+ data[i].income.toFixed(2) + `</td>
             </tr>`;
         }
-        $('#table_history').html(_html);
+        $('#table_userHistory').html(_html);
     },
 }
 userHistory.getUserHostory();
 
 //投注历史
 var history = {
-    getUserHostory: function () {
+    getHostory: function () {
         $.ajax({
-            url: config.getUserHostory,
+            url: config.getHistory,
             type: "get",
             dataType: "json",
             data: {},
@@ -128,7 +147,7 @@ var history = {
                 var data = ret.data;
                 switch (ret.r) {
                     case 0:
-                        // userHistory.renderHistory(data);
+                        // history.renderHistory(data);
                         break;
                     default:
                 }
@@ -137,7 +156,7 @@ var history = {
             }
         });
     },
-    renderUserHistory: function (data) {
+    renderHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.len; i < len; i++) {
             _html += `<tr>
@@ -150,7 +169,7 @@ var history = {
                 <td class="row-cell">`+ data[i].income + `</td>
             </tr>`
         }
-        $('#table_userHistory').html(_html);
+        $('#table_history').html(_html);
     },
 }
 
