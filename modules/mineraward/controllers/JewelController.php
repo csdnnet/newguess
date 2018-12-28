@@ -1060,16 +1060,7 @@ class JewelController extends \app\components\CMyController {
     }
 
     /**
-      'id'      => 'pk',
-      'roundid' => 'int(11) NOT NULL ',
-      'turnid'  => 'int(11) NOT NULL',
-      'userid'  => 'int(11) NOT NULL ',
-      'type'    => "int(11) DEFAULT '1'",
-      'cost'    => 'decimal(20,8) default 0',
-      'des'     => 'text CHARACTER SET utf8 default ""',
-      'ctime'   => 'int(11) default 0',
-      'orderid' => 'varchar(64) default "" ',
-      'extint'  => 'int(11) default 0',
+     * 
      * 获取邀请人奖励记录
      * @return type
      */
