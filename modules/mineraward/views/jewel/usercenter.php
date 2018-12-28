@@ -220,7 +220,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
 
 
 
-        <div class="g-popwp quiz-pop" style="display: ; background-color: #fff" id="pop_history">
+        <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
             <div class="re-table-title">账户详情<i id="btn_closehispop"> X </i></div>
              <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
@@ -247,6 +247,27 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
 <!--             data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数 -->
         </div>
         
+
+        <div class="g-popwp quiz-pop" style="display: ; background-color: #fff" id="pop_shared">
+            <div class="re-table-title">我的邀请<i id="btn_closesharedpop"> X </i></div>
+             <!-- 表头 固定表头  -->
+            <div class="re-table-box-x">
+                <table >
+                    <thead class="re-thead-x">
+                        <tr>
+                            <th class="row-cell-x">局数</th>
+                            <th class="row-cell-x">轮次</th>
+                            <th class="row-cell-x">奖励额度</th>
+                            <th class="row-cell-x">被邀请人id</th>
+                            <th class="row-cell-x">时间</th>
+                        </tr>
+                    </thead>
+                    <tbody class="re-tbody" id="table_shared">
+                        <tr></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
         <?php $this->endBody() ?>     
         <script>
             // 初始化
