@@ -864,16 +864,16 @@ function renderTurnCost() {
 
 function setTurnDouble() {
     var double = 2 * turncost;
-    if (double < turnMax && turncost > turnMin) {
+    if (double <= mycrypto) {
         turncost = (turncost * 2).toFixed(2);
         renderTurnCost();
     }
 }
 
 function setTurnAdd() {
-    var add = turncost + 1;
+    var add = parseFloat(turncost) + 1;
     if (add <= mycrypto) {
-        turncost = (parseFloat(turncost + 1)).toFixed(2);
+        turncost = (parseFloat(add)).toFixed(2);
         renderTurnCost();
     }
 }
