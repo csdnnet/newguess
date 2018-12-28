@@ -5,6 +5,7 @@ namespace app\modules\mineraward\models;
 use Yii;
 use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
+use app\modules\mineraward\models\GXCApi;
 
 /**
  * This is the model class for table "t_game_jewel_follow".
