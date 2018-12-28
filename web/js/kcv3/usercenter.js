@@ -128,7 +128,7 @@ var userHistory = {
                 '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
                 '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + data[i].status == 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
+                '<td class="row-cell">' + data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖') + '</td>' +
                 '<td class="row-cell">' + data[i].income.toFixed(2) + '</td>' + 
             '</tr>';
         }
