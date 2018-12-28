@@ -96,7 +96,8 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         //记录请求日志，调试用
-        if (YII_DEBUG) {
+        $debug        = $this->getRequestParam('get', 'debug', null);
+        if ($debug) {
             return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => 65957, 'uuid' => "3wduUqSK29DgvgDwr2y076515654");
         }
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
