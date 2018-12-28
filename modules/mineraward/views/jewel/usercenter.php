@@ -44,11 +44,9 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
 
             .record-list li{ position:relative;}
             .record-list li::after{ position:absolute; left:0; right:0; bottom:0; height:1px; content:""; background-color:#e7e7e7; -webkit-transform:scaleY(.5); -webkit-transform-origin:center bottom;}
-            .arrowlink{ position:relative; display:block; padding:.24rem; font-size:.22rem; color:#888;}
-            .arrowlink::after{ position:absolute; right:.36rem; top:50%; margin-top:-.2rem; width:.4rem; height:.4rem; content:""; background:url(/img/lottery/arrow.png?v=2) no-repeat; background-size:100%;}
-            .arrowlink:active{ background-color:#f9f9f9;}
-            .arrowlink h3{ font-size:.28rem; color:#333;}
-            .arrowlink time{ display:inline; margin-right:.1rem;}
+            .arrowlink{ position:relative; display:block; padding:20px; font-size:32px; color:#888;}
+            .arrowlink h3{ font-size:32px; color:#333;}
+            .arrowlink time{ display:inline; margin-right:10px;}
         </style>
     </head>
     <body>
@@ -131,7 +129,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        <div class="quiz-pop" style="display: ;">
+        <div class="g-popwp" style="display: ;">
             <div class="record">
                 <ul class="record-list">
                     <li >
