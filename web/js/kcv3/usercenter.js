@@ -79,19 +79,17 @@ function withdraw() {
 
 //用户历史
 var userHistory = {
-    getHostory: function () {
+    getUserHostory: function () {
         $.ajax({
-            url: config.getHostory,
+            url: config.getUserHostory,
             type: "get",
             dataType: "json",
-            data: {
-                crypto: value
-            },
+            data: {},
             success: function (ret) {
                 var data = ret.data;
                 switch (ret.r) {
                     case 0:
-                        userHistory.renderHistory(data);
+                        userHistory.renderUserHistory(data);
                         break;
                     default:
                 }
@@ -100,7 +98,7 @@ var userHistory = {
             }
         });
     },
-    renderHistory: function () {
+    renderUserHistory: function () {
         _html = '';
         for (var i = 0, len = data.len; i < len; i++) {
             _html += `<tr>
@@ -116,18 +114,16 @@ var userHistory = {
         $('#table_history').html(_html);
     },
 }
-userHistory.getHostory();
+userHistory.getUserHostory();
 
 //投注历史
-var userHistory = {
+var history = {
     getUserHostory: function () {
         $.ajax({
             url: config.getUserHostory,
             type: "get",
             dataType: "json",
-            data: {
-                crypto: value
-            },
+            data: {},
             success: function (ret) {
                 var data = ret.data;
                 switch (ret.r) {
