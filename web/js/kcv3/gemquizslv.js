@@ -342,7 +342,7 @@ var gemTap = function (_typeid) {
                         blue: _myturn[3] || 0,
                         purple: _myturn[4] || 0
                     });
-                    gemRem.text(_crypto);
+                    updateGemNum(_crypto);
                     break;
                 /*本局结束*/
                 case 1:
@@ -394,7 +394,7 @@ var getPep = function () {
             switch (ret.r) {
                 case 0:
                     mycrypto = data.crypto;
-                    gemRem.text(mycrypto);
+                    updateGemNum(mycrypto);
                     break;
                 default:
                     console.log(ret.rd);
@@ -829,6 +829,10 @@ function getURLP(name) {
     return v === null ? null : v[1];
 }
 
+function updateGemNum(num) {
+    gemRem.text(num.toFixed(2));
+}
+
 function judCash() {
     chooseGems(this);
 }
@@ -857,22 +861,22 @@ function setTurnDouble() {
 
 function setTurnMax() {
     if (mycrypto >= 1) {
-        turncost = mycrypto . toFixed(2);
+        turncost = mycrypto.toFixed(2);
     }
     renderTurnCost();
 }
 
 function setTurnHalve() {
-    var half = (turncost / 2) . toFixed(2);
+    var half = (turncost / 2).toFixed(2);
     if (half > turnMin) {
         turncost /= 2;
-        turncost = turncost . toFixed(2)
+        turncost = turncost.toFixed(2)
         renderTurnCost();
     }
 }
 
 function setTurnReset() {
-    turncost = turnDefault . toFixed(2);
+    turncost = turnDefault.toFixed(2);
     renderTurnCost();
 }
 
