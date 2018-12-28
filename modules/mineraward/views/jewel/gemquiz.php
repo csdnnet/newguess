@@ -8,6 +8,7 @@ $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
+$bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 // $bundler->js[]  = 'js/common/bdhm.js';

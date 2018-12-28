@@ -57,14 +57,14 @@ $bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <li id="btn_openmyhistory">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
-                            <span>我的流水</span>
+                            <span>游戏历史</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
                     <li id="btn_openmy">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_account.png" />
-                            <span>账户余额</span>
+                            <span>账户详情</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
