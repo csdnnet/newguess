@@ -96,13 +96,13 @@ var config = {
     //     "-webkit-transform": "scale(" + zoom + ")",
     //     "height": winH / zoom
     // });
-    
+
     var zoomH = $(window).height() / 1250,
-        zoomW = $(window).width() /750 ;
+        zoomW = $(window).width() / 750;
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
-        "-webkit-transform": "scale(" + zoomW +","+ zoomH + ")",
+        "-webkit-transform": "scale(" + zoomW + "," + zoomH + ")",
         "height": 1250,
         "width": 750,
     });
@@ -865,23 +865,23 @@ function renderTurnCost() {
 function setTurnDouble() {
     var double = 2 * turncost;
     if (double < turnMax && turncost > turnMin) {
-        turncost *= 2;
+        turncost = (turncost * 2).toFixed(2);
         renderTurnCost();
     }
 }
 
-function setTurnAdd(){
+function setTurnAdd() {
     var add = turncost + 1;
     if (add <= mycrypto) {
-        turncost++;
+        turncost = (turncost + 1).toFixed(2);
         renderTurnCost();
     }
 }
 
-function setTurnReduce(){
+function setTurnReduce() {
     var reduce = turncost - 1;
     if (reduce >= turnMin) {
-        turncost--;
+        turncost = (turncost - 1).toFixed(2);
         renderTurnCost();
     }
 }
