@@ -537,7 +537,7 @@ var Ani = {
             }
             ngetGem.show();
         } else {
-            getGem.show().find('em').text( gemNum.toFixed(2));
+            getGem.show().find('em').text(gemNum.toFixed(2));
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
@@ -741,7 +741,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if(typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -796,16 +796,31 @@ $('#btn_rule').on('click', function () {
     });
 });
 
-function animation(ele, imgUrl, imgsLen) {
+function animation(ele, imgArr) {
     var index = 0;
+    var imgsLen = imgArr.length;
     (function run() {
-    ele.style.backgroundImage = 'url(' + imgUrl + index + '.png)';
+        ele.style.backgroundImage = imgArr[index];
         index++;
         if (index >= imgsLen) {
             index = 0;
         }
-        setTimeout(run, 80);
+        setTimeout(run, 50);
     })();
+}
+
+function loadImage(arr, callback) {
+    for (var i = 0, len = arr.length, completenum; i < len; i++) {
+        var img = new Image();
+        img.onload = function () {
+            img.onload = null;
+            completenum++;
+            if (completenum >= len) {
+                callback();
+            }
+        }
+        img.src = url;
+    }
 }
 
 function getURLP(name) {
@@ -945,7 +960,7 @@ $('#btn_share').on('click', function () {
     $('#quiz-share-pop').show();
 });
 //关闭分享pop
-$('#btn_hideshare').on('click', function(){
+$('#btn_hideshare').on('click', function () {
     $('#quiz-share-pop').hide();
 })
 //充值
@@ -967,5 +982,12 @@ gemBtn.on('click', judCash);
         popTip('复制成功');
         $('#quiz-share-pop').hide();
     });
-    animation(document.getElementById('i-kuanggong'), '/img/kcv3/gemquiz/animate/', 13);
+    var imgArr = [];
+    var imgLen = 13;
+    for (var i = 0; i < imgLen; i++) {
+        imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+    }
+    loadImage(imgArr, function () {
+        animation(document.getElementById('i-kuanggong'), imgArr);
+    });
 })();
