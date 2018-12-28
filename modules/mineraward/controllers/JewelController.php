@@ -628,7 +628,7 @@ class JewelController extends \app\components\CMyController {
                             $top['minerid'][] = $nickname;
                         }
                         $count      = $item["box{$last['resultboxid']}"];
-                        $top['god'] = floatval($count) * intval($last["resultmul"]);
+                        $top['god'] = floatval($count) * intval($last["resultmul"]) * 0.97;
                         if (count($top['minerid']) > $num - 1) {
                             break;
                         }
@@ -647,7 +647,7 @@ class JewelController extends \app\components\CMyController {
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$last['resultboxid']}"];
-                            $top['god']       = floatval($count) * intval($last["mul{$last['resultboxid']}"]);
+                            $top['god']       = floatval($count) * intval($last["resultmul"]) * 0.97;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
