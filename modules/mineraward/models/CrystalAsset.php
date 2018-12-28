@@ -313,6 +313,14 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', 'asset');
+                    switch ($result['code']){
+                        case 104:
+                            return array('r' => 104, 'rd' => "余额不足");
+                        case 105:
+                            return array('r' => 105, 'rd' => "提现异常，请联系客服");
+                        case 106:
+                            return array('r' => 106, 'rd' => "资产更新异常，请联系客服");
+                    }
                     return array('r' => -1, 'rd' => $result['message']);
                 }
             }

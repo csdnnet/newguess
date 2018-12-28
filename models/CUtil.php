@@ -1093,7 +1093,7 @@ class CUtil {
         return isset($config[$key]) ? $config[$key] : '';
     }
 
-    public static function genCRC($ptr) {
+    public static function genCRC($input) {
         $crc_table = array(
             0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
             0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
@@ -1129,8 +1129,9 @@ class CUtil {
             0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93, 0x3eb2, 0xed1, 0x1ef0);
 
         $crc = 0x0000;
-        for ($i = 0; $i < strlen($ptr); $i++)
+        for ($i = 0; $i < strlen($input); $i++) {
             $crc = $crc_table[(($crc >> 8) ^ ord($ptr[$i]))] ^ (($crc << 8) & 0x00FFFF);
+        }
         return $crc;
     }
 
