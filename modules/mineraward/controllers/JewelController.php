@@ -1091,15 +1091,15 @@ class JewelController extends \app\components\CMyController {
             if ($shareid) {
                 $userid     = $this->get_user_id();
                 $filecache  = Yii::$app->filecache;
-                $lastrecord = $filecache->get(self::GAME_NAME . 'sharedhistory_' . $shareid);
+                $lastrecord = $filecache->get(self::GAME_NAME . 'sharedhistory_' . $userid . $shareid);
                 if (!$lastrecord) {
                     $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
                     $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                    $filecache->set(self::GAME_NAME . 'sharedhistory_' . $userid, $lastrecord, 60);
+                    $filecache->set(self::GAME_NAME . 'sharedhistory_' . $userid . $shareid, $lastrecord, 60);
                 }
                 return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }
-            return ['r' => 0, 'rd' => "null"];
+            return ['r' => 0, 'rd' => "OK", 'history' => []];
         }
         return $ret;
     }
