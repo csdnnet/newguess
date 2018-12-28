@@ -50,14 +50,16 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] == 403 && $agent == "blockcity") {
             return $this->redirect(GXCApi::getAuthUrl());
         }
+        $user_id = $this->get_user_id();
         if ($shared) {
-            $user_id = $this->get_user_id();
             if ($user_id != $shared) {
                 $sql = "update " . TGameUser::getTableName() . " set extint={$shared} where id={$user_id} and extint=0";
                 TGameUser::getDb()->createCommand($sql)->execute();
             }
         }
-        return $this->render('gemquiz', ['agent' => $agent]);
+        $code = GXCApi::getSharedCodeByUserid($user_id);
+
+        return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
 
     //老版宝石猜猜
