@@ -51,14 +51,7 @@ class JewelController extends \app\components\CMyController {
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
-        if ($shared) {
-            if ($user_id != $shared) {
-                $sql = "update " . TGameUser::getTableName() . " set extint={$shared} where id={$user_id} and extint=0";
-                TGameUser::getDb()->createCommand($sql)->execute();
-            }
-        }
         $code = TGameUser::getSharedCodeByUserid($user_id);
-
         return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
 

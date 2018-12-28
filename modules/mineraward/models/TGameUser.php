@@ -86,8 +86,8 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
-    public static function updateGameUser($UID, $uuid) {
-        $sql     = "insert into " . self::tableName() . "(userid,uuid)value(:userid,:uuid) ON DUPLICATE KEY UPDATE  extint=0";
+    public static function updateGameUser($UID, $uuid, $shared = 0) {
+        $sql     = "insert into " . self::tableName() . "(userid,uuid,extint)value(:userid,:uuid,:extint)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
         $command->bindParam(":uuid", $uuid);

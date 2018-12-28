@@ -112,7 +112,8 @@ class CMyController extends Controller {
 
         $user_id = TGameUser::getUserIdByUID($uid);
         if (!$user_id) {
-            TGameUser::updateGameUser($uid, $uuid);
+            $shared  = $this->getRequestParam('get', 'shared', null);
+            TGameUser::updateGameUser($uid, $uuid,$shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
         // 校验登录态
