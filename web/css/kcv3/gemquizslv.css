@@ -124,7 +124,8 @@ html,body{ height:100%;}
 .btn-harf,.btn-double,.btn-max { height: 60px; line-height: 60px; }
 .btn-harf{ float: left; width: 150px; border-radius: 10px 0 0 10px; }
 .btn-harf:active,.btn-double:active,.btn-max:active{ background-color: #666; }
-.btn-num-wrap{ float: left; width: 280px; height: 100%; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 60px; }
+.btn-num-wrap{ float: left; width: 280px; height: 60px; background-color: #3c4243; font-size: 28px; color: #fff; text-align: center; line-height: 60px; }
+.btn-num-wrap input { float: left; height: 60px; width: 200px; color: #fff; background-color: #3c4243; font-size: 28px; text-indent: 40px; line-height: 60px; }
 .btn-double{ float: right; width: 150px; }
 .btn-max{ float: right; width: 150px; border-radius: 0 10px 10px 0;  }
 .btn-box-bot button{ width: 333px; height: 100%; border-radius: 10px; font-size: 33px; color: #fff; outline: none; border:none; }

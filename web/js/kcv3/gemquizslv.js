@@ -97,7 +97,7 @@ var config = {
         "height": winH / zoom
     });
     // $('#quiz-GG').show();
-    $('#turn_cost').text(turnDefault);
+    $('#turn_cost').val(turnDefault);
 })();
 
 /*页面渲染*/
@@ -833,7 +833,7 @@ function updateGemsTtnStyle(btn) {
 }
 
 function renderTurnCost() {
-    $('#turn_cost').text(turncost);
+    $('#turn_cost').val(turncost);
 }
 
 function setTurnDouble() {
@@ -929,6 +929,14 @@ $('#btn_closerechargepop').on('click', function () {
 $('#btn_turn').on('click', function () {
     gemTap(typeId);
 });
+//输入投注数量
+$('#turn_cost').on('change', function(){
+    if(turncost>0){
+        turncost = $('#turn_cost').val();
+    }else{
+        $('#turn_cost').val(1);
+    }
+});
 //分享
 $('#btn_share').on('click', function () {
     // BlockCity && BlockCity.callShare({
@@ -964,7 +972,7 @@ gemBtn.on('click', judCash);
     for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
         a[i].addEventListener('touchstart', function () { }, false);
     }
-
+    getPep();
     clipboard = new ClipboardJS('#btn_copyshare');
     clipboard.on('success', function (e) {});
     // animation(document.getElementById('i-kuanggong'), 'kuanggong_', 9);
