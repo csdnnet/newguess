@@ -176,7 +176,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">
                 <dl class="calc calc-pre wbox" id="roc">
-                    <dt>昨日：</dt>
+                    <dt>上轮：</dt>
                     <dd class="calcbox lastred">
                         <span>0</span>
                     </dd>
@@ -191,7 +191,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     </dd>
                 </dl>
                 <dl class="calc calc-now wbox" id="toc">
-                    <dt>今日：</dt>
+                    <dt>本轮：</dt>
                     <dd class="calcbox thisred">
                         <i class="i-jewel i-jewel-red"></i>
                         <span>0</span>
