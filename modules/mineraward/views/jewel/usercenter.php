@@ -125,7 +125,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                     <li id="btn_openmy">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_account.png" />
-                            <span>账户详情</span>
+                            <span>参与详情</span>
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
@@ -184,7 +184,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
         </div>
 
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_userHistory">
-            <div class="re-table-title">游戏历史<i id="btn_closeuserhispop"> X </i></div>
+            <div class="re-table-title">参与详细<i id="btn_closeuserhispop"> X </i></div>
             <!-- 表头 固定表头 -->
             <div class="re-table-box">
                 <table class="re-thead">
@@ -221,7 +221,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
 
 
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
-            <div class="re-table-title">账户详情<i id="btn_closehispop"> X </i></div>
+            <div class="re-table-title">游戏历史<i id="btn_closehispop"> X </i></div>
             <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
                 <table >
