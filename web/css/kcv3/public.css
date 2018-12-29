@@ -99,7 +99,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .imgbox-3{ background:url(/img/kcv3/public/bg_box.png) no-repeat; background-size:100%;}
 .imgbox-4{ background:url(/img/kcv3/public/bg_pitybox.png) no-repeat; background-size:100%;}
 .crystalpic,.miyinpic{ display:block; margin:0 auto; width:265px; height:180px; background:url(/img/kcv3/public/crystal.png) no-repeat; background-size:100%;}
-.miyinpic{ background-image:url(/img/kcv3/public/g_miyin.png);}
+.miyinpic{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
 .pitypic{ display:block; margin:0 auto; width:150px; height:150px; background:url(/img/kcv3/public/emo_pity.png) no-repeat; background-size:100%;}
 
 .g-pop-bigtxt{ position:absolute; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); box-sizing:border-box; padding:20px; width:461px; height:589px; background:url(/img/kcv3/public/popbg_bigtxt.png) no-repeat; background-size:100%;}
