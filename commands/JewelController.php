@@ -236,7 +236,7 @@ class JewelController extends Controller {
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
                                 while (true) {
                                     $blockinfo = $this->getHash($blockid + 1);
-                                    if ($blockinfo) {
+                                    if ($blockinfo && isset( $blockinfo['blockHash'])) {
                                         $settlement_block = json_encode($blockinfo);
                                         $blockhash        = $blockinfo['blockHash'];
                                         $sql              = "update " . TGuessJewelRound::getTableName() . " set settlement_block=:settlement_block WHERE roundid=:roundid AND turnid=:turnid";
