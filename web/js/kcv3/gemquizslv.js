@@ -550,7 +550,7 @@ var Ani = {
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            awardPic.attr("background-image",  "/img/kcv3/gemquiz/icon_guess" + result + ".png");
+            awardPic.style.backgroundImage= "/img/kcv3/gemquiz/icon_guess" + result + ".png";
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
