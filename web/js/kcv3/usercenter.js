@@ -20,7 +20,7 @@ var vConsole = new VConsole();
         "-webkit-transform": "scale(" + zoom + ")",
         "height": winH / zoom
     });
-    // $('#per-center').show();
+    $('#per-center').show();
     $.ajax({
         url: config.getUserInfo,
         type: "get",
@@ -49,7 +49,6 @@ function popTip(msg) {
     popid.find('p.text_cent').html(msg);
     popid.show();
 }
-;
 
 function formatDateTime(inputTime) {
     var date = new Date(inputTime);

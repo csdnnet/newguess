@@ -105,7 +105,7 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
     </head>
     <body>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz quiz-center" id='per-center'>
+        <div class="quiz quiz-center" id='per-center' style="display: none;">
             <div class="quiz-center-avatar">
                 <div class="quiz-avatar-box">
                     <img class="quiz-avatar" id="avator" src="/img/kcv3/usercenter/per_avatar.png" />
