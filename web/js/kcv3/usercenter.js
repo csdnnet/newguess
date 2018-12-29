@@ -162,10 +162,10 @@ var gameHistory = {
     },
     renderHistory: function (data) {
         _html = '';
-        for (var i = 0, len = data.length; i < len; i++) {
-            var locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
-            var reid = parseInt(data[i].resultboxid);
+        for (var i = 0, len = data.length,locked_bock,settlement_block,reid; i < len; i++) {
+             reid = parseInt(data[i].resultboxid);
             if (parseInt(data[i].roundid) * parseInt(data[i].turnid) > 1) {
+                locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
                 _html += `<tr>
                     <td class="row-cell-x">` + data[i].roundid + `</td>
                     <td class="row-cell-x">` + data[i].turnid + `</td>
