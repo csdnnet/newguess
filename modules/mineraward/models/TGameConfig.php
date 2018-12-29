@@ -47,6 +47,7 @@ class TGameConfig extends ActiveRecord {
                 'dotstatus' => "int(2) DEFAULT '0'",
                 'income'    => 'decimal(20,8) default 0',
                 'outmax'    => 'decimal(20,8) default 0',
+                'maxloss'    => 'decimal(20,8) default 0',
                 'dot'       => 'int(11) default 0'
             ))->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
