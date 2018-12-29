@@ -214,7 +214,13 @@ class JewelController extends Controller {
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
-                                $blockinfo        = $this->getHash();
+                                $blockinfo = $this->getHash();
+                                if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
+                                    $blockinfo = $this->getHash();
+                                    if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
+                                        $blockinfo = $this->getHash();
+                                    }
+                                }
                                 $blockid          = $blockinfo['blockId'];
                                 $locked_block     = json_encode($blockinfo);
                                 $sql              = "update " . TGuessJewelRound::getTableName() . " set locked_block=:locked_block WHERE roundid=:roundid AND turnid=:turnid";
