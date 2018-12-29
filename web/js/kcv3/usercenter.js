@@ -167,11 +167,12 @@ var gameHistory = {
             var locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
             var locked_blockTime = new Date(locked_bock.blockTime).getTime();
             var settlement_blockTime = new Date(settlement_block.blockTime).getTime();
+            var reid = parseInt(data[i].resultboxid);
             _html += `<tr>
                 <td class="row-cell-x">` + data[i].roundid + `</td>
                 <td class="row-cell-x">` + data[i].turnid + `</td>
                 <td class="row-cell-x">` + data[i].status + `</td>
-                <td class="row-cell-x">` + (data[i].resultboxid === 1 ? "铁矿" : (data[i].resultboxid === 2 ? "银矿" : (data[i].resultboxid === 3 ? "金矿" : (data[i].resultboxid === 4 ? "钻石" : "")))) + `</td>
+                <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
                 <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_blockTime)) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
