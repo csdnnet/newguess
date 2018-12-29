@@ -188,7 +188,7 @@ var render = {
      },*/
     /*渲染矿石界面*/
     currentRoundGem: function (round) {
-        for (var i = round.length, _dom = "<li><i class='i-jewel i-jewel-question'></i></li>"; i > 0; i--) {
+        for (var i = round.length, _dom = "<li><i class='i-jewel i-jewel-question'></i></li>"; i >= 0; i--) {
             switch (round[i]) {
                 case "1":
                     _dom += '<li><i class="i-jewel i-jewel-red"></i></li>';
