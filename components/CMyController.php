@@ -111,7 +111,7 @@ class CMyController extends Controller {
             if (!$info && ($info["code"] == 100 || $info["code"] == "success")) {
                 return ['r' => 403, 'rd' => '登录态失效'];
             }
-            $redis->set(md5($access_token), $info, "EX",3 * 60);
+            $redis->set(md5($access_token), json_encode($info), "EX",3 * 60);
         }else{
             $info = json_decode($info, true);
         }
