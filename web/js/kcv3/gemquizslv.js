@@ -51,7 +51,7 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
     getGem = $('div.getGem'),
     ngetGem = $('div.ngetGem'),
     waitCut = $('p.waitCut'),
-        awardPic = $('i.miyinpic'),
+    awardPic = $('i.miyinpic'),
     stage = $('div.stage'),
     cir = stage.find('div.handler-notice-pbox'),
     stageWait = stage.find('p.stageWait'),
@@ -550,7 +550,7 @@ var Ani = {
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            getGem.show().find('i').attr("background-image",  "/img/kcv3/gemquiz/icon_guess" + result + ".png");
+            awardPic.attr("background-image",  "/img/kcv3/gemquiz/icon_guess" + result + ".png");
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
