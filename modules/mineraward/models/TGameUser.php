@@ -106,6 +106,7 @@ class TGameUser extends CGameActiveRecord {
             return $r['code'];
         }
         $result = GXCApi::getShareCode($user_id);
+        Yii::error(json_encode($result), "jewel");
         if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
             $code    = $result['data'];
             $sql     = "update " . self::tableName() . " set code=:code where id=:id ";

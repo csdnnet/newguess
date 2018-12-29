@@ -945,7 +945,7 @@ function recharge() {
                             tradeNo: trade_no,
                             success: function () {
                                 getPep();//支付成功刷新gxc数量
-                                popTip('充值' + value + 'GXC成功，已到账');
+                                popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
                                 $('#pop_recharge').hide();
                             },
                             fail: function (error) {

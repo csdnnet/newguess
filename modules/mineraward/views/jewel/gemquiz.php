@@ -343,7 +343,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <div class="imgbox-3"><i class="miyinpic"></i></div>
                         <h2>我的收益：<em></em>GXC</h2>
 
-                        <p>(GXC已经自动入账)</p>
+                        <p>(GXC链上处理将在3s左右自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 

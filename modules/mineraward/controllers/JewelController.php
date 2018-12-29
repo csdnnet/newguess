@@ -120,6 +120,7 @@ class JewelController extends \app\components\CMyController {
                             )
                         );
                     } else {
+                        $money         = floor($money * 1000) / 1000;
                         $cost          = 0 - $money;
                         $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
                         if ($consumeresult['r'] == 0) {
@@ -954,6 +955,7 @@ class JewelController extends \app\components\CMyController {
             $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $crypto = floor($crypto * 1000) / 1000;
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -977,6 +979,7 @@ class JewelController extends \app\components\CMyController {
             $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $crypto = floor($crypto * 1000) / 1000;
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:

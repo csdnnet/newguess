@@ -170,7 +170,7 @@ var gameHistory = {
             _html += `<tr>
                 <td class="row-cell-x">` + data[i].roundid + `</td>
                 <td class="row-cell-x">` + data[i].turnid + `</td>
-                <td class="row-cell-x">` + data[i].status + `</td>
+                <td class="row-cell-x">` + (data[i].status==-1?"未开始":(data[i].status==0?"进行中":(data[i].status==1?"结算中":"已结束"))) + `</td>
                 <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
                 <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_blockTime)) + `</td>
@@ -181,18 +181,6 @@ var gameHistory = {
             </tr>`
         }
         $('#table_history').html(_html);
-
-// locked_block: "{"blockId":15881042,"blockHash":"00f253523cd04f023c9c874e415cfffe70ee4eb0","blockTime":"2018-12-28T17:28:54"}"
-// overtime: "1546018144"
-// resultboxid: "2"
-// resultmul: "3.0000"
-// roundid: "15"
-// settlement_block: "{"blockId":15881043,"blockHash":"00f2535351a5361f3aba38193e07b8e26deb2be8","blockTime":"2018-12-28T17:28:57"}"
-// settletime: "1546018134"
-// start: "1546018074"
-// status: "2"
-// turnid: "12"
-
     },
 }
 
