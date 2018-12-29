@@ -53,7 +53,7 @@ class TGameConfig extends ActiveRecord {
             $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
             $name    = "guessjewel";
             $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":60,"settleexpire":10,"nextturn":10}';
-            $db->createCommand("insert into {$tableName}(name,config)value(:name,:config))")
+            $db->createCommand("insert into {$tableName}(name,config)value(:name,:config)")
                     ->bindParam(":name", $name)->bindParam(":config", $config)->execute();
         }
         return $tableName;
