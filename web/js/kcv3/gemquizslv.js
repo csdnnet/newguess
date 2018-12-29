@@ -90,6 +90,7 @@ var config = {
 
 var oTimeout = {
     getData : null,
+    timeDown : null,
 };
 
 (function () {
@@ -207,12 +208,13 @@ var render = {
     },
     /*倒计时*/
     timeDown: function (time) {
+        clearTimeout(oTimeout.timeDown);
         countDown.text(time);
         if (time <= 0) {
             return false;
         }
         time--;
-        setTimeout(arguments.callee, 1000, time);
+        oTimeout.timeDown = setTimeout(render.timeDown, 1000, time);
     },
     /*时间格式转换*/
     timeFormet: function (time) {
@@ -637,15 +639,10 @@ var dataRender = function () {
                         roundId = _rid;
                     }
                     if (turnId !== _tid) {
-                        /*如果状态2进入,那么少显示一个水晶*/
-                        if (sta === 2) {
-                            round = _round.substring(0, _roundLen - 1);
-                        } else {
-                            round = _round;
-                        }
+                        round = _round;
                         turnId = _tid;
-                        render.currentRoundGem(round);
                         isRe = true;
+                        render.currentRoundGem(round);
                         render.calThisRound(_round);
                     }
                     render.changeStatus(sta);
@@ -656,7 +653,7 @@ var dataRender = function () {
                             waitCut.hide();
                             oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             /*判断防止二次更新数据*/
-                            if (!isTimeDown) {
+                            if (!isTimeDown || isRe) {
                                 isTimeDown = true;
                                 render.timeDown(_dLeft);
                             }
