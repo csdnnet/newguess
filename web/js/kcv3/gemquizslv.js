@@ -183,7 +183,7 @@ var render = {
      },*/
     /*渲染矿石界面*/
     currentRoundGem: function (round) {
-        for (var i = 0, _dom = "<li><i class='i-jewel i-jewel-question'></i></li>", _rLen = round.length; i < _rLen; i++) {
+        for (var i = round.length, _dom = "<li><i class='i-jewel i-jewel-question'></i></li>"; i > 0; i--) {
             switch (round[i]) {
                 case "1":
                     _dom += '<li><i class="i-jewel i-jewel-red"></i></li>';
@@ -550,7 +550,7 @@ var Ani = {
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            awardPic.style.backgroundImage=  "/img/kcv3/gemquiz/icon_guess" + result + ".png";
+            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
