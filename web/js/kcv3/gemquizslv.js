@@ -120,7 +120,8 @@ var oTimeout = {
 /*页面渲染*/
 var render = {
     poolAmount: function (obj) {
-        poolamount.text(obj.pool);
+        var balance = obj.pool.toFixed(2);
+        balance < 1000000 ? poolamount.text(balance) : poolamount.text((balance / 10000).toFixed(4) + '万');
     },
     /*上一轮统计矿石数量*/
     lastRoundCount: function (obj) {
@@ -851,7 +852,8 @@ function getURLP(name) {
 }
 
 function updateGemNum(num) {
-    gemRem.text(num.toFixed(2));
+    var balance = num.toFixed(2);
+    balance < 1000000 ? gemRem.text(balance) : gemRem.text((balance / 10000).toFixed(4) + '万');
 }
 
 function judCash() {
