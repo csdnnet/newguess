@@ -2,8 +2,8 @@
 var gamename = 'mineraward';
 var popid = $('#quiz-pop');
 var config = {
-    getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1",        //提现
-    getUserInfo: "/" + gamename + "/jewel/get-userinfo?debug=1",    //用户信息
+    getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1", //提现
+    getUserInfo: "/" + gamename + "/jewel/get-userinfo?debug=1", //用户信息
     getHistory: "/" + gamename + "/jewel/history?debug=1", //开奖历史
     getUserHistory: "/" + gamename + "/jewel/user-history?debug=1", //用户投注历史
     getUserShared: "/" + gamename + "/jewel/shared-history?debug=1", //用户邀请历史
@@ -13,7 +13,7 @@ var vConsole = new VConsole();
 
 (function () {
     var zoom = $(window).width() / 750,
-        winH = $(window).height();
+            winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
@@ -48,7 +48,8 @@ var vConsole = new VConsole();
 function popTip(msg) {
     popid.find('p.text_cent').html(msg);
     popid.show();
-};
+}
+;
 
 function formatDateTime(inputTime) {
     var date = new Date(inputTime);
@@ -125,14 +126,14 @@ var userHistory = {
             box3 = parseFloat(data[i].box3) || 0;
             box4 = parseFloat(data[i].box4) || 0;
             _html += '<tr>' +
-                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
-                '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')) + '</td>' +
-                '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' + 
-            '</tr>';
+                    '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
+                    '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + (data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')) + '</td>' +
+                    '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' +
+                    '</tr>';
         }
         $('#table_userHistory').html(_html);
     },
@@ -163,17 +164,20 @@ var gameHistory = {
     renderHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
+            var locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
+            var locked_blockTime = new Date(locked_bock.blockTime.replace(/-/g, '/')).getTime();
+            var settlement_blockTime = new Date(settlement_block.blockTime.replace(/-/g, '/')).getTime();
             _html += `<tr>
-                <td class="row-cell-x">`+ data[i].roundid + `</td>
-                <td class="row-cell-x">`+ data[i].turnid + `</td>
-                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
-                <td class="row-cell-x">`+ data[i].status + `</td>
-                <td class="row-cell-x">`+ data[i].locked_block + `</td>
-                <td class="row-cell-x">`+ data[i].resultboxid + `</td>
-                <td class="row-cell-x">`+ data[i].resultmul + `</td>
-                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
-                <td class="row-cell-x">`+ formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                <td class="row-cell-x">`+ data[i].settlement_block + `</td>
+                <td class="row-cell-x">` + data[i].roundid + `</td>
+                <td class="row-cell-x">` + data[i].turnid + `</td>
+                <td class="row-cell-x">` + data[i].status + `</td>
+                <td class="row-cell-x">` + (data[i].resultboxid === 1 ? "铁矿" : (data[i].resultboxid === 2 ? "银矿" : (data[i].resultboxid === 3 ? "金矿" : (data[i].resultboxid === 4 ? "钻石" : "")))) + `</td>
+                <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
+                <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_blockTime) * 1000) + `</td>
+                <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
+                <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_blockTime) * 1000) + `</td>
+                <td class="row-cell-x">` + data[i].resultmul + `</td>
+                <td class="row-cell-x">` + formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
             </tr>`
         }
         $('#table_history').html(_html);
@@ -188,7 +192,7 @@ var gameHistory = {
 // start: "1546018074"
 // status: "2"
 // turnid: "12"
-        
+
     },
 }
 
@@ -216,13 +220,13 @@ var userShared = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
-                '<td class="row-cell">' + data[i].roundid + '</td>' +
-                '<td class="row-cell">' + data[i].turnid + '</td>' +
-                '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                '<td class="row-cell">' + data[i].userid + '</td>' +
-                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
-            '</tr>';
+                    '<td class="row-cell">' + data[i].roundid + '</td>' +
+                    '<td class="row-cell">' + data[i].turnid + '</td>' +
+                    '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
+                    '<td class="row-cell">' + data[i].userid + '</td>' +
+                    '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
+                    '</tr>';
         }
         $('#table_shared').html(_html);
     },
@@ -231,17 +235,17 @@ $('#btn_openwithdrawpop').on('click', function () {
     $('#pop_withdraw').show();
 });
 
-$('#btn_openmyhistory').on('click', function(){
+$('#btn_openmyhistory').on('click', function () {
     $('#pop_userHistory').show();
     userHistory.getUserHistory();
 });
 
-$('#btn_openmy').on('click', function(){
+$('#btn_openmy').on('click', function () {
     $('#pop_history').show();
     gameHistory.getHistory();
 });
 
-$('#btn_openshare').on('click', function(){
+$('#btn_openshare').on('click', function () {
     $('#pop_shared').show();
     userShared.getUserShared()
 });
@@ -254,15 +258,15 @@ $('#btn_closewithdrawpop').on('click', function () {
     $('#pop_withdraw').hide();
 });
 
-$('#btn_closeuserhispop').on('click', function(){
+$('#btn_closeuserhispop').on('click', function () {
     $('#pop_userHistory').hide();
 });
 
-$('#btn_closehispop').on('click', function(){
+$('#btn_closehispop').on('click', function () {
     $('#pop_history').hide();
 });
 
-$('#btn_closesharedpop').on('click', function(){
+$('#btn_closesharedpop').on('click', function () {
     $('#pop_shared').hide();
 })
 

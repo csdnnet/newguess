@@ -215,28 +215,28 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
         locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，
         settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数-->
 
-<!--         <div class="accordion" id="pop_history" style="display: none;">
-        </div> -->
+        <!--         <div class="accordion" id="pop_history" style="display: none;">
+                </div> -->
 
 
 
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
             <div class="re-table-title">账户详情<i id="btn_closehispop"> X </i></div>
-             <!-- 表头 固定表头  -->
+            <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
                 <table >
                     <thead class="re-thead-x">
                         <tr>
-                            <th class="row-cell-x">局数</th>
                             <th class="row-cell-x">轮次</th>
-                            <th class="row-cell-x">本局结束时间戳</th>
+                            <th class="row-cell-x">局次</th>
                             <th class="row-cell-x">状态</th>
-                            <th class="row-cell-x">本局锁定时最新区块信息</th>
-                            <th class="row-cell-x">开奖box的ID</th>
+                            <th class="row-cell-x">开采矿石</th>
+                            <th class="row-cell-x">开始时间</th>
+                            <th class="row-cell-x">锁定时区块信息</th>
+                            <th class="row-cell-x">结算时间</th>
+                            <th class="row-cell-x">开采矿石区块信息</th>
                             <th class="row-cell-x">返奖倍数</th>
-                            <th class="row-cell-x">结算时间戳</th>
-                            <th class="row-cell-x">开始时间戳</th>
-                            <th class="row-cell-x">区块信息</th>
+                            <th class="row-cell-x">结束时间</th>
                         </tr>
                     </thead>
                     <tbody class="re-tbody" id="table_history">
@@ -244,13 +244,13 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                     </tbody>
                 </table>
             </div>
-<!--             data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数 -->
+            <!--             data列表说明:settletime:结算时间戳，overtime:本局结束时间戳，status:状态，locked_block：本局锁定时最新区块信息，内容范例：{"blockId":15849680,"blockHash":"00f1d8d0fb485015852678b9bce08f14408f8eea","blockTime":"2018-12-27T15:15:12"}，settlement_block：用来结算的区块信息，内容范例与locked_block一致，resultboxid：开奖box的ID，resultmul：返奖倍数 -->
         </div>
-        
+
 
         <div class="g-popwp quiz-pop" style="display: none ; background-color: #fff" id="pop_shared">
             <div class="re-table-title">我的邀请<i id="btn_closesharedpop"> X </i></div>
-             <!-- 表头 固定表头  -->
+            <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
                 <table >
                     <thead class="re-thead-x">
