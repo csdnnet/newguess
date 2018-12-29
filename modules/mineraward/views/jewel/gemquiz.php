@@ -360,7 +360,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                     <div class="quiz-pop-result">
                         <h1>本局结果<span class="close-btn">×</span></h1>
 
-                        <div class="imgbox-4"><i class="pitypic"></i></div>
+                        <div class="imgbox-4"><i class="pitypic" id="ngetImg"></i></div>
                         <h2 id="tipResult">很遗憾，您没有获得收益</h2>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
