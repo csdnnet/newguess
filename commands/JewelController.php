@@ -214,7 +214,7 @@ class JewelController extends Controller {
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
-                                $blockinfo = $this->getHash();//尝试三次获取区块信息
+                                $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $blockinfo = $this->getHash();
                                     if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
@@ -236,7 +236,7 @@ class JewelController extends Controller {
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
                                 while (true) {
                                     $blockinfo = $this->getHash($blockid + 1);
-                                    if ($blockinfo && isset( $blockinfo['blockHash'])) {
+                                    if ($blockinfo && isset($blockinfo['blockHash'])) {
                                         $settlement_block = json_encode($blockinfo);
                                         $blockhash        = $blockinfo['blockHash'];
                                         $sql              = "update " . TGuessJewelRound::getTableName() . " set settlement_block=:settlement_block WHERE roundid=:roundid AND turnid=:turnid";
@@ -644,7 +644,8 @@ class JewelController extends Controller {
         $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
         if ($ret) {
             if (isset($ret['headBlockNum'])) {
-                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $ret['timestamp']];
+                $time = strtotime($ret['timestamp']);
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
             }
         }
         return false;

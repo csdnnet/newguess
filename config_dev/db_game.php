@@ -1,12 +1,10 @@
 <?php
 
 return [
-    'class' => 'yii\db\Connection',
-//    'commandClass' => 'app\components\Command',
-    'dsn'        => 'mysql:host=127.0.0.1;dbname=game_guess_gxc',
-    // 'dsn' => 'mysql:host=rm-bp10qc36o3cloovi4.mysql.rds.aliyuncs.com;dbname=db_game',
+    'class'      => 'yii\db\Connection',
+    'dsn'        => 'mysql:host=127.0.0.1;dbname=guess_game_gxc_test',
     'username'   => 'root',
     'password'   => 'PdUsern!@#198p',
-    'charset' => 'utf8',
+    'charset'    => 'utf8',
     'attributes' => [PDO::ATTR_PERSISTENT => false], //长连接
 ];
