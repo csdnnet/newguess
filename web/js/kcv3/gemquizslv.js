@@ -707,7 +707,11 @@ var dataRender = function () {
                                     //         stage.animate({
                                     //             top: -46
                                     //         }, 300, 'ease-out', function () {
-                                    textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
+                                    if(parseFloat(_godNum)>0.01){
+                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
+                                    }else{                                        
+                                        textNotice.html('上局无人猜中');
+                                    }
                                     // Ani.info();
                                     //             getPep();
                                     //         });
