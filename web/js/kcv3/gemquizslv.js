@@ -551,11 +551,11 @@ var Ani = {
             } else {
                 tipResult.text('真可惜，您没有参与本局游戏');
             }
-            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
+            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
+            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
