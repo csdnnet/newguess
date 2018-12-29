@@ -88,6 +88,10 @@ var config = {
     getUserinfo: "/" + gamename + "/jewel/get-userinfo", //获取用户信息
 };
 
+var oTimeout = {
+    getData : null,
+};
+
 (function () {
     // var zoom = $(window).width() / 750,
     //     winH = $(window).height();
@@ -602,6 +606,7 @@ var getCookie = function (name) {
 };
 /*页面加载时数据渲染*/
 var dataRender = function () {
+    clearTimeout(oTimeout.getData);
     $.ajax({
         url: config.getData,
         type: "get",
@@ -649,7 +654,7 @@ var dataRender = function () {
                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                             _dLeft = data.left >= 3 ? parseInt(data.left) : 3;
                             waitCut.hide();
-                            setTimeout(dataRender, _dLeft * 1000);
+                            oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             /*判断防止二次更新数据*/
                             if (!isTimeDown) {
                                 isTimeDown = true;
@@ -662,7 +667,7 @@ var dataRender = function () {
                             waitCut.show();
                             stageInfo.text('即将切原石，请等待');
                             /*循环状态直到状态2*/
-                            setTimeout(dataRender, 3000);
+                            oTimeout.getData = setTimeout(dataRender, 3000);
                             break;
                         case 2:
                         case - 2:
@@ -725,12 +730,12 @@ var dataRender = function () {
                             }
                             /*判断是否系统维护中*/
                             if (sta === -2) {
-                                setTimeout(function () {
+                                oTimeout.getData = setTimeout(function () {
                                     popTip('系统正在维护中');
-                                    setTimeout(dataRender, 5000);
+                                    oTimeout.getData = setTimeout(dataRender, 5000);
                                 }, _dLeft * 1000);
                             } else {
-                                setTimeout(dataRender, _dLeft * 1000);
+                                oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             }
                             break;
                         default:
@@ -764,12 +769,12 @@ var dataRender = function () {
                     break;
                 default:
                     popTip(ret.rd);
-                    setTimeout(dataRender, 5000);
+                    oTimeout.getData = setTimeout(dataRender, 5000);
             }
         },
         error: function () {
             popTip('网络不好，请稍后再试');
-            setTimeout(dataRender, 5000);
+            oTimeout.getData = setTimeout(dataRender, 5000);
         }
     });
 };
