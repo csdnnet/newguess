@@ -165,17 +165,17 @@ var gameHistory = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             var locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
-            var locked_blockTime = new Date(locked_bock.blockTime.replace(/-/g, '/')).getTime();
-            var settlement_blockTime = new Date(settlement_block.blockTime.replace(/-/g, '/')).getTime();
+            var locked_blockTime = new Date(locked_bock.blockTime).getTime();
+            var settlement_blockTime = new Date(settlement_block.blockTime).getTime();
             _html += `<tr>
                 <td class="row-cell-x">` + data[i].roundid + `</td>
                 <td class="row-cell-x">` + data[i].turnid + `</td>
                 <td class="row-cell-x">` + data[i].status + `</td>
                 <td class="row-cell-x">` + (data[i].resultboxid === 1 ? "铁矿" : (data[i].resultboxid === 2 ? "银矿" : (data[i].resultboxid === 3 ? "金矿" : (data[i].resultboxid === 4 ? "钻石" : "")))) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_blockTime) * 1000) + `</td>
+                <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_blockTime)) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
-                <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_blockTime) * 1000) + `</td>
+                <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_blockTime)) + `</td>
                 <td class="row-cell-x">` + data[i].resultmul + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
             </tr>`
