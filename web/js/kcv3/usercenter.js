@@ -2,12 +2,12 @@
 var gamename = 'mineraward';
 var popid = $('#quiz-pop');
 var config = {
-    getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1", //提现
-    getUserInfo: "/" + gamename + "/jewel/get-userinfo?debug=1", //用户信息
-    getHistory: "/" + gamename + "/jewel/history?debug=1", //开奖历史
-    getUserHistory: "/" + gamename + "/jewel/user-history?debug=1", //用户投注历史
-    getUserShared: "/" + gamename + "/jewel/shared-history?debug=1", //用户邀请历史
-    getUserDelShared: "/" + gamename + "/jewel/shared-detail-history?debug=1", //用户邀请历史详情
+    getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
+    getUserInfo: "/" + gamename + "/jewel/get-userinfo", //用户信息
+    getHistory: "/" + gamename + "/jewel/history", //开奖历史
+    getUserHistory: "/" + gamename + "/jewel/user-history", //用户投注历史
+    getUserShared: "/" + gamename + "/jewel/shared-history", //用户邀请历史
+    getUserDelShared: "/" + gamename + "/jewel/shared-detail-history", //用户邀请历史详情
 };
 var vConsole = new VConsole();
 
