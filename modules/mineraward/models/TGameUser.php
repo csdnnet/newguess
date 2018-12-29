@@ -106,7 +106,7 @@ class TGameUser extends CGameActiveRecord {
             return $r['code'];
         }
         $result = GXCApi::getShareCode($user_id);
-        if ($result['code'] == "success" || $result['code'] == 100) {
+        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
             $code    = $result['data'];
             $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
             $command = self::getDb()->createCommand($sql);
