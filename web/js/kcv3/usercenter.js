@@ -236,13 +236,13 @@ $('#btn_openwithdrawpop').on('click', function () {
 });
 
 $('#btn_openmyhistory').on('click', function () {
-    $('#pop_userHistory').show();
-    userHistory.getUserHistory();
+    $('#pop_history').show();
+    gameHistory.getHistory();
 });
 
 $('#btn_openmy').on('click', function () {
-    $('#pop_history').show();
-    gameHistory.getHistory();
+    $('#pop_userHistory').show();
+    userHistory.getUserHistory();
 });
 
 $('#btn_openshare').on('click', function () {
