@@ -48,29 +48,49 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getGameUserInfoByUid($UID) {
-        $sql = "select * from " . self::tableName() . " where userid=`{$UID}` ";
-        $r   = self::getDb()->createCommand($sql)->queryOne();
-        return $r;
+        $redis    = Yii::$app->redis;
+        $userinfo = $redis->get(__FUNCTION__ . $UID);
+        if (!$userinfo) {
+            $sql = "select * from " . self::tableName() . " where userid=:userid ";
+            $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
+            if ($r && isset($r['id'])) {
+                $redis->set(__FUNCTION__ . $UID, json_encode($r),"EX", 3 * 60);
+                return $r;
+            }
+            return false;
+        } else {
+            $r = json_decode($userinfo, true);
+            return $r;
+        }
     }
 
     public static function getGameUserInfoByUserid($userid) {
-        $sql = "select * from " . self::tableName() . " where id=`{$userid}` ";
-        $r   = self::getDb()->createCommand($sql)->queryOne();
-        return $r;
+        $redis    = Yii::$app->redis;
+        $userinfo = $redis->get(__FUNCTION__ . $userid);
+        if (!$userinfo) {
+            $sql = "select * from " . self::tableName() . " where id=:id ";
+            $r   = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            if ($r && isset($r['id'])) {
+                $redis->set(__FUNCTION__ . $userid, json_encode($r),"EX", 3 * 60);
+                return $r;
+            }
+            return false;
+        } else {
+            $r = json_decode($userinfo, true);
+            return $r;
+        }
     }
 
     public static function getUserIdByUID($UID) {
-        $sql = "select * from " . self::tableName() . " where userid=:userid ";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
-        if ($r) {
+        $r = self::getGameUserInfoByUid($UID);
+        if ($r && isset($r['id'])) {
             return $r['id'];
         }
         return false;
     }
 
     public static function getUIDByUserId($user_id) {
-        $sql = "select * from " . self::tableName() . " where id=:id ";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
+        $r = self::getGameUserInfoByUserid($user_id);
         if ($r) {
             return $r['userid'];
         }
@@ -78,8 +98,7 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getSharedByUserId($user_id) {
-        $sql = "select extint from " . self::tableName() . " where id=:id ";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
+        $r = self::getGameUserInfoByUserid($user_id);
         if ($r) {
             return $r['extint'];
         }
@@ -99,14 +118,28 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
+    public function getDetailInfo($userid) {
+        $redis    = Yii::$app->redis;
+        $userinfo = $redis->get(__FUNCTION__ . $userid);
+        if (!$userinfo) {
+            $r = GXCApi::getUserInfo($userid);
+            if ($result['code'] == "success" || $result['code'] == 100) {
+                $redis->set(__FUNCTION__ . $userid, json_encode($r['data']),"EX", 3 * 60);
+                return $r['data'];
+            }
+            return false;
+        } else {
+            $r = json_decode($userinfo, true);
+            return $r;
+        }
+    }
+
     public static function getSharedCodeByUserid($user_id) {
-        $sql = "select code from " . self::tableName() . " where id=:id ";
-        $r   = self::getDb()->createCommand($sql)->bindParam(":id", $user_id)->queryOne();
+        $r = self::getGameUserInfoByUserid($user_id);
         if ($r && $r['code']) {
             return $r['code'];
         }
         $result = GXCApi::getShareCode($user_id);
-        Yii::error(json_encode($result), "jewel");
         if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
             $code    = $result['data'];
             $sql     = "update " . self::tableName() . " set code=:code where id=:id ";

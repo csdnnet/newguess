@@ -18,12 +18,14 @@ class CFrequency {
     const CMD_CHECK_IMG_VERIFY_CODE            = 6; //图片验证码 
     const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL  = 1003; //接口调用频率限制 game guess  info api
     const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL = 1004;
+    const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL  = 1005; //接口调用频率限制 game guess  info api
 
     /**
      * 获取频率限制的配置信息
      * @param $cmd CMD_xxx
      * @return []
      */
+
     private function getConfig($cmd) {
         switch ($cmd) {
             case self::CMD_CHECK_FUNC_CALL:
@@ -85,6 +87,15 @@ class CFrequency {
                         'fix'       => 'func_' . $cmd . "_", //前缀名
                         'time'      => 60, //时间，秒
                         'count'     => 60, //限制次数
+                        'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
+                        'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
+                    ];
+                }
+            case self::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL: {
+                    return [
+                        'fix'       => 'func_' . $cmd . "_", //前缀名
+                        'time'      => 60, //时间，秒
+                        'count'     => 12, //限制次数
                         'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
                         'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                     ];

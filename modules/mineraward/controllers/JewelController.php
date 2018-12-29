@@ -51,7 +51,15 @@ class JewelController extends \app\components\CMyController {
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
-        $code    = TGameUser::getSharedCodeByUserid($user_id);
+
+        $server    = new \app\components\CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
+        $code = TGameUser::getSharedCodeByUserid($user_id);
         return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
 
@@ -70,6 +78,15 @@ class JewelController extends \app\components\CMyController {
         if ($ret['r'] == 403 && $agent == "blockcity") {
             return $this->redirect(GXCApi::getAuthUrl());
         }
+
+        $user_id   = $this->get_user_id();
+        $server    = new \app\components\CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
@@ -664,7 +681,7 @@ class JewelController extends \app\components\CMyController {
     public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
+        if ($ret['r'] == 0) {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
@@ -672,8 +689,15 @@ class JewelController extends \app\components\CMyController {
                 return $ret;
             }
             try {
-                $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
-                $ret   = ($asset && $asset['r'] == 0) ? array('crypto' => floatval($asset['crypto']), 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $cache = Yii::$app->filecache;
+                $asset = $cache->get(__FUNCTION__ . $userid);
+                if (!$asset) {
+                    $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
+                    $cache->set(__FUNCTION__ . $userid, json_encode($asset), 1);
+                } else {
+                    $asset = json_decode($asset, true);
+                }
+                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floatval($asset['crypto']), 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
@@ -953,9 +977,12 @@ class JewelController extends \app\components\CMyController {
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
+            $crypto = floor($crypto * 1000) / 1000;
+            if ($crypto < 1) {
+                return array('r' => -2, 'rd' => "充值额度至少1GXC");
+            }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $crypto = floor($crypto * 1000) / 1000;
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -977,9 +1004,12 @@ class JewelController extends \app\components\CMyController {
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
             $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
+            $crypto = floor($crypto * 1000) / 1000;
+            if ($crypto < 1) {
+                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
+            }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $crypto = floor($crypto * 1000) / 1000;
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -1000,11 +1030,11 @@ class JewelController extends \app\components\CMyController {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
-            $result = GXCApi::getUserInfo($userid);
-            if ($result['code'] == "success" || $result['code'] == 100) {
-                return ['r' => 0, 'rd' => $result['message'], 'nickname' => $result['data']['nickname'], 'headimg' => $result['data']['headimg']];
+            $result = TGameUser::getDetailInfo($userid);
+            if ($result) {
+                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => $result['headimg']];
             }
-            return ['r' => -1, 'rd' => $result['message']];
+            return ['r' => -1, 'rd' => "Get user info failed"];
         }
         return $ret;
     }
@@ -1013,11 +1043,11 @@ class JewelController extends \app\components\CMyController {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
-            $result = GXCApi::getShareCode($userid);
-            if ($result['code'] == "success" || $result['code'] == 100) {
-                return ['r' => 0, 'rd' => "OK", 'code' => $result['data']];
+            $code   = TGameUser::getSharedCodeByUserid($userid);
+            if ($code) {
+                return ['r' => 0, 'rd' => "OK", 'code' => $code];
             }
-            return ['r' => -1, 'rd' => $result['message']];
+            return ['r' => -1, 'rd' => "Get share code failed"];
         }
         return $ret;
     }

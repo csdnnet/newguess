@@ -96,7 +96,7 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         //记录请求日志，调试用
-        $debug        = $this->getRequestParam('get', 'debug', null);
+        $debug = $this->getRequestParam('get', 'debug', null);
         if ($debug) {
             return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => 65957, 'uuid' => "3wduUqSK29DgvgDwr2y076515654");
         }
@@ -104,7 +104,17 @@ class CMyController extends Controller {
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
-        $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
+        $redis = Yii::$app->redis;
+        $info  = $redis->get(md5($access_token));
+        if (!$info) {
+            $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
+            if (!$info && ($info["code"] == 100 || $info["code"] == "success")) {
+                return ['r' => 403, 'rd' => '登录态失效'];
+            }
+            $redis->set(md5($access_token), $info, "EX",3 * 60);
+        }else{
+            $info = json_decode($info, true);
+        }
         if (!$info && ($info["code"] == 100 || $info["code"] == "success")) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
@@ -121,7 +131,7 @@ class CMyController extends Controller {
             $user_id = TGameUser::getUserIdByUID($uid);
         }
         // 校验登录态
-        return $this->access ? $this->access : $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
     protected function authCheck($gamename = null) {
