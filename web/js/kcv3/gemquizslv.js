@@ -547,6 +547,7 @@ var Ani = {
             } else {
                 tipResult.text('真可惜，您没有参与本局游戏');
             }
+            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
