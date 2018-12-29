@@ -7,9 +7,11 @@ $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
-$bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->js[]  = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
-$bundler->js[]  = 'js/kcv3/usercenter.js';
+if (YII_DEBUG) {
+    $bundler->js[] = 'js/lib/vconsole.min.js';
+}
+$bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
+$bundler->js[] = 'js/kcv3/usercenter.js';
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
@@ -267,10 +269,12 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
             </div>
         </div>
         <?php $this->endBody() ?>     
-        <script>
-            // 初始化
-            var vConsole = new VConsole();
-        </script>
+        <?php if (YII_DEBUG) { ?>
+            <script>
+                // 初始化
+                var vConsole = new VConsole();
+            </script>
+        <?php } ?>
     </body>
 </html>
 <?php $this->endPage() ?> 

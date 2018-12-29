@@ -6,7 +6,9 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
-$bundler->js[]  = 'js/lib/vconsole.min.js';
+if (YII_DEBUG) {
+    $bundler->js[] = 'js/lib/vconsole.min.js';
+}
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = 'js/kcv3/gemquizslv.js';
@@ -392,10 +394,12 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             </div>
         </div>
         <?php $this->endBody() ?>
-        <script>
-            // 初始化
-            var vConsole = new VConsole();
-        </script>
+        <?php if (YII_DEBUG) { ?>
+            <script>
+                // 初始化
+                var vConsole = new VConsole();
+            </script>
+        <?php } ?>
     </body>
 </html>
 <?php $this->endPage() ?> 
