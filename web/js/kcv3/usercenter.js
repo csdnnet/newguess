@@ -221,6 +221,40 @@ var userShared = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
+                    '<td class="row-cell">' + data[i].userid + '</td>' +
+                    '<td class="row-cell">' + data[i].nickname + '</td>' +
+                    '<td class="row-cell">' + parseFloat(data[i].sharedaward).toFixed(2) + '</td>' +
+                    '</tr>';
+        }
+        $('#table_shared').html(_html);
+    },
+}
+
+
+var userDetailShared = {
+    getUserDetailShared: function (user_id) {
+        $.ajax({
+            url: config.getUserDelShared,
+            type: "get",
+            dataType: "json",
+            data: {userid:user_id},
+            success: function (ret) {
+                var data = ret.data;
+                switch (ret.r) {
+                    case 0:
+                        userShared.renderUserDetailShared(data.history);
+                        break;
+                    default:
+                }
+            },
+            error: function (err) {
+            }
+        });
+    },
+    renderUserDetailShared: function (data) {
+        _html = '';
+        for (var i = 0, len = data.length; i < len; i++) {
+            _html += '<tr>' +
                     '<td class="row-cell">' + data[i].roundid + '</td>' +
                     '<td class="row-cell">' + data[i].turnid + '</td>' +
                     '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +

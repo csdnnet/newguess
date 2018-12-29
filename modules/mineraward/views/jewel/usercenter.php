@@ -255,11 +255,9 @@ $bundler->js[]  = 'js/kcv3/usercenter.js';
                 <table >
                     <thead class="re-thead-x">
                         <tr>
-                            <th class="row-cell-x">局数</th>
-                            <th class="row-cell-x">轮次</th>
-                            <th class="row-cell-x">奖励额度</th>
-                            <th class="row-cell-x">被邀请人id</th>
-                            <th class="row-cell-x">时间</th>
+                            <th class="row-cell-x">被邀请人ID</th>
+                            <th class="row-cell-x">昵称</th>
+                            <th class="row-cell-x">总奖励额度</th>
                         </tr>
                     </thead>
                     <tbody class="re-tbody" id="table_shared">

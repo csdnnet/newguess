@@ -1073,6 +1073,16 @@ class JewelController extends \app\components\CMyController {
             if (!$lastrecord) {
                 $sql        = "select extint as userid,sum(cost) as sharedaward from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint>0 group by extint";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+
+                if ($lastrecord) {
+                    foreach ($lastrecord as $i => $value) {
+                        $uid                        = $value['userid'];
+                        $info                       = GXCApi::getUserInfo($uid);
+                        $nickname                   = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                        $lastrecord[$i]['nickname'] = $nickname;
+                    }
+                }
+
                 $filecache->set(self::GAME_NAME . 'sharedhistory_' . $userid, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
