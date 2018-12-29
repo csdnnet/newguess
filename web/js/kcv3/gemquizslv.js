@@ -88,6 +88,11 @@ var config = {
     getUserinfo: "/" + gamename + "/jewel/get-userinfo", //获取用户信息
 };
 
+var oTimeout = {
+    getData : null,
+    timeDown : null,
+};
+
 (function () {
     // var zoom = $(window).width() / 750,
     //     winH = $(window).height();
@@ -203,12 +208,13 @@ var render = {
     },
     /*倒计时*/
     timeDown: function (time) {
+        clearTimeout(oTimeout.timeDown);
         countDown.text(time);
         if (time <= 0) {
             return false;
         }
         time--;
-        setTimeout(arguments.callee, 1000, time);
+        oTimeout.timeDown = setTimeout(render.timeDown, 1000, time);
     },
     /*时间格式转换*/
     timeFormet: function (time) {
@@ -547,11 +553,11 @@ var Ani = {
             } else {
                 tipResult.text('真可惜，您没有参与本局游戏');
             }
-            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
+            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png)'});
+            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
@@ -602,6 +608,7 @@ var getCookie = function (name) {
 };
 /*页面加载时数据渲染*/
 var dataRender = function () {
+    clearTimeout(oTimeout.getData);
     $.ajax({
         url: config.getData,
         type: "get",
@@ -632,15 +639,10 @@ var dataRender = function () {
                         roundId = _rid;
                     }
                     if (turnId !== _tid) {
-                        /*如果状态2进入,那么少显示一个水晶*/
-                        if (sta === 2) {
-                            round = _round.substring(0, _roundLen - 1);
-                        } else {
-                            round = _round;
-                        }
+                        round = _round;
                         turnId = _tid;
-                        render.currentRoundGem(round);
                         isRe = true;
+                        render.currentRoundGem(round);
                         render.calThisRound(_round);
                     }
                     render.changeStatus(sta);
@@ -649,9 +651,9 @@ var dataRender = function () {
                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                             _dLeft = data.left >= 3 ? parseInt(data.left) : 3;
                             waitCut.hide();
-                            setTimeout(dataRender, _dLeft * 1000);
+                            oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             /*判断防止二次更新数据*/
-                            if (!isTimeDown) {
+                            if (!isTimeDown || isRe) {
                                 isTimeDown = true;
                                 render.timeDown(_dLeft);
                             }
@@ -662,7 +664,7 @@ var dataRender = function () {
                             waitCut.show();
                             stageInfo.text('即将切原石，请等待');
                             /*循环状态直到状态2*/
-                            setTimeout(dataRender, 3000);
+                            oTimeout.getData = setTimeout(dataRender, 3000);
                             break;
                         case 2:
                         case - 2:
@@ -725,12 +727,12 @@ var dataRender = function () {
                             }
                             /*判断是否系统维护中*/
                             if (sta === -2) {
-                                setTimeout(function () {
+                                oTimeout.getData = setTimeout(function () {
                                     popTip('系统正在维护中');
-                                    setTimeout(dataRender, 5000);
+                                    oTimeout.getData = setTimeout(dataRender, 5000);
                                 }, _dLeft * 1000);
                             } else {
-                                setTimeout(dataRender, _dLeft * 1000);
+                                oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             }
                             break;
                         default:
@@ -764,12 +766,12 @@ var dataRender = function () {
                     break;
                 default:
                     popTip(ret.rd);
-                    setTimeout(dataRender, 5000);
+                    oTimeout.getData = setTimeout(dataRender, 5000);
             }
         },
         error: function () {
             popTip('网络不好，请稍后再试');
-            setTimeout(dataRender, 5000);
+            oTimeout.getData = setTimeout(dataRender, 5000);
         }
     });
 };
