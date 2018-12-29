@@ -98,7 +98,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .imgbox-3,.imgbox-4{ position:relative; margin:0 auto; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; width:444px; height:289px;}
 .imgbox-3{ background:url(/img/kcv3/public/bg_box.png) no-repeat; background-size:100%;}
 .imgbox-4{ background:url(/img/kcv3/public/bg_pitybox.png) no-repeat; background-size:100%;}
-.crystalpic,.miyinpic{ display:block; margin:0 auto; width:265px; height:180px; background:url(/img/kcv3/public/crystal.png) no-repeat; background-size:100%;}
+.crystalpic,.miyinpic{ display:block; margin:0 auto; width:265px; height:180px; background:url(/img/kcv3/public/crystal.png) no-repeat; background-size:70% 100%; background-position: center top;}
 .miyinpic{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png);}
 .pitypic{ display:block; margin:0 auto; width:150px; height:150px; background:url(/img/kcv3/public/emo_pity.png) no-repeat; background-size:100%;}
 
