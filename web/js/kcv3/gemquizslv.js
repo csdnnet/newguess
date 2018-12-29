@@ -51,6 +51,7 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
     getGem = $('div.getGem'),
     ngetGem = $('div.ngetGem'),
     waitCut = $('p.waitCut'),
+        awardPic = $('i.miyinpic'),
     stage = $('div.stage'),
     cir = stage.find('div.handler-notice-pbox'),
     stageWait = stage.find('p.stageWait'),
@@ -516,9 +517,9 @@ var Ani = {
         }, _time);
     },
     /*矿石飞入动画效果*/
-    gem: function (turnId, gemNum, myturn) {
+    gem: function (turnId, gemNum, myturn, result) {
         var _line, _row,
-            end = 0;
+                end = 0;
         // if (turnId <= 24) {
         //     if (turnId % 6 === 0) {
         //         end = 1;
@@ -549,6 +550,7 @@ var Ani = {
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
+            getGem.show().find('i').attr("background-image",  "/img/kcv3/gemquiz/icon_guess" + result + ".png");
         }
         //         stAni.removeClass('ani').addClass('fadeIn_stone');
         //         if (turnId === 84) {
@@ -608,13 +610,14 @@ var dataRender = function () {
             switch (ret.r) {
                 case 0:
                     var _topData, _roundLen, _godNum, _useridLen, _rid, _tid, _round, _dLeft, _myturn,
-                        _useridList = "", data = ret.data;
+                            _useridList = "", data = ret.data, _result;
                     sta = parseInt(data.status);
                     _rid = parseInt(data.roundid);
                     _tid = parseInt(data.turnid);
                     _round = data.round;
                     _roundLen = _round.length;
                     _myturn = data.myturn;
+                    _result = data.chess;
                     sumGem = data.turn;
                     lsround = data.lastround;
                     /*如果轮数改变了那么更新上一轮总的数据*/
@@ -698,7 +701,7 @@ var dataRender = function () {
                                     // }
                                     /*水晶飞入动画*/
                                     // setTimeout(function () {
-                                    Ani.gem(turnId, data.my, _myturn);
+                                    Ani.gem(turnId, data.my, _myturn, _result);
                                     //     /*显示获奖信息代替状态栏*/
                                     //     setTimeout(function () {
                                     //         stage.animate({
