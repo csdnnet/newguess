@@ -163,6 +163,7 @@ var gameHistory = {
     renderHistory: function (data) {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
+            var locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
             var reid = parseInt(data[i].resultboxid);
             _html += `<tr>
                 <td class="row-cell-x">` + data[i].roundid + `</td>
@@ -170,7 +171,7 @@ var gameHistory = {
                 <td class="row-cell-x">` + (data[i].status===-1?"未开始":(data[i].status===0?"进行中":(data[i].status===1?"结算中":"已结束"))) + `</td>
                 <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_bock.blockTime)) + `</td>
+                <td class="row-cell-x">` + "Block Id:" + ((locked_bock && locked_bock.blockId)?locked_bock.blockId:"") + "   Block Hash:" + ((locked_bock && locked_bock.blockHash)?locked_bock.blockHash:"") + "    Block Time:" +((locked_bock && locked_bock.blockTime)?formatDateTime(parseInt(locked_bock.blockTime)):"")  + `</td>
                 <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
                 <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime)) + `</td>
                 <td class="row-cell-x">` + data[i].resultmul + `</td>
