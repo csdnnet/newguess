@@ -172,9 +172,9 @@ var gameHistory = {
                     <td class="row-cell-x">` + (data[i].status === -1 ? "未开始" : (data[i].status === 0 ? "进行中" : (data[i].status === 1 ? "结算中" : "已结束"))) + `</td>
                     <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" +  formatDateTime(parseInt(locked_bock.blockTime)) + `</td>
+                    <td class="row-cell-x">` + "Block Id:" + locked_bock.blockId + "   Block Hash:" + locked_bock.blockHash + "    Block Time:" +  formatDateTime(parseInt(locked_bock.blockTime)*1000) + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime)) + `</td>
+                    <td class="row-cell-x">` + "Block Id:" + settlement_block.blockId + "   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime)*1000) + `</td>
                     <td class="row-cell-x">` + data[i].resultmul + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
                 </tr>`
