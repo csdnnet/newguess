@@ -121,7 +121,7 @@ var oTimeout = {
 var render = {
     poolAmount: function (obj) {
         var balance = parseFloat(obj.pool).toFixed(2);
-        balance < 1000000 ? poolamount.text(balance) : poolamount.text((balance / 10000).toFixed(4) + '万');
+        balance < 1000000 ? poolamount.text(balance) : poolamount.text((balance / 10000).toFixed(4) + '万 ');
     },
     /*上一轮统计矿石数量*/
     lastRoundCount: function (obj) {
@@ -763,7 +763,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if (typeof BlockCity !== "undefined") window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined") window.location.href = "http://rouge.lendx.vip/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -853,7 +853,8 @@ function getURLP(name) {
 
 function updateGemNum(num) {
     var balance = parseFloat(num).toFixed(2);
-    balance < 1000000 ? gemRem.text(balance) : gemRem.text((balance / 10000).toFixed(4) + '万');
+    var gemtext = balance < 1000000 ? (balance) : ((balance / 10000).toFixed(4).toString() + '万 ');
+    gemRem.text(gemtext);
 }
 
 function judCash() {
