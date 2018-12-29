@@ -47,12 +47,13 @@ class TGameConfig extends ActiveRecord {
                 'dotstatus' => "int(2) DEFAULT '0'",
                 'income'    => 'decimal(20,8) default 0',
                 'outmax'    => 'decimal(20,8) default 0',
+                'maxloss'    => 'decimal(20,8) default 0',
                 'dot'       => 'int(11) default 0'
             ))->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
             $name    = "guessjewel";
             $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":60,"settleexpire":10,"nextturn":10}';
-            $db->createCommand("insert into {$tableName}(name,config)value(:name,:config))")
+            $db->createCommand("insert into {$tableName}(name,config)value(:name,:config)")
                     ->bindParam(":name", $name)->bindParam(":config", $config)->execute();
         }
         return $tableName;
@@ -64,7 +65,7 @@ class TGameConfig extends ActiveRecord {
         if (self::$_db !== null)
             return self::$_db;
         else {
-            self::$_db = self::getDb(); // Yii::$app->db;
+            self::$_db = self::getDb(); 
             if (self::$_db instanceof CDbConnection)
                 return self::$_db;
             else

@@ -2,7 +2,7 @@
 
 return [
     'class'      => 'yii\db\Connection',
-    'dsn'        => 'mysql:host=127.0.0.1;dbname=guess_game',
+    'dsn'        => 'mysql:host=127.0.0.1;dbname=game_guess_gxc',
     'username'   => 'root',
     'password'   => 'PdUsern!@#198p',
     'charset'    => 'utf8',

@@ -5,7 +5,7 @@ date_default_timezone_set('Asia/Shanghai');
 return [
     'class'      => 'yii\db\Connection',
 //    'commandClass' => 'app\components\Command',
-    'dsn'        => 'mysql:host=127.0.0.1;dbname=guess_game',
+    'dsn'        => 'mysql:host=127.0.0.1;dbname=game_guess_gxc',
     // 'dsn' => 'mysql:host=rm-bp10qc36o3cloovi4.mysql.rds.aliyuncs.com;dbname=db_game',
     'username'   => 'root',
     'password'   => 'PdUsern!@#198p',
