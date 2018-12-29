@@ -64,7 +64,7 @@ class TGameConfig extends ActiveRecord {
         if (self::$_db !== null)
             return self::$_db;
         else {
-            self::$_db = self::getDb(); // Yii::$app->db;
+            self::$_db = self::getDb(); 
             if (self::$_db instanceof CDbConnection)
                 return self::$_db;
             else
