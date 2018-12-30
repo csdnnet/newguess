@@ -763,7 +763,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if (typeof BlockCity !== "undefined") window.location.href = "http://rouge.lendx.vip/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined") window.location.href = "http://120.76.56.80/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -996,8 +996,8 @@ $('#btn_share').on('click', function () {
     //     sceneType: 0, // sceneType:0 代表分享到微信好友，1代表微信朋友圈;
     //     title: '幸运矿工', // 分享标题
     //     shareDes: '幸运矿工，看看哪个矿工挖到矿石了', // 分享描述
-    //     url: 'http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?v=1', // 分享URL
-    //     thumbUrl: 'http://rouge.lendx.vip/index.php/img/kcv3/gemquiz/icon.png', // 分享缩略图
+    //     url: 'http://120.76.56.80/index.php/mineraward/jewel/gemquiz?v=1', // 分享URL
+    //     thumbUrl: 'http://120.76.56.80/index.php/img/kcv3/gemquiz/icon.png', // 分享缩略图
     //     success: function () {
     //         alert('分享成功');
     //     },

@@ -19,7 +19,7 @@ class GXCApi {
 
     public static function getHost() {
         if (self::ENV_SENDBOX) {
-            return "http://rouge.lendx.vip";
+            return "http://120.76.56.80";
         }
         return "https://blockcity.gxb.io";
     }
@@ -62,7 +62,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => "http://rouge.lendx.vip/index.php/mineraward/jewel/gemquiz?shared=" . $userid
+            "url"     => "http://120.76.56.80/index.php/mineraward/jewel/gemquiz?shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)
