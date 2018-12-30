@@ -39,7 +39,7 @@ class TGameConfig extends ActiveRecord {
         } catch (Exception $e) {
             $command = $db->createCommand();
             $command->createTable($tableName, array(
-                'name'      => 'varchar(255) NOT NULL',
+                'name'      => 'varchar(64) NOT NULL',
                 'config'    => 'varchar(255) NOT NULL',
                 'status'    => "int(2) DEFAULT '1'",
                 'dotstart'  => 'int(11) DEFAULT 0',
