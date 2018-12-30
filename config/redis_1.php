@@ -8,8 +8,9 @@
 
 return [
     'class' => 'yii\redis\Connection',
-    'hostname' => '127.0.0.1',
+    'hostname' => 'r-wz9ad09e0c62e924.redis.rds.aliyuncs.com',
     'port' => 6379,
+    //'password'=>'sosbtc#asd*WQ921',
     'database' => 1,
     'connectionTimeout'=> 1,
     'dataTimeout'=> 5,
