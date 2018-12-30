@@ -43,20 +43,17 @@ $config = [
         'redis_1'      => require(__DIR__ . '/redis_1.php'),
         'mailer'       => [
             'class'         => 'yii\swiftmailer\Mailer',
-            'viewPath'      => '@app/mail',
             'transport'     => [
                 'class'      => 'Swift_SmtpTransport',
                 'host'       => 'smtp.qq.com',
                 'username'   => '546427000@qq.com',
-                'password'   => 'vegawrjulmxcdhaj',
+                'password'   => 'uvnvwyrhzqytbcfh',
                 'port'       => '465',
                 'encryption' => 'ssl',
-//                'port' => '25',
-//                'encryption' => 'tls',
             ],
             'messageConfig' => [
                 'charset' => 'UTF-8',
-                'from'    => ['2858449312@qq.com' => 'wangguanwen']
+                'from'    => ['546427000@qq.com' => 'MinerAward']
             ],
         ],
     ],

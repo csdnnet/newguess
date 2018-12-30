@@ -19,8 +19,7 @@ class TestController extends Controller {
 
 
     public function actionTest() {
-        $r = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->harvest(100000, 1, "GXC", floatval(100));
-        var_dump($r);
+        \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "test", "test");
     }
 
 }
