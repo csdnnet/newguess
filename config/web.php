@@ -30,12 +30,20 @@ $config = [
             'class'           => 'yii\web\AssetManager',
             'appendTimestamp' => true,
         ],
-        'mailer'       => [
-            'class'            => 'yii\swiftmailer\Mailer',
-            // send all mails to a file by default. You have to set
-            // 'useFileTransport' to false and configure a transport
-            // for the mailer to send real emails.
-            'useFileTransport' => true,
+        'mailer' => [
+            'class' => 'yii\swiftmailer\Mailer',
+            'transport' => [
+                'class' => 'Swift_SmtpTransport',
+                'host' => 'smtp.qq.com',
+                'username' => '546427000@qq.com',
+                'password' => 'uvnvwyrhzqytbcfh',
+                'port' => '465',
+                'encryption' => 'ssl',
+            ],
+            'messageConfig' => [
+                'charset' => 'UTF-8',
+                'from' => ['546427000@qq.com' => 'MinerAward']
+            ],
         ],
         'log'          => [
             'traceLevel' => YII_DEBUG ? 3 : 0,

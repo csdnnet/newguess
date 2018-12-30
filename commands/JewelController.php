@@ -297,9 +297,7 @@ class JewelController extends Controller {
                                 if ($alluser && count($alluser) > 0) {
                                     $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                                     foreach ($alluser as $i => $item) {
-
                                         $shared_id = TGameUser::getSharedByUserId($item['userid']);
-
                                         $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                                         $cost = floor($cost * 1000) / 1000;
                                         if ($cost > 0) {
@@ -308,7 +306,7 @@ class JewelController extends Controller {
                                                 TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                                                 try {
                                                     $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-                                                    $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
+                                                    $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']};";
                                                     TGuessJewel::getDb()->createCommand($sql)->execute();
                                                     if ($shared_id) {//邀请人奖励
                                                         $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
