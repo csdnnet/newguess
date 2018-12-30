@@ -8,7 +8,7 @@
 
 return [
     'class' => 'yii\redis\Connection',
-    'hostname' => 'r-wz9ad09e0c62e924.redis.rds.aliyuncs.com',
+    'hostname' => 'r-t4nc7e6244d3c4d4.redis.singapore.rds.aliyuncs.com',
     'port' => 6379,
     //'password'=>'sosbtc#asd*WQ921',
     'database' => 1,
