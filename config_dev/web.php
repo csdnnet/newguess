@@ -42,7 +42,7 @@ $config = [
             ],
             'messageConfig' => [
                 'charset' => 'UTF-8',
-                'from'    => ['546427000@qq.com' => 'MinerAward']
+                'from'    => ['546427000@qq.com' => 'MinerAward-test']
             ],
         ],
         'log'          => [
