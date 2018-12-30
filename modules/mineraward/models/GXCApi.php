@@ -15,13 +15,8 @@ namespace app\modules\mineraward\models;
  */
 class GXCApi {
 
-    const ENV_SENDBOX = TRUE;
-
     public static function getHost() {
-        if (self::ENV_SENDBOX) {
-            return "http://sosbtc.com";
-        }
-        return "https://blockcity.gxb.io";
+        return Yii::$app->params['api_domain'];
     }
 
     public static function getAuthUrl() {

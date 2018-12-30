@@ -78,11 +78,6 @@ $config = [
                 '<controller:\w+>/<id:\d+>'              => '<controller>/view',
             ],
         ],
-        'authManager'  => [
-            'class'        => 'yii\rbac\DbManager',
-            'defaultRoles' => ['guest'],
-        //'cache' => 'filecache'
-        ],
         'filecache'    => array(
             'class'          => 'yii\caching\FileCache',
             'directoryLevel' => '2', //缓存文件的目录深度 使用FileCache实现缓存,缓存文件存放在runtime文件夹中  

@@ -22,10 +22,10 @@ $config = [
             'identityClass'   => 'app\models\User',
             'enableAutoLogin' => true,
         ],
-//        'errorHandler' => [
-//            'class' => 'yii\web\ErrorHandler',
-//            'errorAction' => 'site/error',
-//        ],
+        'errorHandler' => [
+            'class' => 'yii\web\ErrorHandler',
+            'errorAction' => 'site/error',
+        ],
         'assetManager' => [
             'class'           => 'yii\web\AssetManager',
             'appendTimestamp' => true,

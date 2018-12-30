@@ -94,14 +94,6 @@ var oTimeout = {
 };
 
 (function () {
-    // var zoom = $(window).width() / 750,
-    //     winH = $(window).height();
-    // /*缩放*/
-    // $('div.quiz,div.g-popwp').css({
-    //     "-webkit-transform-origin": "top left",
-    //     "-webkit-transform": "scale(" + zoom + ")",
-    //     "height": winH / zoom
-    // });
 
     var zoomH = $(window).height() / 1250,
         zoomW = $(window).width() / 750;
@@ -172,21 +164,6 @@ var render = {
         mul30.text(obj.purple > 0 ? (obj.purple > 10000 ? (obj.purple / 10000 * 50).toFixed(2) + '万' : obj.purple * 50) : '50倍');
         cot.show();
     },
-    /*矿石数量重置*/
-    /*    gemCashReset: function() {
-     render.gemConut({
-     red: 0,
-     green: 0,
-     blue: 0,
-     purple: 0
-     });
-     render.gemMul({
-     red: 0,
-     green: 0,
-     blue: 0,
-     purple: 0
-     });
-     },*/
     /*渲染矿石界面*/
     currentRoundGem: function (round) {
         for (var i = round.length, _dom = "<li><i class='i-jewel i-jewel-question'></i></li>"; i >= 0; i--) {
@@ -257,13 +234,6 @@ var render = {
     },
     /*初始化矿石位置及样式*/
     initGem: function () {
-        // jewelBg.attr('class', 'i-jewel').css({
-        //     left: 0,
-        //     top: 0,
-        //     height: '210px',
-        //     width: '210px',
-        //     backgroundSize: '50%'
-        // });
     },
     /*随机产生切割方式*/
     randomCut: function () {
@@ -309,13 +279,6 @@ var render = {
         }
         render.thisRoundCount(_thisround);
     },
-    /*投注动画数量*/
-    // cashAni: function (num) {
-    //     rnb.text('+' + num);
-    //     gnb.text('+' + num);
-    //     bnb.text('+' + num);
-    //     pnb.text('+' + num);
-    // },
 };
 
 /*矿石投注*/
@@ -424,60 +387,11 @@ var getPep = function () {
         }
     });
 };
-/*获得矿石总数统计*/
-// var getGemCount = function () {
-//     if (sta === 0) {
-//         $.ajax({
-//             url: config.getData,
-//             type: "get",
-//             dataType: "json",
-//             data: {},
-//             success: function (ret) {
-//                 var data = ret.data;
-//                 switch (ret.r) {
-//                     case 0:
-//                         sumGem = data.turn;
-//                         render.gemAllConut({
-//                             red: sumGem[1] || 0,
-//                             green: sumGem[2] || 0,
-//                             blue: sumGem[3] || 0,
-//                             purple: sumGem[4] || 0
-//                         });
-//                         break;
-//                     default:
-//                         if (agent === 'blockcity') {
-//                             window.location.href = "http://gxcgame.vipgz1.idcfengye.com/blockcity/auth/authorize";
-//                         }
-//                         break;
-//                 }
-//             },
-//             error: function (err) {
-//                 console.log(err);
-//             }
-//         });
-//     }
-//     setTimeout(getGemCount, 5000);
-// };
 
 /*动画效果*/
 var Ani = {
     /*大奖跑马灯效果*/
     info: function (time) {
-        // cir.show();
-        // var _cirW = parseInt(stageWait.css('width'));
-        // $('head style').eq(0).text(
-        //         '.handler-notice-pbox{ -webkit-animation:roll_p 10s linear both;}' +
-        //         '@-webkit-keyframes roll_p{' +
-        //         '0%{-webkit-transform:translateX(100%);}' +
-        //         '100%{-webkit-transform:translateX(' + (-_cirW) + 'px);}' +
-        //         '}');
-        // setTimeout(function () {
-        //     stage.animate({
-        //         top: 0
-        //     }, 300, 'ease-out');
-        //     stageInfo.text(stageW);
-        //     cir.hide();
-        // }, 10000);
     },
     /*矿石动画下注*/
     gemTap: function (id) {
@@ -525,29 +439,7 @@ var Ani = {
     },
     /*矿石飞入动画效果*/
     gem: function (turnId, gemNum, myturn, result) {
-        var _line, _row,
-                end = 0;
-        // if (turnId <= 24) {
-        //     if (turnId % 6 === 0) {
-        //         end = 1;
-        //     }
-        //     _row = Math.ceil(turnId / 6);
-        //     _line = turnId % 6 + 4 + end * 6;
-        // } else {
-        //     if ((turnId - 24) % 10 === 0) {
-        //         end = 1;
-        //     }
-        //     _row = Math.ceil((turnId - 24) / 10) + 4;
-        //     _line = (turnId - 24) % 10 + end * 10;
-        // }
-        // jewelBg.animate({
-        //     left: (_line - 1) * 48 + 14,
-        //     top: (_row - 1) * 48 + 11,
-        //     height: '46px',
-        //     width: '46px',
-        //     backgroundSize: '100%'
-        // }, 1000, 'ease-out', function () {
-        //     setTimeout(function () {
+        var _line, _row, end = 0;
         if (gemNum === 0) {
             if (myturn[1] !== 0 || myturn[2] !== 0 || myturn[3] !== 0 || myturn[4] !== 0) {
                 tipResult.text('很遗憾，您没有获得收益');
@@ -560,14 +452,6 @@ var Ani = {
             getGem.show().find('em').text(parseFloat(gemNum));
             awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
         }
-        //         stAni.removeClass('ani').addClass('fadeIn_stone');
-        //         if (turnId === 84) {
-        //             render.fintimeDown(60);
-        //             timecal.show();
-        //             setTimeout(Ani.remove, 1000);
-        //         }
-        //     }, 1000);
-        // });
     }
 };
 
@@ -689,41 +573,14 @@ var dataRender = function () {
                                 waitCut.hide();
                                 /*根据开奖结果添加水晶样式*/
                                 setTimeout(function () {
-                                    // switch (data.chess) {
-                                    //     case 1:
-                                    //         jewelBg.addClass('i-jewel-red');
-                                    //         break;
-                                    //     case 2:
-                                    //         jewelBg.addClass('i-jewel-green');
-                                    //         break;
-                                    //     case 3:
-                                    //         jewelBg.addClass('i-jewel-blue');
-                                    //         break;
-                                    //     case 4:
-                                    //         jewelBg.addClass('i-jewel-purple');
-                                    //         break;
-                                    // }
-                                    /*水晶飞入动画*/
-                                    // setTimeout(function () {
+
                                     Ani.gem(turnId, data.my, _myturn, _result);
-                                    //     /*显示获奖信息代替状态栏*/
-                                    //     setTimeout(function () {
-                                    //         stage.animate({
-                                    //             top: -46
-                                    //         }, 300, 'ease-out', function () {
                                     if(parseFloat(_godNum)>0.01){
                                         textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
                                     }else{                                        
                                         textNotice.html('上局无人猜中');
                                     }
-                                    // Ani.info();
-                                    //             getPep();
-                                    //         });
-                                    //     }, 3000);
-                                    //     render.calThisRound(_round);
-                                    // }, 700);
                                 }, 1800);
-                                // rBtn.removeClass('btn-1').addClass('btn-3');
                                 isRe = false;
                             }
                             /*判断是否系统维护中*/
@@ -763,7 +620,7 @@ var dataRender = function () {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if (typeof BlockCity !== "undefined") window.location.href = "http://sosbtc.com/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined") window.location.href = "https://sosbtc.com/blockcity/auth/authorize";
                     break;
                 default:
                     popTip(ret.rd);
@@ -777,26 +634,11 @@ var dataRender = function () {
     });
 };
 dataRender();
-// $("#conCash").on('click', function () {
-//     gemTap(typeId);
-// });
-
-/*矿石下注提示隐藏tap*/
-// gemTBtn.on('click', function () {
-//     if (($("p#g-lbl input[type='checkbox']").is(':checked'))) {
-//         setCookie('gemCashMl', true);
-//         isGemHint = false;
-//         gemTBtn.off('click');
-//     }
-//     gemTapHint.hide();
-// });
-
 
 /*错误提示框隐藏并且重新刷新数据*/
 errHide.on('click', function () {
     popid.hide();
 });
-// rBtn.on('click', reset);
 
 $('#nCharge,#yCharge').on('click', function () {
     myrecharge.hide();

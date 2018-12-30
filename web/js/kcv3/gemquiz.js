@@ -470,7 +470,7 @@ var Ani = {
             stage.animate({
                 top: 0
             }, 300, 'ease-out');
-            stageInfo.text('请点击你认为会切出的宝石种类');
+            stageInfo.text('请点击你认为会挖出矿石种类');
             cir.hide();
         }, 10000);
     },

@@ -28,11 +28,6 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <title>幸运矿工</title>
         <style></style>
         <script type="text/javascript">
-// <?php
-// if ($agent = "blockcity") {
-//     echo "var agent=blockcity;";
-// }
-// ?>
         </script>
         <?php $this->head() ?>
     </head>
@@ -51,25 +46,9 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <p> 奖池金额已达 <span class="header-pool-num">0</span> GXC</p>
                 <img class="header-share" src="/img/kcv3/gemquiz/share.png" id="btn_share">
             </div>
-            <!-- <a class="prize"> -->
-           <!--      <i class="i-prize-cup">????</i>
-                <span class="i-prize-num" style="display:;"> 88888</span>
-                <em class="i-prize-ing" style="display:;">aaa</em>
-            </a> -->
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
-                    <!-- <div class="ani_stone_wp">添加类名ani_stone_wp ani展示动画 -->
-                    <!-- <div class="ani_stone_box">
-                        <div class="ani_stone3"></div>
-                        <div class="ani_stone2"></div>
-                        <div class="ani_stone1"></div>
-                    </div> -->
-                    <!--.ani_light_center:竖切；.ani_light_right:右切；.ani_light_left:左切；-->
-                    <!-- <div class="ani_light"></div> -->
-                    <!-- </div> -->
-                    <!-- <i class="i-jewel gem"></i> -->
-
                     <p class="countDown">距下一颗矿石开采还剩 <em>-</em> 秒</p>
                     <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
@@ -98,21 +77,6 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 
             <!-- 图标猜测区 -->
             <div class="handler">
-                <!-- <div class="handler-notice">
-                    <div class="stagebox">
-                        <div class="stage">
-                            <p class="stageInfo">普通模式，单次花费5000</p>
-                            <div class="handler-notice-pbox">
-                                <p class="stageWait"></p>
-                            </div>
-                        </div>
-                    </div>    
-
-                    <div class="handler-toggle">
-                        <em class="" id='supbet' >超 级</em>
-                        <em class="on" id='norbet'>普 通</em>
-                    </div>
-                </div> -->
                 <ul class="handler-list wbox" id="cot" style="display: ;">
                     <li class="redgem">
                         <p>猜中赚<span id="mul2">2倍</span></p>
@@ -146,12 +110,6 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         </div>
                     </li>
                 </ul>
-                <!--   <div class="quizbtn">
-                      <span class="quiz-sumbox">余额：<em>-</em></span>
-                      <a class="rulelink">规则<i class="i-question"></i></a>
-                      <a class="btn-quiz-recharge" data-type="0">充值 &gt;</a>
-                      <a class="btn btn-3 reBtn">重 置</a>
-                  </div> -->
             </div>
 
             <!-- 按钮 -->
@@ -172,7 +130,6 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <p class="account-num"><span>账户余额：<em id="text_balance">-</em>GXC</span></p>
                     </div>
                 </div>
-                <!-- <button></button> -->
             </div>
 
 

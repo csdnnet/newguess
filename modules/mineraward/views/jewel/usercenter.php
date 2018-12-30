@@ -5,7 +5,6 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->css[] = 'css/kcv3/public.css';
-$bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
 if (YII_DEBUG) {
     $bundler->js[] = 'js/lib/vconsole.min.js';
@@ -219,9 +218,6 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
 
         <!--         <div class="accordion" id="pop_history" style="display: none;">
                 </div> -->
-
-
-
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
             <div class="re-table-title">游戏历史<i id="btn_closehispop"> X </i></div>
             <!-- 表头 固定表头  -->
