@@ -319,7 +319,8 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code;?>¥</p>
                     </div>
                     <div class="g-popbtn g-margin-60">
-                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#复制这条信息，打开布洛克城，即可和你朋友一起[幸运矿工] ¥<?php echo $code;?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#
+复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code;?>¥" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
                     <a class="g-close" id="btn_hideshare"></a>
                 </div>
