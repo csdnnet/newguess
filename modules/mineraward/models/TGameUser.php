@@ -118,7 +118,7 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
-    public function getDetailInfo($userid) {
+    public static function getDetailInfo($userid) {
         $redis    = Yii::$app->redis;
         $userinfo = $redis->get(__FUNCTION__ . $userid);
         if (!$userinfo) {
