@@ -168,7 +168,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }else{
                 $domains = $domain;
             }
-            $instance->oss_domain    = $domain;
+            $instance->oss_domain    = $domains;
             self::$instance[$typeid] = $instance;
         }
         return self::$instance[$typeid];
