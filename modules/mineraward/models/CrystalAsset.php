@@ -161,8 +161,11 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->typeid      = intval($typeid);
             $domain                = Yii::$app->params['gxc_pay_domain'];
+            $domains=[];
             if (!is_array($domain)) {
-                $domain = [$domain];
+                $domains[] = $domain;
+            }else{
+                $domains = $domain;
             }
             $instance->oss_domain    = $domain;
             self::$instance[$typeid] = $instance;
