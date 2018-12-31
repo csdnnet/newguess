@@ -452,6 +452,15 @@ class JewelController extends \app\components\CMyController {
                                     $filecache->set(self::GAME_NAME . 'lastround', $lastround, 120);
                                 }
                             }
+                            $thisround = $filecache->get(self::GAME_NAME . 'thisround');
+                            if ($thisround == false || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid) {
+//lastround
+                                $thisround = array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
+                                if (intval($rid) > 1) {
+                                    $thisround = $this->getRoundResultStatic(intval($rid));
+                                    $filecache->set(self::GAME_NAME . 'thisround', $thisround, 120);
+                                }
+                            }
 //top
                             $top = $filecache->get(self::GAME_NAME . 'top');
                             if ((!$top && (isset($lastsult['resultboxid']) && $lastsult['resultboxid'])) || $roundiddata == false || $roundiddata['roundid'] != $rid || $roundiddata['turnid'] != $tid || (!isset($roundiddata['status']) || $roundiddata['status'] != $status)) {
@@ -507,6 +516,7 @@ class JewelController extends \app\components\CMyController {
 
                             $roundiddata = array(
                                 'lastround' => $lastround,
+                                'thisround' => $thisround,
                                 'roundid'   => $rid,
                                 'turnid'    => $tid,
                                 'top'       => $top ? $top : '',
