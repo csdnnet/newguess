@@ -12,6 +12,7 @@ namespace app\modules\mineraward\models;
 use app\models\CUtil;
 use app\modules\mineraward\models\CollectRecord;
 use yii\base\Exception;
+use app\modules\mineraward\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
 
