@@ -47,7 +47,7 @@ class JewelController extends \app\components\CMyController {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $shared       = $this->getRequestParam('get', 'shared', null);
         $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403 && $agent == "blockcity") {
+        if ($ret['r'] == 403) {
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
@@ -75,7 +75,7 @@ class JewelController extends \app\components\CMyController {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403 && $agent == "blockcity") {
+        if ($ret['r'] == 403) {
             return $this->redirect(GXCApi::getAuthUrl());
         }
 
