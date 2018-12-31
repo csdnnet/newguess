@@ -326,7 +326,6 @@ class JewelController extends \app\components\CMyController {
      * @return int
      */
     private function getRoundResultStatic($roundid) {
-        $filecache   = Yii::$app->filecache;
         $lastroundid = intval($roundid);
         $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$lastroundid}";
         $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
