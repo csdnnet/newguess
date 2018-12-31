@@ -126,7 +126,7 @@ class CMyController extends Controller {
 
         $user_id = TGameUser::getUserIdByUID($uid);
         if (!$user_id) {
-            $shared  = $this->getRequestParam('get', 'shared', null);
+            $shared  = $this->getRequestParam('get', 'shared', 0);
             TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }

@@ -58,7 +58,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => "http://sosbtc.com/index.php/mineraward/jewel/gemquiz?shared=" . $userid
+            "url"     => "https://sosbtc.com/index.php/mineraward/jewel/gemquiz?shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)
