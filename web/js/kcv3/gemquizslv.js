@@ -513,10 +513,10 @@ var dataRender = function () {
                         isRe = true;
                         render.currentRoundGem(round);
                         render.calThisRound({
-                            red: lsround[1],
-                            green: lsround[2],
-                            blue: lsround[3],
-                            purple: lsround[4]
+                            red: tsround[1],
+                            green: tsround[2],
+                            blue: tsround[3],
+                            purple: tsround[4]
                         });
                     }
                     render.changeStatus(sta);
