@@ -95,13 +95,13 @@ var oTimeout = {
 
 (function () {
 
-    var zoomH = $(window).height() / 1250,
+    var zoomH = $(window).height() / 1334,
             zoomW = $(window).width() / 750;
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
-        "-webkit-transform": "scale(" + zoomW + "," + zoomH + ")",
-        "height": 1250,
+        "-webkit-transform": "scale(" + zoomW + ")",
+        "height": 1334,
         "width": 750,
     });
 
