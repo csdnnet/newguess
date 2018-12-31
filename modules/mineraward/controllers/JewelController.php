@@ -326,7 +326,6 @@ class JewelController extends \app\components\CMyController {
      * @return int
      */
     private function getRoundResultStatic($roundid) {
-        $filecache   = Yii::$app->filecache;
         $lastroundid = intval($roundid);
         $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$lastroundid}";
         $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
@@ -707,7 +706,7 @@ class JewelController extends \app\components\CMyController {
                 } else {
                     $asset = json_decode($asset, true);
                 }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floatval($asset['crypto']), 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', 'jewel');
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');

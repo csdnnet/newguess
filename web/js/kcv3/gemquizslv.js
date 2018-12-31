@@ -683,7 +683,7 @@ function getURLP(name) {
 }
 
 function updateGemNum(num) {
-    var balance = parseFloat(num).toFixed(2);
+    var balance = parseFloat(num);
     var gemtext = balance < 1000000 ? (balance) : ((balance / 10000).toFixed(4).toString() + '万 ');
     gemRem.text(gemtext);
 }
