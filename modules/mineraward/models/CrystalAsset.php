@@ -160,8 +160,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $instance->private_key   = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->public_key    = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->typeid        = intval($typeid);
-            $instance->oss_domain    = YII_DEBUG ?
-                    array("http://127.0.0.1:19081") : array("http://127.0.0.1:19081");
+            $instance->oss_domain    = YII_DEBUG ? array("http://127.0.0.1:19081"):
+                    array("https://sosbtc.com");
             self::$instance[$typeid] = $instance;
         }
         return self::$instance[$typeid];
