@@ -11,7 +11,7 @@ em,i{ font-style:normal;}
 a{text-decoration:none;}
 a,button,button:active,input{-webkit-tap-highlight-color:rgba(0,0,0,0); -webkit-tap-highlight-color:transparent;}
 section,article,aside,header,footer,nav,dialog,figure{ display:block; margin:0; padding:0;}
-html,body{ height:100%; overflow:hidden;}
+html,body{ height:100%;}/**  overflow:hidden; **/
 h1,h2,h3,h4,h5,h6,p,a,div,dt,dd,li,em,span,i,button,section,article,aside,header,footer,nav,dialog,figure,time{-webkit-user-select:none;}
 h1,h2,h3,h4,h5,h6,span,time,a{-webkit-user-select:none;}
 
