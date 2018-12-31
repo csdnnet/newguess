@@ -8,4 +8,5 @@ return [
     'web_domain_http' => 'http://rouge.lendx.vip',//api域名
     'root_domain' => 'rouge.lendx.vip',//'.n0808.com', //根域名
     'gxc_auth_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
+    'gxc_pay_domain' => 'https://rouge.lendx.vip',//'.n0808.com', //根域名
 ];

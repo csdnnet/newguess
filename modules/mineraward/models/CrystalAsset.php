@@ -155,13 +155,16 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
         }
         if (!isset(self::$instance[$typeid])) {
-            $instance                = new CrystalAsset();
-            $instance->appid         = self::$OSS_CRYSTAL_ACTION[$typeid];
-            $instance->private_key   = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->public_key    = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->typeid        = intval($typeid);
-            $instance->oss_domain    = YII_DEBUG ? array("http://127.0.0.1:19081"):
-                    array("https://sosbtc.com");
+            $instance              = new CrystalAsset();
+            $instance->appid       = self::$OSS_CRYSTAL_ACTION[$typeid];
+            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
+            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
+            $instance->typeid      = intval($typeid);
+            $domain                = Yii::$app->params['gxc_pay_domain'];
+            if (!is_array($domain)) {
+                $domain = [$domain];
+            }
+            $instance->oss_domain    = $domain;
             self::$instance[$typeid] = $instance;
         }
         return self::$instance[$typeid];
@@ -357,7 +360,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            $addr_array[] = array('546427000@qq.com'=> 'Steven');
+            $addr_array[] = array('546427000@qq.com' => 'Steven');
             TSendmail::sendWarningMailNow($addr_array, $msg, $title);
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'email');

@@ -8,4 +8,5 @@ return [
     'web_domain_http' => 'https://sosbtc.com',//api域名
     'root_domain' => 'sosbtc.com',//'.n0808.com', //根域名
     'gxc_auth_domain' => 'https://sosbtc.com',//'.n0808.com', //根域名
+    'gxc_pay_domain' => 'https://sosbtc.com',//'.n0808.com', //根域名
 ];
