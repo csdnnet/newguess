@@ -358,7 +358,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $addr_array[] = array('mail' => '546427000@qq.com', 'name' => 'Steven');
-            TSendmail::sendWarning($addr_array, $msg, $title);
+            TSendmail::sendWarningMailNow($addr_array, $msg, $title);
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'email');
         }
