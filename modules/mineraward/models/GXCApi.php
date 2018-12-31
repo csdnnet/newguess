@@ -8,6 +8,7 @@
 
 namespace app\modules\mineraward\models;
 
+use Yii;
 /**
  * Description of GXCApi
  *
