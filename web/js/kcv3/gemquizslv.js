@@ -95,14 +95,13 @@ var oTimeout = {
 
 (function () {
 
-    var zoomH = $(window).height() / 1334,
-            zoomW = $(window).width() / 750;
+    var zoom = $(window).width() / 750,
+            winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
-        "-webkit-transform": "scale(" + zoomW + ")",
-        "height": 1334,
-        "width": 750,
+        "-webkit-transform": "scale(" + zoom + ")",
+        "height": winH / zoom
     });
 
     // $('#quiz-GG').show();
