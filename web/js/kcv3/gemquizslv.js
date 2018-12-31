@@ -95,18 +95,22 @@ var oTimeout = {
 
 (function () {
 
-    var zoom = $(window).width() / 750,
-            winH = $(window).height();
+    var zoomH=$(window).height()/1334,zoomW=$(window).width()/750;
+            
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
-        "-webkit-transform": "scale(" + zoom + ")",
-        "height": winH / zoom
+        "-webkit-transform": "scale(" + zoomW + ")",
+        "height": 1334,
+        "width": 750,
     });
 
     // $('#quiz-GG').show();
     $('#turn_cost').text(turnDefault);
 })();
+
+
+
 
 /*页面渲染*/
 var render = {
