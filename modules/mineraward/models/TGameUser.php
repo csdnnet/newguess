@@ -123,7 +123,7 @@ class TGameUser extends CGameActiveRecord {
         $userinfo = $redis->get(__FUNCTION__ . $userid);
         if (!$userinfo) {
             $r = GXCApi::getUserInfo($userid);
-            if ($result['code'] == "success" || $result['code'] == 100) {
+            if ($r['code'] == "success" || $r['code'] == 100) {
                 $redis->set(__FUNCTION__ . $userid, json_encode($r['data']),"EX", 3 * 60);
                 return $r['data'];
             }
