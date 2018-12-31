@@ -9,6 +9,7 @@
 
 namespace app\modules\mineraward\models;
 
+use Yii;
 use app\models\CUtil;
 use app\modules\mineraward\models\CollectRecord;
 use yii\base\Exception;
