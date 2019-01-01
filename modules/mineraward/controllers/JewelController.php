@@ -105,16 +105,16 @@ class JewelController extends \app\components\CMyController {
             $roundid = intval($this->getRequestParam('get', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('get', 'turnid', 0));
             $money   = floatval($this->getRequestParam('get', 'crypto', 0));
-            if ($money < 1) {
+            if ($money < 0.5) {
                 return $ret = [
                     'r'  => -1,
-                    'rd' => '投入最低为1'
+                    'rd' => '投入最低为0.5'
                 ];
             }
-            if ($money > 200) {
+            if ($money > 500) {
                 return $ret = [
                     'r'  => -1,
-                    'rd' => '最高投入为200'
+                    'rd' => '最高投入为500'
                 ];
             }
             try {
