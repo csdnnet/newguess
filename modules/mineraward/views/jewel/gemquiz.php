@@ -132,8 +132,6 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 </div>
             </div>
 
-
-
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">
                 <dl class="calc calc-pre wbox" id="roc">
@@ -172,6 +170,11 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 </dl>
             </div>
             <!-- main end -->
+
+            <!-- 统计 -->
+            <div class="contactus" style="display: ;">
+                <p>客服微信号：lucky_miners</p>
+            </div>
         </div>
 
         <!--文字浮层-->
