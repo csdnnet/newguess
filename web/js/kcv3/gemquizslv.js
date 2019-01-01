@@ -715,9 +715,6 @@ function setTurnDouble() {
     if(turncost>turnMax){
         turncost = turnMax;
     }
-    if(turncost>mycrypto){
-        turncost = mycrypto;
-    }
     turncost = turncost.toFixed(2)
     renderTurnCost();
 }
@@ -727,9 +724,6 @@ function setTurnAdd() {
     if(turncost>turnMax){
         turncost = turnMax;
     }
-    if(turncost>mycrypto){
-        turncost = mycrypto;
-    }
     turncost = turncost.toFixed(2)
     renderTurnCost();
 }
@@ -738,9 +732,6 @@ function setTurnReduce() {
     turncost = turncost - 1;
     if(turncost<turnMin){
         turncost = turnMin;
-    }
-    if(turncost>mycrypto){
-        turncost = mycrypto;
     }
     turncost = turncost.toFixed(2)
     renderTurnCost();
@@ -767,11 +758,7 @@ function setTurnHalve() {
 }
 
 function setTurnReset() {
-    turncost = turnDefault;
-    if(turncost>mycrypto){
-        turncost = mycrypto;
-    }
-    turncost = turncost.toFixed(2)
+    turncost = turnDefault.toFixed(2)
     renderTurnCost();
 }
 
