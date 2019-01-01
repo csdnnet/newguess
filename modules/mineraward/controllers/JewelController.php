@@ -111,10 +111,10 @@ class JewelController extends \app\components\CMyController {
                     'rd' => '投入最低为0.5'
                 ];
             }
-            if ($money > 500) {
+            if ($money > 100) {
                 return $ret = [
                     'r'  => -1,
-                    'rd' => '最高投入为500'
+                    'rd' => '最高投入为100'
                 ];
             }
             try {
