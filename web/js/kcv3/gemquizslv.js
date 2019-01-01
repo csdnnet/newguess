@@ -4,7 +4,7 @@ var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, 
         turncost = 10,
         mycrypto = 0,
         turnDefault = 10,
-        turnMax = 1024000,
+        turnMax = 200,
         turnMin = 1,
         roc = $('#roc'),
         alc = $('#alc'),
@@ -95,7 +95,7 @@ var oTimeout = {
 
 (function () {
 
-    var zoomH=$(window).height()/1334,zoomW=$(window).width()/750;
+    var zoomH=$(window).height()*0.8/1334,zoomW=$(window).width()/750;
             
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
@@ -714,8 +714,12 @@ function setTurnDouble() {
     var double = 2 * turncost;
     if (double <= mycrypto) {
         turncost = (turncost * 2).toFixed(2);
-        renderTurnCost();
     }
+    if(turncost>turnMax){
+        turncost = turnMax;
+    }
+    turncost = turncost.toFixed(2)
+    renderTurnCost();
 }
 
 function setTurnAdd() {
@@ -724,20 +728,32 @@ function setTurnAdd() {
         turncost = (parseFloat(add)).toFixed(2);
         renderTurnCost();
     }
+    turncost = turncost.toFixed(2)
+    if(turncost>turnMax){
+        turncost = turnMax;
+    }
 }
 
 function setTurnReduce() {
     var reduce = turncost - 1;
     if (reduce >= turnMin) {
         turncost = (turncost - 1).toFixed(2);
-        renderTurnCost();
     }
+    if(turncost<turnMin){
+        turncost = turnMin;
+    }
+    turncost = turncost.toFixed(2)
+    renderTurnCost();
 }
 
 function setTurnMax() {
     if (mycrypto >= 1) {
         turncost = mycrypto.toFixed(2);
     }
+    if(turncost>turnMax){
+        turncost = turnMax;
+    }
+    turncost = turncost.toFixed(2)
     renderTurnCost();
 }
 
@@ -745,9 +761,12 @@ function setTurnHalve() {
     var half = (turncost / 2).toFixed(2);
     if (half > turnMin) {
         turncost /= 2;
-        turncost = turncost.toFixed(2)
-        renderTurnCost();
     }
+    if(turncost<turnMin){
+        turncost = turnMin;
+    }
+    turncost = turncost.toFixed(2)
+    renderTurnCost();
 }
 
 function setTurnReset() {

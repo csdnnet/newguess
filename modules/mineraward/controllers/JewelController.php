@@ -111,6 +111,12 @@ class JewelController extends \app\components\CMyController {
                     'rd' => '投入最低为1'
                 ];
             }
+            if ($money > 200) {
+                return $ret = [
+                    'r'  => -1,
+                    'rd' => '最高投入为200'
+                ];
+            }
             try {
                 $userid     = $this->get_user_id();
                 $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
