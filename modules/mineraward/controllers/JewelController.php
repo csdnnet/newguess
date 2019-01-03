@@ -308,9 +308,10 @@ class JewelController extends \app\components\CMyController {
                     array('1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum']),) : array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
             $turn = $dotresult ?
                     array('1' => $turn['1'] + floatval($dotresult['box1sum']), '2' => $turn['2'] + floatval($dotresult['box2sum']), '3' => $turn['3'] + floatval($dotresult['box3sum']), '4' => $turn['4'] + floatval($dotresult['box4sum']),) : $turn;
+            $turn = json_encode($turn);
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
-        return $turn;
+        return json_decode($turn, true);
     }
 
     /**
