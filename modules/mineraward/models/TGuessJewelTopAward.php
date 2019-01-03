@@ -114,7 +114,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -132,7 +132,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -150,7 +150,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -241,7 +241,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 return intval((($user && isset($user['income'])) ? intval($user['income']) : 0) + (($userios && isset($userios['income'])) ? intval($userios['income']) : 0));
             } catch (Exception $ex) {
                 echo "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                CUtil::writeLog(__FUNCTION__, 0, "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
             }
         }
         return 0;
@@ -413,14 +413,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $transaction->rollback();
                     }
                     echo "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                 }
                 unset($toparray);
                 unset($toplist);
                 unset($row);
             } catch (Exception $ex) {
                 echo "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
             }
 
             if ($hour >= $endhour) {
@@ -435,7 +435,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     }
                 } catch (Exception $ex) {
                     echo "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                 }
             }
             unset($lucklist);
@@ -487,7 +487,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     if ($r['r'] != 0) {
                         TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', 'gamejewel');
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
@@ -509,7 +509,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                         }
                     }
                 }
@@ -544,7 +544,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     if ($r['r'] != 0) {
                         TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', 'gamejewel');
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
@@ -566,7 +566,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                         }
                     }
                 }

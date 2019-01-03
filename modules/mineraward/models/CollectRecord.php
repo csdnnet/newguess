@@ -100,8 +100,9 @@ class CollectRecord extends \yii\db\ActiveRecord {
             $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, type,amount,orderid,status,ctime)
                      value({$userid}, {$type}, {$amount},{$orderid},'{$status}','{$ctime}')";
             self::getDb()->createCommand($sql)->execute();
+            return true;
         } catch (\yii\db\Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', 'db');
+            CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error',__METHOD__);
             throw $exc;
         }
     }

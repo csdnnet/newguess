@@ -162,10 +162,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->typeid      = intval($typeid);
             $domain                = Yii::$app->params['gxc_pay_domain'];
-            $domains=[];
+            $domains               = [];
             if (!is_array($domain)) {
                 $domains[] = $domain;
-            }else{
+            } else {
                 $domains = $domain;
             }
             $instance->oss_domain    = $domains;
@@ -251,7 +251,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                         $datalist = $result['data'];
                         foreach ($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
-                                return array('r' => 0, 'rd' => 'OK', 'crypto' => $value['avalibleAmount']);
+                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount'])*1000)/1000);
                             }
                         }
                     }
@@ -259,7 +259,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }
             throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
@@ -317,10 +317,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
                     break;
                 } elseif ($result && $result['code'] == 100) {
-                    $this->saveAccount($userid, ($amount > 0 ? 0 : 1), abs($amount), $type, $ext . " \torder id:" . $orderId);
+                    $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
-                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', 'asset');
+                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
                     switch ($result['code']) {
                         case 104:
                             return array('r' => 104, 'rd' => "余额不足");
@@ -334,7 +334,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }
             throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'asset');
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");
             return array('r' => 99, 'rd' => '系统错误:' . json_encode($ex->getMessage()));
         }
@@ -351,12 +351,12 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param type $ext
      * @param type $device_id
      */
-    protected function saveAccount($userid, $withdraw, $amount, $type = CollectRecord::ERROR, $origin = '', $ext = '', $device_id = null) {
+    protected function saveAccount($userid, $type = CollectRecord::ERROR, $amount, $orderid = '', $status = '', $ctime = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            CollectRecord::KeepAccount($userid, $withdraw, $amount, time(), $type, $origin, $ext, $device_id);
+            CollectRecord::KeepAccount($userid, $type, $amount, $orderid, $status, $ctime);
         } catch (Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', 'asset');
+            CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " " . $exc->getMessage(), "出入账异常");
         }
     }
@@ -367,7 +367,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $addr_array[] = array('546427000@qq.com' => 'Steven');
             TSendmail::sendWarningMailNow($addr_array, $msg, $title);
         } catch (Exception $exc) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'email');
+            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }
     }
 

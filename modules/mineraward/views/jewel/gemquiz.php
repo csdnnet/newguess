@@ -49,7 +49,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
-                    <p class="countDown">距下一颗矿石开采还剩 <em>-</em> 秒</p>
+                    <p class="countDown">开始投入，距下矿石开采还剩 <em>-</em> 秒</p>
                     <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div>
@@ -173,7 +173,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 
             <!-- 统计 -->
             <div class="contactus" style="display: ;">
-                <p>客服微信号：lucky_miners</p>
+                <p>客服微信号：Lucky_miners</p>
             </div>
         </div>
 
@@ -230,7 +230,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <li>每局玩家投入时间为60s，到截止时间时，锁定所有玩家投入，等待下一个GXC区块的产生（GXC每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，小于32441即为铁矿，大于32441小于54002即为银矿，大于51002小于64455即为金矿，大于64455即为钻石；该CRC16算法公开给玩家；
 矿石的开采不可预料，请玩家谨慎参与，每次矿石对应的区块信息会公开发布以便玩家核对；
 </li>
-                        <li>注意：奖池会保留20%作为储备，剩余80%作为最高额度返奖，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
+                        <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                     </ul>
                     <div class="g-popbtn">
                         <a class="btn btn-1 helpHintBtn">知道了</a>
@@ -275,7 +275,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，邀请人能分到0.2%的奖励)</p>
+                        <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
                         <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code;?>¥</p>
                     </div>
                     <div class="g-popbtn g-margin-60">

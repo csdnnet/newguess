@@ -60,11 +60,12 @@ class TGuessJewel extends CGameActiveRecord {
                     'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
                     'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
                     'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
-                    'dot'     => "int(1) NOT NULL DEFAULT '0' COMMENT 'dot 0:false,1:true'",
+                    'dot'     => "int(1) DEFAULT '0' COMMENT ''",
                     'income'  => "decimal(20,8) DEFAULT 0",
                     'ext'     => "decimal(20,8) DEFAULT 0",
                     'ext1'    => "int(11) DEFAULT '0'",
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
+                    'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid', 'type'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
@@ -121,7 +122,7 @@ class TGuessJewel extends CGameActiveRecord {
             //echo "\r\n 统计上报结束！\r\n";
             unset($alluser);
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "统计上报异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "统计上报异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
     }
 

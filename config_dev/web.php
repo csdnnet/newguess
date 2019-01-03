@@ -57,7 +57,7 @@ $config = [
                     'levels'     => ['error', 'warning'],
                     'db'         => 'db_logcenter',
                     'logTable'   => 'userlogs',
-                    'categories' => ["app\\*", "asset", "gamejewel"],
+                    'categories' => ["app\*"],
                 ],
             ],
         ],

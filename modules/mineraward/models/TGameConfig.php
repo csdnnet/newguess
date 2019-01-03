@@ -199,7 +199,7 @@ class TGameConfig extends ActiveRecord {
             TSendmail::sendWarning($addr_array, $msg, $title);
             unset($addr_array);
         } catch (Exception $exc) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }
     }
 
