@@ -1155,6 +1155,14 @@ class JewelController extends \app\components\CMyController {
     public function actionCrc16() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $ip    = Yii::$app->request->userIP;
+            $server    = new \app\components\CFrequency();
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
+            if (!$frequency) {
+                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+                return $ret;
+            }
+
             $hash = varchar($this->getRequestParam('default', 'hash', ""));
             $r    = CUtil::genCRC($hash);
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $hash]];
