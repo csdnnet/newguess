@@ -266,7 +266,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
         </div>
 
         
-        <div class="g-popwp quiz-pop" style="display: none; background-color: #fff; font-size: 22px;" id="pop_ver">
+        <div class="g-popwp quiz-pop" style="display: none; background-color: #fff;" id="pop_ver">
             <div class="re-table-title">算法验证<i id="btn_closeverpop"> X </i></div>
             <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
