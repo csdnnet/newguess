@@ -285,8 +285,9 @@ class JewelController extends \app\components\CMyController {
      */
     private function getTurn($roundid, $turnid, $cache = true) {
         $filecache = Yii::$app->filecache;
+        $key = self::GAME_NAME . 'turn' . $roundid . $turnid;
         if ($cache) {
-            $turn = $filecache->get(self::GAME_NAME . 'turn' . $roundid . $turnid);
+            $turn = $filecache->get($key);
         } else {
             $turn = FALSE;
         }
@@ -307,9 +308,10 @@ class JewelController extends \app\components\CMyController {
                     array('1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum']),) : array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
             $turn = $dotresult ?
                     array('1' => $turn['1'] + floatval($dotresult['box1sum']), '2' => $turn['2'] + floatval($dotresult['box2sum']), '3' => $turn['3'] + floatval($dotresult['box3sum']), '4' => $turn['4'] + floatval($dotresult['box4sum']),) : $turn;
-            $filecache->set(self::GAME_NAME . 'turn', $turn, 2); //两秒刷新一次本轮结果
+            $turn = json_encode($turn);
+            $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
-        return $turn;
+        return json_decode($turn, true);
     }
 
     /**
@@ -1155,6 +1157,14 @@ class JewelController extends \app\components\CMyController {
     public function actionCrc16() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $ip    = Yii::$app->request->userIP;
+            $server    = new \app\components\CFrequency();
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
+            if (!$frequency) {
+                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+                return $ret;
+            }
+
             $hash = varchar($this->getRequestParam('default', 'hash', ""));
             $r    = CUtil::genCRC($hash);
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $hash]];
