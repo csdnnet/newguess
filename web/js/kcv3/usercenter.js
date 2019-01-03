@@ -8,11 +8,12 @@ var config = {
     getUserHistory: "/" + gamename + "/jewel/user-history", //用户投注历史
     getUserShared: "/" + gamename + "/jewel/shared-history", //用户邀请历史
     getUserDelShared: "/" + gamename + "/jewel/shared-detail-history", //用户邀请历史详情
+    cr16: "/crc16",
 };
 
 (function () {
     var zoom = $(window).width() / 750,
-            winH = $(window).height();
+        winH = $(window).height();
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
@@ -68,7 +69,7 @@ function formatDateTime(inputTime) {
 var iswithdrawing = false;
 function withdraw() {
     var value = $('#input_withdrawnumber').val()
-    if (value > 0 && !iswithdrawing &&  (iswithdrawing = true)) {
+    if (value > 0 && !iswithdrawing && (iswithdrawing = true)) {
         //提现
         $.ajax({
             url: config.getWithdraw,
@@ -126,14 +127,14 @@ var userHistory = {
             box3 = parseFloat(data[i].box3) || 0;
             box4 = parseFloat(data[i].box4) || 0;
             _html += '<tr>' +
-                    '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
-                    '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + (data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')) + '</td>' +
-                    '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' +
-                    '</tr>';
+                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
+                '<td class="row-cell">' + (box1).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box2).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box3).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (data[i].status >= 2 ? '已开奖' : (data[i].status == 1 ? '开奖中' : '待开奖')) + '</td>' +
+                '<td class="row-cell">' + parseFloat(data[i].income).toFixed(2) + '</td>' +
+                '</tr>';
         }
         $('#table_userHistory').html(_html);
     },
@@ -163,8 +164,8 @@ var gameHistory = {
     },
     renderHistory: function (data) {
         _html = '';
-        for (var i = 0, len = data.length,locked_bock,settlement_block,reid; i < len; i++) {
-             reid = parseInt(data[i].resultboxid);
+        for (var i = 0, len = data.length, locked_bock, settlement_block, reid; i < len; i++) {
+            reid = parseInt(data[i].resultboxid);
             if (parseInt(data[i].roundid) * parseInt(data[i].turnid) > 1) {
                 locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
                 _html += `<tr>
@@ -173,9 +174,9 @@ var gameHistory = {
                     <td class="row-cell-x">` + (data[i].status === -1 ? "未开始" : (data[i].status === 0 ? "进行中" : (data[i].status === 1 ? "结算中" : "已结束"))) + `</td>
                     <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + locked_bock.blockId + "</a>   Block Hash:" + locked_bock.blockHash + "    Block Time:" +  formatDateTime(parseInt(locked_bock.blockTime)*1000) + `</td>
+                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + locked_bock.blockId + "</a>   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_bock.blockTime) * 1000) + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + settlement_block.blockId + "</a>   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime)*1000) + `</td>
+                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + settlement_block.blockId + "</a>   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime) * 1000) + `</td>
                     <td class="row-cell-x">` + data[i].resultmul + `</td>
                     <td class="row-cell-x">` + formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
                 </tr>`
@@ -210,10 +211,10 @@ var userShared = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
-                    '<td class="row-cell">' + data[i].userid + '</td>' +
-                    '<td class="row-cell">' + data[i].nickname + '</td>' +
-                    '<td class="row-cell">' + parseFloat(data[i].sharedaward).toFixed(2) + '</td>' +
-                    '</tr>';
+                '<td class="row-cell">' + data[i].userid + '</td>' +
+                '<td class="row-cell">' + data[i].nickname + '</td>' +
+                '<td class="row-cell">' + parseFloat(data[i].sharedaward).toFixed(2) + '</td>' +
+                '</tr>';
         }
         $('#table_shared').html(_html);
     },
@@ -226,7 +227,7 @@ var userDetailShared = {
             url: config.getUserDelShared,
             type: "post",
             dataType: "json",
-            data: {userid: user_id},
+            data: { userid: user_id },
             success: function (ret) {
                 var data = ret.data;
                 switch (ret.r) {
@@ -244,17 +245,42 @@ var userDetailShared = {
         _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
-                    '<td class="row-cell">' + data[i].roundid + '</td>' +
-                    '<td class="row-cell">' + data[i].turnid + '</td>' +
-                    '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
-                    '<td class="row-cell">' + data[i].userid + '</td>' +
-                    '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
-                    '</tr>';
+                '<td class="row-cell">' + data[i].roundid + '</td>' +
+                '<td class="row-cell">' + data[i].turnid + '</td>' +
+                '<td class="row-cell">' + parseFloat(data[i].cost).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + (box4).toFixed(2) + '</td>' +
+                '<td class="row-cell">' + data[i].userid + '</td>' +
+                '<td class="row-cell">' + formatDateTime(parseInt(data[i].ctime) * 1000) + '</td>' +
+                '</tr>';
         }
         $('#table_shared').html(_html);
     },
 }
+
+var Crc16 = {
+    verify: function () {
+        if ($('#input_hash').val()) {
+            $.ajax({
+                url: config.crc16,
+                type: "post",
+                dataType: "json",
+                data: { hash: $('#input_hash').val() },
+                success: function (ret) {
+                    var data = ret.data;
+                    switch (ret.r) {
+                        case 0:
+                            alert(data.crc16);
+                            break;
+                        default:
+                    }
+                },
+                error: function (err) {
+                }
+            });
+        }
+    }
+}
+
 $('#btn_openwithdrawpop').on('click', function () {
     $('#pop_withdraw').show();
 });
@@ -294,12 +320,12 @@ $('#btn_closesharedpop').on('click', function () {
     $('#pop_shared').hide();
 })
 
-$('#btn_closeverpop').on('click', function(){
+$('#btn_closeverpop').on('click', function () {
     $('#pop_ver').hide();
 });
 
-$('#btn_ver').on('click', function(){
-    $('#input_hash').val();
+$('#btn_ver').on('click', function () {
+    Crc16.verify();
 });
 
 /*错误提示框隐藏并且重新刷新数据*/
