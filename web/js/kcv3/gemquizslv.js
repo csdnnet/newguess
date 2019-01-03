@@ -579,11 +579,12 @@ var dataRender = function (callback) {
                                 _useridLen = userid.length;
                                 _godNum = _topData.god || 0;
                                 if (_useridLen > 1) {
-                                    for (var i = 0; i < _useridLen; i++) {
-                                        _useridList += ',' + userid[i];
-                                    }
-                                    _useridLen = _useridList.length;
-                                    _useridList = _useridList.substring(1, _useridLen);
+                                    // for (var i = 0; i < _useridLen; i++) {
+                                    //     _useridList += ',' + userid[i];
+                                    // }
+                                    // _useridLen = _useridList.length;
+                                    // _useridList = _useridList.substring(1, _useridLen);
+                                    _useridList = userid[0] + '等' + _useridList.length + '人';
                                 } else {
                                     _useridList = userid[0] || "";
                                 }
@@ -591,7 +592,6 @@ var dataRender = function (callback) {
                                 waitCut.hide();
                                 /*根据开奖结果添加水晶样式*/
                                 setTimeout(function () {
-
                                     Ani.gem(turnId, data.my, _myturn, _result);
                                     if (parseFloat(_godNum) > 0.01) {
                                         textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
