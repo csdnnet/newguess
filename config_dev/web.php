@@ -12,6 +12,7 @@ $config = [
     'components' => [
         'request'      => [
             'enableCookieValidation' => false,
+            'enableCsrfValidation'   => false,
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey'    => 'fgvsafad',
         ],
@@ -23,7 +24,7 @@ $config = [
             'enableAutoLogin' => true,
         ],
         'errorHandler' => [
-            'class' => 'yii\web\ErrorHandler',
+            'class'       => 'yii\web\ErrorHandler',
             'errorAction' => 'site/error',
         ],
         'assetManager' => [

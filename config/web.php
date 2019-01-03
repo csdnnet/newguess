@@ -12,6 +12,7 @@ $config = [
     'components' => [
         'request'      => [
             'enableCookieValidation' => false,
+            'enableCsrfValidation'   => false,
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey'    => 'fgvsafad',
         ],
@@ -30,19 +31,19 @@ $config = [
             'class'           => 'yii\web\AssetManager',
             'appendTimestamp' => true,
         ],
-        'mailer' => [
-            'class' => 'yii\swiftmailer\Mailer',
-            'transport' => [
-                'class' => 'Swift_SmtpTransport',
-                'host' => 'smtp.qq.com',
-                'username' => '546427000@qq.com',
-                'password' => 'uvnvwyrhzqytbcfh',
-                'port' => '465',
+        'mailer'       => [
+            'class'         => 'yii\swiftmailer\Mailer',
+            'transport'     => [
+                'class'      => 'Swift_SmtpTransport',
+                'host'       => 'smtp.qq.com',
+                'username'   => '546427000@qq.com',
+                'password'   => 'uvnvwyrhzqytbcfh',
+                'port'       => '465',
                 'encryption' => 'ssl',
             ],
             'messageConfig' => [
                 'charset' => 'UTF-8',
-                'from' => ['546427000@qq.com' => 'MinerAward']
+                'from'    => ['546427000@qq.com' => 'MinerAward']
             ],
         ],
         'log'          => [

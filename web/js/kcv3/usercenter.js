@@ -22,7 +22,7 @@ var config = {
     $('#per-center').show();
     $.ajax({
         url: config.getUserInfo,
-        type: "get",
+        type: "post",
         dataType: "json",
         data: {},
         success: function (ret) {
@@ -72,7 +72,7 @@ function withdraw() {
         //提现
         $.ajax({
             url: config.getWithdraw,
-            type: "get",
+            type: "post",
             dataType: "json",
             data: {
                 crypto: value
@@ -102,7 +102,7 @@ var userHistory = {
     getUserHistory: function () {
         $.ajax({
             url: config.getUserHistory,
-            type: "get",
+            type: "post",
             dataType: "json",
             data: {},
             success: function (ret) {
@@ -145,7 +145,7 @@ var gameHistory = {
     getHistory: function () {
         $.ajax({
             url: config.getHistory,
-            type: "get",
+            type: "post",
             dataType: "json",
             data: {},
             success: function (ret) {
@@ -190,7 +190,7 @@ var userShared = {
     getUserShared: function () {
         $.ajax({
             url: config.getUserShared,
-            type: "get",
+            type: "post",
             dataType: "json",
             data: {},
             success: function (ret) {
@@ -224,7 +224,7 @@ var userDetailShared = {
     getUserDetailShared: function (user_id) {
         $.ajax({
             url: config.getUserDelShared,
-            type: "get",
+            type: "post",
             dataType: "json",
             data: {userid: user_id},
             success: function (ret) {

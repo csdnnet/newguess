@@ -49,7 +49,7 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
-                    <p class="countDown">开始投入，距下矿石开采还剩 <em>-</em> 秒</p>
+                    <p class="countDown">开始投入，距下次矿石开采还剩 <em>-</em> 秒</p>
                     <p class="waitCut" style="display: none;"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div>

@@ -21,7 +21,7 @@ use app\modules\mineraward\models\TGameUser;
 class JewelController extends \app\components\CMyController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
-
+    
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
             if (count($result) == 3 && isset($result['data'])) {
@@ -100,11 +100,11 @@ class JewelController extends \app\components\CMyController {
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
-        $id    = intval($this->getRequestParam('get', 'clickid', 0));
+        $id    = intval($this->getRequestParam('default', 'clickid', 0));
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
-            $roundid = intval($this->getRequestParam('get', 'roundid', 0));
-            $turnid  = intval($this->getRequestParam('get', 'turnid', 0));
-            $money   = floatval($this->getRequestParam('get', 'crypto', 0));
+            $roundid = intval($this->getRequestParam('default', 'roundid', 0));
+            $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
+            $money   = floatval($this->getRequestParam('default', 'crypto', 0));
             if ($money < 0.5) {
                 return $ret = [
                     'r'  => -1,
@@ -883,7 +883,7 @@ class JewelController extends \app\components\CMyController {
                 return $ret;
             }
             try {
-                $last       = intval($this->getRequestParam('get', 'last', 0));
+                $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->filecache;
                 $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
@@ -977,7 +977,7 @@ class JewelController extends \app\components\CMyController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
+            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
@@ -1004,7 +1004,7 @@ class JewelController extends \app\components\CMyController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = floatval($this->getRequestParam('get', 'crypto', 0));
+            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "提现额小于1，无法提现");
@@ -1131,7 +1131,7 @@ class JewelController extends \app\components\CMyController {
     public function actionSharedDetailHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $shareid = floatval($this->getRequestParam('get', 'userid', 0));
+            $shareid = floatval($this->getRequestParam('default', 'userid', 0));
             if ($shareid) {
                 $userid     = $this->get_user_id();
                 $filecache  = Yii::$app->filecache;

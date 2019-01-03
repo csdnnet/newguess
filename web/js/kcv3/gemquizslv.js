@@ -298,7 +298,7 @@ var gemTap = function (_typeid) {
     /*投注请求*/
     $.ajax({
         url: config.gemTap,
-        type: "get",
+        type: "post",
         dataType: "json",
         data: {
             clickid: _cid,
@@ -377,7 +377,7 @@ var gemTap = function (_typeid) {
 var getPep = function () {
     $.ajax({
         url: config.getPep,
-        type: "get",
+        type: "post",
         dataType: "json",
         data: {},
         success: function (ret) {
@@ -505,7 +505,7 @@ var dataRender = function (callback) {
     clearTimeout(oTimeout.getData);
     $.ajax({
         url: config.getData,
-        type: "get",
+        type: "post",
         dataType: "json",
         data: {},
         success: function (ret) {
@@ -660,7 +660,11 @@ var dataRender = function (callback) {
         }
     });
 };
-dataRender();
+
+$(document).ready(function () {
+    dataRender();
+});
+//dataRender();
 
 /*错误提示框隐藏并且重新刷新数据*/
 errHide.on('click', function () {
@@ -809,7 +813,7 @@ function recharge() {
         if (!ischarging && (ischarging = true)) {
             $.ajax({
                 url: config.getPay,
-                type: "get",
+                type: "post",
                 dataType: "json",
                 data: {
                     crypto: value

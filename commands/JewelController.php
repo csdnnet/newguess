@@ -260,7 +260,7 @@ class JewelController extends Controller {
                                 $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
                                 //结算                                
-
+                                //中间用户
                                 $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND box{$resultboxid}>0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
@@ -295,6 +295,11 @@ class JewelController extends Controller {
                                 $sql  = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 //结算
+                                //未中奖用户
+                                $st   = TGuessJewel::STATUS_UNREAD_BY_USER;
+                                $sql  .= "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}  and box{$resultboxid}<0.01;";
+                                TGuessJewel::getDb()->createCommand($sql)->execute();
+                                
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 while (true) {
