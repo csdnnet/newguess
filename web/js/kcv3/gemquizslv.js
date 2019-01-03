@@ -584,7 +584,7 @@ var dataRender = function (callback) {
                                     // }
                                     // _useridLen = _useridList.length;
                                     // _useridList = _useridList.substring(1, _useridLen);
-                                    _useridList = userid[0] + '等' + _useridList.length + '人';
+                                    _useridList = userid[0] + '等' + _useridLen + '人';
                                 } else {
                                     _useridList = userid[0] || "";
                                 }
