@@ -269,7 +269,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff;" id="pop_ver">
             <div class="re-table-title">算法验证<i id="btn_closeverpop"> X </i></div>
             <!-- 表头 固定表头  -->
-            <div class="re-table-box-x">
+            <div class="re-table-box-x" style="font-size: 22px;">
                 <p>public function genCRC16($input) {</p>
                 <p style="text-indent: 2em;">    $crc_table = array(</p>
                 <p style="text-indent: 4em;">        0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,</p>
