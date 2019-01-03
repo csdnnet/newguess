@@ -551,7 +551,7 @@ var dataRender = function (callback) {
                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                             _dLeft = parseInt(data.left);
                             waitCut.hide();
-                            oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
+                            oTimeout.getData = setTimeout(dataRender, 3 * 1000);
                             /*判断防止二次更新数据*/
                             //if (!isTimeDown || isRe) {
                             if (isRe) {

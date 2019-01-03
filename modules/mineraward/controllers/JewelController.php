@@ -284,7 +284,7 @@ class JewelController extends \app\components\CMyController {
      * @return type
      */
     private function getTurn($roundid, $turnid, $cache = true) {
-        $filecache = Yii::$app->filecache;
+        $filecache = Yii::$app->redis;
         $key = self::GAME_NAME . 'turn' . $roundid . $turnid;
         if ($cache) {
             $turn = $filecache->get($key);
@@ -309,7 +309,7 @@ class JewelController extends \app\components\CMyController {
             $turn = $dotresult ?
                     array('1' => $turn['1'] + floatval($dotresult['box1sum']), '2' => $turn['2'] + floatval($dotresult['box2sum']), '3' => $turn['3'] + floatval($dotresult['box3sum']), '4' => $turn['4'] + floatval($dotresult['box4sum']),) : $turn;
             $turn = json_encode($turn);
-            $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
+            $filecache->set($key, $turn, "EX",2); //两秒刷新一次本轮结果
         }
         return json_decode($turn, true);
     }
