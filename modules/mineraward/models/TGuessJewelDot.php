@@ -88,7 +88,7 @@ class TGuessJewelDot extends CGameActiveRecord {
             $sql = "update " . TGuessJewelDot::getTableName() . " set expire=(box{$resultboxid}*" . $cost . ") where roundid={$roundid} AND turnid={$turnid} ";
             TGuessJewelDot::getDb()->createCommand($sql)->execute();
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 99, 'Game Gewel Dot error:' . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 99, 'Game Gewel Dot error:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
     }
 

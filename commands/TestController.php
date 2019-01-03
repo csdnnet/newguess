@@ -17,9 +17,17 @@ use app\modules\mineraward\models\CrystalAsset;
  */
 class TestController extends Controller {
 
-
     public function actionTest() {
         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "test", "test");
+    }
+
+    public function actionTest1() {
+        $time= time();
+        for ($i = 65957; $i < 70000; $i++) {
+            echo "{$i}\n";
+            $sql="insert into t_game_guess_jewel(roundid,turnid,userid,box1,box2,box3,box4,status,ctime,expire)value(24,87,{$i},60,30,20,10,0,{$time},60);";
+            \app\modules\mineraward\models\TGuessJewel::getDb()->createCommand($sql)->execute();
+        }
     }
 
 }

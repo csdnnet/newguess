@@ -65,10 +65,10 @@ function formatDateTime(inputTime) {
     return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
 }
 
-
+var iswithdrawing = false;
 function withdraw() {
     var value = $('#input_withdrawnumber').val()
-    if (value > 0) {
+    if (value > 0 && !iswithdrawing &&  (iswithdrawing = true)) {
         //提现
         $.ajax({
             url: config.getWithdraw,
@@ -87,9 +87,11 @@ function withdraw() {
                     default:
                         popTip(ret.rd)
                 }
+                iswithdrawing = false;
             },
             error: function (err) {
                 popTip(err);
+                iswithdrawing = false;
             }
         });
     }

@@ -39,6 +39,7 @@ class TGameUser extends CGameActiveRecord {
                 'status' => "int(11) DEFAULT '1'",
                 'cost'   => 'decimal(20,8) default 0',
                 'ctime'  => 'int(11) default 0',
+                'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
                 'extint' => 'int(11) default 0',
                 'code'   => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
@@ -54,7 +55,7 @@ class TGameUser extends CGameActiveRecord {
             $sql = "select * from " . self::tableName() . " where userid=:userid ";
             $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
             if ($r && isset($r['id'])) {
-                $redis->set(__FUNCTION__ . $UID, json_encode($r),"EX", 3 * 60);
+                $redis->set(__FUNCTION__ . $UID, json_encode($r), "EX", 3 * 60);
                 return $r;
             }
             return false;
@@ -71,7 +72,7 @@ class TGameUser extends CGameActiveRecord {
             $sql = "select * from " . self::tableName() . " where id=:id ";
             $r   = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
             if ($r && isset($r['id'])) {
-                $redis->set(__FUNCTION__ . $userid, json_encode($r),"EX", 3 * 60);
+                $redis->set(__FUNCTION__ . $userid, json_encode($r), "EX", 3 * 60);
                 return $r;
             }
             return false;
@@ -106,6 +107,7 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function updateGameUser($UID, $uuid, $shared = 0) {
+        $start= microtime(true);
         $sql     = "insert into " . self::tableName() . "(userid,uuid,extint)value(:userid,:uuid,:extint)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
@@ -113,6 +115,7 @@ class TGameUser extends CGameActiveRecord {
         $command->bindParam(":extint", $shared);
         $r       = $command->execute();
         if ($r) {
+            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }
         return false;
@@ -124,7 +127,7 @@ class TGameUser extends CGameActiveRecord {
         if (!$userinfo) {
             $r = GXCApi::getUserInfo($userid);
             if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__FUNCTION__ . $userid, json_encode($r['data']),"EX", 3 * 60);
+                $redis->set(__FUNCTION__ . $userid, json_encode($r['data']), "EX", 3 * 60);
                 return $r['data'];
             }
             return false;

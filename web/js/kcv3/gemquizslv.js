@@ -1,4 +1,4 @@
-var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn,
+var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn, timeLft,
         typeId = 1,
         supmul = 40,
         turncost = 10,
@@ -93,10 +93,33 @@ var oTimeout = {
     timeDown: null,
 };
 
-(function () {
+//在页面未加载完毕之前显示的loading Html自定义内容
+var _LoadingHtml = '<div id="loadingDiv" style="display: none; ">\n\
+<div id="over" style=" position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>\n\
+<div id="layout" style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>\n\
+</div>';
+//呈现loading效果
+document.write(_LoadingHtml);
 
-    var zoomH=$(window).height()*0.8/1334,zoomW=$(window).width()/750;
-            
+//移除loading效果
+function completeLoading() {
+    $("#loadingDiv").hide();
+}
+//展示loading效果
+function showLoading() {
+    $("#loadingDiv").show();
+}
+
+document.addEventListener('visibilitychange', function () { //浏览器切换事件
+    if (document.visibilityState == 'hidden') { //状态判断
+    } else {
+        showLoading();
+        dataRender(completeLoading);
+    }
+});
+
+(function () {
+    var zoomH = $(window).height() * 0.8 / 1334, zoomW = $(window).width() / 750;
     /*缩放*/
     $('div.quiz,div.g-popwp').css({
         "-webkit-transform-origin": "top left",
@@ -104,13 +127,9 @@ var oTimeout = {
         "height": 1334,
         "width": 750,
     });
-
     // $('#quiz-GG').show();
     $('#turn_cost').text(turnDefault);
 })();
-
-
-
 
 /*页面渲染*/
 var render = {
@@ -191,11 +210,15 @@ var render = {
     /*倒计时*/
     timeDown: function (time) {
         clearTimeout(oTimeout.timeDown);
+        if (timeLft - time < 1) {
+            time = timeLft;
+        }
         countDown.text(time);
         if (time <= 0) {
             return false;
         }
         time--;
+        timeLft = time;
         oTimeout.timeDown = setTimeout(render.timeDown, 1000, time);
     },
     /*时间格式转换*/
@@ -329,7 +352,7 @@ var gemTap = function (_typeid) {
                     break;
                     /*投注次数达到上限*/
                 case - 1:
-                    maxGemNum.find('#maxmet p').text('投注次数达到上限');
+                    maxGemNum.find('#maxmet p').text(ret.rd);
                     maxGemNum.show();
                     setTimeout(function () {
                         maxGemNum.hide();
@@ -478,7 +501,7 @@ var getCookie = function (name) {
     return "";
 };
 /*页面加载时数据渲染*/
-var dataRender = function () {
+var dataRender = function (callback) {
     clearTimeout(oTimeout.getData);
     $.ajax({
         url: config.getData,
@@ -526,20 +549,23 @@ var dataRender = function () {
                     switch (sta) {
                         case 0:
                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
-                            _dLeft = data.left >= 3 ? parseInt(data.left) : 3;
+                            _dLeft = parseInt(data.left);
                             waitCut.hide();
                             oTimeout.getData = setTimeout(dataRender, _dLeft * 1000);
                             /*判断防止二次更新数据*/
-                            if (!isTimeDown || isRe) {
-                                isTimeDown = true;
-                                render.timeDown(_dLeft);
+                            //if (!isTimeDown || isRe) {
+                            if (isRe) {
+                                timeLft = _dLeft;
                             }
+                            isTimeDown = true;
+                            render.timeDown(_dLeft);
+                            //}
                             render.initGem();
                             break;
                         case 1:
                             isTimeDown = false;
                             waitCut.show();
-                            stageInfo.text('即将切原石，请等待');
+                            stageInfo.text('即将挖到矿石，请等待');
                             /*循环状态直到状态2*/
                             oTimeout.getData = setTimeout(dataRender, 3000);
                             break;
@@ -619,10 +645,18 @@ var dataRender = function () {
                     popTip(ret.rd);
                     oTimeout.getData = setTimeout(dataRender, 5000);
             }
+            if (typeof callback === "function") {
+                // Call it, since we have confirmed it is callable
+                callback();
+            }
         },
         error: function () {
             popTip('网络不好，请稍后再试');
             oTimeout.getData = setTimeout(dataRender, 5000);
+            if (typeof callback === "function") {
+                // Call it, since we have confirmed it is callable
+                callback();
+            }
         }
     });
 };
@@ -712,7 +746,7 @@ function renderTurnCost() {
 
 function setTurnDouble() {
     turncost = turncost * 2;
-    if(turncost>turnMax){
+    if (turncost > turnMax) {
         turncost = turnMax;
     }
     turncost = turncost.toFixed(2)
@@ -721,7 +755,7 @@ function setTurnDouble() {
 
 function setTurnAdd() {
     turncost = parseFloat(turncost) + 1;
-    if(turncost>turnMax){
+    if (turncost > turnMax) {
         turncost = turnMax;
     }
     turncost = turncost.toFixed(2)
@@ -730,7 +764,7 @@ function setTurnAdd() {
 
 function setTurnReduce() {
     turncost = turncost - 1;
-    if(turncost<turnMin){
+    if (turncost < turnMin) {
         turncost = turnMin;
     }
     turncost = turncost.toFixed(2)
@@ -738,10 +772,10 @@ function setTurnReduce() {
 }
 
 function setTurnMax() {
-    if(turncost>mycrypto){
+    if (turncost > mycrypto) {
         turncost = mycrypto;
     }
-    if(turncost>turnMax){
+    if (turncost > turnMax) {
         turncost = turnMax;
     }
     turncost = turncost.toFixed(2)
@@ -750,7 +784,7 @@ function setTurnMax() {
 
 function setTurnHalve() {
     turncost /= 2;
-    if(turncost<turnMin){
+    if (turncost < turnMin) {
         turncost = turnMin;
     }
     turncost = turncost.toFixed(2)
@@ -767,45 +801,52 @@ function showPaypop() {
     $('#pop_recharge').show();
 }
 
+var ischarging = false;
 function recharge() {
     var value = $('#input_paynumber').val()
     if (value > 0) {
         //支付
-        $.ajax({
-            url: config.getPay,
-            type: "get",
-            dataType: "json",
-            data: {
-                crypto: value
-            },
-            success: function (ret) {
-                var data = ret.data;
-                switch (ret.r) {
-                    case 0:
-                        var trade_no = data.trade_no;
-                        BlockCity && BlockCity.choosePay({
-                            tradeNo: trade_no,
-                            success: function () {
-                                getPep();//支付成功刷新gxc数量
-                                popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
-                                $('#pop_recharge').hide();
-                            },
-                            fail: function (error) {
-                                popTip('支付失败：' + JSON.stringify(error));
-                            },
-                            cancel: function () {
-                                console.log('取消支付');
-                            }
-                        })
-                        break;
-                    default:
-                        popTip(ret.rd);
+        if (!ischarging && (ischarging = true)) {
+            $.ajax({
+                url: config.getPay,
+                type: "get",
+                dataType: "json",
+                data: {
+                    crypto: value
+                },
+                success: function (ret) {
+                    var data = ret.data;
+                    switch (ret.r) {
+                        case 0:
+                            var trade_no = data.trade_no;
+                            BlockCity && BlockCity.choosePay({
+                                tradeNo: trade_no,
+                                success: function () {
+                                    getPep();//支付成功刷新gxc数量
+                                    popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                    $('#pop_recharge').hide();
+                                    ischarging = false;
+                                },
+                                fail: function (error) {
+                                    popTip('支付失败：' + JSON.stringify(error));
+                                    ischarging = false;
+                                },
+                                cancel: function () {
+                                    console.log('取消支付');
+                                    ischarging = false;
+                                }
+                            })
+                            break;
+                        default:
+                            popTip(ret.rd);
+                    }
+                },
+                error: function (err) {
+                    popTip('支付失败：' + JSON.stringify(err));
+                    ischarging = false;
                 }
-            },
-            error: function (err) {
-                popTip('支付失败：' + JSON.stringify(err));
-            }
-        });
+            });
+        }
     }
 }
 

@@ -168,7 +168,7 @@ class TUser extends \yii\db\ActiveRecord {
             }
             return intval($data['crystal']);
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', 'user');
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             return -99; //array('r' => 99, 'rd' => '系统错误');
         }
     }
