@@ -294,6 +294,14 @@ $('#btn_closesharedpop').on('click', function () {
     $('#pop_shared').hide();
 })
 
+$('#btn_closeverpop').on('click', function(){
+    $('#pop_ver').hide();
+});
+
+$('#btn_ver').on('click', function(){
+    $('#input_hash').val();
+});
+
 /*错误提示框隐藏并且重新刷新数据*/
 $('a.err-hide').on('click', function () {
     popid.hide();
