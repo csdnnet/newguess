@@ -21,7 +21,7 @@ use app\modules\mineraward\models\TGameUser;
 class JewelController extends \app\components\CMyController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
-    
+
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
             if (count($result) == 3 && isset($result['data'])) {
@@ -1144,6 +1144,20 @@ class JewelController extends \app\components\CMyController {
                 return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }
             return ['r' => 0, 'rd' => "OK", 'history' => []];
+        }
+        return $ret;
+    }
+
+    /**
+     * CRC16算法
+     * @return type
+     */
+    public function actionCrc16() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if (($ret['r'] == 0)) {
+            $hash = varchar($this->getRequestParam('default', 'hash', ""));
+            $r    = CUtil::genCRC($hash);
+            return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $hash]];
         }
         return $ret;
     }
