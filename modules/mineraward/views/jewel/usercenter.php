@@ -102,6 +102,11 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
             .re-tbody-x tr td:nth-child(8){ width: 10%; }
             .re-tbody-x tr td:nth-child(9){ width: 10%; }
             .re-tbody-x tr td:nth-child(10){ width: 10%; }
+
+            /* 校验 */
+            .ver-btn-box { width: calc(100% - 40px); height: 50px; padding: 0 10px; margin-top: 5px;  }
+            .ver-btn-box input { display: inline-block; height: 100%; width:100%; font-size: 32px;}
+            .ver-btn-box .ver-btn { margin-top: 10px; margin-left: 10px; width: calc(100% - 20px); height: 60px; background-color: tomato; border: none; outline: none; color: #fff; font-size: 30px; border-radius: 10px; }
         </style>
     </head>
     <body>
@@ -310,6 +315,10 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                 <p style="text-indent: 2em;">    }</p>
                 <p style="text-indent: 2em;">    return $crc;</p>
                 <p>}</p>
+            <div class="ver-btn-box">
+                <input type="number" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
+                <button class="ver-btn" id="btn_ver">校验</button>
+            </div>
             </div>
         </div>
         <?php $this->endBody() ?>     
