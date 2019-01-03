@@ -257,11 +257,10 @@ class JewelController extends Controller {
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
 
-                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                $sql     = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
-                                //结算                                
-                                //中间用户
-                                $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND box{$resultboxid}>0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                //结算
+                                $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 等待对每个用户进行结算\n";
@@ -292,14 +291,14 @@ class JewelController extends Controller {
                                 }
                                 $mul = round($mul, 4);
 
-                                $sql  = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 //结算
                                 //未中奖用户
-                                $st   = TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $sql  .= "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}  and box{$resultboxid}<0.01;";
+                                $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
+                                $sql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid}  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
-                                
+
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 while (true) {
@@ -313,7 +312,7 @@ class JewelController extends Controller {
                                         break;
                                     }
                                     echo date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...";
-                                    sleep(500000);
+                                    usleep(500000);
                                 }
                                 // $this->actionSettlement($roundid, $turnid, json_encode($alluser), $resultboxid, $mul);
 
@@ -552,7 +551,7 @@ class JewelController extends Controller {
         echo $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid} begin\n";
         while (true) {
             $status = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-            $sql    = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status limit 100";
+            $sql    = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status and pid=0 limit 100";
             $cmd    = TGuessJewel::getDb()->createCommand($sql);
             $cmd->bindParam(":pid", $pid);
             $cmd->bindParam(":status", $status);
@@ -574,28 +573,30 @@ class JewelController extends Controller {
                     foreach ($alluser as $i => $item) {
                         $roundid     = $item['roundid'];
                         $turnid      = $item['turnid'];
-                        $mul         = 0;
-                        $resultboxid = 0;
                         $userid      = $item['userid'];
-
-                        $data = $cache->get(__FUNCTION__ . $roundid . "_" . $turnid);
-                        if (!$data || !($data = json_decode($data, TRUE))) {
-                            while (!$mul && !$resultboxid) {
-                                $sql         = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid}";
-                                $round       = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-                                $resultboxid = $round['resultboxid'];
-                                $mul         = $round['resultmul'];
-                                if ($mul && $resultboxid) {
-                                    $data = $round;
-                                    $cache->set(__FUNCTION__ . $roundid . "_" . $turnid, json_encode($data), 60 * 60);
-                                    break;
+                        $key = __FUNCTION__ . $roundid . "_" . $turnid;
+                        $round = $cache->get($key);
+                        if (!$round ) {
+                            while (true) {
+                                $sql   = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid}";
+                                $round = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
+                                if ($round && isset($round['resultboxid']) && isset($round['resultmul'])) {
+                                    if ($round['resultboxid'] * $round['resultmul']) {
+                                        $cache->set($key, json_encode($round), 10);
+                                        break;
+                                    }
                                 }
-                                usleep(10000);
-                                echo "pid:{$pid} Round:{$roundid} Turn:{$turnid} Have not got mul and result boxid....sleep...\n";
+                                usleep(100000);
+                                echo "pid:{$pid}[{$roundid}-{$turnid}]...";
+                            }
+                        }else{
+                            $round = json_decode($round, TRUE);
+                            if(!$round){
+                                continue;
                             }
                         }
-                        $resultboxid = $data['resultboxid'];
-                        $mul         = $data['resultmul'];
+                        $resultboxid = $round['resultboxid'];
+                        $mul         = $round['resultmul'];
                         $shared_id   = TGameUser::getSharedByUserId($item['userid']);
                         $cost        = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                         $cost        = floor($cost * 1000) / 1000;
@@ -616,7 +617,7 @@ class JewelController extends Controller {
                                     }
                                 } catch (Exception $ex) {
                                     CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
+                                    $r =  $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
                                     if ($r['r'] != 0) {
                                         echo "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                         CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
