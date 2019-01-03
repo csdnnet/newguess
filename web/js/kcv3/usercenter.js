@@ -120,7 +120,7 @@ var userHistory = {
         });
     },
     renderUserHistory: function (data) {
-        _html = '';
+        var _html = '';
         for (var i = 0, len = data.length, box1, box2, box3, box4; i < len; i++) {
             box1 = parseFloat(data[i].box1) || 0;
             box2 = parseFloat(data[i].box2) || 0;
@@ -163,7 +163,7 @@ var gameHistory = {
         });
     },
     renderHistory: function (data) {
-        _html = '';
+        var _html = '';
         for (var i = 0, len = data.length, locked_bock, settlement_block, reid; i < len; i++) {
             reid = parseInt(data[i].resultboxid);
             if (parseInt(data[i].roundid) * parseInt(data[i].turnid) > 1) {
@@ -208,7 +208,7 @@ var userShared = {
         });
     },
     renderUserShared: function (data) {
-        _html = '';
+        var _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
                 '<td class="row-cell">' + data[i].userid + '</td>' +
@@ -242,7 +242,7 @@ var userDetailShared = {
         });
     },
     renderUserDetailShared: function (data) {
-        _html = '';
+        var _html = '';
         for (var i = 0, len = data.length; i < len; i++) {
             _html += '<tr>' +
                 '<td class="row-cell">' + data[i].roundid + '</td>' +
