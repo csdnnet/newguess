@@ -48,7 +48,6 @@ class JewelController extends \app\components\CMyController {
         $shared       = $this->getRequestParam('get', 'shared', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403) {
-            $_COOKIE["shared"] = $shared;
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
@@ -60,7 +59,9 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        $code = TGameUser::getSharedCodeByUserid($user_id);
+        if ($shared)
+            $_COOKIE["shared"] = $shared;
+        $code              = TGameUser::getSharedCodeByUserid($user_id);
         return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
     }
 
