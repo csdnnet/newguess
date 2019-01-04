@@ -89,6 +89,10 @@ $config = [
             'class'          => 'yii\caching\FileCache',
             'directoryLevel' => '2', //缓存文件的目录深度 使用FileCache实现缓存,缓存文件存放在runtime文件夹中
         ),
+        'redisCache'   => array(
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
+        ),
     ],
     'params'     => $params,
     'timeZone'   => 'Asia/Chongqing',
