@@ -9,9 +9,9 @@ $bundler->css[] = 'css/kcv3/gemquizslv.css';
 if (YII_DEBUG) {
     $bundler->js[] = 'js/lib/vconsole.min.js';
 }
-$bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
-$bundler->js[]  = 'js/lib/clipboard.min.js';
-$bundler->js[]  = 'js/kcv3/gemquizslv.js';
+$bundler->js[] = 'js/lib/zepto1.2.0.min.js';
+$bundler->js[] = 'js/lib/clipboard.min.js';
+$bundler->js[] = 'js/kcv3/gemquizslv.js';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
@@ -28,6 +28,9 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <title>幸运矿工</title>
         <style></style>
         <script type="text/javascript">
+<?php
+echo "var auth_url=" . (YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::getAuthUrl());
+?>
         </script>
         <?php $this->head() ?>
     </head>
@@ -228,8 +231,8 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
                         <li>每局玩家投入时间为60s，到截止时间时，锁定所有玩家投入，等待下一个GXChain区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t<32441即为铁矿，32441<=t<54002即为银矿，54002<=t<64456即为金矿，t>=64456即为钻石；该CRC16算法公开给玩家；
-矿石的开采不可预料，请玩家谨慎参与，每次矿石对应的区块信息会公开发布以便玩家核对；
-</li>
+                            矿石的开采不可预料，请玩家谨慎参与，每次矿石对应的区块信息会公开发布以便玩家核对；
+                        </li>
                         <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                     </ul>
                     <div class="g-popbtn">
@@ -276,11 +279,11 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
                         <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
-                        <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code;?>¥</p>
+                        <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
                     </div>
                     <div class="g-popbtn g-margin-60">
                         <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code;?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                           复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
                     <a class="g-close" id="btn_hideshare"></a>
                 </div>

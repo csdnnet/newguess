@@ -638,8 +638,8 @@ var dataRender = function (callback) {
                 case 403: // useid失效
                 case 132: // sessionid失效
                 case 133: // origin失效
-                    if (typeof BlockCity !== "undefined")
-                        window.location.href = "https://sosbtc.com/blockcity/auth/authorize";
+                    if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
+                        window.location.href = auth_url;
                     break;
                 default:
                     popTip(ret.rd);

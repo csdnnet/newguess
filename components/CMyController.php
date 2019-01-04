@@ -99,7 +99,7 @@ class CMyController extends Controller {
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
         if ($debug) {
-            return $this->access = ['r' => 0, 'rd' => 'ok', 'userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654'];
+            $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
         }
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
