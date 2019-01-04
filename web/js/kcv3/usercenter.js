@@ -264,7 +264,7 @@ var Crc16 = {
                 url: config.crc16,
                 type: "post",
                 dataType: "json",
-                data: { hash: $('#input_hash').val() },
+                data: { hash: $('#input_hash').val().toString() },
                 success: function (ret) {
                     var data = ret.data;
                     switch (ret.r) {
