@@ -48,6 +48,7 @@ class JewelController extends \app\components\CMyController {
         $shared       = $this->getRequestParam('get', 'shared', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403) {
+            $_COOKIE["shared"] = $shared;
             return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
@@ -285,7 +286,7 @@ class JewelController extends \app\components\CMyController {
      */
     private function getTurn($roundid, $turnid, $cache = true) {
         $filecache = Yii::$app->redis;
-        $key = self::GAME_NAME . 'turn' . $roundid . $turnid;
+        $key       = self::GAME_NAME . 'turn' . $roundid . $turnid;
         if ($cache) {
             $turn = $filecache->get($key);
         } else {
@@ -309,7 +310,7 @@ class JewelController extends \app\components\CMyController {
             $turn = $dotresult ?
                     array('1' => $turn['1'] + floatval($dotresult['box1sum']), '2' => $turn['2'] + floatval($dotresult['box2sum']), '3' => $turn['3'] + floatval($dotresult['box3sum']), '4' => $turn['4'] + floatval($dotresult['box4sum']),) : $turn;
             $turn = json_encode($turn);
-            $filecache->set($key, $turn, "EX",2); //两秒刷新一次本轮结果
+            $filecache->set($key, $turn, "EX", 2); //两秒刷新一次本轮结果
         }
         return json_decode($turn, true);
     }
@@ -1157,7 +1158,7 @@ class JewelController extends \app\components\CMyController {
     public function actionCrc16() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $ip    = Yii::$app->request->userIP;
+            $ip        = Yii::$app->request->userIP;
             $server    = new \app\components\CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
             if (!$frequency) {
