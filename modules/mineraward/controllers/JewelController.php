@@ -1166,7 +1166,7 @@ class JewelController extends \app\components\CMyController {
                 return $ret;
             }
 
-            $hash = varchar($this->getRequestParam('default', 'hash', ""));
+            $hash = strval($this->getRequestParam('default', 'hash', ""));
             $r    = CUtil::genCRC($hash);
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $hash]];
         }
