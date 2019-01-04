@@ -130,6 +130,13 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                             <i class="quiz-arrow"></i>
                         </a>
                     </li>
+                    <li id="btn_openver">
+                        <a>
+                            <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
+                            <span>算法验证</span>
+                            <i class="quiz-arrow"></i>
+                        </a>
+                    </li>
                     <li id="btn_openmy">
                         <a >
                             <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_account.png" />
@@ -226,7 +233,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
         <!--         <div class="accordion" id="pop_history" style="display: none;">
                 </div> -->
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
-            <div class="re-table-title">游戏历史<i id="btn_closehispop"> X </i></div>
+            <div class="re-table-title">游戏历史<i id="btn_closeverpop"> X </i></div>
             <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
                 <table >
@@ -272,7 +279,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
             </div>
         </div>
 
-        
+
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff;" id="pop_ver">
             <div class="re-table-title">算法验证<i id="btn_closeverpop"> X </i></div>
             <!-- 表头 固定表头  -->
@@ -317,10 +324,10 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                 <p class="text-ind-2em">}</p>
                 <p class="text-ind-2em">return $crc;</p>
                 <p>}</p>
-            <div class="ver-btn-box">
-                <input type="text" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
-                <button class="ver-btn" id="btn_ver">校验</button>
-            </div>
+                <div class="ver-btn-box">
+                    <input type="text" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
+                    <button class="ver-btn" id="btn_ver">校验</button>
+                </div>
             </div>
         </div>
         <?php $this->endBody() ?>

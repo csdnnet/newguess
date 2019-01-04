@@ -285,7 +285,10 @@ var Crc16 = {
 }
 
 $('#btn_openwithdrawpop').on('click', function () {
-    // $('#pop_withdraw').show();
+     $('#pop_withdraw').show();
+});
+
+$('#btn_openver').on('click', function () {
     $('#pop_ver').show();
 });
 
@@ -318,6 +321,10 @@ $('#btn_closeuserhispop').on('click', function () {
 
 $('#btn_closehispop').on('click', function () {
     $('#pop_history').hide();
+});
+
+$('#btn_closeverpop').on('click', function () {
+    $('#pop_ver').hide();
 });
 
 $('#btn_closesharedpop').on('click', function () {
