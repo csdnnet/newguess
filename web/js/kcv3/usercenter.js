@@ -282,7 +282,8 @@ var Crc16 = {
 }
 
 $('#btn_openwithdrawpop').on('click', function () {
-    $('#pop_withdraw').show();
+    // $('#pop_withdraw').show();
+    $('#pop_ver').show();
 });
 
 $('#btn_openmyhistory').on('click', function () {
