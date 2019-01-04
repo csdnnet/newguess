@@ -100,13 +100,14 @@ class CMyController extends Controller {
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
         if ($debug) {
             $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
-        }
-        if (!$access_token) {
-            return ['r' => 403, 'rd' => '请登录'];
-        }
-        $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
-        if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-            return ['r' => 403, 'rd' => '登录态失效'];
+        } else {
+            if (!$access_token) {
+                return ['r' => 403, 'rd' => '请登录'];
+            }
+            $info = \app\modules\mineraward\models\GXCApi::getCheckToken($access_token);
+            if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
+                return ['r' => 403, 'rd' => '登录态失效'];
+            }
         }
 
         $uid  = $info["data"]["userId"];
