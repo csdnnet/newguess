@@ -229,7 +229,6 @@ class JewelController extends Controller {
                                 $command->bindParam(':roundid', $roundid);
                                 $command->bindParam(':turnid', $turnid);
                                 $command->execute();
-                                sleep(3); //等待可能存在的押注失败延迟2秒
                                 //计算中奖结果（得到中奖盒子ID）
                                 $settlement_block = [];
                                 $blockhash        = null;
@@ -249,6 +248,10 @@ class JewelController extends Controller {
                                     }
                                     echo "have not get block info...sleep 1s \n";
                                     sleep(1);
+                                }
+                                $delta = 3 - (time() - $pt);
+                                if ($delta > 0) {
+                                    sleep(3 - (time() - $pt)); //等待可能存在的押注失败延迟2秒
                                 }
                                 if (!$blockhash) {
                                     throw new Exception("get block info error");

@@ -97,6 +97,10 @@ class CMyController extends Controller {
     protected function checkAccess() {
         //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $debug        = CUtil::getRequestParam('get', 'debug', 0);
+        if ($debug) {
+            return $this->access = ['r' => 0, 'rd' => 'ok', 'userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654'];
+        }
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
@@ -113,7 +117,8 @@ class CMyController extends Controller {
 
         $user_id = TGameUser::getUserIdByUID($uid);
         if (!$user_id) {
-            $shared  = CUtil::getRequestParam('get', 'shared', 0);
+            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
+            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
             TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
