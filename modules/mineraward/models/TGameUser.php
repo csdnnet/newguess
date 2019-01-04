@@ -33,15 +33,15 @@ class TGameUser extends CGameActiveRecord {
             $command      = $db->createCommand();
             $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($logTableName, array(
-                'id'     => 'pk',
-                'userid' => 'varchar(64) NOT NULL',
-                'uuid'   => 'varchar(64) NOT NULL',
-                'status' => "int(11) DEFAULT '1'",
-                'cost'   => 'decimal(20,8) default 0',
-                'ctime'  => 'int(11) default 0',
+                'id'       => 'pk',
+                'userid'   => 'varchar(64) NOT NULL',
+                'uuid'     => 'varchar(64) NOT NULL',
+                'status'   => "int(11) DEFAULT '1'",
+                'cost'     => 'decimal(20,8) default 0',
+                'ctime'    => 'int(11) default 0',
                 'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
-                'extint' => 'int(11) default 0',
-                'code'   => 'varchar(32) default NULL'
+                'extint'   => 'int(11) default 0',
+                'code'     => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
             $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
         }
@@ -107,11 +107,17 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function updateGameUser($UID, $uuid, $shared = 0) {
-        $start= microtime(true);
-        $sql     = "insert into " . self::tableName() . "(userid,uuid,extint)value(:userid,:uuid,:extint)";
+        $start  = microtime(true);
+        $result = GXCApi::getShareCode($user_id);
+        $code   = 0;
+        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
+            $code = $result['data'];
+        }
+        $sql     = "insert into " . self::tableName() . "(userid,uuid,code,extint)value(:userid,:uuid,:code,:extint)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
         $command->bindParam(":uuid", $uuid);
+        $command->bindParam(":code", $code);
         $command->bindParam(":extint", $shared);
         $r       = $command->execute();
         if ($r) {
