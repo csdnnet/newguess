@@ -56,7 +56,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
             .re-table-title {height: 80px; line-height: 80px; font-size: 40px; text-align: center;}
             .re-table-title i {position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center;}
             /* 每行 */
-            .row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
+            .row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; -webkit-user-select:text; }
             /* thead */
             .re-thead,.re-thead-x{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
             .re-thead tr th,.re-thead-x tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; }
@@ -81,7 +81,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
 
             /* 账户详情 */
             .re-table-box-x{ width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto; }
-            .re-thead-x{ width: 200%; height: 80px; -webkit-user-select:text; }
+            .re-thead-x{ width: 200%; height: 80px; }
             .re-thead-x tr th:nth-child(1){ width: 10%; }
             .re-thead-x tr th:nth-child(2){ width: 10%; }
             .re-thead-x tr th:nth-child(3){ width: 10%; }
