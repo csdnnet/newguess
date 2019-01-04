@@ -260,23 +260,26 @@ var userDetailShared = {
 var Crc16 = {
     verify: function () {
         if ($('#input_hash').val()) {
-            $.ajax({
-                url: config.crc16,
-                type: "post",
-                dataType: "json",
-                data: { hash: $('#input_hash').val().toString() },
-                success: function (ret) {
-                    var data = ret.data;
-                    switch (ret.r) {
-                        case 0:
-                            alert(data.crc16);
-                            break;
-                        default:
-                    }
-                },
-                error: function (err) {
-                }
-            });
+            if ($('#input_hash').val().toString().length <= 70) {
+                $.ajax({
+                    url: config.crc16,
+                    type: "post",
+                    dataType: "json",
+                    data: { hash: $('#input_hash').val().toString() },
+                    success: function (ret) {
+                        var data = ret.data;
+                        switch (ret.r) {
+                            case 0:
+                                alert(data.crc16);
+                                break;
+                            default:
+                        }
+                    },
+                    error: function (err) {}
+                });
+            } else {
+                alert('您输入的hash值过长');
+            }
         }
     }
 }

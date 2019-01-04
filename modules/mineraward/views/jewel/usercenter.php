@@ -81,7 +81,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
 
             /* 账户详情 */
             .re-table-box-x{ width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto; }
-            .re-thead-x{ width: 200%; height: 80px;  }
+            .re-thead-x{ width: 200%; height: 80px; -webkit-user-select:text; }
             .re-thead-x tr th:nth-child(1){ width: 10%; }
             .re-thead-x tr th:nth-child(2){ width: 10%; }
             .re-thead-x tr th:nth-child(3){ width: 10%; }
