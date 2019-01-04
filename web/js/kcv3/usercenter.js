@@ -8,7 +8,7 @@ var config = {
     getUserHistory: "/" + gamename + "/jewel/user-history", //用户投注历史
     getUserShared: "/" + gamename + "/jewel/shared-history", //用户邀请历史
     getUserDelShared: "/" + gamename + "/jewel/shared-detail-history", //用户邀请历史详情
-    cr16: "/" + gamename + "/jewel/crc16",
+    crc16: "/" + gamename + "/jewel/crc16",
 };
 
 (function () {

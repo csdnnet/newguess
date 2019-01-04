@@ -105,7 +105,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
 
             /* 校验 */
             .ver-btn-box { width: calc(100% - 40px); height: 50px; padding: 0 10px; margin-top: 5px;  }
-            .ver-btn-box input { display: inline-block; height: 100%; margin-left: 10px; width: calc(100% - 20px); font-size: 30px; border: 5px solid red; border-radius: 10px; }
+            .ver-btn-box input { display: inline-block; height: 100%; margin-left: 10px; width: calc(100% - 20px); font-size: 30px; border: 1px solid red; border-radius: 10px; }
             .ver-btn-box .ver-btn { margin-top: 10px; margin-left: 10px; width: calc(100% - 20px); height: 60px; background-color: tomato; border: none; outline: none; color: #fff; font-size: 30px; border-radius: 10px; }
             .text-ind-2em {text-indent: 2em;}
             .text-ind-4em {text-indent: 4em;}
