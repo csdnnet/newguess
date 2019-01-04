@@ -1,79 +1,79 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn, timeLft,
-        typeId = 1,
-        supmul = 40,
-        turncost = 10,
-        mycrypto = 0,
-        turnDefault = 10,
-        turnMax = 100,
-        turnMin = 0.5,
-        roc = $('#roc'),
-        alc = $('#alc'),
-        cot = $('#cot'),
-        toc = $('#toc'),
-        lsr = roc.find('dd.lastred span'),
-        lsg = roc.find('dd.lastgreen span'),
-        lsb = roc.find('dd.lastblue span'),
-        lsp = roc.find('dd.lastpurple span'),
-        tsr = toc.find('dd.thisred span'),
-        tsg = toc.find('dd.thisgreen span'),
-        tsb = toc.find('dd.thisblue span'),
-        tsp = toc.find('dd.thispurple span'),
-        rjw = alc.find('li.redjewel span'),
-        gjw = alc.find('li.greenjewel span'),
-        bjw = alc.find('li.bluejewel span'),
-        pjw = alc.find('li.purplejewel span'),
-        rgem = cot.find('li.redgem div.bet-num'),
-        ggem = cot.find('li.greengem div.bet-num'),
-        bgem = cot.find('li.bluegem div.bet-num'),
-        pgem = cot.find('li.purplegem div.bet-num'),
-        rli = cot.find('li.redgem'),
-        gli = cot.find('li.greengem'),
-        bli = cot.find('li.bluegem'),
-        pli = cot.find('li.purplegem'),
-        rnb = cot.find('div.rednumbox'),
-        gnb = cot.find('div.greennumbox'),
-        bnb = cot.find('div.bluenumbox'),
-        pnb = cot.find('div.purplenumbox'),
-        mul2 = cot.find('#mul2'),
-        mul3 = cot.find('#mul3'),
-        mul4 = cot.find('#mul4'),
-        mul30 = cot.find('#mul30'),
-        stAni = $('div.ani_stone_wp'),
-        // rBtn = $('a.reBtn'),
-        gemBtn = $('a.jewelbg'),
-        quizPop = $('div.pop-loading'),
-        jewelBg = $('div.cutstone .i-jewel'),
-        helpHint = $('div.helpHint'),
-        helpHintBtn = helpHint.find('a.helpHintBtn'),
-        // gemTapHint = $('#quiz-pop-bg'),
-        gemTBtn = $('a.quiz-pop-bg-btn'),
-        gemMy = $('a.quiz-pop-bg-my'),
-        getGem = $('div.getGem'),
-        ngetGem = $('div.ngetGem'),
-        waitCut = $('p.waitCut'),
-        awardPic = $('i.miyinpic'),
-        stage = $('div.stage'),
-        cir = stage.find('div.handler-notice-pbox'),
-        stageWait = stage.find('p.stageWait'),
-        textNotice = $('#text_notice'),
-        stageInfo = stage.find('p.stageInfo'),
-        countDownP = $('p.countDown'),
-        poolamount = $('span.header-pool-num'),
-        countDown = $('p.countDown em'),
-        maxGemNum = $('div.maxGemNum'),
-        gemRem = $('#text_balance'),
-        // gemRem = $('span.quiz-sumbox em'),
-        aniLight = $('div.ani_light'),
-        errPop = $('div.errPop'),
-        errHide = $('a.err-hide'),
-        popid = $('#quiz-pop'),
-        myrecharge = $('#myrecharge'),
-        tipResult = $('#tipResult'),
-        timecal = $('p.timecal'),
-        timecalem = timecal.find('em'),
-        rankLast = $('.quiz-rank-tit-txt1'),
-        rankTime = $('.quiz-rank-tit-txt2'),
-        luckyPrizeC = $('#luckyPrizeC');
+    typeId = 1,
+    supmul = 40,
+    turncost = 10,
+    mycrypto = 0,
+    turnDefault = 10,
+    turnMax = 100,
+    turnMin = 0.5,
+    roc = $('#roc'),
+    alc = $('#alc'),
+    cot = $('#cot'),
+    toc = $('#toc'),
+    lsr = roc.find('dd.lastred span'),
+    lsg = roc.find('dd.lastgreen span'),
+    lsb = roc.find('dd.lastblue span'),
+    lsp = roc.find('dd.lastpurple span'),
+    tsr = toc.find('dd.thisred span'),
+    tsg = toc.find('dd.thisgreen span'),
+    tsb = toc.find('dd.thisblue span'),
+    tsp = toc.find('dd.thispurple span'),
+    rjw = alc.find('li.redjewel span'),
+    gjw = alc.find('li.greenjewel span'),
+    bjw = alc.find('li.bluejewel span'),
+    pjw = alc.find('li.purplejewel span'),
+    rgem = cot.find('li.redgem div.bet-num'),
+    ggem = cot.find('li.greengem div.bet-num'),
+    bgem = cot.find('li.bluegem div.bet-num'),
+    pgem = cot.find('li.purplegem div.bet-num'),
+    rli = cot.find('li.redgem'),
+    gli = cot.find('li.greengem'),
+    bli = cot.find('li.bluegem'),
+    pli = cot.find('li.purplegem'),
+    rnb = cot.find('div.rednumbox'),
+    gnb = cot.find('div.greennumbox'),
+    bnb = cot.find('div.bluenumbox'),
+    pnb = cot.find('div.purplenumbox'),
+    mul2 = cot.find('#mul2'),
+    mul3 = cot.find('#mul3'),
+    mul4 = cot.find('#mul4'),
+    mul30 = cot.find('#mul30'),
+    stAni = $('div.ani_stone_wp'),
+    // rBtn = $('a.reBtn'),
+    gemBtn = $('a.jewelbg'),
+    quizPop = $('div.pop-loading'),
+    jewelBg = $('div.cutstone .i-jewel'),
+    helpHint = $('div.helpHint'),
+    helpHintBtn = helpHint.find('a.helpHintBtn'),
+    // gemTapHint = $('#quiz-pop-bg'),
+    gemTBtn = $('a.quiz-pop-bg-btn'),
+    gemMy = $('a.quiz-pop-bg-my'),
+    getGem = $('div.getGem'),
+    ngetGem = $('div.ngetGem'),
+    waitCut = $('p.waitCut'),
+    awardPic = $('i.miyinpic'),
+    stage = $('div.stage'),
+    cir = stage.find('div.handler-notice-pbox'),
+    stageWait = stage.find('p.stageWait'),
+    textNotice = $('#text_notice'),
+    stageInfo = stage.find('p.stageInfo'),
+    countDownP = $('p.countDown'),
+    poolamount = $('span.header-pool-num'),
+    countDown = $('p.countDown em'),
+    maxGemNum = $('div.maxGemNum'),
+    gemRem = $('#text_balance'),
+    // gemRem = $('span.quiz-sumbox em'),
+    aniLight = $('div.ani_light'),
+    errPop = $('div.errPop'),
+    errHide = $('a.err-hide'),
+    popid = $('#quiz-pop'),
+    myrecharge = $('#myrecharge'),
+    tipResult = $('#tipResult'),
+    timecal = $('p.timecal'),
+    timecalem = timecal.find('em'),
+    rankLast = $('.quiz-rank-tit-txt1'),
+    rankTime = $('.quiz-rank-tit-txt2'),
+    luckyPrizeC = $('#luckyPrizeC');
 
 /*配置信息*/
 var ua = navigator.userAgent.toLowerCase(), gamename = 'mineraward';
@@ -92,16 +92,10 @@ var oTimeout = {
     getData: null,
     timeDown: null,
 };
+var ischarging = false;
 
 
-//移除loading效果
-function completeLoading() {
-    $("#loadingDiv").hide();
-}
-//展示loading效果
-function showLoading() {
-    $("#loadingDiv").show();
-}
+
 
 document.addEventListener('visibilitychange', function () { //浏览器切换事件
     if (document.visibilityState == 'hidden') { //状态判断
@@ -258,7 +252,7 @@ var render = {
     /*随机产生切割方式*/
     randomCut: function () {
         var _type,
-                _ran = Math.random() * 3;
+            _ran = Math.random() * 3;
         aniLight.attr('class', 'ani_light');
         switch (true) {
             case 3 > _ran && _ran >= 2:
@@ -286,7 +280,7 @@ var render = {
 /*矿石投注*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
-            _cid = _typeid;
+        _cid = _typeid;
     quizPop.show();
     /*投注请求*/
     $.ajax({
@@ -328,7 +322,7 @@ var gemTap = function (_typeid) {
                     });
                     updateGemNum(_crypto);
                     break;
-                    /*本局结束*/
+                /*本局结束*/
                 case 1:
                 /*正在切割*/
                 case 2:
@@ -338,12 +332,12 @@ var gemTap = function (_typeid) {
                         errPop.hide();
                     }, 600);
                     break;
-                    /*本局结束*/
+                /*本局结束*/
                 case 3:
                     popTip(ret.rd);
                     dataRender();
                     break;
-                    /*投注次数达到上限*/
+                /*投注次数达到上限*/
                 case - 1:
                     maxGemNum.find('#maxmet p').text(ret.rd);
                     maxGemNum.show();
@@ -351,7 +345,7 @@ var gemTap = function (_typeid) {
                         maxGemNum.hide();
                     }, 600);
                     break;
-                    /*余额不足*/
+                /*余额不足*/
                 case - 2:
                     myrecharge.show();
                     break;
@@ -448,11 +442,11 @@ var Ani = {
             } else {
                 tipResult.text('真可惜，您没有参与本局游戏');
             }
-            $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
+            $('#ngetImg').css({ 'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)' });
             ngetGem.show();
         } else {
             getGem.show().find('em').text(parseFloat(gemNum));
-            awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
+            awardPic.css({ 'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)' });
         }
     }
 };
@@ -505,7 +499,7 @@ var dataRender = function (callback) {
             switch (ret.r) {
                 case 0:
                     var _topData, _roundLen, _godNum, _useridLen, _rid, _tid, _round, _dLeft, _myturn,
-                            _useridList = "", data = ret.data, _result;
+                        _useridList = "", data = ret.data, _result;
                     sta = parseInt(data.status);
                     _rid = parseInt(data.roundid);
                     _tid = parseInt(data.turnid);
@@ -625,7 +619,7 @@ var dataRender = function (callback) {
                         blue: _myturn[3] || 0,
                         purple: _myturn[4] || 0
                     });
-                    render.poolAmount({pool: data.pool || 0});
+                    render.poolAmount({ pool: data.pool || 0 });
                     break;
                 case - 501:
                 case 403: // useid失效
@@ -654,35 +648,9 @@ var dataRender = function (callback) {
     });
 };
 
-$(document).ready(function () {
-    dataRender();
-});
 //dataRender();
 
-/*错误提示框隐藏并且重新刷新数据*/
-errHide.on('click', function () {
-    popid.hide();
-});
 
-$('#nCharge,#yCharge').on('click', function () {
-    myrecharge.hide();
-});
-
-//关闭获奖界面//
-$('.close-btn').on('click', function () {
-    getGem.hide();
-    ngetGem.hide();
-});
-
-//规则
-$('#btn_rule').on('click', function () {
-    helpHint.show();
-    /*隐藏规则tap*/
-    helpHintBtn.on('click', function () {
-        helpHint.hide();
-        helpHintBtn.off('click');
-    });
-});
 
 function animation(ele, imgArr) {
     var index = 0;
@@ -712,8 +680,8 @@ function loadImage(arr, callback) {
 
 function getURLP(name) {
     var url = window.location.search,
-            reg = new RegExp('[\\?&]' + name + '=([^&]*)'),
-            v = url.match(reg);
+        reg = new RegExp('[\\?&]' + name + '=([^&]*)'),
+        v = url.match(reg);
     return v === null ? null : v[1];
 }
 
@@ -798,7 +766,35 @@ function showPaypop() {
     $('#pop_recharge').show();
 }
 
-var ischarging = false;
+//移除loading效果
+function completeLoading() {
+    $("#loadingDiv").hide();
+}
+//展示loading效果
+function showLoading() {
+    $("#loadingDiv").show();
+}
+
+//初始化剪切板
+function initClipboard() {
+    var clipboard = new ClipboardJS('#btn_copyshare');
+    clipboard.on('success', function (e) {
+        popTip('复制成功');
+        $('#quiz-share-pop').hide();
+    });
+}
+
+//初始化矿工动画
+function initAnimate() {
+    var imgArr = [];
+    for (var i = 0, imgLen = 13; i < imgLen; i++) {
+        imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+    }
+    loadImage(imgArr, function (newimgArr) {
+        animation(document.getElementsByClassName('i-kuanggong')[0], newimgArr);
+    });
+}
+
 function recharge() {
     var value = $('#input_paynumber').val()
     if (value > 0) {
@@ -871,20 +867,6 @@ $('#btn_turn').on('click', function () {
 });
 //分享
 $('#btn_share').on('click', function () {
-    // BlockCity && BlockCity.callShare({
-    //     contentType: 2, // contentType: 0分享文字，1分享图片，2分享网页;
-    //     sceneType: 0, // sceneType:0 代表分享到微信好友，1代表微信朋友圈;
-    //     title: '幸运矿工', // 分享标题
-    //     shareDes: '幸运矿工，看看哪个矿工挖到矿石了', // 分享描述
-    //     url: 'http://sosbtc.com/index.php/mineraward/jewel/gemquiz?v=1', // 分享URL
-    //     thumbUrl: 'http://sosbtc.com/index.php/img/kcv3/gemquiz/icon.png', // 分享缩略图
-    //     success: function () {
-    //         alert('分享成功');
-    //     },
-    //     fail: function (error) {
-    //         alert('分享失败: ' + JSON.stringify(error));
-    //     }
-    // });
     $('#quiz-share-pop').show();
 });
 //关闭分享pop
@@ -894,7 +876,34 @@ $('#btn_hideshare').on('click', function () {
 //充值
 $('#btn_pay').on('click', recharge);
 
-//分享复制
+/*错误提示框隐藏并且重新刷新数据*/
+errHide.on('click', function () {
+    popid.hide();
+});
+
+$('#nCharge,#yCharge').on('click', function () {
+    myrecharge.hide();
+});
+
+//关闭获奖界面//
+$('.close-btn').on('click', function () {
+    getGem.hide();
+    ngetGem.hide();
+});
+
+//规则
+$('#btn_rule').on('click', function () {
+    helpHint.show();
+    /*隐藏规则tap*/
+    helpHintBtn.on('click', function () {
+        helpHint.hide();
+        helpHintBtn.off('click');
+    });
+});
+
+$(document).ready(function () {
+    dataRender();
+});
 
 //下注
 gemBtn.on('click', judCash);
@@ -905,17 +914,6 @@ gemBtn.on('click', judCash);
         a[i].addEventListener('touchstart', function () { }, false);
     }
     getPep();
-    clipboard = new ClipboardJS('#btn_copyshare');
-    clipboard.on('success', function (e) {
-        popTip('复制成功');
-        $('#quiz-share-pop').hide();
-    });
-    var imgArr = [];
-    var imgLen = 13;
-    for (var i = 0; i < imgLen; i++) {
-        imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
-    }
-    loadImage(imgArr, function (newimgArr) {
-        animation(document.getElementsByClassName('i-kuanggong')[0], newimgArr);
-    });
+    initClipboard();
+    initAnimate();
 })();
