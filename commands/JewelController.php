@@ -213,6 +213,7 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                                $pt = time();
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
@@ -249,9 +250,9 @@ class JewelController extends Controller {
                                     echo "have not get block info...sleep 1s \n";
                                     sleep(1);
                                 }
-                                $delta = 3 - (time() - $pt);
-                                if ($delta > 0) {
-                                    sleep(3 - (time() - $pt)); //等待可能存在的押注失败延迟2秒
+                                $deltat = 3 - (time() - $pt);
+                                if ($deltat > 0) {
+                                    sleep($deltat); //等待可能存在的押注失败延迟2秒
                                 }
                                 if (!$blockhash) {
                                     throw new Exception("get block info error");

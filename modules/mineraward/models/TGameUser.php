@@ -107,12 +107,8 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function updateGameUser($UID, $uuid, $shared = 0) {
-        $start  = microtime(true);
-        $result = GXCApi::getShareCode($user_id);
-        $code   = 0;
-        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
-            $code = $result['data'];
-        }
+        $start   = microtime(true);
+        $code    = 0;
         $sql     = "insert into " . self::tableName() . "(userid,uuid,code,extint)value(:userid,:uuid,:code,:extint)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
@@ -121,6 +117,8 @@ class TGameUser extends CGameActiveRecord {
         $command->bindParam(":extint", $shared);
         $r       = $command->execute();
         if ($r) {
+            $userid = self::getUserIdByUID($UID);
+            $code = self::getSharedCodeByUserid($userid);
             \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }

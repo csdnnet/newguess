@@ -143,8 +143,17 @@ class JewelController extends \app\components\CMyController {
                     $command   = TGuessJewel::getDb()->createCommand($sql);
                     $comresult = $command->queryOne();
 
-                    $money         = floor($money * 1000) / 1000;
-                    $cost          = 0 - $money;
+                    $money = floor($money * 1000) / 1000;
+                    $cost  = 0 - $money;
+                    if (!!$comresult && $comresult['status'] == $status) {
+                        $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
+                        if ($comresult["box{$id}"] > 100) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '单局每个矿石最高投入为100'
+                            ];
+                        }
+                    }
                     $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
                     if ($consumeresult['r'] == 0) {
                         TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
