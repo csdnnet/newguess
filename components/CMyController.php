@@ -98,7 +98,7 @@ class CMyController extends Controller {
         //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
-        if ($debug) {
+        if (YII_ENV_DEV && $debug) {
             $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
         } else {
             if (!$access_token) {
