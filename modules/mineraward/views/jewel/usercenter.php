@@ -35,12 +35,12 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
             .quiz-avatar-box{width: 100%;height: 100%;}
             .quiz-avatar-box .quiz-avatar{width: 137px;height: 137px;padding-top: 68px;margin: 0 auto;}
             .quiz-name{text-align: center;height: 100px;margin-top: 20px;font-size: 30px;color: #000;}
-            .quiz-per-box{margin: 66px 20px 0;width: 708px;height: 448px;background-color: #fff;box-shadow: 4px 6px 10px #b0b5b6;border-radius: 10px;}
+            .quiz-per-box{margin: 66px 20px 0;width: 708px;height: 560px;background-color: #fff;box-shadow: 4px 6px 10px #b0b5b6;border-radius: 10px;}
             .quiz-per-ul{padding: 0 20px;width: calc(100% - 40px);height: 100%;}
             .quiz-per-ul li{width: 100%;height: 110px;border-bottom: 1px solid #9aa2a9;}
             .quiz-per-ul li span{position: relative;top: -20px;left: 80px;font-size: 36px;}
             .quiz-img-icon{position: relative;left: 10px;top: 30px;height: 50px;width: 50px;}
-            .quiz-per-ul li:nth-child(4){ border-bottom: none; }
+            .quiz-per-ul li:nth-child(5){ border-bottom: none; }
             .quiz-arrow {display: inline-block;float: right;background-image: url(/img/kcv3/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
 
             .record-list li{ position:relative;}
@@ -132,7 +132,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                     </li>
                     <li id="btn_openver">
                         <a>
-                            <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_water.png" />
+                            <img class="quiz-img-icon" src="/img/kcv3/usercenter/per_ver.png" />
                             <span>算法验证</span>
                             <i class="quiz-arrow"></i>
                         </a>
@@ -233,7 +233,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
         <!--         <div class="accordion" id="pop_history" style="display: none;">
                 </div> -->
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_history">
-            <div class="re-table-title">游戏历史<i id="btn_closeverpop"> X </i></div>
+            <div class="re-table-title">游戏历史<i id="btn_closehispop"> X </i></div>
             <!-- 表头 固定表头  -->
             <div class="re-table-box-x">
                 <table >

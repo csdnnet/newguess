@@ -93,13 +93,6 @@ var oTimeout = {
     timeDown: null,
 };
 
-//在页面未加载完毕之前显示的loading Html自定义内容
-var _LoadingHtml = '<div id="loadingDiv" style="display: none; ">\n\
-<div id="over" style=" position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>\n\
-<div id="layout" style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>\n\
-</div>';
-//呈现loading效果
-document.write(_LoadingHtml);
 
 //移除loading效果
 function completeLoading() {
