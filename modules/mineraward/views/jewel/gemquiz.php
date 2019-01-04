@@ -299,7 +299,7 @@ echo "var auth_url=" . (YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::
             </div>
         </div>
 
-        <div id="loadingDiv" style="display: none; " class="g-popwp">
+        <div id="loadingDiv" style="display: none; " class="quiz-pop">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
             <div style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
         </div>
