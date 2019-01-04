@@ -21,6 +21,10 @@ $config = [
         'cache'        => [
             'class' => 'yii\caching\FileCache',
         ],
+        'redisCache'   => array(
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
+        ),
         'log'          => [
             'targets' => [
                 [

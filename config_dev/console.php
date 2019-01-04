@@ -21,6 +21,10 @@ $config = [
         'cache'        => [
             'class' => 'yii\caching\FileCache',
         ],
+        'redisCache'   => array(
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
+        ),
         'log'          => [
             'traceLevel'    => YII_DEBUG ? 3 : 0,
             'flushInterval' => 10,
