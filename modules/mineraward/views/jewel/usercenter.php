@@ -318,7 +318,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                 <p class="text-ind-2em">return $crc;</p>
                 <p>}</p>
             <div class="ver-btn-box">
-                <input type="number" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
+                <input type="text" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
                 <button class="ver-btn" id="btn_ver">校验</button>
             </div>
             </div>
