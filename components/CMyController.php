@@ -95,7 +95,6 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
-        //记录请求日志，调试用
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
         if (YII_ENV_DEV && $debug) {
@@ -123,7 +122,6 @@ class CMyController extends Controller {
             TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
-        // 校验登录态
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 

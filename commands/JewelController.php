@@ -213,15 +213,14 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
-                                $pt = time();
+                                $pt        = time();
                                 echo date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
-                                if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
-                                    $blockinfo = $this->getHash();
-                                    if (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
-                                        $blockinfo = $this->getHash();
-                                    }
+                                while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
+                                    echo date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
+                                    $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 }
+
                                 $blockid          = $blockinfo['blockId'];
                                 $locked_block     = json_encode($blockinfo);
                                 $sql              = "update " . TGuessJewelRound::getTableName() . " set locked_block=:locked_block WHERE roundid=:roundid AND turnid=:turnid";
@@ -250,6 +249,14 @@ class JewelController extends Controller {
                                     echo "have not get block info...sleep 1s \n";
                                     sleep(1);
                                 }
+
+                                $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
+
+                                echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
+
+                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
+
                                 $deltat = 3 - (time() - $pt);
                                 if ($deltat > 0) {
                                     sleep($deltat); //等待可能存在的押注失败延迟2秒
@@ -257,12 +264,6 @@ class JewelController extends Controller {
                                 if (!$blockhash) {
                                     throw new Exception("get block info error");
                                 }
-                                $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
-
-                                echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
-
-                                $sql     = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
-                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
                                 //结算
                                 $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
@@ -543,7 +544,7 @@ class JewelController extends Controller {
         $logfile = "/data/log/settlement_{$pid}.log";
         $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
         $count   = intval($console);
-        if ($count > 100) {
+        if ($count > 40) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
             exit(0);
@@ -569,8 +570,7 @@ class JewelController extends Controller {
             echo " pid:{$pid} settlement count:" . count($alluser) . "\n";
             if ($alluser && count($alluser) > 0) {
                 $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-                $cache                = Yii::$app->cache;
-                $updatesql            = "";
+                $cache                = Yii::$app->redisCache;
                 foreach ($alluser as $i => $item) {
                     $roundid = $item['roundid'];
                     $turnid  = $item['turnid'];
@@ -999,12 +999,6 @@ class JewelController extends Controller {
     private function afterSettlement($roundid, $turnid, $resultboxid) {
         //PC版数据结算
         try {
-            if (class_exists('TGuessJewelPC')) {
-                TGuessJewelPC::model()->extfunc($roundid, $turnid, $resultboxid);
-            }
-            if (class_exists('TGuessJewelPCXL')) {
-                TGuessJewelPCXL::model()->extfunc($roundid, $turnid, $resultboxid);
-            }
             if (class_exists('TGuessJewel')) {
                 TGuessJewel::model()->extfunc($roundid, $turnid, $resultboxid);
             }

@@ -523,7 +523,7 @@ class JewelController extends \app\components\CMyController {
                                         $resultlist = substr($resultlist, -30);
                                     }
                                 }
-                                $filecache->set(self::GAME_NAME . 'round', $resultlist, 30);
+                                $filecache->set(self::GAME_NAME . 'round', $resultlist, 120);
                             }
 
                             $roundiddata = array(
@@ -904,7 +904,7 @@ class JewelController extends \app\components\CMyController {
             try {
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
-                $awardmodel = TGuessJewelTopAward::model();
+                $awardmodel = \app\modules\mineraward\models\TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
                 if (!$lastrecord) {
                     $lastrecord = $awardmodel->getLastRecord();

@@ -43,7 +43,7 @@ echo "var auth_url=" . (YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::
                 <p id="text_notice">开出钻石可获得高额50倍收益哦！</p>
             </header>
             <div class="header-per">
-                <a href='/index.php/mineraward/jewel/usercenter'>
+                <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
                 </a>
                 <p> 奖池金额已达 <span class="header-pool-num">0</span> GXC</p>
@@ -230,10 +230,11 @@ echo "var auth_url=" . (YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::
                         <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
-                        <li>每局玩家投入时间为60s，到截止时间时，锁定所有玩家投入，等待下一个GXChain区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t<32441即为铁矿，32441<=t<54002即为银矿，54002<=t<64456即为金矿，t>=64456即为钻石；该CRC16算法公开给玩家；
-                            矿石的开采不可预料，请玩家谨慎参与，每次矿石对应的区块信息会公开发布以便玩家核对；
+                        <li>每局玩家投入时间为60s，到截止时间时，锁定所有玩家投入并获取最新GXChain区块，然后等待下一个GXChain区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t<32441即为铁矿，32441<=t<54002即为银矿，54002<=t<64456即为金矿，t>=64456即为钻石；该CRC16算法公开给玩家；
+                            矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应的前后区块信息请到“个人中心”->“游戏历史”菜单中查询；
                         </li>
                         <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
+                        <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                     </ul>
                     <div class="g-popbtn">
                         <a class="btn btn-1 helpHintBtn">知道了</a>
