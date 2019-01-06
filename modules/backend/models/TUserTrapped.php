@@ -155,11 +155,11 @@ class TUserTrapped extends \yii\db\ActiveRecord {
 
     public function collectData($date = 0) {
         try {
-            $dt           = $date > 0 ? $date : date("Y-m-d", time());
-            $time         = strtotime($dt);
+            $time         = strtotime($date > 0 ? $date : date("Y-m-d", time()));
+            $dt           = date('Ymd', $time);
             $begin        = $time;
             $end          = $time + 60 * 60 * 24;
-            $tablename    = TGameJewelFollow::getTableName($dt, FALSE);
+            $tablename    = TGameJewelFollow::getTableName($time, FALSE);
             $tempQuerySQL = "select distinct userid from {$tablename} where ctime>={$begin} and ctime<$end";
             echo $tempQuerySQL . " \r\n";
             $tempResult   = TGameJewelFollow::getDb()->createCommand($tempQuerySQL)->query();
