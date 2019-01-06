@@ -118,7 +118,7 @@ class TGameUser extends CGameActiveRecord {
         $r       = $command->execute();
         if ($r) {
             $userid = self::getUserIdByUID($UID);
-            $code = self::getSharedCodeByUserid($userid);
+            $code   = self::getSharedCodeByUserid($userid);
             \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }
@@ -155,6 +155,16 @@ class TGameUser extends CGameActiveRecord {
             $command->bindParam(":id", $user_id);
             $command->execute();
             return $code;
+        }
+        return false;
+    }
+
+    public static function isFresh($userid, $date) {
+        $time    = strtotime($date);
+        $endtime = $time + 60 * 60 * 24;
+        $info    = self::getGameUserInfoByUserid($userid);
+        if ($info && $info['ctime'] > $time && $info['ctime'] < $endtime) {
+            return true;
         }
         return false;
     }
