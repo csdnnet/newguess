@@ -20,8 +20,6 @@ class TUserTrapped extends \yii\db\ActiveRecord {
         return self::getTableName($dt, $testTable);
     }
 
-    public static $tablename = null;
-
     public static function getTableName($date = 0, $testTable = TRUE) {
         $dt        = $date ? $date : date("Ymd");
         $tablename = "t_user_trapped_{$dt}";
@@ -29,9 +27,6 @@ class TUserTrapped extends \yii\db\ActiveRecord {
             return $tablename;
         }
 
-        if (self::$tablename == $tablename) {
-            return self::$tablename;
-        }
         if ($dt > date("Ymd") || $dt < '20190103') {
             return FALSE;
         }
@@ -77,7 +72,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
                 'day31'   => "tinyint(1) DEFAULT 0 COMMENT '31天'",
                 'exttext' => "text DEFAULT NULL COMMENT 'text扩展'",
                     ), $tableOptions)->execute();
-            $db->createCommand()->addPrimaryKey('table_key', $tablename, ['user_id'])->execute();
+            $db->createCommand()->addPrimaryKey('table_key', $tablename, ['userid'])->execute();
         }
         return self::$tablename = $tablename;
     }
