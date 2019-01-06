@@ -6,6 +6,7 @@ use Yii;
 use \PDO;
 use \Exception;
 use app\modules\mineraward\models\TGameJewelFollow;
+use app\modules\mineraward\models\TGameUser;
 
 /**
  * 整个MIU的Action ID记录
@@ -74,7 +75,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
                     ), $tableOptions)->execute();
             $db->createCommand()->addPrimaryKey('table_key', $tablename, ['userid'])->execute();
         }
-        return  $tablename;
+        return $tablename;
     }
 
     public static function getDbId() {
@@ -165,7 +166,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
                 $row = $tempResult->current();
                 while ($row) {
                     $userid      = $row['userid'];
-                    $fresh       = \app\modules\mineraward\models\TGameUser::isFresh($userid, $date);
+                    $fresh       = intval(TGameUser::isFresh($userid, $date));
                     $tableInsert = "insert into " . self::tableName($dt) . "(userid,fresh) values({$userid},{$fresh})";
                     self::getDb()->createCommand($tableInsert)->execute();
 
