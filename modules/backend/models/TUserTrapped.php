@@ -172,7 +172,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
 
                     for ($i = 1; $i < 32; $i++) {
                         $tdt       = date("Ymd", $begin - $i * 24 * 60 * 60);
-                        $tablename = self::tableName($tdt, FALSE);
+                        $tablename = self::tableName($tdt);
                         if ($tablename) {
                             $sql = "update {$tablename} set day{$i} = 1 where userid={$userid}";
                             $r   = self::getDb()->createCommand($sql)->execute();
