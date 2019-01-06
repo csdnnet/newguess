@@ -74,7 +74,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
                     ), $tableOptions)->execute();
             $db->createCommand()->addPrimaryKey('table_key', $tablename, ['userid'])->execute();
         }
-        return self::$tablename = $tablename;
+        return  $tablename;
     }
 
     public static function getDbId() {
