@@ -188,11 +188,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
             return ['iRet' => -99, 'iData' => $exc->getTraceAsString()];
         }
 
-        if (!$message) {
-            return ['iRet' => 0, 'iData' => 'ok'];
-        } else {
-            return ['iRet' => -99, 'iData' => $message];
-        }
+        return ['iRet' => 0, 'iData' => 'ok'];
     }
 
 }
