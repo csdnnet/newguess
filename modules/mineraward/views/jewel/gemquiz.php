@@ -11,7 +11,7 @@ if (YII_DEBUG) {
 }
 $bundler->js[] = 'js/lib/zepto1.2.0.min.js';
 $bundler->js[] = 'js/lib/clipboard.min.js';
-$bundler->js[] = 'js/kcv3/gemquizslv.js';
+$bundler->js[] = 'js/kcv3/gemquizslv.js?v=1';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
@@ -120,7 +120,7 @@ echo "var auth_url=" . (YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" id="turn_halve"> 1/2 </button>
                     <button class="btn-reduce" id="turn_reduce"></button>
-                    <div class="btn-num-wrap"><span id="turn_cost">10</span> GXC</div>
+                    <div class="btn-num-wrap"><span id="turn_cost">1</span> GXC</div>
                     <button class="btn-add" id="turn_add"></button>
                     <button class="btn-max" id="turn_max"> MAX </button>
                     <button class="btn-double" id="turn_double"> 2倍 </button>

@@ -544,10 +544,10 @@ class JewelController extends Controller {
         $logfile = "/data/log/settlement_{$pid}.log";
         $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
         $count   = intval($console);
-        if ($count > 40) {
+        if ($count > 10) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
-            exit(0);
+	    return false;
         }
         //修改系统设置，将在程序运行结束后恢复
         //ini_set('memory_limit', '512M');

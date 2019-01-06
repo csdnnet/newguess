@@ -1,9 +1,9 @@
 var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn, timeLft,
     typeId = 1,
     supmul = 40,
-    turncost = 10,
+    turncost = 1,
     mycrypto = 0,
-    turnDefault = 10,
+    turnDefault = 1,
     turnMax = 100,
     turnMin = 0.5,
     roc = $('#roc'),
@@ -168,10 +168,10 @@ var render = {
     /*矿石倍数*/
     gemMul: function (obj) {
         cot.hide();
-        mul2.text(obj.red > 0 ? (obj.red > 10000 ? (obj.red / 10000 * 2).toFixed(2) + '万' : obj.red * 2) : '2倍');
-        mul3.text(obj.green > 0 ? (obj.green > 10000 ? (obj.green / 10000 * 3).toFixed(2) + '万' : obj.green * 3) : '3倍');
-        mul4.text(obj.blue > 0 ? (obj.blue > 10000 ? (obj.blue / 10000 * 6).toFixed(2) + '万' : obj.blue * 6) : '6倍');
-        mul30.text(obj.purple > 0 ? (obj.purple > 10000 ? (obj.purple / 10000 * 50).toFixed(2) + '万' : obj.purple * 50) : '50倍');
+        mul2.text(obj.red > 0 ? (obj.red > 10000 ? (obj.red / 10000 * 2).toFixed(2) + '万' : (obj.red * 2).toFixed(2)) : '2倍');
+        mul3.text(obj.green > 0 ? (obj.green > 10000 ? (obj.green / 10000 * 3).toFixed(2) + '万' : (obj.green * 3).toFixed(2)) : '3倍');
+        mul4.text(obj.blue > 0 ? (obj.blue > 10000 ? (obj.blue / 10000 * 6).toFixed(2) + '万' : (obj.blue * 6).toFixed(2)) : '6倍');
+        mul30.text(obj.purple > 0 ? (obj.purple > 10000 ? (obj.purple / 10000 * 50).toFixed(2) + '万' : (obj.purple * 50).toFixed(2)) : '50倍');
         cot.show();
     },
     /*渲染矿石界面*/

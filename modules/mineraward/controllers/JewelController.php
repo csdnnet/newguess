@@ -1080,7 +1080,7 @@ class JewelController extends \app\components\CMyController {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
-            $filecache  = Yii::$app->filecache;
+            $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 50";
