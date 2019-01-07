@@ -251,7 +251,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                         $datalist = $result['data'];
                         foreach ($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
-                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount'])*1000)/1000);
+                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
                             }
                         }
                     }
@@ -321,6 +321,22 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
+                    /**
+                      SUCCESS("100","成功"),
+                      PARAM_ERROR("101","参数不合法"),
+                      SIGN_ERROR("102","签名异常"),
+                      APP_ERROR("103","appid不正确"),
+                      ASSET_INSUFFICIENT("104","用户可用资产不足"),
+                      WITHDRAW_ERROR("105","提现异常，请联系客服"),
+                      UPDATE_ERROR("106","资产更新异常，请联系客服"),
+                      BALANCE_ERROR("107","商户无此资产信息或商户账户余额不足，请联系客服"),
+                      ASSETFLOW_ERROR("109","资产流水入库异常，请联系客服"),
+                      UNKNOW_ERROR("110","未知异常，请联系客服"),
+                      NODEPOSIT_ERROR("111","资金后台维护中，请稍后进行充值"),
+                      NOWITHDRAW_ERROR("112","资金后台维护中，请稍后进行提现"),
+                      NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
+                      NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
+                     */
                     switch ($result['code']) {
                         case 104:
                             return array('r' => 104, 'rd' => "余额不足");

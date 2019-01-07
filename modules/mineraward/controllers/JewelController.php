@@ -241,31 +241,15 @@ class JewelController extends \app\components\CMyController {
                             }
                         }
                     } else {
-                        /**
-                          SUCCESS("100","成功"),
-                          PARAM_ERROR("101","参数不合法"),
-                          SIGN_ERROR("102","签名异常"),
-                          APP_ERROR("103","appid不正确"),
-                          ASSET_INSUFFICIENT("104","用户可用资产不足"),
-                          WITHDRAW_ERROR("105","提现异常，请联系客服"),
-                          UPDATE_ERROR("106","资产更新异常，请联系客服"),
-                          BALANCE_ERROR("107","商户无此资产信息或商户账户余额不足，请联系客服"),
-                          ASSETFLOW_ERROR("109","资产流水入库异常，请联系客服"),
-                          UNKNOW_ERROR("110","未知异常，请联系客服"),
-                          NODEPOSIT_ERROR("111","资金后台维护中，请稍后进行充值"),
-                          NOWITHDRAW_ERROR("112","资金后台维护中，请稍后进行提现"),
-                          NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
-                          NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
-                         */
                         switch ($consumeresult['r']) {
                             case 104:
                                 return array('r' => -2, 'rd' => "余额不足");
                             case 105:
-                                return array('r' => -2, 'rd' => "提现异常，请联系客服");
+                                return array('r' => -3, 'rd' => "提现异常，请联系客服");
                             case 106:
-                                return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+                                return array('r' => -4, 'rd' => "资产更新异常，请联系客服");
                         }
-                        $ret = array('r' => -2, 'rd' => '操作失败:' . $consumeresult['rd']);
+                        $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
                     }
 
                     if ($ret['r'] === 0) {
