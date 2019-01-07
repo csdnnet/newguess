@@ -137,19 +137,29 @@ class JewelController extends \app\components\CMyController {
 
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
+                    $redisCache = Yii::$app->redisCache;
+                    $isClicking = $redisCache->get(__METHOD__ . $userid);
+                    while ($isClicking) {
+                        usleep(100);
+                        $isClicking = $redisCache->get(__METHOD__ . $userid);
+                    }
+                    $redisCache->set(__METHOD__ . $userid, 1, 10);
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
                     $cost      = 0 - $money;
-                    if (!!$comresult && $comresult['status'] == $status) {
-                        if ((floatval($comresult["box{$id}"]) + $money) > 100) {
-                            return $ret = [
-                                'r'  => -1,
-                                'rd' => '单局每个矿石最高投入为100'
-                            ];
-                        }
+                    if (!$comresult && $money > 100) {
+                        return $ret = [
+                            'r'  => -1,
+                            'rd' => '单局每个矿石最高投入为100'
+                        ];
+                    } else if ($comresult['status'] == $status && (floatval($comresult["box{$id}"]) + $money) > 100) {
+                        return $ret = [
+                            'r'  => -1,
+                            'rd' => '单局每个矿石最高投入为100'
+                        ];
                     }
 
                     $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
@@ -238,6 +248,7 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
                         }
+                        $redisCache->set(__METHOD__ . $userid, 0, 10);
                     } else {
                         switch ($consumeresult['r']) {
                             case 104:

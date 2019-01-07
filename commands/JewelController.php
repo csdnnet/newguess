@@ -136,7 +136,8 @@ class JewelController extends Controller {
         $startmem = memory_get_usage();
         $gamename = self::GAME_NAME;
         while (true) {
-            echo '开始内存：' . memory_get_usage() . "\n";
+            echo '开始内存：' . memory_get_usage() . " 清理僵尸进程\n";
+            system("ps -A -o stat,ppid,pid,cmd | grep -e '^[Zz]' | awk '{print $2}' | xargs kill -9");
             $step = 1;
             $time = time();
 

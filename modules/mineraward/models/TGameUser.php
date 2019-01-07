@@ -109,11 +109,13 @@ class TGameUser extends CGameActiveRecord {
     public static function updateGameUser($UID, $uuid, $shared = 0) {
         $start   = microtime(true);
         $code    = 0;
-        $sql     = "insert into " . self::tableName() . "(userid,uuid,code,extint)value(:userid,:uuid,:code,:extint)";
+        $ctime   = time();
+        $sql     = "insert into " . self::tableName() . "(userid,uuid,code,ctime,extint)value(:userid,:uuid,:code,:ctime,:extint)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $UID);
         $command->bindParam(":uuid", $uuid);
         $command->bindParam(":code", $code);
+        $command->bindParam(":ctime", $ctime);
         $command->bindParam(":extint", $shared);
         $r       = $command->execute();
         if ($r) {

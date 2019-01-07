@@ -79,7 +79,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
     }
 
     public static function getDbId() {
-        return "db_log";
+        return "db_statis";
     }
 
     /**
@@ -167,7 +167,7 @@ class TUserTrapped extends \yii\db\ActiveRecord {
                 while ($row) {
                     $userid      = $row['userid'];
                     $fresh       = intval(TGameUser::isFresh($userid, $date));
-                    $tableInsert = "insert into " . self::tableName($dt) . "(userid,fresh) values({$userid},{$fresh})";
+                    $tableInsert = "insert into " . self::tableName($dt) . "(userid,fresh) values({$userid},{$fresh}) ON DUPLICATE KEY UPDATE userid={$userid}";
                     self::getDb()->createCommand($tableInsert)->execute();
 
                     for ($i = 1; $i < 32; $i++) {
