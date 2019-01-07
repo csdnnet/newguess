@@ -11,6 +11,7 @@ namespace app\commands;
 use Yii;
 use yii\console\Controller;
 use app\modules\mineraward\models\CrystalAsset;
+use app\modules\mineraward\models\TGameUser;
 
 /**
  * Site controller

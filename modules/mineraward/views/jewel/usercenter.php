@@ -282,8 +282,13 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
 
         <div class="g-popwp quiz-pop" style="display: none; background-color: #fff;" id="pop_ver">
             <div class="re-table-title">算法验证<i id="btn_closeverpop"> X </i></div>
+            <div class="ver-btn-box">
+                <input type="text" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
+                <button class="ver-btn" id="btn_ver">校验</button>
+            </div>
             <!-- 表头 固定表头  -->
             <div class="re-table-box-x" style="font-size: 22px;">
+                <p>CRC16算法的PHP实现如下：</p>
                 <p>public function genCRC16($input) {</p>
                 <p class="text-ind-2em">$crc_table = array(</p>
                 <p class="text-ind-4em">0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,</p>
@@ -324,10 +329,7 @@ $bundler->js[] = 'js/kcv3/usercenter.js';
                 <p class="text-ind-2em">}</p>
                 <p class="text-ind-2em">return $crc;</p>
                 <p>}</p>
-                <div class="ver-btn-box">
-                    <input type="text" placeholder="请输入您要校验的Hash"  style="text-indent:20px;" id="input_hash" />
-                    <button class="ver-btn" id="btn_ver">校验</button>
-                </div>
+
             </div>
         </div>
         <?php $this->endBody() ?>
