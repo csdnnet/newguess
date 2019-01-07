@@ -137,29 +137,21 @@ class JewelController extends \app\components\CMyController {
 
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
-                    $redisCache = Yii::$app->redisCache;
-                    $isClicking = $redisCache->get(__METHOD__ . $userid);
-                    while ($isClicking) {
-                        usleep(100);
-                        $isClicking = $redisCache->get(__METHOD__ . $userid);
-                    }
-                    $redisCache->set(__METHOD__ . $userid, 1, 10);
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
                     $cost      = 0 - $money;
-                    if (!$comresult && $money > 100) {
-                        return $ret = [
-                            'r'  => -1,
-                            'rd' => '单局每个矿石最高投入为100'
-                        ];
-                    } else if ($comresult['status'] == $status && (floatval($comresult["box{$id}"]) + $money) > 100) {
-                        return $ret = [
-                            'r'  => -1,
-                            'rd' => '单局每个矿石最高投入为100'
-                        ];
+
+                    if (!!$comresult && $comresult['status'] == $status) {
+                        $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
+                        if ($comresult["box{$id}"] > 100) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '单局每个矿石最高投入为100'
+                            ];
+                        }
                     }
 
                     $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
@@ -248,8 +240,23 @@ class JewelController extends \app\components\CMyController {
                                 }
                             }
                         }
-                        $redisCache->set(__METHOD__ . $userid, 0, 10);
                     } else {
+                        /**
+                          SUCCESS("100","成功"),
+                          PARAM_ERROR("101","参数不合法"),
+                          SIGN_ERROR("102","签名异常"),
+                          APP_ERROR("103","appid不正确"),
+                          ASSET_INSUFFICIENT("104","用户可用资产不足"),
+                          WITHDRAW_ERROR("105","提现异常，请联系客服"),
+                          UPDATE_ERROR("106","资产更新异常，请联系客服"),
+                          BALANCE_ERROR("107","商户无此资产信息或商户账户余额不足，请联系客服"),
+                          ASSETFLOW_ERROR("109","资产流水入库异常，请联系客服"),
+                          UNKNOW_ERROR("110","未知异常，请联系客服"),
+                          NODEPOSIT_ERROR("111","资金后台维护中，请稍后进行充值"),
+                          NOWITHDRAW_ERROR("112","资金后台维护中，请稍后进行提现"),
+                          NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
+                          NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
+                         */
                         switch ($consumeresult['r']) {
                             case 104:
                                 return array('r' => -2, 'rd' => "余额不足");
