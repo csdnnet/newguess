@@ -198,18 +198,16 @@ class JewelController extends Controller {
 
                                 //准备结算 先锁定规则
                                 echo date('H:i:s') . " \t" . ($step++) . " 停止允许投注，准备结算 \n";
-                                $settletime  = time();
-                                $connection  = CGameActiveRecord::getDb();
-                                $transaction = $connection->beginTransaction();
-                                $sql         = "update " . TGuessJewelRound::getTableName() . " set settletime={$settletime},status=" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . ' where roundid=' . $roundid . ' AND turnid=' . $turnid;
-                                $connection->createCommand($sql)->execute();
-
+                                $settletime = time();
+                                $sql        = "update " . TGuessJewelRound::getTableName() . " set settletime={$settletime},status=" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . ' where roundid=' . $roundid . ' AND turnid=' . $turnid;
+                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
+                                
                                 echo date('H:i:s') . " \t" . ($step++) . " 锁定所有用户押注 \n";
                                 //锁定投注（停止本局投注）
                                 $sql    = "update " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid}";
-                                $connection->createCommand($sql)->execute();
-                                $transaction->commit();
+                                TGuessJewel::getDb()->createCommand($sql)->execute();
                                 $this->beforeSettlement($roundid, $turnid);
+                                
                                 $status = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                             }
 //判断当前状态：结算中
@@ -251,6 +249,7 @@ class JewelController extends Controller {
                                     sleep(1);
                                 }
 
+
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
                                 echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
@@ -265,6 +264,12 @@ class JewelController extends Controller {
                                 if (!$blockhash) {
                                     throw new Exception("get block info error");
                                 }
+                                
+                                echo date('H:i:s') . " \t" . ($step++) . " 再试探锁定所有用户押注 \n";
+                                //锁定投注（停止本局投注）
+                                $sql    = "update " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid}";
+                                TGuessJewel::getDb()->createCommand($sql)->execute();
+                                
                                 //结算
                                 $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
@@ -548,7 +553,7 @@ class JewelController extends Controller {
         if ($count > 10) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
-	    return false;
+            return false;
         }
         //修改系统设置，将在程序运行结束后恢复
         //ini_set('memory_limit', '512M');

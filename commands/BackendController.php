@@ -18,7 +18,7 @@ use app\modules\backend\models\TUserTrapped;
 class BackendController extends Controller {
 
     public function actionUserTrapped($date = false) {
-        $date = $date? $date: date("Ymd");
+        $date         = $date ? $date : date("Ymd", time() - 24 * 60 * 60);
         $TUserTrapped = new TUserTrapped();
         return $TUserTrapped->collectData($date);
     }
