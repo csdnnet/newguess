@@ -135,9 +135,10 @@ class JewelController extends Controller {
         $overtime = 0;
         $startmem = memory_get_usage();
         $gamename = self::GAME_NAME;
+        $log_file = "/logs/game_guess_" . date("Ymd") . ".log";
         while (true) {
             $str              = '开始内存：' . memory_get_usage() . " 清理僵尸进程\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
             system("ps -A -o stat,ppid,pid,cmd | grep -e '^[Zz]' | awk '{print $2}' | xargs kill -9");
             $step             = 1;
             $time             = time();
@@ -146,10 +147,10 @@ class JewelController extends Controller {
             $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
             $str = date('H:i:s') . " \t" . ($step++) . " 新一轮游戏准备 \n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
             if ($guessjewelconfig && $guessjewelconfig['status'] == 1) {
                 $str = date('H:i:s') . " \t" . ($step++) . " 允许开始! \n";
-                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                 try {
                     $sql            = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
                     $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
@@ -158,7 +159,7 @@ class JewelController extends Controller {
                         $status = $lastguessJewel['status'];
                         if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
                             $str = date('H:i:s') . " \t" . ($step++) . " 上一局已经结束，新一局环境未准备好，准备新一局环境中... \n";
-                            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                             list($nextroundid, $nextturnid) = $lastguessJewel['turnid'] >= TGuessJewelRound::MAXROUNDID ? array($lastguessJewel['roundid'] + 1, 1) : array($lastguessJewel['roundid'], $lastguessJewel['turnid'] + 1);
                             $r   = $this->createTurn($nextroundid, $nextturnid);
                             if (!$r || $r['r']) {
@@ -169,7 +170,7 @@ class JewelController extends Controller {
                             $turnid  = $lastguessJewel['turnid'];
 //准备开始 倒计时
                             $str     = date('H:i:s') . " \t" . ($step++) . " 新一局 roundid:{$roundid} turnid:{$turnid}\n";
-                            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 //判断当前状态：准备开始
                             $this->runStartExt($roundid, $turnid);
 
@@ -177,7 +178,7 @@ class JewelController extends Controller {
                                 $now      = time();
                                 $nexttime = ($overtime) ? $lastguessJewel['nextturn'] - ($now - $overtime) : $lastguessJewel['nextturn'] - ($now - $time);
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 准备{$nexttime}s开始 \n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 if ($nexttime > 0) {
                                     sleep($nexttime);
                                 }
@@ -209,7 +210,7 @@ class JewelController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 锁定所有用户押注 \n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 //锁定投注（停止本局投注）
                                 $sql = "update " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
@@ -221,11 +222,11 @@ class JewelController extends Controller {
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
                                 $pt        = time();
                                 $str       = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $str       = date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                     $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                     if (time() - $bgtime > 120) {
                                         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
@@ -244,7 +245,7 @@ class JewelController extends Controller {
                                 $settlement_block = [];
                                 $blockhash        = null;
                                 $str              = date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 while (true) {
                                     $blockinfo = $this->getHash($blockid + 1);
                                     if ($blockinfo && isset($blockinfo['blockHash'])) {
@@ -262,7 +263,7 @@ class JewelController extends Controller {
                                         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息超时1分钟，请关注。。。。。。");
                                     }
                                     $str = "have not get block info...sleep 1s \n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                     sleep(1);
                                 }
 
@@ -270,7 +271,7 @@ class JewelController extends Controller {
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                 $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
@@ -284,7 +285,7 @@ class JewelController extends Controller {
                                 }
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 再试探锁定所有用户押注 \n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 //锁定投注（停止本局投注）
                                 $sql = "update " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
@@ -294,7 +295,7 @@ class JewelController extends Controller {
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 等待对每个用户进行结算\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                 $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
@@ -346,7 +347,7 @@ class JewelController extends Controller {
                                         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
                                     }
                                     $str = date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                     usleep(500000);
                                 }
                                 // $this->actionSettlement($roundid, $turnid, json_encode($alluser), $resultboxid, $mul);
@@ -359,7 +360,7 @@ class JewelController extends Controller {
                                 TGuessJewelDot::model()->dotSettlement($roundid, $turnid, $resultboxid, floatval($lastguessJewel['cost'] * $lastguessJewel["mul{$resultboxid}"]));
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 对押注、奖励进行统计\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                 $st  = TGuessJewel::STATUS_GAME_OVER;
                                 $sql = "update " . TGuessJewelDot::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND dot>0";
@@ -387,11 +388,11 @@ class JewelController extends Controller {
                                     TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
                                     $str = date('H:i:s') . " \t" . ($step++) . " 对机器人进行统计\n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                     //保存本局结果
                                     $str = date('H:i:s') . " \t" . ($step++) . " 剔除机器人进行统计\n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                     $sql = "update " . TGuessJewelRound::getTableName() . " set dot1={$dotbox1},dot2={$dotbox2},dot3={$dotbox3},dot4={$dotbox4},dotincome={$dotincome} WHERE roundid={$roundid} AND turnid={$turnid}";
                                     TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
@@ -437,7 +438,7 @@ class JewelController extends Controller {
                                         $transaction = TGameConfig::getDb()->beginTransaction();
 
                                         $str = date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
-                                        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                        file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                         $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
@@ -457,7 +458,7 @@ class JewelController extends Controller {
                                             $transaction->rollback();
                                         }
                                         $str = "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                        file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                         CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                                     }
                                     unset($transaction);
@@ -500,7 +501,7 @@ class JewelController extends Controller {
                                     $transaction->rollback();
                                 }
                                 $str = "在第{$roundid}轮第{$turnid}局，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                             }
                             unset($transaction);
@@ -542,7 +543,7 @@ class JewelController extends Controller {
                         }
                     } elseif ($lastguessJewel) {
                         $str = date('H:i:s') . " \t准备新一局环境\n";
-                        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                        file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                         list($nextroundid, $nextturnid) = $lastguessJewel['turnid'] >= TGuessJewelRound::MAXROUNDID ?
                                 array($lastguessJewel['roundid'] + 1, 1) :
                                 array($lastguessJewel['roundid'], $lastguessJewel['turnid'] + 1);
@@ -551,10 +552,10 @@ class JewelController extends Controller {
                         unset($nextturnid);
                     } else {
                         $str = date('H:i:s') . " \t等待初始化环境\n";
-                        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                        file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                         $this->initGameGewel();
                         $str = date('H:i:s') . " \t初始化环境结束\n";
-                        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                        file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                     }
 //新一轮退出脚本，再从定时任务重新启动
                     if ($lastguessJewel['roundid'] % 10 == 0 && $lastguessJewel['turnid'] == TGuessJewelRound::MAXROUNDID) {
@@ -566,19 +567,19 @@ class JewelController extends Controller {
                 } catch (Exception $ex) {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                     $str = json_encode(['r' => 98, 'rd' => '游戏异常退出' . json_encode($ex->getMessage())]);
-                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                     break;
                 }
             } else {
                 CUtil::writeLog(__FUNCTION__, 99, 'Game Gewel init error, please set confirm config data!', microtime(true) - $start, 'error', __METHOD__);
                 $str = json_encode(['r' => 98, 'rd' => '游戏配置错误，或者未打开该游戏开关']);
-                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                 break;
             }
             $str = '运行后内存：' . memory_get_usage() . "\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
             $str = '消耗内存：' . (memory_get_usage() - $startmem) . "\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
             //         CGameActiveRecord::getDb()->setActive(false);
         }
     }
@@ -586,7 +587,7 @@ class JewelController extends Controller {
     public function actionSettlement() {
         $time    = time();
         $pid     = getmypid();
-        $logfile = "/settlement_" . date("Ymd") . ".log";
+        $logfile = "/logs/settlement_" . date("Ymd") . ".log";
         $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
         $count   = intval($console);
         if ($count > 10) {
@@ -613,7 +614,7 @@ class JewelController extends Controller {
             $alluser = $cmd->queryAll();
 
             $str = " pid:{$pid} settlement count:" . count($alluser) . "\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
             if ($alluser && count($alluser) > 0) {
                 $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                 $cache                = Yii::$app->redisCache;
@@ -635,7 +636,7 @@ class JewelController extends Controller {
                             }
                             usleep(100000);
                             $str = "pid:{$pid}[{$roundid}-{$turnid}]...";
-                            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
                         }
                     } else {
                         $round = json_decode($round, TRUE);
@@ -668,7 +669,7 @@ class JewelController extends Controller {
                                 $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
                                 if ($r['r'] != 0) {
                                     $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
                                     CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                                 } else {
                                     TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
@@ -676,7 +677,7 @@ class JewelController extends Controller {
                             }
                         } else {
                             $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
-                            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
                             CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                         }
                     } else {
@@ -692,12 +693,12 @@ class JewelController extends Controller {
                 break;
             }
             $str = "pid:{$pid}sleep 2s....\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
             sleep(2);
         }
 
         $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid}end\n\n";
-        file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
+        file_put_contents(Yii::getAlias("@runtime") . $logfile, $str, FILE_APPEND);
     }
 
     /**
