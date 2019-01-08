@@ -169,6 +169,7 @@ class JewelController extends Controller {
                             $turnid  = $lastguessJewel['turnid'];
 //准备开始 倒计时
                             $str     = date('H:i:s') . " \t" . ($step++) . " 新一局 roundid:{$roundid} turnid:{$turnid}\n";
+                            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
 //判断当前状态：准备开始
                             $this->runStartExt($roundid, $turnid);
 
@@ -176,6 +177,7 @@ class JewelController extends Controller {
                                 $now      = time();
                                 $nexttime = ($overtime) ? $lastguessJewel['nextturn'] - ($now - $overtime) : $lastguessJewel['nextturn'] - ($now - $time);
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 准备{$nexttime}s开始 \n";
+                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
                                 if ($nexttime > 0) {
                                     sleep($nexttime);
                                 }
@@ -219,9 +221,11 @@ class JewelController extends Controller {
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
                                 $pt        = time();
                                 $str       = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
+                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $str       = date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
+                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
                                     $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                     if (time() - $bgtime > 120) {
                                         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
@@ -240,6 +244,7 @@ class JewelController extends Controller {
                                 $settlement_block = [];
                                 $blockhash        = null;
                                 $str              = date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
+                                file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
                                 while (true) {
                                     $blockinfo = $this->getHash($blockid + 1);
                                     if ($blockinfo && isset($blockinfo['blockHash'])) {
