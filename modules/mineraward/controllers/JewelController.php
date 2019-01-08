@@ -307,7 +307,7 @@ class JewelController extends \app\components\CMyController {
      */
     private function getTurn($roundid, $turnid, $cache = true) {
         $filecache = Yii::$app->redisCache;
-        $key       = self::GAME_NAME . 'turn' . $roundid . $turnid;
+        $key       = self::GAME_NAME . 'turn_' . $roundid . $turnid;
         if ($cache) {
             $turn = $filecache->get($key);
         } else {
