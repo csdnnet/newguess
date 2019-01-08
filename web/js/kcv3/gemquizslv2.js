@@ -14,13 +14,13 @@
         });
 
         var oInterface = {
-            reset: "/" + gamename + "/jewel/reset", //重置下注接口
-            gemTap: "/" + gamename + "/jewel/click", //下注接口
-            getData: "/" + gamename + "/jewel/info", //获得各种信息接口
-            getPep: "/" + gamename + "/jewel/crypto", //单独获取用户资产
-            getPay: "/" + gamename + "/jewel/pay", //充值
-            getWithdraw: "/" + gamename + "/jewel/withdraw", //提现
-            getUserinfo: "/" + gamename + "/jewel/get-userinfo", //获取用户信息
+            reset: "/" + gamename + "/jewel/reset?debug=1" , //重置下注接口
+            gemTap: "/" + gamename + "/jewel/click?debug=1", //下注接口
+            getData: "/" + gamename + "/jewel/info?debug=1", //获得各种信息接口
+            getPep: "/" + gamename + "/jewel/crypto?debug=1", //单独获取用户资产
+            getPay: "/" + gamename + "/jewel/pay?debug=1", //充值
+            getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1", //提现
+            getUserinfo: "/" + gamename + "/jewel/get-userinfo?debug=1", //获取用户信息
         };
 
         var oTimeout = {
@@ -55,8 +55,8 @@
                 isShowSharePop: false,
                 isShowLoadingDiv: false,
 
-                sta: null,
                 gamename: '',
+                sta: null,
                 timeLft: null,
                 typeId: 1,
                 supmul: 40,
@@ -68,29 +68,40 @@
 
                 textTipResult: '',
                 textPoptip: '',
-                textNotice: '',
+                textNotice: '开出钻石可获得高额50倍收益哦！',
                 textErrtip: '',
                 textMaxGemtip: '',
 
                 result: 1,
                 crypto: 0,
                 my: 0,
+                pool: 0,
 
                 lastred: 0,
                 lastgreen: 0,
                 lastblue: 0,
                 lastpurple: 0,
 
+                lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
+                thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
                 turn: { 1: 0, 2: 0, 3: 0, 4: 0 },
                 myturn: { 1: 0, 2: 0, 3: 0, 4: 0 },
+
+                jewelcnf: {
+                    1: 'i-jewel-red',
+                    2: 'i-jewel-green',
+                    3: 'i-jewel-blue',
+                    4: 'i-jewel-purple',
+                },
             },
             created: function () {
                 this.initAnimate();
                 this.getPep();
                 this.initClipboard();
                 this.dataRender();
+                var zoomH = window.innerHeight * 0.8 / 1334, 
+                    zoomW = window.innerWidth / 750;
 
-                // var zoomH = $(window).height() * 0.8 / 1334, zoomW = $(window).width() / 750;
                 // /*缩放*/
                 // $('div.quiz,div.g-popwp').css({
                 //     "-webkit-transform-origin": "top left",
@@ -99,18 +110,23 @@
                 //     "width": 750,
                 // });
 
+                for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
+                    quiz[j].style.transformOrigin = "top left";
+                    quiz[j].style.transform = "scale(" + zoomW + ")";
+                    quiz[j].style.height = '1334px';
+                    quiz[j].style.width = '750px';
+                }
+
+                for (var k = 0, popwp = document.getElementsByClassName('g-popwp'), popwpLen = popwp.length; k < popwpLen; k++) {
+                    popwp[k].style.transformOrigin = "top left";
+                    popwp[k].style.transform = "scale(" + zoomW + ")";
+                    popwp[k].style.height = '1334px';
+                    popwp[k].style.width = '750px';
+                }
+
                 for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
                     a[i].addEventListener('touchstart', function () { }, false);
                 }
-            },
-            watch: {
-                allGoldL: function () {
-                    betResult.allGoldL = this.allGoldL;
-                },
-            },
-            computed: {
-                oAnimalArrRreverse: function () {
-                },
             },
             methods: {
                 /*矿石投注*/
@@ -120,8 +136,8 @@
                     /*投注请求*/
                     this.$http.post(oInterface.gemTap, {
                         clickid: _typeid,
-                        roundid: roundId,
-                        turnid: turnId,
+                        roundid: self.roundId,
+                        turnid: self.turnId,
                         crypto: self.turncost,
                     }, { emulateJSON: true })
                         .then(function (ret) {
@@ -203,7 +219,7 @@
                                             BlockCity && BlockCity.choosePay({
                                                 tradeNo: trade_no,
                                                 success: function () {
-                                                    getPep();//支付成功刷新gxc数量
+                                                    self.getPep();//支付成功刷新gxc数量
                                                     self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
                                                     self.isShowRechargePop = false;
                                                     ischarging = false;
@@ -245,47 +261,41 @@
                                 case 0:
                                     var _topData, _godNum, _useridLen, _rid, _tid, _dLeft,
                                         _useridList = "", data = ret.body.data;
-                                    sta = parseInt(data.status);
+                                    this.sta = parseInt(data.status);
                                     _rid = parseInt(data.roundid);
                                     _tid = parseInt(data.turnid);
                                     self.myturn = data.myturn;
                                     self.result = data.chess;
                                     self.turn = data.turn;
                                     self.my = data.my;
-                                    self.round = round;
+                                    self.round = data.round;
                                     /*如果轮数改变了那么更新上一轮总的数据*/
-                                    if (roundId !== _rid) {
-                                        self.lastred = data.lastround[1];
-                                        self.lastgreen = data.lastround[2];
-                                        self.lastblue = data.lastround[3];
-                                        self.lastpurple = data.lastround[4];
-                                        roundId = _rid;
+                                    if (self.roundId !== _rid) {
+                                        self.lastround = data.lastround;
+                                        self.roundId = _rid;
                                     }
-                                    if (turnId !== _tid) {
-                                        turnId = _tid;
-                                        isRe = true;
-                                        self.thisred = data.thisround[1];
-                                        self.thisgreen = data.thisround[2];
-                                        self.thisblue = data.thisround[3];
-                                        self.thispurple = data.thisround[4];
+                                    if (self.turnId !== _tid) {
+                                        self.turnId = _tid;
+                                        self.isRe = true;
+                                        self.thisround = data.thisround;
                                     }
-                                    self.changeStatus(sta);
-                                    switch (sta) {
+                                    self.changeStatus(this.sta);
+                                    switch (this.sta) {
                                         case 0:
                                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                             _dLeft = parseInt(data.left);
                                             self.isShowWaitCut = false;
                                             oTimeout.getData = setTimeout(self.dataRender, 3 * 1000);
                                             /*判断防止二次更新数据*/
-                                            if (isRe) {
-                                                timeLft = _dLeft;
+                                            if (self.isRe) {
+                                                self.timeLft = _dLeft;
                                             }
-                                            isTimeDown = true;
+                                            self.isTimeDown = true;
                                             this.timeDown(_dLeft);
                                             this.initGem();
                                             break;
                                         case 1:
-                                            isTimeDown = false;
+                                            self.isTimeDown = false;
                                             self.isShowWaitCut = true;
                                             /*循环状态直到状态2*/
                                             oTimeout.getData = setTimeout(self.dataRender, 3000);
@@ -293,10 +303,10 @@
                                         case 2:
                                         case - 2:
                                             _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
-                                            isTimeDown = false;
-                                            if (isRe) {
+                                            self.isTimeDown = false;
+                                            if (self.isRe) {
                                                 _topData = data.top || {};
-                                                userid = _topData.minerid || "";
+                                                var userid = _topData.minerid || "";
                                                 _useridLen = userid.length;
                                                 _godNum = _topData.god || 0;
                                                 if (_useridLen > 1) {
@@ -307,17 +317,17 @@
                                                 self.isShowWaitCut = false;
                                                 /*根据开奖结果添加水晶样式*/
                                                 setTimeout(function () {
-                                                    self.gem(turnId, self.myturn);
+                                                    self.gem(self.turnId, self.myturn);
                                                     if (parseFloat(_godNum) > 0.01) {
                                                         self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC';
                                                     } else {
                                                         self.textNotice = '上局无人猜中';
                                                     }
                                                 }, 1800);
-                                                isRe = false;
+                                                self.isRe = false;
                                             }
                                             /*判断是否系统维护中*/
-                                            if (sta === -2) {
+                                            if (this.sta === -2) {
                                                 oTimeout.getData = setTimeout(function () {
                                                     self.popTip('系统正在维护中');
                                                     oTimeout.getData = setTimeout(self.dataRender, 5000);
@@ -374,15 +384,15 @@
                 /*倒计时*/
                 timeDown: function (time) {
                     clearTimeout(oTimeout.timeDown);
-                    if (timeLft - time < 1) {
-                        time = timeLft;
+                    if (this.timeLft - time < 1) {
+                        time = this.timeLft;
                     }
                     this.countDownSecond = time;
                     if (time <= 0) {
                         return false;
                     }
                     time--;
-                    timeLft = time;
+                    this.timeLft = time;
                     oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
                 },
                 /*时间格式转换*/
@@ -399,7 +409,7 @@
                 changeStatus: function (sta) {
                     switch (sta) {
                         case 0:
-                            getPep();
+                            this.getPep();
                             this.isShowGetGemPop = false;
                             this.isShowNGetGemPop = false;
                             this.isShowCountDown = true;
@@ -448,27 +458,27 @@
                 },
                 setTurnDouble: function () {
                     this.turncost = this.turncost * 2;
-                    if (this.turncost > turnMax) this.turncost = turnMax;
+                    if (this.turncost > this.turnMax) this.turncost = this.turnMax;
                     this.turncost = parseFloat(this.turncost).toFixed(2)
                 },
                 setTurnAdd: function () {
                     this.turncost = parseFloat(this.turncost) + 1;
-                    if (this.turncost > turnMax) this.turncost = turnMax;
+                    if (this.turncost > this.turnMax) this.turncost = this.turnMax;
                     this.turncost = parseFloat(this.turncost).toFixed(2)
                 },
                 setTurnReduce: function () {
                     this.turncost = this.turncost - 1;
-                    if (this.turncost < turnMin) this.turncost = turnMin;
+                    if (this.turncost < this.turnMin) this.turncost = this.turnMin;
                     this.turncost = parseFloat(this.turncost).toFixed(2)
                 },
                 setTurnMax: function () {
-                    this.turncost = parseFloat(turnMax);
-                    if (this.turncost > crypto) this.turncost = crypto;
+                    this.turncost = parseFloat(this.turnMax);
+                    if (this.turncost > this.crypto) this.turncost = this.crypto;
                     this.turncost = parseFloat(this.turncost).toFixed(2)
                 },
                 setTurnHalve: function () {
                     this.turncost /= 2;
-                    if (this.turncost < turnMin) this.turncost = turnMin;
+                    if (this.turncost < this.turnMin) this.turncost = this.turnMin;
                     this.turncost = parseFloat(this.turncost).toFixed(2)
                 },
                 setTurnReset: function () {
@@ -501,9 +511,12 @@
                     for (var i = 0, imgLen = 13; i < imgLen; i++) {
                         imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
                     }
+
                     loadImage(imgArr, function (newimgArr) {
-                        animation(document.getElementsByClassName('i-kuanggong')[0], newimgArr);
+                        
+                        animation(document.getElementById('i-kuanggong'), newimgArr);
                     });
+
                 },
                 hideRechargePop: function () {
                     this.isShowRechargePop = false;
@@ -523,12 +536,12 @@
                 },
             }
         });
-
     };
 
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
+
         (function run() {
             ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
