@@ -1,4 +1,4 @@
-var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, isNewV, gamename, rankType, rankTiIn, timeLft,
+var roundId, turnId, round, sumGem, iTot, isGemHint, lsround, isRe, isTimeDown, sta, gamename, timeLft,
         typeId = 1,
         supmul = 40,
         turncost = 1,
@@ -95,11 +95,8 @@ var oTimeout = {
 var ischarging = false;
 
 
-
-
 document.addEventListener('visibilitychange', function () { //浏览器切换事件
-    if (document.visibilityState == 'hidden') { //状态判断
-    } else {
+    if (document.visibilityState != 'hidden') { //状态判断
         showLoading();
         dataRender(completeLoading);
     }
