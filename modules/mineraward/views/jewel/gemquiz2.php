@@ -11,7 +11,7 @@ if (YII_DEBUG) {
 }
 $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[] = 'js/lib/clipboard.min.js';
-$bundler->js[] = 'js/kcv3/gemquizslv.js?v=1';
+$bundler->js[] = 'js/kcv3/gemquizslv2.js?v=1';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
 // $bundler->js[]  = 'js/common/bdhm.js';
 ?>
