@@ -40,11 +40,9 @@ class JewelController extends Controller {
         //ini_set('memory_limit', '512M');
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
-        $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel begin\n";
-        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel begin\n";
         $this->getCommand();
-        $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel end\n\n";
-        file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel end\n\n";
     }
 
     /**
@@ -583,7 +581,7 @@ class JewelController extends Controller {
     public function actionSettlement() {
         $time    = time();
         $pid     = getmypid();
-        $logfile = "/data/logs/settlement_" . date("Ymd") . ".log";
+        $logfile = "/settlement_" . date("Ymd") . ".log";
         $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
         $count   = intval($console);
         if ($count > 10) {
@@ -595,8 +593,7 @@ class JewelController extends Controller {
         //ini_set('memory_limit', '512M');
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
-        $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid} begin\n";
-        file_put_contents($logfile, $str, FILE_APPEND);
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid} begin\n";
         while (true) {
             $status  = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
             $sql     = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status and pid=0 limit 100";
@@ -611,7 +608,7 @@ class JewelController extends Controller {
             $alluser = $cmd->queryAll();
 
             $str = " pid:{$pid} settlement count:" . count($alluser) . "\n";
-            file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
             if ($alluser && count($alluser) > 0) {
                 $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                 $cache                = Yii::$app->redisCache;
@@ -633,7 +630,7 @@ class JewelController extends Controller {
                             }
                             usleep(100000);
                             $str = "pid:{$pid}[{$roundid}-{$turnid}]...";
-                            file_put_contents($logfile, $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
                         }
                     } else {
                         $round = json_decode($round, TRUE);
@@ -666,7 +663,7 @@ class JewelController extends Controller {
                                 $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
                                 if ($r['r'] != 0) {
                                     $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                    file_put_contents(Yii::getAlias("@runtime") . "/logs/game_guess.log", $str, FILE_APPEND);
+                                    file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
                                     CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                                 } else {
                                     TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
@@ -674,7 +671,7 @@ class JewelController extends Controller {
                             }
                         } else {
                             $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
-                            file_put_contents($logfile, $str, FILE_APPEND);
+                            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
                             CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                         }
                     } else {
@@ -690,12 +687,12 @@ class JewelController extends Controller {
                 break;
             }
             $str = "pid:{$pid}sleep 2s....\n";
-            file_put_contents($logfile, $str, FILE_APPEND);
+            file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
             sleep(2);
         }
 
         $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid}end\n\n";
-        file_put_contents($logfile, $str, FILE_APPEND);
+        file_put_contents(Yii::getAlias("@runtime") . "/logs" . $logfile, $str, FILE_APPEND);
     }
 
     /**
