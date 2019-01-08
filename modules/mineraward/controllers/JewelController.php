@@ -145,8 +145,7 @@ class JewelController extends \app\components\CMyController {
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
-                        $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                        if ($comresult["box{$id}"] > 100) {
+                        if (floatval($comresult["box{$id}"]) + $money > 100) {
                             return $ret = [
                                 'r'  => -1,
                                 'rd' => '单局每个矿石最高投入为100'
