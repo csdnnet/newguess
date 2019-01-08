@@ -117,9 +117,9 @@ class JewelController extends Controller {
                   value({$roundid},{$turnid},0,0,0,0,0,{$ctime},0,0,0,0)";
             $connection->createCommand($sql)->execute();
             $transaction->commit();
-            if ($roundid > 1 && $turnid == 1) {
-                $this->rebug($roundid - 1);
-            }
+//            if ($roundid > 1 && $turnid == 1) {
+//                $this->rebug($roundid - 1);
+//            }
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {
             if (isset($transaction)) {
@@ -953,89 +953,89 @@ class JewelController extends Controller {
      * @param int $roundid
      * @return null
      */
-    private function rebug($roundid) {
-        if (!$roundid || $roundid < 1) {
-            return;
-        }
-        $gamename = self::GAME_NAME;
-        $step     = 1;
-        $sql      = "select roundid,turnid,box1,box2,box3,box4,userid from " . TGuessJewel::getTableName()
-                . " where roundid={$roundid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-        $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-
-        $str = date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
-        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-        if ($alluser && count($alluser) > 0) {
-            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-            foreach ($alluser as $i => $item) {
-                $roundid = $item['roundid'];
-                $turnid  = $item['turnid'];
-                $sql     = "select resultboxid,mul1,mul2,mul3,mul4,resultmul from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
-                $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-                $cost    = $item["box{$last['resultboxid']}"] * $last["resultmul"]; //获得奖励
-                $cost    = floor($cost * 1000) / 1000;
-                if ($cost > 0) {
-                    //$r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID); 
-                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
-                    if ($r['r'] == 0) {
-                        TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                        try {
-                            $transaction = TGameConfig::getDb()->beginTransaction();
-                            try {
-                                $sql = "update " . TGameConfig::tableName() . " set income=income-{$cost} WHERE trim(name)='{$gamename}'";
-                                TGameConfig::getDb()->createCommand($sql)->execute();
-                                $transaction->commit();
-                            } catch (Exception $ex) {
-                                if (isset($transaction)) {
-                                    $transaction->rollback();
-                                }
-                                $str = "在第{$roundid}轮第{$turnid}局系统盈亏核算，应支出{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                            }
-
-                            $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-                            $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
-                            TGuessJewel::getDb()->createCommand($sql)->execute();
-                            $str = date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
-                            file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-                        } catch (Exception $ex) {
-                            CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                            //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
-                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
-                            if ($r['r'] != 0) {
-                                $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                            } else {
-                                TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-                            }
-                        }
-                    } else {
-                        $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r) . "\n";
-                        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-                    }
-                } else {
-                    $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-                    $sql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
-                    TGuessJewel::getDb()->createCommand($sql)->execute();
-                }
-
-                $box1in = $item['box1'];
-                $box2in = $item['box2'];
-                $box3in = $item['box3'];
-                $box4in = $item['box4'];
-                $income = $box1in + $box2in + $box3in + $box4in;
-                $sql    = "update " . TGameGuessJewelTotal::getTableName() . " set box1in=box1in+{$box1in},box2in=box2in+{$box2in},box3in=box3in+{$box3in},box4in=box4in+{$box4in},income=income+{$income},cost=cost+{$cost},usercount=usercount+1
-                                      WHERE roundid={$roundid} AND turnid={$turnid}";
-                TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
-                unset($last);
-            }
-            unset($crystalassetinstance);
-        }
-        unset($alluser);
-    }
+//    private function rebug($roundid) {
+//        if (!$roundid || $roundid < 1) {
+//            return;
+//        }
+//        $gamename = self::GAME_NAME;
+//        $step     = 1;
+//        $sql      = "select roundid,turnid,box1,box2,box3,box4,userid from " . TGuessJewel::getTableName()
+//                . " where roundid={$roundid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+//        $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+//
+//        $str = date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
+//        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
+//        if ($alluser && count($alluser) > 0) {
+//            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+//            foreach ($alluser as $i => $item) {
+//                $roundid = $item['roundid'];
+//                $turnid  = $item['turnid'];
+//                $sql     = "select resultboxid,mul1,mul2,mul3,mul4,resultmul from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
+//                $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
+//                $cost    = $item["box{$last['resultboxid']}"] * $last["resultmul"] * 0.97; //获得奖励
+//                $cost    = floor($cost * 1000) / 1000;
+//                if ($cost > 0) {
+//                    //$r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID); 
+//                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
+//                    if ($r['r'] == 0) {
+//                        TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+//                        try {
+//                            $transaction = TGameConfig::getDb()->beginTransaction();
+//                            try {
+//                                $sql = "update " . TGameConfig::tableName() . " set income=income-{$cost} WHERE trim(name)='{$gamename}'";
+//                                TGameConfig::getDb()->createCommand($sql)->execute();
+//                                $transaction->commit();
+//                            } catch (Exception $ex) {
+//                                if (isset($transaction)) {
+//                                    $transaction->rollback();
+//                                }
+//                                $str = "在第{$roundid}轮第{$turnid}局系统盈亏核算，应支出{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+//                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
+//                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+//                            }
+//
+//                            $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
+//                            $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
+//                            TGuessJewel::getDb()->createCommand($sql)->execute();
+//                            $str = date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
+//                            file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
+//                        } catch (Exception $ex) {
+//                            CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+//                            //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
+//                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
+//                            if ($r['r'] != 0) {
+//                                $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+//                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
+//                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+//                            } else {
+//                                TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+//                            }
+//                        }
+//                    } else {
+//                        $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r) . "\n";
+//                        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
+//                        CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+//                    }
+//                } else {
+//                    $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
+//                    $sql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
+//                    TGuessJewel::getDb()->createCommand($sql)->execute();
+//                }
+//
+//                $box1in = $item['box1'];
+//                $box2in = $item['box2'];
+//                $box3in = $item['box3'];
+//                $box4in = $item['box4'];
+//                $income = $box1in + $box2in + $box3in + $box4in;
+//                $sql    = "update " . TGameGuessJewelTotal::getTableName() . " set box1in=box1in+{$box1in},box2in=box2in+{$box2in},box3in=box3in+{$box3in},box4in=box4in+{$box4in},income=income+{$income},cost=cost+{$cost},usercount=usercount+1
+//                                      WHERE roundid={$roundid} AND turnid={$turnid}";
+//                TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
+//                unset($last);
+//            }
+//            unset($crystalassetinstance);
+//        }
+//        unset($alluser);
+//    }
 
     private function runStartExt($roundid, $turnid) {
 

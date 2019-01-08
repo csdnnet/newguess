@@ -9,11 +9,10 @@
 namespace app\modules\mineraward\controllers;
 
 use app\models\CUtil;
-use app\modules\mineraward\models\LoginModel;
 use Yii;
 use yii\web\Controller;
 
-class CommController extends Controller
+class SiteController extends Controller
 {
 
     public $sessionid;
@@ -42,11 +41,6 @@ class CommController extends Controller
             if (!preg_match('/^[0-9a-zA-Z]{32}$/', $sessionid)) {
                     CUtil::json_response(-1, "参数错误");
             }
-
-//            $anti = CommModel::ReqAntiConcurrency($path_info, $this->user_id);
-//            if (!$anti) {
-//                CUtil::json_response(-1, "请勿频繁操作");
-//            }
         }
 
 
