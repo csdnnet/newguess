@@ -9,10 +9,8 @@
             reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
         };
 
-
-
         var mainCon = new Vue({
-            el: '#guess',
+            el: '#coupon',
             data: {
                 /** [pop isvisible] */
                 isShowMain: false,
