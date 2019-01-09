@@ -97,7 +97,6 @@
             watch: {
                 sta: function () {
                     this.changeStatus();
-
                 }
             },
             filters: {
@@ -194,7 +193,7 @@
                                                 BlockCity.choosePay({
                                                     tradeNo: trade_no,
                                                     success: function () {
-                                                        self.getPep();//支付成功刷新gxc数量
+                                                        self.getPep();  //支付成功刷新gxc数量
                                                         self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
                                                         self.isShowRechargePop = false;
                                                         self.ischarging = false;
@@ -277,14 +276,12 @@
                                                 }
                                                 self.isShowWaitCut = false;
                                                 /*根据开奖结果添加水晶样式*/
-                                                setTimeout(function () {
-                                                    self.gem();
-                                                    if (parseFloat(_godNum) > 0.01) {
-                                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC';
-                                                    } else {
-                                                        self.textNotice = '上局无人猜中';
-                                                    }
-                                                }, 1800);
+                                                self.gem();
+                                                if (parseFloat(_godNum) > 0.01) {
+                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC';
+                                                } else {
+                                                    self.textNotice = '上局无人猜中';
+                                                }
                                                 self.isRe = false;
                                             }
                                             /*判断是否系统维护中*/
@@ -325,13 +322,9 @@
                 /*倒计时*/
                 timeDown: function (time) {
                     clearTimeout(oTimeout.timeDown);
-                    if (this.timeLft - time < 1) {
-                        time = this.timeLft;
-                    }
+                    if (this.timeLft - time < 1) time = this.timeLft;
                     this.countDownSecond = time;
-                    if (time <= 0) {
-                        return false;
-                    }
+                    if (time <= 0) return false;
                     time--;
                     this.timeLft = time;
                     oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
@@ -359,7 +352,7 @@
                 initGem: function () { },
                 /*大奖跑马灯效果*/
                 info: function () { },
-                /*矿石飞入动画效果*/
+                /*结果页弹层*/
                 gem: function () {
                     if (this.my === 0) {
                         if (this.myturn[1] !== 0 || this.myturn[2] !== 0 || this.myturn[3] !== 0 || this.myturn[4] !== 0) {
