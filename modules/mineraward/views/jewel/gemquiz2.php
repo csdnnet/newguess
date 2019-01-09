@@ -8,14 +8,15 @@ $bundler->css[] = 'css/kcv3/public.css';
 $bundler->css[] = 'css/kcv3/gemquizslv.css';
 if (YII_DEBUG) {
     $bundler->js[] = 'js/lib/vconsole.min.js';
+    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+} else {
+    $bundler->js[] = 'js/lib/vue.min.js';
 }
-$bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-// $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[] = 'js/lib/vue-resource.min.js';
 $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = 'js/kcv3/gemquizslv2.js?v=1';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
-// $bundler->js[]  = 'js/common/bdhm.js';
+$bundler->js[] = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -30,16 +31,16 @@ $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
         <title>幸运矿工</title>
         <style></style>
         <script type="text/javascript">
-<?php
-echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
-?>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?1cac2cff48dd07b16481b5cd12e24c63";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
+            <?php
+            echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
+            ?>
+            var _hmt = _hmt || [];
+            (function() {
+              var hm = document.createElement("script");
+              hm.src = "https://hm.baidu.com/hm.js?1cac2cff48dd07b16481b5cd12e24c63";
+              var s = document.getElementsByTagName("script")[0]; 
+              s.parentNode.insertBefore(hm, s);
+            })();
         </script>
         <?php $this->head() ?>
     </head>
@@ -85,7 +86,8 @@ var _hmt = _hmt || [];
                 <!-- 分界线 -->
                 <div class="icon-box">
                     <ul class="gamelist" >
-                        <li v-for="value,index in round">
+                        <li><i class='i-jewel i-jewel-question'></i></li>
+                        <li v-for="value,index in reverseround">
                             <i class="i-jewel " 
                             :class="jewelcnf[value]"
                             ></i>
@@ -270,22 +272,22 @@ var _hmt = _hmt || [];
                             <a class="btn btn-2" id='nCharge' @touchstart="hideRecharge">取消</a>
                             <a class="btn btn-1" id='yCharge' @touchstart="showPaypop">充值</a>
                         </div>
-                        <a class="g-close" id='nCharge'></a>
+                        <a class="g-close" id='nCharge' @touchstart="hideRecharge"></a>
                     </div>
                 </div>
             </div>
 
             <!--文字-->
-            <div id="quiz-pop" class="quiz-pop" style="display:none;">
+            <div id="quiz-pop" class="quiz-pop" style="display:none;" v-show="isShowPoptip">
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
                             <p class="text_cent ctr" v-text="textPoptip"></p>
                         </div>
                         <div class="g-popbtn g-margin-30">
-                            <a class="err-hide btn btn-1" @touchstart="hidePoptop">确定</a>
+                            <a class="err-hide btn btn-1" @touchstart="hidePoptip">确定</a>
                         </div>
-                        <a class="g-close err-hide" @touchstart="hidePoptop"></a>
+                        <a class="g-close err-hide" @touchstart="hidePoptip"></a>
                     </div>
                 </div>
             </div>
@@ -386,7 +388,7 @@ var _hmt = _hmt || [];
                 var vConsole = new VConsole();
             </script>
         <?php } ?>
-	<script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>
 </html>
 <?php $this->endPage() ?> 
