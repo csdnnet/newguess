@@ -792,6 +792,7 @@ function initAnimate() {
 
 function recharge() {
     var value = $('#input_paynumber').val()
+    value = parseFloat(value).toFixed(2);
     if (value > 0) {
         //支付
         if (!ischarging && (ischarging = true)) {
