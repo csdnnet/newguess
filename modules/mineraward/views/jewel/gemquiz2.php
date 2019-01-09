@@ -385,7 +385,7 @@ if (YII_DEBUG) {
                 </div>
             </div>
 
-            <div class="g-popwp coupon-pop" style="display: ;">
+            <div class="g-popwp quiz-pop coupon-pop" style="display: ;">
                 <div class="cun-pop-box">
                     <a class="cun-pop-close"></a>
                     <div class="cun-pop-intro">
