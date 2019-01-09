@@ -97,6 +97,7 @@
             watch: {
                 sta: function(){
                     this.changeStatus();
+
                 }
             },
             filters: {
@@ -115,12 +116,12 @@
                     }, { emulateJSON: true })
                         .then(function (ret) {
                             var data = ret.body.data;
-                            self.turn = data.turn;
-                            self.crypto = data.crypto;
-                            self.myturn = data.myturn;
                             self.isShowLoading = false;
                             switch (ret.body.r) {
                                 case 0:
+                                    self.turn = data.turn;
+                                    self.crypto = data.crypto;
+                                    self.myturn = data.myturn;
                                     break;
                                 /*本局结束*/
                                 case 1:
@@ -177,6 +178,7 @@
                 },
                 recharge: function () {
                     var value = this.$refs.paynumber.value;
+                    console.log(value)
                     if (value > 0) {
                         //支付
                         if (!this.ischarging && (this.ischarging = true)) {
@@ -209,6 +211,7 @@
                                             break;
                                         default:
                                             self.popTip(ret.body.rd);
+                                            self.ischarging = false;
                                     }
                                 }, function (err) {
                                     self.popTip('支付失败：' + JSON.stringify(err));
@@ -241,6 +244,7 @@
                                         self.isRe = true;
                                     }
                                     self.thisround = data.thisround;
+                                    self.changeStatus(self.sta);
                                     switch (self.sta) {
                                         case 0:
                                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -332,8 +336,8 @@
                     oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
                 },
                 /*改变状态*/
-                changeStatus: function () {
-                    switch (this.sta) {
+                changeStatus: function (sta) {
+                    switch (sta) {
                         case 0:
                             this.getPep();
                             this.isShowGetGemPop = false;
@@ -375,7 +379,7 @@
                     this.textPoptip = msg;
                     this.isShowPoptip = true;
                 },
-                hidePoptop: function () {
+                hidePoptip: function () {
                     this.isShowPoptip = false;
                 },
                 chooseGems: function (typeId) {
@@ -424,10 +428,11 @@
                 },
                 //初始化剪切板
                 initClipboard: function () {
+                    var self = this;
                     var clipboard = new ClipboardJS('#btn_copyshare');
                     clipboard.on('success', function (e) {
-                        this.popTip('复制成功');
-                        this.isShowSharePop = false;
+                        self.popTip('复制成功');
+                        self.isShowSharePop = false;
                     });
                 },
                 //初始化矿工动画
