@@ -384,6 +384,24 @@ if (YII_DEBUG) {
                     <button class="pay-btn" @click="recharge">立即充值</button>
                 </div>
             </div>
+
+            <div class="g-popwp coupon-pop" style="display: ;">
+                <div class="cun-pop-box">
+                    <a class="cun-pop-close"></a>
+                    <div class="cun-pop-intro">
+                        <p>代金券限量抢</p>
+                        <p class="cou-pop-num">2<span>&nbsp;&nbsp;GXC</span></p>
+                        <p class="cou-pop-time">有效期：2019-2019</p>
+                        <p class="cou-pop-limit">每人限领一张</p>
+                    </div>
+                    <!-- header -->
+                    <div class="cun-pop-avatar"></div>
+                    <!-- 按钮 -->
+                    <div class="cun-btn-box">
+                        <button class="cun-btn"></button>
+                    </div>
+                </div>
+            </div>
         </div>
         <?php $this->endBody() ?>
         <?php if (YII_DEBUG) { ?>
