@@ -798,6 +798,7 @@ function recharge() {
             $.ajax({
                 url: config.getPay,
                 type: "post",
+                timeout: 1000, //超时时间设置，单位毫秒
                 dataType: "json",
                 data: {
                     crypto: value
@@ -831,6 +832,15 @@ function recharge() {
                 },
                 error: function (err) {
                     popTip('支付失败：' + JSON.stringify(err));
+                    ischarging = false;
+                },
+                complete: function (XMLHttpRequest, status) {
+                    if (status == 'timeout') {
+                        xhr.abort();    // 超时后中断请求
+                        $.alert("网络超时，请刷新", function () {
+                            location.reload();
+                        })
+                    }
                     ischarging = false;
                 }
             });

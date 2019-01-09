@@ -72,7 +72,7 @@ class JewelController extends \app\components\CMyController {
         if ($shared)
             $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
-        return $this->render('gemquiz', ['agent' => $agent, 'code' => $code]);
+        return $this->render('gemquiz', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
     }
 
     public function actionGemquiz2() {
@@ -1041,15 +1041,23 @@ class JewelController extends \app\components\CMyController {
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
+                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
                     return $ret;
                 case 104:
-                    return array('r' => -2, 'rd' => "余额不足");
+                    $ret = array('r' => -2, 'rd' => "余额不足");
+                    break;
                 case 105:
-                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
+                    $ret = array('r' => -2, 'rd' => "提现异常，请联系客服");
+                    break;
                 case 106:
-                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+                    $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
+                    break;
+                default :
+                    $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
+                    break;
             }
-            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
+            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'error', __METHOD__);
+            return $ret;
         }
         return $ret;
     }

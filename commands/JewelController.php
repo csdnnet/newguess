@@ -659,6 +659,7 @@ class JewelController extends Controller {
                                 TGuessJewel::getDb()->createCommand($updatesql)->execute();
                                 if ($shared_id) {//邀请人奖励
                                     $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
+                                    $cost        = floor($cost * 1000) / 1000;
                                     $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost);
                                     if ($r['r'] == 0) {
                                         TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $item['userid']);
