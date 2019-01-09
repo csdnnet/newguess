@@ -295,6 +295,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 return array('r' => 0, 'rd' => 'OK');
             }
             $amount             = floor($amount * 1000) / 1000;
+            $amount             = sprintf("%01.3f", $amount);
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
