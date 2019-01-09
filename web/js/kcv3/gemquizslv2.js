@@ -6,7 +6,7 @@
             gamename = 'mineraward';
 
         var oInterface = {
-            reset: "/" + gamename + "/jewel/reset?debug=1" , //重置下注接口
+            reset: "/" + gamename + "/jewel/reset?debug=1", //重置下注接口
             gemTap: "/" + gamename + "/jewel/click?debug=1", //下注接口
             getData: "/" + gamename + "/jewel/info?debug=1", //获得各种信息接口
             getPep: "/" + gamename + "/jewel/crypto?debug=1", //单独获取用户资产
@@ -90,12 +90,12 @@
             },
             computed: {
                 reverseround: function () {
-                    if(!this.round) return '';
+                    if (!this.round) return '';
                     return this.round.split('').reverse().join('');
                 },
             },
             watch: {
-                sta: function(){
+                sta: function () {
                     this.changeStatus();
 
                 }
@@ -178,7 +178,6 @@
                 },
                 recharge: function () {
                     var value = this.$refs.paynumber.value;
-                    console.log(value)
                     if (value > 0) {
                         //支付
                         if (!this.ischarging && (this.ischarging = true)) {
@@ -191,23 +190,25 @@
                                     switch (ret.body.r) {
                                         case 0:
                                             var trade_no = data.trade_no;
-                                            BlockCity && BlockCity.choosePay({
-                                                tradeNo: trade_no,
-                                                success: function () {
-                                                    self.getPep();//支付成功刷新gxc数量
-                                                    self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
-                                                    self.isShowRechargePop = false;
-                                                    self.ischarging = false;
-                                                },
-                                                fail: function (error) {
-                                                    self.popTip('支付失败：' + JSON.stringify(error));
-                                                    self.ischarging = false;
-                                                },
-                                                cancel: function () {
-                                                    console.log('取消支付');
-                                                    self.ischarging = false;
-                                                }
-                                            })
+                                            if (typeof BlockCity !== "undefined") {
+                                                BlockCity.choosePay({
+                                                    tradeNo: trade_no,
+                                                    success: function () {
+                                                        self.getPep();//支付成功刷新gxc数量
+                                                        self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                        self.isShowRechargePop = false;
+                                                        self.ischarging = false;
+                                                    },
+                                                    fail: function (error) {
+                                                        self.popTip('支付失败：' + JSON.stringify(error));
+                                                        self.ischarging = false;
+                                                    },
+                                                    cancel: function () {
+                                                        console.log('取消支付');
+                                                        self.ischarging = false;
+                                                    }
+                                                });
+                                            }
                                             break;
                                         default:
                                             self.popTip(ret.body.rd);
@@ -319,7 +320,7 @@
                         }, function (err) {
                             self.popTip('支付失败：' + JSON.stringify(err));
                             self.ischarging = false;
-                        })
+                        });
                 },
                 /*倒计时*/
                 timeDown: function (time) {
@@ -347,6 +348,8 @@
                         case 1:
                             this.isShowGetGemPop = false;
                             this.isShowNGetGemPop = false;
+                            this.isShowCountDown = false;
+                            break;
                         case 2:
                             this.isShowCountDown = false;
                             break;
@@ -355,7 +358,7 @@
                 /*初始化矿石位置及样式*/
                 initGem: function () { },
                 /*大奖跑马灯效果*/
-                info: function () {},
+                info: function () { },
                 /*矿石飞入动画效果*/
                 gem: function () {
                     if (this.my === 0) {
@@ -465,8 +468,8 @@
             }
         });
 
-        (function initHtml(){
-            var zoomH = window.innerHeight * 0.8 / 1334, 
+        (function initHtml() {
+            var zoomH = window.innerHeight * 0.8 / 1334,
                 zoomW = window.innerWidth / 750;
 
             // /*缩放*/
@@ -476,7 +479,7 @@
             //     "height": 1334,
             //     "width": 750,
             // });
-            
+
             for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
                 quiz[j].style.transformOrigin = "top left";
                 quiz[j].style.transform = "scale(" + zoomW + ")";
@@ -492,7 +495,7 @@
             }
 
             for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
-                a[i].addEventListener('touchstart', function () {}, false);
+                a[i].addEventListener('touchstart', function () { }, false);
             }
 
             document.addEventListener('visibilitychange', function () { //浏览器切换事件
@@ -519,15 +522,19 @@
     }
 
     function loadImage(arr, callback) {
-        for (var i = 0, len = arr.length, completenum = 0, arrimg = []; i < len; i++) {
+        var len = arr.length, completenum = 0, arrimg = [];
+
+        function imgloadComplete(){
+            completenum++;
+            if (completenum >= len) {
+                callback(arrimg);
+            }
+        }
+
+        for (var i = 0; i < len; i++) {
             arrimg[i] = new Image();
             arrimg[i].src = arr[i];
-            arrimg[i].onload = function () {
-                completenum++;
-                if (completenum >= len) {
-                    callback(arrimg);
-                }
-            }
+            arrimg[i].onload = imgloadComplete;
         }
     }
 })(window);

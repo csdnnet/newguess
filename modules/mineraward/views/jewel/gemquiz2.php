@@ -4,18 +4,28 @@ use app\assets\AppAssetN;
 use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
-$bundler->css[] = 'css/kcv3/public.css';
-$bundler->css[] = 'css/kcv3/gemquizslv.css';
-if (YII_DEBUG) {
-    $bundler->js[] = 'js/lib/vconsole.min.js';
-    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-} else {
-    $bundler->js[] = 'js/lib/vue.min.js';
-}
-$bundler->js[] = 'js/lib/vue-resource.min.js';
 $bundler->js[] = 'js/lib/clipboard.min.js';
-$bundler->js[] = 'js/kcv3/gemquizslv2.js?v=1';
 $bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
+if (YII_DEBUG) {
+    $bundler->css[] = 'css/kcv3/public.css';
+    $bundler->css[] = 'css/kcv3/gemquizslv.css';
+
+    $bundler->js[] = 'js/lib/vconsole.min.js';
+    $bundler->js[] = 'js/lib/vue-resource.min.js';
+    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+
+
+    $bundler->js[] = 'js/kcv3/gemquizslv2.js';
+} else {
+    $bundler->css[] = 'css/kcv3/public.min.css';
+    $bundler->css[] = 'css/kcv3/gemquizslv.min.css';
+
+    $bundler->js[] = 'js/lib/vue.min.js';
+    $bundler->js[] = 'js/lib/vue-resource.min.js';
+
+
+    $bundler->js[] = 'js/kcv3/gemquizslv2.min.js';
+}
 $bundler->js[] = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
@@ -69,7 +79,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                     <div>
                         <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
                     </div>
-                    <p class="account-rule-box" id="btn_rule" @touchstart="showHelpHint">
+                    <p class="account-rule-box" id="btn_rule" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
                     <!--                <ul class="gamelist"></ul>-->
@@ -101,14 +111,14 @@ $bundler->js[] = 'js/common/bdhm.js';
                         <li class="redgem" :class=" myturn[1] !== 0 ? 'actived':''">
                             <p>猜中赚<span id="mul2" v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
                             <!-- icon -->
-                            <a class="jewelbg" :class="typeId===1?'jewelbg-on':''" data-typeId="1" @touchstart="chooseGems(1)"><i class="i-jewel i-jewel-red"></i></a>
+                            <a class="jewelbg" :class="typeId===1?'jewelbg-on':''" data-typeId="1" @click="chooseGems(1)"><i class="i-jewel i-jewel-red"></i></a>
                             <div class="bet-num" v-text="myturn[1]"></div>
 
                             <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                         </li>
                         <li class="greengem" :class=" myturn[2] !== 0 ? 'actived':''">
                             <p>猜中赚<span id="mul3" v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===2?'jewelbg-on':''" data-typeId="2" @touchstart="chooseGems(2)"><i class="i-jewel i-jewel-green"></i></a>
+                            <a class="jewelbg" :class="typeId===2?'jewelbg-on':''" data-typeId="2" @click="chooseGems(2)"><i class="i-jewel i-jewel-green"></i></a>
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
@@ -116,14 +126,14 @@ $bundler->js[] = 'js/common/bdhm.js';
                         </li>
                         <li class="bluegem" :class=" myturn[3] !== 0 ? 'actived':''">
                             <p>猜中赚<span id="mul4" v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===3?'jewelbg-on':''" data-typeId="3" @touchstart="chooseGems(3)"><i class="i-jewel i-jewel-blue"></i></a>
+                            <a class="jewelbg" :class="typeId===3?'jewelbg-on':''" data-typeId="3" @click="chooseGems(3)"><i class="i-jewel i-jewel-blue"></i></a>
                             <div class="bet-num" v-text="myturn[3]"></div>
 
                             <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                         </li>
                         <li class="purplegem" :class=" myturn[4] !== 0 ? 'actived':''">
                             <p>猜中赚<span id="mul30" v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===4?'jewelbg-on':''" data-typeId="4" @touchstart="chooseGems(4)"><i class="i-jewel i-jewel-purple"></i></a>
+                            <a class="jewelbg" :class="typeId===4?'jewelbg-on':''" data-typeId="4" @click="chooseGems(4)"><i class="i-jewel i-jewel-purple"></i></a>
                             <div class="bet-num" v-text="myturn[4]"></div>
 
                             <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -135,17 +145,17 @@ $bundler->js[] = 'js/common/bdhm.js';
                 <!-- 按钮 -->
                 <div class="bet-btn-box">
                     <div class="btn-box btn-box-top">
-                        <button class="btn-harf" id="turn_halve" @touchstart="setTurnHalve"> 1/2 </button>
-                        <button class="btn-reduce" id="turn_reduce" @touchstart="setTurnReduce"></button>
+                        <button class="btn-harf" id="turn_halve" @click="setTurnHalve"> 1/2 </button>
+                        <button class="btn-reduce" id="turn_reduce" @click="setTurnReduce"></button>
                         <div class="btn-num-wrap"><span id="turn_cost" v-text="turncost">1</span> GXC</div>
-                        <button class="btn-add" id="turn_add" @touchstart="setTurnAdd"></button>
-                        <button class="btn-max" id="turn_max" @touchstart="setTurnMax"> MAX </button>
-                        <button class="btn-double" id="turn_double" @touchstart="setTurnDouble"> 2倍 </button>
+                        <button class="btn-add" id="turn_add" @click="setTurnAdd"></button>
+                        <button class="btn-max" id="turn_max" @click="setTurnMax"> MAX </button>
+                        <button class="btn-double" id="turn_double" @click="setTurnDouble"> 2倍 </button>
                     </div>
                     <div class="btn-box btn-box-bot">
-                        <button class="account-pay" id="btn_openpay" @touchstart="showPaypop">充值</button>
-                        <button class="btn-reset" id="turn_reset" @touchstart="setTurnReset"> 重置 </button>
-                        <button class="btn-pay" id="btn_turn" @touchstart="gemTap(typeId)"> 投入 </button>
+                        <button class="account-pay" id="btn_openpay" @click="showPaypop">充值</button>
+                        <button class="btn-reset" id="turn_reset" @click="setTurnReset"> 重置 </button>
+                        <button class="btn-pay" id="btn_turn" @click="gemTap(typeId)"> 投入 </button>
                         <div class="account-box">
                             <p class="account-num"><span>账户余额：<em id="text_balance" v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
                         </div>
@@ -254,9 +264,9 @@ $bundler->js[] = 'js/common/bdhm.js';
                             <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                         </ul>
                         <div class="g-popbtn">
-                            <a class="btn btn-1 helpHintBtn" @touchstart="hideHelpHint">知道了</a>
+                            <a class="btn btn-1 helpHintBtn" @click="hideHelpHint">知道了</a>
                         </div>
-                        <a class="g-close helpHintBtn" @touchstart="hideHelpHint"></a>
+                        <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
                     </div>
                 </div>
             </div>
@@ -269,10 +279,10 @@ $bundler->js[] = 'js/common/bdhm.js';
                             <p class="ctr">GXC余额不足</p>
                         </div>
                         <div class="g-popbtn">
-                            <a class="btn btn-2" id='nCharge' @touchstart="hideRecharge">取消</a>
-                            <a class="btn btn-1" id='yCharge' @touchstart="showPaypop">充值</a>
+                            <a class="btn btn-2" id='nCharge' @click="hideRecharge">取消</a>
+                            <a class="btn btn-1" id='yCharge' @click="showPaypop">充值</a>
                         </div>
-                        <a class="g-close" id='nCharge' @touchstart="hideRecharge"></a>
+                        <a class="g-close" id='nCharge' @click="hideRecharge"></a>
                     </div>
                 </div>
             </div>
@@ -285,9 +295,9 @@ $bundler->js[] = 'js/common/bdhm.js';
                             <p class="text_cent ctr" v-text="textPoptip"></p>
                         </div>
                         <div class="g-popbtn g-margin-30">
-                            <a class="err-hide btn btn-1" @touchstart="hidePoptip">确定</a>
+                            <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
                         </div>
-                        <a class="g-close err-hide" @touchstart="hidePoptip"></a>
+                        <a class="g-close err-hide" @click="hidePoptip"></a>
                     </div>
                 </div>
             </div>
@@ -303,7 +313,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
                                复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                         </div>
-                        <a class="g-close" id="btn_hideshare" @touchstart="hideSharePop"></a>
+                        <a class="g-close" id="btn_hideshare" @click="hideSharePop"></a>
                     </div>
                 </div>
             </div>
@@ -327,7 +337,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                 <div class="g-popwp">
                     <div class="g-pop-main-mid">
                         <div class="quiz-pop-result">
-                            <h1>本局结果<span class="close-btn" @touchstart="hideGetGemPop">×</span></h1>
+                            <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'}"></i></div>
                             <h2>我的收益：<em v-text="parseFloat(my)"></em>GXC</h2>
@@ -347,7 +357,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                 <div class="g-popwp">
                     <div class="g-pop-main-mid">
                         <div class="quiz-pop-result">
-                            <h1>本局结果<span class="close-btn" @touchstart="hideGetGemPop">×</span></h1>
+                            <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-4"><i class="pitypic" id="ngetImg" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'}"></i></div>
                             <h2 id="tipResult" v-text="textTipResult">很遗憾，您没有获得收益</h2>
@@ -365,7 +375,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                 <div class="pay-pop-box">
                     <div class="pay-title">
                         <p>充值</p>
-                        <i id="btn_closerechargepop" @touchstart="hideRechargePop"> X </i>
+                        <i id="btn_closerechargepop" @click="hideRechargePop"> X </i>
                     </div>
                     <!-- 选项 -->
                     <div class="pay-type-box">
@@ -377,7 +387,7 @@ $bundler->js[] = 'js/common/bdhm.js';
                         <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" id="input_paynumber" ref="paynumber"/></div>
                     </div>
                     <!-- 按钮 -->
-                    <button class="pay-btn" id="btn_pay" @touchstart="recharge">立即充值</button>
+                    <button class="pay-btn" id="btn_pay" @click="recharge">立即充值</button>
                 </div>
             </div>
         </div>
