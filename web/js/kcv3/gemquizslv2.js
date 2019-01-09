@@ -66,7 +66,7 @@
                 isShowMaxGemPop: false,
                 isShowRechargePop: false,
                 isShowSharePop: false,
-                isShowLoadingDiv: true56,
+                isShowLoadingDiv: true,
 
                 /** [game text] */
                 textPoptip: '',

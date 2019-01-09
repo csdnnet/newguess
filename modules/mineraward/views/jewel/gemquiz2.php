@@ -43,7 +43,7 @@ if (YII_DEBUG) {
         <script type="text/javascript">
             <?php
             echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
-            echo "var isDev=" . (YII_DEBUG ? "true" : "false";
+            echo "var isDev=" . (YII_DEBUG ? "true;" : "false;");
             ?>
         </script>
         <?php $this->head() ?>
@@ -52,7 +52,7 @@ if (YII_DEBUG) {
         <div id="guess" style="height: 100%;">
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
+                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
             </div>
 
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
