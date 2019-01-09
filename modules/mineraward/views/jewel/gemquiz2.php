@@ -27,7 +27,6 @@ if (YII_DEBUG) {
 
     $bundler->js[] = 'js/kcv3/gemquizslv2.min.js';
 }
-$bundler->js[] = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -45,13 +44,6 @@ $bundler->js[] = 'js/common/bdhm.js';
             <?php
             echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
             ?>
-            var _hmt = _hmt || [];
-            (function() {
-              var hm = document.createElement("script");
-              hm.src = "https://hm.baidu.com/hm.js?1cac2cff48dd07b16481b5cd12e24c63";
-              var s = document.getElementsByTagName("script")[0]; 
-              s.parentNode.insertBefore(hm, s);
-            })();
         </script>
         <?php $this->head() ?>
     </head>
