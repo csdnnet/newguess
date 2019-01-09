@@ -141,6 +141,26 @@ class JewelController extends \app\components\CMyController {
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
+    //代金券展示页
+    public function actionCoupon() {
+        $this->layout = false;
+        $agent        = $this->getRequestParam('get', 'agent', null);
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403) {
+            return $this->redirect(GXCApi::getAuthUrl());
+        }
+
+        $user_id   = $this->get_user_id();
+        $server    = new \app\components\CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
+        return $this->render('coupon', ['agent' => $agent]);
+    }
+
     private $devtype = 0;
 
     private function getDevType() {
