@@ -47,13 +47,13 @@ if (YII_DEBUG) {
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
             .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
-            .cou-li{ margin: 26px 0 30px 32px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }  
+            .cou-li{ margin: 26px 0 30px 40px; width: 670px; height: 224px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }  
             .cou-li-box{ float: left; }
             .cou-li-l{ width: 275px; height:100%;}
             .cou-li-r{ width: 365px; height: 166px; border: 2px solid #6166f6; margin-top: 28px; }
             .cou-name{ margin-top: 37px; font-size: 30px; }
             .cou-time{ margin-top: 24px; font-size: 24px; }
-            .cou-rule-box{ position: absolute; bottom: 0; padding-left: 32px; width: calc(100% - 32px); height: 266px; }
+            .cou-rule-box{ position: absolute; bottom: 0; padding-left: 44px; width: calc(100% - 44px); height: 266px; }
             .cou-rule-box p{ font-size: 24px; color: #777; text-align: left; line-height: 37px; }
             .cou-rule-box p:nth-child(1){ margin-top: 20px; color: #5f5f5f; }
         </style>
