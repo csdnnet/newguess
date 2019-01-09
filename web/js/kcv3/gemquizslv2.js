@@ -94,6 +94,11 @@
                     return this.round.split('').reverse().join('');
                 },
             },
+            watch: {
+                sta: function(){
+                    this.changeStatus();
+                }
+            },
             filters: {
             },
             methods: {
@@ -236,7 +241,6 @@
                                         self.isRe = true;
                                     }
                                     self.thisround = data.thisround;
-                                    self.changeStatus(self.sta);
                                     switch (self.sta) {
                                         case 0:
                                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -328,8 +332,8 @@
                     oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
                 },
                 /*改变状态*/
-                changeStatus: function (sta) {
-                    switch (sta) {
+                changeStatus: function () {
+                    switch (this.sta) {
                         case 0:
                             this.getPep();
                             this.isShowGetGemPop = false;
@@ -351,7 +355,7 @@
                 /*矿石飞入动画效果*/
                 gem: function () {
                     if (this.my === 0) {
-                        if (self.myturn[1] !== 0 || self.myturn[2] !== 0 || self.myturn[3] !== 0 || self.myturn[4] !== 0) {
+                        if (this.myturn[1] !== 0 || this.myturn[2] !== 0 || this.myturn[3] !== 0 || this.myturn[4] !== 0) {
                             this.textTipResult = '很遗憾，您没有获得收益';
                         } else {
                             this.textTipResult = '真可惜，您没有参与本局游戏';
