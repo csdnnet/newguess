@@ -43,14 +43,20 @@ if (YII_DEBUG) {
         <script type="text/javascript">
             <?php
             echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
+            echo "var isDev=" . (YII_DEBUG ? "true" : "false";
             ?>
         </script>
         <?php $this->head() ?>
     </head>
     <body >
         <div id="guess" style="height: 100%;">
+            <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
+                <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
+                <div style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
+            </div>
+
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-            <div class="quiz" style="display: ;" >
+            <div class="quiz" style="display: none;" v-show="isShowMain" >
                 <!-- 滚动消息 -->
                 <header class="header-msg">
                     <img src="/img/kcv3/gemquiz/icon_notice.png" />
@@ -318,11 +324,6 @@ if (YII_DEBUG) {
                         <i class="g-loading"></i>
                     </div>
                 </div>
-            </div>
-
-            <div style="display: none; " class="quiz-pop g-popwp" v-show="isShowLoadingDiv">
-                <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%;width: 20%; height: 20%;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
             </div>
 
             <!-- 本场结果 -->

@@ -4,15 +4,15 @@
         /*配置信息*/
         var ua = navigator.userAgent.toLowerCase(),
             gamename = 'mineraward';
-
+        var interfaceDebug = (isDev?'?debug=1':'');
         var oInterface = {
-            reset: "/" + gamename + "/jewel/reset?debug=1", //重置下注接口
-            gemTap: "/" + gamename + "/jewel/click?debug=1", //下注接口
-            getData: "/" + gamename + "/jewel/info?debug=1", //获得各种信息接口
-            getPep: "/" + gamename + "/jewel/crypto?debug=1", //单独获取用户资产
-            getPay: "/" + gamename + "/jewel/pay?debug=1", //充值
-            getWithdraw: "/" + gamename + "/jewel/withdraw?debug=1", //提现
-            getUserinfo: "/" + gamename + "/jewel/get-userinfo?debug=1", //获取用户信息
+            reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
+            gemTap: "/" + gamename + "/jewel/click" + interfaceDebug, //下注接口
+            getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
+            getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
+            getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
+            getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
+            getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
         };
 
         var oTimeout = {
@@ -53,6 +53,7 @@
                 ischarging: false,
 
                 /** [pop isvisible] */
+                isShowMain: false,
                 isShowLoading: false,
                 isShowHelpHint: false,
                 isShowGetGemPop: false,
@@ -65,7 +66,7 @@
                 isShowMaxGemPop: false,
                 isShowRechargePop: false,
                 isShowSharePop: false,
-                isShowLoadingDiv: false,
+                isShowLoadingDiv: true56,
 
                 /** [game text] */
                 textPoptip: '',
@@ -83,6 +84,8 @@
                 },
             },
             created: function () {
+                this.isShowMain = true;
+                this.isShowLoadingDiv = false;
                 this.initAnimate();
                 this.getPep();
                 this.initClipboard();
