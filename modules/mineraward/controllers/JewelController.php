@@ -72,7 +72,12 @@ class JewelController extends \app\components\CMyController {
         if ($shared)
             $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
-        return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+
+        if (YII_DEBUG) {
+            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        } else {
+            return $this->render('gemquiz2.min', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        }
     }
 
     public function actionGemquiz2() {
