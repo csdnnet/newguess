@@ -462,6 +462,9 @@
                 hideSharePop: function () {
                     this.isShowSharePop = false;
                 },
+                hideCouponPop: function(){
+                    this.isShowCouponPop = false;
+                },
             }
         });
 

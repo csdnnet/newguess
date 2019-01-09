@@ -387,7 +387,7 @@ if (YII_DEBUG) {
 
             <div class="g-popwp quiz-pop coupon-pop" style="display: none;" v-show="isShowCouponPop">
                 <div class="cun-pop-box">
-                    <a class="cun-pop-close"></a>
+                    <a class="cun-pop-close" @click="hideCouponPop"></a>
                     <div class="cun-pop-intro">
                         <p>代金券限量抢</p>
                         <p class="cou-pop-num">2<span>&nbsp;&nbsp;GXC</span></p>
