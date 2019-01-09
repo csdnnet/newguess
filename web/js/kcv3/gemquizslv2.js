@@ -67,6 +67,7 @@
                 isShowRechargePop: false,
                 isShowSharePop: false,
                 isShowLoadingDiv: true,
+                isShowCouponPop: false,
 
                 /** [game text] */
                 textPoptip: '',
