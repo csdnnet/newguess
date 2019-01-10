@@ -103,7 +103,6 @@
             getUserHistory: function () {
                 var self = this;
                 self.$http.post(config.getUserHistory, {
-                    crypto: value
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
