@@ -93,7 +93,7 @@ if (YII_DEBUG) {
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
                               <p class="cou-time">有效期：2019-2019</p>
-                          </div> 
+                          </div>
                         </li>                    <li class="cou-li">
                           <div class="cou-li-l cou-li-box">
                               <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>

@@ -50,7 +50,7 @@ class VoucherController extends CMyController {
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
-    public function actionVoucherList() {
+    public function actionList() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
