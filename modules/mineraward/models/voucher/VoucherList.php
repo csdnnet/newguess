@@ -54,6 +54,10 @@ class VoucherList extends \yii\db\ActiveRecord {
         return self::$tablename = $tableName;
     }
 
+    public static function getDb() {
+        return Yii::$app->db_game;
+    }
+
     private static $instance = null;
 
     /**
