@@ -64,10 +64,10 @@ if (YII_DEBUG) {
                 </header>
                 <div class="header-per">
                     <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
+                        <img class="header-center" src="/img/kcv3/gemquiz/own.png?v=1" />
                     </a>
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                    <img class="header-share" src="/img/kcv3/gemquiz/share.png" v-on:click="showSharePop">
+                    <img class="header-share" src="/img/kcv3/gemquiz/share.png?v=1" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
