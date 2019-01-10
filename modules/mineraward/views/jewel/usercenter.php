@@ -130,6 +130,11 @@ if (YII_DEBUG) {
             .text-ind-2em {text-indent: 2em;}
             .text-ind-4em {text-indent: 4em;}
         </style>
+        <script type="text/javascript">
+            <?php
+            echo "var isDev=" . (YII_DEBUG ? "true;" : "false;");
+            ?>
+        </script>
     </head>
     <body>
         <div id="usercenter" style="height: 100%;">
