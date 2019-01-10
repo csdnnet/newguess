@@ -32,7 +32,7 @@ var config = {
                 case 0:
                     var nickname = data.nickname, avator = data.headimg;
                     $('#nickname').text(nickname);
-                    avator && $('#avator').attr("src", avator);
+                    if (avator) $('#avator').attr("src", avator);
                     break;
                 default:
                     break;
@@ -68,7 +68,7 @@ function formatDateTime(inputTime) {
 
 var iswithdrawing = false;
 function withdraw() {
-    var value = $('#input_withdrawnumber').val()
+    var value = $('#input_withdrawnumber').val();
     if (value > 0 && !iswithdrawing && (iswithdrawing = true)) {
         //提现
         $.ajax({
@@ -86,7 +86,7 @@ function withdraw() {
                         $('#pop_withdraw').hide();
                         break;
                     default:
-                        popTip(ret.rd)
+                        popTip(ret.rd);
                 }
                 iswithdrawing = false;
             },
@@ -138,7 +138,7 @@ var userHistory = {
         }
         $('#table_userHistory').html(_html);
     },
-}
+};
 
 
 //投注历史
@@ -167,25 +167,26 @@ var gameHistory = {
         for (var i = 0, len = data.length, locked_bock, settlement_block, reid; i < len; i++) {
             reid = parseInt(data[i].resultboxid);
             if (parseInt(data[i].roundid) * parseInt(data[i].turnid) > 1) {
-                locked_bock = $.parseJSON(data[i].locked_block), settlement_block = $.parseJSON(data[i].settlement_block);
-                _html += `<tr>
-                    <td class="row-cell-x">` + data[i].roundid + `</td>
-                    <td class="row-cell-x">` + data[i].turnid + `</td>
-                    <td class="row-cell-x">` + (data[i].status === -1 ? "未开始" : (data[i].status === 0 ? "进行中" : (data[i].status === 1 ? "结算中" : "已结束"))) + `</td>
-                    <td class="row-cell-x">` + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + `</td>
-                    <td class="row-cell-x">` + formatDateTime(parseInt(data[i].start) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + locked_bock.blockId + "</a>   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_bock.blockTime) * 1000) + `</td>
-                    <td class="row-cell-x">` + formatDateTime(parseInt(data[i].settletime) * 1000) + `</td>
-                    <td class="row-cell-x">` + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + settlement_block.blockId + "</a>   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime) * 1000) + `</td>
-                    <td class="row-cell-x">` + data[i].resultmul + `</td>
-                    <td class="row-cell-x">` + formatDateTime(parseInt(data[i].overtime) * 1000) + `</td>
-                </tr>`
+                locked_bock = $.parseJSON(data[i].locked_block);
+                settlement_block = $.parseJSON(data[i].settlement_block);
+                _html += '<tr>' + 
+                    '<td class="row-cell-x">' + data[i].roundid + '</td>' + 
+                    '<td class="row-cell-x">' + data[i].turnid + '</td>' + 
+                    '<td class="row-cell-x">' + (data[i].status === -1 ? "未开始" : (data[i].status === 0 ? "进行中" : (data[i].status === 1 ? "结算中" : "已结束"))) + '</td>' + 
+                    '<td class="row-cell-x">' + (reid === 1 ? "铁矿" : (reid === 2 ? "银矿" : (reid === 3 ? "金矿" : (reid === 4 ? "钻石" : "")))) + '</td>' + 
+                    '<td class="row-cell-x">' + formatDateTime(parseInt(data[i].start) * 1000) + '</td>' + 
+                    '<td class="row-cell-x">' + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + locked_bock.blockId + "</a>   Block Hash:" + locked_bock.blockHash + "    Block Time:" + formatDateTime(parseInt(locked_bock.blockTime) * 1000) + '</td>' + 
+                    '<td class="row-cell-x">' + formatDateTime(parseInt(data[i].settletime) * 1000) + '</td>' + 
+                    '<td class="row-cell-x">' + "Block Id:<a href='https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/" + locked_bock.blockId + "'>" + settlement_block.blockId + "</a>   Block Hash:" + settlement_block.blockHash + "    Block Time:" + formatDateTime(parseInt(settlement_block.blockTime) * 1000) + '</td>' + 
+                    '<td class="row-cell-x">' + data[i].resultmul + '</td>' + 
+                    '<td class="row-cell-x">' + formatDateTime(parseInt(data[i].overtime) * 1000) + '</td>' + 
+                '</tr>';
             }
 
         }
         $('#table_history').html(_html);
     },
-}
+};
 
 var userShared = {
     getUserShared: function () {
@@ -218,7 +219,7 @@ var userShared = {
         }
         $('#table_shared').html(_html);
     },
-}
+};
 
 
 var userDetailShared = {
@@ -255,7 +256,7 @@ var userDetailShared = {
         }
         $('#table_shared').html(_html);
     },
-}
+};
 
 var Crc16 = {
     verify: function () {
@@ -275,17 +276,17 @@ var Crc16 = {
                             default:
                         }
                     },
-                    error: function (err) {}
+                    error: function (err) { }
                 });
             } else {
                 alert('您输入的hash值过长');
             }
         }
     }
-}
+};
 
 $('#btn_openwithdrawpop').on('click', function () {
-     $('#pop_withdraw').show();
+    $('#pop_withdraw').show();
 });
 
 $('#btn_openver').on('click', function () {
@@ -304,7 +305,7 @@ $('#btn_openmy').on('click', function () {
 
 $('#btn_openshare').on('click', function () {
     $('#pop_shared').show();
-    userShared.getUserShared()
+    userShared.getUserShared();
 });
 
 $('#btn_withdraw').on('click', function () {
@@ -329,7 +330,7 @@ $('#btn_closeverpop').on('click', function () {
 
 $('#btn_closesharedpop').on('click', function () {
     $('#pop_shared').hide();
-})
+});
 
 $('#btn_closeverpop').on('click', function () {
     $('#pop_ver').hide();
