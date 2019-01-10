@@ -52,6 +52,7 @@
         },
         methods: {
             getUserInfo: function () {
+                var self = this;
                 self.$http.post(config.getUserInfo, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -59,8 +60,8 @@
                         switch (ret.body.r) {
                             case 0:
                                 var nickname = data.nickname, avator = data.headimg;
-                                this.nickname = nickname;
-                                if (avator) this.avator = avator;;
+                                self.nickname = nickname;
+                                if (avator) self.avator = avator;;
                                 break;
                             default:
                                 break;
