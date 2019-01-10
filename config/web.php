@@ -56,6 +56,7 @@ $config = [
                 [
                     'class'      => 'app\components\CMyDbTarget',
                     'levels'     => ['error', 'warning'],
+                    'logVars'    => ['_COOKIE', '_GET', '_POST'],
                     'db'         => 'db_logcenter',
                     'logTable'   => 'userlogs',
                     'categories' => ["app\*"],

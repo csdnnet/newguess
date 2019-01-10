@@ -59,6 +59,7 @@ $config = [
                     'db'         => 'db_logcenter',
                     'logTable'   => 'userlogs',
                     'categories' => ["app\*"],
+                    'logVars'    => ['_COOKIE','_GET','_POST'],
                 ],
             ],
         ],
