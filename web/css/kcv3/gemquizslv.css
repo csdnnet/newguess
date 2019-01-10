@@ -146,6 +146,7 @@ html,body{ height:100%;}
 .account-pay{ float: left; width: 24%; height: 70px; outline: none; border: none; background-color: #3c4243; border-radius: 10px; font-size: 30px; color: #fff;}
 .account-rule-box{ position: absolute; top: 170px; right: 50px; width: 50px; height: 50px; font-size: 30px; text-align: right; color: #fff;}
 .rule-icon{ position: absolute; left: 0; width: 50px; height: 50px; background: url(/img/kcv3/gemquiz/rule.png?v=1) no-repeat; background-size: 100%;}
+.ticket-icon{ position: absolute; left: 0; top: 60px; width: 50px; height: 40px; background: url(/img/kcv3/gemquiz/ticket.png?v=1) no-repeat; background-size: 100%;}
 
 .addnumbox{ position:absolute; left:0; right:0; top:0; font-size:24px; color:#4fe5f7; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000; -webkit-animation:fadeOut .6s linear both;}
 .addnumbox .i-jewel{ margin-top:-4px; width:35px; height:35px;}

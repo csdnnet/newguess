@@ -81,6 +81,7 @@ if (YII_DEBUG) {
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
+                    <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                     <!--                <ul class="gamelist"></ul>-->
                     <div class="jewelsum">
                         <ul class="wbox" >
