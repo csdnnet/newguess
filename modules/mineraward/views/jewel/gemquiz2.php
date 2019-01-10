@@ -11,8 +11,8 @@ if (YII_DEBUG) {
     $bundler->css[] = 'css/kcv3/gemquizslv.css';
 
     $bundler->js[] = 'js/lib/vconsole.min.js';
-    // $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-    $bundler->js[] = 'js/lib/vue.min.js';
+    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+    // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
 
 
@@ -64,10 +64,10 @@ if (YII_DEBUG) {
                 </header>
                 <div class="header-per">
                     <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <img class="header-center" src="/img/kcv3/gemquiz/own.png" />
+                        <img class="header-center" src="/img/kcv3/gemquiz/own.png?v=1" />
                     </a>
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="(pool < 1000000 ? parseFloat(pool).toFixed(2) : (parseFloat(pool).toFixed(2) / 10000).toFixed(4) + '万 ')">0</span> GXC</p>
-                    <img class="header-share" src="/img/kcv3/gemquiz/share.png" v-on:click="showSharePop">
+                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                    <img class="header-share" src="/img/kcv3/gemquiz/share.png?v=1" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -81,6 +81,7 @@ if (YII_DEBUG) {
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
+                    <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                     <!--                <ul class="gamelist"></ul>-->
                     <div class="jewelsum">
                         <ul class="wbox" >
@@ -334,7 +335,7 @@ if (YII_DEBUG) {
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'}"></i></div>
-                            <h2>我的收益：<em v-text="parseFloat(my)"></em>GXC</h2>
+                            <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
 

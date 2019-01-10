@@ -139,7 +139,11 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        return $this->render('usercenter', ['agent' => $agent]);
+        if (YII_DEBUG) {
+            return $this->render('usercenter', ['agent' => $agent]);
+        } else {
+            return $this->render('usercentermin', ['agent' => $agent]);
+        }
     }
 
     //代金券展示页
@@ -159,7 +163,12 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        return $this->render('coupon', ['agent' => $agent]);
+        if (YII_DEBUG) {
+            return $this->render('coupon', ['agent' => $agent]);
+        } else {
+            return $this->render('couponmin', ['agent' => $agent]);
+        }
+        
     }
 
     private $devtype = 0;
