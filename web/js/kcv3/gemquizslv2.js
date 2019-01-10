@@ -100,7 +100,7 @@
                 floatMy: function(){
                     return genFloat(my);
                 },
-                getPoll: function(){
+                getPool: function(){
                     return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
                 },
             },
