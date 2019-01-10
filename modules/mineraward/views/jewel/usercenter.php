@@ -291,7 +291,7 @@ if (YII_DEBUG) {
                                 <td class="row-cell-x" v-html="value.roundid"> </td>
                                 <td class="row-cell-x" v-html="value.turnid"> </td>
                                 <td class="row-cell-x" v-html="(value.status === -1 ? '未开始' : (value.status === 0 ? '进行中' : (value.status === 1 ? '结算中' : '已结束')))"> </td>
-                                <td class="row-cell-x" v-html="resultConfig[resultboxid]"></td>
+                                <td class="row-cell-x" v-html="resultConfig[vaule.resultboxid]"></td>
                                 <td class="row-cell-x" v-html="formatDateTime(parseInt(value.start) * 1000)"> </td>
                                 <td class="row-cell-x" v-html="'Block Id:<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + JSON.parse(value.locked_block).blockId + '>' +
                                  JSON.parse(value.locked_block).blockId + '</a>   Block Hash:' + JSON.parse(value.locked_block).blockHash + '    Block Time:' + formatDateTime(parseInt(JSON.parse(value.locked_block).blockTime) * 1000)"></td>
