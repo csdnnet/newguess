@@ -4,14 +4,27 @@ use app\assets\AppAssetN;
 use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
-$bundler->css[] = 'css/kcv3/public.css';
-$bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
+$bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 if (YII_DEBUG) {
+
+    $bundler->css[] = 'css/kcv3/public.css';
+
+
+    $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
     $bundler->js[] = 'js/lib/vconsole.min.js';
+
+
+    $bundler->js[] = 'js/kcv3/usercenter.js';
+} else {
+
+    $bundler->css[] = 'css/kcv3/public.min.css';
+
+
+    $bundler->js[]  = 'js/lib/zepto1.2.0.min.js';
+
+
+    $bundler->js[] = 'js/kcv3/usercenter.min.js';
 }
-$bundler->js[] = "//unpkg.com/blockcity-js-sdk/dist/blockcity-js-sdk.min.js";
-$bundler->js[] = 'js/kcv3/usercenter.js';
-// $bundler->js[]  = 'js/common/bdhm.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
