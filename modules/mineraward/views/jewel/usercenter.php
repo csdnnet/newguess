@@ -336,8 +336,8 @@ if (YII_DEBUG) {
                     <p class="text-ind-4em">0xef1f, 0xff3e, 0xcf5d, 0xdf7c, 0xaf9b, 0xbfba, 0x8fd9, 0x9ff8,</p>
                     <p class="text-ind-4em">0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93, 0x3eb2, 0xed1, 0x1ef0);</p>
                     <p class="text-ind-2em">$crc = 0x0000;</p>
-                    <p class="text-ind-2em">for ($i = 0; $i < strlen($input); $i++) {</p>
-                    <p class="text-ind-4em">$crc = $crc_table[(($crc >> 8) ^ ord($input[$i]))] ^ (($crc << 8) & 0x00FFFF);</p>
+                    <p class="text-ind-2em">for ($i = 0; $i &lt; strlen($input); $i++) {</p>
+                    <p class="text-ind-4em">$crc = $crc_table[(($crc &gt;&gt; 8) ^ ord($input[$i]))] ^ (($crc &lt;&lt; 8) &amp; 0x00FFFF);</p>
                     <p class="text-ind-2em">}</p>
                     <p class="text-ind-2em">return $crc;</p>
                     <p>}</p>
