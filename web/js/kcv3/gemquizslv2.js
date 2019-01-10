@@ -97,6 +97,12 @@
                     if (!this.round) return '';
                     return this.round.split('').reverse().join('');
                 },
+                floatMy: function(){
+                    return genFloat(my);
+                },
+                getPoll: function(){
+                    return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
+                },
             },
             watch: {
                 sta: function () {
@@ -281,8 +287,8 @@
                                                 self.isShowWaitCut = false;
                                                 /*根据开奖结果添加水晶样式*/
                                                 self.gem();
-                                                if (parseFloat(_godNum) > 0.01) {
-                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC';
+                                                if (genFloat(_godNum) > 0.01) {
+                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
                                                 } else {
                                                     self.textNotice = '上局无人猜中';
                                                 }
@@ -388,30 +394,30 @@
                 setTurnDouble: function () {
                     this.turncost = this.turncost * 2;
                     if (this.turncost > this.turnMax) this.turncost = this.turnMax;
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 setTurnAdd: function () {
-                    this.turncost = parseFloat(this.turncost) + 1;
+                    this.turncost = genFloat(this.turncost) + 1;
                     if (this.turncost > this.turnMax) this.turncost = this.turnMax;
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 setTurnReduce: function () {
                     this.turncost = this.turncost - 1;
                     if (this.turncost < this.turnMin) this.turncost = this.turnMin;
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 setTurnMax: function () {
-                    this.turncost = parseFloat(this.turnMax);
+                    this.turncost = genFloat(this.turnMax);
                     if (this.turncost > this.crypto) this.turncost = this.crypto;
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 setTurnHalve: function () {
                     this.turncost /= 2;
                     if (this.turncost < this.turnMin) this.turncost = this.turnMin;
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 setTurnReset: function () {
-                    this.turncost = parseFloat(this.turncost).toFixed(2);
+                    this.turncost = genFloat(this.turncost).toFixed(2);
                 },
                 //充值
                 showPaypop: function () {
@@ -506,6 +512,10 @@
             });
         })();
     };
+
+    function genFloat(number) {
+        return Math.floor(parseFloat(number) * 100) / 100;
+    }
 
     function animation(ele, imgArr) {
         var index = 0;
