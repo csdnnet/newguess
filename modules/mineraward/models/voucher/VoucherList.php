@@ -1,0 +1,90 @@
+<?php
+
+namespace app\modules\mineraward\models\voucher;
+
+use Yii;
+use app\modules\mineraward\components\CGameActiveRecord;
+use yii\base\Exception;
+
+/**
+ * This is the model class for table "t_game_guess_jewel".
+ *
+ * The followings are the available columns in table 't_game_guess_jewel':
+ * @property integer $roundid
+ * @property integer $turnid
+ * @property integer $userid
+ * @property string $box1
+ * @property integer $box2
+ * @property integer $box3
+ * @property integer $box4
+ * @property integer $status
+ * @property integer $ctime
+ * @property integer $expire
+ */
+class VoucherList extends \yii\db\ActiveRecord {
+
+    public static function tableName() {
+        return self::getTableName();
+    }
+
+    private static $tablename = '';
+
+    public static function getTableName() {
+        $tableName = 't_voucher_list';
+        if (self::$tablename != $tableName) {
+            $db = self::getDb();
+            try {
+                $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
+            } catch (Exception $e) {
+                $command = $db->createCommand();
+                $command->createTable($tableName, array(
+                    'date'   => "int(11) DEFAULT '0' COMMENT 'create date'",
+                    'code'   => "varchar(16) NOT NULL",
+                    'userid' => "int(11) default 0",
+                    'amount' => "float(5,2) DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
+                    'status' => "int(3) DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
+                    'ctime'  => "int(11) DEFAULT '0' COMMENT 'create time'",
+                    'expire' => "int(11) DEFAULT '0' COMMENT 'Expire time'",
+                ))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
+                $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+            }
+        }
+
+        return self::$tablename = $tableName;
+    }
+
+    private static $instance = null;
+
+    /**
+     * Returns the static model of the specified AR class.
+     * Please note that you should have this exact method in all your \yii\db\ActiveRecord descendants!
+     * @param string $className active record class name.
+     * @return TGuessJewelRound the static model class
+     */
+    public static function model() {
+        if (!self::$instance) {
+            self::$instance = new TGuessJewel();
+        }
+        return self::$instance;
+    }
+
+    /**
+     * 获取代金券列表
+     * @param type $userid
+     * @param string $begin_date like "20190101"
+     * @return type
+     */
+    public static function getListByUserId($userid, $begin_date = false) {
+        $time   = time();
+        $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
+
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date>:date and userid=:userid order by date desc";
+        $cmd = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":date", $bgdate);
+        $cmd->bindParam(":userid", $userid);
+        $all = $cmd->queryAll();
+        return $all;
+    }
+
+}

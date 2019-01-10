@@ -118,7 +118,7 @@ document.addEventListener('visibilitychange', function () { //浏览器切换事
 /*页面渲染*/
 var render = {
     poolAmount: function (obj) {
-        var balance = parseFloat(obj.pool).toFixed(2);
+        var balance = genFloat(obj.pool).toFixed(2);
         balance < 1000000 ? poolamount.text(balance) : poolamount.text((balance / 10000).toFixed(4) + '万 ');
     },
     /*上一轮统计矿石数量*/
@@ -442,7 +442,7 @@ var Ani = {
             $('#ngetImg').css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
             ngetGem.show();
         } else {
-            getGem.show().find('em').text(parseFloat(gemNum));
+            getGem.show().find('em').text(genFloat(gemNum));
             awardPic.css({'background-image': 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'});
         }
     }
@@ -577,8 +577,8 @@ var dataRender = function (callback) {
                                 /*根据开奖结果添加水晶样式*/
                                 setTimeout(function () {
                                     Ani.gem(turnId, data.my, _myturn, _result);
-                                    if (parseFloat(_godNum) > 0.01) {
-                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + parseFloat(_godNum) + '' + '</em>GXC');
+                                    if (genFloat(_godNum) > 0.01) {
+                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC');
                                     } else {
                                         textNotice.html('上局无人猜中');
                                     }
@@ -683,7 +683,7 @@ function getURLP(name) {
 }
 
 function updateGemNum(num) {
-    var balance = parseFloat(num);
+    var balance = genFloat(num);
     var gemtext = balance < 1000000 ? (balance) : ((balance / 10000).toFixed(4).toString() + '万 ');
     gemRem.text(gemtext);
 }
@@ -711,16 +711,20 @@ function setTurnDouble() {
     if (turncost > turnMax) {
         turncost = turnMax;
     }
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turncost).toFixed(2)
     renderTurnCost();
 }
 
+function genFloat(number) {
+    return Math.floor(parseFloat(number) * 100) / 100;
+}
+
 function setTurnAdd() {
-    turncost = parseFloat(turncost) + 1;
+    turncost = genFloat(turncost) + 1;
     if (turncost > turnMax) {
         turncost = turnMax;
     }
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turncost).toFixed(2)
     renderTurnCost();
 }
 
@@ -729,16 +733,16 @@ function setTurnReduce() {
     if (turncost < turnMin) {
         turncost = turnMin;
     }
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turncost).toFixed(2)
     renderTurnCost();
 }
 
 function setTurnMax() {
-    turncost = parseFloat(turnMax);
+    turncost = genFloat(turnMax);
     if (turncost > mycrypto) {
         turncost = mycrypto;
     }
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turncost).toFixed(2)
     renderTurnCost();
 }
 
@@ -747,12 +751,12 @@ function setTurnHalve() {
     if (turncost < turnMin) {
         turncost = turnMin;
     }
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turncost).toFixed(2)
     renderTurnCost();
 }
 
 function setTurnReset() {
-    turncost = parseFloat(turncost).toFixed(2)
+    turncost = genFloat(turnDefault).toFixed(2)
     renderTurnCost();
 }
 
@@ -792,7 +796,7 @@ function initAnimate() {
 
 function recharge() {
     var value = $('#input_paynumber').val()
-    value = parseFloat(value).toFixed(2);
+    value = genFloat(value).toFixed(2);
     if (value > 0) {
         //支付
         if (!ischarging && (ischarging = true)) {
