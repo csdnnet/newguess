@@ -37,6 +37,7 @@ class JewelController extends \app\components\CMyController {
         } else {
             $r = $result;
         }
+
         return parent::afterAction($action, $r);
     }
 
