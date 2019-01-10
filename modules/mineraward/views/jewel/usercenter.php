@@ -31,7 +31,7 @@ if (YII_DEBUG) {
     $bundler->js[] = 'js/kcv3/usercenter.min.js';
 }
 
-<script src="https://unpkg.com/cube-ui/lib/cube.min.js"></script>
+// <script src="https://unpkg.com/cube-ui/lib/cube.min.js"></script>
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
