@@ -38,13 +38,13 @@ class VoucherList extends \yii\db\ActiveRecord {
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
-                    'date'   => "int(11) DEFAULT '0' COMMENT 'create date'",
+                    'date'   => "int(11)  NOT NULL DEFAULT '0' COMMENT 'create date'",
                     'code'   => "varchar(16) NOT NULL",
-                    'userid' => "int(11) default 0",
-                    'amount' => "float(5,2) DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
-                    'status' => "int(3) DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
-                    'ctime'  => "int(11) DEFAULT '0' COMMENT 'create time'",
-                    'expire' => "int(11) DEFAULT '0' COMMENT 'Expire time'",
+                    'userid' => "int(11) NOT NULL default 0",
+                    'amount' => "float(5,2)  NOT NULL DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
+                    'status' => "int(3) NOT NULL DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
+                    'ctime'  => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
+                    'expire' => "int(11)  NOT NULL DEFAULT '0' COMMENT 'Expire time'",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
