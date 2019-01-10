@@ -56,7 +56,7 @@ class ActivityController extends Controller {
                 $cmd->bindParam(":date", $date);
                 $cmd->bindParam(":code", $code);
                 $cmd->bindParam(":amount", $amount);
-                $cmd->bindParam(":status", $statuse);
+                $cmd->bindParam(":status", $status);
                 $cmd->bindParam(":ctime", $ctime);
                 $cmd->bindParam(":expire", $expire);
                 $cmd->execute();
@@ -69,7 +69,7 @@ class ActivityController extends Controller {
                 $cmd->bindParam(":date", $date);
                 $cmd->bindParam(":code", $code);
                 $cmd->bindParam(":amount", $amount);
-                $cmd->bindParam(":status", $statuse);
+                $cmd->bindParam(":status", $status);
                 $cmd->bindParam(":ctime", $ctime);
                 $cmd->bindParam(":expire", $expire);
                 $cmd->execute();
