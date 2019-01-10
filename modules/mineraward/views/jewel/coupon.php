@@ -9,8 +9,8 @@ if (YII_DEBUG) {
     $bundler->css[] = 'css/kcv3/public.css';
 
     $bundler->js[] = 'js/lib/vconsole.min.js';
-    // $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-    $bundler->js[] = 'js/lib/vue.min.js';
+    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+    // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
 
 
@@ -35,7 +35,7 @@ if (YII_DEBUG) {
         <meta name="format-detection" content="telephone=no, address=no, email=no"/>
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
-        <title>幸运矿工</title>
+        <title>代金券</title>
         <style>
             /* 代金券 */
             html,body{ height:100%;}

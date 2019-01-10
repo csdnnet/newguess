@@ -158,7 +158,12 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        return $this->render('coupon', ['agent' => $agent]);
+        if (YII_DEBUG) {
+            return $this->render('coupon', ['agent' => $agent]);
+        } else {
+            return $this->render('couponmin', ['agent' => $agent]);
+        }
+        
     }
 
     private $devtype = 0;
