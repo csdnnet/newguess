@@ -122,6 +122,17 @@ class CMyController extends Controller {
             TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
+        if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "userId",
+                'value'    => $user_id,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
+        }
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
