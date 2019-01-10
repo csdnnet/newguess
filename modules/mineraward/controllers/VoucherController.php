@@ -51,7 +51,7 @@ class VoucherController extends CMyController {
     }
 
     public function actionVoucherList() {
-        $ret          = $this->authCheck(self::GAME_NAME);
+        $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
             $server    = new \app\components\CFrequency();
@@ -76,8 +76,12 @@ class VoucherController extends CMyController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $list        = VoucherList::getListByUserId($user_id);
-            $ret['data'] = $list;
+            $result = VoucherList::getVoucher($user_id);
+            if ($result) {
+                return $ret;
+            } else {
+                $ret = ['r' => -1, 'rd' => '没有存货了'];
+            }
         }
         return $ret;
     }
