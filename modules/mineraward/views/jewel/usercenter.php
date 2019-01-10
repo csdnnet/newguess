@@ -254,7 +254,7 @@ if (YII_DEBUG) {
                                 <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
                                 <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                                 <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                                <td class="row-cell" v-text="(value.status >= 2 ? 已开奖 : (value.status == 1 ? 开奖中 : 待开奖))"> </td>
+                                <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
                                 <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                             </tr>
                         </tbody>
@@ -379,7 +379,6 @@ if (YII_DEBUG) {
                         <p class="text-ind-2em">}</p>
                         <p class="text-ind-2em">return $crc;</p>
                         <p>}</p>
-
                     </div>
                 </div>
             </div>
