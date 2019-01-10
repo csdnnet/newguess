@@ -37,7 +37,7 @@ class ActivityController extends Controller {
              */
             for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY / 20); $i++) {
                 $code   = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount = mt_rand(1.5, 2);
+                $amount = mt_rand(150, 200) / 100;
                 $sql    = "insert into " . VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                 $cmd    = VoucherList::getDb()->createCommand($sql);
                 $cmd->bindParam(":date", $date);
@@ -50,7 +50,7 @@ class ActivityController extends Controller {
             }
             for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY / 10); $i++) {
                 $code   = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount = mt_rand(1, 1.5);
+                $amount = mt_rand(100, 150) / 100;
                 $sql    = "insert into " . VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                 $cmd    = VoucherList::getDb()->createCommand($sql);
                 $cmd->bindParam(":date", $date);
@@ -63,7 +63,7 @@ class ActivityController extends Controller {
             }
             for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY * 17 / 20); $i++) {
                 $code   = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount = mt_rand(0.5, 1);
+                $amount = mt_rand(50, 100) / 100;
                 $sql    = "insert into " . VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                 $cmd    = VoucherList::getDb()->createCommand($sql);
                 $cmd->bindParam(":date", $date);
