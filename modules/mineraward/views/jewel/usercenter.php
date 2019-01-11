@@ -3,9 +3,10 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$bundler        = AppAssetN::register($this);
+$bundler       = AppAssetN::register($this);
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
-if (YII_DEBUG) {
+YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
+if (YII_ENV_DEV) {
 
     $bundler->css[] = 'css/kcv3/public.css';
     // $bundler->css[] = '//unpkg.com/cube-ui/lib/cube.min.css';
@@ -14,20 +15,12 @@ if (YII_DEBUG) {
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
 
-
-    $bundler->js[] = 'js/lib/vconsole.min.js';
-
-    
-
     $bundler->js[] = 'js/kcv3/usercenter.js';
 } else {
-
     $bundler->css[] = 'css/kcv3/public.min.css';
-
 
     $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
-
 
     $bundler->js[] = 'js/kcv3/usercenter.min.js';
 }
@@ -132,9 +125,9 @@ if (YII_DEBUG) {
             .text-ind-4em {text-indent: 4em;}
         </style>
         <script type="text/javascript">
-            <?php
-            echo "var isDev=" . (YII_DEBUG ? "true;" : "false;");
-            ?>
+<?php
+echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+?>
         </script>
     </head>
     <body>
@@ -294,7 +287,7 @@ if (YII_DEBUG) {
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
                                 <td class="row-cell-x" v-html="formatDateTime(parseInt(value.start) * 1000)"> </td>
                                 <td class="row-cell-x" v-html="'Block Id:<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + JSON.parse(value.locked_block).blockId + '>' +
-                                 JSON.parse(value.locked_block).blockId + '</a>   Block Hash:' + JSON.parse(value.locked_block).blockHash + '    Block Time:' + formatDateTime(parseInt(JSON.parse(value.locked_block).blockTime) * 1000)"></td>
+                                    JSON.parse(value.locked_block).blockId + '</a>   Block Hash:' + JSON.parse(value.locked_block).blockHash + '    Block Time:' + formatDateTime(parseInt(JSON.parse(value.locked_block).blockTime) * 1000)"></td>
                                 <td class="row-cell-x" v-html="formatDateTime(parseInt(value.settletime) * 1000)"> </td>
                                 <td class="row-cell-x" v-html="'Block Id:<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + JSON.parse(value.locked_block).blockId + '>' + JSON.parse(value.settlement_block).blockId + '</a>   Block Hash:' + JSON.parse(value.settlement_block).blockHash + '    Block Time:' + formatDateTime(parseInt(JSON.parse(value.settlement_block).blockTime) * 1000)"> </td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>

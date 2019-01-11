@@ -3,26 +3,21 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$bundler        = AppAssetN::register($this);
+$bundler       = AppAssetN::register($this);
 // $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
-if (YII_DEBUG) {
+YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
+
+if (YII_ENV_DEV) {
     $bundler->css[] = 'css/kcv3/public.css';
-
-    $bundler->js[] = 'js/lib/vconsole.min.js';
-    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+    $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
-    $bundler->js[] = 'js/lib/vue-resource.min.js';
-
-
-    $bundler->js[] = 'js/kcv3/coupon.js';
+    $bundler->js[]  = 'js/lib/vue-resource.min.js';
+    $bundler->js[]  = 'js/kcv3/coupon.js';
 } else {
     $bundler->css[] = 'css/kcv3/public.min.css';
-
-    $bundler->js[] = 'js/lib/vue.min.js';
-    $bundler->js[] = 'js/lib/vue-resource.min.js';
-
-
-    $bundler->js[] = 'js/kcv3/coupon.min.js';
+    $bundler->js[]  = 'js/lib/vue.min.js';
+    $bundler->js[]  = 'js/lib/vue-resource.min.js';
+    $bundler->js[]  = 'js/kcv3/coupon.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -43,7 +38,7 @@ if (YII_DEBUG) {
             .p-coupon p{ width: 100%; color: #fff; text-align: center; }
             .cou-num{ height: 100%; font-size: 26px; line-height: 240px; }
             .cou-num span{ font-size: 80px; }
-            
+
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
             .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
@@ -61,10 +56,10 @@ if (YII_DEBUG) {
             .cou-rule-box p:nth-child(1){ margin-top: 20px; color: #5f5f5f; }
         </style>
         <script type="text/javascript">
-            <?php
-            echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
-            echo "var isDev=" . (YII_DEBUG ? "true;" : "false;");
-            ?>
+<?php
+echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . ";";
+echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+?>
         </script>
         <?php $this->head() ?>
     </head>
@@ -82,16 +77,16 @@ if (YII_DEBUG) {
                         <!--    date : "20190111"
                                 expire : "1547446807"
                                 status : "0"        -->
-                                <!-- 0：可用，1：已使用，2：过期 -->
+                        <!-- 0：可用，1：已使用，2：过期 -->
                         <li class="cou-li" :class="value.status!= 0?'cou-li-disable':''" v-for="value,index in voucherList">
-                          <div class="cou-li-l cou-li-box">
-                              <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
-                          </div>
-                          <div class="cou-li-r cou-li-box">
-                              <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
-                              <a v-text="statusConfig[value.status]" @click="value.status == 0 && goGame()"></a>
-                          </div> 
+                            <div class="cou-li-l cou-li-box">
+                                <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
+                            </div>
+                            <div class="cou-li-r cou-li-box">
+                                <p class="cou-name">无门槛代金券</p>
+                                <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
+                                <a v-text="statusConfig[value.status]" @click="value.status == 0 && goGame()"></a>
+                            </div> 
                         </li>
                     </ul>
                 </div>
@@ -110,7 +105,7 @@ if (YII_DEBUG) {
                 var vConsole = new VConsole();
             </script>
         <?php } ?>
-    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+        <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>
 </html>
 <?php $this->endPage() ?> 

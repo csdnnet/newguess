@@ -139,7 +139,7 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        if (YII_DEBUG) {
+        if (YII_ENV_DEV) {
             return $this->render('usercenter', ['agent' => $agent]);
         } else {
             return $this->render('usercentermin', ['agent' => $agent]);
@@ -163,7 +163,7 @@ class JewelController extends \app\components\CMyController {
             return $ret;
         }
 
-        if (YII_DEBUG) {
+        if (YII_ENV_DEV) {
             return $this->render('coupon', ['agent' => $agent]);
         } else {
             return $this->render('couponmin', ['agent' => $agent]);

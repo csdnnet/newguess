@@ -3,14 +3,15 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$bundler        = AppAssetN::register($this);
+$bundler       = AppAssetN::register($this);
 $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
-if (YII_DEBUG) {
+YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
+if (YII_ENV_DEV) {
     $bundler->css[] = 'css/kcv3/public.css';
     $bundler->css[] = 'css/kcv3/gemquizslv.css';
 
-    $bundler->js[] = 'js/lib/vconsole.min.js';
+
     $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
@@ -41,12 +42,12 @@ if (YII_DEBUG) {
         <title>幸运矿工</title>
         <style></style>
         <script type="text/javascript">
-            <?php
-            echo "var auth_url=" . (YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) .";";
-            echo "var isDev=" . (YII_DEBUG ? "true;" : "false;");
-            ?>
+<?php
+echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . ";";
+echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+?>
         </script>
-        <?php $this->head() ?>
+<?php $this->head() ?>
     </head>
     <body >
         <div id="guess" style="height: 100%;">
@@ -99,8 +100,8 @@ if (YII_DEBUG) {
                         <li><i class='i-jewel i-jewel-question'></i></li>
                         <li v-for="value,index in reverseround">
                             <i class="i-jewel " 
-                            :class="jewelcnf[value]"
-                            ></i>
+                               :class="jewelcnf[value]"
+                               ></i>
                         </li>
                     </ul>
                 </div>
@@ -389,7 +390,7 @@ if (YII_DEBUG) {
                 </div>
             </div>
 
-            
+
             <!--文字-->
             <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
                 <div class="g-popwp">
@@ -421,13 +422,13 @@ if (YII_DEBUG) {
             </div>
         </div>
         <?php $this->endBody() ?>
-        <?php if (YII_DEBUG) { ?>
+<?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();
             </script>
-        <?php } ?>
-    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+<?php } ?>
+        <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>
 </html>
 <?php $this->endPage() ?> 
