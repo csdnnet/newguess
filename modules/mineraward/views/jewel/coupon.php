@@ -85,7 +85,7 @@ if (YII_DEBUG) {
                           </div>
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期至：<span v-text="formatDateTime(value.expire)"></span></p>
+                              <p class="cou-time">有效期至：<span v-html="formatDateTime(value.expire)"></span></p>
                           </div> 
                         </li>
                     </ul>
