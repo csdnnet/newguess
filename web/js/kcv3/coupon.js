@@ -4,9 +4,9 @@
         /*配置信息*/
         var ua = navigator.userAgent.toLowerCase(),
             gamename = 'mineraward';
-        var interfaceDebug = (isDev?'?debug=1':'');
+        var interfaceDebug = (isDev ? '?debug=1' : '');
         var oInterface = {
-            reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
+            getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
         };
 
         var mainCon = new Vue({
@@ -15,10 +15,13 @@
                 /** [pop isvisible] */
                 isShowMain: false,
                 isShowLoadingDiv: true,
+                
+                voucherList: [],
             },
             created: function () {
                 this.isShowMain = true;
                 this.isShowLoadingDiv = false;
+                this.getVoucherList();
             },
             computed: {
             },
@@ -27,6 +30,23 @@
             filters: {
             },
             methods: {
+                getVoucherList: function () {
+                    var self = this;
+                    this.$http.post(oInterface.getVoucherList, {
+                    }, { emulateJSON: true })
+                        .then(function (ret) {
+                            var data = ret.body.data;
+                            switch (ret.body.r) {
+                                case 0:
+                                    self.voucherList = data;
+                                    break;
+                                default:
+                                    console.log(ret.body.rd);
+                            }
+                        }, function (err) {
+                            console.log(err);
+                        });
+                },
             }
         });
 
