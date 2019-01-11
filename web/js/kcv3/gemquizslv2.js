@@ -129,7 +129,7 @@
                 self.isShowLoading = true;
 
                 //如果有可以使用的代金券
-                if (!code && canUseVoucherCode) {
+                if (!code && self.canUseVoucherCode) {
                     self.isUseVoucherPoptip = true;
                     return;
                 }
@@ -363,6 +363,7 @@
                             switch (ret.body.r) {
                                 case 0:
                                     self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                    self.getVoucherList();
                                     self.isShowCouponPop = false;
                                     break;
                                 default:
