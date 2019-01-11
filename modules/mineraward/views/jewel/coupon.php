@@ -90,7 +90,7 @@ if (YII_DEBUG) {
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
                               <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
-                              <a v-text="statusConfig[value.status]" @click="value.status == 0 && location.href = '/mineraward/jewel/gemquiz'<?php if (YII_DEBUG) echo "?debug=1" ?>"></a>
+                              <a v-text="statusConfig[value.status]" @click="value.status == 0 && location.href = '/mineraward/jewel/gemquiz<?php YII_DEBUG? echo "?debug=1'":"'" ?>"></a>
                           </div> 
                         </li>
                     </ul>
