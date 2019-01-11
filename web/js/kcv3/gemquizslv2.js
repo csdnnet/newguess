@@ -12,6 +12,8 @@
         getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
         getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
         getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
+        getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
+        getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
     };
 
     var oTimeout = {
@@ -90,6 +92,7 @@
             this.getPep();
             this.initClipboard();
             this.dataRender();
+            this.getVoucherInfo();
         },
         computed: {
             reverseround: function () {
@@ -326,6 +329,40 @@
                     }, function (err) {
                         self.popTip('支付失败：' + JSON.stringify(err));
                         self.ischarging = false;
+                    });
+            },
+            getVoucher: function () {
+                var self = this;
+                this.$http.post(oInterface.getVoucher, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.popTip('领取代金券成功！');
+                                break;
+                            default:
+                                self.popTip(ret.body.rd);
+                        }
+                    }, function (err) {
+                        self.popTip(err);
+                    });
+            },
+            getVoucherInfo: function () {
+                var self = this;
+                this.$http.post(oInterface.getVoucherInfo, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.popTip(ret.body.rd);
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
                     });
             },
             /*倒计时*/
