@@ -50,11 +50,11 @@ if (YII_DEBUG) {
             .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }
             .cou-li-disable { background: url(/img/kcv3/gemquiz/list_bg2.png) no-repeat; }
             .cou-li-box{ float: left; }
-            .cou-li-box a { margin-top: 10px; width: 140px; height: 40px; background-color: #fff; border-radius: 20px; }
+            .cou-li-box a { display: block; margin: 10px auto; width: 140px; height: 40px; background-color: #fff; color: #999; border-radius: 20px; text-align: center; font-size: 22px; line-height: 40px;}
             .cou-li-l{ width: 275px; height:100%;}
             .cou-li-r{ width: 365px; height: 166px; border: 2px solid #6166f6; margin-top: 28px; }
-            .cou-name{ margin-top: 37px; font-size: 30px; }
-            .cou-time{ margin-top: 24px; font-size: 24px; }
+            .cou-name{ margin-top: 15px; font-size: 30px; }
+            .cou-time{ margin-top: 15px; font-size: 24px; }
             .cou-rule-box{ position: absolute; bottom: 0; padding-left: 44px; width: calc(100% - 44px); height: 266px; }
             .cou-rule-box p{ font-size: 26px; color: #777; text-align: left; line-height: 37px; }
             .cou-rule-box p:nth-child(1){ margin-top: 20px; color: #5f5f5f; }
