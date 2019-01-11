@@ -136,7 +136,7 @@
                 }
 
                 /*投注请求*/
-                reqData = {
+                var reqData = {
                     clickid: _typeid,
                     roundid: self.roundId,
                     turnid: self.turnId,
