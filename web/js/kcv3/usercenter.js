@@ -91,7 +91,7 @@
                                     self.isShowWithdrawPop = false;
                                     break;
                                 default:
-                                    self.popTip(ret.rd);
+                                    self.popTip(ret.body.rd);
                             }
                             self.iswithdrawing = false;
                         }, function (err) {
