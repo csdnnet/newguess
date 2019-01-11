@@ -42,17 +42,20 @@ if (YII_DEBUG) {
             ul li{ list-style: none; }
             .p-coupon p{ width: 100%; color: #fff; text-align: center; }
             .cou-num{ height: 100%; font-size: 26px; line-height: 240px; }
-            .cou-num span{ font-size: 98px; }
+            .cou-num span{ font-size: 80px; }
             
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
             .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
-            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }  
+            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }
+            .cou-li-disable { background: url(/img/kcv3/gemquiz/list_bg2.png) no-repeat; }
             .cou-li-box{ float: left; }
+            .cou-li-box a { display: block; margin: 15px auto; width: 140px; height: 40px; background-color: #fff; color: #4E92F7; border-radius: 20px; text-align: center; font-size: 22px; line-height: 40px;}
+            .cou-li-disable a { color: #999; }
             .cou-li-l{ width: 275px; height:100%;}
-            .cou-li-r{ width: 365px; height: 166px; border: 2px solid #6166f6; margin-top: 28px; }
-            .cou-name{ margin-top: 37px; font-size: 30px; }
-            .cou-time{ margin-top: 24px; font-size: 24px; }
+            .cou-li-r{ width: 365px; height: 166px; border: 2px solid #FFF; margin-top: 28px; }
+            .cou-name{ margin-top: 15px; font-size: 30px; }
+            .cou-time{ margin-top: 15px; font-size: 24px; }
             .cou-rule-box{ position: absolute; bottom: 0; padding-left: 44px; width: calc(100% - 44px); height: 266px; }
             .cou-rule-box p{ font-size: 26px; color: #777; text-align: left; line-height: 37px; }
             .cou-rule-box p:nth-child(1){ margin-top: 20px; color: #5f5f5f; }
@@ -76,14 +79,18 @@ if (YII_DEBUG) {
             <div class="quiz p-coupon" style="display: none;" v-show="isShowMain">
                 <div class="cou-box">
                     <ul class="cou-ul">
-
-                        <li class="cou-li" v-for="value,index in voucherList">
+                        <!--    date : "20190111"
+                                expire : "1547446807"
+                                status : "0"        -->
+                                <!-- 0：可用，1：已使用，2：过期 -->
+                        <li class="cou-li" :class="value.status!= 0?'cou-li-disable':''" v-for="value,index in voucherList">
                           <div class="cou-li-l cou-li-box">
                               <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
                           </div>
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
+                              <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
+                              <a v-text="statusConfig[value.status]" @click="value.status == 0 && goGame()"></a>
                           </div> 
                         </li>
                     </ul>

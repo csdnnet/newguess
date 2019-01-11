@@ -61,7 +61,7 @@
                             case 0:
                                 var nickname = data.nickname, avator = data.headimg;
                                 self.nickname = nickname;
-                                if (avator) self.avator = avator;;
+                                if (avator) self.avator = avator;
                                 break;
                             default:
                                 break;
@@ -72,7 +72,7 @@
             },
             /*错误提示框*/
             popTip: function (msg) {
-                this.textTippop = msg
+                this.textTippop = msg;
                 this.isShowTipPop = true;
             },
             withdraw: function () {
@@ -140,7 +140,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.history = data.history
+                                self.history = data.history;
                                 break;
                             default:
                         }
@@ -149,9 +149,9 @@
             },
             verify: function () {
                 var value = this.$refs.inputHash.value;
+                var self = this;
                 if (value) {
                     if (value.toString().length <= 70) {
-                        var self = this;
                         self.$http.post(config.crc16, {
                             hash: value.toString()
                         }, { emulateJSON: true })

@@ -14,6 +14,7 @@
         getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
         getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
+        getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
     };
 
     var oTimeout = {
@@ -46,6 +47,9 @@
             turn: { 1: 0, 2: 0, 3: 0, 4: 0 },
             myturn: { 1: 0, 2: 0, 3: 0, 4: 0 },
 
+            canUseVoucherCode: '',
+            voucherList: [],
+
             /** [game status] */
             isRe: false,
             isGemHint: false,
@@ -71,6 +75,7 @@
             isShowSharePop: false,
             isShowLoadingDiv: true,
             isShowCouponPop: false,
+            isUseVoucherPoptip: false,
 
             /** [game text] */
             textPoptip: '',
@@ -78,6 +83,7 @@
             textMaxGemtip: '',
             textTipResult: '很遗憾，您没有获得收益',
             textNotice: '开出钻石可获得高额50倍收益哦！',
+            textUseVoucherPoptip: '',
 
             /** [game config] */
             jewelcnf: {
@@ -95,6 +101,7 @@
             this.initClipboard();
             this.dataRender();
             this.getVoucherInfo();
+            this.getVoucherList();
         },
         computed: {
             reverseround: function () {
@@ -117,16 +124,29 @@
         },
         methods: {
             /*矿石投注*/
-            gemTap: function (_typeid) {
+            gemTap: function (_typeid, code) {
                 var self = this;
                 self.isShowLoading = true;
+
+                //如果有可以使用的代金券
+                if (!code && self.canUseVoucherCode) {
+                    self.isUseVoucherPoptip = true;
+                    self.isShowLoading = false;
+                    return;
+                }
+
                 /*投注请求*/
-                self.$http.post(oInterface.gemTap, {
+                var reqData = {
                     clickid: _typeid,
                     roundid: self.roundId,
                     turnid: self.turnId,
                     crypto: self.turncost,
-                }, { emulateJSON: true })
+                };
+
+                if (code) {
+                    reqData.code = code;
+                }
+                self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
                         self.isShowLoading = false;
@@ -335,7 +355,7 @@
             },
             getVoucher: function () {
                 var self = this;
-                if(!self.lockGetVoucher){
+                if (!self.lockGetVoucher) {
                     self.lockGetVoucher = true;
                     this.$http.post(oInterface.getVoucher, {
                     }, { emulateJSON: true })
@@ -343,7 +363,8 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('领取成功，请到代金券列表查看');
+                                    self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                    self.getVoucherList();
                                     self.isShowCouponPop = false;
                                     break;
                                 default:
@@ -353,7 +374,7 @@
                         }, function (err) {
                             self.popTip(err);
                             self.lockGetVoucher = false;
-                        });                    
+                        });
                 }
             },
             getVoucherInfo: function () {
@@ -365,7 +386,6 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.isShowCouponPop = true;
-                                self.popTip(ret.body.rd);
                                 break;
                             default:
                                 console.log(ret.body.rd);
@@ -373,6 +393,37 @@
                     }, function (err) {
                         console.log(err);
                     });
+            },
+            getVoucherList: function () {
+                var self = this;
+                this.$http.post(oInterface.getVoucherList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.voucherList = data.list;
+                                self.filterUseVoucher();
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },
+            filterUseVoucher: function () {
+                for (var i = 0; i < this.voucherList.length; i++) {
+                    if (this.voucherList[i].status == 0) {
+                        this.canUseVoucherCode = this.voucherList[i].code;
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        return;
+                    }
+                }
+            },
+            useVoucher: function () {
+                this.isUseVoucherPoptip = false;
+                this.gemTap(this.typeId, this.canUseVoucherCode);
             },
             /*倒计时*/
             timeDown: function (time) {
@@ -515,6 +566,9 @@
             },
             hideCouponPop: function () {
                 this.isShowCouponPop = false;
+            },
+            hideUseVoucherPoptip: function () {
+                this.isUseVoucherPoptip = false;
             },
         }
     });
