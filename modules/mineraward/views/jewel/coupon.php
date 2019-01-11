@@ -53,7 +53,7 @@ if (YII_DEBUG) {
             .cou-li-box a { display: block; margin: 15px auto; width: 140px; height: 40px; background-color: #fff; color: #4E92F7; border-radius: 20px; text-align: center; font-size: 22px; line-height: 40px;}
             .cou-li-disable a { color: #999; }
             .cou-li-l{ width: 275px; height:100%;}
-            .cou-li-r{ width: 365px; height: 166px; border: 2px solid #999; margin-top: 28px; }
+            .cou-li-r{ width: 365px; height: 166px; border: 2px solid #FFF; margin-top: 28px; }
             .cou-name{ margin-top: 15px; font-size: 30px; }
             .cou-time{ margin-top: 15px; font-size: 24px; }
             .cou-rule-box{ position: absolute; bottom: 0; padding-left: 44px; width: calc(100% - 44px); height: 266px; }
