@@ -42,7 +42,7 @@ if (YII_DEBUG) {
             ul li{ list-style: none; }
             .p-coupon p{ width: 100%; color: #fff; text-align: center; }
             .cou-num{ height: 100%; font-size: 26px; line-height: 240px; }
-            .cou-num span{ font-size: 98px; }
+            .cou-num span{ font-size: 80px; }
             
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
@@ -85,7 +85,7 @@ if (YII_DEBUG) {
                           </div>
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期至：<span v-html="formatDateTime(value.expire)"></span></p>
+                              <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
                           </div> 
                         </li>
                     </ul>
