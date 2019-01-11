@@ -67,6 +67,9 @@
                     second = second < 10 ? ('0' + second) : second;
                     return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
                 },
+                goGame: function () {
+                    location.href = '/mineraward/jewel/gemquiz' + (isDev ? '?debug=1' : '');
+                },
             }
         });
 
