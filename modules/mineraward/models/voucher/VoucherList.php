@@ -107,6 +107,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd->bindParam(":userid", $userid);
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":expire", $expire);
+        var_dump($sql);
         return $cmd->execute();
     }
 
