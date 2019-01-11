@@ -404,6 +404,21 @@ if (YII_DEBUG) {
                     </div>
                 </div>
             </div>
+
+            <!--文字-->
+            <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
+                <div class="g-popwp">
+                    <div class="g-pop-main">
+                        <div class="g-pop-txt">
+                            <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
+                        </div>
+                        <div class="g-popbtn g-margin-30">
+                            <a class="err-hide btn btn-1" @click="useVoucher">确定</a>
+                        </div>
+                        <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
+                    </div>
+                </div>
+            </div>
         </div>
         <?php $this->endBody() ?>
         <?php if (YII_DEBUG) { ?>
