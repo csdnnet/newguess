@@ -287,21 +287,6 @@ if (YII_DEBUG) {
                 </div>
             </div>
 
-            <!--文字-->
-            <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
-                <div class="g-popwp">
-                    <div class="g-pop-main">
-                        <div class="g-pop-txt">
-                            <p class="text_cent ctr" v-text="textPoptip"></p>
-                        </div>
-                        <div class="g-popbtn g-margin-30">
-                            <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
-                        </div>
-                        <a class="g-close err-hide" @click="hidePoptip"></a>
-                    </div>
-                </div>
-            </div>
-
             <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
                 <div class="g-popwp">
                     <div class="g-pop-main">
@@ -400,6 +385,22 @@ if (YII_DEBUG) {
                     <!-- 按钮 -->
                     <div class="cun-btn-box">
                         <button class="cun-btn" @click="getVoucher"></button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!--文字-->
+            <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
+                <div class="g-popwp">
+                    <div class="g-pop-main">
+                        <div class="g-pop-txt">
+                            <p class="text_cent ctr" v-text="textPoptip"></p>
+                        </div>
+                        <div class="g-popbtn g-margin-30">
+                            <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
+                        </div>
+                        <a class="g-close err-hide" @click="hidePoptip"></a>
                     </div>
                 </div>
             </div>
