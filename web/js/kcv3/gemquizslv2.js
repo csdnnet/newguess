@@ -146,7 +146,7 @@
                 if (code) {
                     reqData.code = code;
                 }
-                self.$http.post(oInterface.gemTap, reqDat, { emulateJSON: true })
+                self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
                         self.isShowLoading = false;
