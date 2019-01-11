@@ -139,7 +139,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd->bindParam(":date", $bgdate);
         $ret    = $cmd->queryOne();
         if ($ret && isset($ret['cnt']) && $ret['cnt']) {
-            return TRUE;
+            return ['date' => $bgdate, 'start' => '09:00'];
         }
         return false;
     }
