@@ -76,14 +76,16 @@ if (YII_DEBUG) {
             <div class="quiz p-coupon" style="display: none;" v-show="isShowMain">
                 <div class="cou-box">
                     <ul class="cou-ul">
-
+                        <!--    date : "20190111"
+                                expire : "1547446807"
+                                status : "0"        -->
                         <li class="cou-li" v-for="value,index in voucherList">
                           <div class="cou-li-l cou-li-box">
                               <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
                           </div>
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
+                              <p class="cou-time">有效期至：<span v-text="formatDateTime(value.expire)"></span></p>
                           </div> 
                         </li>
                     </ul>
