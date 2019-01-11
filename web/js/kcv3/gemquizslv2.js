@@ -131,6 +131,7 @@
                 //如果有可以使用的代金券
                 if (!code && self.canUseVoucherCode) {
                     self.isUseVoucherPoptip = true;
+                    self.isShowLoading = false;
                     return;
                 }
 
@@ -415,6 +416,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
                         return;
                     }
                 }
