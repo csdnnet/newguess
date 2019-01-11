@@ -102,7 +102,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $bgdate = date("Ymd");
         $expire = $time + 3 * 60 * 60 * 24;
 
-        $sql = "update " . self::tableName() . " set userid=:userid,expire=:expire where date=:date and userid=0 and 0 = (select count(*) from " . self::tableName() . " where date=:date and userid=:userid )limit 1";
+        $sql = "update " . self::tableName() . " set userid=:userid,expire=:expire where date=:date and userid=0 and 0 = (select count(*) from " . self::tableName() . " where date=:date and userid=:userid ) limit 1";
         $cmd = self::getDb()->createCommand($sql);
         $cmd->bindParam(":userid", $userid);
         $cmd->bindParam(":date", $bgdate);
@@ -116,7 +116,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      */
     public static function isWorking() {
         $bgdate = date("Ymd");
-        $sql    = "select count(*) cnt " . self::tableName() . " where date=:date ";
+        $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
         $cmd    = self::getDb()->createCommand($sql);
         $cmd->bindParam(":date", $bgdate);
         $ret    = $cmd->queryOne();
