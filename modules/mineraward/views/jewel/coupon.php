@@ -41,8 +41,8 @@ if (YII_DEBUG) {
             html,body{ height:100%;}
             ul li{ list-style: none; }
             .p-coupon p{ width: 100%; color: #fff; text-align: center; }
-            .cou-num{ height: 100%; font-size: 98px; line-height: 240px; }
-            .cou-num span{ font-size: 26px; }
+            .cou-num{ height: 100%; font-size: 26px; line-height: 240px; }
+            .cou-num span{ font-size: 98px; }
             
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
@@ -77,43 +77,10 @@ if (YII_DEBUG) {
                 <div class="cou-box">
                     <ul class="cou-ul">
 
-                        <li class="cou-li">
+                        <li class="cou-li" v-for="value,index in voucherList">
                           <div class="cou-li-l cou-li-box">
-                              <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>
-                          </div> 
-                          <div class="cou-li-r cou-li-box">
-                              <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
-                          </div> 
-                        </li>
-                        <li class="cou-li">
-                          <div class="cou-li-l cou-li-box">
-                              <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>
-                          </div> 
-                          <div class="cou-li-r cou-li-box">
-                              <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
+                              <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
                           </div>
-                        </li>                    <li class="cou-li">
-                          <div class="cou-li-l cou-li-box">
-                              <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>
-                          </div> 
-                          <div class="cou-li-r cou-li-box">
-                              <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
-                          </div> 
-                        </li>                    <li class="cou-li">
-                          <div class="cou-li-l cou-li-box">
-                              <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>
-                          </div> 
-                          <div class="cou-li-r cou-li-box">
-                              <p class="cou-name">无门槛代金券</p>
-                              <p class="cou-time">有效期：2019-2019</p>
-                          </div> 
-                        </li>                    <li class="cou-li">
-                          <div class="cou-li-l cou-li-box">
-                              <p class="cou-num">2<span>&nbsp;&nbsp;GXC</span></p>
-                          </div> 
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
                               <p class="cou-time">有效期：2019-2019</p>

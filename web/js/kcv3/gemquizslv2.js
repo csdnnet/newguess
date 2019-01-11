@@ -53,6 +53,8 @@
             isTimeDown: false,
             ischarging: false,
 
+            lockGetVoucher: false,
+
             /** [pop isvisible] */
             isShowMain: false,
             isShowLoading: false,
@@ -333,20 +335,26 @@
             },
             getVoucher: function () {
                 var self = this;
-                this.$http.post(oInterface.getVoucher, {
-                }, { emulateJSON: true })
-                    .then(function (ret) {
-                        var data = ret.body.data;
-                        switch (ret.body.r) {
-                            case 0:
-                                self.popTip('领取代金券成功！');
-                                break;
-                            default:
-                                self.popTip(ret.body.rd);
-                        }
-                    }, function (err) {
-                        self.popTip(err);
-                    });
+                if(!self.lockGetVoucher){
+                    self.lockGetVoucher = true;
+                    this.$http.post(oInterface.getVoucher, {
+                    }, { emulateJSON: true })
+                        .then(function (ret) {
+                            var data = ret.body.data;
+                            switch (ret.body.r) {
+                                case 0:
+                                    self.popTip('领取成功，请到代金券列表查看');
+                                    self.isShowCouponPop = false;
+                                    break;
+                                default:
+                                    self.popTip(ret.body.rd);
+                            }
+                            self.lockGetVoucher = false;
+                        }, function (err) {
+                            self.popTip(err);
+                            self.lockGetVoucher = false;
+                        });                    
+                }
             },
             getVoucherInfo: function () {
                 var self = this;
@@ -356,6 +364,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
+                                self.isShowCouponPop = true;
                                 self.popTip(ret.body.rd);
                                 break;
                             default:
