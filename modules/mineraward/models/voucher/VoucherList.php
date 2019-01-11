@@ -110,4 +110,28 @@ class VoucherList extends \yii\db\ActiveRecord {
         return $cmd->execute();
     }
 
+    /**
+     * 
+     * @return boolean
+     */
+    public static function isWorking() {
+        $bgdate = date("Ymd");
+        $sql    = "select count(*) cnt " . self::tableName() . " where date=:date ";
+        $cmd    = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":date", $bgdate);
+        $ret    = $cmd->queryOne();
+        if ($ret && isset($ret['cnt']) && $ret['cnt']) {
+            return TRUE;
+        }
+        return false;
+    }
+
+    /**
+     * 
+     * @param type $date
+     */
+    public static function setRedis($date) {
+        $redisCache = Yii::$app->redisCache;
+    }
+
 }

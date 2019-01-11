@@ -168,7 +168,6 @@ class JewelController extends \app\components\CMyController {
         } else {
             return $this->render('couponmin', ['agent' => $agent]);
         }
-        
     }
 
     private $devtype = 0;
@@ -186,6 +185,9 @@ class JewelController extends \app\components\CMyController {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
+
+            $voucher = floatval($this->getRequestParam('default', 'voucher', 0));
+
             if ($money < 0.5) {
                 return $ret = [
                     'r'  => -1,

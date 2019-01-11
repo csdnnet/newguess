@@ -50,6 +50,24 @@ class VoucherController extends CMyController {
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
+    public function actionWorking() {
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $user_id   = $this->get_user_id();
+            $server    = new \app\components\CFrequency();
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+            if (!$frequency) {
+                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+                return $ret;
+            }
+            $r = VoucherList::isWorking();
+            if (!$r) {
+                $ret = ['r' => -1, 'rd' => '活动未开始'];
+            }
+        }
+        return $ret;
+    }
+
     public function actionList() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
