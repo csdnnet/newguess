@@ -105,7 +105,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd = self::getDb()->createCommand($sql);
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":userid", $userid);
-        $all = $cmd->queryAll();
+        $all = $cmd->queryOne();
         return $all;
     }
 

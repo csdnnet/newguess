@@ -89,7 +89,11 @@ class VoucherController extends CMyController {
             if (!$r) {
                 $ret = ['r' => -1, 'rd' => '活动未开始'];
             }
-            return ['r' => 0, 'rd' => 'OK'];
+            $has = VoucherList::getVoucherByUserId($user_id);
+            if (!$has) {
+                return ['r' => 0, 'rd' => 'OK'];
+            }
+            return ['r' => -2, 'rd' => '您已经领取过代金券'];
         }
         return $ret;
     }
