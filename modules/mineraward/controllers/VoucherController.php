@@ -12,7 +12,10 @@ namespace app\modules\mineraward\controllers;
 use app\models\CUtil;
 use Yii;
 use app\components\CMyController;
+use app\modules\mineraward\models\TGuessJewel;
+use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\voucher\VoucherList;
+use app\components\CFrequency;
 
 class VoucherController extends CMyController {
 
