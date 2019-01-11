@@ -343,7 +343,7 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('领取成功，请到代金券列表查看');
+                                    self.popTip('领取'+ data.voucher.amount +'GXC代金券成功，请到代金券列表查看');
                                     self.isShowCouponPop = false;
                                     break;
                                 default:
@@ -365,7 +365,6 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.isShowCouponPop = true;
-                                self.popTip(ret.body.rd);
                                 break;
                             default:
                                 console.log(ret.body.rd);
