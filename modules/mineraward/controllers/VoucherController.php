@@ -121,11 +121,15 @@ class VoucherController extends CMyController {
                 return $ret;
             }
             $result = VoucherList::getVoucher($user_id);
+            $has    = VoucherList::getVoucherByUserId($user_id);
             if ($result) {
-                $result = VoucherList::getVoucherByUserId($user_id);
-                return ['r' => 0, 'rd' => 'OK', 'voucher' => $result];
+                return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
             } else {
-                $ret = ['r' => -1, 'rd' => '没有存货了'];
+                if ($has) {
+                    $ret = ['r' => -1, 'rd' => '您已经领取过'];
+                } else {
+                    $ret = ['r' => -1, 'rd' => '没有存货了'];
+                }
             }
         }
         return $ret;
