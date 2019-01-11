@@ -47,8 +47,10 @@ if (YII_DEBUG) {
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
             .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
-            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }  
+            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/kcv3/gemquiz/list_bg.png) no-repeat; }
+            .cou-li-disable { background: url(/img/kcv3/gemquiz/list_bg2.png) no-repeat; }
             .cou-li-box{ float: left; }
+            .cou-li-box a { margin-top: 10px; width: 140px; height: 40px; background-color: #fff; border-radius: 20px; }
             .cou-li-l{ width: 275px; height:100%;}
             .cou-li-r{ width: 365px; height: 166px; border: 2px solid #6166f6; margin-top: 28px; }
             .cou-name{ margin-top: 37px; font-size: 30px; }
@@ -79,13 +81,15 @@ if (YII_DEBUG) {
                         <!--    date : "20190111"
                                 expire : "1547446807"
                                 status : "0"        -->
-                        <li class="cou-li" v-for="value,index in voucherList">
+                                <!-- 0：可用，1：已使用，2：过期 -->
+                        <li class="cou-li" :class="value.status!= 0?'cou-li-disable':''" v-for="value,index in voucherList">
                           <div class="cou-li-l cou-li-box">
                               <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
                           </div>
                           <div class="cou-li-r cou-li-box">
                               <p class="cou-name">无门槛代金券</p>
                               <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
+                              <a v-text="statusConfig[value.status]"></a>
                           </div> 
                         </li>
                     </ul>

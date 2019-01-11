@@ -17,6 +17,11 @@
                 isShowLoadingDiv: true,
 
                 voucherList: [],
+                statusConfig: {
+                    0: '未使用',
+                    1: '已使用',
+                    2: '已过期'
+                },
             },
             created: function () {
                 this.isShowMain = true;
