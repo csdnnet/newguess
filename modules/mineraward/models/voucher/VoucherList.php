@@ -97,6 +97,24 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
+    public static function getVoucherByUserId($userid, $date = false) {
+        $time   = time();
+        $bgdate = $date ? $date : date("Ymd");
+
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date=:date and userid=:userid order by date desc";
+        $cmd = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":date", $bgdate);
+        $cmd->bindParam(":userid", $userid);
+        $all = $cmd->queryAll();
+        return $all;
+    }
+
+    /**
+     * 获取代金券列表
+     * @param type $userid
+     * @param string $begin_date like "20190101"
+     * @return type
+     */
     public static function getVoucher($userid) {
         $time   = time();
         $bgdate = date("Ymd");
@@ -107,7 +125,6 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd->bindParam(":userid", $userid);
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":expire", $expire);
-        var_dump($sql);
         return $cmd->execute();
     }
 

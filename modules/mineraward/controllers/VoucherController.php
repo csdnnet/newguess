@@ -89,6 +89,7 @@ class VoucherController extends CMyController {
             if (!$r) {
                 $ret = ['r' => -1, 'rd' => '活动未开始'];
             }
+            return ['r' => 0, 'rd' => 'OK'];
         }
         return $ret;
     }
@@ -103,8 +104,8 @@ class VoucherController extends CMyController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $list        = VoucherList::getListByUserId($user_id);
-            $ret['data'] = $list;
+            $list = VoucherList::getListByUserId($user_id);
+            return ['r' => 0, 'rd' => 'OK', 'list' => $list];
         }
         return $ret;
     }
@@ -121,7 +122,8 @@ class VoucherController extends CMyController {
             }
             $result = VoucherList::getVoucher($user_id);
             if ($result) {
-                return $ret;
+                $result = VoucherList::getVoucherByUserId($userid);
+                return ['r' => 0, 'rd' => 'OK', 'voucher' => $result];
             } else {
                 $ret = ['r' => -1, 'rd' => '没有存货了'];
             }
