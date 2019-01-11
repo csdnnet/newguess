@@ -16,6 +16,8 @@ use app\modules\mineraward\models\voucher\VoucherList;
 
 class VoucherController extends CMyController {
 
+    const GAME_NAME = TGuessJewel::GAME_NAME;
+
     public function actionIndex() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
