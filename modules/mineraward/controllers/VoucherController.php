@@ -75,6 +75,10 @@ class VoucherController extends CMyController {
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
+    /**
+     * 活动状态
+     * @return int
+     */
     public function actionWorking() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -98,6 +102,10 @@ class VoucherController extends CMyController {
         return $ret;
     }
 
+    /**
+     * 我的代金券列表
+     * @return string
+     */
     public function actionList() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -109,11 +117,15 @@ class VoucherController extends CMyController {
                 return $ret;
             }
             $list = VoucherList::getListByUserId($user_id);
-            return ['r' => 0, 'rd' => 'OK', 'list' => $list];
+            return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;
     }
 
+    /**
+     * 领取代金券
+     * @return string
+     */
     public function actionGet() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {

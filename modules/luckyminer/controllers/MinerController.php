@@ -13,7 +13,7 @@ use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\components\CFrequency;
 use app\modules\luckyminer\models\CrystalAsset;
 
-class JewelController extends \app\components\CMyController {
+class MinerController extends \app\components\CMyController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
 
@@ -32,7 +32,7 @@ class JewelController extends \app\components\CMyController {
         return parent::afterAction($action, $r);
     }
 
-    // 宝石猜猜秘银
+    
     public function actionGemquiz() {
         $this->layout = false;
         return $this->render('gemquiz');

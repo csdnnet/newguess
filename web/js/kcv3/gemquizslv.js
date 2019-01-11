@@ -819,21 +819,19 @@ function recharge() {
                                     getPep();//支付成功刷新gxc数量
                                     popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
                                     $('#pop_recharge').hide();
-                                    ischarging = false;
                                 },
                                 fail: function (error) {
                                     popTip('支付失败：' + JSON.stringify(error));
-                                    ischarging = false;
                                 },
                                 cancel: function () {
                                     console.log('取消支付');
-                                    ischarging = false;
                                 }
                             })
                             break;
                         default:
                             popTip(ret.rd);
                     }
+                    ischarging = false;
                 },
                 error: function (err) {
                     popTip('支付失败：' + JSON.stringify(err));

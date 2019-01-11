@@ -91,6 +91,16 @@ class VoucherList extends \yii\db\ActiveRecord {
         return $all;
     }
 
+    public static function isUsed($user_id, $code) {
+        $time = time();
+        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
+        $cmd  = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":code", $code);
+        $cmd->bindParam(":userid", $userid);
+        $all  = $cmd->queryOne();
+        return $all;
+    }
+
     /**
      * 获取代金券列表
      * @param type $userid
