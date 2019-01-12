@@ -262,6 +262,7 @@
                                     self.isRe = true;
                                 }
                                 self.thisround = data.thisround;
+                                self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -400,6 +401,7 @@
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
+                var self = this;
                 switch (ret.body.r) {
                     case 0:
                         self.turn = data.turn;
