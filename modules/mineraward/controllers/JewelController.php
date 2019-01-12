@@ -19,7 +19,6 @@ use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends SiteController {
 
-    const GAME_NAME = TGuessJewel::GAME_NAME;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {

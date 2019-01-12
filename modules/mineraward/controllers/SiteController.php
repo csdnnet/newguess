@@ -24,6 +24,8 @@ use app\modules\mineraward\models\GXCApi;
 
 class SiteController extends \app\components\CMyController {
 
+    const GAME_NAME          = TGuessJewel::GAME_NAME;
+
     protected $devtype = 0;
 
     protected function getDevType() {
