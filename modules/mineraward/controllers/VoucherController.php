@@ -16,6 +16,8 @@ use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\voucher\VoucherList;
 use app\components\CFrequency;
+use app\modules\mineraward\models\TGuessJewelRound;
+use app\modules\mineraward\models\TGameUser;
 
 class VoucherController extends CMyController {
 
