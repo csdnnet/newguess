@@ -332,7 +332,8 @@
                             callback();
                         }
                     }, function (err) {
-                        self.popTip('支付失败：' + JSON.stringify(err));
+                        self.popTip(JSON.stringify(err));
+                        oTimeout.getData = setTimeout(self.dataRender, 5000);
                         self.ischarging = false;
                     });
             },
