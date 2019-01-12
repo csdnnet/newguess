@@ -17,7 +17,7 @@ use app\modules\mineraward\models\TUser;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\TGameUser;
 
-class JewelController extends \app\components\CMyController {
+class JewelController extends SiteController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
 
