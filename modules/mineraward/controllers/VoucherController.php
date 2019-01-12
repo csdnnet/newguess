@@ -19,7 +19,7 @@ use app\components\CFrequency;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameUser;
 
-class VoucherController extends \app\commands\JewelController {
+class VoucherController extends CMyController {
 
     public function afterAction($action, $result) {
         return parent::afterAction($action, $r);
