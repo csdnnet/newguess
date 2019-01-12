@@ -77,6 +77,12 @@ class VoucherController extends CMyController {
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
+    private $devtype = 0;
+
+    private function getDevType() {
+        return $this->devtype ? $this->devtype : GANDROID_ID;
+    }
+
     public function actionClick() {
         $start = microtime(true);
         $time  = time();
