@@ -18,6 +18,7 @@ use app\modules\mineraward\models\voucher\VoucherList;
 use app\components\CFrequency;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameUser;
+use app\modules\mineraward\models\CrystalAsset;
 
 class VoucherController extends SiteController {
 
