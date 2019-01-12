@@ -94,15 +94,18 @@ class VoucherList extends \yii\db\ActiveRecord {
 
     public static function updateVCodeForUse($userid, $code) {
         try {
-            $time = time();
-            $cnn  = self::getDb()->beginTransaction();
-            $sql  = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
-            $cmd  = self::getDb()->createCommand($sql);
+            $time   = time();
+            $status = 1;
+
+            $cnn = self::getDb()->beginTransaction();
+            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
+            $cmd = self::getDb()->createCommand($sql);
             $cmd->bindParam(":utime", $time);
+            $cmd->bindParam(":time", $time);
+            $cmd->bindParam(":status", $status);
             $cmd->bindParam(":userid", $userid);
-            $cmd->bindParam(":userid", $userid);
-            $cmd->bindParam(":userid", $userid);
-            $ret  = $cmd->execute();
+            $cmd->bindParam(":code", $code);
+            $ret = $cmd->execute();
             $cnn->commit();
             if ($ret) {
                 return true;

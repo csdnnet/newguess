@@ -71,8 +71,9 @@ class VoucherController extends SiteController {
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
             $userid  = $this->get_user_id();
-            $voucher = VoucherList::getVoucherByCode($vcode, $time);
-            if (!$voucher || $voucher['userid'] != $userid) {
+            //$voucher = VoucherList::getVoucherByCode($vcode, $time);
+            $v = VoucherList::updateVCodeForUse($userid, $vcode);
+            if (!$v) {
                 return $ret = [
                     'r'  => -1,
                     'rd' => '代金券无效或已经使用'
@@ -84,7 +85,7 @@ class VoucherController extends SiteController {
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
 
-                   $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
