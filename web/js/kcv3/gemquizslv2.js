@@ -388,7 +388,7 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.voucherList = data.list;
-                                if (data.list.can_use) {
+                                if (data.can_use) {
                                     self.filterUseVoucher();
                                 }
                                 break;
