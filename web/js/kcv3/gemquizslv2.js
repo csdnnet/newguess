@@ -118,6 +118,7 @@
         },
         watch: {
             sta: function () {
+                if(this.sta===0){console.log(31232);this.getPep();}
                 this.changeStatus();
             }
         },
@@ -466,7 +467,7 @@
             changeStatus: function (sta) {
                 switch (sta) {
                     case 0:
-                        this.getPep();
+                        // this.getPep();
                         this.isShowGetGemPop = false;
                         this.isShowNGetGemPop = false;
                         this.isShowCountDown = true;
