@@ -83,7 +83,7 @@ class VoucherController extends CMyController {
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
-            $vcode   = floatval($this->getRequestParam('default', 'v_code', 0));
+            $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
             $userid  = $this->get_user_id();
             $voucher = VoucherList::getVoucherByCode($vcode, $time);
