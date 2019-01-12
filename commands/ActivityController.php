@@ -27,20 +27,18 @@ class ActivityController extends Controller {
             $expire = $ctime + 3 * 24 * 60 * 60;
             $status = 0;
             $list   = [];
-            for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY / 20); $i++) {
-                $code   = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount = 2;
-            }
-            for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY / 10); $i++) {
-                $code        = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount      = 1;
+            for ($i = 0; $i < self::VOUCHERCODE_TOTAL_PER_DAY; $i++) {
+                $code = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+                if ($i % floor(self::VOUCHERCODE_TOTAL_PER_DAY / 20)) {
+                    $amount = 2;
+                } elseif ($i % floor(self::VOUCHERCODE_TOTAL_PER_DAY / 10)) {
+                    $amount = 1;
+                } else {
+                    $amount = 0.5;
+                }
                 $list[$code] = $amount;
             }
-            for ($i = 0; $i < floor(self::VOUCHERCODE_TOTAL_PER_DAY * 17 / 20); $i++) {
-                $code   = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                $amount = 0.5;
-            }
-            
+
             foreach ($list as $code => $amount) {
                 $sql = "insert into " . VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                 $cmd = VoucherList::getDb()->createCommand($sql);
