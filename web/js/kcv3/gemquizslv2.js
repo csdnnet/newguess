@@ -15,6 +15,7 @@
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
         getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
         getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
+        useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
     };
 
     var oTimeout = {
@@ -124,12 +125,12 @@
         },
         methods: {
             /*矿石投注*/
-            gemTap: function (_typeid, code) {
+            gemTap: function (_typeid) {
                 var self = this;
                 self.isShowLoading = true;
 
                 //如果有可以使用的代金券
-                if (!code && self.canUseVoucherCode) {
+                if (self.canUseVoucherCode) {
                     self.isUseVoucherPoptip = true;
                     self.isShowLoading = false;
                     return;
@@ -143,49 +144,32 @@
                     crypto: self.turncost,
                 };
 
-                if (code) {
-                    reqData.code = code;
-                }
                 self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
                     .then(function (ret) {
-                        var data = ret.body.data;
                         self.isShowLoading = false;
-                        switch (ret.body.r) {
-                            case 0:
-                                self.turn = data.turn;
-                                self.crypto = data.crypto;
-                                self.myturn = data.myturn;
-                                break;
-                            /*本局结束*/
-                            case 1:
-                            /*正在切割*/
-                            case 2:
-                                self.textErrtip = ret.body.rd;
-                                self.isShowErrPop = true;
-                                setTimeout(function () {
-                                    self.isShowErrPop = false;
-                                }, 600);
-                                break;
-                            /*本局结束*/
-                            case 3:
-                                self.popTip(ret.body.rd);
-                                self.dataRender();
-                                break;
-                            /*投注次数达到上限*/
-                            case - 1:
-                                self.textMaxGemtip = ret.body.rd;
-                                self.isShowMaxGemPop = true;
-                                setTimeout(function () {
-                                    self.isShowMaxGemPop = false;
-                                }, 600);
-                                break;
-                            /*余额不足*/
-                            case -2:
-                                self.isShowRecharge = true;
-                                break;
-                            default:
-                                self.popTip(ret.body.rd);
-                        }
+                        self.updateGameInfo(ret);
+                    }, function (err) {
+                        self.isShowLoading = false;
+                        self.popTip('网络不好，请稍后再试');
+                    });
+            },
+            useVoucherReq: function (typeId, code) {
+                var self = this;
+                self.isShowLoading = true;
+
+                /*投注请求*/
+                var reqData = {
+                    clickid: typeId,
+                    roundid: self.roundId,
+                    turnid: self.turnId,
+                    v_code: code,
+                };
+                self.$http.post(oInterface.useVoucher, reqData, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.isShowLoading = false;
+                        self.updateGameInfo(ret);
+                        //如果下注成功。则取消代金券码
+                        if (ret.body.r === 0) self.canUseVoucherCode = '';
                     }, function (err) {
                         self.isShowLoading = false;
                         self.popTip('网络不好，请稍后再试');
@@ -278,7 +262,6 @@
                                     self.isRe = true;
                                 }
                                 self.thisround = data.thisround;
-                                self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -403,7 +386,9 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.voucherList = data.list;
-                                self.filterUseVoucher();
+                                if (data.list.can_use) {
+                                    self.filterUseVoucher();
+                                }
                                 break;
                             default:
                                 console.log(ret.body.rd);
@@ -411,6 +396,45 @@
                     }, function (err) {
                         console.log(err);
                     });
+            },
+            updateGameInfo: function (ret) {
+                var data = ret.body.data;
+                switch (ret.body.r) {
+                    case 0:
+                        self.turn = data.turn;
+                        self.crypto = data.crypto;
+                        self.myturn = data.myturn;
+                        break;
+                    /*本局结束*/
+                    case 1:
+                    /*正在切割*/
+                    case 2:
+                        self.textErrtip = ret.body.rd;
+                        self.isShowErrPop = true;
+                        setTimeout(function () {
+                            self.isShowErrPop = false;
+                        }, 600);
+                        break;
+                    /*本局结束*/
+                    case 3:
+                        self.popTip(ret.body.rd);
+                        self.dataRender();
+                        break;
+                    /*投注次数达到上限*/
+                    case - 1:
+                        self.textMaxGemtip = ret.body.rd;
+                        self.isShowMaxGemPop = true;
+                        setTimeout(function () {
+                            self.isShowMaxGemPop = false;
+                        }, 600);
+                        break;
+                    /*余额不足*/
+                    case -2:
+                        self.isShowRecharge = true;
+                        break;
+                    default:
+                        self.popTip(ret.body.rd);
+                }
             },
             filterUseVoucher: function () {
                 for (var i = 0; i < this.voucherList.length; i++) {
@@ -423,7 +447,7 @@
             },
             useVoucher: function () {
                 this.isUseVoucherPoptip = false;
-                this.gemTap(this.typeId, this.canUseVoucherCode);
+                this.useVoucherReq(this.typeId, this.canUseVoucherCode);
             },
             /*倒计时*/
             timeDown: function (time) {
