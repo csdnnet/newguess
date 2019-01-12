@@ -119,7 +119,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param type $code
      * @return type
      */
-    public static function dateUsed($user_id, $date) {
+    public static function dateUsed($user_id, $date = false) {
         $date  = $date ? $date : date("Ymd");
         $stime = strtotime($date);
         $etime = $stime + 24 * 60 * 60;

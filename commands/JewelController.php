@@ -225,8 +225,8 @@ class JewelController extends Controller {
                                 $pt        = time();
                                 $str       = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
+                                
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
-
                                 while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $str       = date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
                                     file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
