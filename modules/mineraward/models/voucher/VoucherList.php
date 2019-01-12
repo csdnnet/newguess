@@ -44,6 +44,7 @@ class VoucherList extends \yii\db\ActiveRecord {
                     'amount' => "float(5,2)  NOT NULL DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
                     'status' => "int(3) NOT NULL DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
                     'ctime'  => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
+                    'utime'  => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
                     'expire' => "int(11)  NOT NULL DEFAULT '0' COMMENT 'Expire time'",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
@@ -91,12 +92,58 @@ class VoucherList extends \yii\db\ActiveRecord {
         return $all;
     }
 
+    public static function updateVCodeForUse($userid, $code) {
+        try {
+            $time = time();
+            $cnn  = self::getDb()->beginTransaction();
+            $sql  = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
+            $cmd  = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":utime", $time);
+            $cmd->bindParam(":userid", $userid);
+            $cmd->bindParam(":userid", $userid);
+            $cmd->bindParam(":userid", $userid);
+            $ret  = $cmd->execute();
+            $cnn->commit();
+            if ($ret) {
+                return true;
+            }
+        } catch (Exception $ex) {
+            $cnn->rollBack();
+        }
+        return false;
+    }
+
+    /**
+     * 某日是否使用过
+     * @param type $user_id
+     * @param type $code
+     * @return type
+     */
+    public static function dateUsed($user_id, $date) {
+        $date  = $date ? $date : date("Ymd");
+        $stime = strtotime($date);
+        $etime = $stime + 24 * 60 * 60;
+        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>0 and  utime>:utime and utime<:etime";
+        $cmd   = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":userid", $user_id);
+        $cmd->bindParam(":utime", $stime);
+        $cmd->bindParam(":etime", $etime);
+        $all   = $cmd->queryOne();
+        return $all ? TRUE : FALSE;
+    }
+
+    /**
+     * 是否使用
+     * @param type $user_id
+     * @param type $code
+     * @return type
+     */
     public static function isUsed($user_id, $code) {
         $time = time();
         $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
         $cmd  = self::getDb()->createCommand($sql);
         $cmd->bindParam(":code", $code);
-        $cmd->bindParam(":userid", $userid);
+        $cmd->bindParam(":userid", $user_id);
         $all  = $cmd->queryOne();
         return $all;
     }
@@ -120,7 +167,7 @@ class VoucherList extends \yii\db\ActiveRecord {
     }
 
     /**
-     * 获取代金券列表
+     * 获取用户代金券列表
      * @param type $userid
      * @param string $begin_date like "20190101"
      * @return type
@@ -136,6 +183,21 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":expire", $expire);
         return $cmd->execute();
+    }
+
+    /**
+     * 获取代金券列表
+     * @param type $userid
+     * @param string $begin_date like "20190101"
+     * @return type
+     */
+    public static function getVoucherByCode($code, $expire = false) {
+        $expire = $expire ? $expire : -1;
+        $sql    = "select * from " . self::tableName() . " where code=:code and expire>:expire";
+        $cmd    = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":code", $code);
+        $cmd->bindParam(":expire", $expire);
+        return $cmd->queryOne();
     }
 
     /**

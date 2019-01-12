@@ -10,6 +10,7 @@ namespace app\modules\mineraward\models;
 
 use Yii;
 use app\models\CUtil;
+
 /**
  * Description of GXCApi
  *
@@ -24,7 +25,7 @@ class GXCApi {
     public static function getAuthUrl() {
         $shared = CUtil::getRequestParam('cookie', 'shared', 0);
         $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-        if($shared){
+        if ($shared) {
             return self::getHost() . "/blockcity/auth/authorize?shared=" . $shared;
         }
         return self::getHost() . "/blockcity/auth/authorize";
@@ -64,7 +65,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => "https://sosbtc.com/mineraward/jewel/gemquiz?shared=" . $userid
+            "url"     => self::getHost() . "/mineraward/jewel/gemquiz?shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)

@@ -196,6 +196,7 @@ class JewelController extends Controller {
                             if ($status == TGuessJewelRound::STATUS_GUESSING) {
                                 $expire = $lastguessJewel['expire'] - (time() - $starttime); //剩余休眠时间（允许投注时间）
                                 $str    = date('H:i:s') . " \t" . ($step++) . " 允许投注时间： {$expire}s \n";
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 if ($expire > 0) {
                                     $left = $this->dotRun($roundid, $turnid, $expire);
                                     if ($left > 0) {
@@ -205,6 +206,7 @@ class JewelController extends Controller {
 
                                 //准备结算 先锁定规则
                                 $str        = date('H:i:s') . " \t" . ($step++) . " 停止允许投注，准备结算 \n";
+                                file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 $settletime = time();
                                 $sql        = "update " . TGuessJewelRound::getTableName() . " set settletime={$settletime},status=" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . ' where roundid=' . $roundid . ' AND turnid=' . $turnid;
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
@@ -224,15 +226,19 @@ class JewelController extends Controller {
                                 $str       = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
+
                                 while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $str       = date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
                                     file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
-                                    $blockinfo = $this->getHash(); //尝试三次获取区块信息
+                                    $blockinfo = $this->getHash();
                                     if (time() - $bgtime > 120) {
                                         \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
                                     }
                                 }
 
+                                if ($blockinfo['blockTime'] > $pt) {
+                                    $blockinfo = $this->getHash($blockinfo['blockId'] - 1);
+                                }
                                 $blockid          = $blockinfo['blockId'];
                                 $locked_block     = json_encode($blockinfo);
                                 $sql              = "update " . TGuessJewelRound::getTableName() . " set locked_block=:locked_block WHERE roundid=:roundid AND turnid=:turnid";
@@ -659,7 +665,7 @@ class JewelController extends Controller {
                                 TGuessJewel::getDb()->createCommand($updatesql)->execute();
                                 if ($shared_id) {//邀请人奖励
                                     $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
-                                    $cost        = floor($cost * 1000) / 1000;
+                                    $cost = floor($cost * 1000) / 1000;
                                     $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost);
                                     if ($r['r'] == 0) {
                                         TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $item['userid']);

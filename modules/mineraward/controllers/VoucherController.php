@@ -75,6 +75,170 @@ class VoucherController extends CMyController {
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
+    public function actionClick() {
+        $start = microtime(true);
+        $time  = time();
+        $ret   = $this->authCheck(self::GAME_NAME);
+        $id    = intval($this->getRequestParam('default', 'clickid', 0));
+        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
+            $roundid = intval($this->getRequestParam('default', 'roundid', 0));
+            $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
+            $vcode   = floatval($this->getRequestParam('default', 'v_code', 0));
+
+            $userid  = $this->get_user_id();
+            $voucher = VoucherList::getVoucherByCode($vcode, $time);
+            if (!$voucher || $voucher['userid'] != $userid) {
+                return $ret = [
+                    'r'  => -1,
+                    'rd' => '代金券无效或已经使用'
+                ];
+            }
+            $money = $voucher['amount'];
+            try {
+                $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $guessJewel = $command->queryOne();
+
+                //   $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
+                    $status    = TGuessJewel::STATUS_GUESSING;
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                    $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $comresult = $command->queryOne();
+                    $money     = floor($money * 1000) / 1000;
+                    $cost      = 0 - $money;
+
+                    if (!!$comresult && $comresult['status'] == $status) {
+                        $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
+                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                        $command               = TGuessJewel::getDb()->createCommand($sql);
+                        $result                = $command->execute();
+                        if ($result) {
+                            $ret = [
+                                'r'       => 0,
+                                'rd'      => 'ok',
+                                'roundid' => $roundid,
+                                'turnid'  => $turnid,
+                                'myturn'  => [
+                                    '1' => floatval($comresult['box1']),
+                                    '2' => floatval($comresult['box2']),
+                                    '3' => floatval($comresult['box3']),
+                                    '4' => floatval($comresult['box4'])
+                                ]
+                            ];
+                        } else {
+                            $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
+                        }
+                    } elseif (!$comresult) {
+                        list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
+                        $box[$id]  = $money;
+                        $status    = TGuessJewel::STATUS_GUESSING;
+                        $time      = time();
+                        $sql       = "insert into  " . TGuessJewel::getTableName()
+                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,type)
+                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime, :expire,:type)
+                                         ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
+                        $command   = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(':roundid', $roundid);
+                        $command->bindParam(':turnid', $turnid);
+                        $command->bindParam(':userid', $userid);
+                        $command->bindParam(':box1', $box[1]);
+                        $command->bindParam(':box2', $box[2]);
+                        $command->bindParam(':box3', $box[3]);
+                        $command->bindParam(':box4', $box[4]);
+                        $command->bindParam(':status', $status);
+                        $command->bindParam(':ctime', $time);
+                        $command->bindParam(':expire', $guessJewel['expire']);
+                        $type      = $this->getDevType();
+                        $command->bindParam(':type', $type);
+                        $comresult = $command->execute();
+                        if ($comresult) {
+                            $status  = TGuessJewel::STATUS_GUESSING;
+                            $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                            $command = TGuessJewel::getDb()->createCommand($sql);
+                            $result  = $command->queryOne();
+                            $ret     = [
+                                'r'       => 0,
+                                'rd'      => 'ok',
+                                'roundid' => $roundid,
+                                'turnid'  => $turnid,
+                                'myturn'  => [
+                                    '1' => (floatval($result['box1'])),
+                                    '2' => (floatval($result['box2'])),
+                                    '3' => (floatval($result['box3'])),
+                                    '4' => (floatval($result['box4'])),
+                            ]];
+                        } else {
+                            $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
+                        }
+                    } else {
+                        if ($comresult && $comresult['status'] !== $status) {
+                            switch (intval($comresult['status'])) {
+                                case TGuessJewelRound::STATUS_GUESSING: {
+                                        $ret = ['r' => 1, 'rd' => '游戏已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
+                                        break;
+                                    }
+                                case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                        $ret = ['r' => 2, 'rd' => '正在切割，停止购买'];                // 'expire' => $jewel->expire, //超时时间校对
+                                        break;
+                                    }
+                                case TGuessJewelRound::STATUS_GAME_OVER: {
+                                        $ret = ['r' => 3, 'rd' => '本局已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
+                                        break;
+                                    }
+                                default:
+                                    $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
+                            }
+                        }
+                    }
+
+
+                    if ($ret['r'] === 0) {
+                        $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
+                        $asset       = $crystalAsset->getAssertByUserid($userid);
+                        if ($asset && $asset['r'] == 0) {
+                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
+                        } else {
+                            $ret['crypto'] = 0;
+                        }
+                    }
+                } else {
+                    if ($guessJewel) {
+                        switch (intval($guessJewel['status'])) {
+                            case TGuessJewelRound::STATUS_GUESSING: {
+                                    $ret = array('r' => 1, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                    $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            case TGuessJewelRound::STATUS_GAME_OVER: {
+                                    $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
+                                    break;
+                                }
+                            default:
+                                $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
+                        }
+                    } else {
+                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                    }
+                }
+
+                if ($guessJewel && isset($guessJewel['status'])) {
+                    $ret['status'] = intval($guessJewel['status']);
+                }
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
+            }
+        }
+        if ((microtime(TRUE) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        }
+        return $ret;
+    }
+
     /**
      * 活动状态
      * @return int
@@ -116,7 +280,8 @@ class VoucherController extends CMyController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $list = VoucherList::getListByUserId($user_id);
+            $list    = VoucherList::getListByUserId($user_id);
+            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
             return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;

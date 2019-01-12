@@ -129,12 +129,12 @@ var _hmt = _hmt || [];
                     <button class="btn-reduce" id="turn_reduce"></button>
                     <div class="btn-num-wrap"><span id="turn_cost">1</span> GXC</div>
                     <button class="btn-add" id="turn_add"></button>
-                    <button class="btn-max" id="turn_max"> MAX </button>
+                    <button class="btn-max" id="turn_reset"> 重置 </button>
                     <button class="btn-double" id="turn_double"> 2倍 </button>
                 </div>
                 <div class="btn-box btn-box-bot">
                     <button class="account-pay" id="btn_openpay">充值</button>
-                    <button class="btn-reset" id="turn_reset"> 重置 </button>
+                    <button class="btn-reset" id="turn_max"> MAX </button>
                     <button class="btn-pay" id="btn_turn"> 投入 </button>
                     <div class="account-box">
                         <p class="account-num"><span>账户余额：<em id="text_balance">-</em>GXC</span></p>

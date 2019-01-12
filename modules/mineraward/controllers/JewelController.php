@@ -1113,7 +1113,7 @@ class JewelController extends \app\components\CMyController {
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
-                    return $ret;
+                    return array('r' => 0, 'rd' => "OK");
                 case 104:
                     return array('r' => -2, 'rd' => "余额不足");
                 case 105:
@@ -1267,6 +1267,28 @@ class JewelController extends \app\components\CMyController {
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
         }
         return $ret;
+    }
+
+    /**
+     * CRC16算法
+     * @return type
+     */
+    public function actionList() {
+        $cache = Yii::$app->cache;
+        /**
+          'roundid' => "int(11) NOT NULL",
+          'turnid'  => "int(11) NOT NULL",
+          'userid'  => "int(11) NOT NULL",
+          'type'    => "int(11) DEFAULT '1'",
+          'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
+          'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
+          'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
+          'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
+          'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
+         */
+        $sql   = "select * from " . TGuessJewel::tableName() . " order by ctime desc limit 100;";
+        $model = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+        return $this->render('list', ['model' => $model]);
     }
 
 }

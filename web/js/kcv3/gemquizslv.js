@@ -647,6 +647,9 @@ var dataRender = function (callback) {
 
 //dataRender();
 
+function genFloat(number) {
+    return Math.floor(parseFloat(number) * 100) / 100;
+}
 
 
 function animation(ele, imgArr) {
@@ -715,9 +718,6 @@ function setTurnDouble() {
     renderTurnCost();
 }
 
-function genFloat(number) {
-    return Math.floor(parseFloat(number) * 100) / 100;
-}
 
 function setTurnAdd() {
     turncost = genFloat(turncost) + 1;
