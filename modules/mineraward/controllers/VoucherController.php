@@ -22,7 +22,7 @@ use app\modules\mineraward\models\TGameUser;
 class VoucherController extends SiteController {
 
     public function afterAction($action, $result) {
-        return parent::afterAction($action, $r);
+        return parent::afterAction($action, $result);
     }
 
     public function actionIndex() {
