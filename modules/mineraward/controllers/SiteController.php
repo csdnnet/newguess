@@ -11,8 +11,6 @@ namespace app\modules\mineraward\controllers;
 
 use app\models\CUtil;
 use Yii;
-use Yii;
-use app\modules\mineraward\models\TGameConfig;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
@@ -23,7 +21,6 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TUser;
 use app\modules\mineraward\models\GXCApi;
-use app\modules\mineraward\models\TGameUser;
 
 class SiteController extends \app\components\CMyController {
 
