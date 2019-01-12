@@ -118,6 +118,7 @@
         },
         watch: {
             sta: function () {
+                if(this.sta===0){console.log(31232);this.getPep();}
                 this.changeStatus();
             }
         },
@@ -262,6 +263,7 @@
                                     self.isRe = true;
                                 }
                                 self.thisround = data.thisround;
+                                self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -332,7 +334,8 @@
                             callback();
                         }
                     }, function (err) {
-                        self.popTip('支付失败：' + JSON.stringify(err));
+                        self.popTip(JSON.stringify(err));
+                        oTimeout.getData = setTimeout(self.dataRender, 5000);
                         self.ischarging = false;
                     });
             },
@@ -386,7 +389,7 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.voucherList = data.list;
-                                if (data.list.can_use) {
+                                if (data.can_use) {
                                     self.filterUseVoucher();
                                 }
                                 break;
@@ -399,6 +402,7 @@
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
+                var self = this;
                 switch (ret.body.r) {
                     case 0:
                         self.turn = data.turn;
@@ -463,7 +467,7 @@
             changeStatus: function (sta) {
                 switch (sta) {
                     case 0:
-                        this.getPep();
+                        // this.getPep();
                         this.isShowGetGemPop = false;
                         this.isShowNGetGemPop = false;
                         this.isShowCountDown = true;
