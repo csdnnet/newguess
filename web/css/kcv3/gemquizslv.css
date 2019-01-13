@@ -34,7 +34,7 @@ html,body{ height:100%;}
 .calc{ height: 48px; font-size: 22px; line-height: 48px; color: #fff;} 
 .calc-pre{ padding-top:5px;}
 .calc-now{ padding-bottom:5px;}
-.calc dt { border: 1px solid rgba(78, 146, 247, 1); }
+.calc dt { border: 1px solid rgba(78, 146, 247, 1); width: 100px; text-align: center; }
 .calc dd{ border: 1px solid rgba(78, 146, 247, 1); position:relative; box-sizing:border-box; -webkit-box-flex:1; width: 148px; height:100%; text-align:center; text-align: center; }
 .calc dd span{ position: absolute; left: 82px; width: 60px; text-align: left; }
 .calc dd:last-child{ margin-right:0;} 

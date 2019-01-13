@@ -167,7 +167,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <!-- 统计 -->
                 <div class="cale-box" style="display: ;">
                     <dl class="calc calc-pre wbox" >
-                        <dt>上轮：</dt>
+                        <dt>上轮</dt>
                         <dd class="calcbox lastred">
                             <i class="i-jewel i-jewel-red"></i>
                             <span v-text="lastround[1]"></span>
@@ -186,7 +186,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </dd>
                     </dl>
                     <dl class="calc calc-now wbox">
-                        <dt>本轮：</dt>
+                        <dt>本轮</dt>
                         <dd class="calcbox thisred">
                             <i class="i-jewel i-jewel-red"></i>
                             <span v-text="thisround[1]"></span>
