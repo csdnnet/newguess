@@ -118,7 +118,7 @@
         },
         watch: {
             sta: function () {
-                if(this.sta===0){console.log(31232);this.getPep();}
+                if (this.sta === 0) { this.getPep(); }
                 this.changeStatus();
             }
         },
