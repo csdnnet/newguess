@@ -4,4 +4,7 @@ return [
     'mineraward' => [
         'class' => 'app\modules\mineraward\MinerAwardModule',
     ],
+    'luckyminer' => [
+        'class' => 'app\modules\luckyminer\LuckyMinerModule',
+    ],
 ];

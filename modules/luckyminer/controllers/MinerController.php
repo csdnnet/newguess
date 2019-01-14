@@ -32,7 +32,6 @@ class MinerController extends \app\components\CMyController {
         return parent::afterAction($action, $r);
     }
 
-    
     public function actionGemquiz() {
         $this->layout = false;
         return $this->render('gemquiz2');
