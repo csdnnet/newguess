@@ -3,6 +3,7 @@
 namespace app\modules\luckyminer\controllers;
 
 use Yii;
+use app\models\CUtil;
 use app\modules\luckyminer\components\CGameActiveRecord;
 use app\modules\luckyminer\models\TGameConfig;
 use app\modules\luckyminer\models\TGuessJewelRound;
