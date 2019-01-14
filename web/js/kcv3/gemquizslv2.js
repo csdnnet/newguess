@@ -101,8 +101,8 @@
             this.getPep();
             this.initClipboard();
             this.dataRender();
-            this.getVoucherInfo();
-            this.getVoucherList();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
         },
         computed: {
             reverseround: function () {
