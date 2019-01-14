@@ -253,10 +253,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             </div>
 
             <!--帮助-->
-            <div class="quiz-pop helpHint" style="display:none;" v-show="isShowHelpHint">
+            <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
                 <div class="g-popwp">
                     <div class="g-pop-main-big-tit">
-                        <h1>玩法说明：</h1>
+                        <h1>玩法说明</h1>
                         <ul class="quiz-help-list">
                             <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                             <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
@@ -269,9 +269,6 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                             <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                         </ul>
-                        <div class="g-popbtn">
-                            <a class="btn btn-1 helpHintBtn" @click="hideHelpHint">知道了</a>
-                        </div>
                         <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
                     </div>
                 </div>
@@ -295,14 +292,20 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
             <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
                 <div class="g-popwp">
-                    <div class="g-pop-main">
-                        <div class="g-pop-txt">
-                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
-                            <p class="ctr f40" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
+                    <div class="g-pop-main g-pop-share">
+                        <div>
+                            <p class="ctr g-pop-share-title">您的邀请码</p>
+                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
+                            
                         </div>
-                        <div class="g-popbtn g-margin-60">
+
+                        <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
                                复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                        </div>
+
+                        <div class="g-pop-txt">
+                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
                         </div>
                         <a class="g-close" @click="hideSharePop"></a>
                     </div>
@@ -403,7 +406,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="g-pop-txt">
                             <p class="text_cent ctr" v-text="textPoptip"></p>
                         </div>
-                        <div class="g-popbtn g-margin-30">
+                        <div class="g-popbtn">
                             <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
                         </div>
                         <a class="g-close err-hide" @click="hidePoptip"></a>
@@ -418,7 +421,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="g-pop-txt">
                             <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
                         </div>
-                        <div class="g-popbtn g-margin-30">
+                        <div class="g-popbtn">
                             <a class="err-hide btn btn-1" @click="useVoucher">确定</a>
                         </div>
                         <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
