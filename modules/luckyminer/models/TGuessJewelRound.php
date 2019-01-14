@@ -24,7 +24,8 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_GUESSING             = 0;
     const STATUS_LOCKED_SETTLEMENTING = 1;
     const STATUS_GAME_SETTLEMENTED    = 2;
-    const STATUS_GAME_OVER            = 3;
+    const STATUS_GAME_STATISED        = 3;
+    const STATUS_GAME_OVER            = 4;
     const MAXROUNDID                  = 100;
 
     public function tableName() {
@@ -49,10 +50,10 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
                     'box4chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box4 概率'",
-                    'box1'             => "decimal(20,8) DEFAULT 0",
-                    'box2'             => "decimal(20,8) DEFAULT 0",
-                    'box3'             => "decimal(20,8) DEFAULT 0",
-                    'box4'             => "decimal(20,8) DEFAULT 0",
+                    'box1'               => "decimal(20,8) DEFAULT 0",
+                    'box2'               => "decimal(20,8) DEFAULT 0",
+                    'box3'               => "decimal(20,8) DEFAULT 0",
+                    'box4'               => "decimal(20,8) DEFAULT 0",
                     'mul1'               => "int(11) DEFAULT NULL",
                     'mul2'               => "int(11) DEFAULT NULL",
                     'mul3'               => "int(11) DEFAULT NULL",
@@ -67,8 +68,8 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'endtime'            => "int(11) DEFAULT '0' COMMENT '本局结束时间'",
                     'nextround_block_no' => "int(11) DEFAULT '0' COMMENT '结束后休眠区块数'",
                     'status'             => "int(3) DEFAULT '0' COMMENT '本次状态'",
-                    'cost'             => "decimal(20,8) DEFAULT 0",
-                    'resultmul'        => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
+                    'cost'               => "decimal(20,8) DEFAULT 0",
+                    'resultmul'          => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
                         ), $tableOptions)->execute();
                 $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
                 $db->createCommand()->createIndex("index_start_block", $tableName, array('start_block'))->execute();
@@ -93,7 +94,7 @@ class TGuessJewelRound extends CGameActiveRecord {
         return self::$instance;
     }
 
-    public function getLastResultRound() {
+    public static function getLastResultRound() {
         $filecache = Yii::$app->filecache;
         $comresult = $filecache->get(__CLASS__ . 'lastresultround');
         if ($comresult == false) {
@@ -101,6 +102,19 @@ class TGuessJewelRound extends CGameActiveRecord {
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
             $filecache->set(__CLASS__ . 'lastresultround', $comresult, 1);
+        }
+        return $comresult;
+    }
+
+    public static function getRound($roundid, $turnid) {
+        $filecache = Yii::$app->filecache;
+        $key       = __METHOD__ . $roundid . $turnid;
+        $comresult = $filecache->get($key);
+        if (!$comresult) {
+            $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
+            $command   = TGuessJewelRound::getDb()->createCommand($sql);
+            $comresult = $command->queryOne();
+            $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 * 60 : 1);
         }
         return $comresult;
     }

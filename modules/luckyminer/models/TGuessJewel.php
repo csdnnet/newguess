@@ -52,7 +52,6 @@ class TGuessJewel extends CGameActiveRecord {
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
                     'userid'  => "int(11) NOT NULL",
-                    'type'    => "int(11) DEFAULT '1'",
                     'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
                     'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
                     'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
@@ -60,14 +59,13 @@ class TGuessJewel extends CGameActiveRecord {
                     'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
                     'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
                     'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
-                    'dot'     => "int(1) DEFAULT '0' COMMENT ''",
                     'income'  => "decimal(20,8) DEFAULT 0",
                     'ext'     => "decimal(20,8) DEFAULT 0",
                     'ext1'    => "int(11) DEFAULT '0'",
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid', 'type'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
                 $command->createIndex("index_type", $tableName, array('type'))->execute();
             }

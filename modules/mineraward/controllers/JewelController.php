@@ -19,7 +19,6 @@ use app\modules\mineraward\models\TGameUser;
 
 class JewelController extends SiteController {
 
-    // 宝石猜猜秘银
     public function actionGemquiz() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -157,8 +156,6 @@ class JewelController extends SiteController {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
-
-            $voucher = floatval($this->getRequestParam('default', 'voucher', 0));
 
             if ($money < 0.5) {
                 return $ret = [
@@ -337,6 +334,7 @@ class JewelController extends SiteController {
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
+	
         return $ret;
     }
 
