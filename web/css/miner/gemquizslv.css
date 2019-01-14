@@ -408,3 +408,64 @@ html,body{ height:100%;}
 .cun-btn-box{ width: 100%; height: 159px; }
 .cun-btn{ display: block; width: 323px; height: 103px; background: url(/img/kcv3/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close{ position:absolute; background: url(/img/kcv3/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 30px; height: 30px; right: 30px; top: 28px; }
+
+
+/*wzk*/
+.configScroll::-webkit-scrollbar{width:4px;height:4px}
+.configScroll::-webkit-scrollbar-thumb{border-radius:5px;box-shadow:inset 0 0 5px rgba(0,0,0,0.2);background:rgba(21,73,61,0.7)}
+.configScroll::-webkit-scrollbar-track{box-shadow:inset 0 0 5px rgba(0,0,0,0.2);border-radius:0;background:rgba(26,26,26,0.1)}
+.active{display:block}
+.flex{display:flex}
+.active:after{border-bottom:2px solid #fff}
+#dividends{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:110;overflow-y:scroll}
+#dividends .pledge{display:inline-block;position:relative;margin:1rem auto;width:100%;max-width:560px;background:#12a3fc;background:-webkit-linear-gradient(to right,#e481fb,#12a3fc);background:linear-gradient(to right,#e481fb,#12a3fc);background-size:100% 100%;border-radius:8px}
+#dividends .pledge .close{position:absolute;top:1.6rem;right:1.6rem;width:1.6rem;height:1.6rem}
+#dividends .pledge .close img{width:100%;height:100%}
+#dividends .pledge .tabmodule{padding:35px 20px 0;border-bottom:1px solid #c1c1c1}
+#dividends .pledge .tabmodule .tablis{display:flex;padding-right:30px}
+#dividends .pledge .tabmodule .tablis .screen{position:relative;text-align:left;padding-bottom:17px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:4%}
+#dividends .pledge .tabmodule .tablis .screen .icon{width:18px;height:18px;vertical-align:sub}
+#dividends .pledge .tabmodule .tablis .screen span{position:relative;font-size:18px;color:#fff;cursor:pointer}
+#dividends .pledge .tabmodule .tablis .screen:after{content:"";position:absolute;left:0;right:0;bottom:0}
+#dividends .pledge .contentmodule{width:100%;display:inline-block;margin-bottom:35px}
+#dividends .pledge .contentmodule .red-box{margin:30px auto 0;width:89%;background:rgba(255,255,255,0.16);border-radius:10px}
+#dividends .pledge .contentmodule .red-box .red-top{position:relative;padding:20px 20px 0}
+#dividends .pledge .contentmodule .red-box .red-top .close{position:absolute;right:20px;width:20px;height:20px}
+#dividends .pledge .contentmodule .red-box .red-top .close img{width:100%}
+#dividends .pledge .contentmodule .red-box .red-top .info{font-size:24px;color:#fff}
+#dividends .pledge .contentmodule .red-box .red-top .total{padding:14px 0}
+#dividends .pledge .contentmodule .red-box .red-top .total .icon_eos{width:26px;height:35px;vertical-align:sub;margin-right:10px}
+#dividends .pledge .contentmodule .red-box .red-top .total span{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-weight:400;font-size:36px;color:#fff}
+#dividends .pledge .contentmodule .red-box .red-top .total span.iconName{margin-left:14px;font-size:24px}
+#dividends .pledge .contentmodule .red-box .red-con{position:relative;padding:12px}
+#dividends .pledge .contentmodule .red-box .red-con .half{flex:1;position:relative}
+#dividends .pledge .contentmodule .red-box .red-con .half .icon_eos{width:1.6rem;vertical-align:sub;margin-right:8px}
+#dividends .pledge .contentmodule .red-box .red-con .half .title{font-size:20px;color:#f5f5f5}
+#dividends .pledge .contentmodule .red-box .red-con .half .value{padding:4px 0;font-weight:400;font-size:26px;color:#fff}
+#dividends .pledge .contentmodule .red-box .red-con:before{content:"";position:absolute;left:20px;right:20px;top:0;border-bottom:2px solid mediumaquamarine;opacity:.35}
+#dividends .pledge .contentmodule .nextpool .title{padding:10px 0;font-size:18px;color:#fff}
+#dividends .pledge .contentmodule .nextpool .title img{width:1.6rem;margin-top:-6px;vertical-align:middle;margin-right:.133rem}
+#dividends .pledge .contentmodule .nextpool .content{display:flex;margin:0 auto;width:89%;background:rgba(255,255,255,0.16);border-radius:10px;flex-direction:column}
+#dividends .pledge .contentmodule .nextpool .content .top_content{display:flex;width:100%}
+#dividends .pledge .contentmodule .nextpool .content .top_content .half.tophalf{text-align:right;margin-right:20px;padding:0;flex:1}
+#dividends .pledge .contentmodule .nextpool .content .top_content .half.tophalf .s__half{position:relative;padding:10px 0}
+#dividends .pledge .contentmodule .nextpool .content .top_content .half.tophalf .s__half .title{padding:0;font-size:18px;color:#cecece}
+#dividends .pledge .contentmodule .nextpool .content .top_content .half.tophalf .s__half .value{font-weight:400;font-size:24px;color:#fff}
+#dividends .pledge .contentmodule .nextpool .content .top_content .half.tophalf .s__half:first-child .value:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid rgba(194,194,194,0.35)}
+#dividends .pledge .contentmodule .nextpool .content .top_content .tophalf:first-child{text-align:left;margin-left:20px}
+#dividends .pledge .contentmodule .nextpool .content .bottom_content{border-bottom:2px solid mediumaquamarine}
+#dividends .pledge .contentmodule .nextpool .content .bottom_content .title{padding-top:20px;font-size:24px;color:#fff}
+#dividends .pledge .contentmodule .nextpool .content .bottom_content .iconName{margin:0 auto 10px;width:26px;height:35px}
+#dividends .pledge .contentmodule .nextpool .content .bottom_content .iconName img{width:100%;height:auto}
+#dividends .pledge .contentmodule .nextpool .content .bottom_content .value{font-size:24px;color:#fff}
+#dividends .module1 .tablebox{margin:20px auto;width:87%;background:rgba(194,194,194,0.35);height:510px;border-radius:10px}
+#dividends .module1 .tablebox .table{margin:0 auto;width:100%;border-radius:10px;overflow-y:scroll;height:510px;padding-right:7%}
+#dividends .module1 .tablebox .table .flex div{flex:1;color:#fff}
+#dividends .module1 .tablebox .table .rows{margin:0 auto;position:relative;height:48px;line-height:48px;width:82%;font-size:20px;color:#cecece}
+#dividends .module1 .tablebox .table .rows:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid rgba(217,217,217,0.2)}
+#dividends .module1 .tablebox .table .header{position:relative;font-size:20px;font-weight:700;color:#fff;width:101%}
+#dividends .module1 .tablebox .table .header .rows{position:relative;height:48px;line-height:48px;width:100%;font-size:20px;color:#fff;margin:0 auto}
+#dividends .module1 .tablebox .table .header .rows div{flex:1}
+#dividends .module1 .tablebox .table .header:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:4px solid rgba(255,255,255,0.4)}
+#dividends .module1 .tablebox .table .body{width:102%}
+/*wzk*/  

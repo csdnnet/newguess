@@ -93,6 +93,10 @@
                 3: 'i-jewel-blue',
                 4: 'i-jewel-purple',
             },
+            /***wzk */
+            dividends:0,//控制分红显示的tab切换
+            dividendsShow:false,//控制分红页面的显隐
+            /***wzk */
         },
         created: function () {
             this.isShowMain = true;
