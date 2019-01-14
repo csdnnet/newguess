@@ -44,6 +44,183 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
+        <template v-if="dividendsShow">
+            <div id="dividends">
+                <div class="pledge">
+                    <div  class="close">
+                        <img  src="/img/miner/poppage/close.png">
+                    </div>
+                    <div class="tabmodule module0">
+                        <div class="tablis">
+                            <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
+                                <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                            <span> 分红池</span>
+                            </div>
+                            <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
+                                <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                            <span>我的分红记录</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contentmodule module1" v-if="dividendsmodule==1">
+                        <div class="tablebox">
+                            <div  class="table configScroll">
+                                <div  class="header">
+                                    <div  class="rows flex">
+                                        <div >分红时间(UTC)</div>
+                                        <div >分红金额</div>
+                                    </div>
+                                </div> 
+                                <div  class="body">
+                                    <div  class="top">
+                                        <div  class="rows flex total">
+                                            <div >总计</div> 
+                                            <div >2910.8903&nbsp;<span >EOS</span></div>
+                                        </div>
+                                    </div> 
+                                    <div  class="content">
+                                        <div  class="rows flex">
+                                            <div >2019-01-14</div> 
+                                            <div >193.3984&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-13</div> 
+                                            <div >193.3718&nbsp;<span >EOS</span></div>
+                                        </div>
+                                        <div  class="rows flex">
+                                            <div >2019-01-12</div> 
+                                            <div >194.9862&nbsp;<span >EOS</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contentmodule" v-if="dividendsmodule==0">
+                        <div  class="red-box">
+                            <div  class="red-top">
+                                <div  class="close">
+                                    <img  src="/img/miner/poppage/question.png" class="icon_help">
+                                </div>
+                                <div  class="info">历史分红池累计</div> 
+                                <div  class="total">
+                                    <img  src="/img/miner/poppage/eosicon.png" class="icon_eos">
+                                    <span>14222</span>
+                                    <span class="iconName">EOS</span>
+                                </div>
+                            </div>
+                            <div class="red-con">
+                                <div class="flex">
+                                    <div class="half">
+                                        <div class="title">我的预期收益</div>
+                                        <div class="value">
+                                            <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                            0
+                                        </div>
+                                    </div>
+                                    <div class="half">
+                                        <div class="title">每千个LMT收益</div>
+                                        <div class="value">
+                                            <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                            0
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="nextpool">
+                            <div class="title">
+                                <img src="/img/miner/poppage/timericon.png" alt="" srcset="">
+                                下次分红时间： 00:21:25
+                            </div>
+                            <div class="content">
+                                <div class="bottom_content">
+                                    <div class="title">当天分红池</div>
+                                    <div class="iconName">
+                                        <img src="/img/miner/poppage/eosicon.png" alt="" srcset="">
+                                    </div>
+                                    <div class="value">193.2490 <span>EOS</span></div>
+                                </div>
+                                <div class="top_content">
+                                    <div class="half tophalf">
+                                        <div class="s__half">
+                                            <div class="title">我的LMT总量</div>
+                                            <div class="value">0 <span>个</span></div>
+                                        </div>
+                                        <div class="s__half">
+                                            <div class="title">LMT已生产量</div>
+                                            <div class="value">1000 <span>个</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="half tophalf">
+                                        <div class="s__half">
+                                            <div class="title">我的预期收益</div>
+                                            <div class="value">0 <span>EOS</span></div>
+                                        </div>
+                                        <div class="s__half">
+                                            <div class="title">每千个LMT收益</div>
+                                            <div class="value">0 <span>EOS</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+
+                            </div>
+                        </div>
+                    
+                    </div>
+
+                </div>
+            </div>
+        </template>
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
                 <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
