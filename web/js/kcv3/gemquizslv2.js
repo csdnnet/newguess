@@ -118,8 +118,7 @@
         },
         watch: {
             sta: function () {
-                if (this.sta === 0) { this.getPep(); }
-                this.changeStatus();
+                if (this.sta === 0 || this.sta === 2) { this.getPep(); }
             }
         },
         filters: {

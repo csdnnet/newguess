@@ -39,7 +39,7 @@ html,body{ height:100%;}
 .calc dd span{ position: absolute; left: 82px; width: 60px; text-align: left; }
 .calc dd:last-child{ margin-right:0;} 
 .calc-pre dd{ border-left: none; }
-.cale-now dt { border-top: none;}
+.calc-now dt { border-top: none;}
 .calc-now dd{ border-top: none; border-left: none;}
 .calc .i-jewel{ position:absolute; left: 42px; top: 8px; width: 30px; height: 30px;}
 .calc .i-jewel-red{ background-image:url(/img/kcv3/gemquiz/icon_guess1.png?v=2);}
