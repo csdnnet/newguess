@@ -79,8 +79,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     </p>
                     <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: none;"></a>
                     <!--                <ul class="gamelist"></ul>-->
+
+                </div>
+                <!-- 滚动消息 -->
+                <div class="header-msg">
+                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                     <div class="jewelsum">
-                        <p>本局投注总额：</p>
+                        <p >本局投注总额：</p>
                         <ul class="wbox" >
                             <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                             <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -88,11 +94,6 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
                         </ul>
                     </div>
-                </div>
-                <!-- 滚动消息 -->
-                <div class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
-                    <p v-html="textNotice">开出钻石可获得高额50倍收益哦！</p>
                 </div>
                 <!-- 分界线 -->
                 <div class="icon-box">
