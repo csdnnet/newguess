@@ -23,7 +23,8 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_GAME_WAITING         = -1;
     const STATUS_GUESSING             = 0;
     const STATUS_LOCKED_SETTLEMENTING = 1;
-    const STATUS_GAME_OVER            = 2;
+    const STATUS_GAME_SETTLEMENTED    = 2;
+    const STATUS_GAME_OVER            = 3;
     const MAXROUNDID                  = 84;
 
     public function tableName() {
@@ -59,6 +60,8 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'ctime'              => "int(11) DEFAULT '0' COMMENT '环境创建时间'",
                     'start_block'        => "int(11) DEFAULT '0' COMMENT '本局开始区块'",
                     'expire_block_no'    => "int(11) DEFAULT '0' COMMENT '允许投注区块数'",
+                    'settlement_block'   => "varchar(256) DEFAULT '' COMMENT '结算区块信息'",
+                    'resultboxid'        => "int(2) DEFAULT '0' COMMENT '结果ID'",
                     'settle_block_no'    => "int(11) DEFAULT '0' COMMENT '结算等待区块数'",
                     'settle_time'        => "int(11) DEFAULT '0' COMMENT '结算完毕时间'",
                     'endtime'            => "int(11) DEFAULT '0' COMMENT '本局结束时间'",

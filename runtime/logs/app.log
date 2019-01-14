@@ -1203,3 +1203,94 @@ $_SERVER = [
     ]
     'argc' => 2
 ]
+2019-01-14 19:15:25 [-][-][-][error][app\commands\LuckyminerController::getCommand] {"f":"getCommand","r":"99","rd":"Game Gewel init error, please set confirm config data!","t":7.8752958774567}
+    in D:\work\source\newguess\models\CUtil.php:480
+    in D:\work\source\newguess\commands\LuckyminerController.php:607
+    in D:\work\source\newguess\commands\LuckyminerController.php:113
+2019-01-14 19:15:17 [-][-][-][info][application] $_GET = []
+
+$_POST = []
+
+$_FILES = []
+
+$_COOKIE = []
+
+$_SERVER = [
+    'ACLOCAL_PATH' => '/mingw64/share/aclocal:/usr/share/aclocal'
+    'ALLUSERSPROFILE' => 'C:\\ProgramData'
+    'APPDATA' => 'C:\\Users\\13986\\AppData\\Roaming'
+    'COMMONPROGRAMFILES' => 'C:\\Program Files\\Common Files'
+    'CommonProgramFiles(x86)' => 'C:\\Program Files (x86)\\Common Files'
+    'CommonProgramW6432' => 'C:\\Program Files\\Common Files'
+    'COMPUTERNAME' => 'DESKTOP-1K46TIV'
+    'COMSPEC' => 'C:\\WINDOWS\\system32\\cmd.exe'
+    'DISPLAY' => 'needs-to-be-defined'
+    'DriverData' => 'C:\\Windows\\System32\\Drivers\\DriverData'
+    'EXEPATH' => 'C:\\Program Files\\Git'
+    'FPS_BROWSER_APP_PROFILE_STRING' => 'Internet Explorer'
+    'FPS_BROWSER_USER_PROFILE_STRING' => 'Default'
+    'GOPATH' => 'C:\\Users\\13986\\go'
+    'GOROOT' => 'C:\\Go\\'
+    'HOME' => 'C:\\Users\\13986'
+    'HOMEDRIVE' => 'C:'
+    'HOMEPATH' => '\\Users\\13986'
+    'HOSTNAME' => 'DESKTOP-1K46TIV'
+    'INFOPATH' => '/usr/local/info:/usr/share/info:/usr/info:/share/info:'
+    'LANG' => 'zh_CN.UTF-8'
+    'LOCALAPPDATA' => 'C:\\Users\\13986\\AppData\\Local'
+    'LOGONSERVER' => '\\\\DESKTOP-1K46TIV'
+    'MANPATH' => '/mingw64/share/man:/usr/local/man:/usr/share/man:/usr/man:/share/man:'
+    'MAVEN_HOME' => 'D:\\maven'
+    'MAVEN_OPTS' => ' -Xms128m -Xmx512m -Duser.language=zh -Dfile.encoding=UTF-8'
+    'MSYSTEM' => 'MINGW64'
+    'NUMBER_OF_PROCESSORS' => '4'
+    'OLDPWD' => '/d/work/source/newguess/components'
+    'OneDrive' => 'C:\\Users\\13986\\OneDrive'
+    'OS' => 'Windows_NT'
+    'PATH' => 'C:\\Users\\13986\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\13986\\bin;C:\\Python37\\Scripts;C:\\Python37;C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath;C:\\ProgramData\\Oracle\\Java\\javapath;C:\\Program Files (x86)\\Intel\\iCLS Client;C:\\Program Files\\Intel\\iCLS Client;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\DAL;C:\\Program Files (x86)\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files\\Intel\\Intel(R) Management Engine Components\\IPT;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Program Files\\Git\\cmd;C:\\WINDOWS\\System32\\OpenSSH;D:\\maven\\bin;C:\\Program Files\\Microsoft VS Code\\bin;D:\\wamp64\\bin\\php\\php7.2.4;C:\\composer;C:\\Go\\bin;C:\\Users\\13986\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files\\Microsoft VS Code\\bin;C:\\Users\\13986\\AppData\\Roaming\\Composer\\vendor\\bin;%GOPATH%\\bin;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl'
+    'PATHEXT' => '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW'
+    'PKG_CONFIG_PATH' => '/mingw64/lib/pkgconfig:/mingw64/share/pkgconfig'
+    'PLINK_PROTOCOL' => 'ssh'
+    'PRINTER' => 'Microsoft Print to PDF'
+    'PROCESSOR_ARCHITECTURE' => 'AMD64'
+    'PROCESSOR_IDENTIFIER' => 'Intel64 Family 6 Model 158 Stepping 9, GenuineIntel'
+    'PROCESSOR_LEVEL' => '6'
+    'PROCESSOR_REVISION' => '9e09'
+    'ProgramData' => 'C:\\ProgramData'
+    'PROGRAMFILES' => 'C:\\Program Files'
+    'ProgramFiles(x86)' => 'C:\\Program Files (x86)'
+    'ProgramW6432' => 'C:\\Program Files'
+    'PS1' => '\\[\\033]0;$TITLEPREFIX:${PWD//[^[:ascii:]]/?}\\007\\]\\n\\[\\033[32m\\]\\u@\\h \\[\\033[35m\\]$MSYSTEM \\[\\033[33m\\]\\w\\[\\033[36m\\]`__git_ps1`\\[\\033[0m\\]\\n$ '
+    'PSModulePath' => 'C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules'
+    'PUBLIC' => 'C:\\Users\\Public'
+    'PWD' => '/d/work/source/newguess'
+    'SESSIONNAME' => 'Console'
+    'SHELL' => 'C:\\Program Files\\Git\\usr\\bin\\bash'
+    'SHLVL' => '1'
+    'SSH_ASKPASS' => '/mingw64/libexec/git-core/git-gui--askpass'
+    'SYSTEMDRIVE' => 'C:'
+    'SYSTEMROOT' => 'C:\\WINDOWS'
+    'TEMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TERM' => 'xterm'
+    'TMP' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'TMPDIR' => 'C:\\Users\\13986\\AppData\\Local\\Temp'
+    'USERDOMAIN' => 'DESKTOP-1K46TIV'
+    'USERDOMAIN_ROAMINGPROFILE' => 'DESKTOP-1K46TIV'
+    'USERNAME' => '13986'
+    'USERPROFILE' => 'C:\\Users\\13986'
+    'VBOX_MSI_INSTALL_PATH' => 'D:\\Program Files\\Oracle\\VirtualBox\\'
+    'WINDIR' => 'C:\\WINDOWS'
+    '_' => '/usr/bin/winpty'
+    'PHP_SELF' => './yii-test'
+    'SCRIPT_NAME' => './yii-test'
+    'SCRIPT_FILENAME' => './yii-test'
+    'PATH_TRANSLATED' => './yii-test'
+    'DOCUMENT_ROOT' => ''
+    'REQUEST_TIME_FLOAT' => 1547464517.0952
+    'REQUEST_TIME' => 1547464517
+    'argv' => [
+        0 => './yii-test'
+        1 => 'luckyminer/run'
+    ]
+    'argc' => 2
+]
