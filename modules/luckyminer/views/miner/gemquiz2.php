@@ -8,8 +8,8 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 if (YII_ENV_DEV) {
-    $bundler->css[] = 'css/kcv3/public.css';
-    $bundler->css[] = 'css/kcv3/gemquizslv.css';
+    $bundler->css[] = 'css/miner/public.css';
+    $bundler->css[] = 'css/miner/gemquizslv.css';
 
 
     $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -17,16 +17,16 @@ if (YII_ENV_DEV) {
     $bundler->js[] = 'js/lib/vue-resource.min.js';
 
 
-    $bundler->js[] = 'js/kcv3/gemquizslv2.js';
+    $bundler->js[] = 'js/miner/gemquizslv2.js';
 } else {
-    $bundler->css[] = 'css/kcv3/public.min.css';
-    $bundler->css[] = 'css/kcv3/gemquizslv.min.css';
+    $bundler->css[] = 'css/miner/public.min.css';
+    $bundler->css[] = 'css/miner/gemquizslv.min.css';
 
     $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
 
 
-    $bundler->js[] = 'js/kcv3/gemquizslv2.min.js';
+    $bundler->js[] = 'js/miner/gemquizslv2.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -53,17 +53,17 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         <div id="guess" style="height: 100%;">
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/kcv3/gemquiz/loading.gif" /></div>
+                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
             </div>
 
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
                 <div class="header-notice">
                     <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <img class="header-center" src="/img/kcv3/gemquiz/own.png?v=2" />
+                        <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" />
                     </a>
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                    <img class="header-share" src="/img/kcv3/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                    <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -91,7 +91,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
                 <!-- 滚动消息 -->
                 <div class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <img src="/img/miner/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice">开出钻石可获得高额50倍收益哦！</p>
                 </div>
                 <!-- 分界线 -->
@@ -325,7 +325,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
@@ -345,7 +345,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>

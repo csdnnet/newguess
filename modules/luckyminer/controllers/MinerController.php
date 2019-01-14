@@ -35,7 +35,7 @@ class MinerController extends \app\components\CMyController {
     
     public function actionGemquiz() {
         $this->layout = false;
-        return $this->render('gemquiz');
+        return $this->render('gemquiz2');
     }
 
     private $devtype = 0;

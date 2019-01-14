@@ -1,0 +1,675 @@
+(function (window, undefined) {
+    'use strict';
+    /*配置信息*/
+    var ua = navigator.userAgent.toLowerCase(),
+        gamename = 'mineraward';
+    var interfaceDebug = (isDev ? '?debug=1' : '');
+    var oInterface = {
+        reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
+        gemTap: "/" + gamename + "/jewel/click" + interfaceDebug, //下注接口
+        getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
+        getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
+        getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
+        getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
+        getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
+        getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
+        getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
+        getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
+        useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
+    };
+
+    var oTimeout = {
+        getData: null,
+        timeDown: null,
+    };
+
+    var mainCon = new Vue({
+        el: '#guess',
+        data: {
+            /** [game data] */
+            roundId: 0,
+            turnId: 0,
+            round: 0,
+            typeId: 1,
+            sta: 0,
+            result: 1,
+            crypto: 0,
+            my: 0,
+            pool: 0,
+            timeLft: 0,
+            supmul: 40,
+            turncost: 1,
+            turnDefault: 1,
+            turnMax: 100,
+            turnMin: 0.5,
+            countDownSecond: 0,
+            lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            turn: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            myturn: { 1: 0, 2: 0, 3: 0, 4: 0 },
+
+            canUseVoucherCode: '',
+            voucherList: [],
+
+            /** [game status] */
+            isRe: false,
+            isGemHint: false,
+            lsround: false,
+            isTimeDown: false,
+            ischarging: false,
+
+            lockGetVoucher: false,
+
+            /** [pop isvisible] */
+            isShowMain: false,
+            isShowLoading: false,
+            isShowHelpHint: false,
+            isShowGetGemPop: false,
+            isShowNGetGemPop: false,
+            isShowWaitCut: false,
+            isShowCountDown: false,
+            isShowPoptip: false,
+            isShowRecharge: false,
+            isShowErrPop: false,
+            isShowMaxGemPop: false,
+            isShowRechargePop: false,
+            isShowSharePop: false,
+            isShowLoadingDiv: true,
+            isShowCouponPop: false,
+            isUseVoucherPoptip: false,
+
+            /** [game text] */
+            textPoptip: '',
+            textErrtip: '',
+            textMaxGemtip: '',
+            textTipResult: '很遗憾，您没有获得收益',
+            textNotice: '开出钻石可获得高额50倍收益哦！',
+            textUseVoucherPoptip: '',
+
+            /** [game config] */
+            jewelcnf: {
+                1: 'i-jewel-red',
+                2: 'i-jewel-green',
+                3: 'i-jewel-blue',
+                4: 'i-jewel-purple',
+            },
+        },
+        created: function () {
+            this.isShowMain = true;
+            this.isShowLoadingDiv = false;
+            this.initAnimate();
+            this.getPep();
+            this.initClipboard();
+            this.dataRender();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
+        },
+        computed: {
+            reverseround: function () {
+                if (!this.round) return '';
+                return this.round.split('').reverse().join('');
+            },
+            floatMy: function () {
+                return genFloat(this.my);
+            },
+            getPool: function () {
+                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
+            },
+        },
+        watch: {
+            sta: function () {
+                if (this.sta === 0 || this.sta === 2) { this.getPep(); }
+            }
+        },
+        filters: {
+        },
+        methods: {
+            /*矿石投注*/
+            gemTap: function (_typeid) {
+                var self = this;
+                self.isShowLoading = true;
+
+                //如果有可以使用的代金券
+                if (self.canUseVoucherCode) {
+                    self.isUseVoucherPoptip = true;
+                    self.isShowLoading = false;
+                    return;
+                }
+
+                /*投注请求*/
+                var reqData = {
+                    clickid: _typeid,
+                    roundid: self.roundId,
+                    turnid: self.turnId,
+                    crypto: self.turncost,
+                };
+
+                self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.isShowLoading = false;
+                        self.updateGameInfo(ret);
+                    }, function (err) {
+                        self.isShowLoading = false;
+                        self.popTip('网络不好，请稍后再试');
+                    });
+            },
+            useVoucherReq: function (typeId, code) {
+                var self = this;
+                self.isShowLoading = true;
+
+                /*投注请求*/
+                var reqData = {
+                    clickid: typeId,
+                    roundid: self.roundId,
+                    turnid: self.turnId,
+                    v_code: code,
+                };
+                self.$http.post(oInterface.useVoucher, reqData, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.isShowLoading = false;
+                        self.updateGameInfo(ret);
+                        //如果下注成功。则取消代金券码
+                        if (ret.body.r === 0) self.canUseVoucherCode = '';
+                    }, function (err) {
+                        self.isShowLoading = false;
+                        self.popTip('网络不好，请稍后再试');
+                    });
+            },
+            /*获得用户水晶数量*/
+            getPep: function () {
+                var self = this;
+                this.$http.post(oInterface.getPep, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.crypto = data.crypto;
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },
+            recharge: function () {
+                var value = this.$refs.paynumber.value;
+                if (value > 0) {
+                    //支付
+                    if (!this.ischarging && (this.ischarging = true)) {
+                        var self = this;
+                        self.$http.post(oInterface.getPay, {
+                            crypto: value
+                        }, { emulateJSON: true })
+                            .then(function (ret) {
+                                var data = ret.body.data;
+                                switch (ret.body.r) {
+                                    case 0:
+                                        var trade_no = data.trade_no;
+                                        if (typeof BlockCity !== "undefined") {
+                                            BlockCity.choosePay({
+                                                tradeNo: trade_no,
+                                                success: function () {
+                                                    self.getPep();  //支付成功刷新gxc数量
+                                                    self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                    self.isShowRechargePop = false;
+                                                    self.ischarging = false;
+                                                },
+                                                fail: function (error) {
+                                                    self.popTip('支付失败：' + JSON.stringify(error));
+                                                    self.ischarging = false;
+                                                },
+                                                cancel: function () {
+                                                    console.log('取消支付');
+                                                    self.ischarging = false;
+                                                }
+                                            });
+                                        }
+                                        break;
+                                    default:
+                                        self.popTip(ret.body.rd);
+                                        self.ischarging = false;
+                                }
+                            }, function (err) {
+                                self.popTip('支付失败：' + JSON.stringify(err));
+                                self.ischarging = false;
+                            });
+                    }
+                }
+            },
+            /*页面加载时数据渲染*/
+            dataRender: function (callback) {
+                var self = this;
+                clearTimeout(oTimeout.getData);
+                this.$http.post(oInterface.getData, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                var _topData, _godNum, _tid, _dLeft, _useridList = "", data = ret.body.data;
+                                self.sta = parseInt(data.status);
+                                _tid = parseInt(data.turnid);
+                                self.myturn = data.myturn;
+                                self.result = data.chess;
+                                self.turn = data.turn;
+                                self.my = data.my;
+                                self.round = data.round;
+                                self.lastround = data.lastround;
+                                self.roundId = data.roundid;
+                                if (self.turnId !== _tid) {
+                                    self.turnId = _tid;
+                                    self.isRe = true;
+                                }
+                                self.thisround = data.thisround;
+                                self.changeStatus(self.sta);
+                                switch (self.sta) {
+                                    case 0:
+                                        /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
+                                        self.isShowWaitCut = false;
+                                        oTimeout.getData = setTimeout(self.dataRender, 3 * 1000);
+                                        self.timeLft = data.left;
+                                        self.isTimeDown = true;
+                                        self.timeDown(data.left);
+                                        self.initGem();
+                                        break;
+                                    case 1:
+                                        self.isTimeDown = false;
+                                        self.isShowWaitCut = true;
+                                        /*循环状态直到状态2*/
+                                        oTimeout.getData = setTimeout(self.dataRender, 3000);
+                                        break;
+                                    case 2:
+                                    case - 2:
+                                        _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
+                                        self.isTimeDown = false;
+                                        if (self.isRe) {
+                                            _topData = data.top || {};
+                                            var userid = _topData.minerid || "";
+                                            _godNum = _topData.god || 0;
+                                            if (userid.length > 1) {
+                                                _useridList = userid[0] + '等' + userid.length + '人';
+                                            } else {
+                                                _useridList = userid[0] || "";
+                                            }
+                                            self.isShowWaitCut = false;
+                                            /*根据开奖结果添加水晶样式*/
+                                            self.gem();
+                                            if (genFloat(_godNum) > 0.01) {
+                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                            } else {
+                                                self.textNotice = '上局无人猜中';
+                                            }
+                                            self.isRe = false;
+                                        }
+                                        /*判断是否系统维护中*/
+                                        if (self.sta === -2) {
+                                            oTimeout.getData = setTimeout(function () {
+                                                self.popTip('系统正在维护中');
+                                                oTimeout.getData = setTimeout(self.dataRender, 5000);
+                                            }, _dLeft * 1000);
+                                        } else {
+                                            oTimeout.getData = setTimeout(self.dataRender, _dLeft * 1000);
+                                        }
+                                        break;
+                                    default:
+                                        self.popTip(ret.body.rd);
+                                }
+                                self.pool = data.pool || 0;
+                                break;
+                            case - 501:
+                            case 403: // useid失效
+                            case 132: // sessionid失效
+                            case 133: // origin失效
+                                if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
+                                    window.location.href = auth_url;
+                                break;
+                            default:
+                                self.popTip(ret.body.rd);
+                                oTimeout.getData = setTimeout(self.dataRender, 5000);
+                        }
+                        if (typeof callback === "function") {
+                            // Call it, since we have confirmed it is callable
+                            callback();
+                        }
+                    }, function (err) {
+                        self.popTip(JSON.stringify(err));
+                        oTimeout.getData = setTimeout(self.dataRender, 5000);
+                        self.ischarging = false;
+                    });
+            },
+            getVoucher: function () {
+                var self = this;
+                if (!self.lockGetVoucher) {
+                    self.lockGetVoucher = true;
+                    this.$http.post(oInterface.getVoucher, {
+                    }, { emulateJSON: true })
+                        .then(function (ret) {
+                            var data = ret.body.data;
+                            switch (ret.body.r) {
+                                case 0:
+                                    self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                    self.getVoucherList();
+                                    self.isShowCouponPop = false;
+                                    break;
+                                default:
+                                    self.popTip(ret.body.rd);
+                            }
+                            self.lockGetVoucher = false;
+                        }, function (err) {
+                            self.popTip(err);
+                            self.lockGetVoucher = false;
+                        });
+                }
+            },
+            getVoucherInfo: function () {
+                var self = this;
+                this.$http.post(oInterface.getVoucherInfo, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowCouponPop = true;
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },
+            getVoucherList: function () {
+                var self = this;
+                this.$http.post(oInterface.getVoucherList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.voucherList = data.list;
+                                if (data.can_use) {
+                                    self.filterUseVoucher();
+                                }
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },
+            updateGameInfo: function (ret) {
+                var data = ret.body.data;
+                var self = this;
+                switch (ret.body.r) {
+                    case 0:
+                        self.turn = data.turn;
+                        self.crypto = data.crypto;
+                        self.myturn = data.myturn;
+                        break;
+                    /*本局结束*/
+                    case 1:
+                    /*正在切割*/
+                    case 2:
+                        self.textErrtip = ret.body.rd;
+                        self.isShowErrPop = true;
+                        setTimeout(function () {
+                            self.isShowErrPop = false;
+                        }, 600);
+                        break;
+                    /*本局结束*/
+                    case 3:
+                        self.popTip(ret.body.rd);
+                        self.dataRender();
+                        break;
+                    /*投注次数达到上限*/
+                    case - 1:
+                        self.textMaxGemtip = ret.body.rd;
+                        self.isShowMaxGemPop = true;
+                        setTimeout(function () {
+                            self.isShowMaxGemPop = false;
+                        }, 600);
+                        break;
+                    /*余额不足*/
+                    case -2:
+                        self.isShowRecharge = true;
+                        break;
+                    default:
+                        self.popTip(ret.body.rd);
+                }
+            },
+            filterUseVoucher: function () {
+                for (var i = 0; i < this.voucherList.length; i++) {
+                    if (this.voucherList[i].status == 0) {
+                        this.canUseVoucherCode = this.voucherList[i].code;
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        return;
+                    }
+                }
+            },
+            useVoucher: function () {
+                this.isUseVoucherPoptip = false;
+                this.useVoucherReq(this.typeId, this.canUseVoucherCode);
+            },
+            /*倒计时*/
+            timeDown: function (time) {
+                clearTimeout(oTimeout.timeDown);
+                if (this.timeLft - time < 1) time = this.timeLft;
+                this.countDownSecond = time;
+                if (time <= 0) return false;
+                time--;
+                this.timeLft = time;
+                oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
+            },
+            /*改变状态*/
+            changeStatus: function (sta) {
+                switch (sta) {
+                    case 0:
+                        // this.getPep();
+                        this.isShowGetGemPop = false;
+                        this.isShowNGetGemPop = false;
+                        this.isShowCountDown = true;
+                        break;
+                    case 1:
+                        this.isShowGetGemPop = false;
+                        this.isShowNGetGemPop = false;
+                        this.isShowCountDown = false;
+                        break;
+                    case 2:
+                        this.isShowCountDown = false;
+                        break;
+                }
+            },
+            /*初始化矿石位置及样式*/
+            initGem: function () { },
+            /*大奖跑马灯效果*/
+            info: function () { },
+            /*结果页弹层*/
+            gem: function () {
+                if (this.my === 0) {
+                    if (this.myturn[1] !== 0 || this.myturn[2] !== 0 || this.myturn[3] !== 0 || this.myturn[4] !== 0) {
+                        this.textTipResult = '很遗憾，您没有获得收益';
+                    } else {
+                        this.textTipResult = '真可惜，您没有参与本局游戏';
+                    }
+                    this.isShowNGetGemPop = true;
+                } else {
+                    this.isShowGetGemPop = true;
+                }
+            },
+            showHelpHint: function () {
+                this.isShowHelpHint = true;
+            },
+            hideHelpHint: function () {
+                this.isShowHelpHint = false;
+            },
+            popTip: function (msg) {
+                this.textPoptip = msg;
+                this.isShowPoptip = true;
+            },
+            hidePoptip: function () {
+                this.isShowPoptip = false;
+            },
+            chooseGems: function (typeId) {
+                this.typeId = typeId;
+            },
+            setTurnDouble: function () {
+                this.turncost = this.turncost * 2;
+                if (this.turncost > this.turnMax) this.turncost = this.turnMax;
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            setTurnAdd: function () {
+                this.turncost = genFloat(this.turncost) + 1;
+                if (this.turncost > this.turnMax) this.turncost = this.turnMax;
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            setTurnReduce: function () {
+                this.turncost = this.turncost - 1;
+                if (this.turncost < this.turnMin) this.turncost = this.turnMin;
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            setTurnMax: function () {
+                this.turncost = genFloat(this.turnMax);
+                if (this.turncost > this.crypto) this.turncost = this.crypto;
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            setTurnHalve: function () {
+                this.turncost /= 2;
+                if (this.turncost < this.turnMin) this.turncost = this.turnMin;
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            setTurnReset: function () {
+                this.turncost = genFloat(this.turncost).toFixed(2);
+            },
+            //充值
+            showPaypop: function () {
+                this.isShowRechargePop = true;
+                this.isShowRecharge = false;
+            },
+            //移除loading效果
+            completeLoading: function () {
+                this.isShowLoadingDiv = false;
+            },
+            //展示loading效果
+            showLoading: function () {
+                this.isShowLoadingDiv = true;
+            },
+            //初始化剪切板
+            initClipboard: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyshare');
+                clipboard.on('success', function (e) {
+                    self.popTip('复制成功');
+                    self.isShowSharePop = false;
+                });
+            },
+            //初始化矿工动画
+            initAnimate: function () {
+                var imgArr = [];
+                for (var i = 0, imgLen = 13; i < imgLen; i++) {
+                    imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+                }
+
+                loadImage(imgArr, function (newimgArr) {
+                    animation(document.getElementById('i-kuanggong'), newimgArr);
+                });
+            },
+            hideRechargePop: function () {
+                this.isShowRechargePop = false;
+            },
+            hideGetGemPop: function () {
+                this.isShowGetGemPop = false;
+                this.isShowNGetGemPop = false;
+            },
+            hideRecharge: function () {
+                this.isShowRecharge = false;
+            },
+            showSharePop: function () {
+                this.isShowSharePop = true;
+            },
+            hideSharePop: function () {
+                this.isShowSharePop = false;
+            },
+            hideCouponPop: function () {
+                this.isShowCouponPop = false;
+            },
+            hideUseVoucherPoptip: function () {
+                this.isUseVoucherPoptip = false;
+            },
+        }
+    });
+
+    (function initHtml() {
+        var zoomH = window.innerHeight * 0.8 / 1334,
+            zoomW = window.innerWidth / 750;
+
+        // /*缩放*/
+        // $('div.quiz,div.g-popwp').css({
+        //     "-webkit-transform-origin": "top left",
+        //     "-webkit-transform": "scale(" + zoomW + ")",
+        //     "height": 1334,
+        //     "width": 750,
+        // });
+
+        for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
+            quiz[j].style.transformOrigin = "top left";
+            quiz[j].style.transform = "scale(" + zoomW + ")";
+            quiz[j].style.height = '1334px';
+            quiz[j].style.width = '750px';
+        }
+
+        for (var k = 0, popwp = document.getElementsByClassName('g-popwp'), popwpLen = popwp.length; k < popwpLen; k++) {
+            popwp[k].style.transformOrigin = "top left";
+            popwp[k].style.transform = "scale(" + zoomW + ")";
+            popwp[k].style.height = '1334px';
+            popwp[k].style.width = '750px';
+        }
+
+        for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
+            a[i].addEventListener('touchstart', function () { }, false);
+        }
+
+        document.addEventListener('visibilitychange', function () { //浏览器切换事件
+            if (document.visibilityState != 'hidden') { //状态判断
+                mainCon.showLoading();
+                mainCon.dataRender(mainCon.completeLoading);
+            }
+        });
+    })();
+
+    function genFloat(number) {
+        return Math.floor(parseFloat(number) * 100) / 100;
+    }
+
+    function animation(ele, imgArr) {
+        var index = 0;
+        var imgsLen = imgArr.length;
+
+        (function run() {
+            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+            index++;
+            if (index >= imgsLen) {
+                index = 0;
+            }
+            setTimeout(run, 40);
+        })();
+    }
+
+    function loadImage(arr, callback) {
+        var len = arr.length, completenum = 0, arrimg = [];
+
+        function imgloadComplete() {
+            completenum++;
+            if (completenum >= len) {
+                callback(arrimg);
+            }
+        }
+
+        for (var i = 0; i < len; i++) {
+            arrimg[i] = new Image();
+            arrimg[i].src = arr[i];
+            arrimg[i].onload = imgloadComplete;
+        }
+    }
+})(window);
