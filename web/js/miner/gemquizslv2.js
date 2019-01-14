@@ -5,13 +5,13 @@
         gamename = 'luckyminer';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
-        reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
-        gemTap: "/" + gamename + "/jewel/click" + interfaceDebug, //下注接口
-        getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
-        getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
-        getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
-        getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
-        getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
+        reset: "/" + gamename + "/miner/reset" + interfaceDebug, //重置下注接口
+        gemTap: "/" + gamename + "/miner/click" + interfaceDebug, //下注接口
+        getData: "/" + gamename + "/miner/info" + interfaceDebug, //获得各种信息接口
+        getPep: "/" + gamename + "/miner/crypto" + interfaceDebug, //单独获取用户资产
+        getPay: "/" + gamename + "/miner/pay" + interfaceDebug, //充值
+        getWithdraw: "/" + gamename + "/miner/withdraw" + interfaceDebug, //提现
+        getUserinfo: "/" + gamename + "/miner/get-userinfo" + interfaceDebug, //获取用户信息
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
         getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
         getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
