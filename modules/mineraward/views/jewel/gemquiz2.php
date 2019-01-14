@@ -10,21 +10,15 @@ YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 if (YII_ENV_DEV) {
     $bundler->css[] = 'css/kcv3/public.css';
     $bundler->css[] = 'css/kcv3/gemquizslv.css';
-
-
     $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
-
-
     $bundler->js[] = 'js/kcv3/gemquizslv2.js';
 } else {
     $bundler->css[] = 'css/kcv3/public.min.css';
     $bundler->css[] = 'css/kcv3/gemquizslv.min.css';
-
     $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[] = 'js/lib/vue-resource.min.js';
-
 
     $bundler->js[] = 'js/kcv3/gemquizslv2.min.js';
 }

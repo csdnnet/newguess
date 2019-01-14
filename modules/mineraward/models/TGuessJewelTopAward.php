@@ -222,31 +222,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return array('working' => 0, 'left' => 0);
     }
 
-    public function getUserSilver($userid, $timeid = '') {
-        $id        = $timeid ? $timeid : date("Ymd");
-        $hour      = date("H");
-        $timedelta = $this->getDeltaTime($id);
-        if ($timedelta && $timedelta['status'] > self::STATUS_PREPARE) {
-            try {
-                $starthour = intval($timedelta['start']);
-                $endhour   = intval($timedelta['end']);
-
-                $starttime = strtotime(date("$id " . $starthour . ':00:00'));
-                $endtime   = strtotime(date("$id " . $endhour . ':00:00'));
-
-                $sql     = "select sum(income) income from t_game_guess_jewel_sliver where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $user    = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
-                $sql     = "select sum(income) income from t_game_guess_jewel_sliver_ios where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $userios = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
-                return intval((($user && isset($user['income'])) ? intval($user['income']) : 0) + (($userios && isset($userios['income'])) ? intval($userios['income']) : 0));
-            } catch (Exception $ex) {
-                echo "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-            }
-        }
-        return 0;
-    }
-
     public function setToplist() {
         $start     = microtime(true);
         $startmem  = memory_get_usage();
@@ -492,18 +467,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $totalcost += $cost;
                         try {
                             TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-//                            $gamename = $user['type'] == GANDROID_ID ? "guessjewelsliver" : "guessjewelsliverios";
-//                            $transaction = TGameConfig::getDb()->beginTransaction();
-//                            $sql = "select income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE name='{$gamename}'";
-//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
-//
-//                            $outmax = intval($guessjewelconfig['outmax']);
-//                            if ((intval($guessjewelconfig['income']) - $cost) < intval($guessjewelconfig['maxloss'])) {
-//                                $outmax = 1;
-//                            }
-//                            $sql = "update " . TGameConfig::tableName() . " set outmax={$outmax},income=income-{$cost} WHERE name='{$gamename}'";
-//                            TGameConfig::getDb()->createCommand($sql)->execute();
-//                            $transaction->commit();
                         } catch (Exception $ex) {
                             if ($transaction) {
                                 $transaction->rollback();
@@ -549,18 +512,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $totalcost += $cost;
                         try {
                             TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-//                            $gamename = $user['type'] == GANDROID_ID ? "guessjewelsliver" : "guessjewelsliverios";
-//                            $transaction = TGameConfig::getDb()->beginTransaction();
-//                            $sql = "select income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE name='{$gamename}'";
-//                            $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
-//
-//                            $outmax = intval($guessjewelconfig['outmax']);
-//                            if ((intval($guessjewelconfig['income']) - $cost) < intval($guessjewelconfig['maxloss'])) {
-//                                $outmax = 1;
-//                            }
-//                            $sql = "update " . TGameConfig::tableName() . " set outmax={$outmax},income=income-{$cost} WHERE name='{$gamename}'";
-//                            TGameConfig::getDb()->createCommand($sql)->execute();
-//                            $transaction->commit();
                         } catch (Exception $ex) {
                             if ($transaction) {
                                 $transaction->rollback();

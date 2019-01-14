@@ -32,7 +32,7 @@ class TGuessJewel extends CGameActiveRecord {
     const SUPER_MULTI                 = 40;
     const SUPER_STEP                  = 10000;
 
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
@@ -50,28 +50,34 @@ class TGuessJewel extends CGameActiveRecord {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
                     'roundid' => "int(11) NOT NULL",
+                    'turnid'  => "int(11) NOT NULL",
                     'userid'  => "int(11) NOT NULL",
                     'type'    => "int(11) DEFAULT '1'",
-                    'box1'    => "int(11) unsigned DEFAULT '0' COMMENT 'First box click number'",
-                    'box2'    => "int(11) DEFAULT '0' COMMENT 'Second box click number'",
-                    'box3'    => "int(11) DEFAULT '0' COMMENT 'Third box click number'",
-                    'box4'    => "int(11) DEFAULT '0' COMMENT 'Four box click number'",
+                    'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
+                    'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
+                    'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
+                    'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
                     'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
                     'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
                     'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
-                    'dot'     => "int(1) NOT NULL DEFAULT '0' COMMENT 'dot 0:false,1:true'",
-                    'income'  => "int(11) DEFAULT '0'",
-                    'ext'     => "int(11) DEFAULT '0'",
+                    'dot'     => "int(1) DEFAULT '0' COMMENT ''",
+                    'income'  => "decimal(20,8) DEFAULT 0",
+                    'ext'     => "decimal(20,8) DEFAULT 0",
                     'ext1'    => "int(11) DEFAULT '0'",
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
+                    'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'userid', 'type'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid', 'type'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
                 $command->createIndex("index_type", $tableName, array('type'))->execute();
             }
         }
 
         return self::$tablename = $tableName;
+    }
+
+    public function transformBoxData($boxdata) {
+        return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
     }
 
     private static $instance = null;
@@ -95,16 +101,16 @@ class TGuessJewel extends CGameActiveRecord {
      * @param type $turnid
      * @param type $resultboxid
      */
-    public function extfunc($roundid,  $resultboxid) {
-        $this->report($roundid,  $resultboxid);
+    public function extfunc($roundid, $turnid, $resultboxid) {
+        $this->report($roundid, $turnid, $resultboxid);
     }
 
-    public function report($roundid, $resultboxid) {
+    public function report($roundid, $turnid, $resultboxid) {
         try {
-            $sql            = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} ";
+            $sql            = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
             $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
 
-            $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND status>=" . TGuessJewel::STATUS_UNREAD_BY_USER;
+            $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status>=" . TGuessJewel::STATUS_UNREAD_BY_USER;
             $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
             if ($lastguessJewel && $alluser && count($alluser) > 0) {
@@ -116,7 +122,7 @@ class TGuessJewel extends CGameActiveRecord {
             //echo "\r\n 统计上报结束！\r\n";
             unset($alluser);
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "统计上报异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "统计上报异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
     }
 

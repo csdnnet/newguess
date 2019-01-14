@@ -48,7 +48,7 @@ class GXCApi {
      * @return boolean
      */
     public static function getUserInfo($userid) {
-        $uid  = \app\modules\mineraward\models\TGameUser::getUIDByUserId($userid);
+        $uid  = \app\modules\luckyminer\models\TGameUser::getUIDByUserId($userid);
         $curl = new \linslin\yii2\curl\Curl();
         $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
         $info = $curl->get($url);
@@ -65,7 +65,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => self::getHost() . "/mineraward/jewel/gemquiz?shared=" . $userid
+            "url"     => self::getHost() . "/luckyminer/jewel/gemquiz?shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)

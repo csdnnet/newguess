@@ -82,7 +82,7 @@ class TSendmail extends \yii\db\ActiveRecord {
     }
 
     /**
-     * ·¢ËÍÓÊ¼þ£¨½«´æÈëÊý¾Ý¿âÖÐÐèÒª·¢ËÍµÄÓÊ¼þ¶¨Ê±·¢ËÍ³öÈ¥£©
+     * å‘é€é‚®ä»¶ï¼ˆå°†å­˜å…¥æ•°æ®åº“ä¸­éœ€è¦å‘é€çš„é‚®ä»¶å®šæ—¶å‘é€å‡ºåŽ»ï¼‰
      */
     public function sendWarningFromDb() {
         $sql   = "select * from " . TSendmail::tableName() . " where status=0";
@@ -92,18 +92,18 @@ class TSendmail extends \yii\db\ActiveRecord {
             foreach ($rows as $id => $row) {
                 try {
                     $addr_array = json_decode($row['mailto'], true);
-                    self::sendWarningMailNow($addr_array, $row['title'] . " ¡¾WARNING COUNT:" . $row['count'] . "¡¿", $row['content']);
+                    self::sendWarningMailNow($addr_array, $row['title'] . " ã€WARNING COUNT:" . $row['count'] . "ã€‘", $row['content']);
                     $sql        = "update " . TSendmail::tableName() . " set status=1 where id=" . $row['id'];
                     self::getDb()->createCommand($sql)->execute();
                 } catch (\Exception $exc) {
-                    $error .= "ÓÊ¼þ·¢ËÍÊ§°Ü£º" . json_encode($row) . "\r\nÔµÓÉ£º" . json_encode($exc->getMessage()) . "\n";
+                    $error .= "é‚®ä»¶å‘é€å¤±è´¥ï¼š" . json_encode($row) . "\r\nç¼˜ç”±ï¼š" . json_encode($exc->getMessage()) . "\n";
                 }
             }
         }
         return $error;
     }
 
-    public static function sendWarningMailLater($mail_to, $subject, $msg, $compose = NULL, $from_title = 'ºóÌ¨¸æ¾¯ÓÊ¼þ') {
+    public static function sendWarningMailLater($mail_to, $subject, $msg, $compose = NULL, $from_title = 'åŽå°å‘Šè­¦é‚®ä»¶') {
         try {
             $webhook     = "https://oapi.dingtalk.com/robot/send?access_token=b2aba5004382d36fdb961a59034691a7d1f8d9285cd99339a3e685a66936dd73";
             $message     = "Subject:" . $subject . "---" . $from_title . " msg:" . $msg;
@@ -116,7 +116,7 @@ class TSendmail extends \yii\db\ActiveRecord {
         return self::instance()->saveToDbForSend($mail_to, $msg, subject . "---" . $from_title);
     }
 
-    public static function sendWarningMailNow($to, $subject, $msg, $compose = NULL, $from_title = 'ºóÌ¨¸æ¾¯ÓÊ¼þ') {
+    public static function sendWarningMailNow($to, $subject, $msg, $compose = NULL, $from_title = 'åŽå°å‘Šè­¦é‚®ä»¶') {
         $mailer = Yii::$app->mailer;
         $result = $mailer->compose($compose)//'text/html', ['contactForm' => $param]
                 ->setTo($to)

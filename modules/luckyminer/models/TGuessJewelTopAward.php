@@ -11,6 +11,7 @@ use yii\base\Exception;
  *
  * The followings are the available columns in table 't_game_luckyminer':
  * @property integer $roundid
+ * @property integer $turnid
  * @property integer $userid
  * @property string $box1
  * @property integer $box2
@@ -113,7 +114,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -131,7 +132,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -149,7 +150,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 );
             }
         } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+            CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
@@ -219,31 +220,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             }
         }
         return array('working' => 0, 'left' => 0);
-    }
-
-    public function getUserSilver($userid, $timeid = '') {
-        $id        = $timeid ? $timeid : date("Ymd");
-        $hour      = date("H");
-        $timedelta = $this->getDeltaTime($id);
-        if ($timedelta && $timedelta['status'] > self::STATUS_PREPARE) {
-            try {
-                $starthour = intval($timedelta['start']);
-                $endhour   = intval($timedelta['end']);
-
-                $starttime = strtotime(date("$id " . $starthour . ':00:00'));
-                $endtime   = strtotime(date("$id " . $endhour . ':00:00'));
-
-                $sql     = "select sum(income) income from t_game_luckyminer_sliver where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $user    = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
-                $sql     = "select sum(income) income from t_game_luckyminer_sliver_ios where userid=$userid and ctime>=$starttime and ctime<$endtime and income>0";
-                $userios = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
-                return intval((($user && isset($user['income'])) ? intval($user['income']) : 0) + (($userios && isset($userios['income'])) ? intval($userios['income']) : 0));
-            } catch (Exception $ex) {
-                echo "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取用户活动秘银数发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
-            }
-        }
-        return 0;
     }
 
     public function setToplist() {
@@ -412,14 +388,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $transaction->rollback();
                     }
                     echo "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                 }
                 unset($toparray);
                 unset($toplist);
                 unset($row);
             } catch (Exception $ex) {
                 echo "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
             }
 
             if ($hour >= $endhour) {
@@ -434,7 +410,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     }
                 } catch (Exception $ex) {
                     echo "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                 }
             }
             unset($lucklist);
@@ -478,6 +454,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             foreach ($result as $rank => $user) {
                 $result[$rank]['rank'] = $rank + 1;
                 $cost                  = isset(self::$TOP_AWARD[$rank + 1]) ? intval(self::$TOP_AWARD[$rank + 1]) : intval(self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                $cost                  = floor($cost * 1000) / 1000;
                 if (!$user['dot']) {
                     $r                        = $crystalassetinstance->harvest($user['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $user['type']);
                     $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
@@ -485,7 +462,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     if ($r['r'] != 0) {
                         TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', 'gamejewel');
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
@@ -495,7 +472,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                         }
                     }
                 }
@@ -522,6 +499,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $tmpuser         = $user;
                 $tmpuser['luck'] = 1;
                 $cost            = isset(self::$LUCK_AWARD[$id + 1]) ? intval(self::$LUCK_AWARD[$id + 1]) : intval(self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
+                $cost            = floor($cost * 1000) / 1000;
                 if (!isset($tmpuser['dot']) || !$tmpuser['dot']) {
                     $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $tmpuser['type']);
                     $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
@@ -529,7 +507,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     if ($r['r'] != 0) {
                         TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', 'gamejewel');
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
@@ -539,7 +517,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', 'gamejewel');
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                         }
                     }
                 }

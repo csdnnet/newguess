@@ -25,7 +25,7 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_LOCKED_SETTLEMENTING = 1;
     const STATUS_GAME_SETTLEMENTED    = 2;
     const STATUS_GAME_OVER            = 3;
-    const MAXROUNDID                  = 84;
+    const MAXROUNDID                  = 100;
 
     public function tableName() {
         return self::getTableName();
@@ -43,16 +43,16 @@ class TGuessJewelRound extends CGameActiveRecord {
                 $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
                 $db->createCommand()->createTable($tableName, array(
                     'roundid'            => "int(11) NOT NULL DEFAULT '0' COMMENT 'Round ID'",
-                    'result'             => "float(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
+                    'turnid'             => "int(11) NOT NULL DEFAULT '0' COMMENT 'Turn ID'",
                     'resultboxid'        => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
                     'box1chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box1 概率'",
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
                     'box4chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box4 概率'",
-                    'box1'               => "int(11) DEFAULT '0'",
-                    'box2'               => "int(11) DEFAULT '0'",
-                    'box3'               => "int(11) DEFAULT '0'",
-                    'box4'               => "int(11) DEFAULT '0'",
+                    'box1'             => "decimal(20,8) DEFAULT 0",
+                    'box2'             => "decimal(20,8) DEFAULT 0",
+                    'box3'             => "decimal(20,8) DEFAULT 0",
+                    'box4'             => "decimal(20,8) DEFAULT 0",
                     'mul1'               => "int(11) DEFAULT NULL",
                     'mul2'               => "int(11) DEFAULT NULL",
                     'mul3'               => "int(11) DEFAULT NULL",
@@ -67,10 +67,11 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'endtime'            => "int(11) DEFAULT '0' COMMENT '本局结束时间'",
                     'nextround_block_no' => "int(11) DEFAULT '0' COMMENT '结束后休眠区块数'",
                     'status'             => "int(3) DEFAULT '0' COMMENT '本次状态'",
+                    'cost'             => "decimal(20,8) DEFAULT 0",
+                    'resultmul'        => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
                         ), $tableOptions)->execute();
-                $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid'))->execute();
-                $db->createCommand()->createIndex("index_resultboxid", $tableName, array('resultboxid', 'start'))->execute();
-                $db->createCommand()->createIndex("index_start", $tableName, array('start', 'ctime'))->execute();
+                $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
+                $db->createCommand()->createIndex("index_start_block", $tableName, array('start_block'))->execute();
             }
         }
 
@@ -96,7 +97,7 @@ class TGuessJewelRound extends CGameActiveRecord {
         $filecache = Yii::$app->filecache;
         $comresult = $filecache->get(__CLASS__ . 'lastresultround');
         if ($comresult == false) {
-            $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc limit 1";
+            $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
             $filecache->set(__CLASS__ . 'lastresultround', $comresult, 1);

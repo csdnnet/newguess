@@ -79,7 +79,7 @@ class ActionRecord {
 //创建索引
             self::getDbConnection()->createCommand()->createIndex('uid_actid_timeid_index', $tableName, 'userid,actionid,time_id')->execute();
         } catch (\yii\db\Exception $exc) {
-            CUtil::writeLog('getTableName', 0, 'table name:' . $tableName . ' is create failed!!!!', 1, 'error', 'db');
+            CUtil::writeLog('getTableName', 0, 'table name:' . $tableName . ' is create failed!!!!', 1, 'error', __METHOD__);
 //return false;
         }
     }
@@ -126,10 +126,6 @@ class ActionRecord {
             $action = self::$ACCOUNTDESID[$actionid];
             $userid = intval($uid);
 //记录用户详细行为
-            if ($actionid > 1000) {
-                $userDetailAction = new CUserDetailAction();
-                $userDetailAction->save($userid, $actionid, time());
-            }
 
             $time      = $ctime ? $ctime : time();
             $time_id   = date('Ymd');
@@ -158,7 +154,7 @@ class ActionRecord {
             }
             return TRUE;
         } catch (Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . self::tableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', 'db');
+            CUtil::writeLog($func, 99, 'insert data to ' . self::tableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
             return FALSE;
         }
     }

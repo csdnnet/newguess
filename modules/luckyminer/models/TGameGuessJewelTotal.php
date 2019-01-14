@@ -11,6 +11,7 @@ use yii\base\Exception;
  *
  * The followings are the available columns in table 't_game_luckyminer_total':
  * @property integer $roundid
+ * @property integer $turnid
  * @property integer $box1in
  * @property integer $box2in
  * @property integer $box3in
@@ -45,24 +46,25 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
                     'roundid'   => "int(11) NOT NULL COMMENT '轮次'",
-                    'box1in'    => "int(11) DEFAULT NULL COMMENT '1号收入'",
-                    'box2in'    => "int(11) DEFAULT NULL COMMENT '2号收入'",
-                    'box3in'    => "int(11) DEFAULT NULL COMMENT '3号收入'",
-                    'box4in'    => "int(11) DEFAULT NULL COMMENT '4号收入'",
+                    'turnid'    => "int(11) NOT NULL COMMENT '局次'",
+                    'box1in'    => "decimal(20,8) DEFAULT 0 COMMENT '1号收入'",
+                    'box2in'    => "decimal(20,8) DEFAULT 0 COMMENT '2号收入'",
+                    'box3in'    => "decimal(20,8) DEFAULT 0 COMMENT '3号收入'",
+                    'box4in'    => "decimal(20,8) DEFAULT 0 COMMENT '4号收入'",
                     'status'    => "int(1) DEFAULT NULL",
                     'ctime'     => "int(11) DEFAULT NULL",
                     'endtime'   => "int(11) DEFAULT NULL",
                     'resultid'  => "int(11) DEFAULT NULL COMMENT '本轮开奖结果列表，1-4分别代表各个结果'",
                     'usercount' => "int(11) DEFAULT NULL COMMENT '参与人数'",
-                    'income'    => "int(11) DEFAULT NULL COMMENT '本局收入'",
-                    'cost'      => "int(11) DEFAULT NULL COMMENT '本局成本'",
+                    'income'    => "decimal(20,8) DEFAULT 0 COMMENT '本局收入'",
+                    'cost'      => "decimal(20,8) DEFAULT 0 COMMENT '本局成本'",
                     'toplist'   => "text COLLATE utf8_bin",
                     'extint1'   => "int(5) DEFAULT NULL",
                     'extint2'   => "int(11) DEFAULT NULL",
                     'extstr1'   => "varchar(64) COLLATE utf8_bin DEFAULT NULL",
                     'extstr2'   => "varchar(255) COLLATE utf8_bin DEFAULT NULL",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
             }
         }
 
@@ -84,12 +86,12 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
         return self::$instance;
     }
 
-    public function saveRecord($roundid, $box1, $box2, $box3, $box4, $resultid, $cost, $income, $usercount) {
+    public function saveRecord($roundid, $rurnid, $box1, $box2, $box3, $box4, $resultid, $cost, $income, $usercount) {
         
     }
 
-    public static function getRecord($roundid) {
-        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid={$roundid}";
+    public static function getRecord($roundid, $turnid) {
+        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
         $command   = self::getDb()->createCommand($sql);
         $topresult = $command->queryOne();
         return $topresult;

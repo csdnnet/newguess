@@ -10,23 +10,16 @@ YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 if (YII_ENV_DEV) {
     $bundler->css[] = 'css/miner/public.css';
     $bundler->css[] = 'css/miner/gemquizslv.css';
-
-
-    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+    $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
-    $bundler->js[] = 'js/lib/vue-resource.min.js';
-
-
-    $bundler->js[] = 'js/miner/gemquizslv2.js';
+    $bundler->js[]  = 'js/lib/vue-resource.min.js';
+    $bundler->js[]  = 'js/miner/gemquizslv2.js';
 } else {
     $bundler->css[] = 'css/miner/public.min.css';
     $bundler->css[] = 'css/miner/gemquizslv.min.css';
-
-    $bundler->js[] = 'js/lib/vue.min.js';
-    $bundler->js[] = 'js/lib/vue-resource.min.js';
-
-
-    $bundler->js[] = 'js/miner/gemquizslv2.min.js';
+    $bundler->js[]  = 'js/lib/vue.min.js';
+    $bundler->js[]  = 'js/lib/vue-resource.min.js';
+    $bundler->js[]  = 'js/miner/gemquizslv2.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -43,11 +36,11 @@ if (YII_ENV_DEV) {
         <style></style>
         <script type="text/javascript">
 <?php
-echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . ";";
+echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . ";";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>
-<?php $this->head() ?>
+        <?php $this->head() ?>
     </head>
     <body >
         <div id="guess" style="height: 100%;">
@@ -59,7 +52,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
                 <div class="header-notice">
-                    <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                    <a href='/index.php/luckyminer/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" />
                     </a>
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
@@ -77,7 +70,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
-                    <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: none;"></a>
+                    <a class="ticket-icon" href='/index.php/luckyminer/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: none;"></a>
                     <!--                <ul class="gamelist"></ul>-->
                     <div class="jewelsum">
                         <p>本局投注总额：</p>
@@ -427,12 +420,12 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             </div>
         </div>
         <?php $this->endBody() ?>
-<?php if (YII_DEBUG) { ?>
+        <?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();
             </script>
-<?php } ?>
+        <?php } ?>
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>
 </html>
