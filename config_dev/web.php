@@ -10,28 +10,28 @@ $config = [
     'bootstrap'  => ['log'],
     'modules'    => require(__DIR__ . '/modules.php'),
     'components' => [
-        'request'      => [
+        'request'       => [
             'enableCookieValidation' => false,
             'enableCsrfValidation'   => false,
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey'    => 'fgvsafad',
         ],
-        'cache'        => [
+        'cache'         => [
             'class' => 'yii\caching\FileCache',
         ],
-        'user'         => [
+        'user'          => [
             'identityClass'   => 'app\models\User',
             'enableAutoLogin' => true,
         ],
-        'errorHandler' => [
+        'errorHandler'  => [
             'class'       => 'yii\web\ErrorHandler',
             'errorAction' => 'site/error',
         ],
-        'assetManager' => [
+        'assetManager'  => [
             'class'           => 'yii\web\AssetManager',
             'appendTimestamp' => true,
         ],
-        'mailer'       => [
+        'mailer'        => [
             'class'         => 'yii\swiftmailer\Mailer',
             'transport'     => [
                 'class'      => 'Swift_SmtpTransport',
@@ -46,7 +46,7 @@ $config = [
                 'from'    => ['546427000@qq.com' => 'MinerAward-test']
             ],
         ],
-        'log'          => [
+        'log'           => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets'    => [
                 [
@@ -59,20 +59,21 @@ $config = [
                     'db'         => 'db_logcenter',
                     'logTable'   => 'userlogs',
                     'categories' => ["app\*"],
-                    'logVars'    => ['_COOKIE','_GET','_POST'],
+                    'logVars'    => ['_COOKIE', '_GET', '_POST'],
                 ],
             ],
         ],
-        'db'           => require(__DIR__ . '/db_log.php'),
-        'db_act'       => require(__DIR__ . '/db_game.php'),
-        'db_game'      => require(__DIR__ . '/db_guess_game.php'),
-        'db_statis'    => require(__DIR__ . '/db_statis.php'),
-        'db_log'       => require(__DIR__ . '/db_log.php'),
-        'db_user'      => require(__DIR__ . '/db_user.php'),
-        'db_logcenter' => require(__DIR__ . '/db_logcenter.php'),
-        'redis'        => require(__DIR__ . '/redis.php'),
-        'redis_1'      => require(__DIR__ . '/redis_1.php'),
-        'urlManager'   => [
+        'db'            => require(__DIR__ . '/db_log.php'),
+        'db_act'        => require(__DIR__ . '/db_game.php'),
+        'db_game'       => require(__DIR__ . '/db_guess_game.php'),
+        'db_luckyminer' => require(__DIR__ . '/db_luckyminer.php'),
+        'db_statis'     => require(__DIR__ . '/db_statis.php'),
+        'db_log'        => require(__DIR__ . '/db_log.php'),
+        'db_user'       => require(__DIR__ . '/db_user.php'),
+        'db_logcenter'  => require(__DIR__ . '/db_logcenter.php'),
+        'redis'         => require(__DIR__ . '/redis.php'),
+        'redis_1'       => require(__DIR__ . '/redis_1.php'), //db_luckyminer
+        'urlManager'    => [
             'enablePrettyUrl'     => true,
             'enableStrictParsing' => false, //不启用严格解析
             'showScriptName'      => false, //隐藏index.php
@@ -81,16 +82,16 @@ $config = [
                 '<controller:\w+>/<id:\d+>'              => '<controller>/view',
             ],
         ],
-        'authManager'  => [
+        'authManager'   => [
             'class'        => 'yii\rbac\DbManager',
             'defaultRoles' => ['guest'],
         //'cache' => 'filecache'
         ],
-        'filecache'    => array(
+        'filecache'     => array(
             'class'          => 'yii\caching\FileCache',
             'directoryLevel' => '2', //缓存文件的目录深度 使用FileCache实现缓存,缓存文件存放在runtime文件夹中
         ),
-        'redisCache'   => array(
+        'redisCache'    => array(
             'class' => 'yii\redis\Cache',
             'redis' => 'redis'
         ),

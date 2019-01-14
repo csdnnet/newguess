@@ -524,7 +524,7 @@ class MinerController extends \app\components\CMyController {
     protected function getLastResultRound() {
         $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(self::GAME_NAME . 'lastresultround');
-        if ($comresult == false) {
+        if (!$comresult) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
