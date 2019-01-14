@@ -58,17 +58,12 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
-                <!-- 滚动消息 -->
-                <header class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png" />
-                    <p v-html="textNotice">开出钻石可获得高额50倍收益哦！</p>
-                </header>
-                <div class="header-per">
+                <div class="header-notice">
                     <a href='/index.php/mineraward/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <img class="header-center" src="/img/kcv3/gemquiz/own.png?v=1" />
+                        <img class="header-center" src="/img/kcv3/gemquiz/own.png?v=2" />
                     </a>
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                    <img class="header-share" src="/img/kcv3/gemquiz/share.png?v=1" v-on:click="showSharePop">
+                    <img class="header-share" src="/img/kcv3/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -82,9 +77,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
-                    <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                    <a class="ticket-icon" href='/index.php/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: none;"></a>
                     <!--                <ul class="gamelist"></ul>-->
                     <div class="jewelsum">
+                        <p>本局投注总额：</p>
                         <ul class="wbox" >
                             <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                             <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -93,7 +89,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </ul>
                     </div>
                 </div>
-
+                <!-- 滚动消息 -->
+                <div class="header-msg">
+                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <p v-html="textNotice">开出钻石可获得高额50倍收益哦！</p>
+                </div>
                 <!-- 分界线 -->
                 <div class="icon-box">
                     <ul class="gamelist" >
@@ -109,32 +109,32 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <!-- 图标猜测区 -->
                 <div class="handler">
                     <ul class="handler-list wbox" style="display: ;">
-                        <li class="redgem" :class=" myturn[1] !== 0 ? 'actived':''">
-                            <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
+                        <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                             <!-- icon -->
-                            <a class="jewelbg" :class="typeId===1?'jewelbg-on':''" data-typeId="1" @click="chooseGems(1)"><i class="i-jewel i-jewel-red"></i></a>
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
+                            <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
                             <div class="bet-num" v-text="myturn[1]"></div>
 
                             <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                         </li>
-                        <li class="greengem" :class=" myturn[2] !== 0 ? 'actived':''">
+                        <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
                             <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===2?'jewelbg-on':''" data-typeId="2" @click="chooseGems(2)"><i class="i-jewel i-jewel-green"></i></a>
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                             </div>
                         </li>
-                        <li class="bluegem" :class=" myturn[3] !== 0 ? 'actived':''">
+                        <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
                             <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===3?'jewelbg-on':''" data-typeId="3" @click="chooseGems(3)"><i class="i-jewel i-jewel-blue"></i></a>
                             <div class="bet-num" v-text="myturn[3]"></div>
 
                             <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                         </li>
-                        <li class="purplegem" :class=" myturn[4] !== 0 ? 'actived':''">
+                        <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
                             <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
-                            <a class="jewelbg" :class="typeId===4?'jewelbg-on':''" data-typeId="4" @click="chooseGems(4)"><i class="i-jewel i-jewel-purple"></i></a>
                             <div class="bet-num" v-text="myturn[4]"></div>
 
                             <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -150,38 +150,43 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="btn-reduce" @click="setTurnReduce"></button>
                         <div class="btn-num-wrap"><span v-text="turncost">1</span> GXC</div>
                         <button class="btn-add" @click="setTurnAdd"></button>
-                        <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
                     <div class="btn-box btn-box-bot">
-                        <button class="account-pay" @click="showPaypop">充值</button>
+                        <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
-                        <button class="btn-pay" @click="gemTap(typeId)"> 投入 </button>
                         <div class="account-box">
-                            <p class="account-num"><span>账户余额：<em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
+                            <p class="account-num-txt">账户余额</p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
                         </div>
+                        <button class="account-pay" @click="showPaypop">充值</button>
+                        <button class="btn-pay" @click="gemTap(typeId)"> 投入 </button>
                     </div>
                 </div>
 
                 <!-- 统计 -->
                 <div class="cale-box" style="display: ;">
                     <dl class="calc calc-pre wbox" >
-                        <dt>上轮：</dt>
+                        <dt>上轮</dt>
                         <dd class="calcbox lastred">
+                            <i class="i-jewel i-jewel-red"></i>
                             <span v-text="lastround[1]"></span>
                         </dd>
                         <dd class="calcbox lastgreen">
+                            <i class="i-jewel i-jewel-green"></i>
                             <span v-text="lastround[2]"></span>
                         </dd>
                         <dd class="calcbox lastblue">
+                            <i class="i-jewel i-jewel-blue"></i>
                             <span v-text="lastround[3]"></span>
                         </dd>
                         <dd class="calcbox lastpurple">
+                            <i class="i-jewel i-jewel-purple"></i>
                             <span v-text="lastround[4]"></span>
                         </dd>
                     </dl>
                     <dl class="calc calc-now wbox">
-                        <dt>本轮：</dt>
+                        <dt>本轮</dt>
                         <dd class="calcbox thisred">
                             <i class="i-jewel i-jewel-red"></i>
                             <span v-text="thisround[1]"></span>
@@ -320,7 +325,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'}"></i></div>
+                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
@@ -340,7 +345,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=1)'}"></i></div>
+                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>

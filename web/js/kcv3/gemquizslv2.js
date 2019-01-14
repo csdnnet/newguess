@@ -101,8 +101,8 @@
             this.getPep();
             this.initClipboard();
             this.dataRender();
-            this.getVoucherInfo();
-            this.getVoucherList();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
         },
         computed: {
             reverseround: function () {
@@ -118,8 +118,7 @@
         },
         watch: {
             sta: function () {
-                if(this.sta===0){console.log(31232);this.getPep();}
-                this.changeStatus();
+                if (this.sta === 0 || this.sta === 2) { this.getPep(); }
             }
         },
         filters: {
