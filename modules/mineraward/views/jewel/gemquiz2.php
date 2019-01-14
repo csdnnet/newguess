@@ -325,7 +325,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-3"><i v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)', 'background-size': '60px 60px'}"></i></div>
+                            <div class="imgbox-3"><i v-bind:style="{backgroundImage: 'url(/img/kcv3/gemquiz/icon_guess' + result + '.png?v=2)', 'background-size': '160px', 'background-position': 'center'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
