@@ -70,16 +70,16 @@ class VoucherController extends SiteController {
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
-            $userid  = $this->get_user_id();
-            //$voucher = VoucherList::getVoucherByCode($vcode, $time);
-            $v = VoucherList::updateVCodeForUse($userid, $vcode);
+            $userid = $this->get_user_id();
+            $v      = VoucherList::updateVCodeForUse($userid, $vcode);
             if (!$v) {
                 return $ret = [
                     'r'  => -1,
                     'rd' => '代金券无效或已经使用'
                 ];
             }
-            $money = $voucher['amount'];
+            $voucher = VoucherList::getVoucherByCode($vcode);
+            $money   = $voucher['amount'];
             try {
                 $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
