@@ -409,7 +409,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and userid={$userid}";
                             $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
-                                    floatval($myresult["box{$resultboxid}"]) * $lastsult["resultmul"] : 0;
+                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
