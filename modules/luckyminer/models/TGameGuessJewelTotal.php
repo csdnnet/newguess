@@ -29,7 +29,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
     /**
      * @return string the associated database table name
      */
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
@@ -84,10 +84,6 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
             self::$instance = new TGameGuessJewelTotal();
         }
         return self::$instance;
-    }
-
-    public function saveRecord($roundid, $rurnid, $box1, $box2, $box3, $box4, $resultid, $cost, $income, $usercount) {
-        
     }
 
     public static function getRecord($roundid, $turnid) {

@@ -94,8 +94,12 @@ class TGuessJewelRound extends CGameActiveRecord {
         return self::$instance;
     }
 
+    /**
+     * 获取最后一局信息
+     * @return type
+     */
     public static function getLastResultRound() {
-        $filecache = Yii::$app->filecache;
+        $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(__CLASS__ . 'lastresultround');
         if ($comresult == false) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
@@ -106,8 +110,14 @@ class TGuessJewelRound extends CGameActiveRecord {
         return $comresult;
     }
 
+    /**
+     * 获取指定轮次信息
+     * @param type $roundid
+     * @param type $turnid
+     * @return type
+     */
     public static function getRound($roundid, $turnid) {
-        $filecache = Yii::$app->filecache;
+        $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . $roundid . $turnid;
         $comresult = $filecache->get($key);
         if (!$comresult) {

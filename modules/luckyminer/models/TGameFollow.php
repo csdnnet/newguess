@@ -19,7 +19,7 @@ use yii\base\Exception;
  */
 class TGameFollow extends CGameActiveRecord {
 
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
@@ -28,7 +28,7 @@ class TGameFollow extends CGameActiveRecord {
         $logTableName = 't_game_follow';
         $db           = self::getDb();
         try {
-            $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
+            $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
         } catch (Exception $e) {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
@@ -42,21 +42,6 @@ class TGameFollow extends CGameActiveRecord {
             ))->execute();
         }
         return $logTableName;
-    }
-
-    private static $instance = null;
-
-    /**
-     * Returns the static model of the specified AR class.
-     * Please note that you should have this exact method in all your \yii\db\ActiveRecord descendants!
-     * @param string $className active record class name.
-     * @return TGuessJewelRound the static model class
-     */
-    public static function model() {
-        if (!self::$instance) {
-            self::$instance = new TGameJewelFollow();
-        }
-        return self::$instance;
     }
 
     const TYPE_AWARD             = 0;

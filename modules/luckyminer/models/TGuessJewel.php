@@ -70,58 +70,11 @@ class TGuessJewel extends CGameActiveRecord {
                 $command->createIndex("index_type", $tableName, array('type'))->execute();
             }
         }
-
         return self::$tablename = $tableName;
     }
 
     public function transformBoxData($boxdata) {
         return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
-    }
-
-    private static $instance = null;
-
-    /**
-     * Returns the static model of the specified AR class.
-     * Please note that you should have this exact method in all your \yii\db\ActiveRecord descendants!
-     * @param string $className active record class name.
-     * @return TGuessJewelRound the static model class
-     */
-    public static function model() {
-        if (!self::$instance) {
-            self::$instance = new TGuessJewel();
-        }
-        return self::$instance;
-    }
-
-    /**
-     * 结算完成后的其他功能动作
-     * @param type $roundid
-     * @param type $turnid
-     * @param type $resultboxid
-     */
-    public function extfunc($roundid, $turnid, $resultboxid) {
-        $this->report($roundid, $turnid, $resultboxid);
-    }
-
-    public function report($roundid, $turnid, $resultboxid) {
-        try {
-            $sql            = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-            $lastguessJewel = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-
-            $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status>=" . TGuessJewel::STATUS_UNREAD_BY_USER;
-            $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-
-            if ($lastguessJewel && $alluser && count($alluser) > 0) {
-                foreach ($alluser as $i => $item) {
-                    $cost = $item["box{$resultboxid}"] * $lastguessJewel["mul{$resultboxid}"]; //获得奖励
-                    CrystalTMS::report($item['userid'], CrystalTMS::TMS_GAME_ID_GUESS_SILVER, $cost > 0 ? 1 : -1, 0, $cost, 0);
-                }
-            }
-            //echo "\r\n 统计上报结束！\r\n";
-            unset($alluser);
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "统计上报异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-        }
     }
 
 }

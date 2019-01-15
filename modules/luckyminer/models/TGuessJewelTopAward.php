@@ -54,7 +54,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         
     }
 
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
