@@ -669,7 +669,7 @@ class LuckyminerController extends Controller {
         $time    = time();
         $pid     = getmypid();
         $logfile = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . ".log";
-        $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
+        $console = system('ps -ef|grep php|grep -w luckyminer/settlement|wc -l');
         $count   = intval($console);
         if ($count > 10) {
             //最多100个任务同时进行,
