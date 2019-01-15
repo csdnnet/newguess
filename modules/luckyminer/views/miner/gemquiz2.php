@@ -238,7 +238,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
                     <div class="cutstone">
-                        <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownSecond">-</em> 区块</p>
+                        <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                     </div>
                     <div class="blockinfo">
@@ -350,7 +350,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div>
                                 <div class="minercell-value">
                                     <label class="minerswitch">
-                                        <input type="checkbox" class="minerswitch-input">
+                                        <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer" >
                                         <span class="minerswitch-core"></span> 
                                         <div class="minerswitch-label"></div>
                                     </label>
