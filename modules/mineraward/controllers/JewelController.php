@@ -223,8 +223,8 @@ class JewelController extends SiteController {
                             $status    = TGuessJewel::STATUS_GUESSING;
                             $time      = time();
                             $sql       = "insert into  " . TGuessJewel::getTableName()
-                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,type)
-                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime, :expire,:type)
+                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire)
+                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime, :expire)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                             $command   = TGuessJewel::getDb()->createCommand($sql);
                             $command->bindParam(':roundid', $roundid);
@@ -237,8 +237,6 @@ class JewelController extends SiteController {
                             $command->bindParam(':status', $status);
                             $command->bindParam(':ctime', $time);
                             $command->bindParam(':expire', $guessJewel['expire']);
-                            $type      = $this->getDevType();
-                            $command->bindParam(':type', $type);
                             $comresult = $command->execute();
                             if ($comresult) {
                                 $status  = TGuessJewel::STATUS_GUESSING;
@@ -263,19 +261,19 @@ class JewelController extends SiteController {
                             if ($comresult && $comresult['status'] !== $status) {
                                 switch (intval($comresult['status'])) {
                                     case TGuessJewelRound::STATUS_GUESSING: {
-                                            $ret = ['r' => 1, 'rd' => '游戏已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 1, 'rd' => '游戏已经结束'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                            $ret = ['r' => 2, 'rd' => '正在切割，停止购买'];                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_OVER: {
-                                            $ret = ['r' => 3, 'rd' => '本局已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
+                                            $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
                                         }
                                     default:
-                                        $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
+                                        $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];
                                 }
                             }
                         }
@@ -345,7 +343,7 @@ class JewelController extends SiteController {
     public function actionInfo() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
+        if ($ret['r'] == 0) {
             $ret       = array();
             $userid    = $this->get_user_id();
             $server    = new \app\components\CFrequency();
@@ -377,7 +375,7 @@ class JewelController extends SiteController {
                             $ret['rd'] = "系统正在维护";
                         } else {
                             $ret['r']  = -2;
-                            $ret['rd'] = "游戏出现异常";
+                            $ret['rd'] = "游戏暂时停止，请等待...";
                         }
                     } else {
                         if ($status == TGuessJewelRound::STATUS_GAME_WAITING) {

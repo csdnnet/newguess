@@ -429,8 +429,6 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $ret['myturn'] = $myturn;
                         }
 
-                        $ret['status'] = $status;
-
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
