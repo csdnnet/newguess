@@ -34,7 +34,30 @@ class MinerController extends \app\components\CMyController {
 
     public function actionGemquiz() {
         $this->layout = false;
+        $agent        = $this->getRequestParam('get', 'agent', null);
         return $this->render('gemquiz2', ['agent' => "", 'code' => "tttttt", 'userid' => 1111]);
+    }
+
+    //个人中心
+    public function actionUsercenter() {
+        $this->layout = false;
+        $agent        = $this->getRequestParam('get', 'agent', null);
+        if (YII_ENV_DEV) {
+            return $this->render('usercenter', ['agent' => $agent]);
+        } else {
+            return $this->render('usercentermin', ['agent' => $agent]);
+        }
+    }
+
+    //代金券展示页
+    public function actionCoupon() {
+        $this->layout = false;
+        $agent        = $this->getRequestParam('get', 'agent', null);
+        if (YII_ENV_DEV) {
+            return $this->render('coupon', ['agent' => $agent]);
+        } else {
+            return $this->render('couponmin', ['agent' => $agent]);
+        }
     }
 
     /**
