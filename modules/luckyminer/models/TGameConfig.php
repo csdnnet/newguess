@@ -60,7 +60,7 @@ class TGameConfig extends ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_game;
+        return Yii::$app->db_luckyminer;
     }
 
 }
