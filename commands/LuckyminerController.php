@@ -572,7 +572,7 @@ class LuckyminerController extends Controller {
                                 $lastguessJewel = $this->getLastRoundConfig();
                             }
 
-                            if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
+                            if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_GAME_STATISED) {
                                 $roundid     = $lastguessJewel['roundid'];
                                 $turnid      = $lastguessJewel['turnid'];
                                 $resultboxid = $lastguessJewel['resultboxid'];
