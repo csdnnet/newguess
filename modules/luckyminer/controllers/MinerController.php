@@ -416,10 +416,10 @@ class MinerController extends \app\components\CMyController {
                         $ret['blockid']    = $bldid;
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
-                            'start_blockid'         => $comresult['start_block'],
-                            'end_block'             => $comresult['start_block'] + $comresult['expire_block_no'],
-                            'settlement_block'      => $comresult['start_block'] + $comresult['expire_block_no'] + 1,
-                            'settlement_block_info' => $comresult['settlement_block'],
+                            'start_blockid'         => intval($comresult['start_block']),
+                            'end_block'             => intval($comresult['start_block'] + $comresult['expire_block_no']),
+                            'settlement_block'      => intval($comresult['start_block'] + $comresult['expire_block_no'] + 1),
+                            'settlement_block_info' => intval($comresult['settlement_block']),
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投注情况
