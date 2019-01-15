@@ -12,6 +12,7 @@ use app\modules\luckyminer\models\TGuessJewel;
 use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\components\CFrequency;
 use app\modules\luckyminer\models\CrystalAsset;
+use app\modules\luckyminer\models\TGameJewelFollow;
 
 class MinerController extends \app\modules\luckyminer\components\CMyController {
 
