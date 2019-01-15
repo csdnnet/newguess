@@ -331,6 +331,8 @@ class MinerController extends \app\components\CMyController {
 
                 if ($comresult && isset($comresult['roundid'])) {
                     $status = intval($comresult['status']);
+                    $tid    = $comresult['turnid'];
+                    $rid    = $comresult['roundid'];
 
                     $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
                     if (!$guessjewelconfig) {
@@ -350,6 +352,7 @@ class MinerController extends \app\components\CMyController {
                             $ret['rd'] = "游戏暂时停止，请等待...";
                         }
                     } else {
+
                         if ($status == TGuessJewelRound::STATUS_GAME_WAITING) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
                             $r = ($tid == TGuessJewelRound::MAXROUNDID) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
@@ -361,8 +364,7 @@ class MinerController extends \app\components\CMyController {
                             $lastsult = $comresult;
                         }
 
-                        $tid = $comresult['turnid'];
-                        $rid = $comresult['roundid'];
+
 
                         $ret = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
