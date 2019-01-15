@@ -42,7 +42,12 @@
             turnDefault: 1,
             turnMax: 100,
             turnMin: 0.5,
-            countDownSecond: 0,
+            // countDownSecond: 0,
+
+            curBlockNum: 0,
+            lockBlockNum: 0,
+            openBlockNum: 0,
+
             lastround: {1: 0, 2: 0, 3: 0, 4: 0},
             thisround: {1: 0, 2: 0, 3: 0, 4: 0},
             turn: {1: 0, 2: 0, 3: 0, 4: 0},
@@ -77,6 +82,7 @@
             isShowLoadingDiv: true,
             isShowCouponPop: false,
             isUseVoucherPoptip: false,
+            isShowAutoTapTotast: false,
 
             /** [game text] */
             textPoptip: '',
@@ -115,10 +121,13 @@
                 return this.round.split('').reverse().join('');
             },
             floatMy: function () {
-                return genFloat(this.my);
+                return genFloat(this.my || 0);
             },
             getPool: function () {
                 return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
+            },
+            countDownBlock: function() {
+                return (this.lockBlockNum - this.curBlockNum>0?this.lockBlockNum - this.curBlockNum:0)
             },
         },
         watch: {
@@ -256,16 +265,18 @@
                             switch (ret.body.r) {
                                 case 0:
                                     var _topData, _godNum, _tid, _dLeft, _useridList = "", data = ret.body.data;
-                                    var status_changed = (self.sta !== data.status);
-                                    self.sta = parseInt(data.status);
+                                    self.sta = parseInt(data.status);//-1等待开始 0允许投注 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
                                     _tid = parseInt(data.turnid);
-                                    self.myturn = data.myturn;
+                                    self.myturn = data.myturn || {1:0,2:0,3:0,4:0};
                                     self.result = data.chess;
-                                    self.turn = data.turn;
+                                    self.turn = data.turn || {1:0,2:0,3:0,4:0};
                                     self.my = data.my;
                                     self.round = data.round;
                                     self.lastround = data.lastround;
                                     self.roundId = data.roundid;
+                                    self.curBlockNum = data.block_info.blockid;
+                                    self.lockBlockNum = data.block_info.end_block;
+                                    self.openBlockNum = data.block_info.settlement_block;
                                     if (self.turnId !== _tid) {
                                         self.turnId = _tid;
                                         self.isRe = true;
@@ -276,21 +287,22 @@
                                         case 0:
                                             /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                             self.isShowWaitCut = false;
-                                            oTimeout.getData = setTimeout(self.dataRender, 3 * 1000);
-                                            self.timeLft = data.left;
+                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                            // self.timeLft = data.left;
                                             self.isTimeDown = true;
-                                            self.timeDown(data.left);
+                                            // self.timeDown(data.left);
                                             self.initGem();
                                             break;
                                         case 1:
                                             self.isTimeDown = false;
                                             self.isShowWaitCut = true;
                                             /*循环状态直到状态2*/
-                                            oTimeout.getData = setTimeout(self.dataRender, 3000);
+                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             break;
+                                        case -1:
                                         case 2:
                                         case - 2:
-                                            _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
+                                            // _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
                                             self.isTimeDown = false;
                                             if (self.isRe) {
                                                 _topData = data.top || {};
@@ -316,9 +328,9 @@
                                                 oTimeout.getData = setTimeout(function () {
                                                     self.popTip('系统正在维护中');
                                                     oTimeout.getData = setTimeout(self.dataRender, 5000);
-                                                }, _dLeft * 1000);
+                                                }, 3 * 1000);
                                             } else {
-                                                oTimeout.getData = setTimeout(self.dataRender, _dLeft * 1000);
+                                                oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             }
                                             break;
                                         default:
@@ -613,6 +625,9 @@
             hideUseVoucherPoptip: function () {
                 this.isUseVoucherPoptip = false;
             },
+            useAutominer: function(){
+                this.autoTap = this.$refs.minerswitch.checked;
+            }
         }
     });
 

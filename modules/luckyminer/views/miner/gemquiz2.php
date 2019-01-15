@@ -44,183 +44,183 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
-        <template v-if="dividendsShow">
-            <div id="dividends">
-                <div class="pledge">
-                    <div  class="close">
-                        <img  src="/img/miner/poppage/close.png">
-                    </div>
-                    <div class="tabmodule module0">
-                        <div class="tablis">
-                            <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
-                                <img class="icon" src="/img/miner/poppage/screen.png" alt="">
-                            <span> 分红池</span>
-                            </div>
-                            <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
-                                <img class="icon" src="/img/miner/poppage/screen.png" alt="">
-                            <span>我的分红记录</span>
+            <div v-if="dividendsShow" style="display: none;">
+                <div id="dividends">
+                    <div class="pledge">
+                        <div  class="close">
+                            <img src="/img/miner/poppage/close.png">
+                        </div>
+                        <div class="tabmodule module0">
+                            <div class="tablis">
+                                <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
+                                    <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                <span> 分红池</span>
+                                </div>
+                                <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
+                                    <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                <span>我的分红记录</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="contentmodule module1" v-if="dividendsmodule==1">
-                        <div class="tablebox">
-                            <div  class="table configScroll">
-                                <div  class="header">
-                                    <div  class="rows flex">
-                                        <div >分红时间(UTC)</div>
-                                        <div >分红金额</div>
-                                    </div>
-                                </div> 
-                                <div  class="body">
-                                    <div  class="top">
-                                        <div  class="rows flex total">
-                                            <div >总计</div> 
-                                            <div >2910.8903&nbsp;<span >EOS</span></div>
+                        <div class="contentmodule module1" v-if="dividendsmodule==1">
+                            <div class="tablebox">
+                                <div  class="table configScroll">
+                                    <div  class="header">
+                                        <div  class="rows flex">
+                                            <div >分红时间(UTC)</div>
+                                            <div >分红金额</div>
                                         </div>
                                     </div> 
-                                    <div  class="content">
-                                        <div  class="rows flex">
-                                            <div >2019-01-14</div> 
-                                            <div >193.3984&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-13</div> 
-                                            <div >193.3718&nbsp;<span >EOS</span></div>
-                                        </div>
-                                        <div  class="rows flex">
-                                            <div >2019-01-12</div> 
-                                            <div >194.9862&nbsp;<span >EOS</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contentmodule" v-if="dividendsmodule==0">
-                        <div  class="red-box">
-                            <div  class="red-top">
-                                <div  class="close">
-                                    <img  src="/img/miner/poppage/question.png" class="icon_help">
-                                </div>
-                                <div  class="info">历史分红池累计</div> 
-                                <div  class="total">
-                                    <img  src="/img/miner/poppage/eosicon.png" class="icon_eos">
-                                    <span>14222</span>
-                                    <span class="iconName">EOS</span>
-                                </div>
-                            </div>
-                            <div class="red-con">
-                                <div class="flex">
-                                    <div class="half">
-                                        <div class="title">我的预期收益</div>
-                                        <div class="value">
-                                            <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
-                                            0
-                                        </div>
-                                    </div>
-                                    <div class="half">
-                                        <div class="title">每千个LMT收益</div>
-                                        <div class="value">
-                                            <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
-                                            0
+                                    <div  class="body">
+                                        <div  class="top">
+                                            <div  class="rows flex total">
+                                                <div >总计</div> 
+                                                <div >2910.8903&nbsp;<span >EOS</span></div>
+                                            </div>
+                                        </div> 
+                                        <div  class="content">
+                                            <div  class="rows flex">
+                                                <div >2019-01-14</div> 
+                                                <div >193.3984&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-13</div> 
+                                                <div >193.3718&nbsp;<span >EOS</span></div>
+                                            </div>
+                                            <div  class="rows flex">
+                                                <div >2019-01-12</div> 
+                                                <div >194.9862&nbsp;<span >EOS</span></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="nextpool">
-                            <div class="title">
-                                <img src="/img/miner/poppage/timericon.png" alt="" srcset="">
-                                下次分红时间： 00:21:25
-                            </div>
-                            <div class="content">
-                                <div class="bottom_content">
-                                    <div class="title">当天分红池</div>
-                                    <div class="iconName">
-                                        <img src="/img/miner/poppage/eosicon.png" alt="" srcset="">
+                        <div class="contentmodule" v-if="dividendsmodule==0">
+                            <div  class="red-box">
+                                <div  class="red-top">
+                                    <div  class="close">
+                                        <img  src="/img/miner/poppage/question.png" class="icon_help">
                                     </div>
-                                    <div class="value">193.2490 <span>EOS</span></div>
+                                    <div  class="info">历史分红池累计</div> 
+                                    <div  class="total">
+                                        <img  src="/img/miner/poppage/eosicon.png" class="icon_eos">
+                                        <span>14222</span>
+                                        <span class="iconName">EOS</span>
+                                    </div>
                                 </div>
-                                <div class="top_content">
-                                    <div class="half tophalf">
-                                        <div class="s__half">
-                                            <div class="title">我的LMT总量</div>
-                                            <div class="value">0 <span>个</span></div>
-                                        </div>
-                                        <div class="s__half">
-                                            <div class="title">LMT已生产量</div>
-                                            <div class="value">1000 <span>个</span></div>
-                                        </div>
-                                    </div>
-                                    <div class="half tophalf">
-                                        <div class="s__half">
+                                <div class="red-con">
+                                    <div class="flex">
+                                        <div class="half">
                                             <div class="title">我的预期收益</div>
-                                            <div class="value">0 <span>EOS</span></div>
+                                            <div class="value">
+                                                <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                0
+                                            </div>
                                         </div>
-                                        <div class="s__half">
+                                        <div class="half">
                                             <div class="title">每千个LMT收益</div>
-                                            <div class="value">0 <span>EOS</span></div>
+                                            <div class="value">
+                                                <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                0
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                
-
                             </div>
-                        </div>
-                    
-                    </div>
+                            <div class="nextpool">
+                                <div class="title">
+                                    <img src="/img/miner/poppage/timericon.png" alt="" srcset="">
+                                    下次分红时间： 00:21:25
+                                </div>
+                                <div class="content">
+                                    <div class="bottom_content">
+                                        <div class="title">当天分红池</div>
+                                        <div class="iconName">
+                                            <img src="/img/miner/poppage/eosicon.png" alt="" srcset="">
+                                        </div>
+                                        <div class="value">193.2490 <span>EOS</span></div>
+                                    </div>
+                                    <div class="top_content">
+                                        <div class="half tophalf">
+                                            <div class="s__half">
+                                                <div class="title">我的LMT总量</div>
+                                                <div class="value">0 <span>个</span></div>
+                                            </div>
+                                            <div class="s__half">
+                                                <div class="title">LMT已生产量</div>
+                                                <div class="value">1000 <span>个</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="half tophalf">
+                                            <div class="s__half">
+                                                <div class="title">我的预期收益</div>
+                                                <div class="value">0 <span>EOS</span></div>
+                                            </div>
+                                            <div class="s__half">
+                                                <div class="title">每千个LMT收益</div>
+                                                <div class="value">0 <span>EOS</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
 
+                                </div>
+                            </div>
+                        
+                        </div>
+
+                    </div>
                 </div>
             </div>
-        </template>
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
                 <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
@@ -238,8 +238,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
                     <div class="cutstone">
-                        <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownSecond">-</em> 区块</p>
+                        <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
+                    </div>
+                    <div class="blockinfo">
+                        <p>当前区块：<span v-html="curBlockNum"></span></p>
+                        <p>锁定区块：<span v-html="lockBlockNum"></span></p>
+                        <p>开奖区块：<span v-html="openBlockNum"></span></p>
                     </div>
                     <div>
                         <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -258,19 +263,19 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="jewelsum">
                         <p >本局投注总额：</p>
                         <ul class="wbox" >
-                            <li class="redjewel"><i class="i-miner i-miner-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                            <li class="greenjewel"><i class="i-miner i-miner-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                            <li class="bluejewel"><i class="i-miner i-miner-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                            <li class="purplejewel"><i class="i-miner i-miner-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
+                            <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
+                            <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
+                            <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
+                            <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
                         </ul>
                     </div>
                 </div>
                 <!-- 分界线 -->
                 <div class="icon-box">
                     <ul class="gamelist" >
-                        <li><i class='i-miner i-miner-question'></i></li>
+                        <li><i class='i-jewel i-jewel-question'></i></li>
                         <li v-for="value,index in reverseround">
-                            <i class="i-miner " 
+                            <i class="i-jewel " 
                                :class="jewelcnf[value]"
                                ></i>
                         </li>
@@ -282,33 +287,35 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <ul class="handler-list wbox" style="display: ;">
                         <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                             <!-- icon -->
-                            <a class="jewelbg" ><i class="i-miner i-miner-red"></i></a>
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
                             <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
                             <div class="bet-num" v-text="myturn[1]"></div>
 
+                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                             <div class="addnumbox rednumbox" style="display: none;"><i class="i-miner i-miner-red"></i></div>
                         </li>
                         <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
-                            <a class="jewelbg" ><i class="i-miner i-miner-green"></i></a>
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
                             <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                             <div class="bet-num" v-text="myturn[2]"></div>
 
+                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-miner i-miner-green"></i>
                             </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
-                            <a class="jewelbg" ><i class="i-miner i-miner-blue"></i></a>
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
                             <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
                             <div class="bet-num" v-text="myturn[3]"></div>
 
-                            <div class="addnumbox bluenumbox" style="display: none;"><i class="i-miner i-miner-blue"></i></div>
+                            <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                         </li>
                         <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
-                            <a class="jewelbg" ><i class="i-miner i-miner-purple"></i></a>
+                            <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
                             <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
                             <div class="bet-num" v-text="myturn[4]"></div>
 
-                            <div class="addnumbox purplenumbox" style="display: none;"><i class="i-miner i-miner-purple"></i>
+                            <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
                             </div>
                         </li>
                     </ul>
@@ -333,8 +340,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
                             <div>自动投注
-                                <img src="/img/miner/poppage/question.png" alt="" srcset="">
-                                <div class="totast">
+                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=true;">
+                                <div class="totast" v-show="isShowAutoTapTotast" @click="isShowAutoTapTotast=false;">
                                     <div class="title">
                                         <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
                                     </div>
@@ -343,7 +350,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div>
                                 <div class="minercell-value">
                                     <label class="minerswitch">
-                                        <input type="checkbox" class="minerswitch-input">
+                                        <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer" >
                                         <span class="minerswitch-core"></span> 
                                         <div class="minerswitch-label"></div>
                                     </label>
@@ -361,38 +368,38 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <dl class="calc calc-pre wbox" >
                         <dt>上轮</dt>
                         <dd class="calcbox lastred">
-                            <i class="i-miner i-miner-red"></i>
+                            <i class="i-jewel i-jewel-red"></i>
                             <span v-text="lastround[1]"></span>
                         </dd>
                         <dd class="calcbox lastgreen">
-                            <i class="i-miner i-miner-green"></i>
+                            <i class="i-jewel i-jewel-green"></i>
                             <span v-text="lastround[2]"></span>
                         </dd>
                         <dd class="calcbox lastblue">
-                            <i class="i-miner i-miner-blue"></i>
+                            <i class="i-jewel i-jewel-blue"></i>
                             <span v-text="lastround[3]"></span>
                         </dd>
                         <dd class="calcbox lastpurple">
-                            <i class="i-miner i-miner-purple"></i>
+                            <i class="i-jewel i-jewel-purple"></i>
                             <span v-text="lastround[4]"></span>
                         </dd>
                     </dl>
                     <dl class="calc calc-now wbox">
                         <dt>本轮</dt>
                         <dd class="calcbox thisred">
-                            <i class="i-miner i-miner-red"></i>
+                            <i class="i-jewel i-jewel-red"></i>
                             <span v-text="thisround[1]"></span>
                         </dd>
                         <dd class="calcbox thisgreen">
-                            <i class="i-miner i-miner-green"></i>
+                            <i class="i-jewel i-jewel-green"></i>
                             <span v-text="thisround[2]"></span>
                         </dd>
                         <dd class="calcbox thisblue">
-                            <i class="i-miner i-miner-blue"></i>
+                            <i class="i-jewel i-jewel-blue"></i>
                             <span v-text="thisround[3]"></span>
                         </dd>
                         <dd class="calcbox thispurple">
-                            <i class="i-miner i-miner-purple"></i>
+                            <i class="i-jewel i-jewel-purple"></i>
                             <span v-text="thisround[4]"></span>
                         </dd>
                     </dl>

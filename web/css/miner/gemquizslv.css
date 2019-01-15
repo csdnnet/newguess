@@ -56,6 +56,12 @@ html,body{ height:100%;}
 .cutstone p{ height: 100%; line-height:60px; font-size: 26px; text-align:center; color:#fff; }
 .cutstone p em{ margin-right:6px; color:#EA9026;}
 
+.blockinfo { width: 200px; position: absolute; left: 10px; top: 140px; font-size: 20px; text-align: center; }
+.blockinfo p{margin: 5px 0; height: 36px; width: 200px; line-height: 36px; border-radius: 4px; }
+.blockinfo p:nth-child(1){ background-color: rgba(255, 255, 255, 1); color: rgba(17, 17, 17, 1); }
+.blockinfo p:nth-child(2){ background-color: rgba(255, 68, 68, 1); color: rgba(255, 255, 255, 1); }
+.blockinfo p:nth-child(3){ background-color: rgba(20, 192, 101, 1); color: rgba(255, 255, 255, 1); }
+
 .icon-box{ width: 100%;}
 .icon-box ul li {width: 60px; height: 60px; float: left; border: solid 1px rgba(78, 146, 247, 0.3);  }
 .icon-box ul li i{ background-size: 38px 38px;}
@@ -138,7 +144,7 @@ html,body{ height:100%;}
 .btn-reduce{float: left; height: 70px; width: 70px; padding: 0; background-color: rgba(78, 146, 247, 1); background-image: url(/img/miner/gemquiz/icon_reduce.png?v=2); background-repeat: no-repeat; background-size: 40px 40px; background-position: center; }
 .btn-max{ float: left; width: 140px; border-radius: 0 10px 10px 0; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
 .btn-reset{ height: 70px; line-height: 70px; width: 140px; float: left; margin-left: 18px; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
-.btn-pay{ height: 88px; width: 690px; float: left; background-color: rgba(78, 146, 247, 1); border: none; margin-top: 20px; }
+.btn-pay{ height: 88px; width: 690px; float: left; background-color: rgba(78, 146, 247, 1); border: none; }
 /*账户 规则*/
 .account-box{ float: left; width: 252px; height: 70px; font-size: 22px; text-align: center;}
 .account-num{ height: 35px; float: left; display: block; line-height: 35px; width: 100%;  }
