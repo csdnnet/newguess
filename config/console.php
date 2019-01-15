@@ -10,22 +10,23 @@ $config = [
     'bootstrap'           => ['log'],
     'controllerNamespace' => 'app\commands',
     'components'          => [
-        'db_act'       => require(__DIR__ . '/db_game.php'),
-        'db_game'      => require(__DIR__ . '/db_guess_game.php'),
-        'db_statis'    => require(__DIR__ . '/db_statis.php'),
-        'db_log'       => require(__DIR__ . '/db_log.php'),
-        'db_user'      => require(__DIR__ . '/db_user.php'),
-        'db_logcenter' => require(__DIR__ . '/db_logcenter.php'),
-        'redis'        => require(__DIR__ . '/redis.php'),
-        'redis_1'      => require(__DIR__ . '/redis_1.php'),
-        'cache'        => [
+        'db_act'        => require(__DIR__ . '/db_game.php'),
+        'db_game'       => require(__DIR__ . '/db_guess_game.php'),
+        'db_luckyminer' => require(__DIR__ . '/db_luckyminer.php'),
+        'db_statis'     => require(__DIR__ . '/db_statis.php'),
+        'db_log'        => require(__DIR__ . '/db_log.php'),
+        'db_user'       => require(__DIR__ . '/db_user.php'),
+        'db_logcenter'  => require(__DIR__ . '/db_logcenter.php'),
+        'redis'         => require(__DIR__ . '/redis.php'),
+        'redis_1'       => require(__DIR__ . '/redis_1.php'),
+        'cache'         => [
             'class' => 'yii\caching\FileCache',
         ],
-        'redisCache'   => array(
+        'redisCache'    => array(
             'class' => 'yii\redis\Cache',
             'redis' => 'redis'
         ),
-        'log'          => [
+        'log'           => [
             'targets' => [
                 [
                     'class'  => 'yii\log\FileTarget',
@@ -41,9 +42,9 @@ $config = [
                 ],
             ],
         ],
-        'redis'        => require(__DIR__ . '/redis.php'),
-        'redis_1'      => require(__DIR__ . '/redis_1.php'),
-        'mailer'       => [
+        'redis'         => require(__DIR__ . '/redis.php'),
+        'redis_1'       => require(__DIR__ . '/redis_1.php'),
+        'mailer'        => [
             'class'         => 'yii\swiftmailer\Mailer',
             'transport'     => [
                 'class'      => 'Swift_SmtpTransport',
