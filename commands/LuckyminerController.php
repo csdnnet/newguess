@@ -23,7 +23,7 @@ use app\modules\luckyminer\models\CrystalAsset;
 
 class LuckyminerController extends Controller {
 
-    const GAME_NAME = 'luckyminer';
+    const GAME_NAME = TGameConfig::GAME_NAME;
 
     /**
      * 是否为win环境
@@ -39,7 +39,7 @@ class LuckyminerController extends Controller {
      * @param type $filename
      */
     public function log($str, $filename = false) {
-        $log_file = $filename ? $filename : Yii::getAlias("@runtime") . "/logs/game_guess_" . date("Ymd") . ".log";
+        $log_file = $filename ? $filename : Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
         if ($this->isWin()) {
             echo $str;
         } else {

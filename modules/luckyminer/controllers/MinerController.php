@@ -15,7 +15,7 @@ use app\modules\luckyminer\models\CrystalAsset;
 
 class MinerController extends \app\components\CMyController {
 
-    const GAME_NAME = TGuessJewel::GAME_NAME;
+    const GAME_NAME = TGameConfig::GAME_NAME;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
