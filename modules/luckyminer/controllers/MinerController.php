@@ -13,7 +13,7 @@ use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\components\CFrequency;
 use app\modules\luckyminer\models\CrystalAsset;
 
-class MinerController extends \app\components\CMyController {
+class MinerController extends \app\modules\luckyminer\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
@@ -338,7 +338,7 @@ class MinerController extends \app\components\CMyController {
     public function actionInfo() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
+        if ($ret['r'] == 0) {
             $ret       = array();
             $userid    = $this->get_user_id();
             $server    = new CFrequency();
@@ -400,7 +400,6 @@ class MinerController extends \app\components\CMyController {
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-
                         $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and userid={$userid}";
                         $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 //我的得奖
@@ -431,7 +430,6 @@ class MinerController extends \app\components\CMyController {
                         $ret['status'] = $status;
 
                         $bldid             = $this->getBlockId();
-                        $ret['blockid']    = $bldid;
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
                             'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,

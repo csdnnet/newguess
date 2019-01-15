@@ -365,7 +365,7 @@ class LuckyminerController extends Controller {
                                 $this->beforeSettlement($roundid, $turnid); //结算前其他任务
                                 $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                                 $start_block = $lastguessJewel['start_block'];
-                                
+
                                 $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 1;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
@@ -667,7 +667,7 @@ class LuckyminerController extends Controller {
     public function actionSettlement() {
         $time    = time();
         $pid     = getmypid();
-        $logfile = Yii::getAlias("@runtime") . "/logs/settlement_" . date("Ymd") . ".log";
+        $logfile = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . ".log";
         $console = system('ps -ef|grep php|grep -w jewel/settlement|wc -l');
         $count   = intval($console);
         if ($count > 10) {
@@ -679,7 +679,7 @@ class LuckyminerController extends Controller {
         //ini_set('memory_limit', '512M');
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
-        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid} begin\n";
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid} begin\n";
         while (true) {
             $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
 
@@ -704,7 +704,7 @@ class LuckyminerController extends Controller {
                     $roundid = $item['roundid'];
                     $turnid  = $item['turnid'];
                     $userid  = $item['userid'];
-                    $key     = __FUNCTION__ . $roundid . "_" . $turnid;
+                    $key     = __METHOD__ . $roundid . "_" . $turnid;
                     $round   = $cache->get($key);
                     if (!$round) {
                         while (true) {
@@ -780,7 +780,7 @@ class LuckyminerController extends Controller {
             sleep(2);
         }
 
-        $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Guess Jewel Settlement PID：{$pid}end\n\n";
+        $str = "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid}end\n\n";
         $this->log($str, $logfile);
     }
 
