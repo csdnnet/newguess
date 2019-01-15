@@ -326,7 +326,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1</span> GXC</div>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
