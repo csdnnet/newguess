@@ -417,17 +417,15 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                 $command = TGuessJewel::getDb()->createCommand($sql);
                                 $command->execute();
                             }
-                        } else {
-//我的投注情况
-                            $myturn        = $myresult ?
-                                    [
-                                '1' => floatval($myresult['box1']),
-                                '2' => floatval($myresult['box2']),
-                                '3' => floatval($myresult['box3']),
-                                '4' => floatval($myresult['box4'])
-                                    ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
-                            $ret['myturn'] = $myturn;
                         }
+                        $myturn        = $myresult ?
+                                [
+                            '1' => floatval($myresult['box1']),
+                            '2' => floatval($myresult['box2']),
+                            '3' => floatval($myresult['box3']),
+                            '4' => floatval($myresult['box4'])
+                                ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                        $ret['myturn'] = $myturn;
 
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
