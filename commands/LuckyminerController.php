@@ -386,7 +386,7 @@ class LuckyminerController extends Controller {
                                 //结算
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 统计本局返奖倍数上限\n");
 
-                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}  AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                                 $targetcose = $allcost['sumbox'] * $lastguessJewel["mul{$resultboxid}"]; //返奖总额
 
@@ -819,101 +819,7 @@ class LuckyminerController extends Controller {
         }
     }
 
-    /**
-     * 填入机器人，机器人只增加活跃度，不参与活动结算等与业务相关内容
-     * @param int $roundid 轮次
-     * @param int $turnid 局次
-     * @param int $expire 超时时间
-     * @return int 剩余时间
-     * @throws Exception 填入机器人异常
-     */
-    private function dotRun($roundid, $turnid, $expire) {
-        $startmic = microtime(true);
-        try {
-            $start    = time();
-            $gamename = self::GAME_NAME;
-            $sql      = "select dot,dotstart,minusers,dotstatus from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-            $config   = TGameConfig::getDb()->createCommand($sql)->queryOne();
-
-            if (!$config || (!$config['dotstatus'] || $config['dot'] < 1)) {
-                return $expire - (time() - $start);
-            }
-            list($dots, $dotstart, $usercountmin) = array(intval($config['dot']), intval($config['dotstart']), intval($config['minusers']));
-
-            $sql   = "select roundid,turnid from " . TGuessJewelRound::getTableName() . " WHERE status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by ctime desc limit 1";
-            $last  = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-            $count = 1;
-            if ($last) {
-                $sql    = "select count(userid) num from " . TGuessJewel::getTableName() . " where roundid={$last['roundid']} AND turnid={$last['turnid']} AND dot=0";
-                $result = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-                $count  = $result ? ($result['num'] > 0 ? $result['num'] : 1) : 1;
-                unset($result);
-                unset($last);
-            }
-            $dtime = ($count < $usercountmin) ? 3000 : 3000 / ($count / $usercountmin);
-            if ((time() - $start + $dotstart + 1) < $expire) {
-                $dotbegin  = $dotstart * 1000;
-                $sleeptime = mt_rand($dotbegin, $dotbegin + 1000);
-                $str       = "准备{$sleeptime}ms载入机器人\n";
-                usleep($sleeptime * 1000);
-            }
-            $times = $expire; //设置最高添加机器人次数
-            for ($t = 0; $t < $times; $t++) {
-                $each = mt_rand(0, $dots + ($count / $usercountmin));
-                $now  = time();
-                if ($now - $start >= $expire - 1) {
-                    return $expire - ($now - $start);
-                }
-                $sleeptime = mt_rand(500, ($dtime < 550 ? 550 : $dtime)); //$dtime <= 1 ? 1 : rand(1, $dtime);
-                $str       = " 第{$t}次准备{$each}个机器人，准备休眠" . ($sleeptime) . "ms后开始投注\n";
-                usleep($sleeptime * 1000);
-
-                $sql      = "select userid from " . TGameDots::tableName() . " order by rand() LIMIT {$each}";
-                $randuser = TGameDots::getDb()->createCommand($sql)->queryAll();
-
-                if ($each > 0 && $randuser && count($randuser) > 0) {
-                    foreach ($randuser as $i => $user) {
-                        $now = time();
-                        if ($now - $start >= $expire - 1) {
-                            return $expire - ($now - $start);
-                        }
-                        $userid    = $user['userid'];
-                        $sql       = "select status from " . TGuessJewelDot::getTableName() . " where userid={$userid} AND roundid={$roundid} AND turnid={$turnid}";
-                        $comresult = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
-                        if (!!$comresult && $comresult['status'] == TGuessJewelRound::STATUS_GUESSING) {
-                            $id     = mt_rand(1, 4);
-                            $sql    = "update " . TGuessJewelDot::getTableName() . " set box{$id}=box{$id}+1,dot=1 where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} AND box{$id}<" . TGuessJewel::MAX_CLICK;
-                            $result = TGuessJewelDot::getDb()->createCommand($sql)->execute();
-                            if (!$result) {
-                                CUtil::writeLog(__FUNCTION__, 99, "Game Gewel Dot update error:{$sql}", microtime(true) - $startmic, 'error', __METHOD__);
-                                $this->log("Game Gewel Dot insert error:{$sql}", Yii::getAlias("@runtime") . "/logs/dotrun.log");
-                            }
-                        } elseif (!$comresult) {
-                            list($box[1], $box[2], $box[3], $box[4]) = array(mt_rand(0, 2), mt_rand(0, 2), mt_rand(0, 2), mt_rand(0, 2));
-                            $status = TGuessJewelDot::STATUS_GUESSING;
-                            $time   = time();
-                            $exp    = $expire - ($time - $start);
-                            $sql    = "insert into  " . TGuessJewelDot::getTableName() . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,dot)
-                                value({$roundid},{$turnid},{$userid},{$box[1]},{$box[2]},{$box[3]},{$box[4]},{$status},{$time},0,1)";
-                            $result = TGuessJewelDot::getDb()->createCommand($sql)->execute();
-                            if (!$result) {
-                                CUtil::writeLog(__FUNCTION__, 99, "Game Gewel Dot insert error:{$sql}", microtime(true) - $startmic, 'error', __METHOD__);
-                                $this->log("Game Gewel Dot insert error:{$sql}", Yii::getAlias("@runtime") . "/logs/dotrun.log");
-                            }
-                        }
-                        unset($comresult);
-                    }
-                }
-                unset($randuser);
-            }
-            unset($config);
-            return $expire - (time() - $start);
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 99, 'Game Gewel Dot error:' . json_encode($ex->getMessage()), microtime(true) - $startmic, 'error', __METHOD__);
-            throw new Exception("Game Gewel Dot error:" . json_encode($ex->getMessage()));
-        }
-    }
-
+    
     private function runStartExt($roundid, $turnid) {
 
         return true;
