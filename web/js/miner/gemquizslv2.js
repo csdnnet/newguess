@@ -568,7 +568,7 @@
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnReset: function () {
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turnDefault).toFixed(2);
             },
             //充值
             showPaypop: function () {
