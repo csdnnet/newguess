@@ -77,7 +77,8 @@
             isShowLoadingDiv: true,
             isShowCouponPop: false,
             isUseVoucherPoptip: false,
-
+            isShowAutoTapTotast: false,
+            
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
