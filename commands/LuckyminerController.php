@@ -53,6 +53,10 @@ class LuckyminerController extends Controller {
      * @return boolean
      */
     private function getHash($blockNum = false) {
+        $nbid = $this->getBlockId();
+        if ($blockNum && $blockNum > $nbid) {
+            return false;
+        }
         $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
         if ($ret && isset($ret['headBlockNum'])) {
             $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
@@ -61,18 +65,30 @@ class LuckyminerController extends Controller {
         return false;
     }
 
+    public function getNowBlock() {
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . "blockinfo";
+        $binfo = $cache->get($key);
+        if (!$binfo) {
+            for ($i = 0; $i < 10; $i++) {
+                $binfo = \app\modules\luckyminer\models\CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
+                if ($binfo && isset($binfo['headBlockNum'])) {
+                    $cache->set($key, $binfo, 1);
+                    return $binfo;
+                }
+            }
+            throw new Exception("Get Block Num error!");
+        }
+        return $binfo;
+    }
+
     /**
      * 获取最新block id
      * @return boolean
      */
-    private function getBlockId() {
-        for ($i = 0; $i < 10; $i++) {
-            $ret = \app\modules\luckyminer\models\CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
-            if ($ret && isset($ret['headBlockNum'])) {
-                return $ret['headBlockNum'];
-            }
-        }
-        throw new Exception("Get Block Num error!");
+    public function getBlockId() {
+        $binfo = $this->getNowBlock();
+        return $binfo['headBlockNum'];
     }
 
     /**
@@ -343,6 +359,7 @@ class LuckyminerController extends Controller {
 
                                 $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 1;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
+                                $this->waitBlock($opbid);
                                 $blockinfo   = $this->getHash($opbid);
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
