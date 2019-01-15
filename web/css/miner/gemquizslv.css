@@ -144,7 +144,7 @@ html,body{ height:100%;}
 .btn-reduce{float: left; height: 70px; width: 70px; padding: 0; background-color: rgba(78, 146, 247, 1); background-image: url(/img/miner/gemquiz/icon_reduce.png?v=2); background-repeat: no-repeat; background-size: 40px 40px; background-position: center; }
 .btn-max{ float: left; width: 140px; border-radius: 0 10px 10px 0; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
 .btn-reset{ height: 70px; line-height: 70px; width: 140px; float: left; margin-left: 18px; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
-.btn-pay{ height: 88px; width: 690px; float: left; background-color: rgba(78, 146, 247, 1); border: none; margin-top: 20px; }
+.btn-pay{ height: 88px; width: 690px; float: left; background-color: rgba(78, 146, 247, 1); border: none; }
 /*账户 规则*/
 .account-box{ float: left; width: 252px; height: 70px; font-size: 22px; text-align: center;}
 .account-num{ height: 35px; float: left; display: block; line-height: 35px; width: 100%;  }
