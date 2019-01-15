@@ -3,7 +3,7 @@
 namespace app\modules\luckyminer\models;
 
 use Yii;
-use app\components\CGameActiveRecord;
+use app\modules\luckyminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
