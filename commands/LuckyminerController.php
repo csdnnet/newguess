@@ -353,10 +353,19 @@ class LuckyminerController extends Controller {
                                         . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_GUESSING;
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
+
+                                $lastguessJewel = $this->getLastRoundConfig();
+                            }
+
+//判断当前状态：投注中
+                            if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
+                                $roundid = $lastguessJewel['roundid'];
+                                $turnid  = $lastguessJewel['turnid'];
+
                                 $this->beforeSettlement($roundid, $turnid); //结算前其他任务
-
-                                $status = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
-
+                                $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
+                                $start_block = $lastguessJewel['start_block'];
+                                
                                 $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 1;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
@@ -366,25 +375,20 @@ class LuckyminerController extends Controller {
 
                                 $settlement_block = json_encode($blockinfo);
 
-                                $sql            = "update " . TGuessJewelRound::getTableName()
+                                $sql     = "update " . TGuessJewelRound::getTableName()
                                         . " set settlement_block=:settlement_block,resultboxid=:resultboxid WHERE roundid=:roundid AND turnid=:turnid";
-                                $command        = TGuessJewelRound::getDb()->createCommand($sql);
+                                $command = TGuessJewelRound::getDb()->createCommand($sql);
                                 $command->bindParam(':settlement_block', $settlement_block);
                                 $command->bindParam(':resultboxid', $resultboxid);
                                 $command->bindParam(':roundid', $roundid);
                                 $command->bindParam(':turnid', $turnid);
                                 $command->execute();
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n");
-                                $lastguessJewel = $this->getLastRoundConfig();
-                            }
 
-//判断当前状态：投注中
-                            if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
-                                $roundid     = $lastguessJewel['roundid'];
-                                $turnid      = $lastguessJewel['turnid'];
+                                $lastguessJewel = $this->getLastRoundConfig();
+
                                 $resultboxid = $lastguessJewel['resultboxid'];
 
-                                $start_block     = $lastguessJewel['start_block'];
                                 $bgtime          = time();
                                 $settle_block_id = $start_block + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'];
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待获取开始结算区块{$settle_block_id}信息 \n");
