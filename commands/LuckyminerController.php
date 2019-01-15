@@ -135,7 +135,7 @@ class LuckyminerController extends Controller {
             $start_block = 0;
             $settle_time = 0;
             $endtime     = 0;
-            $sql         = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
+            $sql         = "insert HIGH_PRIORITY into " . TGuessJewelRound::tableName() .
                     "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,start_block,expire_block_no,settle_block_no,settle_time,endtime,resultboxid,nextround_block_no)
                 value(1,1,:box1chance,:box2chance,:box3chance,:box4chance,:mul1,:mul2,:mul3,:mul4,:status,:ctime,:start_block,:expire_block_no,:settle_block_no,:settle_time,:endtime,:resultboxid,:nextround_block_no) ";
             $cmd         = $connection->createCommand($sql);
@@ -158,7 +158,7 @@ class LuckyminerController extends Controller {
             $cmd->bindParam(":nextround_block_no", $nextround_block_no);
             $cmd->execute();
 
-            $sql = 'insert HIGH_PRIORITY into ' . TGameGuessJewelTotal::getTableName() . "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
+            $sql = 'insert HIGH_PRIORITY into ' . TGameGuessJewelTotal::tableName() . "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
                                                                         value(1,1,0,0,0,0,0,{$ctime},0,0,0,0)";
             $connection->createCommand($sql)->execute();
             $transaction->commit();

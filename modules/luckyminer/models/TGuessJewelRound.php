@@ -28,7 +28,7 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_GAME_OVER            = 4;
     const MAXROUNDID                  = 100;
 
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
