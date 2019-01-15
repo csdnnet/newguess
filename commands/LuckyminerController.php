@@ -626,7 +626,7 @@ class LuckyminerController extends Controller {
                     unset($lastguessJewel);
                 } catch (Exception $ex) {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
-                    $str = json_encode(['r' => 98, 'rd' => '游戏异常退出' . json_encode($ex->getMessage())]);
+                    $str = date('H:i:s') . " \t" . ($step++) . '游戏异常退出' . json_encode($ex->getMessage());
                     $this->log($str);
                     break;
                 }
@@ -819,7 +819,6 @@ class LuckyminerController extends Controller {
         }
     }
 
-    
     private function runStartExt($roundid, $turnid) {
 
         return true;
