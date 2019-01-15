@@ -428,12 +428,7 @@ class MinerController extends \app\components\CMyController {
                             $ret['myturn'] = $myturn;
                         }
 
-
-                        if ($guessjewelconfig && !$guessjewelconfig['status'] && $status == TGuessJewelRound::STATUS_GAME_OVER) {
-                            $ret['status'] = -2;
-                        } else {
-                            $ret['status'] = $status;
-                        }
+                        $ret['status'] = $status;
 
                         $bldid             = $this->getBlockId();
                         $ret['blockid']    = $bldid;
