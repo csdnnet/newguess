@@ -20,6 +20,7 @@ use app\modules\luckyminer\models\TGuessJewel;
 use app\modules\luckyminer\models\TGuessJewelDot;
 use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\models\CrystalAsset;
+use app\modules\luckyminer\models\TGameUser;
 
 class LuckyminerController extends Controller {
 
