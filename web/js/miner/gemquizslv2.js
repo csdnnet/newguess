@@ -78,7 +78,7 @@
             isShowCouponPop: false,
             isUseVoucherPoptip: false,
             isShowAutoTapTotast: false,
-            
+
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -257,7 +257,6 @@
                             switch (ret.body.r) {
                                 case 0:
                                     var _topData, _godNum, _tid, _dLeft, _useridList = "", data = ret.body.data;
-                                    var status_changed = (self.sta !== data.status);
                                     self.sta = parseInt(data.status);
                                     _tid = parseInt(data.turnid);
                                     self.myturn = data.myturn;
