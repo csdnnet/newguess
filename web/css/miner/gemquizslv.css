@@ -473,3 +473,25 @@ html,body{ height:100%;}
 #dividends .module1 .tablebox .table .header:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:4px solid rgba(255,255,255,0.4)}
 #dividends .module1 .tablebox .table .body{width:102%}
 /*wzk*/  
+/*wzk*/  
+.payarea{display:flex;width:690px;margin:0 auto;padding-top:20px;}
+.payarea >div{flex:0.5;    align-self: center;color: #fff;font-size: 26px;}
+.payarea >div:first-child {position:relative;flex:0.8}
+.payarea >div:first-child img{display: inline-block;width:32px;height: auto;}
+.payarea >div:first-child .totast{position: absolute;right: 0;bottom: 50px;width: 80%;background-color: #444d54;border-radius: 10px;z-index: 2;}
+.payarea >div:first-child .totast .title{padding: .1333rem .266rem;font-size: 22px;color: #fff;text-align: left;line-height: 26px;}
+
+.payarea >div:last-child{flex:1.7}
+.payarea >div:last-child button{height: 88px;width: 300px;float: left;background-color: rgba(78, 146, 247, 1);border: none;border-radius: 10px;font-size: 26px; color: #fff; outline: none;padding: 0;}
+.payarea .minercell-value{display:flex;color: #888;align-items: center;box-sizing: border-box;    user-select: none;    font-size: 14px;}
+.payarea .minerswitch{    position: relative;display: flex;align-items: center;}
+.payarea .minerswitch-input{    display: none;    pointer-events: none;}
+.payarea .minerswitch-core{display: inline-block;position: relative;width: 104px;height: 64px;border: 2px solid #d9d9d9;border-radius: 32px;box-sizing: border-box;background: #d9d9d9;}
+.payarea .minerswitch-core:after, .minerswitch-core:before{content: " ";top: 0;left: 0;position: absolute;transition: transform .3s;border-radius: 30px;}
+.payarea .minerswitch-core:before{width: 100px;height: 60px;background-color: #fdfdfd;}
+.payarea .minerswitch-core:after{width: 60px;height: 60px;background-color: #fff;box-shadow: 0 2px 6px rgba(0,0,0,.4);}
+[type=checkbox], [type=radio]{    box-sizing: border-box;padding: 0;}
+.payarea  .minerswitch-input:checked+.minerswitch-core{    border-color: #26a2ff; background-color: #26a2ff;}
+.payarea .minerswitch-input:checked+.minerswitch-core:before{    transform: scale(0);}
+.payarea  .minerswitch-input:checked+.minerswitch-core:after{    transform: translateX(40px);}
+/*wzk*/  

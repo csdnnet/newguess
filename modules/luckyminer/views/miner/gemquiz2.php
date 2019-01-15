@@ -331,7 +331,28 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
-                        <button class="btn-pay" @click="gemTap(typeId)"> 投入 </button>
+                        <div class="payarea">
+                            <div>自动投注
+                                <img src="/img/miner/poppage/question.png" alt="" srcset="">
+                                <div class="totast">
+                                    <div class="title">
+                                        <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="minercell-value">
+                                    <label class="minerswitch">
+                                        <input type="checkbox" class="minerswitch-input">
+                                        <span class="minerswitch-core"></span> 
+                                        <div class="minerswitch-label"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId)"> 投入 </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
