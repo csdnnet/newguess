@@ -552,7 +552,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
 
             try {
                 $filecache = Yii::$app->redisCache;
-                $comresult = $this->getLastResultRound();
+                $comresult = TGuessJewelRound::getLastResultRound();
 
                 if ($comresult && isset($comresult['roundid'])) {
                     $status = intval($comresult['status']);
@@ -942,7 +942,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 }
                 $working = $awardmodel->awardWorking();
                 if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
-                    $lastround = $this->getLastResultRound();
+                    $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
                         $toplist = $awardmodel->getToplist(false);
@@ -1064,7 +1064,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 }
 
                 if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
-                    $lastround = $this->getLastResultRound();
+                    $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
                         $toplist = $awardmodel->getToplist($last);

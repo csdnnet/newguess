@@ -100,12 +100,12 @@ class TGuessJewelRound extends CGameActiveRecord {
      */
     public static function getLastResultRound() {
         $filecache = Yii::$app->redisCache;
-        $comresult = $filecache->get(__CLASS__ . 'lastresultround');
-        if ($comresult == false) {
-            $sql       = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
-            $command   = TGuessJewelRound::getDb()->createCommand($sql);
+        $comresult = $filecache->get(__METHOD__ . 'lastresultround');
+        if (!$comresult) {
+            $sql       = "select * from " . self::tableName() . " order by roundid desc,turnid desc limit 1";
+            $command   = self::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
-            $filecache->set(__CLASS__ . 'lastresultround', $comresult, 1);
+            $filecache->set(__METHOD__ . 'lastresultround', $comresult, 1);
         }
         return $comresult;
     }
