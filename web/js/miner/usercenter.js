@@ -1,22 +1,22 @@
 (function () {
     /*配置信息*/
-    var gamename = 'mineraward';
+    var gamename = 'luckyminer';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var config = {
-        getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
-        getUserInfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //用户信息
-        getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
-        getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投注历史
-        getUserShared: "/" + gamename + "/jewel/shared-history" + interfaceDebug, //用户邀请历史
-        getUserDelShared: "/" + gamename + "/jewel/shared-detail-history" + interfaceDebug, //用户邀请历史详情
-        crc16: "/" + gamename + "/jewel/crc16" + interfaceDebug,
+        getWithdraw: "/" + gamename + "/miner/withdraw" + interfaceDebug, //提现
+        getUserInfo: "/" + gamename + "/miner/get-userinfo" + interfaceDebug, //用户信息
+        getHistory: "/" + gamename + "/miner/history" + interfaceDebug, //开奖历史
+        getUserHistory: "/" + gamename + "/miner/user-history" + interfaceDebug, //用户投注历史
+        getUserShared: "/" + gamename + "/miner/shared-history" + interfaceDebug, //用户邀请历史
+        getUserDelShared: "/" + gamename + "/miner/shared-detail-history" + interfaceDebug, //用户邀请历史详情
+        crc16: "/" + gamename + "/miner/crc16" + interfaceDebug,
     };
 
     var mainCon = new Vue({
         el: '#usercenter',
         data: {
             nickname: '',
-            avator: '/img/kcv3/usercenter/per_avatar.png',
+            avator: '/img/miner/usercenter/per_avatar.png',
 
             iswithdrawing: false,
 
