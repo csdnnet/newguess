@@ -194,7 +194,7 @@
                     reqData.click2=(self.autoturn['2']*self.autotimes)>100?100:(self.autoturn['2']*self.autotimes);
                     reqData.click3=(self.autoturn['3']*self.autotimes)>100?100:(self.autoturn['3']*self.autotimes);
                     reqData.click4=(self.autoturn['4']*self.autotimes)>100?100:(self.autoturn['4']*self.autotimes);
-                    if(self.crypto>(reqData.click1+reqData.click2+reqData.click3+reqData.click4)){
+                    if(self.crypto<(reqData.click1+reqData.click2+reqData.click3+reqData.click4)){
                             self.autoTap=false;
                             self.popTip('余额不足以支持下次自动投注，请先去充值后再来');
                             return;
@@ -750,16 +750,18 @@
                 this.isUseVoucherPoptip = false;
             },
             useAutominer: function(){
-                let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['1']
-                if(this.crypto<allval){
-                    this.$refs.minerswitch.checked=false;
-                    this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
-                    return;
-                }
-                if(allval<=0){
-                    this.$refs.minerswitch.checked=false;
-                    this.popTip('请先进行一次手动投注，才可以进行自动投注');
-                    return;
+                if(this.$refs.minerswitch.checked){
+                    let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['1']
+                    if(this.crypto<allval){
+                        this.$refs.minerswitch.checked=false;
+                        this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
+                        return;
+                    }
+                    if(allval<=0){
+                        this.$refs.minerswitch.checked=false;
+                        this.popTip('请先进行一次手动投注，才可以进行自动投注');
+                        return;
+                    }
                 }
                 this.autoTap = this.$refs.minerswitch.checked;
             },
