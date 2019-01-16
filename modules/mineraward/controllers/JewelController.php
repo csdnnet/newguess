@@ -9,7 +9,7 @@ use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
-use app\components\CFrequency;
+use app\modules\mineraward\components\CFrequency;
 use app\modules\mineraward\models\CrystalAsset;
 use app\models\CUtil;
 use app\modules\mineraward\models\TGameJewelFollow;
@@ -332,7 +332,7 @@ class JewelController extends SiteController {
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
-	
+
         return $ret;
     }
 
@@ -550,7 +550,6 @@ class JewelController extends SiteController {
         return $ret;
     }
 
-
     public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -579,7 +578,6 @@ class JewelController extends SiteController {
         }
         return $ret;
     }
-
 
     public function actionAwardstatus() {
         $start = microtime(true);

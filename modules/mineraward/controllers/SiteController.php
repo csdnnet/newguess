@@ -16,13 +16,13 @@ use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
-use app\components\CFrequency;
+use app\modules\mineraward\components\CFrequency;
 use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TUser;
 use app\modules\mineraward\models\GXCApi;
 
-class SiteController extends \app\components\CMyController {
+class SiteController extends \app\modules\mineraward\components\CMyController {
 
     const GAME_NAME = TGuessJewel::GAME_NAME;
 

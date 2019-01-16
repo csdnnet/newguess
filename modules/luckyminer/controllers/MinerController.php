@@ -288,7 +288,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         $id2   = intval($this->getRequestParam('default', 'click2', 0));
         $id3   = intval($this->getRequestParam('default', 'click3', 0));
         $id4   = intval($this->getRequestParam('default', 'click4', 0));
-        if (($ret['r'] == 0) && !(!in_array($id1, [1, 2, 3, 4]) && !in_array($id1, [1, 2, 3, 4]) && !in_array($id1, [1, 2, 3, 4]) && !in_array($id1, [1, 2, 3, 4]))) {
+        if (($ret['r'] == 0) && !(!in_array($id1, [1, 2, 3, 4]) && !in_array($id2, [1, 2, 3, 4]) && !in_array($id3, [1, 2, 3, 4]) && !in_array($id4, [1, 2, 3, 4]))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
 
