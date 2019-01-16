@@ -56,7 +56,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         }
         $user_id = $this->get_user_id();
 
-        $server    = new \app\components\CFrequency();
+        $server    = new CFrequency();
         $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
@@ -612,7 +612,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         }
                     } else {
                         $lastsult = $comresult;
-                        if ($status <= TGuessJewelRound::STATUS_GAME_WAITING) {
+                        if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
                             $r = ($tid == TGuessJewelRound::MAXROUNDID) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
