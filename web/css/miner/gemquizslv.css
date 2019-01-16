@@ -9,8 +9,11 @@ html,body{ height:100%;}
 .header-notice p span{ font-size: 30px; color: #ff0000; }
 .header-center{ float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px;}
 .header-share{ float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px;}
-
-
+.header-own-list{ position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/miner/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
+.header-own-list a { color: rgba(255, 255, 255, 1); }
+.header-own-list li { height: 95px; width: 100%; line-height: 95px; font-size: 30px; text-align: center; margin-left: 15px; }
+.header-own-list .header-own-list-user {background-image: url();}
+.header-own-list .header-own-list-contact {background-image: url();}
 .contactus p{ display: block; margin: 10px 0px 5px 0px; position: absolute; float: left; width: 750px; height: 62px; font-size: 32px; color: #fff; text-align:center; line-height: 62px;}
 
 .prize{ position:absolute; right:4px; top:0; z-index:100;} /*20160317*/
@@ -419,6 +422,30 @@ html,body{ height:100%;}
 .g-pop-share-title { font-size: 34px; color: rgba(51, 51, 51, 1); margin-top: 52px; }
 .g-pop-share-code { font-size: 50px; color: rgba(78, 146, 247, 1); }
 .g-pop-share .btn { font-size: 30px; width: 230px; height: 70px; line-height: 70px; }
+
+.re-table-box {	margin-top: 50px; }
+.re-table-box ul{ height: 80px; background-color: rgba(28, 41, 61, 1); }
+.re-table-box li{ width: 50%; float: left; line-height: 80px; color: rgba(153, 153, 153, 1); font-size: 26px; text-align: center; }
+.re-table-box li.on{ color: rgba(255, 255, 255, 1); }
+.re-table-box table{ width: 100%; border-collapse: collapse; color: rgba(153, 153, 153, 1); }
+.re-table-box thead{ background-color: rgba(16, 30, 51, 1); height: 80px; line-height: 80px; }
+.re-table-box td{ color: rgba(255, 255, 255, 1); height: 80px; }
+.re-table-box tbody tr:nth-child(n){background-color: rgba(13, 24, 41, 1)}
+.re-table-box tbody tr:nth-child(2n){background-color: rgba(28, 41, 61, 1);}
+.re-table-title { height: 80px; line-height: 80px; font-size: 40px; text-align: center;}
+.re-table-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; line-height: 80px; text-align: center;}
+/* 每行 */
+.row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 22px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; -webkit-user-select:text; }
+/* thead */
+.re-thead,.re-thead-x{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
+.re-thead tr th,.re-thead-x tr th{ height: 70px; color: #fff; }
+.re-thead tr th:nth-child(1){ width: 30%; }
+.re-thead tr th:nth-child(2){ width: 10%; }
+.re-thead tr th:nth-child(3){ width: 10%; }
+.re-thead tr th:nth-child(4){ width: 10%; }
+.re-thead tr th:nth-child(5){ width: 10%; }
+.re-thead tr th:nth-child(6){ width: 10%; }
+
 
 /*wzk*/
 .configScroll::-webkit-scrollbar{width:4px;height:4px}
