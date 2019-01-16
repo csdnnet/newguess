@@ -229,9 +229,16 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
                 <div class="header-notice">
-                    <a href='/index.php/luckyminer/miner/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" />
-                    </a>
+                    <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
+                        <li class="header-own-list-user">
+                            <a href='/index.php/luckyminer/miner/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                                个人中心
+                            </a>
+                        </li>
+                        <!-- <li>分红</li> -->
+                        <li class="header-own-list-contact" @click="showContact">联系我们</li>
+                    </ul>
+                    <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                     <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
@@ -407,8 +414,63 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <!-- main end -->
 
                 <!-- 统计 -->
-                <div class="contactus" style="display: ;">
+                <div class="contactus" style="display: none;">
                     <p>客服微信号：Lucky_miners</p>
+                </div>
+
+                <div class="re-table-box">
+                    <ul>
+                        <li :class="isShowHistory?'on':''" @click="clickHistory">游戏历史</li>
+                        <li :class="isShowUserHistory?'on':''" @click="clickUserHistory">参与历史</li>
+                    </ul>
+                    <table v-show="isShowHistory">
+                        <thead>
+                            <tr>
+                                <th class="row-cell">轮次</th> 
+                                <th class="row-cell">结果</th> 
+                                <th class="row-cell">开始区块ID</th> 
+                                <th class="row-cell">结束区块ID</th> 
+                                <th class="row-cell">开奖区块ID</th> 
+                                <th class="row-cell">倍数</th> 
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="value,index in history">
+                                <td class="row-cell-x" v-html="value.turnid"></td>
+                                <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
+                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
+                                    value.start_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="'ID:'+value.end_block_id"></td>
+                                <td class="row-cell-x" v-html="'ID:'+value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="'ID:'+value.resultmul"> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table style="display: none" v-show="isShowUserHistory">
+                        <thead>
+                            <tr>
+                                <th class="row-cell">参与时间</th> 
+                                <th class="row-cell">铁矿</th> 
+                                <th class="row-cell">银矿</th> 
+                                <th class="row-cell">金矿</th> 
+                                <th class="row-cell">钻石</th> 
+                                <th class="row-cell">状态</th> 
+                                <th class="row-cell">奖励</th> 
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="value,index in userHistory">
+                                <td class="row-cell" v-text="formatDateTime(parseInt(value.ctime) * 1000)"> </td>
+                                <td class="row-cell" v-text="parseFloat(value.box1).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
+                                <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
+                                <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 

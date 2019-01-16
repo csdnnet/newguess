@@ -17,6 +17,8 @@
         getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
         getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
+        getHistory: "/" + gamename + "/miner/history" + interfaceDebug, //开奖历史
+        getUserHistory: "/" + gamename + "/miner/user-history" + interfaceDebug, //用户投注历史
     };
 
     var oTimeout = {
@@ -56,6 +58,8 @@
 
             canUseVoucherCode: '',
             voucherList: [],
+            history: [],
+            userHistory: [],
 
             /** [game status] */
             isRe: false,
@@ -84,6 +88,9 @@
             isShowCouponPop: false,
             isUseVoucherPoptip: false,
             isShowAutoTapTotast: false,
+            isShowOwnList: false,
+            isShowHistory: true,
+            isShowUserHistory: false,
 
             /** [game text] */
             textPoptip: '',
@@ -99,6 +106,12 @@
                 2: 'i-jewel-green',
                 3: 'i-jewel-blue',
                 4: 'i-jewel-purple',
+            },
+            resultConfig: {
+                1: '铁矿',
+                2: '银矿',
+                3: '金矿',
+                4: '钻石',
             },
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
@@ -118,6 +131,10 @@
             this.getPep();
             this.initClipboard();
             this.dataRender();
+
+            this.getHistory();
+            // this.getUserHistory();
+
             // this.getVoucherInfo();
             // this.getVoucherList();
         },
@@ -501,6 +518,37 @@
                             console.log(err);
                         });
             },
+            getHistory: function () {
+                var self = this;
+                self.$http.post(oInterface.getHistory, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.history = data.history;
+                                break;
+                            default:
+                        }
+                    }, function (err) {
+                    });
+            },
+            getUserHistory: function () {
+                var self = this;
+                self.$http.post(oInterface.getUserHistory, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.userHistory = data.history;
+                                break;
+                            default:
+                        }
+                    },
+                    function (err) {
+                    });
+            },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
                 var self = this;
@@ -775,6 +823,38 @@
             closeAutominer:function(){
                 this.$refs.minerswitch.checked=false;
                 this.autoTap=false;
+            },
+            showContact: function(){
+                this.popTip('客服微信号：Lucky_miners');
+            },
+            formatDateTime: function (inputTime) {
+                var date = new Date(inputTime);
+                var y = date.getFullYear();
+                var m = date.getMonth() + 1;
+                m = m < 10 ? ('0' + m) : m;
+                var d = date.getDate();
+                d = d < 10 ? ('0' + d) : d;
+                var h = date.getHours();
+                h = h < 10 ? ('0' + h) : h;
+                var minute = date.getMinutes();
+                var second = date.getSeconds();
+                minute = minute < 10 ? ('0' + minute) : minute;
+                second = second < 10 ? ('0' + second) : second;
+                return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
+            },
+            clickHistory: function(){
+                if(this.isShowUserHistory){
+                    this.getHistory();
+                }
+                this.isShowHistory = true;
+                this.isShowUserHistory = false;
+            },
+            clickUserHistory: function(){
+                if(this.isShowHistory){
+                    this.getUserHistory();
+                }
+                this.isShowHistory=false;
+                this.isShowUserHistory=true;
             }
         }
     });
