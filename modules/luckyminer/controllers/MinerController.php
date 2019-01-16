@@ -1243,7 +1243,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
-                $sql        = "select roundid,turnid,start,settletime,overtime,status,locked_block,settlement_block,resultboxid,resultmul from "
+                $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
+                        . "start_block+expire_block_no+1 as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 50";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 $filecache->set(__METHOD__, $lastrecord, 30);
