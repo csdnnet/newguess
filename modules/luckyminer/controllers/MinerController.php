@@ -35,9 +35,43 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
     }
 
     public function actionGemquiz() {
+
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
-        return $this->render('gemquiz2', ['agent' => "", 'code' => "tttttt", 'userid' => 1111]);
+        $shared       = $this->getRequestParam('get', 'shared', null);
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403) {
+            if ($shared) {
+                Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                    'name'     => "shared",
+                    'value'    => $shared,
+                    'path'     => '/',
+                    'domain'   => Yii::$app->params['root_domain'],
+                    'expire'   => time() + 3600 * 24 * 7,
+                    'httpOnly' => FALSE,
+                    'secure'   => YII_ENV == "prod" ? true : false
+                ]));
+            }
+            return $this->redirect(GXCApi::getAuthUrl());
+        }
+        $user_id = $this->get_user_id();
+
+        $server    = new \app\components\CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
+        if ($shared)
+            $_COOKIE["shared"] = $shared;
+        $code              = TGameUser::getSharedCodeByUserid($user_id);
+
+        if (YII_DEBUG) {
+            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        } else {
+            return $this->render('gemquiz2min', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        }
     }
 
     //个人中心
