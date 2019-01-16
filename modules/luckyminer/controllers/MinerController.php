@@ -14,6 +14,7 @@ use app\modules\luckyminer\components\CFrequency;
 use app\modules\luckyminer\models\CrystalAsset;
 use app\modules\luckyminer\models\TGameJewelFollow;
 use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\TGameUser;
 
 class MinerController extends \app\modules\luckyminer\components\CMyController {
 
