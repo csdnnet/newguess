@@ -105,7 +105,8 @@
             dividendsShow: false, //控制分红页面的显隐
             autoTap:false,//开启自动下注
             hasauotoTap:false,//已经确认过开启自动下注
-            autoturn:{1:0,2:0,3:0,4:0},//自动投注金额
+            autoturn:{1:0,2:0,3:0,4:0},//自动投注金额，默认全是0
+            autotimes:1,//倍投倍率
             hasTapNum_auto:-1,//已经自动下注的局次
             showAutoInfo:false,//切换自动下注弹窗显示隐藏
             /***wzk */
@@ -140,6 +141,15 @@
             sta: function () {
                 if (this.sta === 0 || this.sta === 2) {
                     this.getPep();
+                }
+            },
+            autotimes:function(val,old){
+                if(val>2){
+                    this.autotimes=2;
+                }else if(val<1){
+                    this.autotimes=1;
+                }else{
+                    this.autotimes=genFloat(val);
                 }
             },
             autoTap:function(val,old){
@@ -180,15 +190,18 @@
                         roundid: self.roundId,
                         turnid: self.turnId,
                     };
-                    reqData.click1=self.autoturn['1'];
-                    reqData.click2=self.autoturn['2'];
-                    reqData.click3=self.autoturn['3'];
-                    reqData.click4=self.autoturn['4'];
-
+                    reqData.click1=(self.autoturn['1']*self.autotimes)>100?100:(self.autoturn['1']*self.autotimes);
+                    reqData.click2=(self.autoturn['2']*self.autotimes)>100?100:(self.autoturn['2']*self.autotimes);
+                    reqData.click3=(self.autoturn['3']*self.autotimes)>100?100:(self.autoturn['3']*self.autotimes);
+                    reqData.click4=(self.autoturn['4']*self.autotimes)>100?100:(self.autoturn['4']*self.autotimes);
+                    if(self.crypto>(reqData.click1+reqData.click2+reqData.click3+reqData.click4)){
+                            self.autoTap=false;
+                            self.popTip('余额不足以支持下次自动投注，请先去充值后再来');
+                            return;
+                    }
                     console.log(self.autoturn,self.autoturn['1'],reqData.click1);
                     self.$http.post(oInterface.gemTaps, reqData, {emulateJSON: true})
                             .then(function (ret) {
-                               
                                 self.isShowLoading = false;
                                 self.hasTapNum_auto=self.turnId;
                                 console.log('')
@@ -737,6 +750,17 @@
                 this.isUseVoucherPoptip = false;
             },
             useAutominer: function(){
+                let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['1']
+                if(this.crypto<allval){
+                    this.$refs.minerswitch.checked=false;
+                    this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
+                    return;
+                }
+                if(allval<=0){
+                    this.$refs.minerswitch.checked=false;
+                    this.popTip('请先进行一次手动投注，才可以进行自动投注');
+                    return;
+                }
                 this.autoTap = this.$refs.minerswitch.checked;
             },
             closeAutominer:function(){
