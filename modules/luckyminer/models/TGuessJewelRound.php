@@ -43,8 +43,8 @@ class TGuessJewelRound extends CGameActiveRecord {
             } catch (Exception $e) {
                 $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
                 $db->createCommand()->createTable($tableName, array(
-                    'roundid'            => "int(11) NOT NULL DEFAULT '0' COMMENT 'Round ID'",
-                    'turnid'             => "int(11) NOT NULL DEFAULT '0' COMMENT 'Turn ID'",
+                    'roundid'            => "int(11) NOT NULL  COMMENT 'Round ID'",
+                    'turnid'             => "int(11) NOT NULL  COMMENT 'Turn ID'",
                     'resultboxid'        => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
                     'box1chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box1 概率'",
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",

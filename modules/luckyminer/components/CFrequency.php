@@ -134,6 +134,9 @@ class CFrequency {
      * @return true-校验通过；false-校验不通过(包含频率限制器失效的情况)
      */
     public function check($cmd, $key) {
+        if (YII_ENV_DEV && YII_DEBUG) {
+            return true;
+        }
         $func  = __FUNCTION__;
         $start = microtime(TRUE);
         try {
