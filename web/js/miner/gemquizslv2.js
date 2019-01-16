@@ -204,8 +204,7 @@
                             .then(function (ret) {
                                 self.isShowLoading = false;
                                 self.hasTapNum_auto=self.turnId;
-                                console.log('')
-                                //self.updateGameInfo(ret);
+                                self.updateGameInfo(ret);
                                 
                             }, function (err) {
                                 self.autoBet();
@@ -510,6 +509,13 @@
                         self.turn = data.turn;
                         self.crypto = data.crypto;
                         self.myturn = data.myturn;
+                        if(self.hasauotoTap){
+                            /*执行成功后更新autoturn */
+                            self.$set(self.autoturn,'1',data.myturn['1'])
+                            self.$set(self.autoturn,'2',data.myturn['2'])
+                            self.$set(self.autoturn,'3',data.myturn['3'])
+                            self.$set(self.autoturn,'4',data.myturn['4'])
+                        }
                         break;
                         /*本局结束*/
                     case 1:
@@ -696,6 +702,7 @@
             },
             //充值
             showPaypop: function () {
+                this.autoTap=false;
                 this.isShowRechargePop = true;
                 this.isShowRecharge = false;
             },
