@@ -630,7 +630,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <!-- 本场结果-遗憾 -->
             <div class="quiz-pop ngetGem z-1001" style="display:none;" v-show="isShowNGetGemPop">
                 <div class="g-popwp">
-                    <div class="g-pop-main-mid">
+                    <div class="g-pop-main-mid g-pop-main-mid-noget">
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
