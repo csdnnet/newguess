@@ -16,7 +16,6 @@ use app\modules\mineraward\models\TGameConfig;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
-use app\modules\mineraward\models\TGuessJewelDot;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
@@ -61,16 +60,14 @@ class JewelController extends Controller {
             }
             $status      = TGuessJewelRound::STATUS_GAME_OVER;
             $resultboxid = 1;
-            $dotincome   = 0;
-            list($dot1, $dot2, $dot3, $dot4) = array(0, 0, 0, 0);
             list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($config['box1chance']), floatval($config['box2chance']), floatval($config['box3chance']), floatval($config['box4chance']));
             list($mul1, $mul2, $mul3, $mul4) = array(intval($config['mul1']), intval($config['mul2']), intval($config['mul3']), intval($config['mul4']));
             list($expire, $settleexpire, $nextturn) = array($config['expire'], $config['settleexpire'], $config['nextturn']);
             $ctime       = time();
 
             $sql = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
-                    "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,expire,resultboxid,settleexpire,nextturn,dot1,dot2,dot3,dot4,dotincome)
-                value(1,1,$box1chance,$box2chance,$box3chance,$box4chance,$mul1,$mul2,$mul3,$mul4,$status,$ctime,$expire,$resultboxid,$settleexpire,$nextturn,$dot1,$dot2,$dot3,$dot4,$dotincome) ";
+                    "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,expire,resultboxid,settleexpire,nextturn)
+                value(1,1,$box1chance,$box2chance,$box3chance,$box4chance,$mul1,$mul2,$mul3,$mul4,$status,$ctime,$expire,$resultboxid,$settleexpire,$nextturn) ";
             $connection->createCommand($sql)->execute();
             $sql = 'insert HIGH_PRIORITY into ' . TGameGuessJewelTotal::getTableName() . "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
                                                                         value(1,1,0,0,0,0,0,{$ctime},0,0,0,0)";
@@ -100,17 +97,15 @@ class JewelController extends Controller {
         list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($result['box1chance']), floatval($result['box2chance']), floatval($result['box3chance']), floatval($result['box4chance']));
         list($mul1, $mul2, $mul3, $mul4) = array(intval($result['mul1']), intval($result['mul2']), intval($result['mul3']), intval($result['mul4']));
         list( $expire, $settleexpire, $nextturn) = array($result['expire'], $result['settleexpire'], $result['nextturn']);
-        list($dot1, $dot2, $dot3, $dot4) = array(0, 0, 0, 0);
         $status      = TGuessJewelRound::STATUS_GAME_WAITING;
         $ctime       = time();
         $resultboxid = 0;
-        $dotincome   = 0;
         unset($result);
         $transaction = $connection->beginTransaction();
         try {
             $sql = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
-                    "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,expire,resultboxid,settleexpire,nextturn,dot1,dot2,dot3,dot4,dotincome)
-                   value($roundid,$turnid,$box1chance,$box2chance,$box3chance,$box4chance,$mul1,$mul2,$mul3,$mul4,$status,$ctime,$expire,$resultboxid,$settleexpire,$nextturn,$dot1,$dot2,$dot3,$dot4,$dotincome) ";
+                    "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,expire,resultboxid,settleexpire,nextturn)
+                   value($roundid,$turnid,$box1chance,$box2chance,$box3chance,$box4chance,$mul1,$mul2,$mul3,$mul4,$status,$ctime,$expire,$resultboxid,$settleexpire,$nextturn) ";
             $connection->createCommand($sql)->execute();
             $sql = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
                     "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
@@ -143,7 +138,7 @@ class JewelController extends Controller {
             $step             = 1;
             $time             = time();
             $bgtime           = $time;
-            $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+            $sql              = "select status,minusers,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
             $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
             $str = date('H:i:s') . " \t" . ($step++) . " 新一轮游戏准备 \n";
@@ -198,10 +193,7 @@ class JewelController extends Controller {
                                 $str    = date('H:i:s') . " \t" . ($step++) . " 允许投注时间： {$expire}s \n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
                                 if ($expire > 0) {
-                                    $left = $this->dotRun($roundid, $turnid, $expire);
-                                    if ($left > 0) {
-                                        sleep($left);
-                                    }
+                                    sleep($expire);
                                 }
 
                                 //准备结算 先锁定规则
@@ -222,10 +214,10 @@ class JewelController extends Controller {
                             }
 //判断当前状态：结算中
                             if ($status == TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING) {
-                                $pt        = time();
-                                $str       = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
+                                $pt  = time();
+                                $str = date('H:i:s') . " \t" . ($step++) . " 获取锁定时区块信息 \n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
-                                
+
                                 $blockinfo = $this->getHash(); //尝试三次获取区块信息
                                 while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
                                     $str       = date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
@@ -297,13 +289,13 @@ class JewelController extends Controller {
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
                                 //结算
-                                $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $sql     = "select box{$resultboxid},userid from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $alluser = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                                 $str = date('H:i:s') . " \t" . ($step++) . " 等待对每个用户进行结算\n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
-                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                                 $targetcose = $allcost['sumbox'] * $lastguessJewel["mul{$resultboxid}"];
 
@@ -362,16 +354,10 @@ class JewelController extends Controller {
 
                                 $this->afterSettlement($roundid, $turnid, $resultboxid);
 
-                                //机器人虚拟结算数据
-                                TGuessJewelDot::model()->dotSettlement($roundid, $turnid, $resultboxid, floatval($lastguessJewel['cost'] * $lastguessJewel["mul{$resultboxid}"]));
-
                                 $str = date('H:i:s') . " \t" . ($step++) . " 对押注、奖励进行统计\n";
                                 file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
                                 $st  = TGuessJewel::STATUS_GAME_OVER;
-                                $sql = "update " . TGuessJewelDot::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND dot>0";
-                                TGuessJewelDot::getDb()->createCommand($sql)->execute();
-
                                 //统计本局结果
                                 $sql    = "select SUM(box1) as box1num,
                                     SUM(box2) as box2num,
@@ -381,14 +367,10 @@ class JewelController extends Controller {
                                   from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                                 $boxsum = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
-                                $sql       = "select SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,COUNT(userid) as usercount
-                                  from " . TGuessJewelDot::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                $dotboxsum = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
 
                                 if ($boxsum && count($boxsum)) {
                                     list($box1, $box2, $box3, $box4) = $boxsum ? array(floatval($boxsum['box1num']), floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])) : array(0, 0, 0, 0);
-                                    list($dotbox1, $dotbox2, $dotbox3, $dotbox4, $dotincome, $dotcount) = $dotboxsum ? array(floatval($dotboxsum['box1num']), floatval($dotboxsum['box2num']), floatval($dotboxsum['box3num']), floatval($dotboxsum['box4num']), 0, floatval($dotboxsum['usercount'])) : array(0, 0, 0, 0, 0, 0);
-                                    list($sumbox1, $sumbox2, $sumbox3, $sumbox4) = array($box1 + $dotbox1, $box2 + $dotbox2, $box3 + $dotbox3, $box4 + $dotbox4);
+                                    list($sumbox1, $sumbox2, $sumbox3, $sumbox4) = array($box1, $box2, $box3, $box4);
                                     //保存本局结果
                                     $sql = "update " . TGuessJewelRound::getTableName() . " set resultboxid={$resultboxid},box1={$sumbox1},box2={$sumbox2},box3={$sumbox3},box4={$sumbox4} WHERE roundid={$roundid} AND turnid={$turnid}";
                                     TGuessJewelRound::getDb()->createCommand($sql)->execute();
@@ -396,11 +378,6 @@ class JewelController extends Controller {
                                     $str = date('H:i:s') . " \t" . ($step++) . " 对机器人进行统计\n";
                                     file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
-                                    //保存本局结果
-                                    $str = date('H:i:s') . " \t" . ($step++) . " 剔除机器人进行统计\n";
-                                    file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
-                                    $sql = "update " . TGuessJewelRound::getTableName() . " set dot1={$dotbox1},dot2={$dotbox2},dot3={$dotbox3},dot4={$dotbox4},dotincome={$dotincome} WHERE roundid={$roundid} AND turnid={$turnid}";
-                                    TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
                                     $box1in    = $box1;
                                     $box2in    = $box2;
@@ -414,27 +391,17 @@ class JewelController extends Controller {
 //获取头奖
                                     $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                                     $max       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-                                    $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewelDot::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                    $dotmax    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
-                                    $maxid = ($dotmax && $max) ? max(floatval($dotmax['max']), floatval($max['max'])) :
-                                            ($max ? floatval($max['max']) : ($dotmax ? floatval($dotmax['max']) : 0));
-                                    $maxid = $dotmax && ($maxid > floatval($dotmax['max'])) ? floatval($max['max']) : $maxid;
+                                    $maxid = floatval($max['max']);
                                     unset($max);
-                                    unset($dotmax);
 
-                                    $sql       = "select userid,box{$resultboxid} box,dot from " . TGuessJewel::getTableName()
+                                    $sql       = "select userid,box{$resultboxid} box from " . TGuessJewel::getTableName()
                                             . " where box{$resultboxid} ={$maxid}  AND roundid={$roundid} AND turnid={$turnid}";
                                     $topresult = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                                    $sql          = "select userid,box{$resultboxid} box,dot from " . TGuessJewelDot::getTableName()
-                                            . " where box{$resultboxid} ={$maxid}  AND roundid={$roundid} AND turnid={$turnid}";
-                                    $topdotresult = TGuessJewelDot::getDb()->createCommand($sql)->queryAll();
-
-                                    $top = strval(@json_encode($topresult && $topdotresult ? array_merge($topresult, $topdotresult) : ($topresult ? $topresult : ($topdotresult ? $topdotresult : ''))));
+                                    $top = strval(@json_encode($topresult));
 
                                     unset($topresult);
-                                    unset($topdotresult);
                                     $sql = "update " . TGameGuessJewelTotal::getTableName()
                                             . " set resultid={$resultboxid},box1in={$box1in},box2in={$box2in},box3in={$box3in},box4in={$box4in},income={$income},cost={$cost},usercount={$usercount},status={$statusrd},endtime={$endtime},toplist='{$top}' 
 					    WHERE roundid={$roundid} AND turnid={$turnid}";
@@ -446,7 +413,7 @@ class JewelController extends Controller {
                                         $str = date('H:i:s') . " \t" . ($step++) . " 系统收支入账\n";
                                         file_put_contents(Yii::getAlias("@runtime") . $log_file, $str, FILE_APPEND);
 
-                                        $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+                                        $sql              = "select status,minusers,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
                                         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
                                         $sysincome = ($income - $cost);
@@ -470,14 +437,13 @@ class JewelController extends Controller {
                                     unset($transaction);
                                 }
                                 unset($boxsum);
-                                unset($dotboxsum);
                             }
 
 //结算已经结束，进入返奖、统计、准备下局环境过程
                             $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
                             //轮统计
                             $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
-                            $roundtotal = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
+                            $roundtotal = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
                             try {
                                 $resultlist = '';
                                 if ($turnid > 1 && (!$roundtotal || ($roundtotal && strlen($roundtotal['resultlist']) < $turnid - 1))) {
@@ -500,7 +466,7 @@ class JewelController extends Controller {
                                 } else {
                                     $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}',turnid={$turnid},box1=box1+{$box1},box2=box2+{$box2},box3=box3+{$box3},box4=box4+{$box4} where roundid={$roundid}";
                                 }
-                                TGuessJewelDot::getDb()->createCommand($sql)->execute();
+                                TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
                                 $transaction->commit();
                             } catch (Exception $ex) {
                                 if ($transaction) {
@@ -733,14 +699,14 @@ class JewelController extends Controller {
         }
 
         //以下做风控措施
-        $sql              = "select status,dotstart,minusers,dotstatus,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+        $sql              = "select status,minusers,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
         $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
 
         $sql       = "select SUM(box1) AS box1num,"
                 . "SUM(box2)  AS box2num ,"
                 . "SUM(box3) AS box3num,"
                 . "SUM(box4) AS box4num "
-                . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
         $sum       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
         $usercost  = ($sum["box1num"] + $sum["box2num"] + $sum["box3num"] + $sum["box4num"]);
         $cost1     = ($sum["box1num"] * $lastguessJewel["mul1"]); //
@@ -857,192 +823,6 @@ class JewelController extends Controller {
             }
         }
     }
-
-    /**
-     * 填入机器人，机器人只增加活跃度，不参与活动结算等与业务相关内容
-     * @param int $roundid 轮次
-     * @param int $turnid 局次
-     * @param int $expire 超时时间
-     * @return int 剩余时间
-     * @throws Exception 填入机器人异常
-     */
-    private function dotRun($roundid, $turnid, $expire) {
-        $startmic = microtime(true);
-        try {
-            $start    = time();
-            $gamename = self::GAME_NAME;
-            $sql      = "select dot,dotstart,minusers,dotstatus from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-            $config   = TGameConfig::getDb()->createCommand($sql)->queryOne();
-
-            if (!$config || (!$config['dotstatus'] || $config['dot'] < 1)) {
-                return $expire - (time() - $start);
-            }
-            list($dots, $dotstart, $usercountmin) = array(intval($config['dot']), intval($config['dotstart']), intval($config['minusers']));
-
-            $sql   = "select roundid,turnid from " . TGuessJewelRound::getTableName() . " WHERE status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by ctime desc limit 1";
-            $last  = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-            $count = 1;
-            if ($last) {
-                $sql    = "select count(userid) num from " . TGuessJewel::getTableName() . " where roundid={$last['roundid']} AND turnid={$last['turnid']} AND dot=0";
-                $result = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-                $count  = $result ? ($result['num'] > 0 ? $result['num'] : 1) : 1;
-                unset($result);
-                unset($last);
-            }
-            $dtime = ($count < $usercountmin) ? 3000 : 3000 / ($count / $usercountmin);
-            if ((time() - $start + $dotstart + 1) < $expire) {
-                $dotbegin  = $dotstart * 1000;
-                $sleeptime = mt_rand($dotbegin, $dotbegin + 1000);
-                $str       = "准备{$sleeptime}ms载入机器人\n";
-                usleep($sleeptime * 1000);
-            }
-            $times = $expire; //设置最高添加机器人次数
-            for ($t = 0; $t < $times; $t++) {
-                $each = mt_rand(0, $dots + ($count / $usercountmin));
-                $now  = time();
-                if ($now - $start >= $expire - 1) {
-                    return $expire - ($now - $start);
-                }
-                $sleeptime = mt_rand(500, ($dtime < 550 ? 550 : $dtime)); //$dtime <= 1 ? 1 : rand(1, $dtime);
-                $str       = " 第{$t}次准备{$each}个机器人，准备休眠" . ($sleeptime) . "ms后开始投注\n";
-                usleep($sleeptime * 1000);
-
-                $sql      = "select userid from " . TGameDots::tableName() . " order by rand() LIMIT {$each}";
-                $randuser = TGameDots::getDb()->createCommand($sql)->queryAll();
-
-                if ($each > 0 && $randuser && count($randuser) > 0) {
-                    foreach ($randuser as $i => $user) {
-                        $now = time();
-                        if ($now - $start >= $expire - 1) {
-                            return $expire - ($now - $start);
-                        }
-                        $userid    = $user['userid'];
-                        $sql       = "select status from " . TGuessJewelDot::getTableName() . " where userid={$userid} AND roundid={$roundid} AND turnid={$turnid}";
-                        $comresult = TGuessJewelDot::getDb()->createCommand($sql)->queryOne();
-                        if (!!$comresult && $comresult['status'] == TGuessJewelRound::STATUS_GUESSING) {
-                            $id     = mt_rand(1, 4);
-                            $sql    = "update " . TGuessJewelDot::getTableName() . " set box{$id}=box{$id}+1,dot=1 where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} AND box{$id}<" . TGuessJewel::MAX_CLICK;
-                            $result = TGuessJewelDot::getDb()->createCommand($sql)->execute();
-                            if (!$result) {
-                                CUtil::writeLog(__FUNCTION__, 99, "Game Gewel Dot update error:{$sql}", microtime(true) - $startmic, 'error', __METHOD__);
-                                $str = "Game Gewel Dot insert error:{$sql}";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/dotrun.log", $str, FILE_APPEND);
-                            }
-                        } elseif (!$comresult) {
-                            list($box[1], $box[2], $box[3], $box[4]) = array(mt_rand(0, 2), mt_rand(0, 2), mt_rand(0, 2), mt_rand(0, 2));
-                            $status = TGuessJewelDot::STATUS_GUESSING;
-                            $time   = time();
-                            $exp    = $expire - ($time - $start);
-                            $sql    = "insert into  " . TGuessJewelDot::getTableName() . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,dot)
-                                value({$roundid},{$turnid},{$userid},{$box[1]},{$box[2]},{$box[3]},{$box[4]},{$status},{$time},0,1)";
-                            $result = TGuessJewelDot::getDb()->createCommand($sql)->execute();
-                            if (!$result) {
-                                CUtil::writeLog(__FUNCTION__, 99, "Game Gewel Dot insert error:{$sql}", microtime(true) - $startmic, 'error', __METHOD__);
-                                $str = "Game Gewel Dot insert error:{$sql}";
-                                file_put_contents(Yii::getAlias("@runtime") . "/logs/dotrun.log", $str, FILE_APPEND);
-                            }
-                        }
-                        unset($comresult);
-                    }
-                }
-                unset($randuser);
-            }
-            unset($config);
-            return $expire - (time() - $start);
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 99, 'Game Gewel Dot error:' . json_encode($ex->getMessage()), microtime(true) - $startmic, 'error', __METHOD__);
-            throw new Exception("Game Gewel Dot error:" . json_encode($ex->getMessage()));
-        }
-    }
-
-    /**
-     * 检查本轮是否有结算失败，如有失败，则再次结算；
-     * @param int $roundid
-     * @return null
-     */
-//    private function rebug($roundid) {
-//        if (!$roundid || $roundid < 1) {
-//            return;
-//        }
-//        $gamename = self::GAME_NAME;
-//        $step     = 1;
-//        $sql      = "select roundid,turnid,box1,box2,box3,box4,userid from " . TGuessJewel::getTableName()
-//                . " where roundid={$roundid} AND dot=0 AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-//        $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-//
-//        $str = date('H:i:s') . " \t" . ($step++) . " 对每个用户进行结算\n";
-//        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-//        if ($alluser && count($alluser) > 0) {
-//            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-//            foreach ($alluser as $i => $item) {
-//                $roundid = $item['roundid'];
-//                $turnid  = $item['turnid'];
-//                $sql     = "select resultboxid,mul1,mul2,mul3,mul4,resultmul from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} and turnid={$turnid}";
-//                $last    = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
-//                $cost    = $item["box{$last['resultboxid']}"] * $last["resultmul"] * 0.97; //获得奖励
-//                $cost    = floor($cost * 1000) / 1000;
-//                if ($cost > 0) {
-//                    //$r = $crystalassetinstance->harvest($item['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, GANDROID_ID); 
-//                    $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
-//                    if ($r['r'] == 0) {
-//                        TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-//                        try {
-//                            $transaction = TGameConfig::getDb()->beginTransaction();
-//                            try {
-//                                $sql = "update " . TGameConfig::tableName() . " set income=income-{$cost} WHERE trim(name)='{$gamename}'";
-//                                TGameConfig::getDb()->createCommand($sql)->execute();
-//                                $transaction->commit();
-//                            } catch (Exception $ex) {
-//                                if (isset($transaction)) {
-//                                    $transaction->rollback();
-//                                }
-//                                $str = "在第{$roundid}轮第{$turnid}局系统盈亏核算，应支出{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-//                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-//                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-//                            }
-//
-//                            $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-//                            $sql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
-//                            TGuessJewel::getDb()->createCommand($sql)->execute();
-//                            $str = date('H:i:s') . " \t8 对{$item['userid']}奖励{$cost}\n";
-//                            file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-//                        } catch (Exception $ex) {
-//                            CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-//                            //$r = $crystalassetinstance->harvest($item['userid'], 0 - $cost, CrystalAsset::GAME_GUESS_GEWEL_BACK, GANDROID_ID);
-//                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, 0 - $cost);
-//                            if ($r['r'] != 0) {
-//                                $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-//                                file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-//                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}水晶失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-//                            } else {
-//                                TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-//                            }
-//                        }
-//                    } else {
-//                        $str = "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r) . "\n";
-//                        file_put_contents(Yii::getAlias("@runtime") . "/logs/rebug.log", $str, FILE_APPEND);
-//                        CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}水晶失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-//                    }
-//                } else {
-//                    $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-//                    $sql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
-//                    TGuessJewel::getDb()->createCommand($sql)->execute();
-//                }
-//
-//                $box1in = $item['box1'];
-//                $box2in = $item['box2'];
-//                $box3in = $item['box3'];
-//                $box4in = $item['box4'];
-//                $income = $box1in + $box2in + $box3in + $box4in;
-//                $sql    = "update " . TGameGuessJewelTotal::getTableName() . " set box1in=box1in+{$box1in},box2in=box2in+{$box2in},box3in=box3in+{$box3in},box4in=box4in+{$box4in},income=income+{$income},cost=cost+{$cost},usercount=usercount+1
-//                                      WHERE roundid={$roundid} AND turnid={$turnid}";
-//                TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
-//                unset($last);
-//            }
-//            unset($crystalassetinstance);
-//        }
-//        unset($alluser);
-//    }
 
     private function runStartExt($roundid, $turnid) {
 
