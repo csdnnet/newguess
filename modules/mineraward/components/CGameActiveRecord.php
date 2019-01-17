@@ -41,7 +41,7 @@ class CGameActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_luckyminer;
+        return Yii::$app->db_mineraward;
     }
 
 }

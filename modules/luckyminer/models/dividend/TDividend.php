@@ -46,7 +46,7 @@ class TDividend extends \yii\db\ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_share;
+        return Yii::$app->db_luckyminer;
     }
 
     public static function updateDividend($userid, $amount, $type = 1) {

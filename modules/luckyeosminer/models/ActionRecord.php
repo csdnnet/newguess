@@ -48,7 +48,7 @@ class ActionRecord {
         if (self::$_db !== null)
             return self::$_db;
         else {
-            self::$_db = Yii::$app->db_logCenter;
+            self::$_db = Yii::$app->db_luckyeosminer;
             if (self::$_db instanceof CDbConnection)
                 return self::$_db;
             else

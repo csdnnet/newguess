@@ -54,7 +54,7 @@ class TGameConfig extends ActiveRecord {
             ))->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
             $name    = self::GAME_NAME;
-            $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":15,"settleexpire":5,"nextturn":2}';
+            $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":100,"settleexpire":6,"nextturn":4}';
             $db->createCommand("insert into {$tableName}(name,config)value(:name,:config)")
                     ->bindParam(":name", $name)->bindParam(":config", $config)->execute();
         }
@@ -62,7 +62,7 @@ class TGameConfig extends ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_luckyminer;
+        return Yii::$app->db_luckyeosminer;
     }
 
 }

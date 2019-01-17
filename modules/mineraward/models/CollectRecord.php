@@ -56,7 +56,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_luckyminer;
+        return Yii::$app->db_mineraward;
     }
 
     public static function getTableName() {
