@@ -8,16 +8,16 @@ $bundler       = AppAssetN::register($this);
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 
 if (YII_ENV_DEV) {
-    $bundler->css[] = 'css/miner/public.css';
+    $bundler->css[] = 'css/jewel/public.css';
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/coupon.js';
+    $bundler->js[]  = 'js/jewel/coupon.js';
 } else {
-    $bundler->css[] = 'css/miner/public.min.css';
+    $bundler->css[] = 'css/jewel/public.min.css';
     $bundler->js[]  = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/coupon.min.js';
+    $bundler->js[]  = 'js/jewel/coupon.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -42,8 +42,8 @@ if (YII_ENV_DEV) {
             .p-coupon{ display: block; width:750px; height:100%; }
             .cou-box{ width: 100%; height: 80%; }
             .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
-            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/miner/gemquiz/list_bg.png) no-repeat; }
-            .cou-li-disable { background: url(/img/miner/gemquiz/list_bg2.png) no-repeat; }
+            .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/jewel/gemquiz/list_bg.png) no-repeat; }
+            .cou-li-disable { background: url(/img/jewel/gemquiz/list_bg2.png) no-repeat; }
             .cou-li-box{ float: left; }
             .cou-li-box a { display: block; margin: 15px auto; width: 140px; height: 40px; background-color: #fff; color: #4E92F7; border-radius: 20px; text-align: center; font-size: 22px; line-height: 40px;}
             .cou-li-disable a { color: #999; }
@@ -67,7 +67,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         <div id="coupon" style="height: 100%;">
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
+                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/jewel/gemquiz/loading.gif" /></div>
             </div>
 
             <!-- 代金券 -->
