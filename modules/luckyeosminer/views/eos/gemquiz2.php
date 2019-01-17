@@ -431,9 +431,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <tr>
                                 <th class="row-cell">轮次</th> 
                                 <th class="row-cell">结果</th> 
-                                <th class="row-cell">开始区块ID</th> 
-                                <th class="row-cell">结束区块ID</th> 
-                                <th class="row-cell">开奖区块ID</th> 
+                                <th class="row-cell">开始区块</th> 
+                                <th class="row-cell">结束区块</th> 
+                                <th class="row-cell">开奖区块</th> 
                                 <th class="row-cell">倍数</th> 
                             </tr>
                         </thead>
@@ -443,9 +443,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
                                 <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
                                     value.start_block_id + '</a>'"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.end_block_id"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.settlement_block_id"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.resultmul"> </td>
+                                <td class="row-cell-x" v-html="value.end_block_id"></td>
+                                <td class="row-cell-x" v-html="value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="value.resultmul"> </td>
                             </tr>
                         </tbody>
                     </table>
@@ -615,7 +615,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main-mid">
                         <div class="quiz-pop-result">
-                            <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                            <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
@@ -633,7 +633,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <!-- 本场结果-遗憾 -->
             <div class="quiz-pop ngetGem z-1001" style="display:none;" v-show="isShowNGetGemPop">
                 <div class="g-popwp">
-                    <div class="g-pop-main-mid">
+                    <div class="g-pop-main-mid g-pop-main-mid-noget">
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 

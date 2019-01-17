@@ -11,9 +11,9 @@ html,body{ height:100%;}
 .header-share{ float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px;}
 .header-own-list{ position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/miner/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
-.header-own-list li { height: 95px; width: 100%; line-height: 95px; font-size: 30px; text-align: center; margin-left: 15px; }
-.header-own-list .header-own-list-user {background-image: url();}
-.header-own-list .header-own-list-contact {background-image: url();}
+.header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 30px; text-align: center; margin-left: 30px; }
+.header-own-list .header-own-list-user {background: url(/img/miner/gemquiz/icon_user.png?v=2) no-repeat left center;}
+.header-own-list .header-own-list-contact {background: url(/img/miner/gemquiz/icon_contact.png?v=2) no-repeat left center;}
 .contactus p{ display: block; margin: 10px 0px 5px 0px; position: absolute; float: left; width: 750px; height: 62px; font-size: 32px; color: #fff; text-align:center; line-height: 62px;}
 
 .prize{ position:absolute; right:4px; top:0; z-index:100;} /*20160317*/
@@ -306,13 +306,13 @@ html,body{ height:100%;}
 }
 .quiz-pop .g-pop-main-mid{ top:340px; -webkit-transform:translate(-50%,0);}
 .quiz-pop .g-pop-main{ width: 420px; height: 280px; border: 4px solid rgba(163, 197, 247, 1); border-radius: 6px; }
-.quiz-pop-result{ position:relative; height:100%; font-size: 22px; color:#52483b; text-align:center;}
+.quiz-pop-result{ position:relative; height:100%; font-size: 22px; color: rgba(254, 254, 254, 1); text-align:center;}
 .quiz-pop-result .imgbox-3,.quiz-pop-result .imgbox-4{ width:395px; height:260px;}
-.quiz-pop-result h1{ margin-bottom:10px; padding-top:10px; height:56px; font-size: 34px; color: rgba(51, 51, 51, 1);}
+.quiz-pop-result h1{ margin-bottom:20px; padding-top:25px; height:66px; font-size: 40px; color: rgba(254, 254, 254, 1);}
 .quiz-pop-result h2{ margin-top:20px; margin-bottom: 30px; font-size:30px;}
-.quiz-pop-result h2 em{ color: rgba(78, 146, 247, 1); margin-right: 10px; font-size: 40px; }
-.quiz-pop-result .imgbox-4 + h2{ margin-top:20px;}
-.quiz-nextgame{ position:absolute; left:0; right:0; bottom:25px; font-size:26px;}
+.quiz-pop-result h2 em{ color: rgba(255, 255, 255, 1); margin-right: 10px; font-size: 40px; }
+.quiz-pop-result .imgbox-4 + h2{ margin-top:20px; color: rgba(254, 254, 254, 1); }
+.quiz-nextgame{ position:absolute; left:0; right:0; bottom:25px; font-size:26px; color: rgba(254, 254, 254, 1);}
 .quiz-nextgame span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
 .quiz-nextgame span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
 .quiz-nextgame span:nth-child(3){ -webkit-animation:loadingdot3 1.5s linear infinite both;}
