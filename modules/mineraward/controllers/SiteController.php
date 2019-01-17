@@ -75,15 +75,9 @@ class SiteController extends \app\modules\mineraward\components\CMyController {
             $command = TGuessJewel::getDb()->createCommand($sql);
             $result  = $command->queryOne();
 
-            $sql       = 'select SUM(box1) AS box1sum,SUM(box2)  AS box2sum ,SUM(box3) AS box3sum,SUM(box4) AS box4sum from ' . TGuessJewelDot::getTableName()
-                    . " where roundid={$roundid} AND turnid={$turnid}";
-            $command   = TGuessJewel::getDb()->createCommand($sql);
-            $dotresult = $command->queryOne();
 
             $turn = $result ?
                     array('1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum']),) : array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
-            $turn = $dotresult ?
-                    array('1' => $turn['1'] + floatval($dotresult['box1sum']), '2' => $turn['2'] + floatval($dotresult['box2sum']), '3' => $turn['3'] + floatval($dotresult['box3sum']), '4' => $turn['4'] + floatval($dotresult['box4sum']),) : $turn;
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
         return $turn;
@@ -185,12 +179,6 @@ class SiteController extends \app\modules\mineraward\components\CMyController {
             $command = TGuessJewel::getDb()->createCommand($sql);
             $max     = $command->queryOne();
             $maxid   = $max ? floatval($max['max']) : 0;
-
-            $sql     = "select MAX(box{$last['resultboxid']}) max from " . TGuessJewelDot::getTableName() . " where roundid={$r} AND turnid={$t}";
-            $command = TGuessJewelDot::getDb()->createCommand($sql);
-            $dotmax  = $command->queryOne();
-
-            $maxid = $dotmax ? (floatval($dotmax['max']) > $maxid ? floatval($dotmax['max']) : $maxid) : $maxid;
 
             $sql       = "select userid,box{$last['resultboxid']} from " . TGuessJewel::getTableName()
                     . " where roundid={$r} AND turnid={$t} AND box{$last['resultboxid']} ={$maxid} ";

@@ -637,6 +637,9 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                            if (!$lastsult['roundid']) {
+                                CUtil::writeLog(__FUNCTION__, 0, "data error!!!!:comresult:" . json_encode($comresult) . "  lastresult:" . json_encode($lastsult), 'warning', __METHOD__);
+                            }
                             $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and userid={$userid}";
                             $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
