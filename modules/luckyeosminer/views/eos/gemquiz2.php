@@ -615,7 +615,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main-mid">
                         <div class="quiz-pop-result">
-                            <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                            <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
