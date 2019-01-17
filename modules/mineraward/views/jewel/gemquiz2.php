@@ -8,18 +8,18 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 if (YII_ENV_DEV) {
-    $bundler->css[] = 'css/miner/public.css';
-    $bundler->css[] = 'css/miner/gemquizslv.css';
+    $bundler->css[] = 'css/jewel/public.css';
+    $bundler->css[] = 'css/jewel/gemquizslv.css';
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/gemquizslv2.js';
+    $bundler->js[]  = 'js/jewel/gemquizslv2.js';
 } else {
-    $bundler->css[] = 'css/miner/public.min.css';
-    $bundler->css[] = 'css/miner/gemquizslv.min.css';
+    $bundler->css[] = 'css/jewel/public.min.css';
+    $bundler->css[] = 'css/jewel/gemquizslv.min.css';
     $bundler->js[]  = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/gemquizslv2.min.js';
+    $bundler->js[]  = 'js/jewel/gemquizslv2.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -48,16 +48,16 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div id="dividends">
                     <div class="pledge">
                         <div  class="close">
-                            <img src="/img/miner/poppage/close.png">
+                            <img src="/img/jewel/poppage/close.png">
                         </div>
                         <div class="tabmodule module0">
                             <div class="tablis">
                                 <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
-                                    <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                    <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
                                 <span> 分红池</span>
                                 </div>
                                 <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
-                                    <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                    <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
                                 <span>我的分红记录</span>
                                 </div>
                             </div>
@@ -148,11 +148,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div  class="red-box">
                                 <div  class="red-top">
                                     <div  class="close">
-                                        <img  src="/img/miner/poppage/question.png" class="icon_help">
+                                        <img  src="/img/jewel/poppage/question.png" class="icon_help">
                                     </div>
                                     <div  class="info">历史分红池累计</div> 
                                     <div  class="total">
-                                        <img  src="/img/miner/poppage/eosicon.png" class="icon_eos">
+                                        <img  src="/img/jewel/poppage/eosicon.png" class="icon_eos">
                                         <span>14222</span>
                                         <span class="iconName">EOS</span>
                                     </div>
@@ -162,14 +162,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                         <div class="half">
                                             <div class="title">我的预期收益</div>
                                             <div class="value">
-                                                <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                <img src="/img/jewel/poppage/eosicon.png" alt="" class="icon_eos">
                                                 0
                                             </div>
                                         </div>
                                         <div class="half">
                                             <div class="title">每千个LMT收益</div>
                                             <div class="value">
-                                                <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                <img src="/img/jewel/poppage/eosicon.png" alt="" class="icon_eos">
                                                 0
                                             </div>
                                         </div>
@@ -178,14 +178,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </div>
                             <div class="nextpool">
                                 <div class="title">
-                                    <img src="/img/miner/poppage/timericon.png" alt="" srcset="">
+                                    <img src="/img/jewel/poppage/timericon.png" alt="" srcset="">
                                     下次分红时间： 00:21:25
                                 </div>
                                 <div class="content">
                                     <div class="bottom_content">
                                         <div class="title">当天分红池</div>
                                         <div class="iconName">
-                                            <img src="/img/miner/poppage/eosicon.png" alt="" srcset="">
+                                            <img src="/img/jewel/poppage/eosicon.png" alt="" srcset="">
                                         </div>
                                         <div class="value">193.2490 <span>EOS</span></div>
                                     </div>
@@ -223,7 +223,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             </div>
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
+                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/jewel/gemquiz/loading.gif" /></div>
             </div>
 
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
@@ -238,9 +238,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <!-- <li>分红</li> -->
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
-                    <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                    <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                    <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                    <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -299,7 +299,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="bet-num" v-text="myturn[1]"></div>
 
                             <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-miner i-miner-red"></i></div>
+                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                         </li>
                         <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                             <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
@@ -307,7 +307,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-miner i-miner-green"></i>
+                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                             </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
@@ -347,7 +347,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
                             <div>自动投注
-                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=true;">
+                                <img src="/img/jewel/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=true;">
                                 <div class="totast" v-show="isShowAutoTapTotast" @click="isShowAutoTapTotast=false;">
                                     <div class="title">
                                         <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
@@ -614,7 +614,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
@@ -634,7 +634,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
