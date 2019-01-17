@@ -323,22 +323,24 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
         $id2   = intval($this->getRequestParam('default', 'click2', 0));
         $id3   = intval($this->getRequestParam('default', 'click3', 0));
         $id4   = intval($this->getRequestParam('default', 'click4', 0));
-        if (($ret['r'] == 0) && !(!in_array($id1, [1, 2, 3, 4]) && !in_array($id2, [1, 2, 3, 4]) && !in_array($id3, [1, 2, 3, 4]) && !in_array($id4, [1, 2, 3, 4]))) {
+        if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
+            return $ret = [
+                'r'  => -1,
+                'rd' => '投入最低为0.5'
+            ];
+        }
+        if (($id1 > 100 ) || ($id2 > 100 ) || ($id3 > 100 ) || ($id4 > 100 )) {
+            return $ret = [
+                'r'  => -1,
+                'rd' => '最高投入为100'
+            ];
+        }
+
+        if ($ret['r'] == 0) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
 
-            if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '投入最低为0.5'
-                ];
-            }
-            if (($id1 > 100 ) || ($id2 > 100 ) || ($id3 > 100 ) || ($id4 > 100 )) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '最高投入为100'
-                ];
-            }
+
             try {
                 $userid     = $this->get_user_id();
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
