@@ -340,7 +340,6 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
 
-
             try {
                 $userid     = $this->get_user_id();
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
