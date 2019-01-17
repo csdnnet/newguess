@@ -1,10 +1,13 @@
 <?php
 
 return [
-    'mineraward' => [
+    'mineraward'    => [
         'class' => 'app\modules\mineraward\MinerAwardModule',
     ],
-    'luckyminer' => [
+    'luckyminer'    => [
         'class' => 'app\modules\luckyminer\LuckyMinerModule',
+    ],
+    'luckyeosminer' => [
+        'class' => 'app\modules\luckyeosminer\LuckyEosMinerModule',
     ],
 ];
