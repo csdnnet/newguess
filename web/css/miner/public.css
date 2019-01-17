@@ -41,7 +41,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 
 .g-pop-main,.g-pop-main-big,.g-pop-main-big-tit,.g-pop-main-mid,.g-pop-main-mid-tit,.g-pop-main-big-th{ position:absolute; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); font-size:24px; background-repeat:no-repeat; background-size:100%;}
 .g-pop-main{ width: 420px; height: 280px; background-color: rgba(255, 255, 255, 1);}
-.g-pop-main-mid{ width:480px; height:562px; background-color: rgba(255, 255, 255, 1); border: 4px solid rgba(163, 197, 247, 1); border-radius: 10px; }
+.g-pop-main-mid{ width:480px; height:562px; background:linear-gradient(225deg,rgba(252,215,208,1),rgba(181,33,233,1),rgba(85,39,200,1)); border-radius: 26px; }
 .g-pop-main-mid-tit{ width:445px; height:457px; background-image:url(/img/miner/public/pop_midtitbg.png?v=1);}
 .g-pop-main-big{ width:473px; height:588px; background-image:url(/img/miner/public/pop_bigtxtbg.png?v=1);}
 .g-pop-main-big-tit{ width:650px; height:1000px; background-color: rgba(255, 255, 255, 1); }
@@ -97,9 +97,9 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .imgbox-3,.imgbox-4{ position:relative; margin:0 auto; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; width:444px; height:289px;}
 .imgbox-3{ background:url(/img/miner/public/bg_pitybox.png?v=1) no-repeat; background-size:100%;}
 .imgbox-4{ background:url(/img/miner/public/bg_pitybox.png?v=1) no-repeat; background-size:100%;}
-.crystalpic,.miyinpic{ display:block; margin:0 auto; width:100%; height:100%; background:url(/img/miner/public/crystal.png?v=1) no-repeat; background-size:160px; background-position: center;}
+.crystalpic,.miyinpic{ display:block; margin:0 auto; width:100%; height:100%; background:url(/img/miner/public/crystal.png?v=1) no-repeat; background-size:100px; background-position: center;}
 .miyinpic{ background-image:url(/img/miner/gemquiz/icon_guess1.png?v=1);}
-.pitypic{ display:block; margin:0 auto; width:100%; height:100%; background:url(/img/miner/public/emo_pity.png?v=1) no-repeat; background-size:160px; background-position: center;}
+.pitypic{ display:block; margin:0 auto; width:100%; height:100%; background:url(/img/miner/public/emo_pity.png?v=1) no-repeat; background-size:100px; background-position: center;}
 
 .g-pop-bigtxt{ position:absolute; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); box-sizing:border-box; padding:20px; width:461px; height:589px; background:url(/img/miner/public/popbg_bigtxt.png?v=1) no-repeat; background-size:100%;}
 .g-pop-bigtxt .g-close{ right:26px; top:26px;}
