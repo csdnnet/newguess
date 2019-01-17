@@ -428,9 +428,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <tr>
                                 <th class="row-cell">轮次</th> 
                                 <th class="row-cell">结果</th> 
-                                <th class="row-cell">开始区块ID</th> 
-                                <th class="row-cell">结束区块ID</th> 
-                                <th class="row-cell">开奖区块ID</th> 
+                                <th class="row-cell">开始区块</th> 
+                                <th class="row-cell">结束区块</th> 
+                                <th class="row-cell">开奖区块</th> 
                                 <th class="row-cell">倍数</th> 
                             </tr>
                         </thead>

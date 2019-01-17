@@ -428,9 +428,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <tr>
                                 <th class="row-cell">轮次</th> 
                                 <th class="row-cell">结果</th> 
-                                <th class="row-cell">开始区块ID</th> 
-                                <th class="row-cell">结束区块ID</th> 
-                                <th class="row-cell">开奖区块ID</th> 
+                                <th class="row-cell">开始区块</th> 
+                                <th class="row-cell">结束区块</th> 
+                                <th class="row-cell">开奖区块</th> 
                                 <th class="row-cell">倍数</th> 
                             </tr>
                         </thead>
@@ -440,9 +440,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
                                 <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
                                     value.start_block_id + '</a>'"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.end_block_id"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.settlement_block_id"></td>
-                                <td class="row-cell-x" v-html="'ID:'+value.resultmul"> </td>
+                                <td class="row-cell-x" v-html="value.end_block_id"></td>
+                                <td class="row-cell-x" v-html="value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="value.resultmul"> </td>
                             </tr>
                         </tbody>
                     </table>
