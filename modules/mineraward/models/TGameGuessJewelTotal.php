@@ -7,9 +7,9 @@ use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
- * This is the model class for table "t_game_guess_jewel_total".
+ * This is the model class for table "t_game_luckyminer_total".
  *
- * The followings are the available columns in table 't_game_guess_jewel_total':
+ * The followings are the available columns in table 't_game_luckyminer_total':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $box1in
@@ -29,14 +29,14 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
     /**
      * @return string the associated database table name
      */
-    public function tableName() {
+    public static function tableName() {
         return self::getTableName();
     }
 
     private static $tablename = '';
 
     public static function getTableName() {
-        $tableName = 't_game_guess_jewel_total';
+        $tableName = 't_game_luckyminer_total';
         if (self::$tablename != $tableName) {
 
             $db = self::getDb();
@@ -84,10 +84,6 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
             self::$instance = new TGameGuessJewelTotal();
         }
         return self::$instance;
-    }
-
-    public function saveRecord($roundid, $rurnid, $box1, $box2, $box3, $box4, $resultid, $cost, $income, $usercount) {
-        
     }
 
     public static function getRecord($roundid, $turnid) {

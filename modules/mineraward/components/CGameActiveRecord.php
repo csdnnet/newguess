@@ -1,9 +1,9 @@
 <?php
 
 /**
- * This is the model class for table "t_game_guess_jewel".
+ * This is the model class for table "t_game_luckyminer".
  *
- * The followings are the available columns in table 't_game_guess_jewel':
+ * The followings are the available columns in table 't_game_luckyminer':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $userid
@@ -41,7 +41,7 @@ class CGameActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_game;
+        return Yii::$app->db_luckyminer;
     }
 
 }

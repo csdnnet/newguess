@@ -3,15 +3,14 @@
 namespace app\modules\mineraward\models;
 
 use Yii;
-use app\components\CGameActiveRecord;
+use app\modules\mineraward\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
- * This is the model class for table "t_game_guess_jewel_round".
+ * This is the model class for table "t_game_luckyminer_round".
  *
- * The followings are the available columns in table 't_game_guess_jewel_round':
+ * The followings are the available columns in table 't_game_luckyminer_round':
  * @property integer $roundid
- * @property integer $turnid
  * @property integer $ctime
  * @property integer $expire
  */
@@ -24,7 +23,7 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
     private static $tablename = '';
 
     public static function getTableName() {
-        $tableName = 't_game_guess_jewel_round_total';
+        $tableName = 't_game_luckyminer_round_total';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {

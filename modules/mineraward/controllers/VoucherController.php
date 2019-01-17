@@ -11,7 +11,7 @@ namespace app\modules\mineraward\controllers;
 
 use app\models\CUtil;
 use Yii;
-use app\components\CMyController;
+use app\modules\mineraward\components\CMyController;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\voucher\VoucherList;
@@ -122,7 +122,7 @@ class VoucherController extends SiteController {
                         $time      = time();
                         $sql       = "insert into  " . TGuessJewel::getTableName()
                                 . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,type)
-                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime, :expire,:type)
+                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                         $command   = TGuessJewel::getDb()->createCommand($sql);
                         $command->bindParam(':roundid', $roundid);
@@ -134,9 +134,6 @@ class VoucherController extends SiteController {
                         $command->bindParam(':box4', $box[4]);
                         $command->bindParam(':status', $status);
                         $command->bindParam(':ctime', $time);
-                        $command->bindParam(':expire', $guessJewel['expire']);
-                        $type      = $this->getDevType();
-                        $command->bindParam(':type', $type);
                         $comresult = $command->execute();
                         if ($comresult) {
                             $status  = TGuessJewel::STATUS_GUESSING;

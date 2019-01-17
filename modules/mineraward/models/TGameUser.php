@@ -49,36 +49,34 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getGameUserInfoByUid($UID) {
-        $redis    = Yii::$app->redis;
-        $userinfo = $redis->get(__FUNCTION__ . $UID);
+        $redis    = Yii::$app->redisCache;
+        $userinfo = $redis->get(__METHOD__ . $UID);
         if (!$userinfo) {
-            $sql = "select * from " . self::tableName() . " where userid=:userid ";
-            $r   = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
-            if ($r && isset($r['id'])) {
-                $redis->set(__FUNCTION__ . $UID, json_encode($r), "EX", 3 * 60);
-                return $r;
+            $sql      = "select * from " . self::tableName() . " where userid=:userid ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
+            if ($userinfo && isset($userinfo['id'])) {
+                $redis->set(__METHOD__ . $UID, $userinfo, 3 * 60);
+                return $userinfo;
             }
             return false;
         } else {
-            $r = json_decode($userinfo, true);
-            return $r;
+            return $userinfo;
         }
     }
 
     public static function getGameUserInfoByUserid($userid) {
-        $redis    = Yii::$app->redis;
-        $userinfo = $redis->get(__FUNCTION__ . $userid);
+        $redis    = Yii::$app->redisCache;
+        $userinfo = $redis->get(__METHOD__ . $userid);
         if (!$userinfo) {
-            $sql = "select * from " . self::tableName() . " where id=:id ";
-            $r   = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
-            if ($r && isset($r['id'])) {
-                $redis->set(__FUNCTION__ . $userid, json_encode($r), "EX", 3 * 60);
-                return $r;
+            $sql      = "select * from " . self::tableName() . " where id=:id ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            if ($userinfo && isset($userinfo['id'])) {
+                $redis->set(__METHOD__ . $userid, $userinfo, 3 * 60);
+                return $userinfo;
             }
             return false;
         } else {
-            $r = json_decode($userinfo, true);
-            return $r;
+            return $userinfo;
         }
     }
 
@@ -128,18 +126,17 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getDetailInfo($userid) {
-        $redis    = Yii::$app->redis;
-        $userinfo = $redis->get(__FUNCTION__ . $userid);
+        $redis    = Yii::$app->redisCache;
+        $userinfo = $redis->get(__METHOD__ . $userid);
         if (!$userinfo) {
             $r = GXCApi::getUserInfo($userid);
             if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__FUNCTION__ . $userid, json_encode($r['data']), "EX", 3 * 60);
+                $redis->set(__METHOD__ . $userid, $r['data'], "EX", 3 * 60);
                 return $r['data'];
             }
             return false;
         } else {
-            $r = json_decode($userinfo, true);
-            return $r;
+            return $userinfo;
         }
     }
 
@@ -169,21 +166,6 @@ class TGameUser extends CGameActiveRecord {
             return true;
         }
         return false;
-    }
-
-    private static $instance = null;
-
-    /**
-     * Returns the static model of the specified AR class.
-     * Please note that you should have this exact method in all your \yii\db\ActiveRecord descendants!
-     * @param string $className active record class name.
-     * @return TGuessJewelRound the static model class
-     */
-    public static function model() {
-        if (!self::$instance) {
-            self::$instance = new TGameJewelFollow();
-        }
-        return self::$instance;
     }
 
 }

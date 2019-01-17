@@ -27,7 +27,9 @@ class TGameJewelFollow extends CGameActiveRecord {
     private static $tablename = '';
 
     public static function getTableName($time = 0) {
-        $tableName    = 't_game_guess_jewel_follow';
+
+        $tableName = 't_game_luckyminer_follow';
+
         $date         = date('_Ym', $time ? $time : time());
         $logTableName = $tableName . $date;
         if (self::$tablename != $logTableName) {

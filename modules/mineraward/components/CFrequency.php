@@ -10,18 +10,18 @@ use app\models\CUtil;
  */
 class CFrequency {
 
-    const CMD_CHECK_FUNC_CALL                    = 1; //接口调用频率限制  r=mine/devices_stat
-    const CMD_CHECK_PHONE_1_MINUTE               = 2; //手机1分钟
-    const CMD_CHECK_PHONE_1_DAY                  = 3; //手机1天
-    const CMD_CHECK_IP_1_MINUTE                  = 4; //ip 1分钟
-    const CMD_CHECK_IP_1_DAY                     = 5; //ip 1天
-    const CMD_CHECK_IMG_VERIFY_CODE              = 6; //图片验证码 
-    const CMD_CHECK_FUNC_GAME_GUESS_CRYPTO_CALL  = 1002; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL    = 1003; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL   = 1004;
-    const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL    = 1005; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL = 1006; //接口调用频率限制 game guess  info api
-    CONST CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL = 1007;
+    const CMD_CHECK_FUNC_CALL                    = 9001; //接口调用频率限制  r=mine/devices_stat
+    const CMD_CHECK_PHONE_1_MINUTE               = 9002; //手机1分钟
+    const CMD_CHECK_PHONE_1_DAY                  = 9003; //手机1天
+    const CMD_CHECK_IP_1_MINUTE                  = 9004; //ip 1分钟
+    const CMD_CHECK_IP_1_DAY                     = 9005; //ip 1天
+    const CMD_CHECK_IMG_VERIFY_CODE              = 9006; //图片验证码 
+    const CMD_CHECK_FUNC_GAME_GUESS_CRYPTO_CALL  = 9012; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL    = 9013; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL   = 9014;
+    const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL    = 9015; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL = 9016; //接口调用频率限制 game guess  info api
+    CONST CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL = 9017;
 
     /**
      * 获取频率限制的配置信息
@@ -134,6 +134,9 @@ class CFrequency {
      * @return true-校验通过；false-校验不通过(包含频率限制器失效的情况)
      */
     public function check($cmd, $key) {
+        if (YII_ENV_DEV && YII_DEBUG) {
+            return true;
+        }
         $func  = __FUNCTION__;
         $start = microtime(TRUE);
         try {
