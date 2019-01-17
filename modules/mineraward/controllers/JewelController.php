@@ -16,7 +16,7 @@ use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\TGameUser;
 
-class MinerController extends \app\modules\mineraward\components\CMyController {
+class JewelController extends \app\modules\mineraward\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
