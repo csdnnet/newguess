@@ -1,6 +1,6 @@
 (function () {
     /*配置信息*/
-    var gamename = 'luckyminer';
+    var gamename = 'mineraward';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var config = {
         getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
