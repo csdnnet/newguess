@@ -2,7 +2,7 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-            gamename = 'luckyminer';
+            gamename = 'luckyeosminer';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
@@ -25,7 +25,28 @@
         getData: null,
         timeDown: null,
     };
-
+    ScatterJS.plugins( new ScatterEOS() );//注册
+    var network = ScatterJS.Network.fromJson({//测试网络
+        blockchain:'eos',
+        chainId:'5fff1dae8dc8e2fc4d5b23b2c7665c97f9e9d8edf2b6485a86ba311c25639191',
+        host:'api-kylin.eoslaomao.com',
+        port:443,
+        protocol:'https'
+    });
+    var eos;
+    //EOS账户登录
+    document.addEventListener("scatterLoaded",function (){
+        console.log('插件已加载');
+        ScatterJS.connect('lucky_test', {network}).then(connected => {
+            if(!connected) return console.error('no scatter');
+            console.log('开始登录');
+            eos = ScatterJS.eos(network, Eos);
+            ScatterJS.login().then(id => {
+                console.log('登录成功');
+                    if(!id) return console.error('no identity');
+            })
+        })
+    })
     var mainCon = new Vue({
         el: '#guess',
         data: {
@@ -189,6 +210,20 @@
         filters: {
         },
         methods: {
+               /*调用scatter转账 */
+               transferEOS(v,s,f){
+                var account = ScatterJS.account('eos');//获取账户
+                console.log(account)
+                var options = {authorization:[`${account.name}@${account.authority}`], expireSeconds: 30,};//授权人
+                eos.getCurrencyBalance({ code: "eosio.token", account:`${account.name}`, symbol: "EOS"}).then(result => console.log(result[0]))
+                eos.transfer(account.name, '112122newued', v+' EOS', 'memo', options).then(res => {
+                    s();
+                    console.log('发送: '+v+'EOS', res);
+                }).catch(err => {
+                    f();
+                    console.error('错误: ', err);
+                });
+            },
             /*自动投注执行逻辑 */
             autoBet:function(){
                 var shouldhttpaction=0;
@@ -253,7 +288,18 @@
                     turnid: self.turnId,
                     crypto: self.turncost,
                 };
-
+                //暂时改为eos转账模式
+                self.transferEOS(self.turncost,
+                    ()=>{ 
+                        self.isShowLoading = false;
+                        self.updateGameInfo(ret);
+                    },
+                    ()=>{ 
+                        self.isShowLoading = false;
+                        self.popTip('网络不好，请稍后再试');
+                    }
+                    );
+                return;
                 self.$http.post(oInterface.gemTap, reqData, {emulateJSON: true})
                         .then(function (ret) {
                             self.isShowLoading = false;

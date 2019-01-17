@@ -13,13 +13,13 @@ if (YII_ENV_DEV) {
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/gemquizslv2.js';
+    $bundler->js[]  = 'js/eos/gemquizslv2.js';
 } else {
     $bundler->css[] = 'css/miner/public.min.css';
     $bundler->css[] = 'css/miner/gemquizslv.min.css';
     $bundler->js[]  = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/gemquizslv2.min.js';
+    $bundler->js[]  = 'js/eos/gemquizslv2.min.js';
 }
 ?>
 <?php $this->beginPage() ?>
@@ -33,6 +33,9 @@ if (YII_ENV_DEV) {
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
         <title>幸运矿工</title>
+        <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script> 
+        <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
+        <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>    
         <style></style>
         <script type="text/javascript">
 <?php
