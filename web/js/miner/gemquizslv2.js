@@ -399,6 +399,8 @@
                                             break;
                                         case -1:
                                         case 2:
+                                        case 3:
+                                        case 4:
                                         case - 2:
                                             // _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
                                             self.isTimeDown = false;

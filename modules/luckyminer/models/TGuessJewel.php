@@ -77,4 +77,12 @@ class TGuessJewel extends CGameActiveRecord {
         return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
     }
 
+    public static function extfunc($roundid, $turnid, $resultboxid) {
+        $sql = "select userid,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
+        $all = self::getDb()->createCommand($sql)->queryAll();
+        foreach ($all as $value) {
+            dividend\TDividend::updateDividend($value['userid'], $value["total_push"]);
+        }
+    }
+
 }

@@ -865,7 +865,7 @@ class LuckyminerController extends Controller {
         //PC版数据结算
         try {
             if (class_exists('TGuessJewel')) {
-                TGuessJewel::model()->extfunc($roundid, $turnid, $resultboxid);
+                TGuessJewel::extfunc($roundid, $turnid, $resultboxid);
             }
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "afterSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);

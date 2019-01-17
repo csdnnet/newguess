@@ -49,4 +49,13 @@ class TDividend extends \yii\db\ActiveRecord {
         return Yii::$app->db_share;
     }
 
+    public static function updateDividend($userid, $amount, $type = 1) {
+        $sql = "insert into " . self::tableName() . "(userid,type,share,freezed,available)value({$userid},{$type},{$amount},0,{$amount}) ON DUPLICATE KEY UPDATE share=share+{$amount},available=available+{$amount}";
+        $r   = self::getDb()->createCommand($sql)->execute();
+        if ($r) {
+            return TRUE;
+        }
+        return false;
+    }
+
 }

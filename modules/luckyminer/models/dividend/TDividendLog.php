@@ -30,17 +30,16 @@ class TDividend extends \yii\db\ActiveRecord {
         } catch (Exception $e) {
             $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $db->createCommand()->createTable($tableName, [
-                'userid'    => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
-                'type'      => "int(11) NOT NULL DEFAULT '0' COMMENT 'share type'",
-                'share'     => "decimal(20,2) DEFAULT 0 COMMENT '份额'",
-                'freezed'   => "decimal(20,2) DEFAULT 0 COMMENT '冻结份额'",
-                'available' => "decimal(20,2) DEFAULT 0 COMMENT '可用份额份额'",
-                'extint1'   => "int(11) DEFAULT NULL",
-                'extint2'   => "int(11) DEFAULT NULL",
-                'extstr1'   => "varchar(64) DEFAULT NULL",
-                'extstr2'   => "varchar(64) DEFAULT NULL",
+                'id'            => "PK",
+                'userid'        => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
+                'type'          => "int(11) NOT NULL DEFAULT '0' COMMENT 'share type'",
+                'change_before' => "decimal(20,2) DEFAULT 0 COMMENT '改变前值'",
+                'change_amount' => "decimal(20,2) DEFAULT 0 COMMENT '改变值'",
+                'change_after'  => "decimal(20,2) DEFAULT 0 COMMENT '改变后值'",
+                'ctime'         => "int(11) DEFAULT 0",
+                'extint1'       => "int(11) DEFAULT NULL",
+                'extstr1'       => "varchar(64) DEFAULT NULL",
                     ], $tableOptions)->execute();
-            $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, ['userid', 'type'])->execute();
             $db->createCommand()->createIndex("index_userid", $tableName, ['userid'])->execute();
         }
         return $tableName;
