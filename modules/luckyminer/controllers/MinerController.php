@@ -615,7 +615,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $lastsult = $comresult;
                         if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
-                            $r = ($tid == TGuessJewelRound::MAXROUNDID) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
+                            $r = ($comresult['turnid'] == 1) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
                             $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid={$r} AND turnid={$t}";
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
