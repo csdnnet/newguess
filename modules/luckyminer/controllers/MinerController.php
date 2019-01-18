@@ -1260,7 +1260,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
-                $sql        = "select roundid,turnid,box1,box2,box3,box4,status,ctime,income from " . TGuessJewel::getTableName() . " where userid={$userid} order by ctime desc limit 100";
+                $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
+                        . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
+                        . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
+                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 50";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 $filecache->set(__METHOD__ . $userid, $lastrecord, 30);
             }

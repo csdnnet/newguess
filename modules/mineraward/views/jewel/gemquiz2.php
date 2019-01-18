@@ -532,7 +532,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             倍
                             </li>
                             <li  style="position: absolute;bottom: 2rem;right: 40px;text-align: center;border-radius: 8px;background-color: #509fff;padding: 13px 36px;color: #fff;"
-                            @click="hasauotoTap=true,showAutoInfo=false">确认</li>
+                            @click="hasauotoTap=true,showAutoInfo=false,hasTapNum_auto=turnId">确认</li>
                         </ul>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
                         

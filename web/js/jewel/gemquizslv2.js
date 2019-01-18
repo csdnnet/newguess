@@ -242,7 +242,7 @@
                 if(this.hasauotoTap){
                     this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
                     return;
-                    }                    
+                    }
                 var self = this;
                 self.isShowLoading = true;
 
@@ -443,7 +443,9 @@
                                         default:
                                             self.popTip(ret.body.rd);
                                     }
-                                    self.pool = data.pool || 0;
+                                    if(self.sta<=1 || self.sta>=3){
+                                        self.pool = data.pool || 0;
+                                    }                                    
                                     break;
                                 case - 501:
                                 case 403: // useid失效
@@ -684,77 +686,39 @@
                 this.isShowPoptip = false;
             },
             chooseGems: function (typeId) {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
                 this.typeId = typeId;
             },
             setTurnDouble: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = this.turncost * 2;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnAdd: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = genFloat(this.turncost) + 1;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnReduce: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = this.turncost - 1;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnMax: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = genFloat(this.turnMax);
                 if (this.turncost > this.crypto)
                     this.turncost = this.crypto;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnHalve: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost /= 2;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnReset: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
-                    return;
-                    }
-                    
-                this.$set(this.myturn,['1'],0);
-                this.$set(this.myturn,['2'],0);
-                this.$set(this.myturn,['3'],0);
-                this.$set(this.myturn,['4'],0);
                 this.turncost = genFloat(this.turnDefault).toFixed(2);
             },
             //充值
@@ -784,7 +748,7 @@
             initAnimate: function () {
                 var imgArr = [];
                 for (var i = 0, imgLen = 13; i < imgLen; i++) {
-                    imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+                    imgArr.push('/img/jewel/gemquiz/animate/' + i + '.png');
                 }
 
                 loadImage(imgArr, function (newimgArr) {
@@ -815,7 +779,7 @@
             },
             useAutominer: function(){
                 if(this.$refs.minerswitch.checked){
-                    let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['1']
+                    let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['4']
                     if(this.crypto<allval){
                         this.$refs.minerswitch.checked=false;
                         this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
