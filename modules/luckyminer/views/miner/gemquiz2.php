@@ -347,8 +347,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
                             <div>自动投注
-                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=true;">
-                                <div class="totast" v-show="isShowAutoTapTotast" @click="isShowAutoTapTotast=false;">
+                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=!isShowAutoTapTotast;">
+                                <div class="totast" v-show="isShowAutoTapTotast">
                                     <div class="title">
                                         <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
                                     </div>
