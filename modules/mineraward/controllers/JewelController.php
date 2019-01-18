@@ -1301,18 +1301,37 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
-                $sql        = "select extint as userid,sum(cost) as sharedaward from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint>0 group by extint";
-                $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                $time   = time();
+                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and extint>0 group by extint";
+                $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                if ($lastrecord) {
-                    foreach ($lastrecord as $i => $value) {
-                        $uid                        = $value['userid'];
-                        $info                       = GXCApi::getUserInfo($uid);
-                        $nickname                   = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                        $lastrecord[$i]['nickname'] = $nickname;
+                if ($result) {
+                    foreach ($result as $i => $value) {
+                        $rst['userid']      = $value['userid'];
+                        $rst['sharedaward'] = $value['sharedaward'];
+                        $rst['month']       = date("Y-m", $value['ctime']);
+                        $uid                = $value['userid'];
+                        $info               = GXCApi::getUserInfo($uid);
+                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                        $rst['nickname']    = $nickname;
+                        $lastrecord[]       = $rst;
                     }
                 }
-
+                $time   = strtotime("-1 month", time());
+                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint>0 group by extint";
+                $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                if ($result) {
+                    foreach ($result as $i => $value) {
+                        $rst['userid']      = $value['userid'];
+                        $rst['sharedaward'] = $value['sharedaward'];
+                        $rst['month']       = date("Y-m", $value['ctime']);
+                        $uid                = $value['userid'];
+                        $info               = GXCApi::getUserInfo($uid);
+                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                        $rst['nickname']    = $nickname;
+                        $lastrecord[]       = $rst;
+                    }
+                }
                 $filecache->set(__METHOD__ . $userid, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
@@ -1333,8 +1352,18 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
                 $filecache  = Yii::$app->redisCache;
                 $lastrecord = $filecache->get(__METHOD__ . $userid . $shareid);
                 if (!$lastrecord) {
-                    $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName() . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
+                    $time       = time();
+                    $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
                     $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+
+                    $time    = strtotime("-1 month", time());
+                    $sql     = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
+                    $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                    if ($lrecord) {
+                        foreach ($lrecord as $id => $value) {
+                            $lastrecord[] = $value;
+                        }
+                    }
                     $filecache->set(__METHOD__ . $userid . $shareid, $lastrecord, 60);
                 }
                 return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];

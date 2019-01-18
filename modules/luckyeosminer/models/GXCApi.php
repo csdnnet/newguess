@@ -48,15 +48,20 @@ class GXCApi {
      * @return boolean
      */
     public static function getUserInfo($userid) {
-        $uid  = \app\modules\luckyeosminer\models\TGameUser::getUIDByUserId($userid);
-        $curl = new \linslin\yii2\curl\Curl();
-        $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
-        $info = $curl->get($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            return $info;
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . $userid;
+        $info  = $cache->get($key);
+        if (!$info) {
+            $uid  = \app\modules\luckyeosminer\models\TGameUser::getUIDByUserId($userid);
+            $curl = new \linslin\yii2\curl\Curl();
+            $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
+            $info = $curl->get($url);
+            if ($info) {
+                $info = json_decode($info, true);
+                $cache->set($key, $info, 30);
+            }
         }
-        return false;
+        return $info;
     }
 
     public static function getShareCode($userid) {
