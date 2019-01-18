@@ -47,7 +47,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
-            <div v-if="dividendsShow">
+            <div v-if="dividendsShow" style="display: none;">
                 <div id="dividends">
                     <div class="pledge">
                         <div  class="close">
@@ -238,7 +238,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 个人中心
                             </a>
                         </li>
-                        <li  @click="dividendsShow=true">分红</li>
+                        <!-- <li  @click="dividendsShow=true">分红</li> -->
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
@@ -429,22 +429,21 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <table v-show="isShowHistory">
                         <thead>
                             <tr>
-                                <th class="row-cell">轮次</th> 
-                                <th class="row-cell">结果</th> 
-                                <th class="row-cell">开始区块</th> 
-                                <th class="row-cell">结束区块</th> 
-                                <th class="row-cell">开奖区块</th> 
-                                <th class="row-cell">倍数</th> 
+                                <th class="row-cell-x">轮次</th> 
+                                <th class="row-cell-x">结果</th> 
+                                <th class="row-cell-x">开始区块</th> 
+                                <th class="row-cell-x">结束区块</th> 
+                                <th class="row-cell-x">开奖区块</th> 
+                                <th class="row-cell-x">倍数</th> 
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-for="value,index in history">
-                                <td class="row-cell-x" v-html="value.turnid"></td>
+                                <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
-                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
-                                    value.start_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="value.start_block_id"></td>
                                 <td class="row-cell-x" v-html="value.end_block_id"></td>
-                                <td class="row-cell-x" v-html="value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.start_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                             </tr>
                         </tbody>
