@@ -16,7 +16,7 @@ use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\TGameUser;
 
-class JewelController extends \app\modules\mineraward\components\CMyController {
+class JewelController extends SiteController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
@@ -79,6 +79,19 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
     public function actionUsercenter() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403) {
+            return $this->redirect(GXCApi::getAuthUrl());
+        }
+
+        $user_id   = $this->get_user_id();
+        $server    = new CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
         if (YII_ENV_DEV) {
             return $this->render('usercenter', ['agent' => $agent]);
         } else {
@@ -90,6 +103,19 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
     public function actionCoupon() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
+        $ret          = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 403) {
+            return $this->redirect(GXCApi::getAuthUrl());
+        }
+
+        $user_id   = $this->get_user_id();
+        $server    = new CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
+        }
+
         if (YII_ENV_DEV) {
             return $this->render('coupon', ['agent' => $agent]);
         } else {
@@ -706,7 +732,8 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
 
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
-                    . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                    . "from " . TGuessJewel::tableName()
+                    . " where roundid={$roundid} AND turnid={$turnid}";
             $command = TGuessJewel::getDb()->createCommand($sql);
             $result  = $command->queryOne();
 

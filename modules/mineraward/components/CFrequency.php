@@ -10,18 +10,18 @@ use app\models\CUtil;
  */
 class CFrequency {
 
-    const CMD_CHECK_FUNC_CALL                    = 9001; //接口调用频率限制  r=mine/devices_stat
-    const CMD_CHECK_PHONE_1_MINUTE               = 9002; //手机1分钟
-    const CMD_CHECK_PHONE_1_DAY                  = 9003; //手机1天
-    const CMD_CHECK_IP_1_MINUTE                  = 9004; //ip 1分钟
-    const CMD_CHECK_IP_1_DAY                     = 9005; //ip 1天
-    const CMD_CHECK_IMG_VERIFY_CODE              = 9006; //图片验证码 
-    const CMD_CHECK_FUNC_GAME_GUESS_CRYPTO_CALL  = 9012; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL    = 9013; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL   = 9014;
-    const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL    = 9015; //接口调用频率限制 game guess  info api
-    const CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL = 9016; //接口调用频率限制 game guess  info api
-    CONST CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL = 9017;
+    const CMD_CHECK_FUNC_CALL                    = 1001; //接口调用频率限制  r=mine/devices_stat
+    const CMD_CHECK_PHONE_1_MINUTE               = 1002; //手机1分钟
+    const CMD_CHECK_PHONE_1_DAY                  = 1003; //手机1天
+    const CMD_CHECK_IP_1_MINUTE                  = 1004; //ip 1分钟
+    const CMD_CHECK_IP_1_DAY                     = 1005; //ip 1天
+    const CMD_CHECK_IMG_VERIFY_CODE              = 1006; //图片验证码 
+    const CMD_CHECK_FUNC_GAME_GUESS_CRYPTO_CALL  = 1012; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL    = 1013; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL   = 1014;
+    const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL    = 1015; //接口调用频率限制 game guess  info api
+    const CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL = 1016; //接口调用频率限制 game guess  info api
+    CONST CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL = 1017;
 
     /**
      * 获取频率限制的配置信息
