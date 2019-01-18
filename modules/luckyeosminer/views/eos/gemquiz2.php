@@ -47,7 +47,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
-            <div v-if="dividendsShow" style="display: none;">
+            <div v-if="dividendsShow">
                 <div id="dividends">
                     <div class="pledge">
                         <div  class="close">
@@ -238,7 +238,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 个人中心
                             </a>
                         </li>
-                        <!-- <li>分红</li> -->
+                        <li  @click="dividendsShow=true">分红</li>
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
