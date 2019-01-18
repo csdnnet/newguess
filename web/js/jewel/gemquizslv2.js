@@ -60,6 +60,7 @@
             voucherList: [],
             history: [],
             userHistory: [],
+            curVarUserHistory: {'settlement_block_info':'{}'},
 
             /** [game status] */
             isRe: false,
@@ -91,6 +92,7 @@
             isShowOwnList: false,
             isShowHistory: true,
             isShowUserHistory: false,
+            isShowValidatePop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -116,6 +118,7 @@
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
+            dividendsmodule:0,//分红页面tab
             autoTap:false,//开启自动下注
             hasauotoTap:false,//已经确认过开启自动下注
             autoturn:{1:0,2:0,3:0,4:0},//自动投注金额，默认全是0
@@ -153,6 +156,9 @@
             countDownBlock: function() {
                 return (this.lockBlockNum - this.curBlockNum>0?this.lockBlockNum - this.curBlockNum:0)
             },
+            curVarUserHistoryBlockHash: function(){
+                return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
+            }
         },
         watch: {
             sta: function () {
@@ -171,6 +177,7 @@
             },
             autoTap:function(val,old){
                 if(val){
+                    this.hasTapNum_auto=this.turnId;
                     this.autoturn=this.myturn;
                     this.$set(this.autoturn,'1',this.myturn['1'])
                     this.$set(this.autoturn,'2',this.myturn['2'])
@@ -857,6 +864,10 @@
                 }
                 this.isShowHistory=false;
                 this.isShowUserHistory=true;
+            },
+            varUserHistory: function(data){
+                this.isShowValidatePop = true;
+                this.curVarUserHistory = data;
             }
         }
     });

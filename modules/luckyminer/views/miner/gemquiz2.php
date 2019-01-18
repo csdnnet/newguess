@@ -456,6 +456,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <th class="row-cell">钻石</th> 
                                 <th class="row-cell">状态</th> 
                                 <th class="row-cell">奖励</th> 
+                                <th class="row-cell">验证</th> 
                             </tr>
                         </thead>
                         <tbody>
@@ -467,6 +468,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                                 <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
                                 <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                                <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -683,6 +685,28 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
             </div>
 
+            <!-- 验证 -->
+            <div class="quiz-pop z-1001" style="display: none;" v-show="isShowValidatePop">
+                <div class="g-popwp">
+                    <div class="g-pop-main-mid-var">
+                        <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
+                        <h1>过程全透明，结果可验证</h1>
+                        <ul class="">
+                            <li v-html="'轮次：'+curVarUserHistory['roundid']"></li>
+                            <li v-html="'投注铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
+                            <li v-html="'投注钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
+                            <li v-html="'投注金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
+                            <li v-html="'投注银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
+                            <li v-html="'开始区块号：' + curVarUserHistory['start_block_id']"></li>
+                            <li v-html="'锁定区块号：' + curVarUserHistory['end_block_id']"></li>
+                            <li v-html="'开奖区块号：' + curVarUserHistory['settlement_block_id']"></li>
+                            <li v-html="'开奖区块Hash：' + curVarUserHistoryBlockHash"></li>
+                            <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
+                            <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']]"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
             <!--文字-->
             <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">

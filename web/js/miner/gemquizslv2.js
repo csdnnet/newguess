@@ -60,6 +60,7 @@
             voucherList: [],
             history: [],
             userHistory: [],
+            curVarUserHistory: {'settlement_block_info':'{}'},
 
             /** [game status] */
             isRe: false,
@@ -91,6 +92,7 @@
             isShowOwnList: false,
             isShowHistory: true,
             isShowUserHistory: false,
+            isShowValidatePop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -154,6 +156,9 @@
             countDownBlock: function() {
                 return (this.lockBlockNum - this.curBlockNum>0?this.lockBlockNum - this.curBlockNum:0)
             },
+            curVarUserHistoryBlockHash: function(){
+                return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
+            }
         },
         watch: {
             sta: function () {
@@ -859,6 +864,10 @@
                 }
                 this.isShowHistory=false;
                 this.isShowUserHistory=true;
+            },
+            varUserHistory: function(data){
+                this.isShowValidatePop = true;
+                this.curVarUserHistory = data;
             }
         }
     });
