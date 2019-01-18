@@ -43,6 +43,7 @@ class TGuessJewelRound extends CGameActiveRecord {
                 $db->createCommand()->createTable($tableName, array(
                     'roundid'          => "int(11) NOT NULL DEFAULT '0' COMMENT 'Round ID'",
                     'turnid'           => "int(11) NOT NULL DEFAULT '0' COMMENT 'Turn ID 1-60'",
+                    'resultboxid'      => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
                     'box1chance'       => "float(8,4) DEFAULT '0.0000' COMMENT 'box1 概率'",
                     'box2chance'       => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'       => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
@@ -65,7 +66,6 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'status'           => "int(3) DEFAULT '0' COMMENT '本次状态'",
                     'locked_block'     => "varchar(256) DEFAULT '' COMMENT 'before settlement locked block info json'",
                     'settlement_block' => "varchar(256) DEFAULT '' COMMENT 'settlement locked block info json'",
-                    'resultboxid'      => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
                     'cost'             => "decimal(20,8) DEFAULT 0",
                     'dot1'             => "decimal(20,8) DEFAULT 0",
                     'dot2'             => "decimal(20,8) DEFAULT 0",

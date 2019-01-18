@@ -319,10 +319,10 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
-        $id1   = intval($this->getRequestParam('default', 'click1', 0));
-        $id2   = intval($this->getRequestParam('default', 'click2', 0));
-        $id3   = intval($this->getRequestParam('default', 'click3', 0));
-        $id4   = intval($this->getRequestParam('default', 'click4', 0));
+        $id1   = floatval($this->getRequestParam('default', 'click1', 0));
+        $id2   = floatval($this->getRequestParam('default', 'click2', 0));
+        $id3   = floatval($this->getRequestParam('default', 'click3', 0));
+        $id4   = floatval($this->getRequestParam('default', 'click4', 0));
         if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
             return $ret = [
                 'r'  => -1,
@@ -376,14 +376,13 @@ class JewelController extends \app\modules\mineraward\components\CMyController {
                     $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
                     if ($consumeresult['r'] == 0) {
                         TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
-                        if (!!$comresult && $comresult['status'] == $status) {
+                        if (!!$comresult) {
                             $comresult["box1"] = floatval($comresult["box1"]) + $id1;
                             $comresult["box2"] = floatval($comresult["box2"]) + $id2;
                             $comresult["box3"] = floatval($comresult["box3"]) + $id3;
                             $comresult["box4"] = floatval($comresult["box4"]) + $id4;
                             $sql               = "update " . TGuessJewel::getTableName() . " set box1=box1+{$id1},box2=box2+{$id2},box3=box3+{$id3},box4=box4+{$id4}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
-                            $command           = TGuessJewel::getDb()->createCommand($sql);
-                            $result            = $command->execute();
+                            $result            = TGuessJewel::getDb()->createCommand($sql)->execute();
                             if ($result) {
                                 $ret = [
                                     'r'       => 0,

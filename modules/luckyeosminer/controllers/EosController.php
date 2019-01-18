@@ -319,10 +319,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
-        $id1   = intval($this->getRequestParam('default', 'click1', 0));
-        $id2   = intval($this->getRequestParam('default', 'click2', 0));
-        $id3   = intval($this->getRequestParam('default', 'click3', 0));
-        $id4   = intval($this->getRequestParam('default', 'click4', 0));
+        $id1   = floatval($this->getRequestParam('default', 'click1', 0));
+        $id2   = floatval($this->getRequestParam('default', 'click2', 0));
+        $id3   = floatval($this->getRequestParam('default', 'click3', 0));
+        $id4   = floatval($this->getRequestParam('default', 'click4', 0));
         if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
             return $ret = [
                 'r'  => -1,
