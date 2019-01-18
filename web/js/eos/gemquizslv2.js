@@ -193,6 +193,7 @@
             autoTap:function(val,old){
                 if(val){
                     this.autoturn=this.myturn;
+                    this.hasTapNum_auto=this.turnId;
                     this.$set(this.autoturn,'1',this.myturn['1'])
                     this.$set(this.autoturn,'2',this.myturn['2'])
                     this.$set(this.autoturn,'3',this.myturn['3'])
