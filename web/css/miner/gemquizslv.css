@@ -430,13 +430,15 @@ html,body{ height:100%;}
 .re-table-box table{ width: 100%; border-collapse: collapse; color: rgba(153, 153, 153, 1); }
 .re-table-box thead{ background-color: rgba(16, 30, 51, 1); height: 80px; line-height: 80px; }
 .re-table-box td{ color: rgba(255, 255, 255, 1); height: 80px; }
+.row-cell:nth-child(1){ width: 20%; }
 .re-table-box td a{ color: rgba(78, 146, 247, 1); }
 .re-table-box tbody tr:nth-child(n){background-color: rgba(13, 24, 41, 1)}
 .re-table-box tbody tr:nth-child(2n){background-color: rgba(28, 41, 61, 1);}
 .re-table-title { height: 80px; line-height: 80px; font-size: 40px; text-align: center;}
 .re-table-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; line-height: 80px; text-align: center;}
 /* 每行 */
-.row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 22px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; -webkit-user-select:text; }
+.row-cell-x{ width: 13%; text-align: center; font-size: 22px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; -webkit-user-select:text; }
+.row-cell{ width: 13%; text-align: center; font-size: 22px; font-weight: 100; padding: 0 5px; -webkit-user-select:text; }
 /* thead */
 .re-thead,.re-thead-x{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
 .re-thead tr th,.re-thead-x tr th{ height: 70px; color: #fff; }
