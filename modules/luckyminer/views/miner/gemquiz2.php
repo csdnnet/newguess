@@ -44,7 +44,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
-            <div v-if="dividendsShow">
+            <div v-if="dividendsShow" style="display: none;">
                 <div id="dividends">
                     <div class="pledge">
                         <div  class="close">
