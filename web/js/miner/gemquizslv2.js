@@ -116,6 +116,7 @@
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
+            dividendsmodule:0,//分红页面tab
             autoTap:false,//开启自动下注
             hasauotoTap:false,//已经确认过开启自动下注
             autoturn:{1:0,2:0,3:0,4:0},//自动投注金额，默认全是0
