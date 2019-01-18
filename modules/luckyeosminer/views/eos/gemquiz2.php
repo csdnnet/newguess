@@ -238,7 +238,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 个人中心
                             </a>
                         </li>
-                        <li  @click="dividendsShow=true">分红</li>
+                        <!-- <li  @click="dividendsShow=true">分红</li> -->
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
@@ -439,12 +439,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </thead>
                         <tbody>
                             <tr v-for="value,index in history">
-                                <td class="row-cell-x" v-html="value.turnid"></td>
+                                <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
-                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
-                                    value.start_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="value.start_block_id"></td>
                                 <td class="row-cell-x" v-html="value.end_block_id"></td>
-                                <td class="row-cell-x" v-html="value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.start_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                             </tr>
                         </tbody>

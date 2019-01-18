@@ -8,15 +8,15 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 if (YII_ENV_DEV) {
-    $bundler->css[] = 'css/jewel/public.css';
-    $bundler->css[] = 'css/jewel/gemquizslv.css';
+    $bundler->css[] = 'css/miner/public.css';
+    $bundler->css[] = 'css/miner/gemquizslv.css';
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
     $bundler->js[]  = 'js/jewel/gemquizslv2.js';
 } else {
-    $bundler->css[] = 'css/jewel/public.min.css';
-    $bundler->css[] = 'css/jewel/gemquizslv.min.css';
+    $bundler->css[] = 'css/miner/public.min.css';
+    $bundler->css[] = 'css/miner/gemquizslv.min.css';
     $bundler->js[]  = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
     $bundler->js[]  = 'js/jewel/gemquizslv2.min.js';
@@ -235,7 +235,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 个人中心
                             </a>
                         </li>
-                        <!-- <li>分红</li> -->
+                        <!-- <li  @click="dividendsShow=true">分红</li> -->
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
@@ -436,12 +436,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </thead>
                         <tbody>
                             <tr v-for="value,index in history">
-                                <td class="row-cell-x" v-html="value.turnid"></td>
+                                <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
-                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.start_block_id + '>ID:' +
-                                    value.start_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="value.start_block_id"></td>
                                 <td class="row-cell-x" v-html="value.end_block_id"></td>
-                                <td class="row-cell-x" v-html="value.settlement_block_id"></td>
+                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.start_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                             </tr>
                         </tbody>
