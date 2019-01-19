@@ -360,7 +360,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     $comresult = $command->queryOne();
 
                     $id1 = floor(($id1) * 1000) / 1000;
-                    $id2 = floor(($id1) * 1000) / 1000;
+                    $id2 = floor(($id2) * 1000) / 1000;
                     $id3 = floor(($id3) * 1000) / 1000;
                     $id4 = floor(($id4) * 1000) / 1000;
 
