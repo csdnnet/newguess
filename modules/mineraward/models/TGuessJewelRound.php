@@ -59,7 +59,7 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'mul4'               => "int(11) DEFAULT NULL",
                     'ctime'              => "int(11) DEFAULT '0' COMMENT '环境创建时间'",
                     'start_block'        => "int(11) DEFAULT '0' COMMENT '本局开始区块'",
-                    'expire_block_no'    => "int(11) DEFAULT '0' COMMENT '允许投注区块数'",
+                    'expire_block_no'    => "int(11) DEFAULT '0' COMMENT '允许投入区块数'",
                     'settlement_block'   => "varchar(256) DEFAULT '' COMMENT '结算区块信息'",
                     'resultboxid'        => "int(2) DEFAULT '0' COMMENT '结果ID'",
                     'settle_block_no'    => "int(11) DEFAULT '0' COMMENT '结算等待区块数'",

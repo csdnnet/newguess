@@ -676,7 +676,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             'settlement_block_info' => ($comresult['settlement_block']),
                         ];
 
-                        $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投注情况
+                        $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
                         $ret['pool'] = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
                         $ret['r']    = 0;
                         $ret['rd']   = "OK";

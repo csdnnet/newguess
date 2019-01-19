@@ -6,7 +6,7 @@
         getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
         getUserInfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //用户信息
         getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
-        getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投注历史
+        getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
         getUserShared: "/" + gamename + "/jewel/shared-history" + interfaceDebug, //用户邀请历史
         getUserDelShared: "/" + gamename + "/jewel/shared-detail-history" + interfaceDebug, //用户邀请历史详情
         crc16: "/" + gamename + "/jewel/crc16" + interfaceDebug,

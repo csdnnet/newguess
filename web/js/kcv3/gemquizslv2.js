@@ -125,7 +125,7 @@
         filters: {
         },
         methods: {
-            /*矿石投注*/
+            /*矿石投入*/
             gemTap: function (_typeid) {
                 var self = this;
                 self.isShowLoading = true;
@@ -137,7 +137,7 @@
                     return;
                 }
 
-                /*投注请求*/
+                /*投入请求*/
                 var reqData = {
                     clickid: _typeid,
                     roundid: self.roundId,
@@ -158,7 +158,7 @@
                 var self = this;
                 self.isShowLoading = true;
 
-                /*投注请求*/
+                /*投入请求*/
                 var reqData = {
                     clickid: typeId,
                     roundid: self.roundId,
@@ -424,7 +424,7 @@
                         self.popTip(ret.body.rd);
                         self.dataRender();
                         break;
-                    /*投注次数达到上限*/
+                    /*投入次数达到上限*/
                     case - 1:
                         self.textMaxGemtip = ret.body.rd;
                         self.isShowMaxGemPop = true;

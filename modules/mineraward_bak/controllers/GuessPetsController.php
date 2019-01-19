@@ -85,7 +85,7 @@ class GuessPetsController extends CommController {
     }
 
     /*
-     * 投注
+     * 投入
      */
 
     public function actionAdd() {
@@ -119,7 +119,7 @@ class GuessPetsController extends CommController {
             goto end;
         }
 
-        // 投注
+        // 投入
         $Guesspets = new Guesspets();
         $ret       = $Guesspets->add($userid, $roundid, $turnid, $option, $gold);
         end:

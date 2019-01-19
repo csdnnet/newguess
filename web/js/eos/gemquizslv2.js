@@ -18,7 +18,7 @@
         getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/eos/history" + interfaceDebug, //开奖历史
-        getUserHistory: "/" + gamename + "/eos/user-history" + interfaceDebug, //用户投注历史
+        getUserHistory: "/" + gamename + "/eos/user-history" + interfaceDebug, //用户投入历史
     };
 
     var oTimeout = {
@@ -142,7 +142,7 @@
             dividendsmodule:0,//分红页面tab
             autoTap:false,//开启自动下注
             hasauotoTap:false,//已经确认过开启自动下注
-            autoturn:{1:0,2:0,3:0,4:0},//自动投注金额，默认全是0
+            autoturn:{1:0,2:0,3:0,4:0},//自动投入金额，默认全是0
             autotimes:1,//倍投倍率
             hasTapNum_auto:-1,//已经自动下注的局次
             showAutoInfo:false,//切换自动下注弹窗显示隐藏
@@ -231,7 +231,7 @@
                     console.error('错误: ', err);
                 });
             },
-            /*自动投注执行逻辑 */
+            /*自动投入执行逻辑 */
             autoBet:function(){
                 var shouldhttpaction=0;
                 for(var i in this.autoturn){
@@ -240,11 +240,11 @@
                     }
                 }
                 if(shouldhttpaction){
-                    //发起自动投注请求
-                    console.log('发起自动投注请求');
+                    //发起自动投入请求
+                    console.log('发起自动投入请求');
                     var self = this;
                     self.isShowLoading = true;
-                    /*投注请求*/
+                    /*投入请求*/
                     var reqData = {
                         roundid: self.roundId,
                         turnid: self.turnId,
@@ -255,7 +255,7 @@
                     reqData.click4=(self.autoturn['4']*self.autotimes)>100?100:(self.autoturn['4']*self.autotimes);
                     if(self.crypto<(reqData.click1+reqData.click2+reqData.click3+reqData.click4)){
                             self.autoTap=false;
-                            self.popTip('余额不足以支持下次自动投注，请先去充值后再来');
+                            self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                             return;
                     }
                     console.log(self.autoturn,self.autoturn['1'],reqData.click1);
@@ -272,10 +272,10 @@
                             });
                 }
             },
-            /*矿石投注*/
+            /*矿石投入*/
             gemTap: function (_typeid) {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }                    
                 var self = this;
@@ -288,7 +288,7 @@
                     return;
                 }
 
-                /*投注请求*/
+                /*投入请求*/
                 var reqData = {
                     clickid: _typeid,
                     roundid: self.roundId,
@@ -320,7 +320,7 @@
                 var self = this;
                 self.isShowLoading = true;
 
-                /*投注请求*/
+                /*投入请求*/
                 var reqData = {
                     clickid: typeId,
                     roundid: self.roundId,
@@ -412,7 +412,7 @@
                             switch (ret.body.r) {
                                 case 0:
                                     var _topData, _godNum, _tid, _dLeft, _useridList = "", data = ret.body.data;
-                                    self.sta = parseInt(data.status);//-1等待开始 0允许投注 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
+                                    self.sta = parseInt(data.status);//-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
                                     _tid = parseInt(data.turnid);
                                     self.myturn = data.myturn || {1:0,2:0,3:0,4:0};
                                     self.result = data.chess;
@@ -439,7 +439,7 @@
                                             self.isTimeDown = true;
                                             // self.timeDown(data.left);
                                             self.initGem();
-                                            //可投注状态下检查本轮是否已经投注，如未投注，执行自动投注
+                                            //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
                                             if(self.hasauotoTap&&(self.hasTapNum_auto!=self.turnId)){
                                                 self.autoBet();
                                             }
@@ -635,7 +635,7 @@
                         self.popTip(ret.body.rd);
                         self.dataRender();
                         break;
-                        /*投注次数达到上限*/
+                        /*投入次数达到上限*/
                     case - 1:
                         self.textMaxGemtip = ret.body.rd;
                         self.isShowMaxGemPop = true;
@@ -645,9 +645,9 @@
                         break;
                         /*余额不足*/
                     case - 2:
-                        if(self.hasauotoTap&&(self.hasTapNum_auto!=self.turnId)){//余额不足自动关闭自动投注
+                        if(self.hasauotoTap&&(self.hasTapNum_auto!=self.turnId)){//余额不足自动关闭自动投入
                             self.autoTap=false;
-                            self.popTip('余额不足自动关闭自动投注');
+                            self.popTip('余额不足自动关闭自动投入');
                         }
                         self.isShowRecharge = true;
                         break;
@@ -731,14 +731,14 @@
             },
             chooseGems: function (typeId) {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                 this.typeId = typeId;
             },
             setTurnDouble: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -749,7 +749,7 @@
             },
             setTurnAdd: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -760,7 +760,7 @@
             },
             setTurnReduce: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -771,7 +771,7 @@
             },
             setTurnMax: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -782,7 +782,7 @@
             },
             setTurnHalve: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -793,7 +793,7 @@
             },
             setTurnReset: function () {
                 if(this.hasauotoTap){
-                    this.popTip('自动投注中，请先关闭自动投注功能才能执行此操作');
+                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
                     }
                     
@@ -864,12 +864,12 @@
                     let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['1']
                     if(this.crypto<allval){
                         this.$refs.minerswitch.checked=false;
-                        this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
+                        this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                         return;
                     }
                     if(allval<=0){
                         this.$refs.minerswitch.checked=false;
-                        this.popTip('请先进行一次手动投注，才可以进行自动投注');
+                        this.popTip('请先进行一次手动投入，才可以进行自动投入');
                         return;
                     }
                 }

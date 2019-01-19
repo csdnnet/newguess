@@ -495,14 +495,14 @@ class JewelController extends SiteController {
                         }
 
                         $ret  = $roundiddata;
-//本轮所有人投注情况（包含机器人）
+//本轮所有人投入情况（包含机器人）
                         $turn = $this->getTurn($rid, $tid, true);
 
                         $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and userid={$userid}";
                         $command  = TGuessJewel::getDb()->createCommand($sql);
                         $myresult = $command->queryOne();
 
-//我的投注情况
+//我的投入情况
                         $myturn = $myresult ?
                                 array(
                             '1' => floatval($myresult['box1']),

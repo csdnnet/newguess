@@ -93,7 +93,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="cou-rule-box">
                     <p>使用规则：</p>
                     <p>1、每天只限用一张 </p>
-                    <p>2、代金券优先默认使用，投注时提示使用代金券</p>
+                    <p>2、代金券优先默认使用，投入时提示使用代金券</p>
                     <p>3、代金券不进入奖池，相当于平台提供资金给玩</p>
                 </div>
             </div>

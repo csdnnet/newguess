@@ -271,7 +271,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                     <div class="jewelsum">
-                        <p >本局投注总额：</p>
+                        <p >本局投入总额：</p>
                         <ul class="wbox" >
                             <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                             <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -349,11 +349,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
-                            <div>自动投注
+                            <div>自动投入
                                 <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=!isShowAutoTapTotast;">
                                 <div class="totast" v-show="isShowAutoTapTotast">
                                     <div class="title">
-                                        <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
+                                        <p>开启自动投入后，将会按当前的投入设定自动投入直至取消，取消会有一两秒延迟，敬请留意。</p> 
                                     </div>
                                 </div>
                             </div>
@@ -524,9 +524,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <ul class="quiz-help-list">
                             <li>自动下注信息获取的是您当前设置的下注信息，如果您想重新设置下注点，请点击上方关闭按钮先关闭自动下注功能</li>
                             <li>如果您的账户余额充足，则点击下方的确认按钮后，自动下注至少会执行一次，请确认后再点击。</li>
-                            <li>开启自动投注后，优惠券将无法使用。</li>
-                            <li>开启自动投注后，如余额不足，会自动关闭自动投注。</li>
-                            <li>自动投注时可选择倍投，倍率默认是1，即不倍投;您可以在下方输入自定义倍率,倍投倍率暂时只支持1-2,仅支持2位小数，格式如：1.12;</li>
+                            <li>开启自动投入后，优惠券将无法使用。</li>
+                            <li>开启自动投入后，如余额不足，会自动关闭自动投入。</li>
+                            <li>自动投入时可选择倍投，倍率默认是1，即不倍投;您可以在下方输入自定义倍率,倍投倍率暂时只支持1-2,仅支持2位小数，格式如：1.12;</li>
                             <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                             <li>自动下注信息：</li>
                             <li style="color:#509fff;">铁矿<i  v-text="autoturn[1]"></i>、银矿<i  v-text="autoturn[2]"></i>、金矿<i v-text="autoturn[3]"></i>、钻石<i v-text="autoturn[4]"></i></li>

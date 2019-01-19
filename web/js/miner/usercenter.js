@@ -6,7 +6,7 @@
         getWithdraw: "/" + gamename + "/miner/withdraw" + interfaceDebug, //提现
         getUserInfo: "/" + gamename + "/miner/get-userinfo" + interfaceDebug, //用户信息
         getHistory: "/" + gamename + "/miner/history" + interfaceDebug, //开奖历史
-        getUserHistory: "/" + gamename + "/miner/user-history" + interfaceDebug, //用户投注历史
+        getUserHistory: "/" + gamename + "/miner/user-history" + interfaceDebug, //用户投入历史
         getUserShared: "/" + gamename + "/miner/shared-history" + interfaceDebug, //用户邀请历史
         getUserDelShared: "/" + gamename + "/miner/shared-detail-history" + interfaceDebug, //用户邀请历史详情
         crc16: "/" + gamename + "/miner/crc16" + interfaceDebug,

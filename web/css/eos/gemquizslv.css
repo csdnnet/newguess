@@ -131,7 +131,7 @@ html,body{ height:100%;}
 .handler-list p{ margin-top: 5px; width: 100%; height: 35px; font-size: 22px; }
 .bet-num{ box-sizing:border-box; width: 100%; height: 40px; line-height: 40px; font-size: 26px; color:#fff; text-align: center;}
 .actived .bet-num{ color:#4fe5f7;}
-/*投注按钮*/
+/*投入按钮*/
 .btn-box-bot button{ border-radius: 10px; font-size: 26px; color: #fff; outline: none; padding: 0; }
 .btn-box-bot { height: 178px; }
 .bet-btn-box{ width: 690px; margin: 20px 30px 10px 30px;}

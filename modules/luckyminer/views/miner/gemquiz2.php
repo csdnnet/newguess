@@ -276,7 +276,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                     <div class="jewelsum">
-                        <p >本局投注总额：</p>
+                        <p >本局投入总额：</p>
                         <ul class="wbox" >
                             <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                             <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -354,11 +354,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
-                            <div>自动投注
+                            <div>自动投入
                                 <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=!isShowAutoTapTotast;">
                                 <div class="totast" v-show="isShowAutoTapTotast">
                                     <div class="title">
-                                        <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
+                                        <p>开启自动投入后，将会按当前的投入设定自动投入直至取消，取消会有一两秒延迟，敬请留意。</p> 
                                     </div>
                                 </div>
                             </div>

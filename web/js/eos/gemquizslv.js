@@ -140,7 +140,7 @@ var render = {
         toc.show();
 
     },
-    /*所有用户投注矿石数量*/
+    /*所有用户投入矿石数量*/
     gemAllConut: function (obj) {
         alc.hide();
         obj.red < 1000000 ? rjw.text(obj.red) : rjw.text((obj.red / 10000).toFixed(2) + '万');
@@ -149,7 +149,7 @@ var render = {
         obj.purple < 1000000 ? pjw.text(obj.purple) : pjw.text((obj.purple / 10000).toFixed(2) + '万');
         alc.show();
     },
-    /*当前用户投注矿石数量*/
+    /*当前用户投入矿石数量*/
     gemConut: function (obj) {
         obj.red === 0 ? rli.removeClass('actived') : rli.addClass('actived');
         obj.green === 0 ? gli.removeClass('actived') : gli.addClass('actived');
@@ -274,12 +274,12 @@ var render = {
     },
 };
 
-/*矿石投注*/
+/*矿石投入*/
 var gemTap = function (_typeid) {
     var _turn, _myturn,
             _cid = _typeid;
     quizPop.show();
-    /*投注请求*/
+    /*投入请求*/
     $.ajax({
         url: config.gemTap,
         type: "post",
@@ -334,7 +334,7 @@ var gemTap = function (_typeid) {
                     popTip(ret.rd);
                     dataRender();
                     break;
-                    /*投注次数达到上限*/
+                    /*投入次数达到上限*/
                 case - 1:
                     maxGemNum.find('#maxmet p').text(ret.rd);
                     maxGemNum.show();
