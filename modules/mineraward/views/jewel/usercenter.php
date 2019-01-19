@@ -143,13 +143,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
                 <div class="quiz-per-box">
                     <ul class="quiz-per-ul">
-                        <li id="btn_openmyhistory" @click="showHistoryPop">
+<!--                        <li id="btn_openmyhistory" @click="showHistoryPop">
                             <a>
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_water.png" />
                                 <span>游戏历史</span>
                                 <i class="quiz-arrow"></i>
                             </a>
-                        </li>
+                        </li>-->
                         <li id="btn_openver" @click="isShowVerPop=true">
                             <a>
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_ver.png" />
@@ -157,13 +157,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <i class="quiz-arrow"></i>
                             </a>
                         </li>
-                        <li id="btn_openmy" @click="showUserHistoryPop">
+<!--                        <li id="btn_openmy" @click="showUserHistoryPop">
                             <a >
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_account.png" />
                                 <span>参与详情</span>
                                 <i class="quiz-arrow"></i>
                             </a>
-                        </li>
+                        </li>-->
                         <li id="btn_openshare" @click="showSharedPop">
                             <a >
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_invite.png" />
