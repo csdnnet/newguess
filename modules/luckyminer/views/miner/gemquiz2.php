@@ -355,10 +355,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
                             <div>自动投入
-                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=!isShowAutoTapTotast;">
-                                <div class="totast" v-show="isShowAutoTapTotast">
+                                &nbsp;
+                                <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>开启自动投入后，将会按当前的投入设定自动投入直至取消，取消会有一两秒延迟，敬请留意。</p> 
+                                        <p>下局投入 铁矿：{{autoturn['1']}}，银矿{{autoturn['2']}}，金矿{{autoturn['3']}}，钻石{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
                                     </div>
                                 </div>
                             </div>
