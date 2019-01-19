@@ -312,7 +312,7 @@ class JewelController extends SiteController {
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                    $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                    $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_GAME_OVER: {
@@ -512,7 +512,7 @@ class JewelController extends SiteController {
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                    $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                    $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_GAME_OVER: {

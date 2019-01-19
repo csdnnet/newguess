@@ -429,7 +429,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <table v-show="isShowHistory">
                         <thead>
                             <tr>
-                                <th class="row-cell-x">轮次</th> 
+                                <th class="row-cell-x">轮局</th> 
                                 <th class="row-cell-x">结果</th> 
                                 <th class="row-cell-x">开始区块</th> 
                                 <th class="row-cell-x">结束区块</th> 
@@ -695,7 +695,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
                         <h1>过程全透明，结果可验证</h1>
                         <ul class="">
-                            <li v-html="'轮次：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                            <li v-html="'轮局：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
                             <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
                             <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
                             <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
