@@ -1,8 +1,8 @@
 <?php
 
 // comment out the following two lines when deployed to production
-defined('YII_DEBUG') or define('YII_DEBUG', false);
-defined('YII_ENV') or define('YII_ENV', 'pro');
+defined('YII_DEBUG') or define('YII_DEBUG', true);
+defined('YII_ENV') or define('YII_ENV', 'dev');
 defined('YII_DEBUG_SERVER_ADDR') or define('YII_DEBUG_SERVER_ADDR', '172.16.216.222');
 defined('YII_DOMAIN') or define('YII_DOMAIN', 'https://luckyminer.one');
 
