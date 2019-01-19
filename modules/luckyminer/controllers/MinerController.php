@@ -248,6 +248,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
+                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                    case TGuessJewelRound::STATUS_GAME_STATISED:
                                     case TGuessJewelRound::STATUS_GAME_OVER: {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
@@ -289,6 +291,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
+                            case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                            case TGuessJewelRound::STATUS_GAME_STATISED:
                             case TGuessJewelRound::STATUS_GAME_OVER: {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
@@ -449,6 +453,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
+                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                    case TGuessJewelRound::STATUS_GAME_STATISED:
                                     case TGuessJewelRound::STATUS_GAME_OVER: {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
@@ -490,6 +496,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
+                            case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                            case TGuessJewelRound::STATUS_GAME_STATISED:
                             case TGuessJewelRound::STATUS_GAME_OVER: {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;

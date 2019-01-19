@@ -274,6 +274,8 @@ class JewelController extends SiteController {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
+                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                    case TGuessJewelRound::STATUS_GAME_STATISED:
                                     case TGuessJewelRound::STATUS_GAME_OVER: {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
@@ -315,6 +317,8 @@ class JewelController extends SiteController {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
+                            case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                            case TGuessJewelRound::STATUS_GAME_STATISED:
                             case TGuessJewelRound::STATUS_GAME_OVER: {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
@@ -474,6 +478,8 @@ class JewelController extends SiteController {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
+                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                    case TGuessJewelRound::STATUS_GAME_STATISED:
                                     case TGuessJewelRound::STATUS_GAME_OVER: {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
@@ -515,6 +521,8 @@ class JewelController extends SiteController {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
+                            case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                            case TGuessJewelRound::STATUS_GAME_STATISED:
                             case TGuessJewelRound::STATUS_GAME_OVER: {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
