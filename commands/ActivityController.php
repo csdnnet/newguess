@@ -19,7 +19,7 @@ class ActivityController extends Controller {
 
     const VOUCHERCODE_TOTAL_PER_DAY = 2000;
 
-    public function actionGenVoucherCode($date = false) {
+    public function actionGenVoucherCode($module = 'mineraward', $date = false) {
         $date = $date ? $date : date("Ymd", time() + 24 * 60 * 60);
         $has  = VoucherList::findOne(['date' => $date]);
         if (!$has) {
@@ -39,16 +39,42 @@ class ActivityController extends Controller {
                 $list[$code] = $amount;
             }
 
-            foreach ($list as $code => $amount) {
-                $sql = "insert into " . VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
-                $cmd = VoucherList::getDb()->createCommand($sql);
-                $cmd->bindParam(":date", $date);
-                $cmd->bindParam(":code", $code);
-                $cmd->bindParam(":amount", $amount);
-                $cmd->bindParam(":status", $status);
-                $cmd->bindParam(":ctime", $ctime);
-                $cmd->bindParam(":expire", $expire);
-                $cmd->execute();
+            if ($module == 'mineraward') {
+                foreach ($list as $code => $amount) {
+                    $sql = "insert into " . \app\modules\mineraward\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
+                    $cmd = \app\modules\mineraward\models\voucher\VoucherList::getDb()->createCommand($sql);
+                    $cmd->bindParam(":date", $date);
+                    $cmd->bindParam(":code", $code);
+                    $cmd->bindParam(":amount", $amount);
+                    $cmd->bindParam(":status", $status);
+                    $cmd->bindParam(":ctime", $ctime);
+                    $cmd->bindParam(":expire", $expire);
+                    $cmd->execute();
+                }
+            } elseif ($module == 'luckyminer') {
+                foreach ($list as $code => $amount) {
+                    $sql = "insert into " . \app\modules\luckyminer\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
+                    $cmd = \app\modules\luckyminer\models\voucher\VoucherList::getDb()->createCommand($sql);
+                    $cmd->bindParam(":date", $date);
+                    $cmd->bindParam(":code", $code);
+                    $cmd->bindParam(":amount", $amount);
+                    $cmd->bindParam(":status", $status);
+                    $cmd->bindParam(":ctime", $ctime);
+                    $cmd->bindParam(":expire", $expire);
+                    $cmd->execute();
+                }
+            } elseif ($module == 'luckyeosminer') {
+                foreach ($list as $code => $amount) {
+                    $sql = "insert into " . \app\modules\luckyeosminer\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
+                    $cmd = \app\modules\luckyeosminer\models\voucher\VoucherList::getDb()->createCommand($sql);
+                    $cmd->bindParam(":date", $date);
+                    $cmd->bindParam(":code", $code);
+                    $cmd->bindParam(":amount", $amount);
+                    $cmd->bindParam(":status", $status);
+                    $cmd->bindParam(":ctime", $ctime);
+                    $cmd->bindParam(":expire", $expire);
+                    $cmd->execute();
+                }
             }
         }
         return true;
