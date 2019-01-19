@@ -487,6 +487,7 @@
                                             }
                                             break;
                                         case -1:
+                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             break;
                                         default:
                                             self.popTip(ret.body.rd);
