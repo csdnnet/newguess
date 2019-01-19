@@ -531,6 +531,10 @@ html,body{ height:100%;}
 .payarea .minerswitch-core:after{width: 60px;height: 60px;background-color: #fff;box-shadow: 0 2px 6px rgba(0,0,0,.4);}
 [type=checkbox], [type=radio]{    box-sizing: border-box;padding: 0;}
 .payarea  .minerswitch-input:checked+.minerswitch-core{    border-color: #26a2ff; background-color: #26a2ff;}
-.payarea .minerswitch-input:checked+.minerswitch-core:before{    transform: scale(0);}
-.payarea  .minerswitch-input:checked+.minerswitch-core:after{    transform: translateX(40px);}
-/*wzk*/  
+.payarea .minerswitch-input:checked+.minerswitch-core:before{transform: scale(0);}
+.payarea  .minerswitch-input:checked+.minerswitch-core:after{transform: translateX(40px);}
+.autoinfopop .g-popwp .g-pop-main-big-tit,.autoinfopop .g-popwp .g-pop-main-big-tit .quiz-help-list{height: auto;}
+.autoinfopop .g-popwp .g-pop-main-big-tit .settings{padding: 15px 20px 0;color:#26a2ff;background-color: #333;border-radius: 8px;font-size: 32px;line-height: 46px;}
+.autoinfopop .g-popwp .g-pop-main-big-tit .settings input {font-weight: 600;font-size: 32px;margin:0 10px;}
+.autoinfopop .g-popwp .g-pop-main-big-tit  .confirmAuto{width: 80%;margin: 10px auto 20px;line-height: 60px;border-radius: 8px;background-color: #509fff;font-size: 36px;    text-align: center;color:#fff;}
+/*wzk*/   

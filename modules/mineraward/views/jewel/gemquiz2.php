@@ -347,8 +347,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
                             <div>自动投注
-                                <img src="/img/jewel/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=true;">
-                                <div class="totast" v-show="isShowAutoTapTotast" @click="isShowAutoTapTotast=false;">
+                                <img src="/img/miner/poppage/question.png" alt="" srcset="" @click="isShowAutoTapTotast=!isShowAutoTapTotast;">
+                                <div class="totast" v-show="isShowAutoTapTotast">
                                     <div class="title">
                                         <p>开启自动投注后，将会按当前的投注设定自动投注直至取消，取消会有一两秒延迟，敬请留意。</p> 
                                     </div>
@@ -514,28 +514,46 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
             </div>
             <!--自动下注弹窗-->
-            <div class="quiz-pop" style="display:none;" v-show="showAutoInfo">
+            <div class="quiz-pop autoinfopop" style="display:none;" v-show="showAutoInfo">
                 <div class="g-popwp">
                     <div class="g-pop-main-big-tit">
                         <h1>自动下注确认</h1>
-                        <ul class="quiz-help-list">
-                            <li>自动下注信息获取的是您当前设置的下注信息，如果您想重新设置下注点，请点击上方关闭按钮先关闭自动下注功能</li>
-                            <li>如果您的账户余额充足，则点击下方的确认按钮后，自动下注至少会执行一次，请确认后再点击。</li>
-                            <li>开启自动投注后，优惠券将无法使用。</li>
-                            <li>开启自动投注后，如余额不足，会自动关闭自动投注。</li>
-                            <li>自动投注时可选择倍投，倍率默认是1，即不倍投;您可以在下方输入自定义倍率,倍投倍率暂时只支持1-2,仅支持2位小数，格式如：1.12;</li>
-                            <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
-                            <li>自动下注信息：</li>
-                            <li style="color:#509fff;">铁矿<i  v-text="autoturn[1]"></i>、银矿<i  v-text="autoturn[2]"></i>、金矿<i v-text="autoturn[3]"></i>、钻石<i v-text="autoturn[4]"></i></li>
-                            <li style="font-weight: bolder;color:#509fff;">
-                            倍率<input type="number"  v-model="autotimes" style="border:2px solid #509fff;width: 200px;margin-left: 20px;line-height: 40px;font-size: 36px;text-align: center;border-radius: 8px;"> 
+                        <div class="settings">
+                       <p>自动投入信息：(单位EOS)</p>
+                       <div class="vals">
+                            <div>
+                                <span>铁矿</span> 
+                                    <input type="text" v-model="autoturn['1']" @blur="blurOfv"> 
+                                </div>
+                            <div>
+                                <span>银矿</span> 
+                                    <input type="text" v-model="autoturn['2']" @blur="blurOfv"> 
+                                </div>
+                            <div>
+                                <span>金矿</span> 
+                                    <input type="text" v-model="autoturn['3']" @blur="blurOfv"> 
+                                </div>
+                            <div>
+                                <span>钻石</span> 
+                                    <input type="text" v-model="autoturn['4']" @blur="blurOfv"> 
+                                </div>
+                        </div>
+                        <div>
+                            <span>倍率</span> <input type="number"  v-model="autotimes" @blur="bluroftimes"> 
                             倍
-                            </li>
-                            <li  style="position: absolute;bottom: 2rem;right: 40px;text-align: center;border-radius: 8px;background-color: #509fff;padding: 13px 36px;color: #fff;"
-                            @click="hasauotoTap=true,showAutoInfo=false,hasTapNum_auto=turnId">确认</li>
-                        </ul>
+                        </div>
+                        </div>
+                        <ul class="quiz-help-list">
+                            <li>1.自动投入信息获取的是您当前设置的投入信息，如果您想重新设置投入点，请点击上方关闭按钮先关闭自动投入功能。 </li>
+                            <li>2.如果您的账户余额充足，则点击下方的确认按钮后，自动投入至少会执行一次，请确认后再点击。 </li>
+                            <li>3.开启自动投入后，优惠券将无法使用。 </li>
+                            <li>4.开启自动投入后，如余额不足，会自动关闭自动投入。 </li>
+                            <li>5.自动投入时可选择倍投，倍率默认是1，即不倍投;您可以在下方输入自定义倍率,倍投倍率暂时只支持1-2,仅支持2位小数，格式如：1.12;</li>
+                            <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
+                    </ul>
+                    <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
-                        
+
                     </div>
                 </div>
             </div>

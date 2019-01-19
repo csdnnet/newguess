@@ -121,7 +121,7 @@
             dividendsmodule:0,//分红页面tab
             autoTap:false,//开启自动下注
             hasauotoTap:false,//已经确认过开启自动下注
-            autoturn:{1:0,2:0,3:0,4:0},//自动投注金额，默认全是0
+            autoturn:{1:0.50,2:0,3:0,4:0},//自动投注金额，默认全是0.5 0 0 0
             autotimes:1,//倍投倍率
             hasTapNum_auto:-1,//已经自动下注的局次
             showAutoInfo:false,//切换自动下注弹窗显示隐藏
@@ -178,11 +178,6 @@
             autoTap:function(val,old){
                 if(val){
                     this.hasTapNum_auto=this.turnId;
-                    this.autoturn=this.myturn;
-                    this.$set(this.autoturn,'1',this.myturn['1'])
-                    this.$set(this.autoturn,'2',this.myturn['2'])
-                    this.$set(this.autoturn,'3',this.myturn['3'])
-                    this.$set(this.autoturn,'4',this.myturn['4'])
                     this.showAutoInfo=true;
                     //mytrun[]当前下注金额
                 }else{
@@ -196,6 +191,34 @@
         filters: {
         },
         methods: {
+            emitSettingFun:function(data){
+                this.hasauotoTap=true;
+                this.hasTapNum_auto=this.turnId;;
+                this.showAutoInfo=false;
+              },
+            blurOfv(){
+                let newName=this.autoturn;
+                for(let k in newName){
+                    if(newName[k]<0.5){
+                        newName[k]=0.50;
+                    }else if(newName[k]>100){
+                        newName[k]=100.00
+                    }else{
+                        newName[k]=Math.floor(parseFloat(newName[k]) * 100) / 100;
+                    }
+                }
+            },
+            bluroftimes(){
+                //autotimes
+                if(this.autotimes<1){
+                    this.autotimes=1.00;
+                }else if(this.autotimes>2){
+                        this.autotimes=2.00;
+                }else{
+                    this.autotimes =Math.floor(parseFloat(this.autotimes) * 100) / 100;
+                }
+                
+            },
             /*自动投注执行逻辑 */
             autoBet:function(){
                 var shouldhttpaction=0;
@@ -779,15 +802,10 @@
             },
             useAutominer: function(){
                 if(this.$refs.minerswitch.checked){
-                    let allval=this.myturn['1']+this.myturn['2']+this.myturn['3']+this.myturn['4']
+                    let allval=this.autoturn['1']+this.autoturn['2']+this.autoturn['3']+this.autoturn['1']
                     if(this.crypto<allval){
                         this.$refs.minerswitch.checked=false;
                         this.popTip('余额不足以支持下次自动投注，请先去充值后再来');
-                        return;
-                    }
-                    if(allval<=0){
-                        this.$refs.minerswitch.checked=false;
-                        this.popTip('请先进行一次手动投注，才可以进行自动投注');
                         return;
                     }
                 }
