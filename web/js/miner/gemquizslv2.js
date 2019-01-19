@@ -133,6 +133,7 @@
             this.initAnimate();
             this.getPep();
             this.initClipboard();
+            this.initHashClipboard();
             this.dataRender();
 
             this.getHistory();
@@ -767,6 +768,13 @@
                     self.isShowSharePop = false;
                 });
             },
+            initHashClipboard: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyhash');
+                clipboard.on('success', function (e) {
+                    self.popTip('复制成功');
+                });
+            },
             //初始化矿工动画
             initAnimate: function () {
                 var imgArr = [];
@@ -850,6 +858,7 @@
             varUserHistory: function(data){
                 this.isShowValidatePop = true;
                 this.curVarUserHistory = data;
+                this.$refs.copyhash.setAttribute('data-clipboard-text', this.curVarUserHistoryBlockHash)
             }
         }
     });
