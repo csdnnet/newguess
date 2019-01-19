@@ -519,7 +519,7 @@ html,body{ height:100%;}
 .payarea >div:first-child img{display: inline-block;width:32px;height: auto;}
 .payarea >div:first-child .totast{position: absolute;left: 0;bottom: 50px;z-index: 2;}
 .payarea >div:first-child .totast .title{padding: .1333rem .266rem;font-size: 22px;color: #fff;text-align: left;line-height: 26px;}
-.payarea >div:first-child .totast	p{width: 600px;line-height: 40px;padding:0 10px;background-color: #444d54;border-radius: 10px;}
+.payarea >div:first-child .totast	p{width: 600px;line-height: 40px;padding:0 10px;background-color: rgba(0,0,0,.1);border-radius: 10px;}
 .payarea >div:last-child{flex:1.7}
 .payarea >div:last-child button{height: 88px;width: 300px;float: left;background-color: rgba(78, 146, 247, 1);border: none;border-radius: 10px;font-size: 26px; color: #fff; outline: none;padding: 0;}
 .payarea .minercell-value{display:flex;color: #888;align-items: center;box-sizing: border-box;    user-select: none;    font-size: 14px;}

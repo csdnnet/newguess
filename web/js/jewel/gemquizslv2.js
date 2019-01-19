@@ -184,6 +184,8 @@
                     this.hasauotoTap=false;
                     this.hasTapNum_auto=-1;
                     this.showAutoInfo=false;
+                    this.$refs.minerswitch.checked=false
+
 
                 }
             }
@@ -192,15 +194,21 @@
         },
         methods: {
             emitSettingFun:function(data){
+                if((this.autoturn['1']+this.autoturn['2']+this.autoturn['3']+this.autoturn['4'])<0.5){
+                    this.popTip('自动投注设置非法，请重新设置');
+                    this.autoturn={'1':0.5,'1':0,'2':0,'3':0,'4':0};
+                    return;
+                }
                 this.hasauotoTap=true;
                 this.hasTapNum_auto=this.turnId;;
                 this.showAutoInfo=false;
               },
             blurOfv(){
                 let newName=this.autoturn;
+                
                 for(let k in newName){
-                    if(newName[k]<0.5){
-                        newName[k]=0.50;
+                    if(newName[k]<0){
+                        newName[k]=0.0;
                     }else if(newName[k]>100){
                         newName[k]=100.00
                     }else{
@@ -237,12 +245,13 @@
                         roundid: self.roundId,
                         turnid: self.turnId,
                     };
-                    reqData.click1=(self.autoturn['1']*self.autotimes)>100?100:(self.autoturn['1']*self.autotimes);
-                    reqData.click2=(self.autoturn['2']*self.autotimes)>100?100:(self.autoturn['2']*self.autotimes);
-                    reqData.click3=(self.autoturn['3']*self.autotimes)>100?100:(self.autoturn['3']*self.autotimes);
-                    reqData.click4=(self.autoturn['4']*self.autotimes)>100?100:(self.autoturn['4']*self.autotimes);
+                    reqData.click1=genFloat(self.autoturn['1']*self.autotimes)>100?100:genFloat(self.autoturn['1']*self.autotimes);
+                    reqData.click2=genFloat(self.autoturn['2']*self.autotimes)>100?100:genFloat(self.autoturn['2']*self.autotimes);
+                    reqData.click3=genFloat(self.autoturn['3']*self.autotimes)>100?100:genFloat(self.autoturn['3']*self.autotimes);
+                    reqData.click4=genFloat(self.autoturn['4']*self.autotimes)>100?100:genFloat(self.autoturn['4']*self.autotimes);
                     if(self.crypto<(reqData.click1+reqData.click2+reqData.click3+reqData.click4)){
                             self.autoTap=false;
+                            self.isShowLoading = false;
                             self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                             return;
                     }
@@ -801,13 +810,12 @@
                 this.isUseVoucherPoptip = false;
             },
             useAutominer: function(){
-                if(this.$refs.minerswitch.checked){
-                    let allval=this.autoturn['1']+this.autoturn['2']+this.autoturn['3']+this.autoturn['1']
-                    if(this.crypto<allval){
-                        this.$refs.minerswitch.checked=false;
-                        this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
-                        return;
-                    }
+                let allval=this.autoturn['1']+this.autoturn['2']+this.autoturn['3']+this.autoturn['4']
+                if(this.$refs.minerswitch.checked&&(this.crypto<allval)){
+                    this.$refs.minerswitch.checked=false;
+                    this.autoTap=false;
+                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                    return;
                 }
                 this.autoTap = this.$refs.minerswitch.checked;
             },
