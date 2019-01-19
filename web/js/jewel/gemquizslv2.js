@@ -437,7 +437,6 @@
                                             /*循环状态直到状态2*/
                                             oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             break;
-                                        case -1:
                                         case 2:
                                         case 3:
                                         case 4:
