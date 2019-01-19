@@ -57,11 +57,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="tablis">
                                 <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
                                     <img class="icon" src="/img/miner/poppage/screen.png" alt="">
-                                <span> 分红池</span>
+                                    <span> 分红池</span>
                                 </div>
                                 <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
                                     <img class="icon" src="/img/miner/poppage/screen.png" alt="">
-                                <span>我的分红记录</span>
+                                    <span>我的分红记录</span>
                                 </div>
                             </div>
                         </div>
@@ -214,11 +214,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                             </div>
                                         </div>
                                     </div>
-                                    
+
 
                                 </div>
                             </div>
-                        
+
                         </div>
 
                     </div>
@@ -310,8 +310,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-miner i-miner-green"></i>
-                            </div>
+                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-miner i-miner-green"></i>
+                                </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                             <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
@@ -531,14 +531,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li>自动下注信息：</li>
                             <li style="color:#509fff;">铁矿<i  v-text="autoturn[1]"></i>、银矿<i  v-text="autoturn[2]"></i>、金矿<i v-text="autoturn[3]"></i>、钻石<i v-text="autoturn[4]"></i></li>
                             <li style="font-weight: bolder;color:#509fff;">
-                            倍率<input type="number"  v-model="autotimes" style="border:2px solid #509fff;width: 200px;margin-left: 20px;line-height: 40px;font-size: 36px;text-align: center;border-radius: 8px;"> 
-                            倍
+                                倍率<input type="number"  v-model="autotimes" style="border:2px solid #509fff;width: 200px;margin-left: 20px;line-height: 40px;font-size: 36px;text-align: center;border-radius: 8px;"> 
+                                倍
                             </li>
                             <li  style="position: absolute;bottom: 2rem;right: 40px;text-align: center;border-radius: 8px;background-color: #509fff;padding: 13px 36px;color: #fff;"
-                            @click="hasauotoTap=true,showAutoInfo=false">确认</li>
+                                 @click="hasauotoTap=true,showAutoInfo=false">确认</li>
                         </ul>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
-                        
+
                     </div>
                 </div>
             </div>
@@ -586,7 +586,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div>
                             <p class="ctr g-pop-share-title">您的邀请码</p>
                             <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
-                            
+
                         </div>
 
                         <div class="g-popbtn g-margin-30">
@@ -695,15 +695,15 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
                         <h1>过程全透明，结果可验证</h1>
                         <ul class="">
-                            <li v-html="'轮次：'+curVarUserHistory['roundid']"></li>
-                            <li v-html="'投注铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
-                            <li v-html="'投注钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
-                            <li v-html="'投注金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
-                            <li v-html="'投注银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
-                            <li v-html="'开始区块号：' + curVarUserHistory['start_block_id']"></li>
-                            <li v-html="'锁定区块号：' + curVarUserHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块号：' + curVarUserHistory['settlement_block_id']"></li>
-                            <li v-html="'开奖区块Hash：' + curVarUserHistoryBlockHash"></li>
+                            <li v-html="'轮次：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                            <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
+                            <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
+                            <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
+                            <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
+                            <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
+                            <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
+                            <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
+                            <li v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></li>
                             <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                             <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']]"></li>
                         </ul>

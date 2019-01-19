@@ -692,15 +692,15 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
                         <h1>过程全透明，结果可验证</h1>
                         <ul class="">
-                            <li v-html="'轮次：'+curVarUserHistory['roundid']"></li>
-                            <li v-html="'投注铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
-                            <li v-html="'投注钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
-                            <li v-html="'投注金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
-                            <li v-html="'投注银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
-                            <li v-html="'开始区块号：' + curVarUserHistory['start_block_id']"></li>
-                            <li v-html="'锁定区块号：' + curVarUserHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块号：' + curVarUserHistory['settlement_block_id']"></li>
-                            <li v-html="'开奖区块Hash：' + curVarUserHistoryBlockHash"></li>
+                            <li v-html="'轮次：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                            <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
+                            <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
+                            <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
+                            <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
+                            <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
+                            <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
+                            <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
+                            <li v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></li>
                             <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                             <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']]"></li>
                         </ul>
