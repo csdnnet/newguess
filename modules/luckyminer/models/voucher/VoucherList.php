@@ -1,9 +1,9 @@
 <?php
 
-namespace app\modules\mineraward\models\voucher;
+namespace app\modules\luckyminer\models\voucher;
 
 use Yii;
-use app\modules\mineraward\components\CGameActiveRecord;
+use app\modules\luckyminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
@@ -22,6 +22,8 @@ use yii\base\Exception;
  * @property integer $expire
  */
 class VoucherList extends \yii\db\ActiveRecord {
+
+    const VOUCHER_OPEN = true;
 
     public static function tableName() {
         return self::getTableName();

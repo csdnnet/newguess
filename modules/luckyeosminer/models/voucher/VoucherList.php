@@ -1,9 +1,9 @@
 <?php
 
-namespace app\modules\mineraward\models\voucher;
+namespace app\modules\luckyeosminer\models\voucher;
 
 use Yii;
-use app\modules\mineraward\components\CGameActiveRecord;
+use app\modules\luckyeosminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
