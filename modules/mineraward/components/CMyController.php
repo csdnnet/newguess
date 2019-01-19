@@ -91,18 +91,13 @@ class CMyController extends Controller {
     protected function checkAccess() {
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
-        if (YII_ENV_DEV && $debug) {
-            $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
-        } else {
-            if (!$access_token) {
-                return ['r' => 403, 'rd' => '请登录'];
-            }
-            $info = GXCApi::getCheckToken($access_token);
-            if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-                return ['r' => 403, 'rd' => '登录态失效'];
-            }
+        if (!$access_token) {
+            return ['r' => 403, 'rd' => '请登录'];
         }
-
+        $info = GXCApi::getCheckToken($access_token);
+        if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
+            return ['r' => 403, 'rd' => '登录态失效'];
+        }
         $uid  = $info["data"]["userId"];
         $uuid = $info["data"]["uuid"];
         if (!$uid) {
