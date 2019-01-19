@@ -486,6 +486,8 @@
                                                 oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             }
                                             break;
+                                        case -1:
+                                            break;
                                         default:
                                             self.popTip(ret.body.rd);
                                     }
@@ -498,8 +500,7 @@
                                     if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
                                         window.location.href = auth_url;
                                     break;
-                                case -1:
-                                    break;
+
                                 default:
                                     self.popTip(ret.body.rd);
                                     oTimeout.getData = setTimeout(self.dataRender, 5000);
