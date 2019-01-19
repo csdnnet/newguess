@@ -242,7 +242,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
                     <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
@@ -336,7 +336,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
@@ -345,7 +345,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>EOS</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
@@ -553,8 +553,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                             <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                             <li>5.矿石选定规则如下：</li>
-                            <li>每局玩家投入时间为60s，到截止时间时，锁定所有玩家投入并获取最新GXChain区块，然后等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
-                                矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应的前后区块信息请到“个人中心”->“游戏历史”菜单中查询；
+                            <li>每局玩家投入时间为100个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOS每0.5s产生一个区块，故需要等待0-0.5秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
+                                矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                             </li>
                             <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                             <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
@@ -619,7 +619,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                            <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
+                            <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
 
@@ -659,7 +659,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <!-- 选项 -->
                     <div class="pay-type-box">
                         <p class="pay-name">支付类型</p>
-                        <p class="pay-select">GXC</p>
+                        <p class="pay-select">EOS</p>
                     </div>
                     <!-- 数 -->
                     <div class="pay-num-box">
@@ -675,7 +675,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <a class="cun-pop-close" @click="hideCouponPop"></a>
                     <div class="cun-pop-intro">
                         <p>代金券限量抢</p>
-                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
+                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;EOS</span></p>
                         <p class="cou-pop-time">有效期：2019-2019</p>
                         <p class="cou-pop-limit">每人限领一张</p>
                     </div>
