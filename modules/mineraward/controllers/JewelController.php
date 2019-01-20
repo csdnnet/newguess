@@ -616,6 +616,7 @@ class JewelController extends SiteController {
                             $ret['r']  = -2;
                             $ret['rd'] = "游戏暂时停止，请等待...";
                         }
+                         return $ret;
                     } else {
                         $lastsult = $comresult;
                         if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
