@@ -80,10 +80,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <!-- 0：可用，1：已使用，2：过期 -->
                         <li class="cou-li" :class="value.status!= 0?'cou-li-disable':''" v-for="value,index in voucherList">
                             <div class="cou-li-l cou-li-box">
-                                <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
+                                <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;EOS</p>
                             </div>
                             <div class="cou-li-r cou-li-box">
-                                <p class="cou-name">无门槛代金券</p>
+                                <p class="cou-name">代金券</p>
                                 <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
                                 <a v-text="statusConfig[value.status]" @click="value.status == 0 && goGame()"></a>
                             </div> 

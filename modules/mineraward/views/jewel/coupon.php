@@ -40,8 +40,8 @@ if (YII_ENV_DEV) {
             .cou-num span{ font-size: 80px; }
 
             .p-coupon{ display: block; width:750px; height:100%; }
-            .cou-box{ width: 100%; height: 80%; }
-            .cou-ul{ width: 100%; height: 100%; overflow: hidden; overflow-y: auto; }
+            .cou-box{ width: 100%; height: auto; }
+            .cou-ul{ width: 100%; height: auto; overflow: hidden; overflow-y: auto; }
             .cou-li{ margin: 26px 0 30px 34px; width: 686px; height: 240px; background: url(/img/jewel/gemquiz/list_bg.png) no-repeat; }
             .cou-li-disable { background: url(/img/jewel/gemquiz/list_bg2.png) no-repeat; }
             .cou-li-box{ float: left; }
@@ -51,7 +51,7 @@ if (YII_ENV_DEV) {
             .cou-li-r{ width: 365px; height: 166px; border: 2px solid #FFF; margin-top: 28px; }
             .cou-name{ margin-top: 15px; font-size: 30px; }
             .cou-time{ margin-top: 15px; font-size: 24px; }
-            .cou-rule-box{ position: absolute; bottom: 0; padding-left: 44px; width: calc(100% - 44px); height: 266px; }
+            .cou-rule-box{ position: relative;  padding-left: 44px; width: calc(100% - 44px); height: 266px; }
             .cou-rule-box p{ font-size: 26px; color: #777; text-align: left; line-height: 37px; }
             .cou-rule-box p:nth-child(1){ margin-top: 20px; color: #5f5f5f; }
         </style>
@@ -83,7 +83,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <p class="cou-num"><span v-text="value.amount">2</span>&nbsp;&nbsp;GXC</p>
                             </div>
                             <div class="cou-li-r cou-li-box">
-                                <p class="cou-name">无门槛代金券</p>
+                                <p class="cou-name">代金券</p>
                                 <p class="cou-time">有效期至：<span v-html="formatDateTime(parseInt(value.expire)*1000)"></span></p>
                                 <a v-text="statusConfig[value.status]" @click="value.status == 0 && goGame()"></a>
                             </div> 

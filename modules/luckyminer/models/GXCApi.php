@@ -10,6 +10,7 @@ namespace app\modules\luckyminer\models;
 
 use Yii;
 use app\models\CUtil;
+use app\modules\luckyminer\models\TGameUser;
 
 /**
  * Description of GXCApi
@@ -52,7 +53,7 @@ class GXCApi {
         $key   = __METHOD__ . $userid;
         $info  = $cache->get($key);
         if (!$info) {
-            $uid  = \app\modules\luckyeosminer\models\TGameUser::getUIDByUserId($userid);
+            $uid  = TGameUser::getUIDByUserId($userid);
             $curl = new \linslin\yii2\curl\Curl();
             $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
             $info = $curl->get($url);
