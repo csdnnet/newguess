@@ -271,6 +271,11 @@ class VoucherController extends SiteController {
             }
             $list    = VoucherList::getListByUserId($user_id);
             $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
+            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id}";
+            $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+            if (!$history || count($history) < 1) {
+                $can_use = 0;
+            }
             return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;

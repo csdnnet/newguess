@@ -11,6 +11,8 @@ namespace app\commands;
 use Yii;
 use yii\console\Controller;
 use app\modules\mineraward\models\voucher\VoucherList;
+use app\modules\luckyminer\models\voucher\VoucherList;
+use app\modules\luckyeosminer\models\voucher\VoucherList;
 
 /**
  * Site controller
@@ -22,6 +24,15 @@ class ActivityController extends Controller {
     public function actionGenVoucherCode($module = 'mineraward', $date = false) {
         $date = $date ? $date : date("Ymd", time() + 24 * 60 * 60);
         $has  = VoucherList::findOne(['date' => $date]);
+
+        if ($module == 'mineraward') {
+            $has = \app\modules\mineraward\models\voucher\VoucherList::findOne(['date' => $date]);
+        } elseif ($module == 'luckyminer') {
+            $has = \app\modules\luckyminer\models\voucher\VoucherList::findOne(['date' => $date]);
+        } elseif ($module == 'luckyeosminer') {
+            $has = \app\modules\luckyeosminer\models\voucher\VoucherList::findOne(['date' => $date]);
+        }
+
         if (!$has) {
             $ctime  = strtotime($date) + 8 * 60 * 60;
             $expire = $ctime + 3 * 24 * 60 * 60;
@@ -31,7 +42,7 @@ class ActivityController extends Controller {
                 $code = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
                 if ($i % 20 == 1) {
                     $amount = 2;
-                } elseif ($i % 10== 3) {
+                } elseif ($i % 10 == 3) {
                     $amount = 1;
                 } else {
                     $amount = 0.5;
