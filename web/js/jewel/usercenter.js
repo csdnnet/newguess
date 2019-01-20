@@ -159,7 +159,7 @@
                                 var data = ret.body.data;
                                 switch (ret.body.r) {
                                     case 0:
-                                        self.popTip(data.crc16);
+                                        self.popTip(data.data.crc16);
                                         break;
                                     default:
                                 }
