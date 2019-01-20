@@ -32,7 +32,7 @@ class ActivityController extends Controller {
         }
 
         if (!$has) {
-            $ctime  = strtotime($date) + 8 * 60 * 60;
+            $ctime  = strtotime($date);
             $expire = $ctime + 3 * 24 * 60 * 60;
             $status = 0;
             $list   = [];
