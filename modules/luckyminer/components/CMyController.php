@@ -150,7 +150,7 @@ class CMyController extends Controller {
      */
     public function afterAction($action, $result) {
         $costtime = 1000 * (microtime(true) - YII_BEGIN_TIME);
-        if ($costtime > 500) {
+        if ($costtime > 3000) {
             $action_id = "app\\" . $this->module->id . "\\" . $this->id . "\\" . $action->id;
             CUtil::writeLog(__FUNCTION__, 0, "{$action_id} request time too long:" . $costtime, $costtime, 'warning', $action_id);
         }
