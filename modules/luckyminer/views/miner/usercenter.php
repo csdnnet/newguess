@@ -203,21 +203,6 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
             </div>
 
-            <!--文字-->
-            <div id="quiz-pop" class="quiz-pop" style="display:none;" v-show="isShowTipPop">
-                <div class="g-popwp">
-                    <div class="g-pop-main">
-                        <div class="g-pop-txt">
-                            <p class="text_cent ctr" v-html="textTippop"></p>
-                        </div>
-                        <div class="g-popbtn g-margin-30">
-                            <a class="err-hide btn btn-1" @click="isShowTipPop=false">确定</a>
-                        </div>
-                        <a class="g-close err-hide" @click="isShowTipPop=false"></a>
-                    </div>
-                </div>
-            </div>
-
             <div class="g-popwp quiz-pop" style="display: none; background-color: #fff" id="pop_userHistory" v-show="isShowUserHistoryPop">
                 <div class="re-table-title">参与详细<i id="btn_closeuserhispop" @click="isShowUserHistoryPop=false"> X </i></div>
                 <!-- 表头 固定表头 -->
@@ -372,6 +357,21 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <p class="text-ind-2em">}</p>
                         <p class="text-ind-2em">return $crc;</p>
                         <p>}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!--文字-->
+            <div id="quiz-pop" class="quiz-pop" style="display:none;" v-show="isShowTipPop">
+                <div class="g-popwp">
+                    <div class="g-pop-main">
+                        <div class="g-pop-txt">
+                            <p class="text_cent ctr" v-html="textTippop"></p>
+                        </div>
+                        <div class="g-popbtn g-margin-30">
+                            <a class="err-hide btn btn-1" @click="isShowTipPop=false">确定</a>
+                        </div>
+                        <a class="g-close err-hide" @click="isShowTipPop=false"></a>
                     </div>
                 </div>
             </div>
