@@ -46,11 +46,13 @@
             turnMax: 100.00,
             turnMin: 0.50,
             updateCrytoTid: null,
-            // countDownSecond: 0,
+            autoTapturnMax: 0.5,
+            autoTapturnMin: 0,
 
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -116,6 +118,7 @@
                 3: '金矿',
                 4: '钻石',
             },
+            defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
@@ -201,14 +204,20 @@
         },
         methods: {
             emitSettingFun: function (data) {
-                if ((this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']) < 0.5) {
-                    this.popTip('自动投注设置非法，请重新设置');
-                    this.autoturn = { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 };
+                if (this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
+                    this.popTip('自动投注设置非法,单项不能大于0且低于0.5，请重新设置');
+                    this.autoturn = this.defaultAutoTapCnf;
                     return;
                 }
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;;
                 this.showAutoInfo = false;
+            },
+            isSection: function (num) {
+                if (num > this.autoTapturnMin && num < this.autoTapturnMax) {
+                    return true;
+                }
+                return false;
             },
             blurOfv() {
                 let newName = this.autoturn;
