@@ -45,6 +45,7 @@
             turnDefault: 1.00,
             turnMax: 100.00,
             turnMin: 0.50,
+            updateCrytoTid: null,
             // countDownSecond: 0,
 
             curBlockNum: 0,
@@ -163,8 +164,13 @@
         },
         watch: {
             sta: function () {
-                if (this.sta === 0 || this.sta === 2) {
+                if (this.sta === 0) {
                     this.getPep();
+                } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
+                    if (this.updateCrytoTid !== this.turnId) {
+                        this.updateCrytoTid = this.turnId;
+                        this.getPep();
+                    }
                 }
             },
             autotimes: function (val, old) {
@@ -211,7 +217,7 @@
                     if (newName[k] < 0) {
                         newName[k] = 0.0;
                     } else if (newName[k] > 100) {
-                        newName[k] = 100.00
+                        newName[k] = 100.00;
                     } else {
                         newName[k] = Math.floor(parseFloat(newName[k]) * 100) / 100;
                     }
@@ -246,23 +252,25 @@
                         roundid: self.roundId,
                         turnid: self.turnId,
                     };
-                    reqData.click1 = genFloat(self.autoturn['1'] * self.autotimes) > 100 ? 100 : genFloat(self.autoturn['1'] * self.autotimes);
-                    reqData.click2 = genFloat(self.autoturn['2'] * self.autotimes) > 100 ? 100 : genFloat(self.autoturn['2'] * self.autotimes);
-                    reqData.click3 = genFloat(self.autoturn['3'] * self.autotimes) > 100 ? 100 : genFloat(self.autoturn['3'] * self.autotimes);
-                    reqData.click4 = genFloat(self.autoturn['4'] * self.autotimes) > 100 ? 100 : genFloat(self.autoturn['4'] * self.autotimes);
+                    reqData.click1 = genFloat(self.autoturn['1']) > 100 ? 100 : genFloat(self.autoturn['1']);
+                    reqData.click2 = genFloat(self.autoturn['2']) > 100 ? 100 : genFloat(self.autoturn['2']);
+                    reqData.click3 = genFloat(self.autoturn['3']) > 100 ? 100 : genFloat(self.autoturn['3']);
+                    reqData.click4 = genFloat(self.autoturn['4']) > 100 ? 100 : genFloat(self.autoturn['4']);
                     if (self.crypto < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                         return;
                     }
-                    console.log(self.autoturn, self.autoturn['1'], reqData.click1);
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
                             self.isShowLoading = false;
                             self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
-
+                            self.autoturn['1'] * self.autotimes;
+                            self.autoturn['2'] * self.autotimes;
+                            self.autoturn['3'] * self.autotimes;
+                            self.autoturn['4'] * self.autotimes;
                         }, function (err) {
                             self.autoBet();
                             self.isShowLoading = false;
@@ -398,9 +406,13 @@
                     .then(function (ret) {
                         switch (ret.body.r) {
                             case 0:
-                                var _topData, _godNum, _tid, _dLeft, _useridList = "", data = ret.body.data;
-                                self.sta = parseInt(data.status);//-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
+                                var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
                                 _tid = parseInt(data.turnid);
+                                if (self.turnId !== _tid) {
+                                    self.turnId = _tid;
+                                    self.isRe = true;
+                                }
+                                self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
                                 self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
                                 self.result = data.chess;
                                 self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -411,10 +423,7 @@
                                 self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
-                                if (self.turnId !== _tid) {
-                                    self.turnId = _tid;
-                                    self.isRe = true;
-                                }
+
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
@@ -441,7 +450,6 @@
                                     case 3:
                                     case 4:
                                     case - 2:
-                                        // _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
                                         self.isTimeDown = false;
                                         if (self.isRe) {
                                             _topData = data.top || {};
