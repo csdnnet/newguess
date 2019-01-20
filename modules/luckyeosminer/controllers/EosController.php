@@ -1244,6 +1244,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
                         . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                foreach ($lastrecord as $i => $value) {
+                    if (isset($value['settlement_block_info'])) {
+                        $info = json_decode($value['settlement_block_info'], true);
+                        if (isset($info['blockHash'])) {
+                            $lastrecord[$i]['crc16'] = CUtil::genCRC($info['blockHash']);
+                        }
+                    }
+                }
                 $filecache->set(__METHOD__ . $userid, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
@@ -1268,6 +1276,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         . "start_block+expire_block_no+1 as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+                foreach ($lastrecord as $i => $value) {
+                    if (isset($value['settlement_block_info'])) {
+                        $info = json_decode($value['settlement_block_info'], true);
+                        if (isset($info['blockHash'])) {
+                            $lastrecord[$i]['crc16'] = CUtil::genCRC($info['blockHash']);
+                        }
+                    }
+                }
                 $filecache->set(__METHOD__, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
