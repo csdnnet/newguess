@@ -214,7 +214,7 @@
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
-                if ((num > this.autoTapturnMin && num < this.autoTapturnMax)) || num>this.turnMax) {
+                if ((num > this.autoTapturnMin && num < this.autoTapturnMax) || num > this.turnMax) {
                     return true;
                 }
                 return false;
