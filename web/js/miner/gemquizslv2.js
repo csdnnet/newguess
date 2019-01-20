@@ -63,6 +63,7 @@
             history: [],
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
+            curVarHistory: { 'settlement_block_info': '{}' },
 
             /** [game status] */
             isRe: false,
@@ -95,6 +96,7 @@
             isShowHistory: true,
             isShowUserHistory: false,
             isShowValidatePop: false,
+            isShowHValidatePop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -162,6 +164,12 @@
             },
             curVarUserHistoryBlockHash: function () {
                 return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
+            },
+            curVarHistoryBlockHash: function () {
+                return JSON.parse(this.curVarHistory['settlement_block_info']).blockHash;
+            },
+            curVarHistoryBlockTime: function(){
+                return JSON.parse(this.curVarHistory['settlement_block_info']).blockTime*1000;
             }
         },
         watch: {
@@ -885,7 +893,12 @@
                 this.isShowValidatePop = true;
                 this.curVarUserHistory = data;
                 this.$refs.copyhash.setAttribute('data-clipboard-text', this.curVarUserHistoryBlockHash);
-            }
+            },            
+            varHistory: function (data) {
+                this.isShowHValidatePop = true;
+                this.curVarHistory = data;
+                this.$refs.hcopyhash.setAttribute('data-clipboard-text', this.curVarHistoryBlockHash);
+            },
         }
     });
 

@@ -434,20 +434,22 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <tr>
                                 <th class="row-cell-x">轮次</th> 
                                 <th class="row-cell-x">结果</th> 
-                                <th class="row-cell-x">开始区块</th> 
-                                <th class="row-cell-x">结束区块</th> 
+<!--                                 <th class="row-cell-x">开始区块</th> 
+                                <th class="row-cell-x">结束区块</th>  -->
                                 <th class="row-cell-x">开奖区块</th> 
                                 <th class="row-cell-x">倍数</th> 
+                                <th class="row-cell-x">验证</th> 
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-for="value,index in history">
                                 <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
-                                <td class="row-cell-x" v-html="resultConfig[value.resultboxid]"></td>
-                                <td class="row-cell-x" v-html="value.start_block_id"></td>
-                                <td class="row-cell-x" v-html="value.end_block_id"></td>
+                                <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
+<!--                                 <td class="row-cell-x" v-html="value.start_block_id"></td>
+                                <td class="row-cell-x" v-html="value.end_block_id"></td> -->
                                 <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
+                                <td class="row-cell-x" @click="varHistory(value)"><a>验证</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -728,6 +730,25 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li ><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" >复制</a></li>
                             <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                             <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']]"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 验证 -->
+            <div class="quiz-pop z-1001" style="display: none;" v-show="isShowHValidatePop">
+                <div class="g-popwp">
+                    <div class="g-pop-main-mid-var g-pop-main-mid-var-h">
+                        <a class="cun-pop-close" @click="isShowHValidatePop=false;"></a>
+                        <h1>过程全透明，结果可验证</h1>
+                        <ul class="">
+                            <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
+                            <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
+                            <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
+                            <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
+                            <li ><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" >复制</a></li>
+                            <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
+                            <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']]"></li>
                         </ul>
                     </div>
                 </div>
