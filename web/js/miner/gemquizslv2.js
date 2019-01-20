@@ -127,7 +127,7 @@
             autoTap: false,//开启自动下注
             hasauotoTap: false,//已经确认过开启自动下注
             autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
-            autotimes: 1.00,//倍投倍率
+            autotimes: 1.00 . toFixed(2),//倍投倍率
             hasTapNum_auto: -1,//已经自动下注的局次
             showAutoInfo: false,//切换自动下注弹窗显示隐藏
             /***wzk */
@@ -189,7 +189,11 @@
                 } else if (val < 1) {
                     this.autotimes = 1.00;
                 } else {
-                    this.autotimes = genFloat(val);
+                    var array = val.split(".");
+                    if((array.length > 1 && array[1].length > 2) || array.length >2){
+                        val = array[0] + "." +array[1].substr(0,2);
+                        this.autotimes = val;
+                    }
                 }
             },
             autoTap: function (val, old) {
@@ -246,9 +250,12 @@
                 } else if (this.autotimes > 2) {
                     this.autotimes = 2.00;
                 } else {
-                    this.autotimes = Math.floor(parseFloat(this.autotimes) * 100) / 100;
+                    var array = val.split(".");
+                    if((array.length > 1 && array[1].length > 2) || array.length >2){
+                        val = array[0] + "." +array[1].substr(0,2);
+                        this.autotimes = val;
+                    }
                 }
-
             },
             /*自动投入执行逻辑 */
             autoBet: function () {
