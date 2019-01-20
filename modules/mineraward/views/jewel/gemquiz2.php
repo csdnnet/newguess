@@ -692,7 +692,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="cun-pop-intro">
                         <p>代金券限量抢</p>
                         <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
-                        <p class="cou-pop-time">有效期：2019-2019</p>
+                        <p class="cou-pop-time">有效期：3日</p>
                         <p class="cou-pop-limit">每人限领一张</p>
                     </div>
                     <!-- header -->
