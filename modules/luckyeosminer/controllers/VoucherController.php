@@ -81,12 +81,14 @@ class VoucherController extends SiteController {
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
-                $sql        = "select status,expire,start,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
 
+                $bldid = $this->getBlockId();
+
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-                if ($guessJewel && ($guessJewel['expire'] + $guessJewel['start']) > $time && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
+                if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -121,7 +123,7 @@ class VoucherController extends SiteController {
                         $status    = TGuessJewel::STATUS_GUESSING;
                         $time      = time();
                         $sql       = "insert into  " . TGuessJewel::getTableName()
-                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime, expire,type)
+                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
                                          value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                         $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -156,23 +158,23 @@ class VoucherController extends SiteController {
                         }
                     } else {
                         if ($comresult && $comresult['status'] !== $status) {
-                            switch (intval($comresult['status'])) {
-                                case TGuessJewelRound::STATUS_GUESSING: {
-                                        $ret = ['r' => 1, 'rd' => '游戏已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
-                                        break;
-                                    }
-                                case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                        $ret = ['r' => 2, 'rd' => '正在切割，停止购买'];                // 'expire' => $jewel->expire, //超时时间校对
-                                        break;
-                                    }
-                                case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
-                                case TGuessJewelRound::STATUS_GAME_STATISED:
-                                case TGuessJewelRound::STATUS_GAME_OVER: {
-                                        $ret = ['r' => 3, 'rd' => '本局已经结束'];                // 'expire' => $jewel->expire, //超时时间校对
-                                        break;
-                                    }
-                                default:
-                                    $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];                // 'expire' => $jewel->expire, //超时时间校对
+                                switch (intval($comresult['status'])) {
+                                    case TGuessJewelRound::STATUS_GUESSING: {
+                                            $ret = ['r' => 1, 'rd' => '游戏已经结束'];
+                                            break;
+                                        }
+                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                            break;
+                                        }
+                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                    case TGuessJewelRound::STATUS_GAME_STATISED:
+                                    case TGuessJewelRound::STATUS_GAME_OVER: {
+                                            $ret = ['r' => 3, 'rd' => '本局已经结束'];
+                                            break;
+                                        }
+                                    default:
+                                        $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];
                             }
                         }
                     }
@@ -195,7 +197,7 @@ class VoucherController extends SiteController {
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                    $ret = array('r' => 2, 'rd' => '正在切割，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
+                                    $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
