@@ -1303,7 +1303,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
-                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName(time()) . " where userid={$userid} and extint>0 group by extint";
+                $time   = time();
+                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and extint>0 group by extint";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                 if ($result) {
