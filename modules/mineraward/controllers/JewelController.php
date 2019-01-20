@@ -123,35 +123,6 @@ class JewelController extends SiteController {
         }
     }
 
-    /**
-     * 获取Block number Hash info
-     * @param type $blockNum
-     * @return boolean
-     */
-    private function getHash($blockNum = false) {
-        $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $blockNum;
-        $info      = $filecache->get($key);
-        if (!$info) {
-            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum'])) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-                $filecache->set($key, $info, 1);
-            }
-        }
-
-        return $info;
-    }
-
-    private function getBlockId() {
-        $info = $this->getHash();
-        if (!$info) {
-            $info = $this->getHash();
-        }
-        return $info ? $info['blockId'] : 0;
-    }
-
     public function actionClick() {
         $start = microtime(true);
         $time  = time();

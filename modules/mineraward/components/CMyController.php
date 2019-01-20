@@ -12,6 +12,7 @@ use app\models\CUtil;
 use Yii;
 use app\modules\mineraward\models\TGameUser;
 use app\modules\mineraward\models\GXCApi;
+use app\modules\mineraward\models\CrystalAsset;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能
@@ -149,6 +150,35 @@ class CMyController extends Controller {
             CUtil::writeLog(__FUNCTION__, 0, "{$action_id} request time too long:" . $costtime, $costtime, 'warning', $action_id);
         }
         return parent::afterAction($action, $result);
+    }
+
+    /**
+     * 获取Block number Hash info
+     * @param type $blockNum
+     * @return boolean
+     */
+    protected function getHash($blockNum = false) {
+        $filecache = Yii::$app->redisCache;
+        $key       = __METHOD__ . $blockNum;
+        $info      = $filecache->get($key);
+        if (!$info) {
+            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
+            if ($ret && isset($ret['headBlockNum'])) {
+                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
+                $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+                $filecache->set($key, $info, 1);
+            }
+        }
+
+        return $info;
+    }
+
+    protected function getBlockId() {
+        $info = $this->getHash();
+        if (!$info) {
+            $info = $this->getHash();
+        }
+        return $info ? $info['blockId'] : 0;
     }
 
 }
