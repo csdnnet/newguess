@@ -842,6 +842,7 @@
             },
             hideUseVoucherPoptip: function () {
                 this.isUseVoucherPoptip = false;
+                this.gemTap(this.typeId);
             },
             useAutominer: function () {
 //                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
