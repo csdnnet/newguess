@@ -618,10 +618,10 @@
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
-                            self.$set(self.autoturn, '1', genFloat(data.myturn['1'] * self.autotimes));
-                            self.$set(self.autoturn, '2', genFloat(data.myturn['2'] * self.autotimes));
-                            self.$set(self.autoturn, '3', genFloat(data.myturn['3'] * self.autotimes));
-                            self.$set(self.autoturn, '4', genFloat(data.myturn['4'] * self.autotimes));
+                            self.$set(self.autoturn, '1', Math.floor(parseFloat(data.myturn['1'] * self.autotimes) * 100) / 100);
+                            self.$set(self.autoturn, '2', Math.floor(parseFloat(data.myturn['2'] * self.autotimes) * 100) / 100);
+                            self.$set(self.autoturn, '3', Math.floor(parseFloat(data.myturn['3'] * self.autotimes) * 100) / 100);
+                            self.$set(self.autoturn, '4', Math.floor(parseFloat(data.myturn['4'] * self.autotimes) * 100) / 100);
                         }
                         break;
                     /*本局结束*/
