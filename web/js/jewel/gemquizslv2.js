@@ -423,6 +423,7 @@
                                 _tid = parseInt(data.turnid);
                                 if (self.turnId !== _tid) {
                                     self.turnId = _tid;
+                                    self.getHistory();
                                     self.isRe = true;
                                 }
                                 self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
