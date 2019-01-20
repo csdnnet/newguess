@@ -217,13 +217,12 @@
                     this.autoturn = this.defaultAutoTapCnf;
                     return;
                 }
-                console.log(this.autoturn['1'],this.autoturn['2'],this.autoturn['3'],this.autoturn['4'])
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;;
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
-                if ((num > this.autoTapturnMin && num < this.autoTapturnMax) || num > this.turnMax) {
+                if ((num > this.autoTapturnMin && num < this.autoTapturnMax) || num > this.turnMax || num !== num) {
                     return true;
                 }
                 return false;
