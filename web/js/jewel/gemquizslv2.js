@@ -525,8 +525,8 @@
                             callback();
                         }
                     }, function (err) {
-                        self.popTip(JSON.stringify(err));
-                        oTimeout.getData = setTimeout(self.dataRender, 5000);
+                        //self.popTip(JSON.stringify(err));
+                        oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
             },
