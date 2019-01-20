@@ -205,7 +205,7 @@
         methods: {
             emitSettingFun: function (data) {
                 if (this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
-                    this.popTip('自动投注设置非法,单项不能大于0且低于0.5，请重新设置');
+                    this.popTip('自动投注设置非法,单项最低0.5，最高100，请重新设置');
                     this.autoturn = this.defaultAutoTapCnf;
                     return;
                 }
@@ -214,7 +214,7 @@
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
-                if (num > this.autoTapturnMin && num < this.autoTapturnMax) {
+                if ((num > this.autoTapturnMin && num < this.autoTapturnMax)) || num>this.turnMax) {
                     return true;
                 }
                 return false;
@@ -618,10 +618,10 @@
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
-                            self.$set(self.autoturn, '1', data.myturn['1'] * self.autotimes);
-                            self.$set(self.autoturn, '2', data.myturn['2'] * self.autotimes);
-                            self.$set(self.autoturn, '3', data.myturn['3'] * self.autotimes);
-                            self.$set(self.autoturn, '4', data.myturn['4'] * self.autotimes);
+                            self.$set(self.autoturn, '1', genFloat(data.myturn['1'] * self.autotimes));
+                            self.$set(self.autoturn, '2', genFloat(data.myturn['2'] * self.autotimes));
+                            self.$set(self.autoturn, '3', genFloat(data.myturn['3'] * self.autotimes));
+                            self.$set(self.autoturn, '4', genFloat(data.myturn['4'] * self.autotimes));
                         }
                         break;
                     /*本局结束*/
@@ -836,13 +836,13 @@
                 this.isUseVoucherPoptip = false;
             },
             useAutominer: function () {
-                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
-                if (this.$refs.minerswitch.checked && (this.crypto < allval)) {
-                    this.$refs.minerswitch.checked = false;
-                    this.autoTap = false;
-                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
-                    return;
-                }
+//                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
+//                if (this.$refs.minerswitch.checked && (this.crypto < allval)) {
+//                    this.$refs.minerswitch.checked = false;
+//                    this.autoTap = false;
+//                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+//                    return;
+//                }
                 this.autoTap = this.$refs.minerswitch.checked;
             },
             closeAutominer: function () {
