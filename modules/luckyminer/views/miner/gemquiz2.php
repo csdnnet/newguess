@@ -531,19 +531,19 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                        <div class="vals">
                             <div>
                                 <span>铁矿</span> 
-                                    <input type="text" v-model="autoturn['1']" @blur="blurOfv"> 
+                                    <input type="number" v-model="autoturn['1']" @blur="blurOfv"> 
                                 </div>
                             <div>
                                 <span>银矿</span> 
-                                    <input type="text" v-model="autoturn['2']" @blur="blurOfv"> 
+                                    <input type="number" v-model="autoturn['2']" @blur="blurOfv"> 
                                 </div>
                             <div>
                                 <span>金矿</span> 
-                                    <input type="text" v-model="autoturn['3']" @blur="blurOfv"> 
+                                    <input type="number" v-model="autoturn['3']" @blur="blurOfv"> 
                                 </div>
                             <div>
                                 <span>钻石</span> 
-                                    <input type="text" v-model="autoturn['4']" @blur="blurOfv"> 
+                                    <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
                         </div>
                         <div>
