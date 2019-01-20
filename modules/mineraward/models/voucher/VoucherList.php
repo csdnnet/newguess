@@ -23,7 +23,8 @@ use yii\base\Exception;
  */
 class VoucherList extends \yii\db\ActiveRecord {
 
-    
+    const VOUCHER_OPEN = true;
+
     public static function tableName() {
         return self::getTableName();
     }
@@ -208,13 +209,15 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @return boolean
      */
     public static function isWorking() {
-        $bgdate = date("Ymd");
-        $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
-        $cmd    = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":date", $bgdate);
-        $ret    = $cmd->queryOne();
-        if ($ret && isset($ret['cnt']) && $ret['cnt']) {
-            return ['date' => $bgdate, 'start' => '09:00'];
+        if (self::VOUCHER_OPEN) {
+            $bgdate = date("Ymd");
+            $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
+            $cmd    = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":date", $bgdate);
+            $ret    = $cmd->queryOne();
+            if ($ret && isset($ret['cnt']) && $ret['cnt']) {
+                return ['date' => $bgdate, 'start' => '09:00'];
+            }
         }
         return false;
     }

@@ -351,14 +351,13 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
                     if ($consumeresult['r'] == 0) {
                         TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
-                        if (!!$comresult && $comresult['status'] == $status) {
+                        if (!!$comresult) {
                             $comresult["box1"] = floatval($comresult["box1"]) + $id1;
                             $comresult["box2"] = floatval($comresult["box2"]) + $id2;
                             $comresult["box3"] = floatval($comresult["box3"]) + $id3;
                             $comresult["box4"] = floatval($comresult["box4"]) + $id4;
                             $sql               = "update " . TGuessJewel::getTableName() . " set box1=box1+{$id1},box2=box2+{$id2},box3=box3+{$id3},box4=box4+{$id4}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
-                            $command           = TGuessJewel::getDb()->createCommand($sql);
-                            $result            = $command->execute();
+                            $result            = TGuessJewel::getDb()->createCommand($sql)->execute();
                             if ($result) {
                                 $ret = [
                                     'r'       => 0,
@@ -686,7 +685,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
 
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
-                    . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                    . "from " . TGuessJewel::tableName()
+                    . " where roundid={$roundid} AND turnid={$turnid}";
             $command = TGuessJewel::getDb()->createCommand($sql);
             $result  = $command->queryOne();
 
