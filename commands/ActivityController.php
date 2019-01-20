@@ -29,7 +29,7 @@ class ActivityController extends Controller {
             $list   = [];
             for ($i = 0; $i < self::VOUCHERCODE_TOTAL_PER_DAY; $i++) {
                 $code = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-                if ($i % floor(self::VOUCHERCODE_TOTAL_PER_DAY / 20) == 0) {
+                if ($i % floor(self::VOUCHERCODE_TOTAL_PER_DAY / 5) == 0) {
                     $amount = 2;
                 } elseif ($i % ( floor(self::VOUCHERCODE_TOTAL_PER_DAY / 10) - 1) == 0) {
                     $amount = 1;
