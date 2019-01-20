@@ -17,6 +17,8 @@ use Yii;
  */
 class TDividend extends \yii\db\ActiveRecord {
 
+    const DIVIDEND_OPEN = FALSE;
+
     public static function tableName() {
         return self::getTableName();
     }

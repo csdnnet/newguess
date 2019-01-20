@@ -342,7 +342,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
@@ -350,7 +350,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 &nbsp;
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>下局投入 铁矿：{{autoturn['1']}}，银矿{{autoturn['2']}}，金矿{{autoturn['3']}}，钻石{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
+                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
                                     </div>
                                 </div>
                             </div>
@@ -552,7 +552,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li>4.如余额不足，将自动关闭自动投入。 </li>
                             <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
                             <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
-                            <li>特别注意：自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
+                            <li>特别注意：自动投注开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
                     </ul>
                     <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
