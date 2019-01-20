@@ -10,9 +10,6 @@ namespace app\commands;
 
 use Yii;
 use yii\console\Controller;
-use app\modules\mineraward\models\voucher\VoucherList;
-use app\modules\luckyminer\models\voucher\VoucherList;
-use app\modules\luckyeosminer\models\voucher\VoucherList;
 
 /**
  * Site controller
