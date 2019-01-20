@@ -325,7 +325,7 @@
                             self.popTip('网络不好，请稍后再试');
                         });
             },
-            /*获得用户水晶数量*/
+            /*获得用户余额*/
             getPep: function () {
                 var self = this;
                 this.$http.post(oInterface.getPep, {
