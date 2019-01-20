@@ -47,7 +47,7 @@ class VoucherController extends SiteController {
         }
         $user_id = $this->get_user_id();
 
-        $server    = new \app\components\CFrequency();
+        $server    = new CFrequency();
         $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
@@ -234,7 +234,7 @@ class VoucherController extends SiteController {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
-            $server    = new \app\components\CFrequency();
+            $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
@@ -261,7 +261,7 @@ class VoucherController extends SiteController {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
-            $server    = new \app\components\CFrequency();
+            $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
@@ -282,7 +282,7 @@ class VoucherController extends SiteController {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
-            $server    = new \app\components\CFrequency();
+            $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
