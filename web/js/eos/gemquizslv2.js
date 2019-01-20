@@ -154,6 +154,7 @@
             this.initAnimate();
             this.getPep();
             this.initClipboard();
+            this.initHashClipboard();
             this.dataRender();
 
             this.getHistory();
@@ -450,7 +451,6 @@
                                             /*循环状态直到状态2*/
                                             oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             break;
-                                        case -1:
                                         case 2:
                                         case 3:
                                         case 4:
@@ -486,6 +486,9 @@
                                                 oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                             }
                                             break;
+                                        case -1:
+                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                            break;
                                         default:
                                             self.popTip(ret.body.rd);
                                     }
@@ -498,6 +501,7 @@
                                     if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
                                         window.location.href = auth_url;
                                     break;
+
                                 default:
                                     self.popTip(ret.body.rd);
                                     oTimeout.getData = setTimeout(self.dataRender, 5000);
@@ -826,6 +830,13 @@
                     self.isShowSharePop = false;
                 });
             },
+            initHashClipboard: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyhash');
+                clipboard.on('success', function (e) {
+                    self.popTip('复制成功');
+                });
+            },
             //初始化矿工动画
             initAnimate: function () {
                 var imgArr = [];
@@ -914,6 +925,7 @@
             varUserHistory: function(data){
                 this.isShowValidatePop = true;
                 this.curVarUserHistory = data;
+                this.$refs.copyhash.setAttribute('data-clipboard-text', this.curVarUserHistoryBlockHash);
             }
         }
     });

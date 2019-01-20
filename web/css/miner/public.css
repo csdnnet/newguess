@@ -44,7 +44,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .g-pop-main-mid{ width:480px; height:562px; background:linear-gradient(225deg,rgba(252,215,208,1),rgba(181,33,233,1),rgba(85,39,200,1)); border-radius: 26px; }
 .g-pop-main-mid-noget { background:linear-gradient(225deg,rgba(252,215,208,1),rgba(153,153,153,1),rgba(102,102,102,1)); }
 .g-pop-main-mid-tit{ width:445px; height:457px; background-image:url(/img/miner/public/pop_midtitbg.png?v=1);}
-.g-pop-main-mid-var{ width:540px; height:800px; background-color: #999999; border-radius: 20px; }
+.g-pop-main-mid-var{ width:540px; height:860px; background-color: #999999; border-radius: 20px; }
 .g-pop-main-big{ width:473px; height:588px; background-image:url(/img/miner/public/pop_bigtxtbg.png?v=1);}
 .g-pop-main-big-tit{ width:650px; height:1000px; background-color: rgba(255, 255, 255, 1); }
 .g-pop-main-big-tit h1,.g-pop-main-mid-tit h1,.g-pop-main-mid-var h1{ height:70px; line-height:70px; font-size:34px; text-align:center; color: rgba(78, 146, 247, 1);}

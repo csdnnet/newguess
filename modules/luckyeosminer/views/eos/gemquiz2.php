@@ -703,7 +703,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                             <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
                             <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                            <li v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></li>
+                            <li><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" >复制</a></li>
                             <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                             <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']]"></li>
                         </ul>
