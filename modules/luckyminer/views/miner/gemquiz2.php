@@ -547,7 +547,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 </div>
                         </div>
                         <div>
-                            <span>倍率</span> <input type="number"  v-model="autotimes" @blur="bluroftimes"> 
+                            <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍" v-model="autotimes" @blur="bluroftimes"> 
                             倍
                         </div>
                         </div>
