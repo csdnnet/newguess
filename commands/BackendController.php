@@ -18,6 +18,7 @@ use app\modules\backend\models\TUserTrapped;
 class BackendController extends Controller {
 
     public function actionUserTrapped($date = false) {
+        date_default_timezone_set('Asia/Shanghai');
         $date         = $date ? $date : date("Ymd", time() - 24 * 60 * 60);
         $TUserTrapped = new TUserTrapped();
         return $TUserTrapped->collectData($date);
@@ -27,6 +28,7 @@ class BackendController extends Controller {
      * miu全体用户活跃留存数据
      */
     public function actionLoginStatis($date = false, $fresh = false) {
+        date_default_timezone_set('Asia/Shanghai');
         $time       = $date ? strtotime($date) : time();
         $begin_time = $time - 31 * 24 * 60 * 60;
         $end_time   = $time;
