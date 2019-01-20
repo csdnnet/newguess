@@ -20,7 +20,7 @@ use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameUser;
 use app\modules\mineraward\models\CrystalAsset;
 
-class VoucherController extends SiteController {
+class VoucherController extends \app\modules\mineraward\controllers\SiteController {
 
     public function afterAction($action, $result) {
         return parent::afterAction($action, $result);
@@ -123,7 +123,7 @@ class VoucherController extends SiteController {
                         $status    = TGuessJewel::STATUS_GUESSING;
                         $time      = time();
                         $sql       = "insert into  " . TGuessJewel::getTableName()
-                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
+                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
                                          value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                         $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -158,23 +158,23 @@ class VoucherController extends SiteController {
                         }
                     } else {
                         if ($comresult && $comresult['status'] !== $status) {
-                                switch (intval($comresult['status'])) {
-                                    case TGuessJewelRound::STATUS_GUESSING: {
-                                            $ret = ['r' => 1, 'rd' => '游戏已经结束'];
-                                            break;
-                                        }
-                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
-                                            break;
-                                        }
-                                    case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
-                                    case TGuessJewelRound::STATUS_GAME_STATISED:
-                                    case TGuessJewelRound::STATUS_GAME_OVER: {
-                                            $ret = ['r' => 3, 'rd' => '本局已经结束'];
-                                            break;
-                                        }
-                                    default:
-                                        $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];
+                            switch (intval($comresult['status'])) {
+                                case TGuessJewelRound::STATUS_GUESSING: {
+                                        $ret = ['r' => 1, 'rd' => '游戏已经结束'];
+                                        break;
+                                    }
+                                case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                        $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                        break;
+                                    }
+                                case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
+                                case TGuessJewelRound::STATUS_GAME_STATISED:
+                                case TGuessJewelRound::STATUS_GAME_OVER: {
+                                        $ret = ['r' => 3, 'rd' => '本局已经结束'];
+                                        break;
+                                    }
+                                default:
+                                    $ret = ['r' => 99, 'rd' => '网络异常3，请稍候再试'];
                             }
                         }
                     }
@@ -271,6 +271,11 @@ class VoucherController extends SiteController {
             }
             $list    = VoucherList::getListByUserId($user_id);
             $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
+            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id}";
+            $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+            if (!$history || count($history) < 1) {
+                $can_use = 0;
+            }
             return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;
