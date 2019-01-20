@@ -370,7 +370,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 </div>
                             </div>
                             <div>
-                                <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId)"> 投入 </button>
+                                <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)"> 投入 </button>
                             </div>
                         </div>
                     </div>

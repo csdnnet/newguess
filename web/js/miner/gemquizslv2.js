@@ -291,7 +291,7 @@
                 }
             },
             /*矿石投入*/
-            gemTap: function (_typeid) {
+            gemTap: function (_typeid, isUseVoucher) {
                 if (this.hasauotoTap) {
                     this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
                     return;
@@ -300,7 +300,7 @@
                 self.isShowLoading = true;
 
                 //如果有可以使用的代金券
-                if (self.canUseVoucherCode) {
+                if (self.canUseVoucherCode && isUseVoucher) {
                     self.isUseVoucherPoptip = true;
                     self.isShowLoading = false;
                     return;
@@ -842,7 +842,7 @@
             },
             hideUseVoucherPoptip: function () {
                 this.isUseVoucherPoptip = false;
-                this.gemTap(this.typeId);
+                this.gemTap(this.typeId, false);
             },
             useAutominer: function () {
 //                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
