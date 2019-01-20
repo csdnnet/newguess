@@ -204,7 +204,7 @@
         },
         methods: {
             emitSettingFun: function (data) {
-                if (this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4'])) {
+                if (this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
                     this.popTip('自动投注设置非法,单项不能大于0且低于0.5，请重新设置');
                     this.autoturn = this.defaultAutoTapCnf;
                     return;
@@ -223,7 +223,7 @@
                 let newName = this.autoturn;
 
                 for (let k in newName) {
-                    if (newName[k] < 0.5) {
+                    if (newName[k] < 0) {
                         newName[k] = 0.0;
                     } else if (newName[k] > 100) {
                         newName[k] = 100.00;
