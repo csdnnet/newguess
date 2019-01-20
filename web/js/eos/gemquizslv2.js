@@ -734,73 +734,39 @@
                 this.isShowPoptip = false;
             },
             chooseGems: function (typeId) {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
                 this.typeId = typeId;
             },
             setTurnDouble: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = this.turncost * 2;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnAdd: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = genFloat(this.turncost) + 1;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnReduce: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = this.turncost - 1;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnMax: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost = genFloat(this.turnMax);
                 if (this.turncost > this.crypto)
                     this.turncost = this.crypto;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnHalve: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.turncost /= 2;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnReset: function () {
-                if(this.hasauotoTap){
-                    this.popTip('自动投入中，请先关闭自动投入功能才能执行此操作');
-                    return;
-                    }
-                    
                 this.$set(this.myturn,['1'],0);
                 this.$set(this.myturn,['2'],0);
                 this.$set(this.myturn,['3'],0);
