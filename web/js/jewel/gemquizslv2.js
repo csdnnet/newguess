@@ -267,10 +267,6 @@
                             self.isShowLoading = false;
                             self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
-                            self.autoturn['1'] * self.autotimes;
-                            self.autoturn['2'] * self.autotimes;
-                            self.autoturn['3'] * self.autotimes;
-                            self.autoturn['4'] * self.autotimes;
                         }, function (err) {
                             self.autoBet();
                             self.isShowLoading = false;
@@ -613,10 +609,10 @@
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
-                            self.$set(self.autoturn, '1', data.myturn['1'])
-                            self.$set(self.autoturn, '2', data.myturn['2'])
-                            self.$set(self.autoturn, '3', data.myturn['3'])
-                            self.$set(self.autoturn, '4', data.myturn['4'])
+                            self.$set(self.autoturn, '1', data.myturn['1'] * self.autotimes);
+                            self.$set(self.autoturn, '2', data.myturn['2'] * self.autotimes);
+                            self.$set(self.autoturn, '3', data.myturn['3'] * self.autotimes);
+                            self.$set(self.autoturn, '4', data.myturn['4'] * self.autotimes);
                         }
                         break;
                     /*本局结束*/
