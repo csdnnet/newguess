@@ -272,7 +272,7 @@ class JewelController extends SiteController {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
                         $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
+                            $ret['crypto'] = floor(floatval($asset['crypto']) * 100) / 100;
                         } else {
                             $ret['crypto'] = 0;
                         }
@@ -476,7 +476,7 @@ class JewelController extends SiteController {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
                         $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
+                            $ret['crypto'] = floor(floatval($asset['crypto']) * 100) / 100;
                         } else {
                             $ret['crypto'] = 0;
                         }
@@ -903,7 +903,7 @@ class JewelController extends SiteController {
                     $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');

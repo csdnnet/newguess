@@ -517,7 +517,7 @@ html,body{ height:100%;}
 .payarea >div{flex:0.5;    align-self: center;color: #fff;font-size: 26px;}
 .payarea >div:first-child {position:relative;flex:0.8}
 .payarea >div:first-child img{display: inline-block;width:32px;height: auto;}
-.payarea >div:first-child .totast{position: absolute;left: 0;bottom: 50px;z-index: 2; background-color: burlywood;}
+.payarea >div:first-child .totast{position: absolute;left: 0;bottom: 50px;z-index: 2; background-color: brown;}
 .payarea >div:first-child .totast .title{padding: .1333rem .266rem;font-size: 22px;color: #fff;text-align: left;line-height: 26px;}
 .payarea >div:first-child .totast	p{width: 600px;line-height: 40px;padding:0 10px;background-color: #444d54;border-radius: 10px;}
 .payarea >div:last-child{flex:1.7}
