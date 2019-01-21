@@ -70,14 +70,7 @@ class VoucherController extends SiteController {
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
-            $userid = $this->get_user_id();
-            $v      = VoucherList::updateVCodeForUse($userid, $vcode);
-            if (!$v) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '代金券无效或已经使用'
-                ];
-            }
+            $userid  = $this->get_user_id();
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
@@ -97,6 +90,13 @@ class VoucherController extends SiteController {
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
+                        $v = VoucherList::updateVCodeForUse($userid, $vcode);
+                        if (!$v) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '代金券无效或已经使用'
+                            ];
+                        }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
                         $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
@@ -118,6 +118,13 @@ class VoucherController extends SiteController {
                             $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
                         }
                     } elseif (!$comresult) {
+                        $v = VoucherList::updateVCodeForUse($userid, $vcode);
+                        if (!$v) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '代金券无效或已经使用'
+                            ];
+                        }
                         list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
                         $box[$id]  = $money;
                         $status    = TGuessJewel::STATUS_GUESSING;

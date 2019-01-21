@@ -71,13 +71,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
             $userid = $this->get_user_id();
-            $v      = VoucherList::updateVCodeForUse($userid, $vcode);
-            if (!$v) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '代金券无效或已经使用'
-                ];
-            }
+
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
@@ -89,6 +83,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
 
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
+
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -97,6 +92,13 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
+                        $v = VoucherList::updateVCodeForUse($userid, $vcode);
+                        if (!$v) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '代金券无效或已经使用'
+                            ];
+                        }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
                         $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
@@ -118,6 +120,13 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                             $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
                         }
                     } elseif (!$comresult) {
+                        $v = VoucherList::updateVCodeForUse($userid, $vcode);
+                        if (!$v) {
+                            return $ret = [
+                                'r'  => -1,
+                                'rd' => '代金券无效或已经使用'
+                            ];
+                        }
                         list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
                         $box[$id]  = $money;
                         $status    = TGuessJewel::STATUS_GUESSING;
@@ -243,7 +252,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             }
             $r = VoucherList::isWorking();
             if (!$r) {
-                return  ['r' => -1, 'rd' => '活动未开始'];
+                return ['r' => -1, 'rd' => '活动未开始'];
             }
             $has = VoucherList::getVoucherByUserId($user_id);
             if (!$has) {
