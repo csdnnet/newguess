@@ -239,12 +239,11 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
             $r = VoucherList::isWorking();
             if (!$r) {
-                $ret = ['r' => -1, 'rd' => '活动未开始'];
+                return  ['r' => -1, 'rd' => '活动未开始'];
             }
             $has = VoucherList::getVoucherByUserId($user_id);
             if (!$has) {

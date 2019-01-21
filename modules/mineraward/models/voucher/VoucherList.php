@@ -215,7 +215,7 @@ class VoucherList extends \yii\db\ActiveRecord {
             $cmd    = self::getDb()->createCommand($sql);
             $cmd->bindParam(":date", $bgdate);
             $ret    = $cmd->queryOne();
-            if ($ret && isset($ret['cnt']) && $ret['cnt']) {
+            if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
                 return ['date' => $bgdate, 'start' => '09:00'];
             }
         }

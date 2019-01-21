@@ -89,4 +89,136 @@ class ActivityController extends Controller {
         return true;
     }
 
+    public function actionCopy() {
+        /**
+          'id'      => 'pk',
+          'userid'  => "int(11)",
+          'type'    => "tinyint(4)  DEFAULT '0' COMMENT 'remarks type'",
+          'amount'  => "decimal(20,8)  DEFAULT '0' COMMENT 'amount of withdraw or deposits'",
+          'orderid' => "varchar(64)  DEFAULT NULL",
+          'status'  => "tinyint(4)  DEFAULT '0' ",
+          'ctime'   => 'int(11)',
+         */
+        $sql = "INSERT INTO   " . \app\modules\mineraward\models\CollectRecord::tableName()
+                . "(id,userid,type,amount,orderid,status,ctime) SELECT id,userid,type,amount,orderid,status,ctime FROM guess_game_gxc.t_collect_record   ON DUPLICATE KEY UPDATE  ctime=0";
+        \app\modules\mineraward\models\CollectRecord::getDb()->createCommand($sql)->execute();
+        /**
+          'id'      => 'pk',
+          'userid'  => 'int(11)',
+          'type'    => "int(11) DEFAULT '1'",
+          'cost'    => 'decimal(20,2)',
+          'des'     => 'text CHARACTER SET utf8',
+          'ctime'   => 'int(11)',
+          'orderid' => 'varchar(64)',
+          'extint'  => 'int(11)'
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGameFollow::tableName()
+                . "(id,userid,type,cost,des,ctime,orderid,extint) SELECT id,userid,type,cost,des,ctime,orderid,extint FROM guess_game_gxc.t_game_follow   ON DUPLICATE KEY UPDATE  extint=0";
+        \app\modules\mineraward\models\TGameFollow::getDb()->createCommand($sql)->execute();
+        /**
+          'roundid'   => "int(11) NOT NULL COMMENT '轮次'",
+          'turnid'    => "int(11) NOT NULL COMMENT '局次'",
+          'box1in'    => "decimal(20,8) DEFAULT 0 COMMENT '1号收入'",
+          'box2in'    => "decimal(20,8) DEFAULT 0 COMMENT '2号收入'",
+          'box3in'    => "decimal(20,8) DEFAULT 0 COMMENT '3号收入'",
+          'box4in'    => "decimal(20,8) DEFAULT 0 COMMENT '4号收入'",
+          'status'    => "int(1) DEFAULT NULL",
+          'ctime'     => "int(11) DEFAULT NULL",
+          'endtime'   => "int(11) DEFAULT NULL",
+          'resultid'  => "int(11) DEFAULT NULL COMMENT '本轮开奖结果列表，1-4分别代表各个结果'",
+          'usercount' => "int(11) DEFAULT NULL COMMENT '参与人数'",
+          'income'    => "decimal(20,8) DEFAULT 0 COMMENT '本局收入'",
+          'cost'      => "decimal(20,8) DEFAULT 0 COMMENT '本局成本'",
+          'toplist'   => "text COLLATE utf8_bin",
+          'extint1'   => "int(5) DEFAULT NULL",
+          'extint2'   => "int(11) DEFAULT NULL",
+          'extstr1'   => "varchar(64) COLLATE utf8_bin DEFAULT NULL",
+          'extstr2'   => "varchar(255) COLLATE utf8_bin DEFAULT NULL",
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGameGuessJewelTotal::tableName()
+                . "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income,cost,toplist,extint1,extint2,extstr1,extstr2)"
+                . " SELECT roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income,cost,toplist,extint1,extint2,extstr1,extstr2 "
+                . " FROM guess_game_gxc.t_game_guess_jewel_total   ON DUPLICATE KEY UPDATE  extint2=0";
+        \app\modules\mineraward\models\TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
+        /**
+          'id'      => 'pk',
+          'roundid' => 'int(11) NOT NULL ',
+          'turnid'  => 'int(11) NOT NULL',
+          'userid'  => 'int(11) NOT NULL ',
+          'type'    => "int(11) DEFAULT '1'",
+          'cost'    => 'decimal(20,8) default 0',
+          'des'     => 'text CHARACTER SET utf8 ',
+          'ctime'   => 'int(11) default 0',
+          'orderid' => 'varchar(64) default "" ',
+          'extint'  => 'int(11) default 0',
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGameJewelFollow::tableName()
+                . "(id,roundid,turnid,userid,type,cost,des,ctime,orderid,extint) "
+                . " SELECT id,roundid,turnid,userid,type,cost,des,ctime,orderid,extint FROM guess_game_gxc.t_game_guess_jewel_follow_201901   ON DUPLICATE KEY UPDATE  ctime=ctime";
+        \app\modules\mineraward\models\TGameJewelFollow::getDb()->createCommand($sql)->execute();
+        /**
+          'id'       => 'pk',
+          'userid'   => 'varchar(64) NOT NULL',
+          'uuid'     => 'varchar(64) NOT NULL',
+          'status'   => "int(11) DEFAULT '1'",
+          'cost'     => 'decimal(20,8) default 0',
+          'ctime'    => 'int(11) default 0',
+          'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
+          'extint'   => 'int(11) default 0',
+          'code'     => 'varchar(32) default NULL'
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGameUser::tableName()
+                . "(id,userid,uuid,status,cost,ctime,nickname,extint,code) SELECT id,userid,uuid,status,cost,ctime,nickname,extint,code FROM guess_game_gxc.t_game_user  ON DUPLICATE KEY UPDATE  status=1";
+        \app\modules\mineraward\models\TGameUser::getDb()->createCommand($sql)->execute();
+        /**
+          'roundid' => "int(11) NOT NULL",
+          'turnid'  => "int(11) NOT NULL",
+          'userid'  => "int(11) NOT NULL",
+          'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
+          'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
+          'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
+          'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
+          'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
+          'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
+          'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
+          'income'  => "decimal(20,8) DEFAULT 0",
+          'ext'     => "decimal(20,8) DEFAULT 0",
+          'ext1'    => "int(11) DEFAULT '0'",
+          'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
+          'pid'     => "int(11) DEFAULT '0' COMMENT ''",
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGuessJewel::tableName()
+                . "(roundid,turnid,userid,box1,box2,box3,box4,status,ctime,expire,income,ext,ext1,extstr,pid)"
+                . " SELECT roundid,turnid,userid,box1,box2,box3,box4,status,ctime,expire,income,ext,ext1,extstr,pid FROM guess_game_gxc.t_game_guess_jewel   ON DUPLICATE KEY UPDATE  ext1=0";
+        \app\modules\mineraward\models\TGuessJewel::getDb()->createCommand($sql)->execute();
+
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGuessJewelRound::tableName()
+                . "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,start_block,expire_block_no,settlement_block,settle_time,endtime,resultboxid,nextround_block_no,resultmul,cost)"
+                . " SELECT roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,0,0,settlement_block,settletime,overtime,resultboxid,0,resultmul,cost "
+                . " FROM  guess_game_gxc.t_game_guess_jewel_round    ON DUPLICATE KEY UPDATE  nextround_block_no=0";
+        \app\modules\mineraward\models\TGuessJewelRound::getDb()->createCommand($sql)->execute();
+        /**
+          'roundid'    => "int(11) NOT NULL",
+          'resultlist' => "text CHARACTER SET utf8 COMMENT '本轮开奖结果列表'",
+          'turnid'     => "int(11) DEFAULT NULL COMMENT '当前turnid'",
+          'box1'       => "decimal(20,8) DEFAULT 0 COMMENT 'box1押注汇总'",
+          'box2'       => "decimal(20,8) DEFAULT 0 COMMENT 'box2押注汇总'",
+          'box3'       => "decimal(20,8) DEFAULT 0 COMMENT 'box3押注汇总'",
+          'box4'       => "decimal(20,8) DEFAULT 0 COMMENT 'box4押注汇总'",
+          'extint1'    => "int(11) DEFAULT NULL COMMENT '扩展字段5位'",
+          'extint2'    => "int(11) DEFAULT NULL COMMENT '扩展字段11位'",
+          'extstr1'    => "varchar(64) CHARACTER SET utf8 DEFAULT NULL COMMENT '扩展字段string1,64位'",
+          'extstr2'    => "varchar(255) DEFAULT NULL COMMENT '扩展字段string2,255位'",
+         */
+        $sql = "INSERT INTO " . \app\modules\mineraward\models\TGuessJewelRoundTotal::tableName()
+                . "(roundid,turnid,resultlist,box1,box2,box3,box4,extint1,extint2,extstr1,extstr2) "
+                . " SELECT roundid,turnid,resultlist,box1,box2,box3,box4,extint1,extint2,extstr1,extstr2 FROM guess_game_gxc.t_game_guess_jewel_round_total   ON DUPLICATE KEY UPDATE  extint2=0";
+        \app\modules\mineraward\models\TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
+
+    }
+
+    public function actionConfig(){
+        $table = \app\modules\mineraward\models\TGameConfig::tableName();
+    }
+    
 }

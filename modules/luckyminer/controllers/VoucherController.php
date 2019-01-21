@@ -244,7 +244,7 @@ class VoucherController extends SiteController {
             }
             $r = VoucherList::isWorking();
             if (!$r) {
-                $ret = ['r' => -1, 'rd' => '活动未开始'];
+                return ['r' => -1, 'rd' => '活动未开始'];
             }
             $has = VoucherList::getVoucherByUserId($user_id);
             if (!$has) {
