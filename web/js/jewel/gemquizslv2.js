@@ -284,13 +284,14 @@
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                         return;
                     }
+                    self.hasTapNum_auto = self.turnId;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
                             self.isShowLoading = false;
-                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBet();
+                            self.hasTapNum_auto = -1;
                             self.isShowLoading = false;
                             self.popTip('网络不好，请稍后再试');
                         });
