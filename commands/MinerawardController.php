@@ -40,7 +40,7 @@ class MinerawardController extends Controller {
      * @param type $filename
      */
     public function log($str, $filename = false) {
-        $log_file = $filename ? $filename : Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
+        $log_file = $filename ? $filename : "/data/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
         if ($this->isWin()) {
             echo $str;
         } else {
@@ -608,6 +608,13 @@ class MinerawardController extends Controller {
                                 $str          = date('H:i:s') . " \t" . ($step++) . " 本局结束后还能休眠{$deltaBid}个区块\n";
                                 $this->log($str);
                                 $this->waitBlock($sleepBlockId);
+                                
+                                
+                                $str  = date('H:i:s') . " \t" . ($step++) . " 准备下一局环境\n";
+                                $this->log($str);
+                                $time = time();
+                                list($nextroundid, $nextturnid) = $turnid >= TGuessJewelRound::MAXROUNDID ? array($roundid + 1, 1) : array($roundid, $turnid + 1);
+                                $this->createTurn($nextroundid, $nextturnid);
 
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
                                 $overtime = time();
@@ -615,11 +622,6 @@ class MinerawardController extends Controller {
                                 $sql      = "update " . TGuessJewelRound::getTableName() . " set status={$status},endtime={$overtime} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
-                                $str  = date('H:i:s') . " \t" . ($step++) . " 准备下一局环境\n";
-                                $this->log($str);
-                                $time = time();
-                                list($nextroundid, $nextturnid) = $turnid >= TGuessJewelRound::MAXROUNDID ? array($roundid + 1, 1) : array($roundid, $turnid + 1);
-                                $this->createTurn($nextroundid, $nextturnid);
 
                                 //新一轮退出脚本，再从定时任务重新启动
                                 if ($lastguessJewel['roundid'] % 20 == 0 && $lastguessJewel['turnid'] == TGuessJewelRound::MAXROUNDID) {

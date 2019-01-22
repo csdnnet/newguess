@@ -3,24 +3,16 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$bundler       = AppAssetN::register($this);
-$bundler->js[] = 'js/lib/clipboard.min.js';
-$bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
-YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
-if (YII_ENV_DEV) {
-    $bundler->css[] = 'css/miner/public.css';
-    $bundler->css[] = 'css/miner/gemquizslv.css';
-    $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-    // $bundler->js[] = 'js/lib/vue.min.js';
-    $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/jewel/gemquizslv2.js';
-} else {
-    $bundler->css[] = 'css/miner/public.min.css';
-    $bundler->css[] = 'css/miner/gemquizslv.min.css';
-    $bundler->js[]  = 'js/lib/vue.min.js';
-    $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/jewel/gemquizslv2.min.js';
-}
+$bundler        = AppAssetN::register($this);
+$bundler->js[]  = 'js/lib/clipboard.min.js';
+$bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
+YII_DEBUG && $bundler->js[]  = 'js/lib/vconsole.min.js';
+$bundler->css[] = 'css/miner/public.css';
+$bundler->css[] = 'css/miner/gemquizslv.css';
+$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+// $bundler->js[] = 'js/lib/vue.min.js';
+$bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/jewel/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -36,7 +28,7 @@ if (YII_ENV_DEV) {
         <style></style>
         <script type="text/javascript">
 <?php
-echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . ";";
+echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . "';";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>
@@ -54,11 +46,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="tablis">
                                 <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
                                     <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
-                                <span> 分红池</span>
+                                    <span> 分红池</span>
                                 </div>
                                 <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
                                     <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
-                                <span>我的分红记录</span>
+                                    <span>我的分红记录</span>
                                 </div>
                             </div>
                         </div>
@@ -211,11 +203,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                             </div>
                                         </div>
                                     </div>
-                                    
+
 
                                 </div>
                             </div>
-                        
+
                         </div>
 
                     </div>
@@ -307,8 +299,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            </div>
+                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                                </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                             <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
@@ -521,29 +513,29 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="g-pop-main-big-tit">
                         <h1>自动投入确认</h1>
                         <div class="settings">
-                       <p>自动投入信息：(单位GXC)</p>
-                       <div class="vals">
-                            <div>
-                                <span>铁矿</span> 
+                            <p>自动投入信息：(单位GXC)</p>
+                            <div class="vals">
+                                <div>
+                                    <span>铁矿</span> 
                                     <input type="number" v-model="autoturn['1']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>银矿</span> 
+                                <div>
+                                    <span>银矿</span> 
                                     <input type="number" v-model="autoturn['2']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>金矿</span> 
+                                <div>
+                                    <span>金矿</span> 
                                     <input type="number" v-model="autoturn['3']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>钻石</span> 
+                                <div>
+                                    <span>钻石</span> 
                                     <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
-                        </div>
-                        <div>
-                            <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
-                            倍
-                        </div>
+                            </div>
+                            <div>
+                                <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
+                                倍
+                            </div>
                         </div>
                         <ul class="quiz-help-list">
                             <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
@@ -553,8 +545,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
                             <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
                             <li>特别注意：自动投注开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
-                    </ul>
-                    <div class="confirmAuto" @click="emitSettingFun">确认</div>
+                        </ul>
+                        <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
                     </div>
                 </div>
@@ -603,7 +595,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div>
                             <p class="ctr g-pop-share-title">您的邀请码</p>
                             <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
-                            
+
                         </div>
 
                         <div class="g-popbtn g-margin-30">
@@ -776,7 +768,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     </div>
                 </div>
             </div>
-            
+
         </div>
         <?php $this->endBody() ?>
         <?php if (YII_DEBUG) { ?>

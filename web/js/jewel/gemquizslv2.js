@@ -267,6 +267,11 @@
                 if (shouldhttpaction) {
                     //发起自动投入请求
                     console.log('发起自动投入请求');
+                    var myturn = self.myturn;
+                    if(myturn['1']+myturn['2']+myturn['3']+myturn['4']>0){
+                        return;
+                    }
+                    
                     var self = this;
                     self.isShowLoading = true;
                     /*投入请求*/
@@ -869,7 +874,7 @@
                 this.autoTap = false;
             },
             showContact: function () {
-                this.popTip('客服微信号：Lucky_miners');
+                this.popTip('客服微信号：Lucky_miners001');
             },
             formatDateTime: function (inputTime) {
                 var date = new Date(inputTime);

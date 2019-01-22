@@ -242,7 +242,7 @@ class JewelController extends SiteController {
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
@@ -298,7 +298,7 @@ class JewelController extends SiteController {
                                 $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
-                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                        $ret = array('r' => -99, 'rd' => '本局未开始');                // 'expire' => $jewel->expire, //超时时间校对
                     }
                 }
 
