@@ -4,7 +4,7 @@
  * This is the model class for table "t_user".
  *
  * The followings are the available columns in table 't_user':
- * @property int $userid
+ * @property int $account
  * @property int $id
  * @property int $count
  * @property int $ctime
@@ -68,7 +68,7 @@ class ActionRecord {
                 'id'        => 'pk',
                 'actionid'  => 'int(11) default 0',
                 'action'    => 'varchar(64)', //true is Deposits false is withdrawals
-                'userid'    => 'int(11)',
+                'account'    => 'int(11)',
                 'ctime'     => 'int(11)', //
                 'origin'    => 'tinyint(1) default 4',
                 'count'     => 'int(11) default 0',
@@ -77,7 +77,7 @@ class ActionRecord {
                 'time_id'   => 'int(11) unsigned DEFAULT NULL',
             ))->execute();
 //创建索引
-            self::getDbConnection()->createCommand()->createIndex('uid_actid_timeid_index', $tableName, 'userid,actionid,time_id')->execute();
+            self::getDbConnection()->createCommand()->createIndex('uid_actid_timeid_index', $tableName, 'account,actionid,time_id')->execute();
         } catch (\yii\db\Exception $exc) {
             CUtil::writeLog('getTableName', 0, 'table name:' . $tableName . ' is create failed!!!!', 1, 'error', __METHOD__);
 //return false;
@@ -93,7 +93,7 @@ class ActionRecord {
     }
 
     /**
-     * @param $userid  user id
+     * @param $account  user id
      * @param $withdraw  withdraw or not
      * @param $amount amount
      * @param $ctime create time
@@ -103,7 +103,7 @@ class ActionRecord {
      * @param $type
      * @throws CDbException
      */
-    public static function RecordAction($uid, $act, $hand = 0, $ctime = '', $origin = '', $ext = '') {
+    public static function RecordAction($account, $act, $hand = 0, $ctime = '', $origin = '', $ext = '') {
         $func     = __FUNCTION__;
         $start    = microtime(TRUE);
         $actionid = 0;
@@ -124,7 +124,6 @@ class ActionRecord {
             }
 
             $action = self::$ACCOUNTDESID[$actionid];
-            $userid = intval($uid);
 //记录用户详细行为
 
             $time      = $ctime ? $ctime : time();
@@ -132,7 +131,7 @@ class ActionRecord {
             $tablename = self::tableName();
             $arf       = array();
             try {
-                $sql = "select id,count,userid,action from {$tablename} where userid={$userid} and actionid={$actionid} and time_id={$time_id}";
+                $sql = "select id,count,account,action from {$tablename} where account={$account} and actionid={$actionid} and time_id={$time_id}";
                 $arf = self::getDbConnection()->createCommand($sql)->queryOne();
             } catch (Exception $ex) {
                 if (preg_match("/Base table or view not found/", $ex->getMessage())) { // 表不存在
@@ -140,7 +139,7 @@ class ActionRecord {
                 }
             }
 
-            if ($arf && isset($arf['userid'])) {
+            if ($arf && isset($arf['account'])) {
 //$msg = "  action:{$arf['action']} id:". intval($arf['id'])." count:".(intval($arf['count']) + 1)." old count:{$arf['count']}";
                 $sql = "update {$tablename} set " . ((!intval($hand)) ? "count=count+1" : "handcount=handcount+1") . " where id={$arf['id']}";
                 self::getDbConnection()->createCommand($sql)->execute();
@@ -148,8 +147,8 @@ class ActionRecord {
 //插入数据
                 $origin    = (!!$origin) ? $origin : Controller::device_typeid();
                 list($_handcount, $_count) = (intval($hand)) ? array(1, 0) : array(0, 1);
-                $sqlInsert = "insert into {$tablename}(actionid,action,userid,ctime,origin,count,handcount,ext,time_id) "
-                        . "values({$actionid},'{$action}',{$userid},{$time},{$origin},{$_count},{$_handcount},'{$ext}',{$time_id})";
+                $sqlInsert = "insert into {$tablename}(actionid,action,account,ctime,origin,count,handcount,ext,time_id) "
+                        . "values({$actionid},'{$action}',{$account},{$time},{$origin},{$_count},{$_handcount},'{$ext}',{$time_id})";
                 self::getDbConnection()->createCommand($sqlInsert)->execute();
             }
             return TRUE;

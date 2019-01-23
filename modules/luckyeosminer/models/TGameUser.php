@@ -14,7 +14,7 @@ use app\modules\luckyeosminer\models\GXCApi;
  * @property integer $id
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $cost
  * @property string $game
  */
@@ -34,7 +34,7 @@ class TGameUser extends CGameActiveRecord {
             $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($logTableName, array(
                 'id'       => 'pk',
-                'userid'   => 'varchar(64) NOT NULL',
+                'account'   => 'varchar(64) NOT NULL',
                 'uuid'     => 'varchar(64) NOT NULL',
                 'status'   => "int(11) DEFAULT '1'",
                 'cost'     => 'decimal(20,8) default 0',
@@ -43,7 +43,7 @@ class TGameUser extends CGameActiveRecord {
                 'extint'   => 'int(11) default 0',
                 'code'     => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
-            $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
+            $command->createIndex("index_userid", $logTableName, array('account'))->execute();
         }
         return $logTableName;
     }
@@ -52,8 +52,8 @@ class TGameUser extends CGameActiveRecord {
         $redis    = Yii::$app->redisCache;
         $userinfo = $redis->get(__METHOD__ . $UID);
         if (!$userinfo) {
-            $sql      = "select * from " . self::tableName() . " where userid=:userid ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
+            $sql      = "select * from " . self::tableName() . " where account=:account ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":account", $UID)->queryOne();
             if ($userinfo && isset($userinfo['id'])) {
                 $redis->set(__METHOD__ . $UID, $userinfo, 3 * 60);
                 return $userinfo;
@@ -64,14 +64,14 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-    public static function getGameUserInfoByUserid($userid) {
+    public static function getGameUserInfoByUserid($account) {
         $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $userid);
+        $userinfo = $redis->get(__METHOD__ . $account);
         if (!$userinfo) {
             $sql      = "select * from " . self::tableName() . " where id=:id ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $account)->queryOne();
             if ($userinfo && isset($userinfo['id'])) {
-                $redis->set(__METHOD__ . $userid, $userinfo, 3 * 60);
+                $redis->set(__METHOD__ . $account, $userinfo, 3 * 60);
                 return $userinfo;
             }
             return false;
@@ -91,7 +91,7 @@ class TGameUser extends CGameActiveRecord {
     public static function getUIDByUserId($user_id) {
         $r = self::getGameUserInfoByUserid($user_id);
         if ($r) {
-            return $r['userid'];
+            return $r['account'];
         }
         return false;
     }
@@ -108,30 +108,30 @@ class TGameUser extends CGameActiveRecord {
         $start   = microtime(true);
         $code    = 0;
         $ctime   = time();
-        $sql     = "insert into " . self::tableName() . "(userid,uuid,code,ctime,extint)value(:userid,:uuid,:code,:ctime,:extint)";
+        $sql     = "insert into " . self::tableName() . "(account,uuid,code,ctime,extint)value(:account,:uuid,:code,:ctime,:extint)";
         $command = self::getDb()->createCommand($sql);
-        $command->bindParam(":userid", $UID);
+        $command->bindParam(":account", $UID);
         $command->bindParam(":uuid", $uuid);
         $command->bindParam(":code", $code);
         $command->bindParam(":ctime", $ctime);
         $command->bindParam(":extint", $shared);
         $r       = $command->execute();
         if ($r) {
-            $userid = self::getUserIdByUID($UID);
-            $code   = self::getSharedCodeByUserid($userid);
+            $account = self::getUserIdByUID($UID);
+            $code   = self::getSharedCodeByUserid($account);
             \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }
         return false;
     }
 
-    public static function getDetailInfo($userid) {
+    public static function getDetailInfo($account) {
         $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $userid);
+        $userinfo = $redis->get(__METHOD__ . $account);
         if (!$userinfo) {
-            $r = GXCApi::getUserInfo($userid);
+            $r = GXCApi::getUserInfo($account);
             if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__METHOD__ . $userid, $r['data'],  3 * 60);
+                $redis->set(__METHOD__ . $account, $r['data'],  3 * 60);
                 return $r['data'];
             }
             return false;
@@ -158,10 +158,10 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
-    public static function isFresh($userid, $date) {
+    public static function isFresh($account, $date) {
         $time    = strtotime($date);
         $endtime = $time + 60 * 60 * 24;
-        $info    = self::getGameUserInfoByUserid($userid);
+        $info    = self::getGameUserInfoByUserid($account);
         if ($info && $info['ctime'] > $time && $info['ctime'] < $endtime) {
             return true;
         }

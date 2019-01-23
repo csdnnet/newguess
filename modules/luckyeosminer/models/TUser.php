@@ -120,13 +120,13 @@ class TUser extends \yii\db\ActiveRecord {
         return parent::model($className);
     }
 
-    public function getMinerID($userid) {
+    public function getMinerID($account) {
         try {
             $connection = $this->getDbConnection();
             //更新t_user表用户水晶余额
-            $sql        = "select minerid from {$this->tableName()}  where user_id=:userid";
+            $sql        = "select minerid from {$this->tableName()}  where user_id=:account";
             $cmd        = $connection->createCommand($sql);
-            $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
+            $cmd->bindParam(":account", $account, PDO::PARAM_INT);
             $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');
@@ -137,13 +137,13 @@ class TUser extends \yii\db\ActiveRecord {
         }
     }
 
-    public static function getMinerIDByUserid($userid) {
+    public static function getMinerIDByUserid($account) {
         try {
             $connection = self::getDb();
             $tablename  = self::tableName();
-            $sql        = "select miner_id from {$tablename}  where user_id=:userid";
+            $sql        = "select miner_id from {$tablename}  where user_id=:account";
             $cmd        = $connection->createCommand($sql);
-            $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
+            $cmd->bindParam(":account", $account, PDO::PARAM_INT);
             $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');
@@ -154,14 +154,14 @@ class TUser extends \yii\db\ActiveRecord {
         }
     }
 
-    public static function getAssertByUserid($userid) {
+    public static function getAssertByUserid($account) {
         try {
             $connection = self::getDb();
             //更新t_user表用户水晶余额
             $tablename  = self::tableName();
-            $sql        = "select crystal from {$tablename}  where user_id=:userid";
+            $sql        = "select crystal from {$tablename}  where user_id=:account";
             $cmd        = $connection->createCommand($sql);
-            $cmd->bindParam(":userid", $userid, PDO::PARAM_INT);
+            $cmd->bindParam(":account", $account, PDO::PARAM_INT);
             $data       = $cmd->queryOne();
             if ($data == 0) {
                 return 0; //array('r' => -1, 'rd' => '查无此人');

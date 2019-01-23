@@ -7,18 +7,11 @@ $bundler       = AppAssetN::register($this);
 // $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 
-if (YII_ENV_DEV) {
     $bundler->css[] = 'css/jewel/public.css';
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
     $bundler->js[]  = 'js/jewel/coupon.js';
-} else {
-    $bundler->css[] = 'css/jewel/public.min.css';
-    $bundler->js[]  = 'js/lib/vue.min.js';
-    $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/jewel/coupon.min.js';
-}
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -57,7 +50,7 @@ if (YII_ENV_DEV) {
         </style>
         <script type="text/javascript">
 <?php
-echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . ";";
+echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . "';";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>

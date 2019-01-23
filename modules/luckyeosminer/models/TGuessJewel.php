@@ -12,7 +12,7 @@ use yii\base\Exception;
  * The followings are the available columns in table 't_game_luckyminer':
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $box1
  * @property integer $box2
  * @property integer $box3
@@ -51,7 +51,7 @@ class TGuessJewel extends CGameActiveRecord {
                 $command->createTable($tableName, array(
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
-                    'userid'  => "int(11) NOT NULL",
+                    'account' => "varchar(64) NOT NULL",
                     'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
                     'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
                     'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
@@ -65,8 +65,8 @@ class TGuessJewel extends CGameActiveRecord {
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
-                $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account'))->execute();
+                $command->createIndex("index_userid", $tableName, array('account'))->execute();
                 $command->createIndex("index_type", $tableName, array('type'))->execute();
             }
         }
@@ -78,10 +78,10 @@ class TGuessJewel extends CGameActiveRecord {
     }
 
     public static function extfunc($roundid, $turnid, $resultboxid) {
-        $sql = "select userid,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
+        $sql = "select account,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
         $all = self::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $value) {
-            dividend\TDividend::updateDividend($value['userid'], $value["total_push"]);
+            dividend\TDividend::updateDividend($value['account'], $value["total_push"]);
         }
     }
 

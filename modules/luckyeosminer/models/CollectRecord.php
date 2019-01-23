@@ -4,7 +4,7 @@
  * This is the model class for table "t_user".
  *
  * The followings are the available columns in table 't_user':
- * @property int $userid
+ * @property int $account
  * @property int $id
  * @property bool $withdraw   true is Deposits false is withdrawals；
  * @property int $amount
@@ -66,7 +66,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
         } catch (Exception $e) {
             self::getDb()->createCommand()->createTable($tableName, array(
                 'id'      => 'pk',
-                'userid'  => "int(11)",
+                'account'  => "varchar(64)",
                 'type'    => "tinyint(4)  DEFAULT '0' COMMENT 'remarks type'",
                 'amount'  => "decimal(20,8)  DEFAULT '0' COMMENT 'amount of withdraw or deposits'",
                 'orderid' => "varchar(64)  DEFAULT NULL",
@@ -79,7 +79,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
     }
 
     /**
-     * @param $userid  user id
+     * @param $account  user id
      * @param $withdraw  withdraw or not
      * @param $amount amount
      * @param $ctime create time
@@ -88,17 +88,16 @@ class CollectRecord extends \yii\db\ActiveRecord {
      * @param $type
      * @throws CDbException
      */
-    public static function KeepAccount($userid, $type, $amount, $orderid, $status = 0, $ctime = 0) {
+    public static function KeepAccount($account, $type, $amount, $orderid, $status = 0, $ctime = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            $userid  = intval($userid);
             $type    = intval($type) | 0;
             $amount  = floatval($amount) | 0;
             $status  = intval($status) | 0;
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();
-            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, type,amount,orderid,status,ctime)
-                     value({$userid}, {$type}, {$amount},{$orderid},'{$status}','{$ctime}')";
+            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(account, type,amount,orderid,status,ctime)
+                     value({$account}, {$type}, {$amount},{$orderid},'{$status}','{$ctime}')";
             self::getDb()->createCommand($sql)->execute();
             return true;
         } catch (\yii\db\Exception $exc) {

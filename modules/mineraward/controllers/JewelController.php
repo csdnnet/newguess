@@ -242,7 +242,7 @@ class JewelController extends SiteController {
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
@@ -298,7 +298,7 @@ class JewelController extends SiteController {
                                 $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
-                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                        $ret = array('r' => -99, 'rd' => '本局未开始');                // 'expire' => $jewel->expire, //超时时间校对
                     }
                 }
 
@@ -591,7 +591,22 @@ class JewelController extends SiteController {
             }
 
             try {
+
                 $filecache = Yii::$app->redisCache;
+
+                $date     = date("Y-m-d");
+                $workdate = '2019-01-23';
+                $worktime = strtotime("2019-01-23 21:00:00");
+                if ($date     = $workdate && time() < $worktime) {
+                    $voucher = $filecache->get(__METHOD__ . "_voucher_" . $userid);
+                    if (!$voucher) {
+                        $voucher['expire'] = strtotime("2019-01-24 00:00:00");
+                        $filecache->set(__METHOD__ . "_voucher_" . $userid, $voucher, 12 * 60 * 60);
+                        $ret               = ['r' => 100, 'rd' => '今晚九点，来幸运矿工抢2000GXC！约么？'];
+                        return $ret;
+                    }
+                }
+
                 $comresult = TGuessJewelRound::getLastResultRound();
 
                 if ($comresult && isset($comresult['roundid'])) {

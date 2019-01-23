@@ -44,15 +44,15 @@ class GXCApi {
 
     /**
      * 获取用户信息
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
-    public static function getUserInfo($userid) {
+    public static function getUserInfo($account) {
         $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . $userid;
+        $key   = __METHOD__ . $account;
         $info  = $cache->get($key);
         if (!$info) {
-            $uid  = \app\modules\luckyeosminer\models\TGameUser::getUIDByUserId($userid);
+            $uid  = \app\modules\luckyeosminer\models\TGameUser::getUIDByUserId($account);
             $curl = new \linslin\yii2\curl\Curl();
             $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
             $info = $curl->get($url);
@@ -64,13 +64,13 @@ class GXCApi {
         return $info;
     }
 
-    public static function getShareCode($userid) {
+    public static function getShareCode($account) {
         $curl       = new \linslin\yii2\curl\Curl();
         $url        = self::getHost() . "/blockcity/blockCode";
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => self::getHost() . "/luckyeosminer/miner/gemquiz?shared=" . $userid
+            "url"     => self::getHost() . "/luckyeosminer/miner/gemquiz?shared=" . $account
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)

@@ -389,15 +389,22 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     }
 
     public function getBlock($blockNum = false) {
-        $curl = new \linslin\yii2\curl\Curl();
-        foreach ($this->oss_domain as $item) {
-            $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                return $info;
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . strval($blockNum);
+        $info  = $cache->get($key);
+        if (!$info) {
+            $curl = new \linslin\yii2\curl\Curl();
+            foreach ($this->oss_domain as $item) {
+                $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
+                $info = $curl->get($url);
+                if ($info) {
+                    $info = json_decode($info, true);
+                    $cache->set($key, $info, 1);
+                    return $info;
+                }
             }
         }
+
         return false;
     }
 

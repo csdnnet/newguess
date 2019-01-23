@@ -209,7 +209,8 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @return boolean
      */
     public static function isWorking() {
-        if (self::VOUCHER_OPEN) {
+        $time = strtotime("2019-01-23 21:00:00");        
+        if (self::VOUCHER_OPEN && $time<time()) {
             $bgdate = date("Ymd");
             $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
             $cmd    = self::getDb()->createCommand($sql);

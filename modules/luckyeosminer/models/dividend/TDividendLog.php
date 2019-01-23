@@ -31,7 +31,7 @@ class TDividend extends \yii\db\ActiveRecord {
             $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $db->createCommand()->createTable($tableName, [
                 'id'            => "PK",
-                'userid'        => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
+                'account'        => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
                 'type'          => "int(11) NOT NULL DEFAULT '0' COMMENT 'share type'",
                 'change_before' => "decimal(20,2) DEFAULT 0 COMMENT '改变前值'",
                 'change_amount' => "decimal(20,2) DEFAULT 0 COMMENT '改变值'",
@@ -40,7 +40,7 @@ class TDividend extends \yii\db\ActiveRecord {
                 'extint1'       => "int(11) DEFAULT NULL",
                 'extstr1'       => "varchar(64) DEFAULT NULL",
                     ], $tableOptions)->execute();
-            $db->createCommand()->createIndex("index_userid", $tableName, ['userid'])->execute();
+            $db->createCommand()->createIndex("index_userid", $tableName, ['account'])->execute();
         }
         return $tableName;
     }

@@ -141,14 +141,14 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
 
     /**
      * 获取头名信息
-     * @param type $userid
+     * @param type $account
      * @param type $roundid
      * @param type $turnid
      * @param type $status
      * @param type $num
      * @return type
      */
-    protected function getToplist($userid, $roundid, $turnid, $status, $num = 2) {
+    protected function getToplist($account, $roundid, $turnid, $status, $num = 2) {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid, $status);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -171,7 +171,7 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                 if ($toplist && count($toplist)) {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['userid']);
+                            $info             = GXCApi::getUserInfo($item['account']);
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
@@ -189,14 +189,14 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                 $max     = $command->queryOne();
                 $maxid   = $max ? floatval($max['max']) : 0;
 
-                $sql       = "select userid,box{$round['resultboxid']} from " . TGuessJewel::getTableName()
+                $sql       = "select account,box{$round['resultboxid']} from " . TGuessJewel::getTableName()
                         . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
                 $command   = TGuessJewel::getDb()->createCommand($sql);
                 $topresult = $command->queryAll();
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['userid']);
+                            $info             = GXCApi::getUserInfo($item['account']);
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
@@ -212,7 +212,7 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = GXCApi::getUserInfo($userid);
+            $info     = GXCApi::getUserInfo($account);
             $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
 
             foreach ($top['minerid'] as $id => $value) {

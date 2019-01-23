@@ -6,7 +6,7 @@
  * The followings are the available columns in table 't_game_luckyminer':
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $box1
  * @property integer $box2
  * @property integer $box3
