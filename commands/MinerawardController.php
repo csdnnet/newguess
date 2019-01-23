@@ -72,7 +72,7 @@ class MinerawardController extends Controller {
         $binfo = $cache->get($key);
         if (!$binfo) {
             for ($i = 0; $i < 10; $i++) {
-                $binfo = \app\modules\mineraward\models\CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
+                $binfo = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
                 if ($binfo && isset($binfo['headBlockNum'])) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;

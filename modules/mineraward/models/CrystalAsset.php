@@ -410,7 +410,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 }
             }
         }
-        return false;
+        return $info;
     }
 
 }
