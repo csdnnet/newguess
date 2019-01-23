@@ -78,7 +78,7 @@ class MinerawardController extends Controller {
                     return $binfo;
                 }
             }
-            throw new Exception("Get Block Num error!");
+            throw new \Exception("Get Block Num error!");
         }
         return $binfo;
     }
