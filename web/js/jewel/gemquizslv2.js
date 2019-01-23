@@ -25,7 +25,7 @@
         getData: null,
         timeDown: null,
     };
-
+    
     var mainCon = new Vue({
         el: '#guess',
         data: {
@@ -148,6 +148,8 @@
 
             this.getVoucherInfo();
             this.getVoucherList();
+
+            Vue.http.options.timeout = 5000;
         },
         computed: {
             reverseround: function () {
