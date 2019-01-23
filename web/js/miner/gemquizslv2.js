@@ -147,6 +147,8 @@
 
             this.getVoucherInfo();
             this.getVoucherList();
+
+            Vue.http.options.timeout = 5000;
         },
         computed: {
             reverseround: function () {
