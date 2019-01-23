@@ -591,7 +591,22 @@ class JewelController extends SiteController {
             }
 
             try {
+
                 $filecache = Yii::$app->redisCache;
+
+                $date     = date("Y-m-d");
+                $workdate = '2019-01-23';
+                $worktime = strtotime("2019-01-23 21:00:00");
+                if ($date     = $workdate && time() < $worktime) {
+                    $voucher = $filecache->get(__METHOD__ . "_voucher_" . $userid);
+                    if (!$voucher) {
+                        $voucher['expire'] = strtotime("2019-01-24 00:00:00");
+                        $filecache->set(__METHOD__ . "_voucher_" . $userid, $voucher, 12 * 60 * 60);
+                        $ret               = ['r' => 100, 'rd' => '今晚九点，来幸运矿工抢2000GXC！约么？'];
+                        return $ret;
+                    }
+                }
+
                 $comresult = TGuessJewelRound::getLastResultRound();
 
                 if ($comresult && isset($comresult['roundid'])) {

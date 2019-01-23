@@ -314,7 +314,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </thead>
                         <tbody class="re-tbody" id="table_shared">
                             <tr v-for="value,index in userShared">
-                                <td class="row-cell" v-html="value.userid"></td>
+                                <td class="row-cell" v-html="value.account"></td>
                                 <td class="row-cell" v-html="value.nickname"></td>
                                 <td class="row-cell" v-html="parseFloat(value.sharedaward).toFixed(2)"></td>
                             </tr>

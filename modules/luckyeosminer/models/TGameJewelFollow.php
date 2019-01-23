@@ -14,7 +14,7 @@ use app\models\CUtil;
  * @property integer $id
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $cost
  * @property string $game
  */
@@ -41,7 +41,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'id'      => 'pk',
                     'roundid' => 'int(11) NOT NULL ',
                     'turnid'  => 'int(11) NOT NULL',
-                    'userid'  => 'int(11) NOT NULL ',
+                    'account'  => 'varchar(64) NOT NULL ',
                     'type'    => "int(11) DEFAULT '1'",
                     'cost'    => 'decimal(20,8) default 0',
                     'des'     => 'text CHARACTER SET utf8 ',
@@ -85,7 +85,7 @@ class TGameJewelFollow extends CGameActiveRecord {
         self::TYPE_AWARD_SHARED => '邀请奖励',
     );
 
-    public static function saveFollow($roundid, $turnid, $userid, $number, $type = 0, $orderid = -1, $extint = 0) {
+    public static function saveFollow($roundid, $turnid, $account, $number, $type = 0, $orderid = -1, $extint = 0) {
         $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
@@ -99,13 +99,12 @@ class TGameJewelFollow extends CGameActiveRecord {
             $connection = self::getDb();
             //更新t_user表用户水晶余额
             $tablename  = self::tableName();
-            $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid,userid,type, cost,des,ctime,orderid,extint)VALUE (:roundid, :turnid, :userid, :type,:cost,:des,:ctime,:orderid,:extint)";
+            $sql        = "insert into {$tablename}(roundid, turnid,account,type, cost,des,ctime,orderid,extint)VALUE (:roundid, :turnid, :account, :type,:cost,:des,:ctime,:orderid,:extint)";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);
-            $cmd->bindParam(":userid", $uid);
+            $cmd->bindParam(":account", $account);
             $cmd->bindParam(":type", $type);
             $cmd->bindParam(":cost", $cost);
             $cmd->bindParam(":des", $description);
@@ -125,7 +124,7 @@ class TGameJewelFollow extends CGameActiveRecord {
         $maxincome  = $redisCache->get(__CLASS__ . __FUNCTION__ . "income");
         if (!$maxincome) {
             $tablename  = self::tableName();
-            $sql        = "select userid,sum(cost) income from {$tablename} where cost>0  group by userid order by income desc limit 1";
+            $sql        = "select account,sum(cost) income from {$tablename} where cost>0  group by account order by income desc limit 1";
             $incomelist = self::getDb()->createCommand($sql)->queryAll();
             foreach ($incomelist as $key => $value) {
                 if ($value) {

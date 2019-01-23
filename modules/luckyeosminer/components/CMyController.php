@@ -87,7 +87,7 @@ class CMyController extends Controller {
 
     /**
      * 校验登录态
-     * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
+     * @return array('iRet' => 0, 'sMsg' => 'ok', 'account' => $user_id)
      */
     protected function checkAccess() {
         $access_token = CUtil::getRequestParam('cookie', 'token', '');

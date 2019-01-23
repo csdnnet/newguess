@@ -38,7 +38,7 @@ class CrystalAsset extends CollectRecord {
      * the action id
      */
     public static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'gxcminer',
+        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'eosluckymniner',
     );
 
     /**
@@ -48,32 +48,32 @@ class CrystalAsset extends CollectRecord {
     public static $OSS_CRYSTAL_PRIVATE_KEY = array(
         self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
         "-----BEGIN PRIVATE KEY-----
-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/
-1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2
-xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQ
-kzJzpdvMpdsoruQboPuA3H6FkjDklllO6rptRxYbbMBj8GG7toLI7DIa9fKdV1os
-3jfajaLlBsL/WWvGwZeQ0cQudgZ5ymB7aAT4ZwHrwQUbBKb89dm/qIsl3rO7Ks10
-8s4MShYJIKOTzIWB5RMA7oR1IiNrpGAjk8SSfyK2VF2O6ScAS5Glztg/UbaJwzih
-fvxPbibfAgMBAAECggEAWCX5mCtyiQpgFrfcEFAeClolYavFC/cOToZWSSwJhmMA
-5fMp47D0Dm145GMxZM3py61Z1qhO5+jtwYPEBAEArY7fsrrmFO6YbOF+1FUUZB9w
-wVFXwAC0mzv6YkwRd6k/Dt5R5fdzysr86lP7OM/aUDZ4p9locYOdFNBUku5JWH4K
-O5Bm2Jy5kMNbTgClp+9SDeI7sFb5mdZMnagXkLwXMbCBny+u/e1U3t58/0GlZn6G
-L00JZj/6t0cFLHO6jfI647WlcWiQYIas3dblEC25cZq/mlGBJpDbZ880K8s2ASsE
-dDHpLN+tTDWqSdXewjdPEDaQnEgnS3MqPFRbNlsSQQKBgQD1NoXlgzMF+78gLl4J
-UK0wrZQG1U1PftGuQvRb5s1awYbTTvxWgsQW4KAIJmO7pTWtfOKPumGdiGLoxRzG
-EO2nxsA5sSZsUCJDlMzZ+AAosk4bBjgZk73wpi7b2KJWCuk9mm+tB/tVJZT/UQ04
-wKD7v9SscwBVI9DYa8muDED4LwKBgQDlgwEH3+R2PogoT6RGIu+pElIOI1JN422f
-t5lW6FE+SCvomYj/i3RO55zqy6oz1oKwe4TE61FP0gAOn73DkBRYVjsENg8t+xts
-qgEtqdcSnlihP5MaE9C5GHVO1sMpC9lMvuTLbdN9pKuWSE0MgahuCe3FcMZT0l7i
-mfyLKZJgUQKBgA/n0HmZsAaUVMpml4ztIb7Fk5N55IDijgFKsIUBjJJ1eSRdvDp0
-UvnU6ix9KPzz825kamG+SjSosxm8J2ilknTOjItxdTeTXxWZIkyFLKV3I1/XYG4w
-SiLA9Msn2yfPn19ylAnaObBFNsv02vGydP6/a7Ef6IadQx+2pidW/iPbAoGAHg0C
-JIrPOiBD6atL4hcO9D8+2TUMwMAHiYMbo8J1aMdAYItB4dvblb1D0YZrObBbmkoB
-/1qkYeQoN8H4sdN6pnpb7dg6MpYPaDH2R4lWbMyo5CwT0bVIfgPS0EjUctpnUGIq
-SOyPZYMbKGk9FWcgq4/HPzPd8/m2jMsGwx3lWZECgYBJiYCNSWbWfSkhwGQTCnJC
-UGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Ji
-b9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9
-H8Od6FpR3G8+B3khagwl0w==
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmyNzRyPDyvVT+
+oSoRfMAptubP2erIpcSSRvyBDE6cUF18pLNEif5lBat0UmtAjb2qjgI/Q7EC0TE1
+y4UYohaoPaoInYgP6KrJNxHjtg6rmHOOM2IJF23iKU+G6Q7s6EomoLfcDDWCxk01
+KYvuZbrCDPbHsc5S1ZfOu7OcFrZshEl1ERG/ZB+ZlO5roxS5bWvE0KTwMBPqR3RX
+bN40LGbI4k2DhEp1TluzPEy3B/gfKd1snxsReDeqYFHTItU07oi6F9aAVygbsXuC
+HVZ5bb1QgvGxO7LWYtwDzybeVphW6EA+qwHbnhebcP0rNYfbigpELAVAUaGaYU18
+PE1PEhjvAgMBAAECggEAXPEoJPvOUebyO2dCUzZqu5RCMWflr2S5Ey7dvWhHUlJy
+lmgNwk8H5fHv5sWbIQEbxbSXSfwF42UCAFFm3SBOcfjTDTQEQ6FLsw+uN3AX4sX0
+9zRpGFnnERYmTC8J8zlLQRVlAAoJs9Of6NU7NmGYXlTtHMFYEc8XZswwvfXmOLfl
+C5M5RSoQUHKcUO+q43K7z2xh7gViFDpyr+ruxhl8JMRaF9GAdodwvW8XUmi1UqpY
+j1gE1Ek9hINqLtbsEVAwR4dq8NF0QgsXyXcvxjphRU6KbNPCwESalPZoZVX8KRr9
+LAgfpK6CW8KqnaadbjHhissA9HfHPFgYQ7mq+tEhGQKBgQDQ7XGpdsZB/HyN480I
+AoooZzgD+tIUNiQJUEIWy1VAYcgoM3UUk/pADXLCOv52oFd301qtOMuNrvgEtthA
+qL2QLnbY1cEPgkFkEio+rvotlqysKQA39ILGHcp6iLX+f9M250Ni2WT6LinJHc5G
+pAFqLzMR9ABFb4Onzt9qpgRkewKBgQDMXLGQQANyRy9u+w+mOatzS+41EBfEr1xv
+bzw6aO4DirqR58BdIIkOn+EaJq/uY0+t1eIBUhMKohANOP7DrdCa15oMSzsm86D2
+0UIIuy0f87XKazfRIQl1J+jATMAc6AChIOqkHPMsFtWzP13ark2kDTre/OEPbL2G
+TZ5H12v1HQKBgAwlYbA6aXg4l30gOzE2BJYougbxM/lc1Gd+NPliRMiDZsF/jFTv
+7WJ/5aYJC/YViEA9F05uuNa5z01m29eWd77EFMCyXJDsP6TzsWUHgx/XXJ59m7el
+DV07KiRJglsTT1Iny7EZdlddC6zXgMB2lGZ56/wlNUbUHtFIo5Btql+1AoGAUR/6
+3OiMdbEMg2HmtHXwObTKuwXIaauzZgkiP42n7oAD0CfPlSh1P/j3wwnYjSmfV8Kw
+FRYfuPjcpmMZv1Qgm1c7L+YtdSkBnPk03YJwR17Xq6MkZUBYIMnW+398Q/1VQqFu
+g/d6EOZ/rshY2ZaX+6fE1wBL13OzSL1HN/2sPYECgYEAweHy3kdFPBeGvF4S4b5a
+zUS8iUdW8uTFYyUEH2k/9OGTvsfupptJkAZ7+LEL90BZauIazKBHEfW/zUlNpEQZ
+pBXBw+WhQF+O3o11dw4o4aiOLfQgfD2vNil+V3Cj5zk3IXC4FlKjCDWmKIo2/nNi
++ooaDrOo6+Kms5avn9mdPN0=
 -----END PRIVATE KEY-----"
     );
 
@@ -84,13 +84,13 @@ H8Od6FpR3G8+B3khagwl0w==
     public static $OSS_CRYSTAL_PUBLIC_KEY = array(
         self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
         "-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHl
-BO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5l
-Q4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6Xb
-zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
-5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoW
-CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
-3wIDAQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApsjc0cjw8r1U/qEqEXzA
+Kbbmz9nqyKXEkkb8gQxOnFBdfKSzRIn+ZQWrdFJrQI29qo4CP0OxAtExNcuFGKIW
+qD2qCJ2ID+iqyTcR47YOq5hzjjNiCRdt4ilPhukO7OhKJqC33Aw1gsZNNSmL7mW6
+wgz2x7HOUtWXzruznBa2bIRJdRERv2QfmZTua6MUuW1rxNCk8DAT6kd0V2zeNCxm
+yOJNg4RKdU5bszxMtwf4HyndbJ8bEXg3qmBR0yLVNO6IuhfWgFcoG7F7gh1WeW29
+UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
+7wIDAQAB
 -----END PUBLIC KEY-----"
     );
 
@@ -126,7 +126,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    public $appid = "gxcminer";
+    public $appid = "eosluckymniner";
 
     /**
      *
@@ -161,7 +161,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
             $instance->typeid      = intval($typeid);
-            $domain                = Yii::$app->params['gxc_pay_domain'];
+            $domain                = Yii::$app->params['eos_pay_domain'];
             $domains               = [];
             if (!is_array($domain)) {
                 $domains[] = $domain;
@@ -205,180 +205,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         throw new Exception("OSS CRYSTAL Action Id or Private Key is undefined!");
     }
 
-    /**
-     * //主键id
-      private Integer id;
-      //用户id
-      private String userId;
-      //资产类型id
-      private String assetId;
-      //资产类型code
-      private String assetCode;
-      //资产总额
-      private BigDecimal totalAmount;
-      //可用资产
-      private BigDecimal avalibleAmount;
-      //冻结资产
-      private BigDecimal freezeAmount;
-      //用户可充值状态 1-可充值、2-不可充值
-      private Integer depositStatus;
-      //用户可提现状态：1-可提现、2-不可提现
-      private Integer withdrawStatus;
-      //用户可转账状态：1-可转账、2-不可转账
-      private Integer transferStatus;
-      //是否展示该资产:1-展示，2-不展示
-      private Integer showFlag;
-     * get asset of userid
-     * @param int $userid user id
-     * @return int  the result
-     */
-    public function getAssertByUserid($userid, $crypto = "GXC") {
-        try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            foreach ($this->oss_domain as $item) {
-                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
-                    $aop->gatewayUrl     = "{$item}/blockcity/assetList";
-                    //组装系统参数
-                    $params["appId"]     = $this->appid;
-                    $params["userId"]    = TGameUser::getUIDByUserId($userid);
-                    $params["timestamp"] = time();
-                    $result              = $aop->execute([], $params);
-                    if ($result && $result['code'] == "100") {
-                        $datalist = $result['data'];
-                        foreach ($datalist as $value) {
-                            if ($value['assetCode'] == $crypto) {
-                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
-                            }
-                        }
-                    }
-                }
-            }
-            throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
-            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
-            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
-        }
-    }
-
-    public function getAmountByUserid($userid, $crypto = "GXC") {
-        $r = $this->getAssertByUserid($userid, $crypto);
-        if ($r['r'] == 0) {
-            return $r['crypto'];
-        }
-        return 0;
-    }
-
-    const HAVEST_TYPE_PAY      = 1;
-    const HAVEST_TYPE_WITHDRAW = 2;
-    const HAVEST_TYPE_PUT      = 3;
-    const HAVEST_TYPE_GET      = 4;
-
-    /**
-     * 
-     * @param type $userid
-     * @param type $type
-     * @param type $assetCode
-     * @param type $amount
-     * @param string $orderId
-     * @param type $ext
-     * @return type
-     * @throws Exception
-     */
-    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
-        try {
-            if ($amount == 0) {
-                return array('r' => 0, 'rd' => 'OK');
-            }
-            $amount             = floor($amount * 1000) / 1000;
-            $amount             = strval(sprintf("%01.3f", $amount));
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            if (!$orderId) {
-                $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-            }
-            $oldamount = $this->getAmountByUserid($userid, $assetCode);
-            foreach ($this->oss_domain as $item) {
-                $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
-                //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
-                $params["appId"]     = $this->appid;
-                $params["userId"]    = TGameUser::getUIDByUserId($userid);
-                $params["type"]      = $type;
-                $params["assetCode"] = $assetCode;
-                $params["amount"]    = $amount;
-                $params["timestamp"] = time();
-                $params["bizId"]     = $orderId;
-                $result              = $aop->execute([], $params);
-                if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
-                    break;
-                } elseif ($result && $result['code'] == 100) {
-                    $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
-                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
-                } elseif ($result && isset($result['code'])) {
-                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
-                    /**
-                      SUCCESS("100","成功"),
-                      PARAM_ERROR("101","参数不合法"),
-                      SIGN_ERROR("102","签名异常"),
-                      APP_ERROR("103","appid不正确"),
-                      ASSET_INSUFFICIENT("104","用户可用资产不足"),
-                      WITHDRAW_ERROR("105","提现异常，请联系客服"),
-                      UPDATE_ERROR("106","资产更新异常，请联系客服"),
-                      BALANCE_ERROR("107","商户无此资产信息或商户账户余额不足，请联系客服"),
-                      ASSETFLOW_ERROR("109","资产流水入库异常，请联系客服"),
-                      UNKNOW_ERROR("110","未知异常，请联系客服"),
-                      NODEPOSIT_ERROR("111","资金后台维护中，请稍后进行充值"),
-                      NOWITHDRAW_ERROR("112","资金后台维护中，请稍后进行提现"),
-                      NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
-                      NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
-                     */
-                    switch ($result['code']) {
-                        case 104:
-                            return array('r' => 104, 'rd' => "余额不足");
-                        case 105:
-                            return array('r' => 105, 'rd' => "提现异常，请联系客服");
-                        case 106:
-                            return array('r' => 106, 'rd' => "资产更新异常，请联系客服");
-                    }
-                    return array('r' => -1, 'rd' => $result['message']);
-                }
-            }
-            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
-            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");
-            return array('r' => 99, 'rd' => '系统错误:' . json_encode($ex->getMessage()));
-        }
-    }
-
-    /**
-     * keep account function
-     * @param type $userid
-     * @param type $withdraw draw or not
-     * @param type $amount draw or save amount
-     * @param type $ctime 
-     * @param type $type
-     * @param type $origin
-     * @param type $ext
-     * @param type $device_id
-     */
-    protected function saveAccount($userid, $type = CollectRecord::ERROR, $amount, $orderid = '', $status = '', $ctime = 0) {
-        list($func, $start) = array(__FUNCTION__, microtime(TRUE));
-        try {
-            CollectRecord::KeepAccount($userid, $type, $amount, $orderid, $status, $ctime);
-        } catch (Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
-            $this->sendWarning(date('Y-m-d H:i:s') . " " . $exc->getMessage(), "出入账异常");
-        }
-    }
-
     protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
@@ -388,17 +214,217 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         }
     }
 
-    public function getBlock($blockNum = false) {
-        $curl = new \linslin\yii2\curl\Curl();
-        foreach ($this->oss_domain as $item) {
-            $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                return $info;
+    /**
+     * 
+     * return data : ["blockNum": 38905737,
+      "blockHash": "0251a7890a60553c9472f51894ef070e362993f5d6e552b5559fb7bb8b8d890e",
+      "timestamp": "2019-01-23T07:49:05.500",
+      "lastIrreversibleBlockNum": 38905402]
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getBlock($blockNum = '') {
+        try {
+            $aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $aop->rsaPrivateKey = $this->private_key;
+            $aop->appId         = $this->appid;
+            $result             = null;
+            $params             = [];
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl     = "{$item}/eos/blockInfo";
+                    //组装系统参数
+                    $params["appId"]     = $this->appid;
+                    $params["timestamp"] = time();
+                    $params["blockNum"]  = $blockNum;
+                    $result              = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
+                        /**
+                          "blockNum": 38905737,
+                          "blockHash": "0251a7890a60553c9472f51894ef070e362993f5d6e552b5559fb7bb8b8d890e",
+                          "timestamp": "2019-01-23T07:49:05.500",
+                          "lastIrreversibleBlockNum": 38905402
+                         */
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }
+                }
             }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
-        return false;
+    }
+
+    /**
+     * 
+     * return data : ["blockNum": 38905737,
+      "blockHash": "0251a7890a60553c9472f51894ef070e362993f5d6e552b5559fb7bb8b8d890e",
+      "timestamp": "2019-01-23T07:49:05.500",
+      "lastIrreversibleBlockNum": 38905402]
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getBetList($account = '', $page = 0, $size = 100) {
+        try {
+            $aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $aop->rsaPrivateKey = $this->private_key;
+            $aop->appId         = $this->appid;
+            $result             = null;
+            $params             = [];
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl     = "{$item}/eos/betList";
+                    //组装系统参数
+                    $params["appId"]     = $this->appid;
+                    $params["timestamp"] = time();
+                    $params["account"]   = $account;
+                    $params["page"]      = $page;
+                    $params["size"]      = $size;
+                    $result              = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
+                        /**
+                          "assetCode": "EOS",
+                          "betTxid": "7f9e9344574d5741f257a393ac687ec269d619d2ee5703047db6402505effff9",
+                          "betAccount": "dahuanghuang",
+                          "betBlockNum": 24266182,
+                          "startBlockNum": null,
+                          "endBlockNum": null,
+                          "betAmount": 0.001,
+                          "iron": 0,
+                          "silver": 0,
+                          "gold": 0,
+                          "diamond": 0,
+                          "memo": "",
+                          "luckyNum": null,
+                          "betTime": 1548143183529,
+                          "chainTime": "2018-10-30T05:51:32.500",
+                          "betStatus": 2,
+                          "tranType": 1,
+                          "betRemark": "下注",
+                          "rewardStatus": 1,
+                          "rewardTxid": null,
+                          "rewardAmount": null,
+                          "rewardFee": null,
+                          "rewardTime": null,
+                          "payStatus": 1,
+                          "backTxid": null,
+                          "backAmount": null,
+                          "backTime": null,
+                          "backStatus": 1,
+                          "rewardBackFrom": null,
+                          "version": 3
+                         */
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }
+                }
+            }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
+    }
+
+    /**
+     * 
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit, $lowerLimit) {
+        try {
+            $aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $aop->rsaPrivateKey = $this->private_key;
+            $aop->appId         = $this->appid;
+            $result             = null;
+            $params             = [];
+            $periodNum          = $roundid * 1000 + $turnid;
+
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl         = "{$item}/eos/doSettle";
+                    //组装系统参数
+                    $params["appId"]         = $this->appid;
+                    $params["timestamp"]     = time();
+                    $params["periodNum"]     = $periodNum;
+                    $params["startBlockNum"] = $startBlockNum;
+                    $params["endBlockNum"]   = $endBlockNum;
+                    $params["luckyNum"]      = $luckyNum;
+                    $params["upperLimit"]    = $upperLimit;
+                    $params["lowerLimit"]    = $lowerLimit;
+                    $result                  = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        return array('r' => 0, 'rd' => 'OK');
+                    }
+                }
+            }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
+    }
+
+    /**
+     * 
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getSettleInfo($roundid, $turnid) {
+        try {
+            $aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $aop->rsaPrivateKey = $this->private_key;
+            $aop->appId         = $this->appid;
+            $result             = null;
+            $params             = [];
+            $periodNum          = $roundid * 1000 + $turnid;
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl     = "{$item}/eos/settleInfo";
+                    //组装系统参数
+                    $params["appId"]     = $this->appid;
+                    $params["timestamp"] = time();
+                    $params["periodNum"] = $periodNum;
+                    $result              = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
+                        /**
+                          "betList": [],
+                          "settleInfo": {
+                          "periodNum": 11,
+                          "startBlockNum": 1,
+                          "endBlockNum": 10,
+                          "luckyNum": 3,
+                          "upperLimit": 100,
+                          "lowerLimit": 0.5,
+                          "settleStatus": 3,
+                          "rewardPool": null,
+                          "backReward": null,
+                          "platformProfit": null,
+                          "rate": null,
+                          "remark": null,
+                          "version": 1
+                          }
+                         */
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }
+                }
+            }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
     }
 
 }

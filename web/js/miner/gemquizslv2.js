@@ -129,6 +129,7 @@
             autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00 . toFixed(2),//倍投倍率
             hasTapNum_auto: -1,//已经自动下注的局次
+            winAfterCancell: false,
             showAutoInfo: false,//切换自动下注弹窗显示隐藏
             /***wzk */
         },
@@ -206,8 +207,6 @@
                     this.hasTapNum_auto = -1;
                     this.showAutoInfo = false;
                     this.$refs.minerswitch.checked = false
-
-
                 }
             }
         },
@@ -220,6 +219,7 @@
                     this.autoturn = this.defaultAutoTapCnf;
                     return;
                 }
+                this.winAfterCancell = this.$refs.autoQuiz.checked;
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;;
                 this.showAutoInfo = false;
@@ -285,6 +285,7 @@
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
                         return;
                     }
+                    self.hasTapNum_auto = self.turnId;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
                             self.isShowLoading = false;
@@ -292,6 +293,7 @@
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBet();
+                            self.hasTapNum_auto = -1;
                             self.isShowLoading = false;
                             self.popTip('网络不好，请稍后再试');
                         });
@@ -737,6 +739,9 @@
                     this.isShowNGetGemPop = true;
                 } else {
                     this.isShowGetGemPop = true;
+                    if(this.winAfterCancell){
+                        this.autoTap = false;
+                    }
                 }
             },
             showHelpHint: function () {

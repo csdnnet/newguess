@@ -72,7 +72,7 @@ class LuckyeosminerController extends Controller {
         $binfo = $cache->get($key);
         if (!$binfo) {
             for ($i = 0; $i < 10; $i++) {
-                $binfo = \app\modules\luckyeosminer\models\CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
+                $binfo = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
                 if ($binfo && isset($binfo['headBlockNum'])) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;
@@ -97,11 +97,17 @@ class LuckyeosminerController extends Controller {
      * @param type $bidend
      * @return boolean
      */
-    public function waitBlock($bidend) {
+    public function waitBlock($bidend, $updateBet) {
         $nid  = $this->getBlockId();
         $left = $bidend - $nid;
         $this->log(date('H:i:s') . " \t waitBlock 开始休息等待{$left}区块 \n");
         while (true) {
+            if ($updateBet) {
+                $sql = "update " . TGuessJewel::getTableName()
+                        . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_GUESSING;
+                TGuessJewel::getDb()->createCommand($sql)->execute();
+            }
+
             $this->log(".{$nid}.");
             if ($nid >= $bidend) {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
@@ -124,9 +130,9 @@ class LuckyeosminerController extends Controller {
         //ini_set('memory_limit', '512M');
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
-        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner begin\n";
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky EOS Miner begin\n";
         $this->getCommand();
-        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner end\n\n";
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky EOS Miner end\n\n";
     }
 
     /**
@@ -337,7 +343,7 @@ class LuckyeosminerController extends Controller {
                                 $start_block = $lastguessJewel['start_block'];
                                 $nbid        = $this->getBlockId();
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 允许投注倒计" . ( ($start_block + $lastguessJewel['expire_block_no']) - $nbid) . "个区块\n");
-                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no']);
+                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], true);
 
                                 //准备结算 先锁定规则
                                 $str = date('H:i:s') . " \t" . ($step++) . " 停止允许投注，准备结算 \n";

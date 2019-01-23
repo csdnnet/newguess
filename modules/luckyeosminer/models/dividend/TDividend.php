@@ -29,7 +29,7 @@ class TDividend extends \yii\db\ActiveRecord {
         } catch (Exception $e) {
             $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $db->createCommand()->createTable($tableName, [
-                'userid'    => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
+                'account'    => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
                 'type'      => "int(11) NOT NULL DEFAULT '0' COMMENT 'share type'",
                 'share'     => "decimal(20,2) DEFAULT 0 COMMENT '份额'",
                 'freezed'   => "decimal(20,2) DEFAULT 0 COMMENT '冻结份额'",
@@ -39,8 +39,8 @@ class TDividend extends \yii\db\ActiveRecord {
                 'extstr1'   => "varchar(64) DEFAULT NULL",
                 'extstr2'   => "varchar(64) DEFAULT NULL",
                     ], $tableOptions)->execute();
-            $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, ['userid', 'type'])->execute();
-            $db->createCommand()->createIndex("index_userid", $tableName, ['userid'])->execute();
+            $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, ['account', 'type'])->execute();
+            $db->createCommand()->createIndex("index_userid", $tableName, ['account'])->execute();
         }
         return $tableName;
     }
@@ -49,8 +49,8 @@ class TDividend extends \yii\db\ActiveRecord {
         return Yii::$app->db_luckyeosminer;
     }
 
-    public static function updateDividend($userid, $amount, $type = 1) {
-        $sql = "insert into " . self::tableName() . "(userid,type,share,freezed,available)value({$userid},{$type},{$amount},0,{$amount}) ON DUPLICATE KEY UPDATE share=share+{$amount},available=available+{$amount}";
+    public static function updateDividend($account, $amount, $type = 1) {
+        $sql = "insert into " . self::tableName() . "(account,type,share,freezed,available)value({$account},{$type},{$amount},0,{$amount}) ON DUPLICATE KEY UPDATE share=share+{$amount},available=available+{$amount}";
         $r   = self::getDb()->createCommand($sql)->execute();
         if ($r) {
             return TRUE;

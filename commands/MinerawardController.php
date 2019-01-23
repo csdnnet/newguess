@@ -58,11 +58,15 @@ class MinerawardController extends Controller {
         if ($blockNum && $blockNum > $nbid) {
             return false;
         }
-        $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-        if ($ret && isset($ret['headBlockNum'])) {
-            $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-            return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+        for ($i = 0; $i < 10; $i++) {
+            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
+            if ($ret && isset($ret['headBlockNum'])) {
+                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+            }
+            sleep(1);
         }
+
         return false;
     }
 
@@ -367,10 +371,15 @@ class MinerawardController extends Controller {
                                 $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                                 $start_block = $lastguessJewel['start_block'];
 
-                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 1;
+                                $opbid     = $start_block + $lastguessJewel['expire_block_no'] + 1;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
-                                $blockinfo   = $this->getHash($opbid);
+                                $blockinfo = $this->getHash($opbid);
+                                if (!$blockinfo) {
+                                    $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    break;
+                                }
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
@@ -608,8 +617,8 @@ class MinerawardController extends Controller {
                                 $str          = date('H:i:s') . " \t" . ($step++) . " 本局结束后还能休眠{$deltaBid}个区块\n";
                                 $this->log($str);
                                 $this->waitBlock($sleepBlockId);
-                                
-                                
+
+
                                 $str  = date('H:i:s') . " \t" . ($step++) . " 准备下一局环境\n";
                                 $this->log($str);
                                 $time = time();
@@ -890,6 +899,81 @@ class MinerawardController extends Controller {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return true;
+    }
+
+    public function actionRebug() {
+
+        $sql = "select * from " . TGuessJewelRound::tableName() . " where ctime>1548184016 and ctime<1548196704 ";
+        $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+        foreach ($all as $id => $value) {
+            $step        = 0;
+            $start_block = $value['start_block'];
+            $roundid     = $value['roundid'];
+            $turnid      = $value['turnid'];
+
+            $opbid     = $start_block + $value['expire_block_no'] + 1;
+            echo date('H:i:s') . " \t" . ($step++) . "roundid:{$roundid} turnid:{$turnid} 获取开奖区块{$opbid}信息\n";
+            $this->waitBlock($opbid);
+            $blockinfo = $this->getHash($opbid);
+            $blockhash = $blockinfo['blockHash'];
+
+            $crc16     = \app\models\CUtil::genCRC($blockhash);
+            $rand      = $crc16 / 65536;
+            $resultmul = 2;
+            if ($rand <= $value['box1chance']) {
+                $resultboxid = 1;
+            } elseif ($rand <= ($value['box1chance'] + $value['box2chance'])) {
+                $resultboxid = 2;
+                $resultmul   = 3;
+            } elseif ($rand <= ($value['box1chance'] + $value['box2chance'] + $value['box3chance'])) {
+                $resultboxid = 3;
+                $resultmul   = 6;
+            } elseif ($rand <= ($value['box1chance'] + $value['box2chance'] + $value['box3chance'] + $value['box4chance'])) {
+                $resultboxid = 4;
+                $resultmul   = 50;
+            }
+
+            $settlement_block = json_encode($blockinfo);
+
+            $sql     = "update " . TGuessJewelRound::getTableName() . " set settlement_block=:settlement_block,resultboxid=:resultboxid,resultmul={$resultmul} WHERE roundid=:roundid AND turnid=:turnid";
+            $command = TGuessJewelRound::getDb()->createCommand($sql);
+            $command->bindParam(':settlement_block', $settlement_block);
+            $command->bindParam(':resultboxid', $resultboxid);
+            $command->bindParam(':roundid', $roundid);
+            $command->bindParam(':turnid', $turnid);
+            $command->execute();
+            echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
+        }
+    }
+
+    public function actionRebug2($roundid) {
+        //结算已经结束，进入返奖、统计、准备下局环境过程
+        $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
+        //轮统计
+        $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
+        $roundtotal = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
+        try {
+            $resultlist  = '';
+            $str         = date('H:i:s') . " \t" . " resultlist error!\n";
+            $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
+            $resultarray = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+            if ($resultarray && count($resultarray)) {
+                foreach ($resultarray as $i => $item) {
+                    $resultlist .= $item['resultboxid'];
+                }
+            }
+            unset($resultarray);
+            $transaction = TGuessJewelRoundTotal::getDb()->beginTransaction();
+
+            $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}' where roundid={$roundid}";
+            TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
+            $transaction->commit();
+        } catch (Exception $ex) {
+            if ($transaction) {
+                $transaction->rollback();
+            }
+            $str = "在第{$roundid}轮 ，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
+        }
     }
 
 }

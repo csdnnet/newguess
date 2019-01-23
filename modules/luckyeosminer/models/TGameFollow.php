@@ -13,7 +13,7 @@ use yii\base\Exception;
  * @property integer $id
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $cost
  * @property string $game
  */
@@ -32,7 +32,7 @@ class TGameFollow extends CGameActiveRecord {
         } catch (Exception $e) {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
-                'userid'  => 'int(11)',
+                'account'  => 'varchar(11)',
                 'type'    => "int(11) DEFAULT '1'",
                 'cost'    => 'decimal(20,2)',
                 'des'     => 'text CHARACTER SET utf8',
@@ -56,7 +56,7 @@ class TGameFollow extends CGameActiveRecord {
         self::TYPE_LUCK_AWARD_FAILED => '幸运奖返奖失败',
     );
 
-    public static function saveFollow($userid, $devtype, $number, $type = 0, $orderid = -1) {
+    public static function saveFollow($account, $devtype, $number, $type = 0, $orderid = -1) {
         $cost = intval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
@@ -68,9 +68,8 @@ class TGameFollow extends CGameActiveRecord {
         }
         try {
             $tablename = self::tableName();
-            $uid       = intval($userid);
             $time      = time();
-            $sql       = "insert into {$tablename}(userid, cost,des,ctime,orderid)VALUE ({$uid},{$cost},'{$description}',{$time},'{$orderid}')";
+            $sql       = "insert into {$tablename}(account, cost,des,ctime,orderid)VALUE ({$account},{$cost},'{$description}',{$time},'{$orderid}')";
 
             $cmd = self::getDb()->createCommand($sql);
             $cmd->execute();

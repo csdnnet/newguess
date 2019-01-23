@@ -12,7 +12,7 @@ use yii\base\Exception;
  * The followings are the available columns in table 't_game_guess_jewel':
  * @property integer $roundid
  * @property integer $turnid
- * @property integer $userid
+ * @property integer $account
  * @property string $box1
  * @property integer $box2
  * @property integer $box3
@@ -40,7 +40,7 @@ class VoucherList extends \yii\db\ActiveRecord {
                 $command->createTable($tableName, array(
                     'date'   => "int(11)  NOT NULL DEFAULT '0' COMMENT 'create date'",
                     'code'   => "varchar(16) NOT NULL",
-                    'userid' => "int(11) NOT NULL default 0",
+                    'account' => "int(11) NOT NULL default 0",
                     'amount' => "float(5,2)  NOT NULL DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
                     'status' => "int(3) NOT NULL DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
                     'ctime'  => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
@@ -48,7 +48,7 @@ class VoucherList extends \yii\db\ActiveRecord {
                     'expire' => "int(11)  NOT NULL DEFAULT '0' COMMENT 'Expire time'",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
-                $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+                $command->createIndex("index_userid", $tableName, array('account'))->execute();
             }
         }
 
@@ -76,34 +76,34 @@ class VoucherList extends \yii\db\ActiveRecord {
 
     /**
      * 获取代金券列表
-     * @param type $userid
+     * @param type $account
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getListByUserId($userid, $begin_date = false) {
+    public static function getListByUserId($account, $begin_date = false) {
         $time   = time();
         $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
 
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date>:date and userid=:userid order by date desc";
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date>:date and account=:account order by date desc";
         $cmd = self::getDb()->createCommand($sql);
         $cmd->bindParam(":date", $bgdate);
-        $cmd->bindParam(":userid", $userid);
+        $cmd->bindParam(":account", $account);
         $all = $cmd->queryAll();
         return $all;
     }
 
-    public static function updateVCodeForUse($userid, $code) {
+    public static function updateVCodeForUse($account, $code) {
         try {
             $time   = time();
             $status = 1;
 
             $cnn = self::getDb()->beginTransaction();
-            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
+            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where account=:account and code=:code and status=0 and expire>:time ";
             $cmd = self::getDb()->createCommand($sql);
             $cmd->bindParam(":utime", $time);
             $cmd->bindParam(":time", $time);
             $cmd->bindParam(":status", $status);
-            $cmd->bindParam(":userid", $userid);
+            $cmd->bindParam(":account", $account);
             $cmd->bindParam(":code", $code);
             $ret = $cmd->execute();
             $cnn->commit();
@@ -126,9 +126,9 @@ class VoucherList extends \yii\db\ActiveRecord {
         $date  = $date ? $date : date("Ymd");
         $stime = strtotime($date);
         $etime = $stime + 24 * 60 * 60;
-        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>0 and  utime>:utime and utime<:etime";
+        $sql   = "select * from " . self::tableName() . " where account=:account and utime>0 and  utime>:utime and utime<:etime";
         $cmd   = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":userid", $user_id);
+        $cmd->bindParam(":account", $user_id);
         $cmd->bindParam(":utime", $stime);
         $cmd->bindParam(":etime", $etime);
         $all   = $cmd->queryOne();
@@ -143,53 +143,53 @@ class VoucherList extends \yii\db\ActiveRecord {
      */
     public static function isUsed($user_id, $code) {
         $time = time();
-        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
+        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where account=:account and code=:code order by date desc";
         $cmd  = self::getDb()->createCommand($sql);
         $cmd->bindParam(":code", $code);
-        $cmd->bindParam(":userid", $user_id);
+        $cmd->bindParam(":account", $user_id);
         $all  = $cmd->queryOne();
         return $all;
     }
 
     /**
      * 获取代金券列表
-     * @param type $userid
+     * @param type $account
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucherByUserId($userid, $date = false) {
+    public static function getVoucherByUserId($account, $date = false) {
         $time   = time();
         $bgdate = $date ? $date : date("Ymd");
 
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date=:date and userid=:userid order by date desc";
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date=:date and account=:account order by date desc";
         $cmd = self::getDb()->createCommand($sql);
         $cmd->bindParam(":date", $bgdate);
-        $cmd->bindParam(":userid", $userid);
+        $cmd->bindParam(":account", $account);
         $all = $cmd->queryOne();
         return $all;
     }
 
     /**
      * 获取用户代金券列表
-     * @param type $userid
+     * @param type $account
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucher($userid) {
+    public static function getVoucher($account) {
         $time   = time();
         $bgdate = date("Ymd");
         $expire = $time + 3 * 60 * 60 * 24;
 
-        $sql = "update " . self::tableName() . " set userid=:userid where date=:date and userid=0 and 0 in  (select t.cnt from (select count(*) as cnt from " . self::tableName() . " where date=:date and userid=:userid ) t) limit 1";
+        $sql = "update " . self::tableName() . " set account=:account where date=:date and account=0 and 0 in  (select t.cnt from (select count(*) as cnt from " . self::tableName() . " where date=:date and account=:account ) t) limit 1";
         $cmd = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":userid", $userid);
+        $cmd->bindParam(":account", $account);
         $cmd->bindParam(":date", $bgdate);
         return $cmd->execute();
     }
 
     /**
      * 获取代金券列表
-     * @param type $userid
+     * @param type $account
      * @param string $begin_date like "20190101"
      * @return type
      */
