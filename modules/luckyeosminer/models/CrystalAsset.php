@@ -241,12 +241,6 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
-                        /**
-                          "blockNum": 38905737,
-                          "blockHash": "0251a7890a60553c9472f51894ef070e362993f5d6e552b5559fb7bb8b8d890e",
-                          "timestamp": "2019-01-23T07:49:05.500",
-                          "lastIrreversibleBlockNum": 38905402
-                         */
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
                     }
                 }
@@ -288,38 +282,6 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
-                        /**
-                          "assetCode": "EOS",
-                          "betTxid": "7f9e9344574d5741f257a393ac687ec269d619d2ee5703047db6402505effff9",
-                          "betAccount": "dahuanghuang",
-                          "betBlockNum": 24266182,
-                          "startBlockNum": null,
-                          "endBlockNum": null,
-                          "betAmount": 0.001,
-                          "iron": 0,
-                          "silver": 0,
-                          "gold": 0,
-                          "diamond": 0,
-                          "memo": "",
-                          "luckyNum": null,
-                          "betTime": 1548143183529,
-                          "chainTime": "2018-10-30T05:51:32.500",
-                          "betStatus": 2,
-                          "tranType": 1,
-                          "betRemark": "下注",
-                          "rewardStatus": 1,
-                          "rewardTxid": null,
-                          "rewardAmount": null,
-                          "rewardFee": null,
-                          "rewardTime": null,
-                          "payStatus": 1,
-                          "backTxid": null,
-                          "backAmount": null,
-                          "backTime": null,
-                          "backStatus": 1,
-                          "rewardBackFrom": null,
-                          "version": 3
-                         */
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
                     }
                 }
@@ -397,24 +359,43 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
-                        /**
-                          "betList": [],
-                          "settleInfo": {
-                          "periodNum": 11,
-                          "startBlockNum": 1,
-                          "endBlockNum": 10,
-                          "luckyNum": 3,
-                          "upperLimit": 100,
-                          "lowerLimit": 0.5,
-                          "settleStatus": 3,
-                          "rewardPool": null,
-                          "backReward": null,
-                          "platformProfit": null,
-                          "rate": null,
-                          "remark": null,
-                          "version": 1
-                          }
-                         */
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }
+                }
+            }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
+    }
+
+    /**
+     * 
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getRealBet($roundid, $turnid) {
+        try {
+            $aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $aop->rsaPrivateKey = $this->private_key;
+            $aop->appId         = $this->appid;
+            $result             = null;
+            $params             = [];
+            $periodNum          = $roundid * 1000 + $turnid;
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl         = "{$item}/eos/settleInfo";
+                    //组装系统参数
+                    $params["appId"]         = $this->appid;
+                    $params["timestamp"]     = time();
+                    $params["startBlockNum"] = $startBlockNum;
+                    $params["endBlockNum"]   = $endBlockNum;
+                    $result                  = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
                     }
                 }

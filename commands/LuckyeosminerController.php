@@ -58,10 +58,13 @@ class LuckyeosminerController extends Controller {
         if ($blockNum && $blockNum > $nbid) {
             return false;
         }
-        $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-        if ($ret && isset($ret['headBlockNum'])) {
-            $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-            return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+        for ($i = 0; $i < 10; $i++) {
+            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
+            if ($ret && isset($ret['headBlockNum'])) {
+                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+            }
+            sleep(1);
         }
         return false;
     }

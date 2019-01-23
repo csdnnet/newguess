@@ -54,13 +54,9 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     private function getHash($blockNum = false) {
-        $nbid = $this->getBlockId();
-        if ($blockNum && $blockNum > $nbid) {
-            return false;
-        }
-        for ($i = 0; $i < 10; $i++) {
+        for ($i = 0; $i < 20; $i++) {
             $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum'])) {
+            if ($ret && isset($ret['headBlockNum']) && !!$ret['headBlockId']) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
                 return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
             }
@@ -375,7 +371,7 @@ class MinerawardController extends Controller {
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
                                 $blockinfo = $this->getHash($opbid);
-                                if (!$blockinfo) {
+                                if (!$blockinfo || !$blockinfo['blockHash']) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
                                     \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
