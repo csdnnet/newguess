@@ -127,7 +127,8 @@
             autoTap: false,//开启自动下注
             hasauotoTap: false,//已经确认过开启自动下注
             autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
-            autotimes: 1.00 . toFixed(2),//倍投倍率
+            autotimes: 1.00.toFixed(2),//倍投倍率
+            autoBetLock: false,
             hasTapNum_auto: -1,//已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false,//切换自动下注弹窗显示隐藏
@@ -171,8 +172,8 @@
             curVarHistoryBlockHash: function () {
                 return JSON.parse(this.curVarHistory['settlement_block_info']).blockHash;
             },
-            curVarHistoryBlockTime: function(){
-                return JSON.parse(this.curVarHistory['settlement_block_info']).blockTime*1000;
+            curVarHistoryBlockTime: function () {
+                return JSON.parse(this.curVarHistory['settlement_block_info']).blockTime * 1000;
             }
         },
         watch: {
@@ -193,8 +194,8 @@
                     this.autotimes = 1.00;
                 } else {
                     var array = val.split(".");
-                    if((array.length > 1 && array[1].length > 2) || array.length >2){
-                        val = array[0] + "." +array[1].substr(0,2);
+                    if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
+                        val = array[0] + "." + array[1].substr(0, 2);
                         this.autotimes = val;
                     }
                 }
@@ -216,7 +217,7 @@
         },
         methods: {
             emitSettingFun: function (data) {
-                if (typeof this.autoturn['1'] !== "number" || typeof this.autoturn['2'] !== "number" || typeof this.autoturn['3'] !== "number"|| typeof this.autoturn['4'] !== "number"|| this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
+                if (typeof this.autoturn['1'] !== "number" || typeof this.autoturn['2'] !== "number" || typeof this.autoturn['3'] !== "number" || typeof this.autoturn['4'] !== "number" || this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
                     this.popTip('自动投注设置非法,单项最低0.5，最高100，请重新设置');
                     this.autoturn = this.defaultAutoTapCnf;
                     return;
@@ -253,8 +254,8 @@
                     this.autotimes = 2.00;
                 } else {
                     var array = val.split(".");
-                    if((array.length > 1 && array[1].length > 2) || array.length >2){
-                        val = array[0] + "." +array[1].substr(0,2);
+                    if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
+                        val = array[0] + "." + array[1].substr(0, 2);
                         this.autotimes = val;
                     }
                 }
@@ -288,12 +289,18 @@
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
+                    if (self.autoBetLock) {
+                        return
+                    }
+                    self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.autoBetLock = false;
                             self.isShowLoading = false;
                             self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
+                            self.autoBetLock = false;
                             self.autoBet();
                             self.hasTapNum_auto = -1;
                             self.isShowLoading = false;
@@ -625,8 +632,8 @@
                             default:
                         }
                     },
-                        function (err) {
-                        });
+                    function (err) {
+                    });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -741,7 +748,7 @@
                     this.isShowNGetGemPop = true;
                 } else {
                     this.isShowGetGemPop = true;
-                    if(this.winAfterCancell){
+                    if (this.winAfterCancell) {
                         this.autoTap = false;
                     }
                 }
@@ -860,13 +867,13 @@
                 this.gemTap(this.typeId, false);
             },
             useAutominer: function () {
-//                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
-//                if (this.$refs.minerswitch.checked && (this.crypto < allval)) {
-//                    this.$refs.minerswitch.checked = false;
-//                    this.autoTap = false;
-//                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
-//                    return;
-//                }
+                //                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
+                //                if (this.$refs.minerswitch.checked && (this.crypto < allval)) {
+                //                    this.$refs.minerswitch.checked = false;
+                //                    this.autoTap = false;
+                //                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                //                    return;
+                //                }
                 this.autoTap = this.$refs.minerswitch.checked;
             },
             closeAutominer: function () {
@@ -909,7 +916,7 @@
                 this.isShowValidatePop = true;
                 this.curVarUserHistory = data;
                 this.$refs.copyhash.setAttribute('data-clipboard-text', this.curVarUserHistoryBlockHash);
-            },            
+            },
             varHistory: function (data) {
                 this.isShowHValidatePop = true;
                 this.curVarHistory = data;
