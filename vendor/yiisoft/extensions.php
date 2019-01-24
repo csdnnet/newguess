@@ -111,4 +111,13 @@ return array (
       '@linslin/yii2/curl' => $vendorDir . '/linslin/yii2-curl',
     ),
   ),
+  'aki/yii2-vue' => 
+  array (
+    'name' => 'aki/yii2-vue',
+    'version' => '0.5.1.0',
+    'alias' => 
+    array (
+      '@aki/vue' => $vendorDir . '/aki/yii2-vue',
+    ),
+  ),
 );

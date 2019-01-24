@@ -31,6 +31,10 @@ class ComposerStaticInite7bbc9e18f4d13c4675486b0c8f56260
         array (
             'cebe\\markdown\\' => 14,
         ),
+        'a' => 
+        array (
+            'aki\\vue\\' => 8,
+        ),
         'F' => 
         array (
             'Faker\\' => 6,
@@ -81,6 +85,10 @@ class ComposerStaticInite7bbc9e18f4d13c4675486b0c8f56260
         'cebe\\markdown\\' => 
         array (
             0 => __DIR__ . '/..' . '/cebe/markdown',
+        ),
+        'aki\\vue\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/aki/yii2-vue',
         ),
         'Faker\\' => 
         array (

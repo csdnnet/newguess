@@ -4,8 +4,102 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b7d5e6ddb0649df51337f9716c1fa98",
+    "content-hash": "eeb0b985eff5791ae73f7124a9ca13b2",
     "packages": [
+        {
+            "name": "aki/yii2-vue",
+            "version": "0.5.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/akbarjoudi/yii2-vue.git",
+                "reference": "e79db6443791db1c4243f79d74fa3f6f3f8799b3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/akbarjoudi/yii2-vue/zipball/e79db6443791db1c4243f79d74fa3f6f3f8799b3",
+                "reference": "e79db6443791db1c4243f79d74fa3f6f3f8799b3",
+                "shasum": ""
+            },
+            "require": {
+                "bower-asset/axios": "*",
+                "bower-asset/vue": "*",
+                "yiisoft/yii2": "*"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "aki\\vue\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "LGPL-3.0+"
+            ],
+            "authors": [
+                {
+                    "name": "akbar joudi",
+                    "email": "akbar.joody@gmail.com"
+                }
+            ],
+            "description": "for yii2 web application ",
+            "keywords": [
+                " akbar-joudi",
+                " vue.js",
+                " vuejs",
+                " yii2",
+                " yii2-vue",
+                "vue",
+                "yii2"
+            ],
+            "time": "2018-01-23T13:00:28+00:00"
+        },
+        {
+            "name": "bower-asset/axios",
+            "version": "v0.18.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/axios/axios.git",
+                "reference": "d59c70fdfd35106130e9f783d0dbdcddd145b58f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/axios/axios/zipball/d59c70fdfd35106130e9f783d0dbdcddd145b58f",
+                "reference": "d59c70fdfd35106130e9f783d0dbdcddd145b58f",
+                "shasum": ""
+            },
+            "type": "bower-asset-library",
+            "extra": {
+                "bower-asset-main": "./dist/axios.js",
+                "bower-asset-ignore": [
+                    "**/.*",
+                    "*.iml",
+                    "examples",
+                    "lib",
+                    "node_modules",
+                    "sandbox",
+                    "test",
+                    "CONTRIBUTING.md",
+                    "COOKBOOK.md",
+                    "Gruntfile.js",
+                    "index.js",
+                    "karma.conf.js",
+                    "package.json",
+                    "webpack.*.js"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Promise based HTTP client for the browser and node.js",
+            "keywords": [
+                "ajax",
+                "http",
+                "node",
+                "promise",
+                "xhr"
+            ],
+            "time": "2018-02-19T23:23:58+00:00"
+        },
         {
             "name": "bower-asset/bootstrap",
             "version": "v3.3.7",
@@ -174,6 +268,22 @@
                     "package.json"
                 ]
             }
+        },
+        {
+            "name": "bower-asset/vue",
+            "version": "v2.5.22",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/vuejs/vue.git",
+                "reference": "99343f9b48048c459c2021d25d25a8cbc86d2f32"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/vuejs/vue/zipball/99343f9b48048c459c2021d25d25a8cbc86d2f32",
+                "reference": "99343f9b48048c459c2021d25d25a8cbc86d2f32",
+                "shasum": ""
+            },
+            "type": "bower-asset-library"
         },
         {
             "name": "bower-asset/yii2-pjax",
