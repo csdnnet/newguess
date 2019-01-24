@@ -293,6 +293,7 @@
                         self.autoTap = false;
                         self.isShowLoading = false;
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                        console.log('4');
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
@@ -300,6 +301,7 @@
                         console.log('锁');
                         return;
                     }
+                    console.log('2');
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
