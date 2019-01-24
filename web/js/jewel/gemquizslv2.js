@@ -274,6 +274,7 @@
                     console.log('发起自动投入请求');
                     var myturn = self.myturn;
                     if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
+                        console.log('已投注');
                         return;
                     }
 
@@ -296,7 +297,8 @@
                     }
                     self.hasTapNum_auto = self.turnId;
                     if (self.autoBetLock) {
-                        return
+                        console.log('锁');
+                        return;
                     }
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
