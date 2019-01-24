@@ -25,7 +25,7 @@
         getData: null,
         timeDown: null,
     };
-    
+
     var mainCon = new Vue({
         el: '#guess',
         data: {
@@ -128,7 +128,8 @@
             autoTap: false,//开启自动下注
             hasauotoTap: false,//已经确认过开启自动下注
             autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
-            autotimes: 1.00 . toFixed(2),//倍投倍率
+            autotimes: 1.00.toFixed(2),//倍投倍率
+            autoBetLock: false,
             hasTapNum_auto: -1,//已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false,//切换自动下注弹窗显示隐藏
@@ -194,8 +195,8 @@
                     this.autotimes = 1.00;
                 } else {
                     var array = val.split(".");
-                    if((array.length > 1 && array[1].length > 2) || array.length >2){
-                        val = array[0] + "." +array[1].substr(0,2);
+                    if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
+                        val = array[0] + "." + array[1].substr(0, 2);
                         this.autotimes = val;
                     }
                 }
@@ -254,8 +255,8 @@
                     this.autotimes = 2.00;
                 } else {
                     var array = val.split(".");
-                    if((array.length > 1 && array[1].length > 2) || array.length >2){
-                        val = array[0] + "." +array[1].substr(0,2);
+                    if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
+                        val = array[0] + "." + array[1].substr(0, 2);
                         this.autotimes = val;
                     }
                 }
@@ -271,11 +272,11 @@
                 if (shouldhttpaction) {
                     //发起自动投入请求
                     console.log('发起自动投入请求');
-                    var myturn = self.myturn;
-                    if(myturn['1']+myturn['2']+myturn['3']+myturn['4']>0){
+                    var myturn = this.myturn;
+                    if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
+                        console.log('已投注');
                         return;
                     }
-                    
                     var self = this;
                     self.isShowLoading = true;
                     /*投入请求*/
@@ -294,11 +295,18 @@
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
+                    if (self.autoBetLock) {
+                        return;
+                    }
+                    self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.autoBetLock = false;
                             self.isShowLoading = false;
+                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
+                            self.autoBetLock = false;
                             self.autoBet();
                             self.hasTapNum_auto = -1;
                             self.isShowLoading = false;
@@ -629,8 +637,8 @@
                             default:
                         }
                     },
-                        function (err) {
-                        });
+                    function (err) {
+                    });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -646,10 +654,10 @@
                             var a2 = genFloat(data.myturn['2'] * self.autotimes);
                             var a3 = genFloat(data.myturn['3'] * self.autotimes);
                             var a4 = genFloat(data.myturn['4'] * self.autotimes);
-                            self.$set(self.autoturn, '1', a1 > 100 ? 100 : a1 );
-                            self.$set(self.autoturn, '2', a2 > 100 ? 100 : a2 );
-                            self.$set(self.autoturn, '3', a3 > 100 ? 100 : a3 );
-                            self.$set(self.autoturn, '4', a4 > 100 ? 100 : a4 );
+                            self.$set(self.autoturn, '1', a1 > 100 ? 100 : a1);
+                            self.$set(self.autoturn, '2', a2 > 100 ? 100 : a2);
+                            self.$set(self.autoturn, '3', a3 > 100 ? 100 : a3);
+                            self.$set(self.autoturn, '4', a4 > 100 ? 100 : a4);
                         }
                         break;
                     /*本局结束*/
@@ -749,7 +757,7 @@
                     this.isShowNGetGemPop = true;
                 } else {
                     this.isShowGetGemPop = true;
-                    if(this.winAfterCancell){
+                    if (this.winAfterCancell) {
                         this.autoTap = false;
                     }
                 }
