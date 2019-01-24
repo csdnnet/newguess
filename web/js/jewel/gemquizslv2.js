@@ -271,13 +271,12 @@
                 }
                 if (shouldhttpaction) {
                     //发起自动投入请求
-                    console.log('发起自动1111投入请求');
-                    var myturn = self.myturn;
-                    // if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
-                    //     console.log('已投注');
-                    //     return;
-                    // }
-                    console.log('1');
+                    console.log('发起自动投入请求');
+                    var myturn = this.myturn;
+                    if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
+                        console.log('已投注');
+                        return;
+                    }
                     var self = this;
                     self.isShowLoading = true;
                     /*投入请求*/
@@ -285,7 +284,6 @@
                         roundid: self.roundId,
                         turnid: self.turnId,
                     };
-                    console.log('2');
                     reqData.click1 = genFloat(self.autoturn['1']) > 100 ? 100 : genFloat(self.autoturn['1']);
                     reqData.click2 = genFloat(self.autoturn['2']) > 100 ? 100 : genFloat(self.autoturn['2']);
                     reqData.click3 = genFloat(self.autoturn['3']) > 100 ? 100 : genFloat(self.autoturn['3']);
@@ -294,16 +292,12 @@
                         self.autoTap = false;
                         self.isShowLoading = false;
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
-                        console.log('3');
                         return;
                     }
-                    console.log('4');
                     self.hasTapNum_auto = self.turnId;
                     if (self.autoBetLock) {
-                        console.log('锁');
                         return;
                     }
-                    console.log('5');
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
