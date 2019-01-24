@@ -271,7 +271,7 @@
                 }
                 if (shouldhttpaction) {
                     //发起自动投入请求
-                    console.log('发起自动投入请求');
+                    console.log('发起自动1111投入请求');
                     var myturn = self.myturn;
                     if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
                         console.log('已投注');
