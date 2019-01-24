@@ -452,6 +452,9 @@ html,body{ height:100%;}
 .re-thead tr th:nth-child(5){ width: 10%; }
 .re-thead tr th:nth-child(6){ width: 10%; }
 
+.autoQuizBox { position: relative; padding-left: 40px; }
+.autoQuizBox input+span { display: inline-block; background-color: #fff; border-radius: 3px; width: 30px; height: 30px; border: 1px solid #0D1529; color: #0D1529; position: absolute; top: 5px; left: 0; }
+.autoQuizBox input:checked+span:after { content: '\2714'; position: absolute; font-size: 32px; left: 0; top: -6px; }
 
 /*wzk*/
 .configScroll::-webkit-scrollbar{width:4px;height:4px}

@@ -594,16 +594,20 @@ class JewelController extends SiteController {
 
                 $filecache = Yii::$app->redisCache;
 
-                $date     = date("Y-m-d");
-                $workdate = '2019-01-23';
-                $worktime = strtotime("2019-01-23 21:00:00");
-                if ($date     = $workdate && time() < $worktime) {
-                    $voucher = $filecache->get(__METHOD__ . "_voucher_" . $userid);
-                    if (!$voucher) {
-                        $voucher['expire'] = strtotime("2019-01-24 00:00:00");
-                        $filecache->set(__METHOD__ . "_voucher_" . $userid, $voucher, 12 * 60 * 60);
-                        $ret               = ['r' => 100, 'rd' => '今晚九点，来幸运矿工抢2000GXC！约么？'];
-                        return $ret;
+                $date         = date("Y-m-d");
+                $workdatelist = ['2019-01-24', '2019-01-25', '2019-01-26', '2019-01-27'];
+                if (in_array($date, $workdatelist)) {
+                    $time      = time();
+                    $workstime = strtotime($date . " 12:00:00");
+                    $worketime = strtotime($date . " 21:00:00");
+                    if ($time > $workstime && $time < $worketime) {
+                        $voucher = $filecache->get(__METHOD__ . "_voucher_" . $userid);
+                        if (!$voucher) {
+                            $voucher['expire'] = strtotime($date . " 00:00:00");
+                            $filecache->set(__METHOD__ . "_voucher_" . $userid, $voucher, 12 * 60 * 60);
+                            $ret               = ['r' => 100, 'rd' => '今晚九点，来幸运矿工抢2000GXC！约么？'];
+                            return $ret;
+                        }
                     }
                 }
 
@@ -1345,7 +1349,7 @@ class JewelController extends SiteController {
                 $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and extint>0 group by extint";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                if ($result) {
+                if ($result && count($result)) {
                     foreach ($result as $i => $value) {
                         $rst['userid']      = $value['userid'];
                         $rst['sharedaward'] = $value['sharedaward'];
@@ -1360,7 +1364,7 @@ class JewelController extends SiteController {
                 $time   = strtotime("-1 month", time());
                 $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint>0 group by extint";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                if ($result) {
+                if ($result && count($result)) {
                     foreach ($result as $i => $value) {
                         $rst['userid']      = $value['userid'];
                         $rst['sharedaward'] = $value['sharedaward'];
