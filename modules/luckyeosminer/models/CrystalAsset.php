@@ -37,17 +37,13 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    public static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'eosluckymniner',
-    );
+    const OSS_CRYSTAL_ACTION = 'eosluckymniner';
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PRIVATE_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PRIVATE KEY-----
+    const OSS_CRYSTAL_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
 MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmyNzRyPDyvVT+
 oSoRfMAptubP2erIpcSSRvyBDE6cUF18pLNEif5lBat0UmtAjb2qjgI/Q7EC0TE1
 y4UYohaoPaoInYgP6KrJNxHjtg6rmHOOM2IJF23iKU+G6Q7s6EomoLfcDDWCxk01
@@ -74,16 +70,13 @@ g/d6EOZ/rshY2ZaX+6fE1wBL13OzSL1HN/2sPYECgYEAweHy3kdFPBeGvF4S4b5a
 zUS8iUdW8uTFYyUEH2k/9OGTvsfupptJkAZ7+LEL90BZauIazKBHEfW/zUlNpEQZ
 pBXBw+WhQF+O3o11dw4o4aiOLfQgfD2vNil+V3Cj5zk3IXC4FlKjCDWmKIo2/nNi
 +ooaDrOo6+Kms5avn9mdPN0=
------END PRIVATE KEY-----"
-    );
+-----END PRIVATE KEY-----";
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PUBLIC_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PUBLIC KEY-----
+    const OSS_CRYSTAL_PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApsjc0cjw8r1U/qEqEXzA
 Kbbmz9nqyKXEkkb8gQxOnFBdfKSzRIn+ZQWrdFJrQI29qo4CP0OxAtExNcuFGKIW
 qD2qCJ2ID+iqyTcR47YOq5hzjjNiCRdt4ilPhukO7OhKJqC33Aw1gsZNNSmL7mW6
@@ -91,76 +84,44 @@ wgz2x7HOUtWXzruznBa2bIRJdRERv2QfmZTua6MUuW1rxNCk8DAT6kd0V2zeNCxm
 yOJNg4RKdU5bszxMtwf4HyndbJ8bEXg3qmBR0yLVNO6IuhfWgFcoG7F7gh1WeW29
 UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
 7wIDAQAB
------END PUBLIC KEY-----"
-    );
-
-    /**
-     * pay type
-     */
-    const OSS_CRYSTAL_PAY_CRYSTAL = 1; //pay crystal
-
-    /**
-     *
-     * settlement action by pay type
-     */
-
-    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/add',
-    );
-
-    /**
-     *
-     * query typy by pay type
-     */
-    public static $OSS_CRYSTAL_QUERY_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/query',
-    );
+-----END PUBLIC KEY-----";
 
     /**
      *
      * OSS domain
      */
-    public $oss_domain;
+    private $oss_domain;
 
     /**
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    public $appid = "eosluckymniner";
+    private $appid = null;
 
     /**
      *
      * private key ,every game or other action ,you can get a private key from OSS SERVER (lujing)
      */
-    public $private_key = null;
-    public $public_key  = null;
-
-    /**
-     * type id
-     */
-    public $typeid = -1;
+    private $private_key = null;
+    private $public_key  = null;
 
     /**
      *
      * action pay type 
      */
-    public $pay_type         = null;
-    private static $instance = [];
+    private static $instance = false;
+    private $aop;
 
     /**
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
-    public static function getInstance($typeid = 0) {
-        if (!isset(self::$OSS_CRYSTAL_ACTION[$typeid]) || !isset(self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid])) {
-            throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
-        }
-        if (!isset(self::$instance[$typeid])) {
+    public static function getInstance() {
+        if (self::$instance) {
             $instance              = new CrystalAsset();
-            $instance->appid       = self::$OSS_CRYSTAL_ACTION[$typeid];
-            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->typeid      = intval($typeid);
+            $instance->appid       = self::OSS_CRYSTAL_ACTION;
+            $instance->private_key = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->public_key  = self::OSS_CRYSTAL_PRIVATE_KEY;
             $domain                = Yii::$app->params['eos_pay_domain'];
             $domains               = [];
             if (!is_array($domain)) {
@@ -168,10 +129,13 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             } else {
                 $domains = $domain;
             }
-            $instance->oss_domain    = $domains;
-            self::$instance[$typeid] = $instance;
+            $instance->oss_domain         = $domains;
+            $instance->aop                = new \app\modules\luckyeosminer\components\AopClient();
+            $instance->aop->rsaPrivateKey = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->aop->appId         = self::OSS_CRYSTAL_ACTION;
+            self::$instance               = $instance;
         }
-        return self::$instance[$typeid];
+        return self::$instance;
     }
 
     /**
@@ -226,11 +190,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      */
     public function getBlock($blockNum = '') {
         try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
+            $aop    = $this->aop;
+            $result = null;
+            $params = [];
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/eos/blockInfo";
@@ -265,11 +227,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      */
     public function getBetList($account = '', $page = 0, $size = 100) {
         try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
+            $aop    = $this->aop;
+            $result = null;
+            $params = [];
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/eos/betList";
@@ -300,14 +260,12 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit, $lowerLimit) {
+    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit = 100, $lowerLimit = 0.1) {
         try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            $periodNum          = $roundid * 1000 + $turnid;
+            $aop       = $this->aop;
+            $result    = null;
+            $params    = [];
+            $periodNum = $roundid * 1000 + $turnid;
 
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
@@ -343,12 +301,10 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      */
     public function getSettleInfo($roundid, $turnid) {
         try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            $periodNum          = $roundid * 1000 + $turnid;
+            $aop       = $this->aop;
+            $result    = null;
+            $params    = [];
+            $periodNum = $roundid * 1000 + $turnid;
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/eos/settleInfo";
@@ -377,14 +333,12 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getRealBet($roundid, $turnid) {
+    public function getRealBet($startBlockNum, $endBlockNum) {
         try {
-            $aop                = new \app\modules\luckyeosminer\components\AopClient();
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            $periodNum          = $roundid * 1000 + $turnid;
+            $aop       = $this->aop;
+            $result    = null;
+            $params    = [];
+            $periodNum = $roundid * 1000 + $turnid;
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl         = "{$item}/eos/settleInfo";

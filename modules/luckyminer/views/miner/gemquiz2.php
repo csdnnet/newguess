@@ -7,20 +7,12 @@ $bundler       = AppAssetN::register($this);
 $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
-if (YII_ENV_DEV) {
     $bundler->css[] = 'css/miner/public.css';
     $bundler->css[] = 'css/miner/gemquizslv.css';
     $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
     // $bundler->js[] = 'js/lib/vue.min.js';
     $bundler->js[]  = 'js/lib/vue-resource.min.js';
     $bundler->js[]  = 'js/miner/gemquizslv2.js';
-} else {
-    $bundler->css[] = 'css/miner/public.min.css';
-    $bundler->css[] = 'css/miner/gemquizslv.min.css';
-    $bundler->js[]  = 'js/lib/vue.min.js';
-    $bundler->js[]  = 'js/lib/vue-resource.min.js';
-    $bundler->js[]  = 'js/miner/gemquizslv2.min.js';
-}
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -348,7 +340,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em>GXC</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
@@ -356,7 +348,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 &nbsp;
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>下局投入 铁矿：{{autoturn['1']}}，银矿{{autoturn['2']}}，金矿{{autoturn['3']}}，钻石{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
+                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
                                     </div>
                                 </div>
                             </div>
@@ -525,7 +517,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <div class="quiz-pop autoinfopop" style="display:none;" v-show="showAutoInfo">
                 <div class="g-popwp">
                     <div class="g-pop-main-big-tit">
-                        <h1>自动下注确认</h1>
+                        <h1>自动投入确认</h1>
                         <div class="settings">
                        <p>自动投入信息：(单位EOS)</p>
                        <div class="vals">
@@ -554,7 +546,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <label for="autoQuiz">
                                 <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
                                 <span></span>
-                                中奖后自动取消自动投注
+                                中奖后自动取消自动投入
                             </label>
                         </div>
                     </div>
@@ -565,7 +557,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <li>4.如余额不足，将自动关闭自动投入。 </li>
                         <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
                         <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
-                        <li>特别注意：自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
+                        <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
                     </ul>
                     <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>

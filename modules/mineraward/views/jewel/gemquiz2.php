@@ -7,8 +7,8 @@ $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/miner/public.css';
-$bundler->css[] = 'css/miner/gemquizslv.css';
+$bundler->css[] = 'css/jewel/public.css';
+$bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
@@ -552,7 +552,7 @@ echo "var isDev=false;";
                         <li>4.如余额不足，将自动关闭自动投入。 </li>
                         <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
                         <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
-                        <li>特别注意：自动投注开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
+                        <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
                     </ul>
                     <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>

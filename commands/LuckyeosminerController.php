@@ -40,7 +40,7 @@ class LuckyeosminerController extends Controller {
      * @param type $filename
      */
     public function log($str, $filename = false) {
-        $log_file = $filename ? $filename : Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
+        $log_file = $filename ? $filename : "/data/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
         if ($this->isWin()) {
             echo $str;
         } else {
@@ -59,7 +59,7 @@ class LuckyeosminerController extends Controller {
             return false;
         }
         for ($i = 0; $i < 10; $i++) {
-            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
+            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
             if ($ret && isset($ret['headBlockNum'])) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
                 return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
@@ -75,7 +75,7 @@ class LuckyeosminerController extends Controller {
         $binfo = $cache->get($key);
         if (!$binfo) {
             for ($i = 0; $i < 10; $i++) {
-                $binfo = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
+                $binfo = CrystalAsset::getInstance()->getBlock();
                 if ($binfo && isset($binfo['headBlockNum'])) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;
@@ -100,19 +100,37 @@ class LuckyeosminerController extends Controller {
      * @param type $bidend
      * @return boolean
      */
-    public function waitBlock($bidend, $updateBet) {
-        $nid  = $this->getBlockId();
-        $left = $bidend - $nid;
+    public function waitBlock($start_block, $wait_block_no, $updateBet) {
+        $oldbet = 0;
+        $nid    = $this->getBlockId();
+        $left   = $start_block + $wait_block_no - $nid;
         $this->log(date('H:i:s') . " \t waitBlock 开始休息等待{$left}区块 \n");
         while (true) {
-            if ($updateBet) {
-                $sql = "update " . TGuessJewel::getTableName()
-                        . " set status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " where roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_GUESSING;
+            if ($updateBet && $oldbet < $nid) {
+                $instance = CrystalAsset::instance();
+                $list     = $instance->getRealBet($start_block, $start_block + $wait_block_no);
+
+                /**
+                  'roundid' => "int(11) NOT NULL",
+                  'turnid'  => "int(11) NOT NULL",
+                  'account' => "varchar(64) NOT NULL",
+                  'txid'    => "varchar(128) NOT NULL",
+                  'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
+                  'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
+                  'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
+                  'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
+                  'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
+                  'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
+                  'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
+                 */
+                $sql    = "insert into  " . TGuessJewel::getTableName()
+                        . " (roundid,turnid,account,txid,box1,box2,box3,box4,status,ctime,expire)value(:roundid,:turnid,:account,:txid,:box1,:box2,:box3,:box4,:status,:ctime,:expire)";
                 TGuessJewel::getDb()->createCommand($sql)->execute();
+                $oldbet = $nid;
             }
 
             $this->log(".{$nid}.");
-            if ($nid >= $bidend) {
+            if ($nid >= $start_block + $wait_block_no) {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
                 return true;
             }
@@ -346,7 +364,7 @@ class LuckyeosminerController extends Controller {
                                 $start_block = $lastguessJewel['start_block'];
                                 $nbid        = $this->getBlockId();
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 允许投注倒计" . ( ($start_block + $lastguessJewel['expire_block_no']) - $nbid) . "个区块\n");
-                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], true);
+                                $this->waitBlock($start_block, $lastguessJewel['expire_block_no'], true);
 
                                 //准备结算 先锁定规则
                                 $str = date('H:i:s') . " \t" . ($step++) . " 停止允许投注，准备结算 \n";
@@ -692,7 +710,7 @@ class LuckyeosminerController extends Controller {
         date_default_timezone_set('Asia/Shanghai');
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid} begin\n";
         while (true) {
-            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $crystalassetinstance = CrystalAsset::getInstance();
 
             $status = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
             $sql    = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status and pid=0 limit 100";

@@ -52,6 +52,7 @@ class TGuessJewel extends CGameActiveRecord {
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
                     'account' => "varchar(64) NOT NULL",
+                    'txid'    => "varchar(128) NOT NULL",
                     'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
                     'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
                     'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
@@ -65,7 +66,7 @@ class TGuessJewel extends CGameActiveRecord {
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account', 'txid'))->execute();
                 $command->createIndex("index_userid", $tableName, array('account'))->execute();
                 $command->createIndex("index_type", $tableName, array('type'))->execute();
             }

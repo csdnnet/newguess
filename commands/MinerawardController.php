@@ -56,7 +56,7 @@ class MinerawardController extends Controller {
     private function getHash($blockNum = false) {
         for ($i = 0; $i < 20; $i++) {
             $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum']) && !!$ret['headBlockId']) {
+            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
                 return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
             }
@@ -73,7 +73,7 @@ class MinerawardController extends Controller {
         if (!$binfo) {
             for ($i = 0; $i < 10; $i++) {
                 $binfo = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
-                if ($binfo && isset($binfo['headBlockNum'])) {
+                if ($binfo && isset($binfo['headBlockNum']) && $binfo['headBlockNum'] && $binfo['headBlockId'] && $binfo['timestamp'] && strlen($binfo['headBlockId']) > 10) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;
                 }
@@ -899,7 +899,7 @@ class MinerawardController extends Controller {
 
     public function actionRebug() {
 
-        $sql = "select * from " . TGuessJewelRound::tableName() . " where ctime>1548184016 and ctime<1548196704 ";
+        $sql = "select * from " . TGuessJewelRound::tableName() . " where settlement_block='false' ";
         $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $id => $value) {
             $step        = 0;
@@ -911,6 +911,9 @@ class MinerawardController extends Controller {
             echo date('H:i:s') . " \t" . ($step++) . "roundid:{$roundid} turnid:{$turnid} 获取开奖区块{$opbid}信息\n";
             $this->waitBlock($opbid);
             $blockinfo = $this->getHash($opbid);
+            if(!$blockinfo){
+                continue;
+            }
             $blockhash = $blockinfo['blockHash'];
 
             $crc16     = \app\models\CUtil::genCRC($blockhash);
@@ -939,6 +942,8 @@ class MinerawardController extends Controller {
             $command->bindParam(':turnid', $turnid);
             $command->execute();
             echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
+
+            TGuessJewel::getDb()->createCommand("update ".TGuessJewel::tableName()." set pid=0 where roundid={$roundid} and turnid={$turnid}")->execute();
         }
     }
 

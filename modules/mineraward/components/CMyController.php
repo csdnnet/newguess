@@ -163,13 +163,12 @@ class CMyController extends Controller {
         $info      = $filecache->get($key);
         if (!$info) {
             $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum'])) {
+            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] > 0 && isset($ret['headBlockId']) && $ret['headBlockId']) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
                 $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
                 $filecache->set($key, $info, 1);
             }
         }
-
         return $info;
     }
 

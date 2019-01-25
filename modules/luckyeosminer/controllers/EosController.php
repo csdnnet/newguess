@@ -35,44 +35,17 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return parent::afterAction($action, $r);
     }
 
-    public function actionGemquiz() {
+    public function actionIndex() {
 
         $this->layout = false;
-        $agent        = $this->getRequestParam('get', 'agent', null);
-        $shared       = $this->getRequestParam('get', 'shared', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            if ($shared) {
-                Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                    'name'     => "shared",
-                    'value'    => $shared,
-                    'path'     => '/',
-                    'domain'   => Yii::$app->params['root_domain'],
-                    'expire'   => time() + 3600 * 24 * 7,
-                    'httpOnly' => FALSE,
-                    'secure'   => YII_ENV == "prod" ? true : false
-                ]));
-            }
-            return $this->redirect(GXCApi::getAuthUrl());
-        }
-        $user_id = $this->get_user_id();
-
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        $server       = new CFrequency();
+        $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             return $ret;
         }
 
-        if ($shared)
-            $_COOKIE["shared"] = $shared;
-        $code              = TGameUser::getSharedCodeByUserid($user_id);
-
-        if (YII_DEBUG) {
-            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'account' => $user_id]);
-        } else {
-            return $this->render('gemquiz2min', ['agent' => $agent, 'code' => $code, 'account' => $user_id]);
-        }
+        return $this->render('index');
     }
 
     //个人中心
@@ -120,7 +93,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 ];
             }
             try {
-                $account     = $this->get_user_id();
+                $account    = $this->get_user_id();
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
@@ -316,7 +289,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
 
             try {
-                $account     = $this->get_user_id();
+                $account    = $this->get_user_id();
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
@@ -557,7 +530,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $ret       = array();
-            $account    = $this->get_user_id();
+            $account   = $this->get_user_id();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account);
             if (!$frequency) {
@@ -866,7 +839,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $account = $this->get_user_id();
-            $server = new CFrequency();
+            $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
@@ -895,7 +868,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
             $account = $this->get_user_id();
-            $server = new CFrequency();
+            $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
@@ -943,7 +916,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
             $account = $this->get_user_id();
-            $server = new CFrequency();
+            $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
@@ -1045,7 +1018,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $account = $this->get_user_id();
-            $server = new CFrequency();
+            $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
@@ -1151,8 +1124,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
             }
             $account = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
@@ -1186,8 +1159,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 return array('r' => -2, 'rd' => "提现额小于1，无法提现");
             }
             $account = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
@@ -1207,7 +1180,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account = $this->get_user_id();
-            $result = TGameUser::getDetailInfo($account);
+            $result  = TGameUser::getDetailInfo($account);
             if ($result) {
                 return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => $result['headimg']];
             }
@@ -1220,7 +1193,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account = $this->get_user_id();
-            $code   = TGameUser::getSharedCodeByUserid($account);
+            $code    = TGameUser::getSharedCodeByUserid($account);
             if ($code) {
                 return ['r' => 0, 'rd' => "OK", 'code' => $code];
             }
@@ -1236,7 +1209,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionUserHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account     = $this->get_user_id();
+            $account    = $this->get_user_id();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
@@ -1300,7 +1273,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionSharedHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account     = $this->get_user_id();
+            $account    = $this->get_user_id();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
@@ -1309,7 +1282,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
                 if ($result) {
                     foreach ($result as $i => $value) {
-                        $rst['account']      = $value['account'];
+                        $rst['account']     = $value['account'];
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['account'];
@@ -1324,7 +1297,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($result) {
                     foreach ($result as $i => $value) {
-                        $rst['account']      = $value['account'];
+                        $rst['account']     = $value['account'];
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['account'];
@@ -1350,7 +1323,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if (($ret['r'] == 0)) {
             $shareid = floatval($this->getRequestParam('default', 'account', 0));
             if ($shareid) {
-                $account     = $this->get_user_id();
+                $account    = $this->get_user_id();
                 $filecache  = Yii::$app->redisCache;
                 $lastrecord = $filecache->get(__METHOD__ . $account . $shareid);
                 if (!$lastrecord) {
