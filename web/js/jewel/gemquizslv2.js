@@ -637,8 +637,8 @@
                             default:
                         }
                     },
-                    function (err) {
-                    });
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -748,7 +748,7 @@
             info: function () { },
             /*结果页弹层*/
             gem: function () {
-                if (this.my === 0) {
+                if (this.my < 0.01) {
                     if (this.myturn[1] !== 0 || this.myturn[2] !== 0 || this.myturn[3] !== 0 || this.myturn[4] !== 0) {
                         this.textTipResult = '很遗憾，您没有获得收益';
                     } else {
