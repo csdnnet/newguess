@@ -981,4 +981,17 @@ class MinerawardController extends Controller {
         }
     }
 
+    public function actionRebug3() {
+        //结算已经结束，进入返奖、统计、准备下局环境过程
+        //轮统计
+       // $list = [[290, 51], [281, 87], [281, 96], [282, 15], [282, 57], [285, 80], [250, 82], [280, 84], [252, 40], [278, 18], [278, 96], [279, 14], [280, 22], [280, 30], [280, 80], [280, 85], [280, 95], [281, 11]];
+        $list = [[285, 80]];
+        foreach ($list as $value) {
+            $roundid = $value[0];
+            $turnid  = $value[1];
+            $sql     = "update " . TGuessJewel::tableName() . " set status=1 where roundid={$roundid} and turnid={$turnid}";
+            TGuessJewel::getDb()->createCommand($sql)->execute();
+        }
+    }
+
 }
