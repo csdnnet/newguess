@@ -380,7 +380,11 @@ class MinerawardController extends Controller {
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
                                 $settlement_block = json_encode($blockinfo);
-
+                                if (!$settlement_block) {
+                                    $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    break;
+                                }
                                 $sql     = "update " . TGuessJewelRound::getTableName()
                                         . " set settlement_block=:settlement_block,resultboxid=:resultboxid WHERE roundid=:roundid AND turnid=:turnid";
                                 $command = TGuessJewelRound::getDb()->createCommand($sql);
@@ -911,7 +915,7 @@ class MinerawardController extends Controller {
             echo date('H:i:s') . " \t" . ($step++) . "roundid:{$roundid} turnid:{$turnid} 获取开奖区块{$opbid}信息\n";
             $this->waitBlock($opbid);
             $blockinfo = $this->getHash($opbid);
-            if(!$blockinfo){
+            if (!$blockinfo) {
                 continue;
             }
             $blockhash = $blockinfo['blockHash'];
@@ -943,7 +947,7 @@ class MinerawardController extends Controller {
             $command->execute();
             echo date('H:i:s') . " \t" . ($step++) . " 得到开奖结果{$resultboxid}\n";
 
-            TGuessJewel::getDb()->createCommand("update ".TGuessJewel::tableName()." set pid=0 where roundid={$roundid} and turnid={$turnid}")->execute();
+            TGuessJewel::getDb()->createCommand("update " . TGuessJewel::tableName() . " set pid=0 where roundid={$roundid} and turnid={$turnid}")->execute();
         }
     }
 

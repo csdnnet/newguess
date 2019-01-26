@@ -627,18 +627,18 @@
             getUserHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getUserHistory, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.userHistory = data.history;
-                                    break;
-                                default:
-                            }
-                        },
-                                function (err) {
-                                });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.userHistory = data.history;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -748,7 +748,7 @@
             info: function () { },
             /*结果页弹层*/
             gem: function () {
-                if (this.my < 0.01) {
+                if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
                     } else {
