@@ -453,7 +453,7 @@
                                     self.myturn = data.myturn || {1: 0, 2: 0, 3: 0, 4: 0};
                                     self.result = data.chess;
                                     self.turn = data.turn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.my = data.my;
+                                    self.my = data.my || 0;
                                     self.round = data.round;
                                     self.lastround = data.lastround;
                                     self.roundId = data.roundid;
