@@ -453,7 +453,7 @@
                                     self.myturn = data.myturn || {1: 0, 2: 0, 3: 0, 4: 0};
                                     self.result = data.chess;
                                     self.turn = data.turn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.my = data.my;
+                                    self.my = data.my || 0;
                                     self.round = data.round;
                                     self.lastround = data.lastround;
                                     self.roundId = data.roundid;
@@ -627,18 +627,18 @@
             getUserHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getUserHistory, {
-                }, { emulateJSON: true })
-                    .then(function (ret) {
-                        var data = ret.body.data;
-                        switch (ret.body.r) {
-                            case 0:
-                                self.userHistory = data.history;
-                                break;
-                            default:
-                        }
-                    },
-                        function (err) {
-                        });
+                }, {emulateJSON: true})
+                        .then(function (ret) {
+                            var data = ret.body.data;
+                            switch (ret.body.r) {
+                                case 0:
+                                    self.userHistory = data.history;
+                                    break;
+                                default:
+                            }
+                        },
+                                function (err) {
+                                });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -748,6 +748,9 @@
             info: function () { },
             /*结果页弹层*/
             gem: function () {
+                this.isShowNGetGemPop = false;
+                this.isShowGetGemPop = false;
+               
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
@@ -757,6 +760,7 @@
                     this.isShowNGetGemPop = true;
                 } else {
                     this.isShowGetGemPop = true;
+                    isDev && console.log(this.my);
                     if (this.winAfterCancell) {
                         this.autoTap = false;
                     }

@@ -6,7 +6,7 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
-YII_DEBUG && ($userid==66655) &&  $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 66655))&& $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/jewel/public.css';
 $bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -28,8 +28,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
         <style></style>
         <script type="text/javascript">
 <?php
-echo "var auth_url='".\app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
-echo "var isDev=false;";
+echo "var auth_url='" . \app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
+echo "var isDev=" . (YII_DEBUG || ($userid == 66655) ? "true" : "false");
 ?>
         </script>
         <?php $this->head() ?>
@@ -532,29 +532,29 @@ echo "var isDev=false;";
                                     <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
 
+                            </div>
+                            <div>
+                                <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
+                                倍
+                            </div>
+                            <div class="autoQuizBox" >
+                                <label for="autoQuiz">
+                                    <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
+                                    <span></span>
+                                    中奖后自动取消自动投入
+                                </label>
+                            </div>
                         </div>
-                        <div>
-                            <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
-                            倍
-                        </div>
-                        <div class="autoQuizBox" >
-                            <label for="autoQuiz">
-                                <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
-                                <span></span>
-                                中奖后自动取消自动投入
-                            </label>
-                        </div>
-                    </div>
-                    <ul class="quiz-help-list">
-                        <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
-                        <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
-                        <li>3.自动投入开启后，优惠券将无法使用。 </li>
-                        <li>4.如余额不足，将自动关闭自动投入。 </li>
-                        <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
-                        <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
-                        <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
-                    </ul>
-                    <div class="confirmAuto" @click="emitSettingFun">确认</div>
+                        <ul class="quiz-help-list">
+                            <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
+                            <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
+                            <li>3.自动投入开启后，优惠券将无法使用。 </li>
+                            <li>4.如余额不足，将自动关闭自动投入。 </li>
+                            <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
+                            <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
+                            <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
+                        </ul>
+                        <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
                     </div>
                 </div>
@@ -779,7 +779,7 @@ echo "var isDev=false;";
 
         </div>
         <?php $this->endBody() ?>
-        <?php if (YII_DEBUG && ($userid==66655)) { ?>
+        <?php if (YII_DEBUG || ($userid == 66655)) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();
