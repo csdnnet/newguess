@@ -151,7 +151,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
-    public static function getInstance($typeid = 0) {
+    public static function getInstance($typeid = 0)
+    {
         if (!isset(self::$OSS_CRYSTAL_ACTION[$typeid]) || !isset(self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid])) {
             throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
         }
@@ -179,9 +180,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param args 参数数组
      * @param $exclude_keys 排除key数组
      */
-    public function formatUrlParams($args, $exclude_keys = []) {
+    public function formatUrlParams($args, $exclude_keys = [])
+    {
         $buff = "";
-        foreach ($args as $k => $v) {
+        foreach($args as $k => $v) {
             if (!in_array($k, $exclude_keys) && $v != "") {
                 $buff .= $k . "=" . rawurlencode($v) . "&";
             }
@@ -194,7 +196,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param args 参数数组
      * @return 签名
      */
-    public function getSign($add, $uid, $origin = '') {
+    public function getSign($add, $uid, $origin = '')
+    {
         if ($this->appid && $this->private_key) {
             $args   = array('uid' => $uid, 'act_id' => $this->appid, 'add' => $add);
             ksort($args); //签名步骤一：按字典序排序参数
@@ -232,15 +235,16 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param int $userid user id
      * @return int  the result
      */
-    public function getAssertByUserid($userid, $crypto = "GXC") {
+    public function getAssertByUserid($userid, $crypto = "GXC")
+    {
         try {
             $aop                = new \app\modules\mineraward\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;
             $params             = [];
-            foreach ($this->oss_domain as $item) {
-                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+            foreach($this->oss_domain as $item) {
+                for($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/blockcity/assetList";
                     //组装系统参数
                     $params["appId"]     = $this->appid;
@@ -249,7 +253,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
                         $datalist = $result['data'];
-                        foreach ($datalist as $value) {
+                        foreach($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
                                 return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
                             }
@@ -258,14 +262,15 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 }
             }
             throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
     }
 
-    public function getAmountByUserid($userid, $crypto = "GXC") {
+    public function getAmountByUserid($userid, $crypto = "GXC")
+    {
         $r = $this->getAssertByUserid($userid, $crypto);
         if ($r['r'] == 0) {
             return $r['crypto'];
@@ -289,7 +294,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @return type
      * @throws Exception
      */
-    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
+    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '')
+    {
         try {
             if ($amount == 0) {
                 return array('r' => 0, 'rd' => 'OK');
@@ -305,7 +311,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
             }
             $oldamount = $this->getAmountByUserid($userid, $assetCode);
-            foreach ($this->oss_domain as $item) {
+            foreach($this->oss_domain as $item) {
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["appId"]     = $this->appid;
@@ -322,7 +328,9 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
-                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0,
+                                    'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error',
+                                                                                               __METHOD__);
                     /**
                       SUCCESS("100","成功"),
                       PARAM_ERROR("101","参数不合法"),
@@ -339,7 +347,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                       NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
                       NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
                      */
-                    switch ($result['code']) {
+                    switch($result['code']) {
                         case 104:
                             return array('r' => 104, 'rd' => "余额不足");
                         case 105:
@@ -351,7 +359,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 }
             }
             throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");
             return array('r' => 99, 'rd' => '系统错误:' . json_encode($ex->getMessage()));
@@ -369,26 +377,34 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param type $ext
      * @param type $device_id
      */
-    protected function saveAccount($userid, $type = CollectRecord::ERROR, $amount, $orderid = '', $status = '', $ctime = 0) {
+    protected function saveAccount($userid, $type = CollectRecord::ERROR, $amount, $orderid = '', $status = '',
+                                   $ctime = 0)
+    {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             CollectRecord::KeepAccount($userid, $type, $amount, $orderid, $status, $ctime);
-        } catch (Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
+        } catch(Exception $exc) {
+            CUtil::writeLog($func, 99,
+                            'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(),
+                            microtime(TRUE) - $start, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " " . $exc->getMessage(), "出入账异常");
         }
     }
 
-    protected function sendWarning($msg, $title) {
+    protected function sendWarning($msg, $title)
+    {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
-        } catch (Exception $exc) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+        } catch(Exception $exc) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()),
+                                                                              microtime(TRUE) - $start, 'error',
+                                                                                        __METHOD__);
         }
     }
 
-    public function getBlock($blockNum = false) {
+    public function getBlock($blockNum = false)
+    {
         $cache = Yii::$app->redisCache;
         $key   = __METHOD__ . strval($blockNum);
         $info  = $cache->get($key);
@@ -396,8 +412,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $curl = new \linslin\yii2\curl\Curl();
             $curl->setOption(CURLOPT_TIMEOUT, 3);
             $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
-            for ($i = 0; $i < 5; $i++) {
-                foreach ($this->oss_domain as $item) {
+            for($i = 0; $i < 5; $i++) {
+                foreach($this->oss_domain as $item) {
                     $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
                     $info = $curl->get($url);
                     if ($info) {
@@ -411,6 +427,48 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }
         }
         return $info;
+    }
+
+    /**
+     * 获取Block number Hash info
+     * @param type $blockNum
+     * @return boolean
+     */
+    public function getHash($blockNum = false)
+    {
+        for($i = 0; $i < 20; $i++) {
+            $ret = $this->getBlock($blockNum);
+            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
+                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
+                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+            }
+            sleep(1);
+        }
+
+        return false;
+    }
+
+    /**
+     * 获取最新区块
+     * @return type
+     * @throws \Exception
+     */
+    public function getNowBlock()
+    {
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . "blockinfo";
+        $binfo = $cache->get($key);
+        if (!$binfo) {
+            for($i = 0; $i < 10; $i++) {
+                $binfo = $this->getBlock();
+                if ($binfo && isset($binfo['headBlockNum']) && $binfo['headBlockNum'] && $binfo['headBlockId'] && $binfo['timestamp'] && strlen($binfo['headBlockId']) > 10) {
+                    $cache->set($key, $binfo, 1);
+                    return $binfo;
+                }
+            }
+            throw new \Exception("Get Block Num error!");
+        }
+        return $binfo;
     }
 
 }

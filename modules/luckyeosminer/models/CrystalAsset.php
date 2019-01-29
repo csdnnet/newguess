@@ -117,7 +117,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * 默认水晶支付、查询
      */
     public static function getInstance() {
-        if (self::$instance) {
+        if (!self::$instance) {
             $instance              = new CrystalAsset();
             $instance->appid       = self::OSS_CRYSTAL_ACTION;
             $instance->private_key = self::OSS_CRYSTAL_PRIVATE_KEY;

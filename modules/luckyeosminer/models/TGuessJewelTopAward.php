@@ -7,9 +7,9 @@ use app\modules\luckyeosminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
- * This is the model class for table "t_game_luckyminer".
+ * This is the model class for table "t_game_luckyeosminer".
  *
- * The followings are the available columns in table 't_game_luckyminer':
+ * The followings are the available columns in table 't_game_luckyeosminer':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $account
@@ -61,7 +61,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     private static $tablename = '';
 
     public static function getTableName() {
-        $tableName = 't_game_luckyminer_top_award';
+        $tableName = 't_game_luckyeosminer_top_award';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
@@ -272,7 +272,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $lucklist = array();
             try {
                 $topusers = array();
-                $sql      = "select account,sum(income) slv from t_game_luckyminer_sliver where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
+                $sql      = "select account,sum(income) slv from t_game_luckyeosminer_sliver where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
                 $alluser  = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
@@ -280,7 +280,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     }
                 }
                 unset($alluser);
-                $sql     = "select account,sum(income) slv from t_game_luckyminer_sliver_ios where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
+                $sql     = "select account,sum(income) slv from t_game_luckyeosminer_sliver_ios where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
                 $alluser = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
@@ -323,11 +323,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $luckuser = array();
 
                 if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
-                    $sql         = "select account,sum(income) slv,count(turnid) count,1 from t_game_luckyminer_sliver "
+                    $sql         = "select account,sum(income) slv,count(turnid) count,1 from t_game_luckyeosminer_sliver "
                             . " where ctime>=$starttime and ctime<$endtime and income>0  group by account order by rand() LIMIT " . (self::LUCK_COUNT + 5);
                     $luckuserand = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
 
-                    $sql         = "select account,sum(income) slv,count(turnid) count,2 from t_game_luckyminer_sliver_ios "
+                    $sql         = "select account,sum(income) slv,count(turnid) count,2 from t_game_luckyeosminer_sliver_ios "
                             . " where ctime>=$starttime and ctime<$endtime and income>0  group by account order by rand() LIMIT " . (self::LUCK_COUNT + 5);
                     $luckuserios = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
 
@@ -426,7 +426,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     public function settelment() {
         $dateid = date("Ymd");
 
-        $sql       = "select status,toplist from t_game_luckyminer_sliver_top_award where id=$dateid";
+        $sql       = "select status,toplist from t_game_luckyeosminer_sliver_top_award where id=$dateid";
         $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
         $luckusers = array();
         $toplist   = array();

@@ -7,9 +7,9 @@ use app\modules\luckyeosminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
- * This is the model class for table "t_game_luckyminer_total".
+ * This is the model class for table "t_game_luckyeosminer_total".
  *
- * The followings are the available columns in table 't_game_luckyminer_total':
+ * The followings are the available columns in table 't_game_luckyeosminer_total':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $box1in
@@ -36,7 +36,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
     private static $tablename = '';
 
     public static function getTableName() {
-        $tableName = 't_game_luckyminer_total';
+        $tableName = 't_game_luckyeosminer_total';
         if (self::$tablename != $tableName) {
 
             $db = self::getDb();

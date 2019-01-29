@@ -1,9 +1,9 @@
 <?php
 
 /**
- * This is the model class for table "t_game_luckyminer".
+ * This is the model class for table "t_game_luckyeosminer".
  *
- * The followings are the available columns in table 't_game_luckyminer':
+ * The followings are the available columns in table 't_game_luckyeosminer':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $account

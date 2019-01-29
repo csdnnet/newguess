@@ -30,7 +30,8 @@ class MinerawardController extends Controller {
      * 是否为win环境
      * @return type
      */
-    public function isWin() {
+    public function isWin()
+    {
         return strtoupper(substr(PHP_OS, 0, 3)) === 'WIN' ? TRUE : FALSE;
     }
 
@@ -39,7 +40,8 @@ class MinerawardController extends Controller {
      * @param type $str
      * @param type $filename
      */
-    public function log($str, $filename = false) {
+    public function log($str, $filename = false)
+    {
         $log_file = $filename ? $filename : "/data/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
         if ($this->isWin()) {
             echo $str;
@@ -53,41 +55,22 @@ class MinerawardController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    private function getHash($blockNum = false) {
-        for ($i = 0; $i < 20; $i++) {
-            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-            }
-            sleep(1);
-        }
-
-        return false;
+    private function getHash($blockNum = false)
+    {
+        return CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getHash($blockNum);
     }
 
-    public function getNowBlock() {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . "blockinfo";
-        $binfo = $cache->get($key);
-        if (!$binfo) {
-            for ($i = 0; $i < 10; $i++) {
-                $binfo = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
-                if ($binfo && isset($binfo['headBlockNum']) && $binfo['headBlockNum'] && $binfo['headBlockId'] && $binfo['timestamp'] && strlen($binfo['headBlockId']) > 10) {
-                    $cache->set($key, $binfo, 1);
-                    return $binfo;
-                }
-            }
-            throw new \Exception("Get Block Num error!");
-        }
-        return $binfo;
+    public function getNowBlock()
+    {
+        return CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
     }
 
     /**
      * 获取最新block id
      * @return boolean
      */
-    public function getBlockId() {
+    public function getBlockId()
+    {
         $binfo = $this->getNowBlock();
         return $binfo['headBlockNum'];
     }
@@ -97,11 +80,12 @@ class MinerawardController extends Controller {
      * @param type $bidend
      * @return boolean
      */
-    public function waitBlock($bidend) {
+    public function waitBlock($bidend)
+    {
         $nid  = $this->getBlockId();
         $left = $bidend - $nid;
         $this->log(date('H:i:s') . " \t waitBlock 开始休息等待{$left}区块 \n");
-        while (true) {
+        while(true) {
             $this->log(".{$nid}.");
             if ($nid >= $bidend) {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
@@ -112,7 +96,8 @@ class MinerawardController extends Controller {
         }
     }
 
-    public function actionRun() {
+    public function actionRun()
+    {
         $console = system('ps -ef|grep php|grep -w mineraward/run | wc -l');
         $count   = intval($console);
         if ($count > 2) {
@@ -133,7 +118,8 @@ class MinerawardController extends Controller {
      * 初始化游戏环境
      * @throws Exception 初始化异常
      */
-    public function initGameGewel() {
+    public function initGameGewel()
+    {
         $start       = microtime(true);
         $connection  = CGameActiveRecord::getDb();
         $transaction = $connection->beginTransaction();
@@ -145,9 +131,12 @@ class MinerawardController extends Controller {
             }
             $status      = TGuessJewelRound::STATUS_GAME_OVER;
             $resultboxid = 1;
-            list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($config['box1chance']), floatval($config['box2chance']), floatval($config['box3chance']), floatval($config['box4chance']));
-            list($mul1, $mul2, $mul3, $mul4) = array(intval($config['mul1']), intval($config['mul2']), intval($config['mul3']), intval($config['mul4']));
-            list($expire_block_no, $settle_block_no, $nextround_block_no) = array($config['expire'], $config['settleexpire'], $config['nextturn']);
+            list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($config['box1chance']), floatval($config['box2chance']),
+                floatval($config['box3chance']), floatval($config['box4chance']));
+            list($mul1, $mul2, $mul3, $mul4) = array(intval($config['mul1']), intval($config['mul2']), intval($config['mul3']),
+                intval($config['mul4']));
+            list($expire_block_no, $settle_block_no, $nextround_block_no) = array($config['expire'], $config['settleexpire'],
+                $config['nextturn']);
             $ctime       = time();
             $start_block = 0;
             $settle_time = 0;
@@ -179,11 +168,15 @@ class MinerawardController extends Controller {
                                                                         value(1,1,0,0,0,0,0,{$ctime},0,0,0,0)";
             $connection->createCommand($sql)->execute();
             $transaction->commit();
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             if (isset($transaction)) {
                 $transaction->rollBack();
             }
-            CUtil::writeLog(__FUNCTION__, 99, "Game Gewel init error, please set confirm config data:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
+            CUtil::writeLog(__FUNCTION__, 99,
+                            "Game Gewel init error, please set confirm config data:" . json_encode($ex->getMessage()),
+                                                                                                   microtime(true) - $start,
+                                                                                                             'error',
+                                                                                                             __METHOD__);
             throw new Exception("Game Gewel init error, please set confirm config data!");
         }
     }
@@ -194,14 +187,18 @@ class MinerawardController extends Controller {
      * @param int $turnid 局次
      * @return array if ok then return ['r' => 0, 'rd' => 'OK'] 
      *      */
-    private function createTurn($roundid, $turnid) {
+    private function createTurn($roundid, $turnid)
+    {
         $start      = microtime(true);
         $connection = CGameActiveRecord::getDb();
         $result     = $this->getRoundConfig(1, 1);
 
-        list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($result['box1chance']), floatval($result['box2chance']), floatval($result['box3chance']), floatval($result['box4chance']));
-        list($mul1, $mul2, $mul3, $mul4) = array(intval($result['mul1']), intval($result['mul2']), intval($result['mul3']), intval($result['mul4']));
-        list($expire_block_no, $settle_block_no, $nextround_block_no) = array($result['expire_block_no'], $result['settle_block_no'], $result['nextround_block_no']);
+        list($box1chance, $box2chance, $box3chance, $box4chance) = array(floatval($result['box1chance']), floatval($result['box2chance']),
+            floatval($result['box3chance']), floatval($result['box4chance']));
+        list($mul1, $mul2, $mul3, $mul4) = array(intval($result['mul1']), intval($result['mul2']), intval($result['mul3']),
+            intval($result['mul4']));
+        list($expire_block_no, $settle_block_no, $nextround_block_no) = array($result['expire_block_no'], $result['settle_block_no'],
+            $result['nextround_block_no']);
         unset($result);
 
         $ctime       = time();
@@ -243,42 +240,50 @@ class MinerawardController extends Controller {
             $connection->createCommand($sql)->execute();
             $transaction->commit();
             return array('r' => 0, 'rd' => 'OK');
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             if (isset($transaction)) {
                 $transaction->rollBack();
             }
-            CUtil::writeLog(__FUNCTION__, 99, "Create new Turn Error:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
+            CUtil::writeLog(__FUNCTION__, 99, "Create new Turn Error:" . json_encode($ex->getMessage()),
+                                                                                     microtime(true) - $start, 'error',
+                                                                                               __METHOD__);
             return array('r' => 99, 'rd' => '系统繁忙');
         }
     }
 
-    public function getConfig() {
+    public function getConfig()
+    {
         $gamename = self::GAME_NAME;
         $sql      = "select status,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
         return TGameConfig::getDb()->createCommand($sql)->queryOne();
     }
 
-    public function getRoundConfig($roundid, $turnid) {
+    public function getRoundConfig($roundid, $turnid)
+    {
         $sql             = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
         $lastRoundConfig = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
         return $lastRoundConfig;
     }
 
-    public function getLastRoundConfig() {
+    public function getLastRoundConfig()
+    {
         $sql             = "select * from " . TGuessJewelRound::getTableName() . " order by roundid desc,turnid desc limit 1";
         $lastRoundConfig = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
         return $lastRoundConfig;
     }
 
-    public function gameOver($lastRoundConfig) {
-        list($nextroundid, $nextturnid) = $lastRoundConfig['turnid'] >= TGuessJewelRound::MAXROUNDID ? array($lastRoundConfig['roundid'] + 1, 1) : array($lastRoundConfig['roundid'], $lastRoundConfig['turnid'] + 1);
+    public function gameOver($lastRoundConfig)
+    {
+        list($nextroundid, $nextturnid) = $lastRoundConfig['turnid'] >= TGuessJewelRound::MAXROUNDID ? array($lastRoundConfig['roundid'] + 1,
+            1) : array($lastRoundConfig['roundid'], $lastRoundConfig['turnid'] + 1);
         $r = $this->createTurn($nextroundid, $nextturnid);
         if (!$r || $r['r']) {
             CUtil::writeLog(__FUNCTION__, 99, "新建新局环境失败！", microtime(true) - $start, 'error', __METHOD__);
         }
     }
 
-    public function gameWaiting($lastRoundConfig, &$step) {
+    public function gameWaiting($lastRoundConfig, &$step)
+    {
         $bid         = $this->getBlockId();
         $this->log(date('H:i:s') . " \t" . ($step++) . " 准备2个区块时间\n");
         $this->waitBlock($bid + 2);
@@ -293,13 +298,14 @@ class MinerawardController extends Controller {
         TGuessJewelRound::getDb()->createCommand($sql)->execute();
     }
 
-    public function getCommand() {
+    public function getCommand()
+    {
         $start    = microtime(true);
         $overtime = 0;
         $startmem = memory_get_usage();
         $gamename = self::GAME_NAME;
         $log_file = "/logs/game_guess_" . date("Ymd") . ".log";
-        while (true) {
+        while(true) {
             $this->log('开始内存：' . memory_get_usage() . " 清理僵尸进程\n");
             !$this->isWin() && system("ps -A -o stat,ppid,pid,cmd | grep -e '^[Zz]' | awk '{print $2}' | xargs kill -9");
 
@@ -373,7 +379,9 @@ class MinerawardController extends Controller {
                                 $blockinfo = $this->getHash($opbid);
                                 if (!$blockinfo || !$blockinfo['blockHash']) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
+                                                                                                 "error...",
+                                                                                                 "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $blockhash   = $blockinfo['blockHash'];
@@ -382,7 +390,9 @@ class MinerawardController extends Controller {
                                 $settlement_block = json_encode($blockinfo);
                                 if (!$settlement_block) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
+                                                                                                 "error...",
+                                                                                                 "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $sql     = "update " . TGuessJewelRound::getTableName()
@@ -405,7 +415,9 @@ class MinerawardController extends Controller {
                                 $this->waitBlock($settle_block_id);
 
                                 if (time() - $bgtime > 30) {
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
+                                                                                                 "error...",
+                                                                                                 "获取区块信息1超时1分钟，请关注。。。。。。");
                                 }
 
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 再试探锁定所有用户押注 \n");
@@ -429,7 +441,8 @@ class MinerawardController extends Controller {
                                   from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $boxall       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
-                                $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
+                                $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num'])
+                                            : 0;
 
                                 $systemincome += $willincome; //奖池总额
 
@@ -453,7 +466,7 @@ class MinerawardController extends Controller {
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
-                                while (true) {
+                                while(true) {
                                     $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
                                     $cmd       = TGuessJewel::getDb()->createCommand($sql);
                                     $cmd->bindParam(":roundid", $roundid);
@@ -464,7 +477,9 @@ class MinerawardController extends Controller {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
+                                        \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
+                                                                                                     "warning",
+                                                                                                     "结算超时1分钟，请关注。。。。。。");
                                     }
                                     $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
                                     usleep(500000);
@@ -495,7 +510,9 @@ class MinerawardController extends Controller {
                                     COUNT(userid) as usercount  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                                 $boxsum      = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
-                                list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']), floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])] : [0, 0, 0, 0];
+                                list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']),
+                                    floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])]
+                                            : [0, 0, 0, 0];
                                 if ($boxsum && count($boxsum)) {
                                     //保存本局结果
                                     $sql = "update " . TGuessJewelRound::getTableName() . " set box1={$box1in},box2={$box2in},box3={$box3in},box4={$box4in}"
@@ -544,12 +561,16 @@ class MinerawardController extends Controller {
                                         $sql = "update " . TGameConfig::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE trim(name)='{$gamename}'";
                                         TGameConfig::getDb()->createCommand($sql)->execute();
                                         $transaction->commit();
-                                    } catch (Exception $ex) {
+                                    } catch(Exception $ex) {
                                         if ($transaction) {
                                             $transaction->rollback();
                                         }
                                         $this->log("在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()) . "\n");
-                                        CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                        CUtil::writeLog(__FUNCTION__, 0,
+                                                        "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()),
+                                                                                                                             0,
+                                                                                                                             'error',
+                                                                                                                             __METHOD__);
                                     }
                                     unset($transaction);
                                 }
@@ -567,7 +588,7 @@ class MinerawardController extends Controller {
                                         $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
                                         $resultarray = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                                         if ($resultarray && count($resultarray)) {
-                                            foreach ($resultarray as $i => $item) {
+                                            foreach($resultarray as $i => $item) {
                                                 $resultlist .= $item['resultboxid'];
                                             }
                                         }
@@ -584,13 +605,17 @@ class MinerawardController extends Controller {
                                     }
                                     TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
                                     $transaction->commit();
-                                } catch (Exception $ex) {
+                                } catch(Exception $ex) {
                                     if ($transaction) {
                                         $transaction->rollback();
                                     }
                                     $str = "在第{$roundid}轮第{$turnid}局，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
                                     $this->log($str);
-                                    CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                    CUtil::writeLog(__FUNCTION__, 0,
+                                                    "在第{$roundid}轮第{$turnid}局，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()),
+                                                                                                                 0,
+                                                                                                                 'error',
+                                                                                                                 __METHOD__);
                                 }
                                 unset($transaction);
                                 unset($roundtotal);
@@ -622,7 +647,8 @@ class MinerawardController extends Controller {
                                 $str  = date('H:i:s') . " \t" . ($step++) . " 准备下一局环境\n";
                                 $this->log($str);
                                 $time = time();
-                                list($nextroundid, $nextturnid) = $turnid >= TGuessJewelRound::MAXROUNDID ? array($roundid + 1, 1) : array($roundid, $turnid + 1);
+                                list($nextroundid, $nextturnid) = $turnid >= TGuessJewelRound::MAXROUNDID ? array($roundid + 1,
+                                    1) : array($roundid, $turnid + 1);
                                 $this->createTurn($nextroundid, $nextturnid);
 
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
@@ -658,14 +684,17 @@ class MinerawardController extends Controller {
                     unset($sql);
                     unset($guessjewelconfig);
                     unset($lastguessJewel);
-                } catch (Exception $ex) {
-                    CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
+                } catch(Exception $ex) {
+                    CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()),
+                                                                              microtime(true) - $start, 'error',
+                                                                                        __METHOD__);
                     $str = date('H:i:s') . " \t" . ($step++) . '游戏异常退出' . json_encode($ex->getMessage());
                     $this->log($str);
                     break;
                 }
             } else {
-                CUtil::writeLog(__FUNCTION__, 99, 'Game Lucky Miner init error, please set confirm config data!', microtime(true) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 99, 'Game Lucky Miner init error, please set confirm config data!',
+                                microtime(true) - $start, 'error', __METHOD__);
                 $str = date('H:i:s') . " \t" . ($step++) . "游戏配置错误，或者未打开该游戏开关";
                 $this->log($str);
                 break;
@@ -677,7 +706,8 @@ class MinerawardController extends Controller {
         }
     }
 
-    public function actionSettlement() {
+    public function actionSettlement()
+    {
         $time    = time();
         $pid     = getmypid();
         $logfile = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . ".log";
@@ -693,7 +723,7 @@ class MinerawardController extends Controller {
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid} begin\n";
-        while (true) {
+        while(true) {
             $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
 
             $status = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
@@ -713,14 +743,14 @@ class MinerawardController extends Controller {
             $this->log($str, $logfile);
             if ($alluser && count($alluser) > 0) {
                 $cache = Yii::$app->redisCache;
-                foreach ($alluser as $i => $item) {
+                foreach($alluser as $i => $item) {
                     $roundid = $item['roundid'];
                     $turnid  = $item['turnid'];
                     $userid  = $item['userid'];
                     $key     = __METHOD__ . $roundid . "_" . $turnid;
                     $round   = $cache->get($key);
                     if (!$round) {
-                        while (true) {
+                        while(true) {
                             $sql   = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid}";
                             $round = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                             if ($round && isset($round['resultboxid']) && isset($round['resultmul'])) {
@@ -747,7 +777,9 @@ class MinerawardController extends Controller {
                     if ($cost > 0) {
                         $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                         if ($r['r'] == 0) {
-                            TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                            TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost,
+                                                         TGameJewelFollow::TYPE_AWARD,
+                                                         isset($r['orderid']) ? $r['orderid'] : '');
                             try {
                                 $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
                                 $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']};";
@@ -755,26 +787,42 @@ class MinerawardController extends Controller {
                                 if ($shared_id) {//邀请人奖励
                                     $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
                                     $cost = floor($cost * 1000) / 1000;
-                                    $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost);
+                                    $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET,
+                                                                           $cost);
                                     if ($r['r'] == 0) {
-                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $item['userid']);
+                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost,
+                                                                     TGameJewelFollow::TYPE_AWARD_SHARED,
+                                                                     isset($r['orderid']) ? $r['orderid'] : '',
+                                                                           $item['userid']);
                                     }
                                 }
-                            } catch (Exception $ex) {
-                                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                                $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
+                            } catch(Exception $ex) {
+                                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0,
+                                                                                                 'error', __METHOD__);
+                                $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET,
+                                                                    $cost); //异常，入库失败，做回退处理
                                 if ($r['r'] != 0) {
                                     $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                     $this->log($str, $logfile);
-                                    CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                    CUtil::writeLog(__FUNCTION__, 0,
+                                                    "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()),
+                                                                                                                                     0,
+                                                                                                                                     'error',
+                                                                                                                                     __METHOD__);
                                 } else {
-                                    TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                                    TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost,
+                                                                 TGameJewelFollow::TYPE_AWARD_FAILED,
+                                                                 isset($r['orderid']) ? $r['orderid'] : '');
                                 }
                             }
                         } else {
                             $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
                             $this->log($str, $logfile);
-                            CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                            CUtil::writeLog(__FUNCTION__, 0,
+                                            "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r),
+                                                                                                                       0,
+                                                                                                                       'error',
+                                                                                                                       __METHOD__);
                         }
                     } else {
                         $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
@@ -802,7 +850,8 @@ class MinerawardController extends Controller {
      * @param array $lastguessJewel
      * @return int result box id
      */
-    private function getResultId2(array $lastguessJewel, $blockhash) {
+    private function getResultId2(array $lastguessJewel, $blockhash)
+    {
         if (!$lastguessJewel['resultboxid']) {
             $crc16 = \app\models\CUtil::genCRC($blockhash);
             $rand  = $crc16 / 65536;
@@ -826,7 +875,8 @@ class MinerawardController extends Controller {
      * @param int $roundid 轮次
      * @param int $turnid 局次
      */
-    private function resetIncome($roundid, $turnid) {
+    private function resetIncome($roundid, $turnid)
+    {
         $gamename         = self::GAME_NAME;
         $sql              = "select income,hisincome,maxloss,resetincome from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
         $command          = TGameConfig::getDb()->createCommand($sql);
@@ -834,7 +884,8 @@ class MinerawardController extends Controller {
 //原设计：如果当前盈利大于maxloss+3*daystepincome，则将maxloss调整到当前盈利-5000000；意思就是系统盈利1500RMB以上时，将系统允许下限提升到当前盈利-500RMB的位置；保证系统吃足利润，又有一定亏损空间；
 //现设计：直接重置
         $resetincome      = isset($guessjewelconfig['resetincome']) ? floatvalv($guessjewelconfig['resetincome']) : 5000000;
-        $hisincome        = floatval($guessjewelconfig['income'] ? ($guessjewelconfig['hisincome'] + $guessjewelconfig['income'] - $resetincome) : $guessjewelconfig['hisincome']);
+        $hisincome        = floatval($guessjewelconfig['income'] ? ($guessjewelconfig['hisincome'] + $guessjewelconfig['income'] - $resetincome)
+                    : $guessjewelconfig['hisincome']);
 
         if ($guessjewelconfig && floatval($guessjewelconfig['income']) > $resetincome) {
             $transaction = TGameConfig::getDb()->beginTransaction();
@@ -842,23 +893,27 @@ class MinerawardController extends Controller {
                 $sql = "update " . TGameConfig::tableName() . " set income={$resetincome},hisincome={$hisincome} WHERE trim(name)='{$gamename}'";
                 TGameConfig::getDb()->createCommand($sql)->execute();
                 $transaction->commit();
-            } catch (Exception $ex) {
+            } catch(Exception $ex) {
                 if ($transaction) {
                     $transaction->rollback();
                 }
                 $str = "在第{$roundid}轮第{$turnid}局系统重设盈亏警戒线失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                 $this->log($str, Yii::getAlias("@runtime") . "/logs/resetIncome.log");
-                CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局系统重设盈亏警戒线失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0,
+                                "在第{$roundid}轮第{$turnid}局系统重设盈亏警戒线失败！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                        __METHOD__);
             }
         }
     }
 
-    private function runStartExt($roundid, $turnid) {
+    private function runStartExt($roundid, $turnid)
+    {
 
         return true;
     }
 
-    private function beforeSettlement($roundid, $turnid) {
+    private function beforeSettlement($roundid, $turnid)
+    {
         //PC版数据更新
         try {
             if (class_exists('TGuessJewelPC')) {
@@ -867,23 +922,27 @@ class MinerawardController extends Controller {
             if (class_exists('TGuessJewelPCXL')) {
                 TGuessJewelPCXL::model()->ready4Balance($roundid, $turnid);
             }
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "beforeSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+        } catch(Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, "beforeSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                    __METHOD__);
         }
     }
 
-    private function afterSettlement($roundid, $turnid, $resultboxid) {
+    private function afterSettlement($roundid, $turnid, $resultboxid)
+    {
         //PC版数据结算
         try {
             if (class_exists('TGuessJewel')) {
                 TGuessJewel::extfunc($roundid, $turnid, $resultboxid);
             }
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, "afterSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+        } catch(Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, "afterSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                   __METHOD__);
         }
     }
 
-    private function runEndExt($roundid, $turnid) {
+    private function runEndExt($roundid, $turnid)
+    {
         try {
             if (class_exists('TGuessJewelTopAward')) {
                 $topawardmodel = TGuessJewelTopAward::model();
@@ -895,17 +954,19 @@ class MinerawardController extends Controller {
                 $xl9topawardmodel->setToplist();
                 unset($xl9topawardmodel);
             }
-        } catch (Exception $ex) {
-            CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+        } catch(Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error',
+                                                                                  __METHOD__);
         }
         return true;
     }
 
-    public function actionRebug() {
+    public function actionRebug()
+    {
 
         $sql = "select * from " . TGuessJewelRound::tableName() . " where settlement_block='false' ";
         $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-        foreach ($all as $id => $value) {
+        foreach($all as $id => $value) {
             $step        = 0;
             $start_block = $value['start_block'];
             $roundid     = $value['roundid'];
@@ -951,7 +1012,8 @@ class MinerawardController extends Controller {
         }
     }
 
-    public function actionRebug2($roundid) {
+    public function actionRebug2($roundid)
+    {
         //结算已经结束，进入返奖、统计、准备下局环境过程
         $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
         //轮统计
@@ -963,7 +1025,7 @@ class MinerawardController extends Controller {
             $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
             $resultarray = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
             if ($resultarray && count($resultarray)) {
-                foreach ($resultarray as $i => $item) {
+                foreach($resultarray as $i => $item) {
                     $resultlist .= $item['resultboxid'];
                 }
             }
@@ -973,7 +1035,7 @@ class MinerawardController extends Controller {
             $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}' where roundid={$roundid}";
             TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
             $transaction->commit();
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             if ($transaction) {
                 $transaction->rollback();
             }

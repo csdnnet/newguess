@@ -7,9 +7,9 @@ use app\modules\luckyeosminer\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**
- * This is the model class for table "t_game_luckyminer".
+ * This is the model class for table "t_game_luckyeosminer".
  *
- * The followings are the available columns in table 't_game_luckyminer':
+ * The followings are the available columns in table 't_game_luckyeosminer':
  * @property integer $roundid
  * @property integer $turnid
  * @property integer $account
@@ -32,23 +32,26 @@ class TGuessJewel extends CGameActiveRecord {
     const SUPER_MULTI                 = 40;
     const SUPER_STEP                  = 10000;
 
-    public static function tableName() {
+    public static function tableName()
+    {
         return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName() {
+    public static function getTableName()
+    {
 
-        $tableName = 't_game_luckyminer';
+        $tableName = 't_game_luckyeosminer';
 
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
-            } catch (Exception $e) {
+            } catch(Exception $e) {
                 $command = $db->createCommand();
-                $command->createTable($tableName, array(
+                $command->createTable($tableName,
+                                      array(
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
                     'account' => "varchar(64) NOT NULL",
@@ -67,21 +70,23 @@ class TGuessJewel extends CGameActiveRecord {
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account', 'txid'))->execute();
-                $command->createIndex("index_userid", $tableName, array('account'))->execute();
-                $command->createIndex("index_type", $tableName, array('type'))->execute();
+                $command->createIndex("index_account", $tableName, array('account'))->execute();
+                $command->createIndex("index_txid", $tableName, array('txid'), true)->execute();
             }
         }
         return self::$tablename = $tableName;
     }
 
-    public function transformBoxData($boxdata) {
+    public function transformBoxData($boxdata)
+    {
         return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
     }
 
-    public static function extfunc($roundid, $turnid, $resultboxid) {
+    public static function extfunc($roundid, $turnid, $resultboxid)
+    {
         $sql = "select account,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
         $all = self::getDb()->createCommand($sql)->queryAll();
-        foreach ($all as $value) {
+        foreach($all as $value) {
             dividend\TDividend::updateDividend($value['account'], $value["total_push"]);
         }
     }
