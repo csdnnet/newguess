@@ -35,7 +35,7 @@ $bundler->css[] = 'css/miner/gemquizslv.css';
         <link rel="stylesheet" href="./static/css/common.css">
         <script type="text/javascript">
 <?php
-echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyeosminer\models\GXCApi::getAuthUrl()) . ";";
+echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyeosminer\models\GXCApi::getAuthUrl()) . "';";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>

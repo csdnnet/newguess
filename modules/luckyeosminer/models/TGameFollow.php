@@ -32,7 +32,7 @@ class TGameFollow extends CGameActiveRecord {
         } catch (Exception $e) {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
-                'account'  => 'varchar(11)',
+                'account'  => 'varchar(64)',
                 'type'    => "int(11) DEFAULT '1'",
                 'cost'    => 'decimal(20,2)',
                 'des'     => 'text CHARACTER SET utf8',

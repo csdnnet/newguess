@@ -48,7 +48,7 @@ class VoucherList extends \yii\db\ActiveRecord {
                     'expire' => "int(11)  NOT NULL DEFAULT '0' COMMENT 'Expire time'",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
-                $command->createIndex("index_userid", $tableName, array('account'))->execute();
+                $command->createIndex("index_account", $tableName, array('account'))->execute();
             }
         }
 

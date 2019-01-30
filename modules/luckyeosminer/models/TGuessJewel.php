@@ -69,9 +69,8 @@ class TGuessJewel extends CGameActiveRecord {
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account', 'txid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'account'))->execute();
                 $command->createIndex("index_account", $tableName, array('account'))->execute();
-                $command->createIndex("index_txid", $tableName, array('txid'), true)->execute();
             }
         }
         return self::$tablename = $tableName;

@@ -111,10 +111,29 @@ class LuckyeosminerController extends Controller {
             $turnid        = $round['turnid'];
             $start_block   = $round['start_block'];
             $wait_block_no = $round['expire_block_no'];
+            $status        = $round['status'];
+            $ctime         = time();
             $instance      = CrystalAsset::instance();
             $list          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
             foreach($list as $key => $value) {
-                
+                $box1    = $value['iron'];
+                $box2    = $value['silver'];
+                $box3    = $value['gold'];
+                $box4    = $value['diamond'];
+                //  $amount  = $value['amount'];
+                $account = $value['account'];
+                $sql     = "insert into " . TGuessJewel::tableName() . " (roundid,turnid,account,box1,box2,box3,box4,status,ctime)value(:roundid,:turnid,:account,:box1,:box2,:box3,:box4,:status,:ctime) ON DUPLICATE KEY UPDATE box1=:box1,box2=:box2,box3=:box3,box4=:box4 ";
+                $cmd     = TGuessJewel::getDb()->createCommand($sql);
+                $cmd->bindParam(':roundid', $roundid);
+                $cmd->bindParam(':turnid', $turnid);
+                $cmd->bindParam(':account', $account);
+                $cmd->bindParam(':box1', $box1);
+                $cmd->bindParam(':box2', $box2);
+                $cmd->bindParam(':box3', $box3);
+                $cmd->bindParam(':box4', $box4);
+                $cmd->bindParam(':status', $status);
+                $cmd->bindParam(':ctime', $ctime);
+                $cmd->execute();
             }
         }
     }
@@ -124,36 +143,13 @@ class LuckyeosminerController extends Controller {
      * @param type $bidend
      * @return boolean
      */
-    public function waitBlock($start_block, $wait_block_no, $updateBet)
+    public function waitBlock($start_block, $wait_block_no)
     {
         $oldbet = 0;
         $nid    = $this->getBlockId();
         $left   = $start_block + $wait_block_no - $nid;
         $this->log(date('H:i:s') . " \t waitBlock 开始休息等待{$left}区块 \n");
         while(true) {
-//            if ($updateBet && $oldbet < $nid) {
-//                $instance = CrystalAsset::instance();
-//                $list     = $instance->getRealBet($start_block, $start_block + $wait_block_no);
-//
-//                /**
-//                  'roundid' => "int(11) NOT NULL",
-//                  'turnid'  => "int(11) NOT NULL",
-//                  'account' => "varchar(64) NOT NULL",
-//                  'txid'    => "varchar(128) NOT NULL",
-//                  'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
-//                  'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
-//                  'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
-//                  'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
-//                  'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
-//                  'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
-//                  'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
-//                 */
-//                $sql    = "insert into  " . TGuessJewel::getTableName()
-//                        . " (roundid,turnid,account,txid,box1,box2,box3,box4,status,ctime,expire)value(:roundid,:turnid,:account,:txid,:box1,:box2,:box3,:box4,:status,:ctime,:expire)";
-//                TGuessJewel::getDb()->createCommand($sql)->execute();
-//                $oldbet = $nid;
-//            }
-
             $this->log(".{$nid}.");
             if ($nid >= $start_block + $wait_block_no) {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
@@ -411,7 +407,7 @@ class LuckyeosminerController extends Controller {
                                 $start_block = $lastguessJewel['start_block'];
                                 $nbid        = $this->getBlockId();
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 允许投注倒计" . ( ($start_block + $lastguessJewel['expire_block_no']) - $nbid) . "个区块\n");
-                                $this->waitBlock($start_block, $lastguessJewel['expire_block_no'], true);
+                                $this->waitBlock($start_block, $lastguessJewel['expire_block_no']);
 
                                 //准备结算 先锁定规则
                                 $str = date('H:i:s') . " \t" . ($step++) . " 停止允许投注，准备结算 \n";
@@ -441,7 +437,7 @@ class LuckyeosminerController extends Controller {
                                 $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                                 $start_block = $lastguessJewel['start_block'];
 
-                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 1;
+                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 6;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
                                 $blockinfo   = $this->getHash($opbid);
@@ -492,7 +488,7 @@ class LuckyeosminerController extends Controller {
                                 $cg           = TGameConfig::getDb()->createCommand($sql)->queryOne();
                                 $systemincome = $cg['income']; //奖池额度
                                 //统计本局结果汇总
-                                $sql          = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(userid) as usercount 
+                                $sql          = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(account) as usercount 
                                   from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $boxall       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
@@ -518,17 +514,15 @@ class LuckyeosminerController extends Controller {
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
-                                $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $stat     = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
+                                $instance = CrystalAsset::instance();
                                 while(true) {
-                                    $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
-                                    $cmd       = TGuessJewel::getDb()->createCommand($sql);
-                                    $cmd->bindParam(":roundid", $roundid);
-                                    $cmd->bindParam(":turnid", $turnid);
-                                    $cmd->bindParam(":status", $stat);
-                                    $usercount = $cmd->queryOne();
-                                    if (!$usercount || !$usercount['cnt']) {
+                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block,
+                                                                  $start_block + $lastguessJewel['expire_block_no'],
+                                                                  $resultboxid, 100, 0.1);
+                                    if ($ret && $ret['r'] == 0) {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
@@ -536,7 +530,7 @@ class LuckyeosminerController extends Controller {
                                                                                                      "warning",
                                                                                                      "结算超时1分钟，请关注。。。。。。");
                                     }
-                                    $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
+                                    $this->log(date('H:i:s') . " \t" . ($step) . "未结算完...等待...\n");
                                     usleep(500000);
                                 }
 
@@ -562,7 +556,7 @@ class LuckyeosminerController extends Controller {
                                 $resultboxid = $lastguessJewel['resultboxid'];
                                 //统计本局结果
                                 $sql         = "select SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,
-                                    COUNT(userid) as usercount  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                                    COUNT(account) as usercount  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                                 $boxsum      = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                 list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']),
@@ -586,7 +580,7 @@ class LuckyeosminerController extends Controller {
                                     $maxid = floatval($max['max']);
                                     unset($max);
 
-                                    $sql       = "select userid,box{$resultboxid} box from " . TGuessJewel::getTableName()
+                                    $sql       = "select account,box{$resultboxid} box from " . TGuessJewel::getTableName()
                                             . " where box{$resultboxid} ={$maxid}  AND roundid={$roundid} AND turnid={$turnid}";
                                     $topresult = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                                     $topresult = $topresult && count($topresult) ? $topresult : [];
@@ -786,7 +780,7 @@ class LuckyeosminerController extends Controller {
             $cmd->bindParam(":status", $status);
             $rd     = $cmd->execute();
 
-            $sql     = "select roundid,turnid,userid,box1,box2,box3,box4 from " . TGuessJewel::getTableName() . " where status=:status and pid=:pid";
+            $sql     = "select roundid,turnid,account,box1,box2,box3,box4 from " . TGuessJewel::getTableName() . " where status=:status and pid=:pid";
             $cmd     = TGuessJewel::getDb()->createCommand($sql);
             $cmd->bindParam(":status", $status);
             $cmd->bindParam(":pid", $pid);
@@ -799,7 +793,7 @@ class LuckyeosminerController extends Controller {
                 foreach($alluser as $i => $item) {
                     $roundid = $item['roundid'];
                     $turnid  = $item['turnid'];
-                    $userid  = $item['userid'];
+                    $account  = $item['account'];
                     $key     = __METHOD__ . $roundid . "_" . $turnid;
                     $round   = $cache->get($key);
                     if (!$round) {
@@ -824,18 +818,18 @@ class LuckyeosminerController extends Controller {
                     }
                     $resultboxid = $round['resultboxid'];
                     $mul         = $round['resultmul'];
-                    $shared_id   = TGameUser::getSharedByUserId($item['userid']);
+                    $shared_id   = TGameUser::getSharedByUserId($item['account']);
                     $cost        = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                     $cost        = floor($cost * 1000) / 1000;
                     if ($cost > 0) {
-                        $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost);
+                        $r = $crystalassetinstance->harvest($item['account'], CrystalAsset::HAVEST_TYPE_GET, $cost);
                         if ($r['r'] == 0) {
-                            TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], $cost,
+                            TGameJewelFollow::saveFollow($roundid, $turnid, $item['account'], $cost,
                                                          TGameJewelFollow::TYPE_AWARD,
                                                          isset($r['orderid']) ? $r['orderid'] : '');
                             try {
                                 $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']};";
+                                $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND account={$item['account']};";
                                 TGuessJewel::getDb()->createCommand($updatesql)->execute();
                                 if ($shared_id) {//邀请人奖励
                                     $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
@@ -846,40 +840,40 @@ class LuckyeosminerController extends Controller {
                                         TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost,
                                                                      TGameJewelFollow::TYPE_AWARD_SHARED,
                                                                      isset($r['orderid']) ? $r['orderid'] : '',
-                                                                           $item['userid']);
+                                                                           $item['account']);
                                     }
                                 }
                             } catch(Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0,
                                                                                                  'error', __METHOD__);
-                                $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET,
+                                $r = $crystalassetinstance->harvest($item['account'], CrystalAsset::HAVEST_TYPE_GET,
                                                                     $cost); //异常，入库失败，做回退处理
                                 if ($r['r'] != 0) {
-                                    $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+                                    $str = "\n pid:{$pid} 用户{$item['account']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                     $this->log($str, $logfile);
                                     CUtil::writeLog(__FUNCTION__, 0,
-                                                    "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()),
+                                                    "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()),
                                                                                                                                      0,
                                                                                                                                      'error',
                                                                                                                                      __METHOD__);
                                 } else {
-                                    TGameJewelFollow::saveFollow($roundid, $turnid, $item['userid'], 0 - $cost,
+                                    TGameJewelFollow::saveFollow($roundid, $turnid, $item['account'], 0 - $cost,
                                                                  TGameJewelFollow::TYPE_AWARD_FAILED,
                                                                  isset($r['orderid']) ? $r['orderid'] : '');
                                 }
                             }
                         } else {
-                            $str = "\n pid:{$pid} 用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
+                            $str = "\n pid:{$pid} 用户{$item['account']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
                             $this->log($str, $logfile);
                             CUtil::writeLog(__FUNCTION__, 0,
-                                            "用户{$item['userid']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r),
+                                            "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r),
                                                                                                                        0,
                                                                                                                        'error',
                                                                                                                        __METHOD__);
                         }
                     } else {
                         $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
-                        $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']}";
+                        $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND account={$item['account']}";
                         TGuessJewel::getDb()->createCommand($updatesql)->execute();
                     }
                 }

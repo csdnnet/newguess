@@ -43,7 +43,7 @@ class TGameUser extends CGameActiveRecord {
                 'extint'   => 'int(11) default 0',
                 'code'     => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
-            $command->createIndex("index_userid", $logTableName, array('account'))->execute();
+            $command->createIndex("index_account", $logTableName, array('account'))->execute();
         }
         return $logTableName;
     }

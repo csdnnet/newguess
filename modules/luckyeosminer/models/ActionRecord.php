@@ -68,7 +68,7 @@ class ActionRecord {
                 'id'        => 'pk',
                 'actionid'  => 'int(11) default 0',
                 'action'    => 'varchar(64)', //true is Deposits false is withdrawals
-                'account'    => 'int(11)',
+                'account'    => 'varchar(64)',
                 'ctime'     => 'int(11)', //
                 'origin'    => 'tinyint(1) default 4',
                 'count'     => 'int(11) default 0',

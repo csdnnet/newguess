@@ -40,7 +40,7 @@ class TDividend extends \yii\db\ActiveRecord {
                 'extint1'       => "int(11) DEFAULT NULL",
                 'extstr1'       => "varchar(64) DEFAULT NULL",
                     ], $tableOptions)->execute();
-            $db->createCommand()->createIndex("index_userid", $tableName, ['account'])->execute();
+            $db->createCommand()->createIndex("index_account", $tableName, ['account'])->execute();
         }
         return $tableName;
     }
