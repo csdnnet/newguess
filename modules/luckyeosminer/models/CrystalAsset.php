@@ -294,7 +294,6 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $lowerLimit                  = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);
-                    var_dump($result);
                     if ($result && $result['code'] == "100") {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {
