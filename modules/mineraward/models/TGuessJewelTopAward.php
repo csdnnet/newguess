@@ -32,43 +32,47 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     const TOP_COUNT         = 10;
 
     public static $TOP_AWARD = array(
-        '1'  => 100000000,
-        '2'  => 10000000,
-        '3'  => 5000000,
-        '4'  => 1000000,
-        '5'  => 1000000,
-        '6'  => 1000000,
-        '7'  => 1000000,
-        '8'  => 1000000,
-        '9'  => 1000000,
-        '10' => 1000000,
+        '1'  => 2000,
+        '2'  => 1000,
+        '3'  => 500,
+        '4'  => 100,
+        '5'  => 100,
+        '6'  => 100,
+        '7'  => 100,
+        '8'  => 100,
+        '9'  => 100,
+        '10' => 100,
     );
 
     const LUCK_COUNT = 1;
 
     public static $LUCK_AWARD = array(
-        '1' => 1000000,
+        '1' => 100,
     );
 
-    public function __construct() {
+    public function __construct()
+    {
         
     }
 
-    public static function tableName() {
+    public static function tableName()
+    {
         return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName() {
+    public static function getTableName()
+    {
         $tableName = 't_game_luckyminer_top_award';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
-            } catch (Exception $e) {
+            } catch(Exception $e) {
                 $command = $db->createCommand();
-                $command->createTable($tableName, array(
+                $command->createTable($tableName,
+                                      array(
                     'id'         => "int(11) unsigned PRIMARY KEY",
                     'status'     => "int(5) unsigned DEFAULT '0'",
                     'ctime'      => "int(11) unsigned DEFAULT '0' COMMENT 'create time'",
@@ -99,11 +103,13 @@ class TGuessJewelTopAward extends CGameActiveRecord {
      * @param string $className active record class name.
      * @return TGuessJewelRound the static model class
      */
-    public static function model() {
+    public static function model()
+    {
         return new TGuessJewelTopAward(); // self::$instance;
     }
 
-    public function getLastRecord() {
+    public function getLastRecord()
+    {
         try {
             $sql = "select id,status from " . self::getTableName() . "  order by id desc limit 1";
             $row = self::getDb()->createCommand($sql)->queryOne();
@@ -113,13 +119,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'status' => $row['status'],
                 );
             }
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
 
-    public function getToplist($last = true) {
+    public function getToplist($last = true)
+    {
         try {
             $sql = "select * from " . self::getTableName() . " where " . ($last ? ("status=" . self::STATUS_OVER) : ("status<" . self::STATUS_OVER)) . " and id>100 order by id desc limit 1";
             $row = self::getDb()->createCommand($sql)->queryOne();
@@ -131,13 +138,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'toplist' => $row['toplist']
                 );
             }
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
 
-    public function getSettlementlist() {
+    public function getSettlementlist()
+    {
         try {
             $sql = "select * from " . self::getTableName() . " where status=" . self::STATUS_OVER . " and id>100 order by id desc limit 1";
             $row = self::getDb()->createCommand($sql)->queryOne();
@@ -149,13 +157,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'toplist' => $row['settlement']
                 );
             }
-        } catch (Exception $ex) {
+        } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
         return false;
     }
 
-    private function getAwardStatus($id = '') {
+    private function getAwardStatus($id = '')
+    {
         if (!$id) {
             $id = date("Ymd");
         }
@@ -171,7 +180,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return $cacheid;
     }
 
-    public function getDeltaTime($id = '') {
+    public function getDeltaTime($id = '')
+    {
         if (!$id) {
             $id = date("Ymd");
         }
@@ -188,7 +198,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return false;
     }
 
-    public function awardWorking($id = '') {
+    public function awardWorking($id = '')
+    {
         if (!$id) {
             $id = date("Ymd");
         }
@@ -203,7 +214,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return false;
     }
 
-    public function awardLefttime() {
+    public function awardLefttime()
+    {
         $timedelta = $this->getDeltaTime();
         if ($timedelta) {
             $starthour = intval($timedelta['start']);
@@ -216,13 +228,15 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $id        = intval($timedelta['id']);
             $day       = intval($timedelta['day']);
             if ($day == -1 || $day == date("w")) {
-                return $this->awardWorking() ? array('working' => 1, 'left' => ($endtime - time())) : (!$off && $id == date('Ymd') && $starttime > time() ? array('working' => 0, 'left' => ($starttime - time())) : array('working' => 0, 'left' => 0));
+                return $this->awardWorking() ? array('working' => 1, 'left' => ($endtime - time())) : (!$off && $id == date('Ymd') && $starttime > time()
+                            ? array('working' => 0, 'left' => ($starttime - time())) : array('working' => 0, 'left' => 0));
             }
         }
         return array('working' => 0, 'left' => 0);
     }
 
-    public function setToplist() {
+    public function setToplist()
+    {
         $start     = microtime(true);
         $startmem  = memory_get_usage();
         echo '开始内存：' . memory_get_usage() . "\n";
@@ -272,19 +286,13 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $lucklist = array();
             try {
                 $topusers = array();
-                $sql      = "select userid,sum(income) slv from t_game_luckyminer_sliver where ctime>=$starttime and ctime<$endtime and income>0 group by userid order by slv desc"; // limit " . self::TOP_COUNT;
-                $alluser  = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
+                $sql      = "select userid,sum(box1+box2+box3+box4) slv from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid order by slv desc"; // limit " . self::TOP_COUNT;
+                $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
-                    foreach ($alluser as $key => $user) {
-                        $topusers[] = array('userid' => $user['userid'], 'minerid' => TUser::getMinerIDByUserid(intval($user['userid'])), 'income' => $user['slv'], 'dot' => 0, 'type' => GANDROID_ID);
-                    }
-                }
-                unset($alluser);
-                $sql     = "select userid,sum(income) slv from t_game_luckyminer_sliver_ios where ctime>=$starttime and ctime<$endtime and income>0 group by userid order by slv desc"; // limit " . self::TOP_COUNT;
-                $alluser = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
-                if ($alluser && count($alluser)) {
-                    foreach ($alluser as $key => $user) {
-                        $topusers[] = array('userid' => $user['userid'], 'minerid' => TUser::getMinerIDByUserid(intval($user['userid'])), 'income' => $user['slv'], 'dot' => 0, 'type' => GIOS_ID);
+                    foreach($alluser as $key => $user) {
+                        $info       = TGameUser::getDetailInfo($user['userid']);
+                        $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $topusers[] = array('userid' => $user['userid'], 'minerid' => $nickname, 'income' => $user['slv']);
                     }
                 }
                 unset($alluser);
@@ -295,7 +303,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $toparray = array();
                 if ($topusers && count($topusers) > self::TOP_COUNT) {
                     $lastuser = $topusers[self::TOP_COUNT - 1];
-                    foreach ($topusers as $i => $user) {
+                    foreach($topusers as $i => $user) {
                         if ($lastuser['income'] > $user['income']) {
                             $lucklist[] = $topusers[$i];
                         } else {
@@ -307,15 +315,15 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 }
 
                 if (count($toparray) < self::TOP_COUNT) {
-                    for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
-                        $toparray[] = array('userid' => 0, 'minerid' => 0, 'income' => 0, 'dot' => 1, 'type' => 0);
+                    for($i = count($toparray); $i < self::TOP_COUNT; $i++) {
+                        $toparray[] = array('userid' => 0, 'minerid' => "unknown", 'income' => 0);
                     }
                 }
                 unset($topusers);
                 //排名排序
                 usort($toparray, __CLASS__ . "::topSort");
 
-                foreach ($toparray as $rank => $value) {
+                foreach($toparray as $rank => $value) {
                     $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? intval(self::$TOP_AWARD[$rank + 1]) : intval(self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
                     $toparray[$rank]['will'] = $cost;
                 }
@@ -331,18 +339,20 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                             . " where ctime>=$starttime and ctime<$endtime and income>0  group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
                     $luckuserios = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
 
-                    $luckusers = ($luckuserand && $luckuserios) ? array_merge($luckuserand, $luckuserios) : (isset($luckuserand) ? $luckuserand : (isset($luckuserios) ? $luckuserios : ''));
+                    $luckusers = ($luckuserand && $luckuserios) ? array_merge($luckuserand, $luckuserios) : (isset($luckuserand)
+                                ? $luckuserand : (isset($luckuserios) ? $luckuserios : ''));
 
                     if ($luckusers && count($luckusers)) {
-                        foreach ($luckusers as $i => $user) {
+                        foreach($luckusers as $i => $user) {
                             $not = false;
-                            foreach ($toparray as $j => $topuser) {
+                            foreach($toparray as $j => $topuser) {
                                 if ($topuser['userid'] == $user['userid']) {
                                     $not = true;
                                 }
                             }
                             if (!$not && $user['count'] > 10) {
-                                $luckuser[] = array('userid' => $user['userid'], 'minerid' => TUser::getMinerIDByUserid(intval($user['userid'])), 'income' => $user['slv'], 'type' => isset($user['1']) ? GANDROID_ID : GIOS_ID);
+                                $luckuser[] = array('userid'  => $user['userid'], 'minerid' => TUser::getMinerIDByUserid(intval($user['userid'])),
+                                    'income'  => $user['slv'], 'type'    => isset($user['1']) ? GANDROID_ID : GIOS_ID);
                             }
                             if (count($luckuser) >= self::LUCK_COUNT) {
                                 break;
@@ -353,7 +363,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     $lucklist   = array_slice($lucklist, 0, 200);
                     $luckidlist = array_rand($lucklist, self::LUCK_COUNT);
                     if (is_array($luckidlist)) {
-                        foreach ($luckidlist as $key => $value) {
+                        foreach($luckidlist as $key => $value) {
                             $luckuser[] = $lucklist[$value];
                         }
                     } else {
@@ -361,7 +371,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     }
                 }
                 if ($luckuser && count($luckuser)) {
-                    foreach ($luckuser as $i => $user) {
+                    foreach($luckuser as $i => $user) {
                         $user['luck'] = 1;
                         $toparray[]   = $user;
                     }
@@ -379,23 +389,26 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $sql = "update " . self::getTableName() . " set toplist='$toplist',start=$start,status=$status,end=$end  where id=$id";
                         self::getDb()->createCommand($sql)->execute();
                     } else if ($status < self::STATUS_SETTLEMENT) {
-                        $sql = "update " . self::getTableName() . " set toplist='$toplist',status=" . ($hour >= $endhour ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS) . ",end=" . time() . "  where id=$id";
+                        $sql = "update " . self::getTableName() . " set toplist='$toplist',status=" . ($hour >= $endhour
+                                    ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS) . ",end=" . time() . "  where id=$id";
                         self::getDb()->createCommand($sql)->execute();
                     }
                     $transaction->commit();
-                } catch (Exception $ex) {
+                } catch(Exception $ex) {
                     if ($transaction) {
                         $transaction->rollback();
                     }
                     echo "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                         __METHOD__);
                 }
                 unset($toparray);
                 unset($toplist);
                 unset($row);
-            } catch (Exception $ex) {
+            } catch(Exception $ex) {
                 echo "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                __METHOD__);
             }
 
             if ($hour >= $endhour) {
@@ -408,9 +421,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
                         unset($toplist);
                     }
-                } catch (Exception $ex) {
+                } catch(Exception $ex) {
                     echo "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error',
+                                                                                  __METHOD__);
                 }
             }
             unset($lucklist);
@@ -419,11 +433,13 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     }
 
     //put your code here
-    public static function topSort($a, $b) {
+    public static function topSort($a, $b)
+    {
         return ($a['income'] > $b['income']) ? -1 : (($a['income'] == $b['income']) ? 0 : 1);
     }
 
-    public function settelment() {
+    public function settelment()
+    {
         $dateid = date("Ymd");
 
         $sql       = "select status,toplist from t_game_luckyminer_sliver_top_award where id=$dateid";
@@ -433,7 +449,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
         if ($otherrow['status'] == 2) {
             $othertoplist = json_decode($otherrow['toplist'], true);
-            foreach ($othertoplist as $i => $user) {
+            foreach($othertoplist as $i => $user) {
                 if (isset($user['luck']) && $user['luck'] == 1) {
                     $luckusers[] = $user;
                 } else {
@@ -449,30 +465,38 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
         $result               = array_slice($toplist, 0, 10);
         $totalcost            = 0;
-        $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
+        $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_SILVER_GAME_JEWEL_GUESS,
+                                                          CrystalAsset::OSS_CRYSTAL_PAY_SILVER);
         if ($result && count($result)) {
-            foreach ($result as $rank => $user) {
+            foreach($result as $rank => $user) {
                 $result[$rank]['rank'] = $rank + 1;
                 $cost                  = isset(self::$TOP_AWARD[$rank + 1]) ? intval(self::$TOP_AWARD[$rank + 1]) : intval(self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
                 $cost                  = floor($cost * 1000) / 1000;
                 if (!$user['dot']) {
-                    $r                        = $crystalassetinstance->harvest($user['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $user['type']);
+                    $r                        = $crystalassetinstance->harvest($user['userid'], $cost,
+                                                                               CrystalAsset::GAME_GUESS_GEWEL_AWARD,
+                                                                               $user['type']);
                     $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
                     $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '返奖失败！';
                     if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                        TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED,
+                                                isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}秘银失败！缘由：" . json_encode($r), 0,
+                                                                                                                'error',
+                                                                                                                __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
-                            TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                        } catch (Exception $ex) {
+                            TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD,
+                                                    isset($r['orderid']) ? $r['orderid'] : '');
+                        } catch(Exception $ex) {
                             if ($transaction) {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0,
+                                                                                          'error', __METHOD__);
                         }
                     }
                 }
@@ -484,7 +508,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         if ($luckusers && count($luckusers) > 1) {
             $luckid = array_rand($luckusers, self::LUCK_COUNT);
             if (is_array($luckid)) {
-                foreach ($luckid as $key => $value) {
+                foreach($luckid as $key => $value) {
                     $luckuser[] = $luckusers[$value];
                 }
             } else {
@@ -495,29 +519,39 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         }
 
         if ($luckuser && count($luckuser) && is_array($luckuser)) {
-            foreach ($luckuser as $id => $user) {
+            foreach($luckuser as $id => $user) {
                 $tmpuser         = $user;
                 $tmpuser['luck'] = 1;
                 $cost            = isset(self::$LUCK_AWARD[$id + 1]) ? intval(self::$LUCK_AWARD[$id + 1]) : intval(self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
                 $cost            = floor($cost * 1000) / 1000;
                 if (!isset($tmpuser['dot']) || !$tmpuser['dot']) {
-                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $tmpuser['type']);
+                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost,
+                                                                         CrystalAsset::GAME_GUESS_GEWEL_AWARD,
+                                                                         $tmpuser['type']);
                     $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
                     $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
                     if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                        TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost,
+                                                TGameFollow::TYPE_LUCK_AWARD_FAILED,
+                                                isset($r['orderid']) ? $r['orderid'] : '');
                         echo "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}秘银失败！缘由：" . json_encode($r),
+                                                                                                                    0,
+                                                                                                                    'error',
+                                                                                                                    __METHOD__);
                     } else {
                         $totalcost += $cost;
                         try {
-                            TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                        } catch (Exception $ex) {
+                            TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost,
+                                                    TGameFollow::TYPE_LUCK_AWARD,
+                                                    isset($r['orderid']) ? $r['orderid'] : '');
+                        } catch(Exception $ex) {
                             if ($transaction) {
                                 $transaction->rollback();
                             }
                             echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0,
+                                                                                          'error', __METHOD__);
                         }
                     }
                 }

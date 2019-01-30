@@ -53,7 +53,7 @@ class AopClient {
     }
 
     public function getSignContent($params) {
-        //ksort($params);
+        ksort($params);
         $stringToBeSigned = "";
         $i                = 0;
         foreach ($params as $k => $v) {

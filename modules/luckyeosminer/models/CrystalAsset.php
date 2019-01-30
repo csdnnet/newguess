@@ -37,7 +37,7 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    const OSS_CRYSTAL_ACTION = 'eosluckymniner';
+    const OSS_CRYSTAL_ACTION = 'luckyminer_eos';
 
     /**
      *
@@ -176,7 +176,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
     {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
+            //TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
         } catch(Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()),
                                                                               microtime(TRUE) - $start, 'error',
@@ -205,8 +205,8 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $aop->gatewayUrl     = "{$item}/eos/blockInfo";
                     //组装系统参数
                     $params["appId"]     = $this->appid;
-                    $params["timestamp"] = time();
                     $params["blockNum"]  = $blockNum;
+                    $params["timestamp"] = time();
                     $result              = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
@@ -287,9 +287,14 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["startBlockNum"] = $startBlockNum;
                     $params["endBlockNum"]   = $endBlockNum;
                     $params["luckyNum"]      = $luckyNum;
+                    $upperLimit                  = floor($upperLimit * 1000) / 1000;
+                    $upperLimit                  = strval(sprintf("%01.4f", $upperLimit));
                     $params["upperLimit"]    = $upperLimit;
+                    $lowerLimit                  = floor($lowerLimit * 1000) / 1000;
+                    $lowerLimit                  = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);
+                    var_dump($result);
                     if ($result && $result['code'] == "100") {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {

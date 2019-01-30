@@ -43,7 +43,6 @@ class LuckyeosminerController extends Controller {
     public function log($str, $filename = false)
     {
         $log_file = $filename ? $filename : "/data/logs/" . self::GAME_NAME . "_" . date("Ymd") . ".log";
-        var_dump($this->isWin());
         if ($this->isWin()) {
             echo $str;
         } else {
@@ -63,10 +62,14 @@ class LuckyeosminerController extends Controller {
             return false;
         }
         for($i = 0; $i < 10; $i++) {
-            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum'])) {
+            $info = CrystalAsset::getInstance()->getBlock($blockNum);
+            $ret  = false;
+            if ($info && $info['r'] == 0) {
+                $ret = $info['data'];
+            }
+            if ($ret && isset($ret['blockNum'])) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+                return ['blockId' => $ret['blockNum'], 'blockHash' => $ret['blockHash'], 'blockTime' => $time];
             }
             sleep(1);
         }
@@ -80,14 +83,17 @@ class LuckyeosminerController extends Controller {
         $binfo = $cache->get($key);
         if (!$binfo) {
             for($i = 0; $i < 10; $i++) {
-                $binfo = CrystalAsset::getInstance()->getBlock();
-                var_dump($binfo);
-                if ($binfo && isset($binfo['headBlockNum'])) {
+                $info  = CrystalAsset::getInstance()->getBlock();
+                $binfo = false;
+                if ($info && $info['r'] == 0) {
+                    $binfo = $info['data'];
+                }
+                if ($binfo && isset($binfo['blockNum'])) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;
                 }
             }
-            throw new Exception("Get Block Num error!");
+            throw new \Exception("Get Block Num error!");
         }
         return $binfo;
     }
@@ -99,7 +105,7 @@ class LuckyeosminerController extends Controller {
     public function getBlockId()
     {
         $binfo = $this->getNowBlock();
-        return $binfo['headBlockNum'];
+        return $binfo['blockNum'];
     }
 
     public function actionCollectBet()
@@ -155,7 +161,7 @@ class LuckyeosminerController extends Controller {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
                 return true;
             }
-            sleep(1);
+            usleep(500000);
             $nid = $this->getBlockId();
         }
     }
@@ -350,7 +356,7 @@ class LuckyeosminerController extends Controller {
     {
         $bid         = $this->getBlockId();
         $this->log(date('H:i:s') . " \t" . ($step++) . " 准备2个区块时间\n");
-        $this->waitBlock($bid + 2);
+        $this->waitBlock($bid, 2);
         $start_block = $this->getBlockId();
         $this->log(date('H:i:s') . " \t" . ($step++) . " 准备{$start_block}区块开始 \n");
 
@@ -373,8 +379,9 @@ class LuckyeosminerController extends Controller {
             $this->log('开始内存：' . memory_get_usage() . " 清理僵尸进程\n");
             !$this->isWin() && system("ps -A -o stat,ppid,pid,cmd | grep -e '^[Zz]' | awk '{print $2}' | xargs kill -9");
 
-            $step             = 1;
-            $time             = $this->getBlockId();
+            $step = 1;
+            $time = $this->getBlockId();
+
             $bgtime           = $time;
             $guessjewelconfig = $this->getConfig();
             $this->log(date('H:i:s') . " \t" . ($step++) . " 新一轮游戏准备 \n");
@@ -439,7 +446,7 @@ class LuckyeosminerController extends Controller {
 
                                 $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 6;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
-                                $this->waitBlock($opbid);
+                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], 6);
                                 $blockinfo   = $this->getHash($opbid);
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
@@ -463,7 +470,7 @@ class LuckyeosminerController extends Controller {
                                 $bgtime          = time();
                                 $settle_block_id = $start_block + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'];
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待获取开始结算区块{$settle_block_id}信息 \n");
-                                $this->waitBlock($settle_block_id);
+                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], $lastguessJewel['settle_block_no']);
 
                                 if (time() - $bgtime > 30) {
                                     \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
@@ -517,11 +524,12 @@ class LuckyeosminerController extends Controller {
                                 $stat     = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
-                                $instance = CrystalAsset::instance();
+                                $instance = CrystalAsset::getInstance();
                                 while(true) {
                                     $ret = $instance->getDoSettle($roundid, $turnid, $start_block,
                                                                   $start_block + $lastguessJewel['expire_block_no'],
                                                                   $resultboxid, 100, 0.1);
+                                    var_dump("ret",$ret);
                                     if ($ret && $ret['r'] == 0) {
                                         break;
                                     }
@@ -690,7 +698,7 @@ class LuckyeosminerController extends Controller {
                                 $deltaBid     = $sleepBlockId - $nbid;
                                 $str          = date('H:i:s') . " \t" . ($step++) . " 本局结束后还能休眠{$deltaBid}个区块\n";
                                 $this->log($str);
-                                $this->waitBlock($sleepBlockId);
+                                $this->waitBlock($lastguessJewel['start_block'] + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'],$lastguessJewel['nextround_block_no']);
 
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
                                 $overtime = time();
@@ -793,7 +801,7 @@ class LuckyeosminerController extends Controller {
                 foreach($alluser as $i => $item) {
                     $roundid = $item['roundid'];
                     $turnid  = $item['turnid'];
-                    $account  = $item['account'];
+                    $account = $item['account'];
                     $key     = __METHOD__ . $roundid . "_" . $turnid;
                     $round   = $cache->get($key);
                     if (!$round) {
@@ -853,9 +861,9 @@ class LuckyeosminerController extends Controller {
                                     $this->log($str, $logfile);
                                     CUtil::writeLog(__FUNCTION__, 0,
                                                     "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()),
-                                                                                                                                     0,
-                                                                                                                                     'error',
-                                                                                                                                     __METHOD__);
+                                                                                                                                      0,
+                                                                                                                                      'error',
+                                                                                                                                      __METHOD__);
                                 } else {
                                     TGameJewelFollow::saveFollow($roundid, $turnid, $item['account'], 0 - $cost,
                                                                  TGameJewelFollow::TYPE_AWARD_FAILED,
@@ -867,9 +875,9 @@ class LuckyeosminerController extends Controller {
                             $this->log($str, $logfile);
                             CUtil::writeLog(__FUNCTION__, 0,
                                             "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r),
-                                                                                                                       0,
-                                                                                                                       'error',
-                                                                                                                       __METHOD__);
+                                                                                                                        0,
+                                                                                                                        'error',
+                                                                                                                        __METHOD__);
                         }
                     } else {
                         $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
