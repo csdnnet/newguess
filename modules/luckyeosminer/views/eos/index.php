@@ -12,9 +12,9 @@ $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/miner/public.css';
 $bundler->css[] = 'css/miner/gemquizslv.css';
-$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-$bundler->js[] = 'js/lib/vue.min.js';
-$bundler->js[]  = 'js/lib/vue-resource.min.js';
+//$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+//$bundler->js[] = 'js/lib/vue.min.js';
+//$bundler->js[]  = 'js/lib/vue-resource.min.js';
 //    $bundler->js[]  = 'js/eos/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -35,7 +35,6 @@ $bundler->js[]  = 'js/lib/vue-resource.min.js';
         <link rel="stylesheet" href="./static/css/common.css">
         <script type="text/javascript">
 <?php
-echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyeosminer\models\GXCApi::getAuthUrl()) . "';";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>
@@ -43,12 +42,12 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body>
         <?php
-        Vue::begin([
-            'id' => "app",
-        ]);
-        Vue::end();
+//        Vue::begin([
+//            'id' => "app",
+//        ]);
+//        Vue::end();
         ?>
-        <!--        <div id="app"></div>-->
+        <div id="app"></div>
         <!-- built files will be auto injected -->
 
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>

@@ -53,7 +53,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .g-pop-main-big-th h1{ height:60px; font-weight:bold; line-height:60px; font-size:30px; text-align:center; color:#fff; letter-spacing:2px; color:#555147;}
 .g-pop-main-big-th h1 span{ font-weight:normal; font-size:24px;}
 .g-popbtn{ position:relative; text-align:center; margin: 20px 0;}
-.g-close{ position:absolute; top: 26px; right:26px; width:30px; height:30px; overflow:hidden; background: url(/img/miner/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
+.g-close{ position:absolute; top: 26px; right:26px; width:30px; height:30px; overflow:hidden; background: url(/img/jewel/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
 
 .g-pop-txt{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; min-height:190px; word-break:break-all;}
 .g-pop-txt-loading{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:190px; word-break:break-all;}

@@ -21,6 +21,7 @@ use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameUser;
+use app\modules\mineraward\models\TGuessJewelTopAward;
 
 class MinerawardController extends Controller {
 
@@ -708,12 +709,13 @@ class MinerawardController extends Controller {
 
     public function actionSettlement()
     {
-        $time    = time();
-        $pid     = getmypid();
-        $logfile = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . ".log";
-        $console = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
-        $count   = intval($console);
-        if ($count > 10) {
+        $startmem = memory_get_usage();
+        $time     = time();
+        $pid      = getmypid();
+        $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid % 5) . ".log";
+        $console  = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
+        $count    = intval($console);
+        if ($count > 5) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
             return false;
@@ -830,10 +832,13 @@ class MinerawardController extends Controller {
                         TGuessJewel::getDb()->createCommand($updatesql)->execute();
                     }
                 }
+                unset($alluser);
                 unset($crystalassetinstance);
             }
-            $endtime = time();
-            if ($endtime - $time > 60 * 60) {
+            $endtime  = time();
+            $endmem   = memory_get_usage();
+            $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
+            if ($deltamem > 50) {
                 break;
             }
             $str = "pid:{$pid}sleep 2s....\n";
@@ -916,12 +921,9 @@ class MinerawardController extends Controller {
     {
         //PC版数据更新
         try {
-            if (class_exists('TGuessJewelPC')) {
-                TGuessJewelPC::model()->ready4Balance($roundid, $turnid);
-            }
-            if (class_exists('TGuessJewelPCXL')) {
-                TGuessJewelPCXL::model()->ready4Balance($roundid, $turnid);
-            }
+//            if (class_exists('TGuessJewelPC')) {
+//                TGuessJewelPC::model()->ready4Balance($roundid, $turnid);
+//            }
         } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "beforeSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error',
                                                                                     __METHOD__);
@@ -948,11 +950,6 @@ class MinerawardController extends Controller {
                 $topawardmodel = TGuessJewelTopAward::model();
                 $topawardmodel->setToplist();
                 unset($topawardmodel);
-            }
-            if (class_exists('TGuessJewelXL9TopAward')) {
-                $xl9topawardmodel = TGuessJewelXL9TopAward::model();
-                $xl9topawardmodel->setToplist();
-                unset($xl9topawardmodel);
             }
         } catch(Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error',
@@ -1043,12 +1040,13 @@ class MinerawardController extends Controller {
         }
     }
 
-    public function actionRebug3() {
+    public function actionRebug3()
+    {
         //结算已经结束，进入返奖、统计、准备下局环境过程
         //轮统计
-       // $list = [[290, 51], [281, 87], [281, 96], [282, 15], [282, 57], [285, 80], [250, 82], [280, 84], [252, 40], [278, 18], [278, 96], [279, 14], [280, 22], [280, 30], [280, 80], [280, 85], [280, 95], [281, 11]];
+        // $list = [[290, 51], [281, 87], [281, 96], [282, 15], [282, 57], [285, 80], [250, 82], [280, 84], [252, 40], [278, 18], [278, 96], [279, 14], [280, 22], [280, 30], [280, 80], [280, 85], [280, 95], [281, 11]];
         $list = [[285, 80]];
-        foreach ($list as $value) {
+        foreach($list as $value) {
             $roundid = $value[0];
             $turnid  = $value[1];
             $sql     = "update " . TGuessJewel::tableName() . " set status=1 where roundid={$roundid} and turnid={$turnid}";

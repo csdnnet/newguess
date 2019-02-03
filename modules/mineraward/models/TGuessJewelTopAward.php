@@ -331,16 +331,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $luckuser = array();
 
                 if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
-                    $sql         = "select userid,sum(income) slv,count(turnid) count,1 from t_game_luckyminer_sliver "
+                    $sql         = "select userid,sum(income) slv,count(turnid) count from  " . TGuessJewel::tableName()
                             . " where ctime>=$starttime and ctime<$endtime and income>0  group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
-                    $luckuserand = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
+                    $luckuserand = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                    $sql         = "select userid,sum(income) slv,count(turnid) count,2 from t_game_luckyminer_sliver_ios "
-                            . " where ctime>=$starttime and ctime<$endtime and income>0  group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
-                    $luckuserios = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
-
-                    $luckusers = ($luckuserand && $luckuserios) ? array_merge($luckuserand, $luckuserios) : (isset($luckuserand)
-                                ? $luckuserand : (isset($luckuserios) ? $luckuserios : ''));
+                    $luckusers = $luckuserand ? $luckuserand : [];
 
                     if ($luckusers && count($luckusers)) {
                         foreach($luckusers as $i => $user) {
@@ -351,8 +346,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 }
                             }
                             if (!$not && $user['count'] > 10) {
-                                $luckuser[] = array('userid'  => $user['userid'], 'minerid' => TUser::getMinerIDByUserid(intval($user['userid'])),
-                                    'income'  => $user['slv'], 'type'    => isset($user['1']) ? GANDROID_ID : GIOS_ID);
+                                $info       = TGameUser::getDetailInfo($user['userid']);
+                                $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $luckuser[] = array('userid'  => $user['userid'], 'minerid' => $nickname,
+                                    'income'  => $user['slv']);
                             }
                             if (count($luckuser) >= self::LUCK_COUNT) {
                                 break;
@@ -442,7 +439,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     {
         $dateid = date("Ymd");
 
-        $sql       = "select status,toplist from t_game_luckyminer_sliver_top_award where id=$dateid";
+        $sql       = "select status,toplist from " . TGuessJewelTopAward::tableName() . " where id=$dateid";
         $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
         $luckusers = array();
         $toplist   = array();

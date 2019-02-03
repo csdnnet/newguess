@@ -631,13 +631,39 @@ class JewelController extends SiteController {
 
                 $workdatelist = ['2019-02-03', '2019-02-04'];
                 if (in_array($date, $workdatelist)) {
-                    $voucher = $filecache->get(__METHOD__ . "_reback_" . $userid);
-                    if (!$voucher) {
-                        $filecache->set(__METHOD__ . "_voucher_" . $userid, $voucher, 24 * 60 * 60);
-                        $ret               = ['r' => 100, 'rd' => '新春佳节之际，为表示对奖池贡献较大的用户，特设立贡献奖，将从提取1万GXC作为奖金，本次将对贡献前40名按权重分配。祝新春快乐，多中钻石！'];
+                    $key    = __METHOD__ . "_reback_" . $userid;
+                    $reback = $filecache->get($key);
+                    if (!$reback) {
+                        $list = [67433 => 1000, 73326 => 1000, 66258 => 600, 66288 => 600,
+                            66038 => 500, 68782 => 500, 73655 => 500,
+                            71771 => 200, 68361 => 200, 69943 => 200,
+                            66039 => 200, 67594 => 200, 66123 => 200,
+                            71855 => 200, 65987 => 200, 68148 => 200,
+                            77951 => 200, 67400 => 200, 68466 => 200,
+                            66293 => 200, 65966 => 200, 66088 => 200,
+                            68515 => 200, 66026 => 200, 67508 => 200,
+                            68970 => 200, 78776 => 200, 70654 => 200,
+                            66437 => 100, 66957 => 100, 72875 => 100,
+                            77339 => 100, 66499 => 100, 66618 => 100,
+                            67311 => 100, 69312 => 100, 71780 => 100,
+                            68558 => 100, 67551 => 100, 66180 => 100,
+                        ];
+                        if (isset($list[$userid])) {
+                            $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS,
+                                                                      CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                            $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $list[$userid]);
+
+                            $reback['expire'] = strtotime($date . " 00:00:00");
+                            $filecache->set($key, $reback, 72 * 60 * 60);
+                        } else {
+                            $reback['expire'] = strtotime($date . " 00:00:00");
+                            $filecache->set($key, $reback, 24 * 60 * 60);
+                        }
+                        $ret = ['r' => 100, 'rd' => '新春佳节之际，为表示对奖池贡献较大的用户，特设立贡献奖，将从奖池提取1万GXC作为奖金，本次将对贡献前40名按权重分配。祝新春快乐，多中钻石！'];
                         return $ret;
                     }
                 }
+
 
 
 
@@ -969,8 +995,8 @@ class JewelController extends SiteController {
                     $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r' => 0,
-                    'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r'      => 0,
+                    'rd'     => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch(Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()),
                                                                                  microtime(TRUE) - $start, 'error',
@@ -1068,8 +1094,8 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
-                                        $top[] = array('rank' => $rank + 1, 'minerid' => $user['minerid'], 'income' => floatval($this->exchangeFunc($user['income'])),
-                                            'will' => $user['will']);
+                                        $top[] = array('rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => floatval($this->exchangeFunc($user['income'])),
+                                            'will'    => $user['will']);
                                     }
                                 }
                             }
@@ -1099,8 +1125,8 @@ class JewelController extends SiteController {
                                                                                                       true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach($list as $rank => $user) {
-                                    $top[] = array('rank' => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income' => intval($this->exchangeFunc($user['income'])), 'award' => isset($user['award'])
+                                    $top[] = array('rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
+                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award'])
                                             ? $user['award'] : 0);
                                 }
                             }
@@ -1176,8 +1202,8 @@ class JewelController extends SiteController {
                                                                                                       true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach($list as $rank => $user) {
-                                    $top[] = array('rank' => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income' => intval($this->exchangeFunc($user['income'])), 'award' => isset($user['award'])
+                                    $top[] = array('rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
+                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award'])
                                             ? $user['award'] : 0);
                                 }
                             }
@@ -1201,8 +1227,8 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
-                                        $top[] = array('rank' => $rank + 1, 'minerid' => $user['minerid'], 'income' => intval($this->exchangeFunc($user['income'])),
-                                            'will' => $user['will']);
+                                        $top[] = array('rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => intval($this->exchangeFunc($user['income'])),
+                                            'will'    => $user['will']);
                                     }
                                 }
                             }
@@ -1242,7 +1268,7 @@ class JewelController extends SiteController {
                 } else {
                     $working   = $awardmodel->awardWorking();
                     $left      = $working ? 0 : $awardmodel->awardLefttime();
-                    $ret       = array('r' => -1, 'rd' => '未到活动时间', 'left' => ($left && isset($left['left']) ? intval($left['left'])
+                    $ret       = array('r'    => -1, 'rd'   => '未到活动时间', 'left' => ($left && isset($left['left']) ? intval($left['left'])
                             : 0));
                     $ret['id'] = date('Ymd');
                 }

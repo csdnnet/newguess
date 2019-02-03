@@ -278,10 +278,12 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         return 0;
     }
 
-    const HAVEST_TYPE_PAY      = 1;
-    const HAVEST_TYPE_WITHDRAW = 2;
-    const HAVEST_TYPE_PUT      = 3;
-    const HAVEST_TYPE_GET      = 4;
+    const HAVEST_TYPE_PAY          = 1;
+    const HAVEST_TYPE_WITHDRAW     = 2;
+    const HAVEST_TYPE_PUT          = 3;
+    const HAVEST_TYPE_GET          = 4;
+    const HAVEST_TYPE_SHARED_AWARD = 5;
+    const HAVEST_TYPE_RETURN_AWARD = 6;
 
     /**
      * 
@@ -297,7 +299,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '')
     {
         try {
-            if ($amount == 0) {
+            if (abs($amount) < 0.01) {
                 return array('r' => 0, 'rd' => 'OK');
             }
             $amount             = floor($amount * 1000) / 1000;
