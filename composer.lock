@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eeb0b985eff5791ae73f7124a9ca13b2",
+    "content-hash": "c80ef0fb97df1d58e8c2333b575519e9",
     "packages": [
         {
             "name": "aki/yii2-vue",

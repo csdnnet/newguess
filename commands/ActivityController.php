@@ -18,7 +18,8 @@ class ActivityController extends Controller {
 
     const VOUCHERCODE_TOTAL_PER_DAY = 2000;
 
-    public function actionGenVoucherCode($module = 'mineraward', $date = false) {
+    public function actionGenVoucherCode($module = 'mineraward', $date = false)
+    {
         date_default_timezone_set('Asia/Shanghai');
         $date = $date ? $date : date("Ymd", time() + 24 * 60 * 60);
         $has  = false;
@@ -36,7 +37,7 @@ class ActivityController extends Controller {
             $expire = $ctime + 3 * 24 * 60 * 60;
             $status = 0;
             $list   = [];
-            for ($i = 0; $i < self::VOUCHERCODE_TOTAL_PER_DAY; $i++) {
+            for($i = 0; $i < self::VOUCHERCODE_TOTAL_PER_DAY; $i++) {
                 $code = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
                 if ($i % 20 == 1) {
                     $amount = 2;
@@ -49,7 +50,7 @@ class ActivityController extends Controller {
             }
 
             if ($module == 'mineraward') {
-                foreach ($list as $code => $amount) {
+                foreach($list as $code => $amount) {
                     $sql = "insert into " . \app\modules\mineraward\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                     $cmd = \app\modules\mineraward\models\voucher\VoucherList::getDb()->createCommand($sql);
                     $cmd->bindParam(":date", $date);
@@ -61,7 +62,7 @@ class ActivityController extends Controller {
                     $cmd->execute();
                 }
             } elseif ($module == 'luckyminer') {
-                foreach ($list as $code => $amount) {
+                foreach($list as $code => $amount) {
                     $sql = "insert into " . \app\modules\luckyminer\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                     $cmd = \app\modules\luckyminer\models\voucher\VoucherList::getDb()->createCommand($sql);
                     $cmd->bindParam(":date", $date);
@@ -73,7 +74,7 @@ class ActivityController extends Controller {
                     $cmd->execute();
                 }
             } elseif ($module == 'luckyeosminer') {
-                foreach ($list as $code => $amount) {
+                foreach($list as $code => $amount) {
                     $sql = "insert into " . \app\modules\luckyeosminer\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                     $cmd = \app\modules\luckyeosminer\models\voucher\VoucherList::getDb()->createCommand($sql);
                     $cmd->bindParam(":date", $date);
@@ -89,7 +90,8 @@ class ActivityController extends Controller {
         return true;
     }
 
-    public function actionCopy() {
+    public function actionCopy()
+    {
         /**
           'id'      => 'pk',
           'userid'  => "int(11)",
@@ -214,11 +216,38 @@ class ActivityController extends Controller {
                 . "(roundid,turnid,resultlist,box1,box2,box3,box4,extint1,extint2,extstr1,extstr2) "
                 . " SELECT roundid,turnid,resultlist,box1,box2,box3,box4,extint1,extint2,extstr1,extstr2 FROM guess_game_gxc.t_game_guess_jewel_round_total   ON DUPLICATE KEY UPDATE  extint2=0";
         \app\modules\mineraward\models\TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
-
     }
 
-    public function actionConfig(){
+    public function actionConfig()
+    {
         $table = \app\modules\mineraward\models\TGameConfig::tableName();
     }
-    
+
+    public function actionReback()
+    {
+        $list = [[67433, 1000], [73326, 1000], [66258, 600], [66288, 600],
+            [66038, 500], [68782, 500], [73655, 500],
+            [71771, 200], [68361, 200], [69943, 200],
+            [66039, 200], [67594, 200], [66123, 200],
+            [71855, 200], [65987, 200], [68148, 200],
+            [77951, 200], [67400, 200], [68466, 200],
+            [66293, 200], [65966, 200], [66088, 200],
+            [68515, 200], [66026, 200], [67508, 200],
+            [68970, 200], [78776, 200], [70654, 200],
+            [66437, 100], [66957, 100], [72875, 100],
+            [77339, 100], [66499, 100], [66618, 100],
+            [67311, 100], [69312, 100], [71780, 100],
+            [68558, 100], [67551, 100], [66180, 100],
+        ];
+        foreach($list as $value) {
+            $uid  = $value[0];
+            $back = $value[1];
+
+            $info     = \app\modules\mineraward\models\TGameUser::getDetailInfo($uid);
+            $uuid = \app\modules\mineraward\models\TGameUser::getUIDByUserId($uid);
+            $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+            echo "{$nickname}-{$uuid}";
+        }
+    }
+
 }

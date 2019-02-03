@@ -321,7 +321,6 @@
                     return;
                 }
                 var self = this;
-                self.isShowLoading = true;
 
                 //如果有可以使用的代金券
                 if (self.canUseVoucherCode && isUseVoucher) {
@@ -338,14 +337,18 @@
                     crypto: self.turncost,
                 };
 
-                self.$http.post(oInterface.gemTap, reqData, {emulateJSON: true})
-                        .then(function (ret) {
-                            self.isShowLoading = false;
-                            self.updateGameInfo(ret);
-                        }, function (err) {
-                            self.isShowLoading = false;
-                            self.popTip('网络不好，请稍后再试');
-                        });
+                if (!self.isShowLoading) {
+                    self.isShowLoading = true;
+                    self.$http.post(oInterface.gemTap, reqData, {emulateJSON: true})
+                            .then(function (ret) {
+                                self.isShowLoading = false;
+                                self.updateGameInfo(ret);
+                            }, function (err) {
+                                self.isShowLoading = false;
+                                self.popTip('网络不好，请稍后再试');
+                            });
+                }
+
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -750,7 +753,7 @@
             gem: function () {
                 this.isShowNGetGemPop = false;
                 this.isShowGetGemPop = false;
-               
+
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';

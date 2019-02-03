@@ -26,6 +26,16 @@ class LuckyeosminerController extends Controller {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
+    public function actionExchange($inparam)
+    {
+        $param = floatval($inparam);
+        if ($param < 1)
+            return 0;
+        echo intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2,
+                                                                                   log($param, 2) - log($param, 7) - log($param,
+                                                                                                                         8)) + 3000);
+    }
+
     /**
      * 是否为win环境
      * @return type
@@ -110,37 +120,55 @@ class LuckyeosminerController extends Controller {
 
     public function actionCollectBet()
     {
-        $sql = "select * from " . TGuessJewelRound::tableName() . "  order by ctime desc limit 2";
-        $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-        foreach($all as $round) {
-            $roundid       = $round['roundid'];
-            $turnid        = $round['turnid'];
-            $start_block   = $round['start_block'];
-            $wait_block_no = $round['expire_block_no'];
-            $status        = $round['status'];
-            $ctime         = time();
-            $instance      = CrystalAsset::instance();
-            $list          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
-            foreach($list as $key => $value) {
-                $box1    = $value['iron'];
-                $box2    = $value['silver'];
-                $box3    = $value['gold'];
-                $box4    = $value['diamond'];
-                //  $amount  = $value['amount'];
-                $account = $value['account'];
-                $sql     = "insert into " . TGuessJewel::tableName() . " (roundid,turnid,account,box1,box2,box3,box4,status,ctime)value(:roundid,:turnid,:account,:box1,:box2,:box3,:box4,:status,:ctime) ON DUPLICATE KEY UPDATE box1=:box1,box2=:box2,box3=:box3,box4=:box4 ";
-                $cmd     = TGuessJewel::getDb()->createCommand($sql);
-                $cmd->bindParam(':roundid', $roundid);
-                $cmd->bindParam(':turnid', $turnid);
-                $cmd->bindParam(':account', $account);
-                $cmd->bindParam(':box1', $box1);
-                $cmd->bindParam(':box2', $box2);
-                $cmd->bindParam(':box3', $box3);
-                $cmd->bindParam(':box4', $box4);
-                $cmd->bindParam(':status', $status);
-                $cmd->bindParam(':ctime', $ctime);
-                $cmd->execute();
+        $time    = time();
+        $pid     = getmypid();
+        $logfile = ($this->isWin() ? Yii::getAlias("@runtime") : "/data" ) . "/logs/" . self::GAME_NAME . "_collectBet_" . date("Ymd") . ".log";
+        $console = system('ps -ef|grep php|grep -w luckyeosminer/collect-bet|wc -l');
+        $count   = intval($console);
+        if ($count > 2) {
+            //最多100个任务同时进行,
+            //为保证只有一个在执行，故$count>3时，直接返回
+            return false;
+        }
+        //修改系统设置，将在程序运行结束后恢复
+        //ini_set('memory_limit', '512M');
+        //修改时区
+        date_default_timezone_set('Asia/Shanghai');
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky EOS Miner Collect Bet PID：{$pid} begin\n";
+        while(true) {
+            $sql      = "select * from " . TGuessJewelRound::tableName() . "  order by ctime desc limit 2";
+            $all      = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+            $instance = CrystalAsset::instance();
+            foreach($all as $round) {
+                $roundid       = $round['roundid'];
+                $turnid        = $round['turnid'];
+                $start_block   = $round['start_block'];
+                $wait_block_no = $round['expire_block_no'];
+                $status        = $round['status'];
+                $ctime         = time();
+                $list          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
+                foreach($list as $key => $value) {
+                    $box1    = $value['iron'];
+                    $box2    = $value['silver'];
+                    $box3    = $value['gold'];
+                    $box4    = $value['diamond'];
+                    //  $amount  = $value['amount'];
+                    $account = $value['account'];
+                    $sql     = "insert into " . TGuessJewel::tableName() . " (roundid,turnid,account,box1,box2,box3,box4,status,ctime)value(:roundid,:turnid,:account,:box1,:box2,:box3,:box4,:status,:ctime) ON DUPLICATE KEY UPDATE box1=:box1,box2=:box2,box3=:box3,box4=:box4 ";
+                    $cmd     = TGuessJewel::getDb()->createCommand($sql);
+                    $cmd->bindParam(':roundid', $roundid);
+                    $cmd->bindParam(':turnid', $turnid);
+                    $cmd->bindParam(':account', $account);
+                    $cmd->bindParam(':box1', $box1);
+                    $cmd->bindParam(':box2', $box2);
+                    $cmd->bindParam(':box3', $box3);
+                    $cmd->bindParam(':box4', $box4);
+                    $cmd->bindParam(':status', $status);
+                    $cmd->bindParam(':ctime', $ctime);
+                    $cmd->execute();
+                }
             }
+            sleep(2);
         }
     }
 
@@ -470,7 +498,8 @@ class LuckyeosminerController extends Controller {
                                 $bgtime          = time();
                                 $settle_block_id = $start_block + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'];
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待获取开始结算区块{$settle_block_id}信息 \n");
-                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], $lastguessJewel['settle_block_no']);
+                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'],
+                                                 $lastguessJewel['settle_block_no']);
 
                                 if (time() - $bgtime > 30) {
                                     \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"],
@@ -529,7 +558,7 @@ class LuckyeosminerController extends Controller {
                                     $ret = $instance->getDoSettle($roundid, $turnid, $start_block,
                                                                   $start_block + $lastguessJewel['expire_block_no'],
                                                                   $resultboxid, 100, 0.1);
-                                    var_dump("ret",$ret);
+                                    var_dump("ret", $ret);
                                     if ($ret && $ret['r'] == 0) {
                                         break;
                                     }
@@ -698,7 +727,8 @@ class LuckyeosminerController extends Controller {
                                 $deltaBid     = $sleepBlockId - $nbid;
                                 $str          = date('H:i:s') . " \t" . ($step++) . " 本局结束后还能休眠{$deltaBid}个区块\n";
                                 $this->log($str);
-                                $this->waitBlock($lastguessJewel['start_block'] + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'],$lastguessJewel['nextround_block_no']);
+                                $this->waitBlock($lastguessJewel['start_block'] + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'],
+                                                 $lastguessJewel['nextround_block_no']);
 
                                 $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
                                 $overtime = time();
