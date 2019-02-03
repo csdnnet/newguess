@@ -40,7 +40,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .pay-iframe{ display:block; width:100%; height:100%;}
 
 .g-pop-main,.g-pop-main-big,.g-pop-main-big-tit,.g-pop-main-mid,.g-pop-main-mid-var,.g-pop-main-mid-tit,.g-pop-main-big-th{ position:absolute; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); font-size:24px; background-repeat:no-repeat; background-size:100%;}
-.g-pop-main{ width: 420px; height: 280px; background-color: rgba(255, 255, 255, 1);}
+.g-pop-main{ min-width: 500px; min-height: 280px; background-color: rgba(255, 255, 255, 1);}
 .g-pop-main-mid{ width:480px; height:562px; background:linear-gradient(225deg,rgba(252,215,208,1),rgba(181,33,233,1),rgba(85,39,200,1)); border-radius: 26px; }
 .g-pop-main-mid-noget { background:linear-gradient(225deg,rgba(252,215,208,1),rgba(153,153,153,1),rgba(102,102,102,1)); }
 .g-pop-main-mid-tit{ width:445px; height:457px; background-image:url(/img/jewel/public/pop_midtitbg.png?v=1);}
@@ -52,10 +52,11 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .g-pop-main-big-th{ width:467px; height:604px; background-image:url(/img/jewel/public/pop_bg.png?v=1);}
 .g-pop-main-big-th h1{ height:60px; font-weight:bold; line-height:60px; font-size:30px; text-align:center; color:#fff; letter-spacing:2px; color:#555147;}
 .g-pop-main-big-th h1 span{ font-weight:normal; font-size:24px;}
-.g-popbtn{ position:relative; text-align:center;}
-.g-close{ position:absolute; top: 26px; right:26px; width:30px; height:30px; overflow:hidden; background: url(/img/jewel/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
+.g-popbtn{ position:relative; text-align:center; margin: 20px 0;}
+.g-close{ position:absolute; top: 26px; right:26px; width:30px; height:30px; overflow:hidden; background: url(/img/miner/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
 
-.g-pop-txt,.g-pop-txt-loading{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:190px; word-break:break-all;}
+.g-pop-txt{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; min-height:190px; word-break:break-all;}
+.g-pop-txt-loading{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:190px; word-break:break-all;}
 .g-i-gxn{ display:block; margin:-30px auto 20px; width:160px; height:55px; text-indent:-300%; background: url(/img/jewel/public/gxn.png?v=1) no-repeat; background-size:160px auto; overflow:hidden;}
 .g-pop-txt-checkbox{ padding:20px 45px 50px;}
 .g-pop-txt-checkbox .g-lblbox{ position:absolute; left:40px; bottom:10px;}
