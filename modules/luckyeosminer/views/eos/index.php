@@ -4,7 +4,7 @@ use app\assets\AppAssetN;
 use yii\helpers\Html;
 use aki\vue\Vue;
 
-aki\vue\VueAsset::register($this);
+// aki\vue\VueAsset::register($this);
 aki\vue\AxiosAsset::register($this);
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
@@ -13,8 +13,8 @@ $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/miner/public.css';
 $bundler->css[] = 'css/miner/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-//$bundler->js[] = 'js/lib/vue.min.js';
-//$bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[] = 'js/lib/vue.min.js';
+$bundler->js[]  = 'js/lib/vue-resource.min.js';
 //    $bundler->js[]  = 'js/eos/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
