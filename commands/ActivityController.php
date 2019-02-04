@@ -244,9 +244,9 @@ class ActivityController extends Controller {
             $back = $value[1];
 
             $info     = \app\modules\mineraward\models\TGameUser::getDetailInfo($uid);
-            $uuid     = \app\modules\mineraward\models\TGameUser::getUIDByUserId($uid);
+            $uuid     = \app\modules\mineraward\models\TGameUser::getGameUserInfoByUserid($uid);
             $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
-            echo "{$nickname}-{$uuid}";
+            echo "{$nickname}-{$uuid['uuid']}\n";
         }
     }
 

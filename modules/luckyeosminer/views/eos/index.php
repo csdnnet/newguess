@@ -10,12 +10,12 @@ $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
 $bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/miner/public.css';
-$bundler->css[] = 'css/miner/gemquizslv.css';
+$bundler->css[] = 'css/eos/public.css';
+$bundler->css[] = 'css/eos/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-$bundler->js[] = 'js/lib/vue.min.js';
+$bundler->js[]  = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
-   $bundler->js[]  = 'js/eos/gemquizslv2.js';
+$bundler->js[]  = 'js/eos/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -48,22 +48,22 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 //        Vue::end();
         ?>
         <div id="guess" style="height: 100%;">
-<?php if (\app\modules\luckyminer\models\dividend\TDividend::DIVIDEND_OPEN) {
-?>
+            <?php if (\app\modules\luckyeosminer\models\dividend\TDividend::DIVIDEND_OPEN) {
+                ?>
                 <div v-if="dividendsShow" style="display: none;">
                     <div id="dividends">
                         <div class="pledge">
                             <div  class="close">
-                                <img src="/img/miner/poppage/close.png">
+                                <img src="/img/eos/poppage/close.png">
                             </div>
                             <div class="tabmodule module0">
                                 <div class="tablis">
                                     <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
-                                        <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                        <img class="icon" src="/img/eos/poppage/screen.png" alt="">
                                         <span> 分红池</span>
                                     </div>
                                     <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
-                                        <img class="icon" src="/img/miner/poppage/screen.png" alt="">
+                                        <img class="icon" src="/img/eos/poppage/screen.png" alt="">
                                         <span>我的分红记录</span>
                                     </div>
                                 </div>
@@ -154,11 +154,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <div  class="red-box">
                                     <div  class="red-top">
                                         <div  class="close">
-                                            <img  src="/img/miner/poppage/question.png" class="icon_help">
+                                            <img  src="/img/eos/poppage/question.png" class="icon_help">
                                         </div>
                                         <div  class="info">历史分红池累计</div> 
                                         <div  class="total">
-                                            <img  src="/img/miner/poppage/eosicon.png" class="icon_eos">
+                                            <img  src="/img/eos/poppage/eosicon.png" class="icon_eos">
                                             <span>14222</span>
                                             <span class="iconName">EOS</span>
                                         </div>
@@ -168,14 +168,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                             <div class="half">
                                                 <div class="title">我的预期收益</div>
                                                 <div class="value">
-                                                    <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                    <img src="/img/eos/poppage/eosicon.png" alt="" class="icon_eos">
                                                     0
                                                 </div>
                                             </div>
                                             <div class="half">
                                                 <div class="title">每千个LMT收益</div>
                                                 <div class="value">
-                                                    <img src="/img/miner/poppage/eosicon.png" alt="" class="icon_eos">
+                                                    <img src="/img/eos/poppage/eosicon.png" alt="" class="icon_eos">
                                                     0
                                                 </div>
                                             </div>
@@ -184,14 +184,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 </div>
                                 <div class="nextpool">
                                     <div class="title">
-                                        <img src="/img/miner/poppage/timericon.png" alt="" srcset="">
+                                        <img src="/img/eos/poppage/timericon.png" alt="" srcset="">
                                         下次分红时间： 00:21:25
                                     </div>
                                     <div class="content">
                                         <div class="bottom_content">
                                             <div class="title">当天分红池</div>
                                             <div class="iconName">
-                                                <img src="/img/miner/poppage/eosicon.png" alt="" srcset="">
+                                                <img src="/img/eos/poppage/eosicon.png" alt="" srcset="">
                                             </div>
                                             <div class="value">193.2490 <span>EOS</span></div>
                                         </div>
@@ -227,13 +227,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </div>
                     </div>
                 </div>
-<?php
+                <?php
             }
-?>
+            ?>
 
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
+                <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/eos/gemquiz/loading.gif" /></div>
             </div>
 
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
@@ -241,16 +241,16 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="header-notice">
                     <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                         <li class="header-own-list-user">
-                            <a href='/luckyminer/miner/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                            <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                                 个人中心
                             </a>
                         </li>
                         <!-- <li  @click="dividendsShow=true">分红</li> -->
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
-                    <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                    <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                    <img class="header-center" src="/img/eos/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
+                    <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -269,7 +269,9 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
-                        <a class="ticket-icon" href='/luckyminer/miner/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
+                    <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1"
+                        : ""
+            ?>' style="display:;"></a>
                     <!--                <ul class="gamelist"></ul>-->
 
                 </div>
@@ -317,8 +319,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            </div>
+                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                                </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                             <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
@@ -343,7 +345,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
@@ -352,7 +354,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
@@ -360,7 +362,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 &nbsp;
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
+                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p> 
                                     </div>
                                 </div>
                             </div>
@@ -510,7 +512,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
-                            <p>您确定花费GXC猜矿石种类？<br/></p>
+                            <p>您确定花费EOS猜矿石种类？<br/></p>
 
                             <p class="g-lblbox" >
                                 <input type="checkbox"/>
@@ -531,47 +533,47 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="g-pop-main-big-tit">
                         <h1>自动投入确认</h1>
                         <div class="settings">
-                       <p>自动投入信息：(单位EOS)</p>
-                       <div class="vals">
-                            <div>
-                                <span>铁矿</span> 
+                            <p>自动投入信息：(单位EOS)</p>
+                            <div class="vals">
+                                <div>
+                                    <span>铁矿</span> 
                                     <input type="number" v-model="autoturn['1']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>银矿</span> 
+                                <div>
+                                    <span>银矿</span> 
                                     <input type="number" v-model="autoturn['2']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>金矿</span> 
+                                <div>
+                                    <span>金矿</span> 
                                     <input type="number" v-model="autoturn['3']" @blur="blurOfv"> 
                                 </div>
-                            <div>
-                                <span>钻石</span> 
+                                <div>
+                                    <span>钻石</span> 
                                     <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
+                            </div>
+                            <div>
+                                <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍" v-model="autotimes" @blur="bluroftimes"> 
+                                倍
+                            </div>
+                            <div class="autoQuizBox" >
+                                <label for="autoQuiz">
+                                    <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
+                                    <span></span>
+                                    中奖后自动取消自动投入
+                                </label>
+                            </div>
                         </div>
-                        <div>
-                            <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍" v-model="autotimes" @blur="bluroftimes"> 
-                            倍
-                        </div>
-                        <div class="autoQuizBox" >
-                            <label for="autoQuiz">
-                                <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
-                                <span></span>
-                                中奖后自动取消自动投入
-                            </label>
-                        </div>
-                    </div>
-                    <ul class="quiz-help-list">
-                        <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
-                        <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
-                        <li>3.自动投入开启后，优惠券将无法使用。 </li>
-                        <li>4.如余额不足，将自动关闭自动投入。 </li>
-                        <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
-                        <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
-                        <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
-                    </ul>
-                    <div class="confirmAuto" @click="emitSettingFun">确认</div>
+                        <ul class="quiz-help-list">
+                            <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
+                            <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
+                            <li>3.自动投入开启后，优惠券将无法使用。 </li>
+                            <li>4.如余额不足，将自动关闭自动投入。 </li>
+                            <li>5.自动投入时可选择下局投入为上局投入的倍数，默认倍数为1，限制1-2，支持两位小数设定。</li>
+                            <li>6.如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答。</li>
+                            <li>特别注意：自动投入开始后，务必停留在投入页面，否则会停止自动投注；自动投入风险大，请谨慎参与，自动投入导致的损失，请自担责任。</li>
+                        </ul>
+                        <div class="confirmAuto" @click="emitSettingFun">确认</div>
                         <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
 
                     </div>
@@ -585,10 +587,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <ul class="quiz-help-list">
                             <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                             <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                            <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
+                            <li>3.每次投入需要花费EOS，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                             <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                             <li>5.矿石选定规则如下：</li>
-                            <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
+                            <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOShain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                                 矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                             </li>
                             <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
@@ -604,7 +606,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
-                            <p class="ctr">GXC余额不足</p>
+                            <p class="ctr">EOS余额不足</p>
                         </div>
                         <div class="g-popbtn">
                             <a class="btn btn-2" @click="hideRecharge">取消</a>
@@ -620,13 +622,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="g-pop-main g-pop-share">
                         <div>
                             <p class="ctr g-pop-share-title">您的邀请码</p>
-                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php //echo $code; ?>¥</p>
+                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php //echo $code;   ?>¥</p>
 
                         </div>
 
                         <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php //echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，打开布洛克城，马上瓜分EOS奖池吧 ¥<?php //echo $code;   ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                         </div>
 
                         <div class="g-pop-txt">
@@ -653,10 +655,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                            <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
+                            <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
 
-                            <p>(GXC链上处理将在3s左右自动入账)</p>
+                            <p>(EOS链上处理将在3s左右自动入账)</p>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
@@ -673,7 +675,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="quiz-pop-result">
                             <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                            <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
@@ -694,11 +696,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <!-- 选项 -->
                     <div class="pay-type-box">
                         <p class="pay-name">支付类型</p>
-                        <p class="pay-select">GXC</p>
+                        <p class="pay-select">EOS</p>
                     </div>
                     <!-- 数 -->
                     <div class="pay-num-box">
-                        <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" ref="paynumber"/></div>
+                        <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的EOS数量"  style="text-indent:10px;" ref="paynumber"/></div>
                     </div>
                     <!-- 按钮 -->
                     <button class="pay-btn" @click="recharge">立即充值</button>
@@ -710,7 +712,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <a class="cun-pop-close" @click="hideCouponPop"></a>
                     <div class="cun-pop-intro">
                         <p>代金券限量抢</p>
-                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
+                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;EOS</span></p>
                         <p class="cou-pop-time">有效期：3日</p>
                         <p class="cou-pop-limit">每人限领一张</p>
                     </div>
@@ -799,12 +801,12 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
         <?php $this->endBody() ?>
         <script src="./src/main.js"></script>   
-        <?php if (YII_DEBUG) { ?>
+<?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();
             </script>
-        <?php } ?>
+<?php } ?>
         <script>
             (function (documents, windows) {
                 var domElement = documents.documentElement,

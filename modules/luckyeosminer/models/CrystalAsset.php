@@ -208,7 +208,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["blockNum"]  = $blockNum;
                     $params["timestamp"] = time();
                     $result              = $aop->execute([], $params);
-                    if ($result && $result['code'] == "100") {
+                    if ($result && isset($result['code']) && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
                     }
@@ -287,11 +287,11 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["startBlockNum"] = $startBlockNum;
                     $params["endBlockNum"]   = $endBlockNum;
                     $params["luckyNum"]      = $luckyNum;
-                    $upperLimit                  = floor($upperLimit * 1000) / 1000;
-                    $upperLimit                  = strval(sprintf("%01.4f", $upperLimit));
+                    $upperLimit              = floor($upperLimit * 1000) / 1000;
+                    $upperLimit              = strval(sprintf("%01.4f", $upperLimit));
                     $params["upperLimit"]    = $upperLimit;
-                    $lowerLimit                  = floor($lowerLimit * 1000) / 1000;
-                    $lowerLimit                  = strval(sprintf("%01.4f", $lowerLimit));
+                    $lowerLimit              = floor($lowerLimit * 1000) / 1000;
+                    $lowerLimit              = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);
                     if ($result && $result['code'] == "100") {
@@ -378,6 +378,11 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
+    }
+
+    public function getAssertByUserid($userid, $crypto = "GXC")
+    {
+        return array('r' => 0, 'rd' => 'OK', 'crypto' => 1000);
     }
 
 }

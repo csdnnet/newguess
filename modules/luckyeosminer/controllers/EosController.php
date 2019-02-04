@@ -848,7 +848,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $cache = Yii::$app->redisCache;
                 $asset = $cache->get(__FUNCTION__ . $account);
                 if (!$asset) {
-                    $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($account);
+                    $asset = CrystalAsset::getInstance()->getAssertByUserid($account);
                     $cache->set(__FUNCTION__ . $account, $asset, 1);
                 }
                 $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');

@@ -2,23 +2,23 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-            gamename = 'mineraward';
+            gamename = 'luckyeosminer';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
-        reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
-        gemTap: "/" + gamename + "/jewel/click" + interfaceDebug, //下注接口
-        gemTaps: "/" + gamename + "/jewel/clicks" + interfaceDebug, //自动下注接口
-        getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
-        getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
-        getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
-        getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
-        getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
+        reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
+        gemTap: "/" + gamename + "/eos/click" + interfaceDebug, //下注接口
+        gemTaps: "/" + gamename + "/eos/clicks" + interfaceDebug, //自动下注接口
+        getData: "/" + gamename + "/eos/info" + interfaceDebug, //获得各种信息接口
+        getPep: "/" + gamename + "/eos/crypto" + interfaceDebug, //单独获取用户资产
+        getPay: "/" + gamename + "/eos/pay" + interfaceDebug, //充值
+        getWithdraw: "/" + gamename + "/eos/withdraw" + interfaceDebug, //提现
+        getUserinfo: "/" + gamename + "/eos/get-userinfo" + interfaceDebug, //获取用户信息
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
         getVoucherInfo: "/" + gamename + "/voucher/working" + interfaceDebug, //获取代金券活动信息
         getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
-        getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
-        getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
+        getHistory: "/" + gamename + "/eos/history" + interfaceDebug, //开奖历史
+        getUserHistory: "/" + gamename + "/eos/user-history" + interfaceDebug, //用户投入历史
     };
 
     var oTimeout = {
