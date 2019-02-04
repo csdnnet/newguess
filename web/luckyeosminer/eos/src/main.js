@@ -22,7 +22,7 @@ document.addEventListener("scatterLoaded",function (){
 });
 Vue.prototype.$ScatterJS=ScatterJS;
 
-Vue.use(VueResource);
+// Vue.use(VueResource);
 // import 'lib-flexible'
 Vue.http.options.emulateJSON = true;
 Vue.http.interceptors.push(
@@ -38,9 +38,9 @@ Vue.http.interceptors.push(
 Vue.config.productionTip = false
 
 /* eslint-disable no-new */
-new Vue({
-  el: '#app',
-  // router,
-  // components: { App },
-  // template: '<App/>'
-})
+// new Vue({
+//   el: '#app',
+//   // router,
+//   // components: { App },
+//   // template: '<App/>'
+// })
