@@ -167,7 +167,7 @@ class CMyController extends Controller {
         $key       = __METHOD__ . $blockNum;
         $info      = $filecache->get($key);
         if (!$info) {
-            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
+            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
             if ($ret && isset($ret['headBlockNum'])) {
                 $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
                 $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
