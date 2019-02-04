@@ -651,16 +651,18 @@ class JewelController extends SiteController {
                         if (isset($list[$userid])) {
                             $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS,
                                                                       CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-                            $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $list[$userid]);
+                            $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $list[$userid]);
 
                             $reback['expire'] = strtotime($date . " 00:00:00");
                             $filecache->set($key, $reback, 72 * 60 * 60);
+                            $ret              = ['r' => 100, 'rd' => '新春佳节之际，对奖池贡献较大的用户，特从奖池提取1万GXC作为奖金设立贡献奖，按照贡献指数排名前40名进行分配。祝新春快乐，多中钻石！'];
+                            return $ret;
                         } else {
                             $reback['expire'] = strtotime($date . " 00:00:00");
-                            $filecache->set($key, $reback, 24 * 60 * 60);
+                            $filecache->set($key, $reback, 48 * 60 * 60);
+                            $ret              = ['r' => 100, 'rd' => '新春佳节之际，对奖池贡献较大的用户，特从奖池提取1万GXC作为奖金设立贡献奖，按照贡献指数排名前40名进行分配。祝新春快乐，多中钻石！'];
+                            return $ret;
                         }
-                        $ret = ['r' => 100, 'rd' => '新春佳节之际，为表示对奖池贡献较大的用户，特设立贡献奖，将从奖池提取1万GXC作为奖金，本次将对贡献前40名按权重分配。祝新春快乐，多中钻石！'];
-                        return $ret;
                     }
                 }
 
