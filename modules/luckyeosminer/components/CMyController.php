@@ -162,15 +162,16 @@ class CMyController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    protected function getHash($blockNum = false) {
+    protected function getHash($blockNum = '') {
         $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . $blockNum;
         $info      = $filecache->get($key);
         if (!$info) {
             $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum'])) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+            if ($ret && $ret['r'] == 0 && isset($ret['data'])) {
+                $data = $ret['data'];
+                $time = strtotime($data['timestamp']) + 8 * 60 * 60;
+                $info = ['blockId' => $data['blockNum'], 'blockHash' => $data['blockHash'], 'blockTime' => $time];
                 $filecache->set($key, $info, 1);
             }
         }

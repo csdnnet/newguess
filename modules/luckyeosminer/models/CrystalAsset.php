@@ -294,7 +294,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $lowerLimit              = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);
-                    if ($result && $result['code'] == "100") {
+                    if ($result && ($result['code'] == "100" || $result['code'] == "105")) {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {
                         return array('r' => -1, 'rd' => 'OK');
