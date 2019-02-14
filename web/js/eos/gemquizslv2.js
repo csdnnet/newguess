@@ -1014,3 +1014,59 @@
         }
     }
 })(window);
+
+
+const EOS_CONFIG = {
+    contractName: "wangguanwen5",    // Contract name
+    contractSender: "wangguanwen5",  // User executing the contract (should be paired with private key)
+    network: {
+        protocol: "https",
+        blockchain: "eos",
+        host: "api-kylin.eosasia.one",
+        port: 443,
+        chainId: "5fff1dae8dc8e2fc4d5b23b2c7665c97f9e9d8edf2b6485a86ba311c25639191" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
+    },
+    eosOptions: {}
+};
+
+document.addEventListener('scatterLoaded', function(){
+    const scatter = window.scatter;
+    window.scatter = null;
+    // Here, we are connecting scatter with eosjs so that the transactions can be signed using keys present in scatter
+    window.eosClient = scatter.eos(
+        EOS_CONFIG.network,
+        Eos,
+        EOS_CONFIG.eosOptions,
+        EOS_CONFIG.network.protocol
+    );
+    // scatter object to collect the information present in wallet like accounts or public key
+    this.scatter = scatter;
+    // to load the data present in our table
+    loadTodos();
+
+	this.scatter.getIdentity({
+		accounts: [EOS_CONFIG.network]
+	}).then((identity) => {
+      const user = {
+          eosAccount: identity.accounts[0].name,
+          publicKey: identity.publicKey
+      }
+      console.log(identity);
+    }).catch(error => {
+      console.error(error)
+    })
+});
+
+
+function loadTodos() {
+    // window.eosClient.getTableRows({
+    //     code: EOS_CONFIG.contractName,
+    //     scope: EOS_CONFIG.contractName,
+    //     table: "todos",
+    //     json: true
+    // }).then(data => {
+    //     this.setState({ todos: data.rows });
+    // }).catch(e => {
+    //     console.error(e);
+    // });
+}
