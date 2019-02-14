@@ -800,8 +800,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
         <?php $this->endBody() ?>
-        <script src="./src/main.js"></script>   
-        <script src="./src/services/BlockService.js"></script>   
+ 
 <?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化
