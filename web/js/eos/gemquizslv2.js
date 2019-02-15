@@ -1036,7 +1036,7 @@ const eosJsConfig = {
     chainId: "5fff1dae8dc8e2fc4d5b23b2c7665c97f9e9d8edf2b6485a86ba311c25639191", // 通过cleos get info可以获取chainId
     mockTransactions: () => null, // 如果要广播，需要设为null
     transactionHeaders: (expireInSeconds, callback) => {
-        callback(null/*error*/, headers) //手动设置交易记录头，该方法中的callback回调函数每次交易都会被调用
+        // callback(null/*error*/, headers) //手动设置交易记录头，该方法中的callback回调函数每次交易都会被调用
     },
     expireInSeconds: 60,
     broadcast: true,
@@ -1045,48 +1045,64 @@ const eosJsConfig = {
     authorization: null // 该参数用于在多签名情况下，识别签名帐号与权限,格式如：account@permission
 }
 const eos = Eos(eosJsConfig);
-
+const eosTo = "wangguanwen5";
 
 document.addEventListener('scatterLoaded', function () {
     const scatter = window.scatter;
     window.scatter = null;
-    // Here, we are connecting scatter with eosjs so that the transactions can be signed using keys present in scatter
     window.eosClient = scatter.eos(
         EOS_CONFIG.network,
         Eos,
         EOS_CONFIG.eosOptions,
         EOS_CONFIG.network.protocol
     );
-    // scatter object to collect the information present in wallet like accounts or public key
     this.scatter = scatter;
-    // to load the data present in our table
-    loadTodos();
 
     this.scatter.getIdentity({
         accounts: [EOS_CONFIG.network]
-    }).then((identity) => {
-        const user = {
-            eosAccount: identity.accounts[0].name,
-            publicKey: identity.publicKey
-        }
+    }).then((res) => {
+        if (!res) return;
+            
+        var identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
+
+        // const user = {
+        //     eosAccount: identity.accounts[0].name,
+        //     publicKey: identity.publicKey
+        // }
         console.log(identity);
 
         eos.getCurrencyBalance('eosio.token', 'wangguanwen5', 'EOS').then(EOSbalance => console.log(EOSbalance));
+
+        eos.transaction(
+            {
+                actions: [
+                    {
+                        account: 'eosio.token',
+                        name: 'transfer',
+                        authorization: [{
+                            actor: identity.name,
+                            permission: identity.authority
+                        }],
+                        data: {
+                            from: identity.name,
+                            to: eosTo,
+                            quantity: '0.0001 EOS',
+                            memo: '备注'
+                        }
+                    }
+                ]
+            },
+            { broadcast: true, sign: true }
+        ).then(res => {
+            console.log(res);
+
+            eos.getCurrencyBalance('eosio.token', 'wangguanwen5', 'EOS').then(EOSbalance => console.log(EOSbalance));
+        }).catch(err => {
+            console.log(err);
+        });
+
     }).catch(error => {
         console.error(error)
     });
 });
 
-
-function loadTodos() {
-    // window.eosClient.getTableRows({
-    //     code: EOS_CONFIG.contractName,
-    //     scope: EOS_CONFIG.contractName,
-    //     table: "todos",
-    //     json: true
-    // }).then(data => {
-    //     this.setState({ todos: data.rows });
-    // }).catch(e => {
-    //     console.error(e);
-    // });
-}
