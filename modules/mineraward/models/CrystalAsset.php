@@ -400,26 +400,27 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
             for ($i = 0; $i < 5; $i++) {
                 foreach ($this->oss_domain as $item) {
-                    $url  = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
-                    $info = $curl->get($url);
-                    if ($info) {
-                        $info = json_decode($info, true);
-                        if ($info && isset($info['headBlockNum']) && isset($info['headBlockId']) && !!$info['headBlockId']) {
+                    $url = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
+                    $ret = $curl->get($url);
+                    if ($ret) {
+                        $ret = json_decode($ret, true);
+                        if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
+                            $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
+                            $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
                             $cache->set($key, $info, 1);
-                            return $info;
+                            break;
                         }
                     }
                 }
             }
         }
-        return $info;
-    }
-
-    public function getBlock2($blockNum = false) {
-        if (!$blockNum) {
-            $blockNum = GXCBlockService::getFreshBlockId();
+        if (!$blockNum && (time() - strtotime($info['timestamp'])) > 3) {
+            $gxc     = new GXCBlockService();
+            $blockid = $gxc->getFreshBlockId();
+            $gxcinfo = $gxc->getBlockInfo($blockid);
+            $info    = ['blockId' => $gxcinfo['blockId'], 'blockHash' => $gxcinfo['blockHash'], 'blockTime' => $gxcinfo['blockTime']];
+            $cache->set($key, $info, 1);
         }
-        $info = GXCBlockService::getBlockInfo($blockNum);
         return $info;
     }
 

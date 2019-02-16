@@ -19,13 +19,21 @@ use app\modules\mineraward\models\TGameUser;
 class TestController extends Controller {
 
     public function actionTest() {
+        $service = new \app\modules\mineraward\models\GXCBlockService();
         while (true) {
-            $id = \app\modules\mineraward\models\GXCBlockService::getFreshBlockId(true);
+            $id = $service->getFreshBlockId(true);
             echo $id . "\t";
             usleep(500000);
         }
-        
-        
+    }
+
+    public function actionTest1() {
+        $service = new \app\modules\luckyeosminer\models\EOSBlockService();
+        while (true) {
+            $id = $service->getFreshBlockId(true);
+            echo $id . "\t";
+            usleep(400000);
+        }
     }
 
     public function runResult($cmd, $roundid, $turnid) {

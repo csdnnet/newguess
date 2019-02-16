@@ -17,11 +17,11 @@ use Yii;
  */
 abstract class BlockService {
 
-    protected $code;
-    protected $curl;
+    public $code;
+    public $curl;
 
-    public function __construct($crypto_code) {
-        $this->code = $crypto_code;
+    public function __construct($crypto_code = false) {
+        $this->code = $this->getCryptoCode();
         $curl       = new \linslin\yii2\curl\Curl();
         $curl->setOption(CURLOPT_TIMEOUT, 3);
         $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
@@ -30,11 +30,13 @@ abstract class BlockService {
     }
 
     public function blockInfoKey($block_num) {
-        return $this->code . "_block_info_id_" . $block_num;
+        $code = $this->getCryptoCode();
+        return $code . "_block_info_id_" . $block_num;
     }
 
     public function blockLastKey() {
-        return $this->code . "_block_last_info";
+        $code = $this->getCryptoCode();
+        return $code . "_block_last_info";
     }
 
     public function get($url) {
@@ -47,14 +49,20 @@ abstract class BlockService {
         return $cache->get($key);
     }
 
-    public function setCache($key, $value, $duration = null, $dependency = nul) {
+    public function setCache($key, $value, $duration = null, $dependency = null) {
         $cache = Yii::$app->redisCache;
         return $cache->set($key, $value, $duration, $dependency);
     }
 
+    public abstract function getCryptoCode();
+
     public abstract function formatBlockInfo($blockNum, $info);
 
     public abstract function getBlockInfoUrl($blockNum);
+
+    public abstract function deltaBlockTime();
+
+    public abstract function getInitBlockId();
 
     /**
      * 获取指定区块信息
@@ -80,9 +88,16 @@ abstract class BlockService {
                         }
                     }
                 }
+            } else {
+                $info = $this->curl->get($urls);
+                if ($info) {
+                    $info = $this->formatBlockInfo($blockNum, $info);
+                    if ($info) {
+                        $this->setCache($idkey, $info, 60);
+                    }
+                }
             }
         }
-
         return $info;
     }
 
@@ -94,22 +109,24 @@ abstract class BlockService {
         $idkey    = $this->blockLastKey();
         $lastinfo = $this->getCache($idkey);
         if (!$lastinfo) {
-            $lastid = 17270400;
+            $lastid = $this->getInitBlockId();
         } else {
             $lastid = $lastinfo['blockId'];
         }
         while (true) {
             $nextid = $lastid + 1;
-            $info   = self::getBlockInfo($nextid);
+            $info   = $this->getBlockInfo($nextid);
             if ($info) {
-                if (time() - $info['blockTime'] > 6) {
-                    $lastid = $nextid + intval((time() - $info['blockTime']) / 3);
+                $deltatime = $this->deltaBlockTime();
+                if (time() - $info['blockTime'] > 2 * $deltatime) {
+                    $lastid = $nextid + intval((time() - $info['blockTime']) / $deltatime);
+                    $this->setCache($idkey, $info);
                     continue;
                 }
                 $lastid = $nextid;
             }
             if ($lastid != $nextid) {
-                $info = self::getBlockInfo($lastid);
+                $info = $this->getBlockInfo($lastid);
                 if (!$info) {
                     $lastid = $lastid - 2;
                     continue;
@@ -126,13 +143,14 @@ abstract class BlockService {
      * 获取最新Block ID
      * @return type
      */
-    public static function getFreshBlockId($fresh = false) {
-        $idkey    = $this->blockLastKey();
-        $lastinfo = $this->getCache($idkey);
-        if (!$fresh || $lastinfo && time() - $lastinfo['blockTime'] < 2) {
+    public function getFreshBlockId($fresh = false) {
+        $idkey     = $this->blockLastKey();
+        $lastinfo  = $this->getCache($idkey);
+        $deltatime = $this->deltaBlockTime();
+        if (!$fresh || $lastinfo && time() - $lastinfo['blockTime'] < 0.5 * $deltatime) {
             return $lastinfo['blockId'];
         }
-        return self::setFreshBlockId();
+        return $this->setFreshBlockId();
     }
 
 }
