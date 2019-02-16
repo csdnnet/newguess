@@ -175,7 +175,6 @@ class CMyController extends Controller {
                 $filecache->set($key, $info, 1);
             }
         }
-
         return $info;
     }
 

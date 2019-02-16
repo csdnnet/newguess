@@ -19,28 +19,11 @@ use app\modules\mineraward\models\TGameUser;
 class TestController extends Controller {
 
     public function actionTest() {
-        \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "test", "test");
-    }
-
-    public function actionTest1() {
-        try {
-            $time = time();
-            $cnn  = \app\modules\mineraward\models\voucher\VoucherList::getDb()->beginTransaction();
-            $sql  = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
-            $cmd  = \app\modules\mineraward\models\voucher\VoucherList::getDb()->createCommand($sql);
-            $cmd->bindParam(":utime", $time);
-            $cmd->bindParam(":userid", $userid);
-            $cmd->bindParam(":userid", $userid);
-            $cmd->bindParam(":userid", $userid);
-            $ret  = $cmd->execute();
-            $cnn->commit();
-            if ($ret) {
-                return true;
-            }
-        } catch (Exception $ex) {
-            $cnn->rollBack();
+        while (true) {
+            $id = \app\modules\mineraward\models\GXCBlockService::getFreshBlockId(true);
+            echo $id . "\t";
+            usleep(500000);
         }
-        return false;
     }
 
     public function runResult($cmd, $roundid, $turnid) {

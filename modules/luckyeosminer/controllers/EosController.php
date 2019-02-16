@@ -642,6 +642,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $ret;
     }
 
+    public function actionBlockId() {
+        $bldid     = $this->getBlockId();
+        $ret['r']  = 0;
+        $ret['rd'] = "OK";
+        $ret['blockid'] = $bldid;
+        return $ret;
+    }
+
     /**
      * 获取某局统计下注汇总
      * @param type $roundid

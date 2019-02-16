@@ -409,8 +409,8 @@
                                                 BlockCity.choosePay({
                                                     tradeNo: trade_no,
                                                     success: function () {
-                                                        self.getPep();  //支付成功刷新gxc数量
-                                                        self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                        self.getPep();  //支付成功刷新EOS数量
+                                                        self.popTip('充值' + value + 'EOS成功，链上处理可能会有3s延迟');
                                                         self.isShowRechargePop = false;
                                                         self.ischarging = false;
                                                     },
@@ -504,7 +504,7 @@
                                                 /*根据开奖结果添加水晶样式*/
                                                 self.gem();
                                                 if (genFloat(_godNum) > 0.1) {
-                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
                                                 } else {
                                                     self.textNotice = '上局无人猜中';
                                                 }
@@ -561,7 +561,7 @@
                                 var data = ret.body.data;
                                 switch (ret.body.r) {
                                     case 0:
-                                        self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                        self.popTip('领取' + data.voucher.amount + 'EOS代金券成功，请到代金券列表查看');
                                         self.getVoucherList();
                                         self.isShowCouponPop = false;
                                         break;
@@ -705,7 +705,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
-                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'EOS代金券代替本次投入么？';
                         return;
                     }
                 }
