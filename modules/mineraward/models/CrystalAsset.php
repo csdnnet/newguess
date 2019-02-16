@@ -414,7 +414,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                 }
             }
         }
-        if (!$blockNum && (time() - strtotime($info['timestamp'])) > 3) {
+        if (!$blockNum && (time() - strtotime($info['timestamp'])) > 2) {
             $gxc     = new GXCBlockService();
             $blockid = $gxc->getFreshBlockId();
             $gxcinfo = $gxc->getBlockInfo($blockid);

@@ -50,9 +50,16 @@ class MinerawardController extends Controller {
     }
 
     public function actionUpdateBlock() {
+        $console = system('ps -ef | grep php | grep -w mineraward/update-block | wc -l');
+        $count   = intval($console);
+        if ($count > 3) {
+            //最多100个任务同时进行,
+            //为保证只有2个在执行，故$count>3时，直接返回
+            return false;
+        }
+        $service = new \app\modules\mineraward\models\GXCBlockService();
         while (true) {
-            $id = \app\modules\mineraward\models\GXCBlockService::getFreshBlockId(true);
-            echo $id . "\t";
+            $id = $service->getFreshBlockId(true);
             usleep(500000);
         }
     }
