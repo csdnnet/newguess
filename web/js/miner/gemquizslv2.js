@@ -538,7 +538,7 @@
                             callback();
                         }
                     }, function (err) {
-                        self.popTip(JSON.stringify(err));
+                        self.popTip('请求超时');
                         oTimeout.getData = setTimeout(self.dataRender, 5000);
                         self.ischarging = false;
                     });
@@ -562,7 +562,7 @@
                             }
                             self.lockGetVoucher = false;
                         }, function (err) {
-                            self.popTip(err);
+                            self.popTip('网络不好，请稍后再试');
                             self.lockGetVoucher = false;
                         });
                 }
