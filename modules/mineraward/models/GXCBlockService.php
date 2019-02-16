@@ -15,7 +15,22 @@ use Yii;
  *
  * @author 13986
  */
-class GXCBlockService {
+class GXCBlockService extends \app\models\BlockService {
+
+    protected $code = "GXC";
+
+    public function formatBlockInfo($blockNum, $info) {
+        $info = json_decode($info, true);
+        if ($info && isset($info['block_id']) && strlen($info['block_id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
+            $time = strtotime($info['timestamp']) + 8 * 60 * 60;
+            return ['blockId' => $blockNum, 'blockHash' => $info['block_id'], 'blockTime' => $time];
+        }
+        return false;
+    }
+
+    public function getBlockInfoUrl($blockNum) {
+        return "https://block.gxb.io/api/block/{$blockNum}";
+    }
 
     /**
      * 获取指定区块信息
@@ -47,7 +62,6 @@ class GXCBlockService {
                 }
             }
         }
-
         return $info;
     }
 

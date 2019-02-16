@@ -11,11 +11,11 @@ namespace app\models;
 use Yii;
 
 /**
- * Description of GXCBlockService
+ * Description of BlockService
  *
  * @author 13986
  */
-class BlockService {
+abstract class BlockService {
 
     protected $code;
     protected $curl;
@@ -52,6 +52,10 @@ class BlockService {
         return $cache->set($key, $value, $duration, $dependency);
     }
 
+    public abstract function formatBlockInfo($blockNum, $info);
+
+    public abstract function getBlockInfoUrl($blockNum);
+
     /**
      * 获取指定区块信息
      * @param type $blockNum
@@ -64,16 +68,17 @@ class BlockService {
         $idkey = $this->blockInfoKey($blockNum);
         $info  = $this->getCache($idkey);
         if (!$info) {
-            $url  = "https://block.gxb.io/api/block/{$blockNum}";
-            $info = $this->curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                if ($info && isset($info['block_id']) && strlen($info['block_id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
-                    $time = strtotime($info['timestamp']) + 8 * 60 * 60;
-                    $info = ['blockId' => $blockNum, 'blockHash' => $info['block_id'], 'blockTime' => $time];
-                    $this->setCache($idkey, $info, 60);
-                } else {
-                    $info = false;
+            $urls = $this->getBlockInfoUrl($blockNum); // "https://block.gxb.io/api/block/{$blockNum}";
+            if (is_array($urls)) {
+                foreach ($urls as $url) {
+                    $info = $this->curl->get($url);
+                    if ($info) {
+                        $info = $this->formatBlockInfo($blockNum, $info);
+                        if ($info) {
+                            $this->setCache($idkey, $info, 60);
+                            break;
+                        }
+                    }
                 }
             }
         }
