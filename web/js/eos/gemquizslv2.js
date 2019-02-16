@@ -1020,35 +1020,18 @@
 
 
 const EOS_CONFIG = {
-    contractName: "wangguanwen5",    // Contract name
-    contractSender: "wangguanwen5",  // User executing the contract (should be paired with private key)
     network: {
         protocol: "https",
         blockchain: "eos",
-        host: "api-kylin.eosasia.one",
+        host: "mainnet.eoscannon.io",
         port: 443,
-        chainId: "5fff1dae8dc8e2fc4d5b23b2c7665c97f9e9d8edf2b6485a86ba311c25639191" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
+        chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
     },
     eosOptions: {}
 };
 
 
-const eosJsConfig = {
-    keyProvider: ['EOS6iu8T6Z19R2pxKmrLx5N6v5AJHNw97RkQpYiraW3H5MQbthuyW'], // 配置私钥字符串
-    httpEndpoint: 'https://api-kylin.eosasia.one:443', //DEV开发链url与端口
-    chainId: "5fff1dae8dc8e2fc4d5b23b2c7665c97f9e9d8edf2b6485a86ba311c25639191", // 通过cleos get info可以获取chainId
-    mockTransactions: () => null, // 如果要广播，需要设为null
-    transactionHeaders: (expireInSeconds, callback) => {
-        // callback(null/*error*/, headers) //手动设置交易记录头，该方法中的callback回调函数每次交易都会被调用
-    },
-    expireInSeconds: 60,
-    broadcast: true,
-    debug: false,
-    sign: true,
-    authorization: null // 该参数用于在多签名情况下，识别签名帐号与权限,格式如：account@permission
-}
-const eos = Eos(eosJsConfig);
-const eosTo = "wangguanwen5";
+const eosTo = "luckyminers1";
 
 document.addEventListener('scatterLoaded', function () {
     const scatter = window.scatter;
@@ -1065,18 +1048,13 @@ document.addEventListener('scatterLoaded', function () {
         accounts: [EOS_CONFIG.network]
     }).then((res) => {
         if (!res) return;
-            
         var identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
 
-        // const user = {
-        //     eosAccount: identity.accounts[0].name,
-        //     publicKey: identity.publicKey
-        // }
         console.log(identity);
 
-        eos.getCurrencyBalance('eosio.token', 'wangguanwen5', 'EOS').then(EOSbalance => console.log(EOSbalance));
+        window.eosClient.getCurrencyBalance('eosio.token', identity.name, 'EOS').then(EOSbalance => console.log(EOSbalance));
 
-        eos.transaction(
+        window.eosClient.transaction(
             {
                 actions: [
                     {
@@ -1099,7 +1077,7 @@ document.addEventListener('scatterLoaded', function () {
         ).then(res => {
             console.log(res);
 
-            eos.getCurrencyBalance('eosio.token', 'wangguanwen5', 'EOS').then(EOSbalance => console.log(EOSbalance));
+            window.eosClient.getCurrencyBalance('eosio.token', identity.name, 'EOS').then(EOSbalance => console.log(EOSbalance));
         }).catch(err => {
             console.log(err);
         });
