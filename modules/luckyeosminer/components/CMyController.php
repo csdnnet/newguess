@@ -165,17 +165,14 @@ class CMyController extends Controller {
     protected function getHash($blockNum = '') {
         $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . $blockNum;
-        $info      = $filecache->get($key);
-        if (!$info) {
+        $ret       = $filecache->get($key);
+        if (!$ret) {
             $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret && $ret['r'] == 0 && isset($ret['data'])) {
-                $data = $ret['data'];
-                $time = strtotime($data['timestamp']) + 8 * 60 * 60;
-                $info = ['blockId' => $data['blockNum'], 'blockHash' => $data['blockHash'], 'blockTime' => $time];
-                $filecache->set($key, $info, 1);
+            if ($ret) {
+                $filecache->set($key, $ret, 1);
             }
         }
-        return $info;
+        return $ret;
     }
 
     protected function getBlockId() {

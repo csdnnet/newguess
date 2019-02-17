@@ -643,9 +643,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     }
 
     public function actionBlockId() {
-        $bldid     = $this->getBlockId();
-        $ret['r']  = 0;
-        $ret['rd'] = "OK";
+        $service        = new \app\modules\luckyeosminer\models\EOSBlockService();
+        $bldid          = $service->getFreshBlockId();
+        $ret['r']       = 0;
+        $ret['rd']      = "OK";
         $ret['blockid'] = $bldid;
         return $ret;
     }

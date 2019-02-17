@@ -26,6 +26,7 @@ abstract class BlockService {
         $curl->setOption(CURLOPT_TIMEOUT, 3);
         $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
+        $curl->setOption(CURLOPT_SSL_VERIFYHOST, false);
         $this->curl = $curl;
     }
 

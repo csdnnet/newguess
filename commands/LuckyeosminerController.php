@@ -63,10 +63,11 @@ class LuckyeosminerController extends Controller {
             //为保证只有2个在执行，故$count>3时，直接返回
             return false;
         }
-        $service = new \app\modules\luckyeosminer\models\EOSBlockService();
+        $service  = new \app\modules\luckyeosminer\models\EOSBlockService();
+        $log_file = "/logs/eos_blck_update_" . date("Ymd") . ".log";
         while (true) {
             $id = $service->getFreshBlockId(true);
-            usleep(500000);
+            $this->log("$id\t", $log_file);
         }
     }
 

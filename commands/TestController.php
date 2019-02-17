@@ -32,7 +32,6 @@ class TestController extends Controller {
         while (true) {
             $id = $service->getFreshBlockId(true);
             echo $id . "\t";
-            usleep(400000);
         }
     }
 
