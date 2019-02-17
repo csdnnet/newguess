@@ -91,14 +91,24 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
 //        $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $account      = CUtil::getRequestParam('cookie', 'account', '');
-
-        if ($account) {
-            $shared  = CUtil::getRequestParam('cookie', 'shared', false);
-            $shared  = !$shared ? $shared : CUtil::getRequestParam('default', 'shared', false);
-            $shared && TGameUser::updateGameUser($account, $shared);
+        $account = CUtil::getRequestParam('cookie', 'account', '');
+        $shared  = CUtil::getRequestParam('cookie', 'shared', "");
+        $shared  = !$shared ? $shared : CUtil::getRequestParam('default', 'shared', "");
+        $info    = TGameUser::getGameUserInfoByAccount($account);
+        if (!$info && $account) {
+            TGameUser::updateGameUser($account, $shared);
         }
-
+        if (!$info && !$account && $shared) {
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "shared",
+                'value'    => $shared,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
+        }
         return $this->access = array('r' => 0, 'rd' => 'ok', 'account' => $account);
     }
 
@@ -107,7 +117,7 @@ class CMyController extends Controller {
     }
 
     public function get_account() {
-        return $this->access ? $this->access["account"] : false;
+        return $this->access ? $this->access["account"] : "";
     }
 
     /**

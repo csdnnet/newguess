@@ -36,6 +36,7 @@ class TGameUser extends CGameActiveRecord {
                 'account' => 'varchar(64) NOT NULL',
                 'status'  => "int(11) DEFAULT '1'",
                 'ctime'   => 'int(11) default 0',
+                'utime'   => 'int(11) default 0',
                 'shared'  => 'varchar(64) default ""',
                 'code'    => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
@@ -71,18 +72,23 @@ class TGameUser extends CGameActiveRecord {
 
     public static function updateGameUser($account, $shared = "") {
         $start   = microtime(true);
-        $code    = 0;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
-        $sql     = "insert into " . self::tableName() . "(account,ctime,shared)value(:account,:ctime,:shared)";
+        $utime   = $ctime;
+        $sql     = "insert into " . self::tableName() . "(account,ctime,shared,code)value(:account,:ctime,:shared,:code)ON DUPLICATE KEY UPDATE utime=:utime";
         $command = self::getDb()->createCommand($sql);
-        $command->bindParam(":account", $UID);
+        $command->bindParam(":account", $account);
         $command->bindParam(":ctime", $ctime);
+        $command->bindParam(":code", $code);
+        $command->bindParam(":utime", $utime);
         $command->bindParam(":shared", $shared);
         $r       = $command->execute();
         if ($r) {
-            $code = self::getGameUserInfoByAccount($account);
-            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$account},$shared", microtime(TRUE) - $start, 'info', __METHOD__);
-            return true;
+            $info = self::getGameUserInfoByAccount($account);
+            if ($info) {
+                \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$account},$shared", microtime(TRUE) - $start, 'info', __METHOD__);
+                return true;
+            }
         }
         return false;
     }
