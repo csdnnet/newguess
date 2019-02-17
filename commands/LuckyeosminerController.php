@@ -81,15 +81,11 @@ class LuckyeosminerController extends Controller {
         if ($blockNum && $blockNum > $nbid) {
             return false;
         }
+        $service = new \app\modules\luckyeosminer\models\EOSBlockService();
         for ($i = 0; $i < 10; $i++) {
-            $info = CrystalAsset::getInstance()->getBlock($blockNum);
-            $ret  = false;
-            if ($info && $info['r'] == 0) {
-                $ret = $info['data'];
-            }
-            if ($ret && isset($ret['blockNum'])) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                return ['blockId' => $ret['blockNum'], 'blockHash' => $ret['blockHash'], 'blockTime' => $time];
+            $ret = $service->getBlockInfo($blockNum);
+            if ($ret) {
+                return $ret;
             }
             sleep(1);
         }
@@ -97,24 +93,14 @@ class LuckyeosminerController extends Controller {
     }
 
     public function getNowBlock() {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . "blockinfo";
-        $binfo = $cache->get($key);
-        if (!$binfo) {
-            for ($i = 0; $i < 10; $i++) {
-                $info  = CrystalAsset::getInstance()->getBlock();
-                $binfo = false;
-                if ($info && $info['r'] == 0) {
-                    $binfo = $info['data'];
-                }
-                if ($binfo && isset($binfo['blockNum'])) {
-                    $cache->set($key, $binfo, 1);
-                    return $binfo;
-                }
+        $service = new \app\modules\luckyeosminer\models\EOSBlockService();
+        for ($i = 0; $i < 10; $i++) {
+            $binfo = $service->getNewBlockInfo();
+            if ($binfo && isset($binfo['blockId'])) {
+                return $binfo;
             }
-            throw new \Exception("Get Block Num error!");
         }
-        return $binfo;
+        throw new \Exception("Get Block Num error!");
     }
 
     /**
@@ -123,7 +109,7 @@ class LuckyeosminerController extends Controller {
      */
     public function getBlockId() {
         $binfo = $this->getNowBlock();
-        return $binfo['blockNum'];
+        return $binfo['blockId'];
     }
 
     public function actionCollectBet() {
@@ -195,7 +181,7 @@ class LuckyeosminerController extends Controller {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
                 return true;
             }
-            usleep(500000);
+            usleep(200000);
             $nid = $this->getBlockId();
         }
     }

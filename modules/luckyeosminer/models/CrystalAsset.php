@@ -116,8 +116,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
-    public static function getInstance()
-    {
+    public static function getInstance() {
         if (!self::$instance) {
             $instance              = new CrystalAsset();
             $instance->appid       = self::OSS_CRYSTAL_ACTION;
@@ -144,10 +143,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @param args 参数数组
      * @param $exclude_keys 排除key数组
      */
-    public function formatUrlParams($args, $exclude_keys = [])
-    {
+    public function formatUrlParams($args, $exclude_keys = []) {
         $buff = "";
-        foreach($args as $k => $v) {
+        foreach ($args as $k => $v) {
             if (!in_array($k, $exclude_keys) && $v != "") {
                 $buff .= $k . "=" . rawurlencode($v) . "&";
             }
@@ -160,8 +158,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @param args 参数数组
      * @return 签名
      */
-    public function getSign($add, $uid, $origin = '')
-    {
+    public function getSign($add, $uid, $origin = '') {
         if ($this->appid && $this->private_key) {
             $args   = array('uid' => $uid, 'act_id' => $this->appid, 'add' => $add);
             ksort($args); //签名步骤一：按字典序排序参数
@@ -172,15 +169,12 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         throw new Exception("OSS CRYSTAL Action Id or Private Key is undefined!");
     }
 
-    protected function sendWarning($msg, $title)
-    {
+    protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             //TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
-        } catch(Exception $exc) {
-            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()),
-                                                                              microtime(TRUE) - $start, 'error',
-                                                                                        __METHOD__);
+        } catch (Exception $exc) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }
     }
 
@@ -194,9 +188,11 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getBlock($blockNum = '')
-    {
+    public function getBlock($blockNum = '') {
         $service = new EOSBlockService();
+        if ($blockNum) {
+            return $service->getBlockInfo($blockNum);
+        }
         return $service->getNewBlockInfo();
     }
 
@@ -210,14 +206,13 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getBetList($account = '', $page = 0, $size = 100)
-    {
+    public function getBetList($account = '', $page = 0, $size = 100) {
         try {
             $aop    = $this->aop;
             $result = null;
             $params = [];
-            foreach($this->oss_domain as $item) {
-                for($t = 0; $t < 2; $t++) {//every domain try 2 times
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/eos/betList";
                     //组装系统参数
                     $params["appId"]     = $this->appid;
@@ -233,7 +228,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 }
             }
             throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch(Exception $ex) {
+        } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
@@ -246,17 +241,15 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit = 100,
-                                $lowerLimit = 0.1)
-    {
+    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit = 100, $lowerLimit = 0.1) {
         try {
             $aop       = $this->aop;
             $result    = null;
             $params    = [];
             $periodNum = $roundid * 1000 + $turnid;
 
-            foreach($this->oss_domain as $item) {
-                for($t = 0; $t < 2; $t++) {//every domain try 2 times
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl         = "{$item}/eos/doSettle";
                     //组装系统参数
                     $params["appId"]         = $this->appid;
@@ -280,7 +273,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 }
             }
             throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch(Exception $ex) {
+        } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
@@ -293,15 +286,14 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getSettleInfo($roundid, $turnid)
-    {
+    public function getSettleInfo($roundid, $turnid) {
         try {
             $aop       = $this->aop;
             $result    = null;
             $params    = [];
             $periodNum = $roundid * 1000 + $turnid;
-            foreach($this->oss_domain as $item) {
-                for($t = 0; $t < 2; $t++) {//every domain try 2 times
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl     = "{$item}/eos/settleInfo";
                     //组装系统参数
                     $params["appId"]     = $this->appid;
@@ -315,7 +307,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 }
             }
             throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch(Exception $ex) {
+        } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
@@ -328,15 +320,14 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getRealBet($startBlockNum, $endBlockNum)
-    {
+    public function getRealBet($startBlockNum, $endBlockNum) {
         try {
             $aop       = $this->aop;
             $result    = null;
             $params    = [];
             $periodNum = $roundid * 1000 + $turnid;
-            foreach($this->oss_domain as $item) {
-                for($t = 0; $t < 2; $t++) {//every domain try 2 times
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl         = "{$item}/eos/realBet";
                     //组装系统参数
                     $params["appId"]         = $this->appid;
@@ -351,15 +342,14 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 }
             }
             throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
-        } catch(Exception $ex) {
+        } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
     }
 
-    public function getAssertByUserid($userid, $crypto = "GXC")
-    {
+    public function getAssertByUserid($userid, $crypto = "GXC") {
         return array('r' => 0, 'rd' => 'OK', 'crypto' => 1000);
     }
 
