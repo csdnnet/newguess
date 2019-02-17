@@ -91,7 +91,7 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
 //        $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $account = CUtil::getRequestParam('cookie', 'account', '');
+        $account = CUtil::getRequestParam('cookie', 'account', 0);
         $shared  = CUtil::getRequestParam('cookie', 'shared', "");
         $shared  = !$shared ? $shared : CUtil::getRequestParam('default', 'shared', "");
         $info    = TGameUser::getGameUserInfoByAccount($account);
@@ -117,7 +117,7 @@ class CMyController extends Controller {
     }
 
     public function get_account() {
-        return $this->access ? $this->access["account"] : "";
+        return $this->access ? $this->access["account"] : 0;
     }
 
     /**
