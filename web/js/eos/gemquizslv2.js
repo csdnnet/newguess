@@ -21,6 +21,18 @@
         getUserHistory: "/" + gamename + "/eos/user-history" + interfaceDebug, //用户投入历史
     };
 
+    var EOS_CONFIG = {
+        network: {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
+        },
+        eosOptions: {},
+        eosTo: "luckyminers1",
+    };
+
     var oTimeout = {
         getData: null,
         timeDown: null,
@@ -44,7 +56,8 @@
             turncost: 1.00,
             turnDefault: 1.00,
             turnMax: 100.00,
-            turnMin: 0.50,
+            turnMin: 0.00001,
+            // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
@@ -64,6 +77,7 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+            identity: {},
 
             /** [game status] */
             isRe: false,
@@ -138,7 +152,7 @@
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
             this.initAnimate();
-            this.getPep();
+            // this.getPep();
             this.initClipboard();
             this.initHashClipboard();
             this.dataRender();
@@ -330,25 +344,51 @@
                 }
 
                 /*投入请求*/
-                var reqData = {
-                    clickid: _typeid,
-                    roundid: self.roundId,
-                    turnid: self.turnId,
-                    crypto: self.turncost,
-                };
+                // var reqData = {
+                //     clickid: _typeid,
+                //     roundid: self.roundId,
+                //     turnid: self.turnId,
+                //     crypto: self.turncost,
+                // };
 
-                if (!self.isShowLoading) {
-                    self.isShowLoading = true;
-                    self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                        .then(function (ret) {
-                            self.isShowLoading = false;
-                            self.updateGameInfo(ret);
-                        }, function (err) {
-                            self.isShowLoading = false;
-                            self.popTip('网络不好，请稍后再试');
-                        });
-                }
+                // if (!self.isShowLoading) {
+                //     self.isShowLoading = true;
+                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
+                //         .then(function (ret) {
+                //             self.isShowLoading = false;
+                //             self.updateGameInfo(ret);
+                //         }, function (err) {
+                //             self.isShowLoading = false;
+                //             self.popTip('网络不好，请稍后再试');
+                //         });
+                // }
 
+                window.eosClient && window.eosClient.transaction(
+                    {
+                        actions: [
+                            {
+                                account: 'eosio.token',
+                                name: 'transfer',
+                                authorization: [{
+                                    actor: self.identity.name,
+                                    permission: self.identity.authority
+                                }],
+                                data: {
+                                    from: self.identity.name,
+                                    to: EOS_CONFIG.eosTo,
+                                    quantity: '0.0001 EOS',
+                                    memo: '备注'
+                                }
+                            }
+                        ]
+                    },
+                    { broadcast: true, sign: true }
+                ).then(res => {
+                    self.popTip('投入成功');
+                    self.getPep();
+                }).catch(err => {
+                    console.log(err);
+                });
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -376,20 +416,27 @@
             /*获得用户余额*/
             getPep: function () {
                 var self = this;
-                this.$http.post(oInterface.getPep, {
-                }, { emulateJSON: true })
-                    .then(function (ret) {
-                        var data = ret.body.data;
-                        switch (ret.body.r) {
-                            case 0:
-                                self.crypto = data.crypto;
-                                break;
-                            default:
-                                console.log(ret.body.rd);
-                        }
-                    }, function (err) {
-                        console.log(err);
-                    });
+                window.eosClient && window.eosClient.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
+                    EOSbalance => {
+                        console.log(EOSbalance);
+                        self.crypto = parseFloat(EOSbalance[0]);
+                    }
+                );
+                
+                // this.$http.post(oInterface.getPep, {
+                // }, { emulateJSON: true })
+                //     .then(function (ret) {
+                //         var data = ret.body.data;
+                //         switch (ret.body.r) {
+                //             case 0:
+                //                 // self.crypto = data.crypto;
+                //                 break;
+                //             default:
+                //                 console.log(ret.body.rd);
+                //         }
+                //     }, function (err) {
+                //         console.log(err);
+                //     });
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
@@ -652,7 +699,7 @@
                 switch (ret.body.r) {
                     case 0:
                         self.turn = data.turn;
-                        self.crypto = data.crypto;
+                        // self.crypto = data.crypto;
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
@@ -980,6 +1027,30 @@
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
+
+        document.addEventListener('scatterLoaded', function () {
+            const scatter = window.scatter;
+            window.scatter = null;
+            window.eosClient = scatter.eos(
+                EOS_CONFIG.network,
+                Eos,
+                EOS_CONFIG.eosOptions,
+                EOS_CONFIG.network.protocol
+            );
+            window.scatter = scatter;
+        
+            window.scatter.getIdentity({
+                accounts: [EOS_CONFIG.network]
+            }).then((res) => {
+                if (!res) return;
+                mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
+                console.log(mainCon.identity);
+        
+                mainCon.getPep();
+            }).catch(error => {
+                console.error(error)
+            });
+        });
     })();
 
     function genFloat(number) {
@@ -1017,73 +1088,4 @@
         }
     }
 })(window);
-
-
-const EOS_CONFIG = {
-    network: {
-        protocol: "https",
-        blockchain: "eos",
-        host: "mainnet.eoscannon.io",
-        port: 443,
-        chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
-    },
-    eosOptions: {}
-};
-
-
-const eosTo = "luckyminers1";
-
-document.addEventListener('scatterLoaded', function () {
-    const scatter = window.scatter;
-    window.scatter = null;
-    window.eosClient = scatter.eos(
-        EOS_CONFIG.network,
-        Eos,
-        EOS_CONFIG.eosOptions,
-        EOS_CONFIG.network.protocol
-    );
-    this.scatter = scatter;
-
-    this.scatter.getIdentity({
-        accounts: [EOS_CONFIG.network]
-    }).then((res) => {
-        if (!res) return;
-        var identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
-
-        console.log(identity);
-
-        window.eosClient.getCurrencyBalance('eosio.token', identity.name, 'EOS').then(EOSbalance => console.log(EOSbalance));
-
-        window.eosClient.transaction(
-            {
-                actions: [
-                    {
-                        account: 'eosio.token',
-                        name: 'transfer',
-                        authorization: [{
-                            actor: identity.name,
-                            permission: identity.authority
-                        }],
-                        data: {
-                            from: identity.name,
-                            to: eosTo,
-                            quantity: '0.0001 EOS',
-                            memo: '备注'
-                        }
-                    }
-                ]
-            },
-            { broadcast: true, sign: true }
-        ).then(res => {
-            console.log(res);
-
-            window.eosClient.getCurrencyBalance('eosio.token', identity.name, 'EOS').then(EOSbalance => console.log(EOSbalance));
-        }).catch(err => {
-            console.log(err);
-        });
-
-    }).catch(error => {
-        console.error(error)
-    });
-});
 

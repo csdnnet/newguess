@@ -32,7 +32,6 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>    
         <style></style>
-        <link rel="stylesheet" href="./static/css/common.css">
         <script type="text/javascript">
 <?php
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
