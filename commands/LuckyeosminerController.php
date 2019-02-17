@@ -139,26 +139,30 @@ class LuckyeosminerController extends Controller {
                 $wait_block_no = $round['expire_block_no'];
                 $status        = $round['status'];
                 $ctime         = time();
-                $list          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
-                foreach ($list as $key => $value) {
-                    $box1    = $value['iron'];
-                    $box2    = $value['silver'];
-                    $box3    = $value['gold'];
-                    $box4    = $value['diamond'];
-                    //  $amount  = $value['amount'];
-                    $account = $value['account'];
-                    $sql     = "insert into " . TGuessJewel::tableName() . " (roundid,turnid,account,box1,box2,box3,box4,status,ctime)value(:roundid,:turnid,:account,:box1,:box2,:box3,:box4,:status,:ctime) ON DUPLICATE KEY UPDATE box1=:box1,box2=:box2,box3=:box3,box4=:box4 ";
-                    $cmd     = TGuessJewel::getDb()->createCommand($sql);
-                    $cmd->bindParam(':roundid', $roundid);
-                    $cmd->bindParam(':turnid', $turnid);
-                    $cmd->bindParam(':account', $account);
-                    $cmd->bindParam(':box1', $box1);
-                    $cmd->bindParam(':box2', $box2);
-                    $cmd->bindParam(':box3', $box3);
-                    $cmd->bindParam(':box4', $box4);
-                    $cmd->bindParam(':status', $status);
-                    $cmd->bindParam(':ctime', $ctime);
-                    $cmd->execute();
+                $data          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
+                $list          = FALSE;
+                if ($data && $data['r'] == 0) {
+                    $list = $data['data'];
+                    foreach ($list as $key => $value) {
+                        $box1    = $value['iron'];
+                        $box2    = $value['silver'];
+                        $box3    = $value['gold'];
+                        $box4    = $value['diamond'];
+                        //  $amount  = $value['amount'];
+                        $account = $value['account'];
+                        $sql     = "insert into " . TGuessJewel::tableName() . " (roundid,turnid,account,box1,box2,box3,box4,status,ctime)value(:roundid,:turnid,:account,:box1,:box2,:box3,:box4,:status,:ctime) ON DUPLICATE KEY UPDATE box1=:box1,box2=:box2,box3=:box3,box4=:box4 ";
+                        $cmd     = TGuessJewel::getDb()->createCommand($sql);
+                        $cmd->bindParam(':roundid', $roundid);
+                        $cmd->bindParam(':turnid', $turnid);
+                        $cmd->bindParam(':account', $account);
+                        $cmd->bindParam(':box1', $box1);
+                        $cmd->bindParam(':box2', $box2);
+                        $cmd->bindParam(':box3', $box3);
+                        $cmd->bindParam(':box4', $box4);
+                        $cmd->bindParam(':status', $status);
+                        $cmd->bindParam(':ctime', $ctime);
+                        $cmd->execute();
+                    }
                 }
             }
             sleep(2);
