@@ -90,56 +90,24 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'account' => $user_id)
      */
     protected function checkAccess() {
-        $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $debug        = CUtil::getRequestParam('get', 'debug', 0);
-        if (YII_ENV_DEV && $debug) {
-            $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
-        } else {
-            if (!$access_token) {
-                return ['r' => 403, 'rd' => '请登录'];
-            }
-            $info = GXCApi::getCheckToken($access_token);
-            if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-                return ['r' => 403, 'rd' => '登录态失效'];
-            }
+//        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $account      = CUtil::getRequestParam('cookie', 'account', '');
+
+        if ($account) {
+            $shared  = CUtil::getRequestParam('cookie', 'shared', false);
+            $shared  = !$shared ? $shared : CUtil::getRequestParam('default', 'shared', false);
+            $shared && TGameUser::updateGameUser($account, $shared);
         }
 
-        $uid  = $info["data"]["userId"];
-        $uuid = $info["data"]["uuid"];
-        if (!$uid) {
-            return ['r' => 403, 'rd' => '登录态失效'];
-        }
-
-        $user_id = TGameUser::getUserIdByUID($uid);
-        if (!$user_id) {
-            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
-            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-            TGameUser::updateGameUser($uid, $uuid, $shared);
-            $user_id = TGameUser::getUserIdByUID($uid);
-        }
-        if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
-            Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                'name'     => "userId",
-                'value'    => $user_id,
-                'path'     => '/',
-                'domain'   => Yii::$app->params['root_domain'],
-                'expire'   => time() + 3600 * 24 * 7,
-                'httpOnly' => FALSE,
-                'secure'   => YII_ENV == "prod" ? true : false
-            ]));
-        }
-        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+        return $this->access = array('r' => 0, 'rd' => 'ok', 'account' => $account);
     }
 
     protected function authCheck($gamename = null) {
         return $this->checkAccess();
     }
 
-    public function get_user_id() {
-        if (!$this->access) {
-            $this->authCheck();
-        }
-        return $this->access ? $this->access["user_id"] : false;
+    public function get_account() {
+        return $this->access ? $this->access["account"] : false;
     }
 
     /**

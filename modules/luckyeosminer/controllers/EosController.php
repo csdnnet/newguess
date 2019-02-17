@@ -530,7 +530,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $ret       = array();
-            $account   = $this->get_user_id();
+            $account   = $this->get_account();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account);
             if (!$frequency) {
@@ -775,9 +775,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 if ($toplist && count($toplist)) {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
+                            $top['minerid'][] = $item['account'];
                             $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
@@ -800,9 +798,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
+                            $top['minerid'][] = $item['account'];
+                            ;
                             $count            = $item["box{$round['resultboxid']}"];
                             $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
@@ -816,11 +813,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = GXCApi::getUserInfo($account);
-            $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-
             foreach ($top['minerid'] as $id => $value) {
-                if ($value == $nickname) {
+                if ($value == $account) {
                     $tmp                 = $top['minerid'][0];
                     $top['minerid'][0]   = $value;
                     $top['minerid'][$id] = $tmp;
@@ -846,29 +840,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $account = $this->get_user_id();
-            $server  = new CFrequency();
-            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                return $ret;
-            }
-            try {
-                $cache = Yii::$app->redisCache;
-                $asset = $cache->get(__FUNCTION__ . $account);
-                if (!$asset) {
-                    $asset = CrystalAsset::getInstance()->getAssertByUserid($account);
-                    $cache->set(__FUNCTION__ . $account, $asset, 1);
-                }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
-            } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
-                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
-            }
-        }
-        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
-        }
         return $ret;
     }
 
@@ -876,7 +847,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -894,7 +865,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
                 if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
-                    $ret['myid'] = TUser::getMinerIDByUserid($account);
+                    $ret['myid'] = $account;
                     $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($account)));
                     $left        = $awardmodel->awardLefttime();
                     $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
@@ -924,7 +895,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -1026,7 +997,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -1123,86 +1094,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $ret;
     }
 
-    public function actionPay() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1GXC");
-            }
-            $account = $this->get_user_id();
-            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
-            switch ($ret['r']) {
-                case 0:
-                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
-                    return $ret;
-                case 104:
-                    $ret = array('r' => -2, 'rd' => "余额不足");
-                    break;
-                case 105:
-                    $ret = array('r' => -2, 'rd' => "提现异常，请联系客服");
-                    break;
-                case 106:
-                    $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-                    break;
-                default :
-                    $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-                    break;
-            }
-            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'error', __METHOD__);
-            return $ret;
-        }
-        return $ret;
-    }
-
-    public function actionWithdraw() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
-            }
-            $account = $this->get_user_id();
-            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
-            switch ($ret['r']) {
-                case 0:
-                    return array('r' => 0, 'rd' => "OK");
-                case 104:
-                    return array('r' => -2, 'rd' => "余额不足");
-                case 105:
-                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
-                case 106:
-                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-            }
-            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-        }
-        return $ret;
-    }
-
-    public function actionGetUserinfo() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $account = $this->get_user_id();
-            $result  = TGameUser::getDetailInfo($account);
-            if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => $result['headimg']];
-            }
-            return ['r' => -1, 'rd' => "Get user info failed"];
-        }
-        return $ret;
-    }
-
     public function actionGetCode() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account = $this->get_user_id();
-            $code    = TGameUser::getSharedCodeByUserid($account);
+            $account = $this->get_account();
+            $code    = TGameUser::getSharedCodeByAccount($account);
             if ($code) {
                 return ['r' => 0, 'rd' => "OK", 'code' => $code];
             }
@@ -1218,7 +1114,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionUserHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account    = $this->get_user_id();
+            $account    = $this->get_account();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
@@ -1282,7 +1178,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionSharedHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account    = $this->get_user_id();
+            $account    = $this->get_account();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
@@ -1332,7 +1228,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if (($ret['r'] == 0)) {
             $shareid = floatval($this->getRequestParam('default', 'account', 0));
             if ($shareid) {
-                $account    = $this->get_user_id();
+                $account    = $this->get_account();
                 $filecache  = Yii::$app->redisCache;
                 $lastrecord = $filecache->get(__METHOD__ . $account . $shareid);
                 if (!$lastrecord) {
