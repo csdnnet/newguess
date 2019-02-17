@@ -127,6 +127,7 @@ class LuckyeosminerController extends Controller {
         //ini_set('memory_limit', '512M');
         //修改时区
         date_default_timezone_set('Asia/Shanghai');
+        echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky EOS Miner Collect Bet PID：{$pid} begin\n";
         $this->log("\n[" . date("Y-m-d H:i:s") . "] Game:Lucky EOS Miner Collect Bet PID：{$pid} begin\n", $logfile);
         while (true) {
             $sql      = "select * from " . TGuessJewelRound::tableName() . " order by ctime desc limit 2";
@@ -646,7 +647,7 @@ class LuckyeosminerController extends Controller {
                                 unset($boxsum);
 
                                 //结算已经结束，进入返奖、统计、准备下局环境过程
-                                $s tr = d ate('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 本轮统计....\n");
                                 //轮统计
                                 $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
                                 $roundtotal = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
