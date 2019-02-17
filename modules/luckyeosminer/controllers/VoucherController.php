@@ -30,25 +30,21 @@ class VoucherController extends SiteController {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $shared       = $this->getRequestParam('get', 'shared', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            if ($shared) {
-                Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                    'name'     => "shared",
-                    'value'    => $shared,
-                    'path'     => '/',
-                    'domain'   => Yii::$app->params['root_domain'],
-                    'expire'   => time() + 3600 * 24 * 7,
-                    'httpOnly' => FALSE,
-                    'secure'   => YII_ENV == "prod" ? true : false
-                ]));
-            }
-            return $this->redirect(GXCApi::getAuthUrl());
+        if ($shared) {
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "shared",
+                'value'    => $shared,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
         }
-        $user_id = $this->get_user_id();
+        $account = $this->get_account();
 
         $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             return $ret;
@@ -56,7 +52,7 @@ class VoucherController extends SiteController {
 
         if ($shared)
             $_COOKIE["shared"] = $shared;
-        $code              = TGameUser::getSharedCodeByUserid($user_id);
+        $code              = TGameUser::getSharedCodeByAccount($account);
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
@@ -70,7 +66,7 @@ class VoucherController extends SiteController {
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
-            $account  = $this->get_user_id();
+            $account = $this->get_account();
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
@@ -242,9 +238,9 @@ class VoucherController extends SiteController {
     public function actionWorking() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+            $accpunt   = $this->get_account();
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $accpunt);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
@@ -253,7 +249,7 @@ class VoucherController extends SiteController {
             if (!$r) {
                 return ['r' => -1, 'rd' => '活动未开始'];
             }
-            $has = VoucherList::getVoucherByUserId($user_id);
+            $has = VoucherList::getVoucherByUserId($accpunt);
             if (!$has) {
                 return ['r' => 0, 'rd' => 'OK'];
             }
@@ -269,16 +265,16 @@ class VoucherController extends SiteController {
     public function actionList() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+            $account   = $this->get_account();
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $list    = VoucherList::getListByUserId($user_id);
-            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
-            $sql     = "select * from " . TGuessJewel::tableName() . " where account={$user_id}";
+            $list    = VoucherList::getListByAccount($account);
+            $can_use = VoucherList::dateUsed($account) ? 0 : 1;
+            $sql     = "select * from " . TGuessJewel::tableName() . " where account={$account}";
             $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
             if (!$history || count($history) < 1) {
                 $can_use = 0;
@@ -295,15 +291,15 @@ class VoucherController extends SiteController {
     public function actionGet() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+            $account   = $this->get_account();
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $result = VoucherList::getVoucher($user_id);
-            $has    = VoucherList::getVoucherByUserId($user_id);
+            $result = VoucherList::getVoucher($account);
+            $has    = VoucherList::getVoucherByAccount($account);
             if ($result) {
                 return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
             } else {
