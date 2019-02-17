@@ -131,7 +131,7 @@ class LuckyeosminerController extends Controller {
         while (true) {
             $sql      = "select * from " . TGuessJewelRound::tableName() . "  order by ctime desc limit 2";
             $all      = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-            $instance = CrystalAsset::instance();
+            $instance = CrystalAsset::getInstance();
             foreach ($all as $round) {
                 $roundid       = $round['roundid'];
                 $turnid        = $round['turnid'];
