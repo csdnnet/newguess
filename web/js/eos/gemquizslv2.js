@@ -53,10 +53,10 @@
             pool: 0,
             timeLft: 0,
             supmul: 40,
-            turncost: 1.00,
+            turncost: 0.20,
             turnDefault: 1.00,
             turnMax: 100.00,
-            turnMin: 0.00001,
+            turnMin: 0.1,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -384,6 +384,7 @@
                     },
                     { broadcast: true, sign: true }
                 ).then(res => {
+                    console.log(res)
                     self.popTip('投入成功');
                     self.getPep();
                 }).catch(err => {
