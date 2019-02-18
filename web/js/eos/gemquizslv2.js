@@ -29,7 +29,8 @@
             blockchain: "eos",
             host: "mainnet.eoscannon.io",
             port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906" // get this using http://dev.cryptolions.io:38888/v1/chain/get_info
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+            getInfo: "/v1/chain/get_info",
         },
         eosOptions: {},
         eosTo: "luckyminers1",
@@ -473,20 +474,20 @@
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
-                // self.$http.post(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
-                //     .then(function (ret) {
-                //         self.curBlockNum = ret.body.data.blockid;
-                //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                //     }, function (err) {
-                //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                //     });
                 if (islogin) {
-                    window.eosClient.getInfo({}).then(
-                        res => {
-                            self.curBlockNum = res.head_block_num;
+                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                        .then(function (res) {
+                            self.curBlockNum = res.body.head_block_num;
                             oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        }
-                    );
+                        }, function (err) {
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        });
+                    // window.eosClient.getInfo({}).then(
+                    //     res => {
+                    //         self.curBlockNum = res.head_block_num;
+                    //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    //     }
+                    // );
                 } else {
                     oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                 }
