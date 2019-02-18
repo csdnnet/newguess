@@ -180,7 +180,7 @@
                 return genFloat(this.my || 0);
             },
             getPool: function () {
-                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
+                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(4) : (genFloat(this.pool).toFixed(4) / 10000).toFixed(4) + '万 ');
             },
             countDownBlock: function () {
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
@@ -199,6 +199,7 @@
             sta: function () {
                 if (this.sta === 0) {
                     this.getPep();
+                    this.refreshPool();
                 } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
                     if (this.updateCrytoTid !== this.turnId) {
                         this.updateCrytoTid = this.turnId;
@@ -370,7 +371,7 @@
                 if (islogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
-                    if(self.curBlockNum >= self.lockBlockNum){
+                    if (self.curBlockNum >= self.lockBlockNum) {
                         self.popTip('投注失败，本局已锁定');
                         return;
                     }
@@ -413,6 +414,13 @@
                     arr[i] = this.turncostArr[i].toFixed(4);
                 }
                 return arr.join(',');
+            },
+            refreshPool: function () {
+                var self = this;
+                islogin && window.eosClient.getAccount(EOS_CONFIG.eosTo).then(res => {
+                    self.pool = parseFloat(res.core_liquid_balance);
+                    console.log(res.core_liquid_balance, self.pool)
+                });
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -465,13 +473,23 @@
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
-                self.$http.post(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
-                    .then(function (ret) {
-                        self.curBlockNum = ret.body.data.blockid;
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                    }, function (err) {
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                    });
+                // self.$http.post(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
+                //     .then(function (ret) {
+                //         self.curBlockNum = ret.body.data.blockid;
+                //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                //     }, function (err) {
+                //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                //     });
+                if (islogin) {
+                    window.eosClient.getInfo({}).then(
+                        res => {
+                            self.curBlockNum = res.head_block_num;
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        }
+                    );
+                } else {
+                    oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                }
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
@@ -612,7 +630,7 @@
                                         self.popTip(ret.body.rd);
                                 }
                                 if (self.sta <= 1 || self.sta >= 3) {
-                                    self.pool = data.pool || 0;
+                                    // self.pool = data.pool || 0;
                                 }
                                 break;
                             case - 501:
@@ -1072,6 +1090,8 @@
                 EOS_CONFIG.eosOptions,
                 EOS_CONFIG.network.protocol
             );
+            mainCon.refreshPool();
+
             window.scatter = scatter;
             window.scatter.getIdentity({
                 accounts: [EOS_CONFIG.network]
@@ -1090,7 +1110,7 @@
     })();
 
     function genFloat(number) {
-        return Math.floor(parseFloat(number) * 100) / 100;
+        return Math.floor(parseFloat(number) * 10000) / 10000;
     }
 
     function animation(ele, imgArr) {
