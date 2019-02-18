@@ -574,12 +574,8 @@ class LuckyeosminerController extends Controller {
                                 $resultboxid = $lastguessJewel ['resultboxid'];
                                 //统计本局结果
                                 $sql         = "select SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,
-                                    COUNT(account) as usercount  from " . TGuessJewel :: getTableName() . " where roundid={$roundid} AND turnid={     $turnid
-
-        }";
-                                $boxsum      = TGuessJewel::getDb
-                                        ()->createCommand($sql)
-                                        ->queryOne();
+                                    COUNT(account) as usercount  from " . TGuessJewel :: getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                                $boxsum      = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                 list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']),
                                     floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])] : [0, 0,
@@ -588,8 +584,7 @@ class LuckyeosminerController extends Controller {
                                     //保存本局结果
 
 
-                                    $sql = "update " . TGuessJewelRound::getTableName() . " set box1={$box1in},box2= {
-            $box2in},box3={$box3in},box4={ $box4in }"
+                                    $sql = "update " . TGuessJewelRound::getTableName() . " set box1={$box1in},box2={$box2in},box3={$box3in},box4={$box4in}"
                                             . " WHERE roundid= {$roundid} AND turnid={$turnid}";
                                     TGuessJewelRound:: getDb()->createCommand($sql)->execute();
 
