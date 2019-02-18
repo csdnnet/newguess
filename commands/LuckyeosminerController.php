@@ -461,9 +461,9 @@ class LuckyeosminerController extends Controller {
                                 $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                                 $start_block = $lastguessJewel['start_block'];
 
-                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + 6;
+                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
-                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], 6);
+                                $this->waitBlock($start_block + $lastguessJewel['expire_block_no'], TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM);
                                 $blockinfo   = $this->getHash($opbid);
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);

@@ -37,6 +37,7 @@ if (YII_ENV_DEV) {
         <meta name="format-detection" content="telephone=no, address=no, email=no"/>
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
+        <meta name="robots" content="noarchive">
         <title>个人中心</title>
         <?php $this->head() ?>
         <style>

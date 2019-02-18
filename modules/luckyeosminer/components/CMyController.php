@@ -120,6 +120,11 @@ class CMyController extends Controller {
         return $this->access ? $this->access["account"] : 0;
     }
 
+    public function returnJson($code, $message, $data = []) {
+        $ret = ['r' => $code, 'rd' => $message, 'data' => $data];
+        return json_encode($ret);
+    }
+
     /**
      * 
      * @param type $action

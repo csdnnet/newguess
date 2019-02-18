@@ -20,29 +20,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
-    public function afterAction($action, $result) {
-        if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
-            $r         = [];
-            $r['r']    = $result['r'];
-            $r['rd']   = $result['rd'];
-            unset($result['r']);
-            unset($result['rd']);
-            $r['data'] = $result;
-            $r         = json_encode($r);
-        } else {
-            $r = $result;
-        }
-        return parent::afterAction($action, $r);
-    }
-
     public function actionIndex() {
 
         $this->layout = false;
         $server       = new CFrequency();
         $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
         if (!$frequency) {
-            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-            return $ret;
+            return $this->returnJson(4403, "访问过于频繁，请稍后再试", []);
         }
 
         return $this->render('index');
@@ -81,17 +65,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
 
             if ($money < 0.5) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '投入最低为0.5'
-                ];
+                return $this->returnJson(-1, "投入最低为0.5");
             }
+
             if ($money > 100) {
-                return $ret = [
-                    'r'  => -1,
-                    'rd' => '最高投入为100'
-                ];
+                return $this->returnJson(-1, "最高投入为100");
             }
+
             try {
                 $account    = $this->get_user_id();
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid=:roundid AND turnid=:turnid";
@@ -116,10 +96,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
                     if (!!$comresult && $comresult['status'] == $status) {
                         if (floatval($comresult["box{$id}"]) + $money > 100) {
-                            return $ret = [
-                                'r'  => -1,
-                                'rd' => '单局每个矿石最高投入为100'
-                            ];
+                            return $this->returnJson(-1, "单局每个矿石最高投入为100");
                         }
                     }
 
@@ -136,8 +113,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $result                = $command->execute();
                             if ($result) {
                                 $ret = [
-                                    'r'       => 0,
-                                    'rd'      => 'ok',
                                     'roundid' => $roundid,
                                     'turnid'  => $turnid,
                                     'myturn'  => [
@@ -179,8 +154,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                                 $command->bindParam(":account", $account);
                                 $result  = $command->queryOne();
                                 $ret     = [
-                                    'r'       => 0,
-                                    'rd'      => 'ok',
                                     'roundid' => $roundid,
                                     'turnid'  => $turnid,
                                     'myturn'  => [
@@ -217,13 +190,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     } else {
                         switch ($consumeresult['r']) {
                             case 104:
-                                return array('r' => -2, 'rd' => "余额不足");
+                                $ret = array('r' => -2, 'rd' => "余额不足");
                             case 105:
-                                return array('r' => -3, 'rd' => "提现异常，请联系客服");
+                                $ret = array('r' => -3, 'rd' => "提现异常，请联系客服");
                             case 106:
-                                return array('r' => -4, 'rd' => "资产更新异常，请联系客服");
+                                $ret = array('r' => -4, 'rd' => "资产更新异常，请联系客服");
+                            default:
+                                $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
                         }
-                        $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
                     }
 
                     if ($ret['r'] === 0) {
@@ -265,7 +239,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function actionClicks() {
@@ -277,16 +255,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $id3   = floatval($this->getRequestParam('default', 'click3', 0));
         $id4   = floatval($this->getRequestParam('default', 'click4', 0));
         if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
-            return $ret = [
-                'r'  => -1,
-                'rd' => '投入最低为0.5'
-            ];
+            return $this->returnJson(-1, "投入最低为0.5");
         }
         if (($id1 > 100 ) || ($id2 > 100 ) || ($id3 > 100 ) || ($id4 > 100 )) {
-            return $ret = [
-                'r'  => -1,
-                'rd' => '最高投入为100'
-            ];
+            return $this->returnJson(-1, "最高投入为100");
         }
 
         if ($ret['r'] == 0) {
@@ -324,10 +296,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     if (!!$comresult && $comresult['status'] == $status) {
                         if ((floatval($comresult["box1"]) + $id1 > 100) || (floatval($comresult["box2"]) + $id2 > 100) ||
                                 (floatval($comresult["box3"]) + $id3 > 100) || floatval($comresult["box4"]) + $id4 > 100) {
-                            return $ret = [
-                                'r'  => -1,
-                                'rd' => '单局每个矿石最高投入为100'
-                            ];
+                            return $this->returnJson(-1, "单局每个矿石最高投入为100");
                         }
                     }
 
@@ -427,13 +396,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     } else {
                         switch ($consumeresult['r']) {
                             case 104:
-                                return array('r' => -2, 'rd' => "余额不足");
+                                $ret = array('r' => -2, 'rd' => "余额不足");
                             case 105:
-                                return array('r' => -3, 'rd' => "提现异常，请联系客服");
+                                $ret = array('r' => -3, 'rd' => "提现异常，请联系客服");
                             case 106:
-                                return array('r' => -4, 'rd' => "资产更新异常，请联系客服");
+                                $ret = array('r' => -4, 'rd' => "资产更新异常，请联系客服");
+                            default :
+                                $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
                         }
-                        $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
                     }
 
                     if ($ret['r'] === 0) {
@@ -475,7 +445,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
-        return $ret;
+
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function getRoundList($rid, $status) {
@@ -545,8 +520,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
 
             try {
@@ -576,7 +550,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $ret['r']  = -2;
                             $ret['rd'] = "游戏暂时停止，请等待...";
                         }
-                        return $ret;
                     } else {
                         $lastsult = $comresult;
                         if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
@@ -645,7 +618,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             'blockid'               => $bldid,
                             'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
                             'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + 1) : 0,
+                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
                             'settlement_block_info' => ($comresult['settlement_block']),
                         ];
 
@@ -667,7 +640,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function actionBlockId() {
@@ -676,7 +653,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret['r']       = 0;
         $ret['rd']      = "OK";
         $ret['blockid'] = $bldid;
-        return $ret;
+        $code           = isset($ret['r']) ? $ret['r'] : 0;
+        $message        = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -870,7 +851,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        return $ret;
+
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function actionAwardstatus() {
@@ -880,8 +866,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                return $ret;
+                return $this->returnJson(403, '访问过于频繁，请稍后再试');
             }
             try {
                 $filecache  = Yii::$app->redisCache;
@@ -918,7 +903,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function actionAwardlist() {
@@ -928,8 +917,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                return $ret;
+                return $this->returnJson(403, '访问过于频繁，请稍后再试');
             }
             try {
                 $filecache  = Yii::$app->redisCache;
@@ -1020,7 +1008,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     public function actionAward() {
@@ -1130,11 +1122,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $account = $this->get_account();
             $code    = TGameUser::getSharedCodeByAccount($account);
             if ($code) {
-                return ['r' => 0, 'rd' => "OK", 'code' => $code];
+                return $this->returnJson(0, "OK", ['code' => $code]);
             }
-            return ['r' => -1, 'rd' => "Get share code failed"];
+            return $this->returnJson(-1, "Get share code failed", []);
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -1165,9 +1161,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 }
                 $filecache->set(__METHOD__ . $account, $lastrecord, 30);
             }
-            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+            $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -1197,9 +1197,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 }
                 $filecache->set(__METHOD__, $lastrecord, 30);
             }
-            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+            $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -1242,9 +1246,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 }
                 $filecache->set(__METHOD__ . $account, $lastrecord, 30);
             }
-            return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+            $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -1281,11 +1289,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     }
                     $filecache->set($key, $lastrecord, 60);
                 }
-                return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
+                $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }
-            return ['r' => 0, 'rd' => "OK", 'history' => []];
+            $ret = ['r' => 0, 'rd' => "OK", 'history' => []];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -1299,15 +1311,18 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
 
             $hash = strval($this->getRequestParam('default', 'hash', ""));
             $r    = CUtil::genCRC($hash);
-            return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
+            $ret  = ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**

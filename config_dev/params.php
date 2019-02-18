@@ -9,6 +9,6 @@ return [
     'root_domain' => 'rouge.lendx.vip',//'.n0808.com', //根域名
     'gxc_auth_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
     'gxc_pay_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
-    'eos_auth_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
-    'eos_pay_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
+    'eos_auth_domain' => 'http://test.luckyminers.io',//'.n0808.com', //根域名
+    'eos_pay_domain' => 'http://test.luckyminers.io',//'.n0808.com', //根域名
 ];

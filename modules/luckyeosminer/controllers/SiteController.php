@@ -13,32 +13,11 @@ use app\modules\luckyeosminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyeosminer\components\CFrequency;
 use app\modules\luckyeosminer\models\CrystalAsset;
 use app\modules\luckyeosminer\models\TGameJewelFollow;
-use app\modules\luckyeosminer\models\GXCApi;
 use app\modules\luckyeosminer\models\TGameUser;
 
 class SiteController extends \app\modules\luckyeosminer\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
-
-    public function afterAction($action, $result) {
-        if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
-            if (count($result) == 3 && isset($result['data'])) {
-                $r = json_encode($result);
-            } else {
-                $r         = [];
-                $r['r']    = $result['r'];
-                $r['rd']   = $result['rd'];
-                unset($result['r']);
-                unset($result['rd']);
-                $r['data'] = $result;
-                $r         = json_encode($r);
-            }
-        } else {
-            $r = $result;
-        }
-
-        return parent::afterAction($action, $r);
-    }
 
     protected $devtype = 0;
 

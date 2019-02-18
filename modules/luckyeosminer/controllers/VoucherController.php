@@ -22,10 +22,6 @@ use app\modules\luckyeosminer\models\CrystalAsset;
 
 class VoucherController extends SiteController {
 
-    public function afterAction($action, $result) {
-        return parent::afterAction($action, $result);
-    }
-
     public function actionIndex() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -46,8 +42,7 @@ class VoucherController extends SiteController {
         $server    = new CFrequency();
         $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
         if (!$frequency) {
-            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-            return $ret;
+            return $this->returnJson(4403, "访问过于频繁，请稍后再试");
         }
 
         if ($shared)
@@ -91,10 +86,7 @@ class VoucherController extends SiteController {
                     if (!!$comresult && $comresult['status'] == $status) {
                         $v = VoucherList::updateVCodeForUse($account, $vcode);
                         if (!$v) {
-                            return $ret = [
-                                'r'  => -1,
-                                'rd' => '代金券无效或已经使用'
-                            ];
+                            return $this->returnJson(-1, "代金券无效或已经使用");
                         }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
                         $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid=:roundid AND turnid=:turnid AND account=:account";
@@ -122,10 +114,7 @@ class VoucherController extends SiteController {
                     } elseif (!$comresult) {
                         $v = VoucherList::updateVCodeForUse($account, $vcode);
                         if (!$v) {
-                            return $ret = [
-                                'r'  => -1,
-                                'rd' => '代金券无效或已经使用'
-                            ];
+                            return $this->returnJson(-1, "代金券无效或已经使用");
                         }
                         list($box[1], $box[2], $box[3], $box[4]) = [0, 0, 0, 0];
                         $box[$id]  = $money;
@@ -245,20 +234,25 @@ class VoucherController extends SiteController {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $accpunt);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
             $r = VoucherList::isWorking();
             if (!$r) {
-                return ['r' => -1, 'rd' => '活动未开始'];
+                $ret = ['r' => -1, 'rd' => '活动未开始'];
+            } else {
+                $has = VoucherList::getVoucherByUserId($accpunt);
+                if (!$has) {
+                    $ret = ['r' => 0, 'rd' => 'OK'];
+                } else {
+                    $ret = ['r' => -2, 'rd' => '您已经领取过代金券'];
+                }
             }
-            $has = VoucherList::getVoucherByUserId($accpunt);
-            if (!$has) {
-                return ['r' => 0, 'rd' => 'OK'];
-            }
-            return ['r' => -2, 'rd' => '您已经领取过代金券'];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -272,8 +266,7 @@ class VoucherController extends SiteController {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
             $list    = VoucherList::getListByAccount($account);
             $can_use = VoucherList::dateUsed($account) ? 0 : 1;
@@ -284,9 +277,13 @@ class VoucherController extends SiteController {
             if (!$history || count($history) < 1) {
                 $can_use = 0;
             }
-            return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
+            $ret = ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
     /**
@@ -300,13 +297,12 @@ class VoucherController extends SiteController {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
             $result = VoucherList::getVoucher($account);
             $has    = VoucherList::getVoucherByAccount($account);
             if ($result) {
-                return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
+                $ret = ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
             } else {
                 if ($has) {
                     $ret = ['r' => -1, 'rd' => '您已经领取过'];
@@ -315,7 +311,11 @@ class VoucherController extends SiteController {
                 }
             }
         }
-        return $ret;
+        $code    = isset($ret['r']) ? $ret['r'] : 0;
+        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
     }
 
 }

@@ -11,6 +11,7 @@
         <meta name="description" content="" />
         <meta name="keywords" content="" />
         <meta http-equiv="x-ua-compatible" content="IE=edge" >
+        <meta name="robots" content="noarchive">
         <title>宝石猜猜</title>
     </head>
     <body>

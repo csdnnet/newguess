@@ -29,6 +29,7 @@ if (YII_ENV_DEV) {
               content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
         <meta name="format-detection" content="telephone=no, address=no, email=no"/>
         <meta name="description" content=""/>
+        <meta name="robots" content="noarchive">
         <meta name="keywords" content=""/>
         <title>代金券</title>
         <style>

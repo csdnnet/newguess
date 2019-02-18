@@ -27,6 +27,7 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
         <meta name="format-detection" content="telephone=no, address=no, email=no"/>
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
+        <meta name="robots" content="noarchive">
         <title>幸运矿工</title>
         <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script> 
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>

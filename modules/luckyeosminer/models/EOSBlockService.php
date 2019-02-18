@@ -134,4 +134,20 @@ class EOSBlockService extends \app\models\BlockService {
         return $this->setFreshBlockId();
     }
 
+    public function getBalance($account) {
+        $urls   = $this->getServiceUrls(); // "https://block.gxb.io/api/block/{$blockNum}";
+        $params = [
+            'account_name' => $account,
+        ];
+        foreach ($urls as $url) {
+            $info = $this->curl->setRawPostData(json_encode($params))
+                    ->post($url . "/get_account");
+            if ($info) {
+                $info    = json_decode($info, true);
+                $balance = floatval($info['core_liquid_balance']);
+                return $balance;
+            }
+        }
+    }
+
 }
