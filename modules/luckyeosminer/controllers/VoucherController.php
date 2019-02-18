@@ -85,7 +85,7 @@ class VoucherController extends SiteController {
                     $command->bindParam(":turnid", $turnid);
                     $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
-                    $money     = floor($money * 1000) / 1000;
+                    $money     = floor($money * 10000) / 10000;
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
