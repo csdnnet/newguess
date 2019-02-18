@@ -55,9 +55,10 @@
             timeLft: 0,
             supmul: 40,
             turncost: 0.20,
-            turnDefault: 1.00,
+            turncostArr: [0.0001, 0, 0, 0],
+            turnDefault: 0.20,
             turnMax: 100.00,
-            turnMin: 0.1,
+            turnMin: 0.10,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -364,6 +365,7 @@
                 //         });
                 // }
                 if (islogin) {
+                    var memo = self.getMemo();
                     window.eosClient.transaction(
                         {
                             actions: [
@@ -372,13 +374,14 @@
                                     name: 'transfer',
                                     authorization: [{
                                         actor: self.identity.name,
-                                        permission: self.identity.authority
+                                        permission: self.identity.authority,
                                     }],
                                     data: {
                                         from: self.identity.name,
                                         to: EOS_CONFIG.eosTo,
                                         quantity: '0.0001 EOS',
-                                        memo: '备注'
+                                        // quantity: self.turncost.toFixed(4) + ' EOS',
+                                        memo: memo,
                                     }
                                 }
                             ]
@@ -394,6 +397,12 @@
                 } else {
                     self.popTip('请登录');
                 }
+            },
+            getMemo: function () {
+                for (var i = 0; i < 4; i++) {
+                    this.turncostArr[i] = this.turncostArr[i].toFixed(4);
+                }
+                return this.turncostArr.join(',');
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
