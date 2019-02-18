@@ -2,7 +2,8 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-        gamename = 'luckyeosminer';
+        gamename = 'luckyeosminer',
+        islogin = false;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
@@ -54,9 +55,10 @@
             timeLft: 0,
             supmul: 40,
             turncost: 0.20,
-            turnDefault: 1.00,
+            turncostArr: [0.0001, 0, 0, 0],
+            turnDefault: 0.20,
             turnMax: 100.00,
-            turnMin: 0.1,
+            turnMin: 0.10,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -344,33 +346,63 @@
                 }
 
                 /*投入请求*/
-                window.eosClient && window.eosClient.transaction(
-                    {
-                        actions: [
-                            {
-                                account: 'eosio.token',
-                                name: 'transfer',
-                                authorization: [{
-                                    actor: self.identity.name,
-                                    permission: self.identity.authority
-                                }],
-                                data: {
-                                    from: self.identity.name,
-                                    to: EOS_CONFIG.eosTo,
-                                    quantity: '0.0001 EOS',
-                                    memo: '备注'
+                // var reqData = {
+                //     clickid: _typeid,
+                //     roundid: self.roundId,
+                //     turnid: self.turnId,
+                //     crypto: self.turncost,
+                // };
+
+                // if (!self.isShowLoading) {
+                //     self.isShowLoading = true;
+                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
+                //         .then(function (ret) {
+                //             self.isShowLoading = false;
+                //             self.updateGameInfo(ret);
+                //         }, function (err) {
+                //             self.isShowLoading = false;
+                //             self.popTip('网络不好，请稍后再试');
+                //         });
+                // }
+                if (islogin) {
+                    var memo = self.getMemo();
+                    window.eosClient.transaction(
+                        {
+                            actions: [
+                                {
+                                    account: 'eosio.token',
+                                    name: 'transfer',
+                                    authorization: [{
+                                        actor: self.identity.name,
+                                        permission: self.identity.authority,
+                                    }],
+                                    data: {
+                                        from: self.identity.name,
+                                        to: EOS_CONFIG.eosTo,
+                                        quantity: '0.0001 EOS',
+                                        // quantity: self.turncost.toFixed(4) + ' EOS',
+                                        memo: memo,
+                                    }
                                 }
-                            }
-                        ]
-                    },
-                    { broadcast: true, sign: true }
-                ).then(res => {
-                    console.log(res)
-                    self.popTip('投入成功');
-                    self.getPep();
-                }).catch(err => {
-                    console.log(err);
-                });
+                            ]
+                        },
+                        { broadcast: true, sign: true }
+                    ).then(res => {
+                        console.log(res)
+                        self.popTip('投入成功');
+                        self.getPep();
+                    }).catch(err => {
+                        console.log(err);
+                    });
+                } else {
+                    self.popTip('请登录');
+                }
+            },
+            getMemo: function () {
+                for (var i = 0; i < 4; i++) {
+                    this.turncostArr[i] = this.turncostArr[i].toFixed(4);
+                }
+                return this.turncostArr.join(',');
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -398,13 +430,13 @@
             /*获得用户余额*/
             getPep: function () {
                 var self = this;
-                window.eosClient && window.eosClient.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
+                islogin && window.eosClient.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
                     EOSbalance => {
                         console.log(EOSbalance);
                         self.crypto = parseFloat(EOSbalance[0]);
                     }
                 );
-                
+
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
                 //     .then(function (ret) {
@@ -439,8 +471,8 @@
                                             BlockCity.choosePay({
                                                 tradeNo: trade_no,
                                                 success: function () {
-                                                    self.getPep();  //支付成功刷新gxc数量
-                                                    self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                    self.getPep();  //支付成功刷新EOS数量
+                                                    self.popTip('充值' + value + 'EOS成功，链上处理可能会有3s延迟');
                                                     self.isShowRechargePop = false;
                                                     self.ischarging = false;
                                                 },
@@ -535,7 +567,7 @@
                                             /*根据开奖结果添加水晶样式*/
                                             self.gem();
                                             if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
                                             } else {
                                                 self.textNotice = '上局无人猜中';
                                             }
@@ -593,7 +625,7 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                    self.popTip('领取' + data.voucher.amount + 'EOS代金券成功，请到代金券列表查看');
                                     self.getVoucherList();
                                     self.isShowCouponPop = false;
                                     break;
@@ -1020,14 +1052,16 @@
                 EOS_CONFIG.network.protocol
             );
             window.scatter = scatter;
-        
+
             window.scatter.getIdentity({
                 accounts: [EOS_CONFIG.network]
             }).then((res) => {
                 if (!res) return;
                 mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
+                document.cookie = "account=" + mainCon.identity.name;
+                islogin = true;
                 console.log(mainCon.identity);
-        
+
                 mainCon.getPep();
             }).catch(error => {
                 console.error(error)
