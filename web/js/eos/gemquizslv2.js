@@ -369,10 +369,10 @@
                 // }
                 if (islogin) {
                     var memo = self.getMemo();
-
                     //如果当前区块>锁定区块则取消交易
                     if(self.curBlockNum >= self.lockBlockNum){
                         self.popTip('投注失败，本局已锁定');
+                        return;
                     }
 
                     window.eosClient.transaction(
@@ -408,10 +408,11 @@
                 }
             },
             getMemo: function () {
+                var arr = [];
                 for (var i = 0; i < 4; i++) {
-                    this.turncostArr[i] = this.turncostArr[i].toFixed(4);
+                    arr[i] = this.turncostArr[i].toFixed(4);
                 }
-                return this.turncostArr.join(',');
+                return arr.join(',');
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
