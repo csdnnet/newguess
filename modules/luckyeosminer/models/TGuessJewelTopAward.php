@@ -454,7 +454,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             foreach ($result as $rank => $user) {
                 $result[$rank]['rank'] = $rank + 1;
                 $cost                  = isset(self::$TOP_AWARD[$rank + 1]) ? intval(self::$TOP_AWARD[$rank + 1]) : intval(self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
-                $cost                  = floor($cost * 1000) / 1000;
+                $cost                  = floor($cost * 10000) / 10000;
                 if (!$user['dot']) {
                     $r                        = $crystalassetinstance->harvest($user['account'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $user['type']);
                     $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
@@ -499,7 +499,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $tmpuser         = $user;
                 $tmpuser['luck'] = 1;
                 $cost            = isset(self::$LUCK_AWARD[$id + 1]) ? intval(self::$LUCK_AWARD[$id + 1]) : intval(self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
-                $cost            = floor($cost * 1000) / 1000;
+                $cost            = floor($cost * 10000) / 10000;
                 if (!isset($tmpuser['dot']) || !$tmpuser['dot']) {
                     $r                  = $crystalassetinstance->harvest($tmpuser['account'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $tmpuser['type']);
                     $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;

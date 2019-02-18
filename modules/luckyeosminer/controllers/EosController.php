@@ -111,7 +111,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     $command->bindParam(":turnid", $turnid);
                     $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
-                    $money     = floor($money * 1000) / 1000;
+                    $money     = floor($money * 10000) / 10000;
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
@@ -313,12 +313,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
 
-                    $id1 = floor(($id1) * 1000) / 1000;
-                    $id2 = floor(($id2) * 1000) / 1000;
-                    $id3 = floor(($id3) * 1000) / 1000;
-                    $id4 = floor(($id4) * 1000) / 1000;
+                    $id1 = floor(($id1) * 10000) / 10000;
+                    $id2 = floor(($id2) * 10000) / 10000;
+                    $id3 = floor(($id3) * 10000) / 10000;
+                    $id4 = floor(($id4) * 10000) / 10000;
 
-                    $money = floor(($id1 + $id2 + $id3 + $id4) * 1000) / 1000;
+                    $money = floor(($id1 + $id2 + $id3 + $id4) * 10000) / 10000;
                     $cost  = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
@@ -620,7 +620,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
-                            $ret['my'] = floor($myget * 1000) / 1000;
+                            $ret['my'] = floor($myget * 10000) / 10000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
                                 $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid=:roundid AND turnid=:turnid AND account=:account AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
@@ -806,7 +806,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
                             $top['minerid'][] = $item['account'];
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -831,7 +831,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $top['minerid'][] = $item['account'];
                             ;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }

@@ -258,10 +258,10 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["startBlockNum"] = $startBlockNum;
                     $params["endBlockNum"]   = $endBlockNum;
                     $params["luckyNum"]      = $luckyNum;
-                    $upperLimit              = floor($upperLimit * 1000) / 1000;
+                    $upperLimit              = floor($upperLimit * 10000) / 10000;
                     $upperLimit              = strval(sprintf("%01.4f", $upperLimit));
                     $params["upperLimit"]    = $upperLimit;
-                    $lowerLimit              = floor($lowerLimit * 1000) / 1000;
+                    $lowerLimit              = floor($lowerLimit * 10000) / 10000;
                     $lowerLimit              = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);

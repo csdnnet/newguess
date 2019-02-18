@@ -171,10 +171,8 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                 if ($toplist && count($toplist)) {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['minerid'][] = $item['account'];
+                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -196,11 +194,9 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
+                            $top['minerid'][] = $item['account'];
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -212,11 +208,8 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = GXCApi::getUserInfo($account);
-            $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-
             foreach ($top['minerid'] as $id => $value) {
-                if ($value == $nickname) {
+                if ($value == $account) {
                     $tmp                 = $top['minerid'][0];
                     $top['minerid'][0]   = $value;
                     $top['minerid'][$id] = $tmp;
