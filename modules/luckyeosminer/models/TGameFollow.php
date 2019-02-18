@@ -32,7 +32,7 @@ class TGameFollow extends CGameActiveRecord {
         } catch (Exception $e) {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
-                'account'  => 'varchar(64)',
+                'account' => 'varchar(64)',
                 'type'    => "int(11) DEFAULT '1'",
                 'cost'    => 'decimal(20,2)',
                 'des'     => 'text CHARACTER SET utf8',
@@ -69,9 +69,13 @@ class TGameFollow extends CGameActiveRecord {
         try {
             $tablename = self::tableName();
             $time      = time();
-            $sql       = "insert into {$tablename}(account, cost,des,ctime,orderid)VALUE ({$account},{$cost},'{$description}',{$time},'{$orderid}')";
-
-            $cmd = self::getDb()->createCommand($sql);
+            $sql       = "insert into {$tablename}(account, cost,des,ctime,orderid)VALUE (:account, :cost,:des,:ctime,:orderid)";
+            $cmd       = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":account", $account);
+            $cmd->bindParam(":cost", $cost);
+            $cmd->bindParam(":des", $description);
+            $cmd->bindParam(":ctime", $time);
+            $cmd->bindParam(":orderid", $orderid);
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {

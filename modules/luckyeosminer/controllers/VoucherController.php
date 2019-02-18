@@ -79,8 +79,11 @@ class VoucherController extends SiteController {
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
-                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":roundid", $roundid);
+                    $command->bindParam(":turnid", $turnid);
+                    $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
                     $cost      = 0 - $money;
@@ -94,8 +97,11 @@ class VoucherController extends SiteController {
                             ];
                         }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid=:roundid AND turnid=:turnid AND account=:account";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(":roundid", $roundid);
+                        $command->bindParam(":turnid", $turnid);
+                        $command->bindParam(":account", $account);
                         $result                = $command->execute();
                         if ($result) {
                             $ret = [
@@ -142,8 +148,11 @@ class VoucherController extends SiteController {
                         $comresult = $command->execute();
                         if ($comresult) {
                             $status  = TGuessJewel::STATUS_GUESSING;
-                            $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                            $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                             $command = TGuessJewel::getDb()->createCommand($sql);
+                            $command->bindParam(":roundid", $roundid);
+                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":account", $account);
                             $result  = $command->queryOne();
                             $ret     = [
                                 'r'       => 0,
@@ -185,12 +194,6 @@ class VoucherController extends SiteController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($account);
-                        if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
-                        } else {
-                            $ret['crypto'] = 0;
-                        }
                     }
                 } else {
                     if ($guessJewel) {
@@ -275,7 +278,9 @@ class VoucherController extends SiteController {
             $list    = VoucherList::getListByAccount($account);
             $can_use = VoucherList::dateUsed($account) ? 0 : 1;
             $sql     = "select * from " . TGuessJewel::tableName() . " where account={$account}";
-            $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+            $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":account", $account);
+            $history = $command->queryOne();
             if (!$history || count($history) < 1) {
                 $can_use = 0;
             }

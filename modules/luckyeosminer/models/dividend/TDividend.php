@@ -19,21 +19,18 @@ class TDividend extends \yii\db\ActiveRecord {
 
     const DIVIDEND_OPEN = false;
 
-    public static function tableName()
-    {
+    public static function tableName() {
         return self::getTableName();
     }
 
-    public static function getTableName()
-    {
+    public static function getTableName() {
         $tableName = 't_dividend_user';
         $db        = self::getDb();
         try {
             $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             $tableOptions = "CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
-            $db->createCommand()->createTable($tableName,
-                                              [
+            $db->createCommand()->createTable($tableName, [
                 'account'   => "int(11) NOT NULL DEFAULT '0' COMMENT 'User ID'",
                 'type'      => "int(11) NOT NULL DEFAULT '0' COMMENT 'share type'",
                 'share'     => "decimal(20,2) DEFAULT 0 COMMENT '份额'",
@@ -50,15 +47,20 @@ class TDividend extends \yii\db\ActiveRecord {
         return $tableName;
     }
 
-    public static function getDb()
-    {
+    public static function getDb() {
         return Yii::$app->db_luckyeosminer;
     }
 
-    public static function updateDividend($account, $amount, $type = 1)
-    {
-        $sql = "insert into " . self::tableName() . "(account,type,share,freezed,available)value({$account},{$type},{$amount},0,{$amount}) ON DUPLICATE KEY UPDATE share=share+{$amount},available=available+{$amount}";
-        $r   = self::getDb()->createCommand($sql)->execute();
+    public static function updateDividend($account, $amount, $type = 1) {
+        $freezed = 0;
+        $sql     = "insert into " . self::tableName() . "(account,type,share,freezed,available)value(:account,:type,:share,:freezed,:available) ON DUPLICATE KEY UPDATE share=share+{$amount},available=available+{$amount}";
+        $command = self::getDb()->createCommand($sql);
+        $command->bindParam(":account", $account);
+        $command->bindParam(":type", $type);
+        $command->bindParam(":share", $amount);
+        $command->bindParam(":freezed", $freezed);
+        $command->bindParam(":available", $amount);
+        $r       = $command->execute();
         if ($r) {
             return TRUE;
         }

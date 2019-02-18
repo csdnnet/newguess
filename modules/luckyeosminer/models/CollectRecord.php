@@ -66,7 +66,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
         } catch (Exception $e) {
             self::getDb()->createCommand()->createTable($tableName, array(
                 'id'      => 'pk',
-                'account'  => "varchar(64)",
+                'account' => "varchar(64)",
                 'type'    => "tinyint(4)  DEFAULT '0' COMMENT 'remarks type'",
                 'amount'  => "decimal(20,8)  DEFAULT '0' COMMENT 'amount of withdraw or deposits'",
                 'orderid' => "varchar(64)  DEFAULT NULL",
@@ -97,11 +97,18 @@ class CollectRecord extends \yii\db\ActiveRecord {
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();
             $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(account, type,amount,orderid,status,ctime)
-                     value({$account}, {$type}, {$amount},{$orderid},'{$status}','{$ctime}')";
-            self::getDb()->createCommand($sql)->execute();
+                     value(:account, :type,:amount,:orderid,:status,:ctime)";
+            $command = self::getDb()->createCommand($sql);
+            $command->bindParam(":account", $account);
+            $command->bindParam(":type", $type);
+            $command->bindParam(":amount", $amount);
+            $command->bindParam(":orderid", $orderid);
+            $command->bindParam(":status", $status);
+            $command->bindParam(":ctime", $ctime);
+            $command->execute();
             return true;
         } catch (\yii\db\Exception $exc) {
-            CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error',__METHOD__);
+            CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
             throw $exc;
         }
     }

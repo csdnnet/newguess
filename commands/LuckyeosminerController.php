@@ -831,45 +831,56 @@ class LuckyeosminerController extends Controller {
                     }
                     $resultboxid = $round['resultboxid'];
                     $mul         = $round['resultmul'];
-                    $shared_id   = TGameUser::getSharedByUserId($item['account']);
+                    $shared_id   = TGameUser::getSharedByUserId($account);
                     $cost        = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                     $cost        = floor($cost * 1000) / 1000;
                     if ($cost > 0) {
-                        $r = $crystalassetinstance->harvest($item['account'], CrystalAsset::HAVEST_TYPE_GET, $cost);
+                        $r = $crystalassetinstance->harvest($account, CrystalAsset::HAVEST_TYPE_GET, $cost);
                         if ($r['r'] == 0) {
-                            TGameJewelFollow::saveFollow($roundid, $turnid, $item['account'], $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                            TGameJewelFollow::saveFollow($roundid, $turnid, $account, $cost, TGameJewelFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                             try {
                                 $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND account={$item['account'] };";
-                                TGuessJewel::getDb()->createCommand($updatesql)->execute();
+                                $updatesql = "update " . TGuessJewel::getTableName() . " set status=:status,income=:income  WHERE roundid=:roundid AND turnid=:turnid AND account=:account";
+                                $command   = TGuessJewel::getDb()->createCommand($updatesql);
+                                $command->bindParam(":status", $st);
+                                $command->bindParam(":income", $cost);
+                                $command->bindParam(":roundid", $roundid);
+                                $command->bindParam(":turnid", $turnid);
+                                $command->bindParam(":account", $account);
+                                $command->execute();
                                 if ($shared_id) {//邀请人奖励
                                     $cost = floatval($item["box{$resultboxid}"]) * $mul * 0.002; //给予邀请人奖励，0.2%
                                     $cost = floor($cost * 1000) / 1000;
                                     $r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost);
                                     if ($r['r'] == 0) {
-                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $item['account']);
+                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['orderid']) ? $r['orderid'] : '', $account);
                                     }
                                 }
                             } catch (Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                                $r = $crystalassetinstance->harvest($item ['account'], CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
+                                $r = $crystalassetinstance->harvest($account, CrystalAsset::HAVEST_TYPE_GET, $cost); //异常，入库失败，做回退处理
                                 if ($r['r'] != 0) {
-                                    $str = "\n pid:{$pid} 用户{$item['account']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+                                    $str = "\n pid:{$pid} 用户{$account}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()) . "\n";
                                     $this->log($str, $logfile);
-                                    CUtil::writeLog(__FUNCTION__, 0, "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                    CUtil::writeLog(__FUNCTION__, 0, "用户{$account}在第{$roundid}轮第{$turnid}局结算失败,应返还{$cost}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                                 } else {
-                                    TGameJewelFollow::saveFollow($roundid, $turnid, $item['account'], 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                                    TGameJewelFollow::saveFollow($roundid, $turnid, $account, 0 - $cost, TGameJewelFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                                 }
                             }
                         } else {
-                            $str = "\n pid:{$pid} 用户{$item['account']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
+                            $str = "\n pid:{$pid} 用户{$account}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r) . "\n";
                             $this->log($str, $logfile);
-                            CUtil::writeLog(__FUNCTION__, 0, "用户{$item['account']}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                            CUtil::writeLog(__FUNCTION__, 0, "用户{$account}在第{$roundid}轮第{$turnid}局结算{$cost}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                         }
                     } else {
                         $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
-                        $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} AND account={$item['account']}";
-                        TGuessJewel::getDb()->createCommand($updatesql)->execute();
+                        $updatesql = "update " . TGuessJewel::getTableName() . " set status=:status WHERE roundid=:roundid AND turnid=:turnid AND account=:account";
+                        $command   = TGuessJewel::getDb()->createCommand($updatesql);
+                        $command->bindParam(":status", $st);
+                        $command->bindParam(":roundid", $roundid);
+                        $command->bindParam(":turnid", $turnid);
+                        $command->bindParam(":account", $account);
+                        $command->execute();
                     }
                 }
                 unset($crystalassetinstance);

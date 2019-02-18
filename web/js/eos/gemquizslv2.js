@@ -344,25 +344,6 @@
                 }
 
                 /*投入请求*/
-                // var reqData = {
-                //     clickid: _typeid,
-                //     roundid: self.roundId,
-                //     turnid: self.turnId,
-                //     crypto: self.turncost,
-                // };
-
-                // if (!self.isShowLoading) {
-                //     self.isShowLoading = true;
-                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                //         .then(function (ret) {
-                //             self.isShowLoading = false;
-                //             self.updateGameInfo(ret);
-                //         }, function (err) {
-                //             self.isShowLoading = false;
-                //             self.popTip('网络不好，请稍后再试');
-                //         });
-                // }
-
                 window.eosClient && window.eosClient.transaction(
                     {
                         actions: [
