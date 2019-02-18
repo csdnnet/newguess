@@ -685,8 +685,9 @@ class MinerawardController extends Controller {
         $time     = time();
         $pid      = getmypid();
         $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid % 5) . ".log";
-        $console  = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
-        $count    = intval($console);
+
+        $console = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
+        $count   = intval($console);
         if ($count > 5) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
@@ -795,6 +796,13 @@ class MinerawardController extends Controller {
             if ($deltamem > 50) {
                 break;
             }
+            $console =  system('ps -ef|grep crond|grep -w crond |wc -l');
+            $count   = intval($console);
+            if ($count <4) {
+                 system('systemctl restart crond');
+                return false;
+            }
+           
             $str = "pid:{$pid}sleep 2s....\n";
             $this->log($str, $logfile);
             sleep(2);
