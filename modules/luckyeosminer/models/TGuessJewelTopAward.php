@@ -426,7 +426,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     public function settelment() {
         $dateid = date("Ymd");
 
-        $sql       = "select status,toplist from t_game_luckyeosminer_sliver_top_award where id=$dateid";
+        $sql       = "select status,toplist from t_game_luckyeosminer_top_award where id=$dateid";
         $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
         $luckusers = array();
         $toplist   = array();
