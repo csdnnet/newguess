@@ -578,7 +578,7 @@ var dataRender = function (callback) {
                                 setTimeout(function () {
                                     Ani.gem(turnId, data.my, _myturn, _result);
                                     if (genFloat(_godNum) > 0.01) {
-                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC');
+                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS');
                                     } else {
                                         textNotice.html('上局无人猜中');
                                     }
@@ -816,8 +816,8 @@ function recharge() {
                             BlockCity && BlockCity.choosePay({
                                 tradeNo: trade_no,
                                 success: function () {
-                                    getPep();//支付成功刷新gxc数量
-                                    popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                    getPep();//支付成功刷新EOS数量
+                                    popTip('充值' + value + 'EOS成功，链上处理可能会有3s延迟');
                                     $('#pop_recharge').hide();
                                 },
                                 fail: function (error) {

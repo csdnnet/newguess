@@ -25,52 +25,34 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getTableName() {
-        $logTableName = 't_game_user';
-        $db           = self::getDb();
+        $tableName = 't_game_user';
+        $db        = self::getDb();
         try {
-            $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
+            $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
         } catch (Exception $e) {
             $command      = $db->createCommand();
-            $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
-            $command->createTable($logTableName, array(
-                'id'       => 'pk',
-                'account'   => 'varchar(64) NOT NULL',
-                'uuid'     => 'varchar(64) NOT NULL',
-                'status'   => "int(11) DEFAULT '1'",
-                'cost'     => 'decimal(20,8) default 0',
-                'ctime'    => 'int(11) default 0',
-                'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
-                'extint'   => 'int(11) default 0',
-                'code'     => 'varchar(32) default NULL'
+            $tableOptions = "  CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
+            $command->createTable($tableName, array(
+                'account' => 'varchar(64) NOT NULL',
+                'status'  => "int(11) DEFAULT '1'",
+                'ctime'   => 'int(11) default 0',
+                'utime'   => 'int(11) default 0',
+                'shared'  => 'varchar(64) default ""',
+                'code'    => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
-            $command->createIndex("index_account", $logTableName, array('account'))->execute();
+            $command->addPrimaryKey($tableName . "_key", $tableName, array('account'))->execute();
+            $command->createIndex("index_code", $tableName, array('code'))->execute();
         }
-        return $logTableName;
+        return $tableName;
     }
 
-    public static function getGameUserInfoByUid($UID) {
-        $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $UID);
-        if (!$userinfo) {
-            $sql      = "select * from " . self::tableName() . " where account=:account ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":account", $UID)->queryOne();
-            if ($userinfo && isset($userinfo['id'])) {
-                $redis->set(__METHOD__ . $UID, $userinfo, 3 * 60);
-                return $userinfo;
-            }
-            return false;
-        } else {
-            return $userinfo;
-        }
-    }
-
-    public static function getGameUserInfoByUserid($account) {
+    public static function getGameUserInfoByAccount($account) {
         $redis    = Yii::$app->redisCache;
         $userinfo = $redis->get(__METHOD__ . $account);
         if (!$userinfo) {
-            $sql      = "select * from " . self::tableName() . " where id=:id ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $account)->queryOne();
-            if ($userinfo && isset($userinfo['id'])) {
+            $sql      = "select * from " . self::tableName() . " where account=:account ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":account", $account)->queryOne();
+            if ($userinfo && isset($userinfo['account'])) {
                 $redis->set(__METHOD__ . $account, $userinfo, 3 * 60);
                 return $userinfo;
             }
@@ -80,88 +62,55 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-    public static function getUserIdByUID($UID) {
-        $r = self::getGameUserInfoByUid($UID);
-        if ($r && isset($r['id'])) {
-            return $r['id'];
-        }
-        return false;
-    }
-
-    public static function getUIDByUserId($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
+    public static function getSharedByAccount($account) {
+        $r = self::getGameUserInfoByAccount($account);
         if ($r) {
-            return $r['account'];
+            return $r['shared'];
         }
         return false;
     }
 
-    public static function getSharedByUserId($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
-        if ($r) {
-            return $r['extint'];
-        }
-        return false;
-    }
-
-    public static function updateGameUser($UID, $uuid, $shared = 0) {
+    public static function updateGameUser($account, $shared = "") {
         $start   = microtime(true);
-        $code    = 0;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
-        $sql     = "insert into " . self::tableName() . "(account,uuid,code,ctime,extint)value(:account,:uuid,:code,:ctime,:extint)";
+        $utime   = $ctime;
+        $sql     = "insert into " . self::tableName() . "(account,ctime,shared,code)value(:account,:ctime,:shared,:code)ON DUPLICATE KEY UPDATE utime=:utime";
         $command = self::getDb()->createCommand($sql);
-        $command->bindParam(":account", $UID);
-        $command->bindParam(":uuid", $uuid);
-        $command->bindParam(":code", $code);
+        $command->bindParam(":account", $account);
         $command->bindParam(":ctime", $ctime);
-        $command->bindParam(":extint", $shared);
+        $command->bindParam(":code", $code);
+        $command->bindParam(":utime", $utime);
+        $command->bindParam(":shared", $shared);
         $r       = $command->execute();
         if ($r) {
-            $account = self::getUserIdByUID($UID);
-            $code   = self::getSharedCodeByUserid($account);
-            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
-            return true;
+            $info = self::getGameUserInfoByAccount($account);
+            if ($info) {
+                \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$account},$shared", microtime(TRUE) - $start, 'info', __METHOD__);
+                return true;
+            }
         }
         return false;
     }
 
-    public static function getDetailInfo($account) {
-        $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $account);
-        if (!$userinfo) {
-            $r = GXCApi::getUserInfo($account);
-            if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__METHOD__ . $account, $r['data'],  3 * 60);
-                return $r['data'];
-            }
-            return false;
-        } else {
-            return $userinfo;
-        }
-    }
-
-    public static function getSharedCodeByUserid($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
+    public static function getSharedCodeByAccount($account) {
+        $r = self::getGameUserInfoByAccount($account);
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $result = GXCApi::getShareCode($user_id);
-        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
-            $code    = $result['data'];
-            $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
-            $command = self::getDb()->createCommand($sql);
-            $command->bindParam(":code", $code);
-            $command->bindParam(":id", $user_id);
-            $command->execute();
-            return $code;
-        }
-        return false;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $sql     = "update " . self::tableName() . " set code=:code where account=:account ";
+        $command = self::getDb()->createCommand($sql);
+        $command->bindParam(":code", $code);
+        $command->bindParam(":account", $account);
+        $command->execute();
+        return $code;
     }
 
     public static function isFresh($account, $date) {
         $time    = strtotime($date);
         $endtime = $time + 60 * 60 * 24;
-        $info    = self::getGameUserInfoByUserid($account);
+        $info    = self::getGameUserInfoByAccount($account);
         if ($info && $info['ctime'] > $time && $info['ctime'] < $endtime) {
             return true;
         }

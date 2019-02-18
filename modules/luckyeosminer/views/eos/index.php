@@ -32,7 +32,6 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>    
         <style></style>
-        <link rel="stylesheet" href="./static/css/common.css">
         <script type="text/javascript">
 <?php
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
@@ -356,7 +355,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <p class="account-num-txt">账户余额</p>
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                         </div>
-                        <button class="account-pay" @click="showPaypop">充值</button>
+                        <button class="account-pay" @click="showPaypop" style="display: none;" >充值</button>
                         <div class="payarea">
                             <div>自动投入
                                 &nbsp;
@@ -610,7 +609,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </div>
                         <div class="g-popbtn">
                             <a class="btn btn-2" @click="hideRecharge">取消</a>
-                            <a class="btn btn-1" @click="showPaypop">充值</a>
+                            // <a class="btn btn-1" @click="showPaypop">充值</a>
                         </div>
                         <a class="g-close" @click="hideRecharge"></a>
                     </div>
@@ -800,7 +799,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
         <?php $this->endBody() ?>
-        <script src="./src/main.js"></script>   
+ 
 <?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化

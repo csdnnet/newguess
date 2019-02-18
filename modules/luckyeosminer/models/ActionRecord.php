@@ -68,7 +68,7 @@ class ActionRecord {
                 'id'        => 'pk',
                 'actionid'  => 'int(11) default 0',
                 'action'    => 'varchar(64)', //true is Deposits false is withdrawals
-                'account'    => 'varchar(64)',
+                'account'   => 'varchar(64)',
                 'ctime'     => 'int(11)', //
                 'origin'    => 'tinyint(1) default 4',
                 'count'     => 'int(11) default 0',
@@ -131,8 +131,12 @@ class ActionRecord {
             $tablename = self::tableName();
             $arf       = array();
             try {
-                $sql = "select id,count,account,action from {$tablename} where account={$account} and actionid={$actionid} and time_id={$time_id}";
-                $arf = self::getDbConnection()->createCommand($sql)->queryOne();
+                $sql     = "select id,count,account,action from {$tablename} where account=:account and actionid=:actionid and time_id=:time_id";
+                $command = self::getDbConnection()->createCommand($sql);
+                $command->bindParam(":account", $account);
+                $command->bindParam(":actionid", $actionid);
+                $command->bindParam(":time_id", $time_id);
+                $arf     = self::getDbConnection()->createCommand($sql)->queryOne();
             } catch (Exception $ex) {
                 if (preg_match("/Base table or view not found/", $ex->getMessage())) { // 表不存在
                     self::createTable($tablename);
@@ -148,7 +152,17 @@ class ActionRecord {
                 $origin    = (!!$origin) ? $origin : Controller::device_typeid();
                 list($_handcount, $_count) = (intval($hand)) ? array(1, 0) : array(0, 1);
                 $sqlInsert = "insert into {$tablename}(actionid,action,account,ctime,origin,count,handcount,ext,time_id) "
-                        . "values({$actionid},'{$action}',{$account},{$time},{$origin},{$_count},{$_handcount},'{$ext}',{$time_id})";
+                        . "values(:actionid,:action,:account,:ctime,:origin,:count,:handcount,:ext,:time_id)";
+                $command   = self::getDbConnection()->createCommand($sqlInsert);
+                $command->bindParam(":actionid", $actionid);
+                $command->bindParam(":action", $action);
+                $command->bindParam(":account", $account);
+                $command->bindParam(":ctime", $time);
+                $command->bindParam(":origin", $origin);
+                $command->bindParam(":count", $_count);
+                $command->bindParam(":handcount", $_handcount);
+                $command->bindParam(":ext", $ext);
+                $command->bindParam(":time_id", $time_id);
                 self::getDbConnection()->createCommand($sqlInsert)->execute();
             }
             return TRUE;

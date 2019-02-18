@@ -94,17 +94,22 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             }
             try {
                 $account    = $this->get_user_id();
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid=:roundid AND turnid=:turnid";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $command->bindParam(":roundid", $roundid);
+                $command->bindParam(":turnid", $turnid);
                 $guessJewel = $command->queryOne();
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
-                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":roundid", $roundid);
+                    $command->bindParam(":turnid", $turnid);
+                    $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
                     $cost      = 0 - $money;
@@ -123,8 +128,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         TGameJewelFollow::saveFollow($roundid, $turnid, $account, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
                         if (!!$comresult && $comresult['status'] == $status) {
                             $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                            $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                            $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid=:roundid AND turnid=:turnid AND account=:account";
                             $command               = TGuessJewel::getDb()->createCommand($sql);
+                            $command->bindParam(":roundid", $roundid);
+                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":account", $account);
                             $result                = $command->execute();
                             if ($result) {
                                 $ret = [
@@ -164,8 +172,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $comresult = $command->execute();
                             if ($comresult) {
                                 $status  = TGuessJewel::STATUS_GUESSING;
-                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                                 $command = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $roundid);
+                                $command->bindParam(":turnid", $turnid);
+                                $command->bindParam(":account", $account);
                                 $result  = $command->queryOne();
                                 $ret     = [
                                     'r'       => 0,
@@ -217,12 +228,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($account);
-                        if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
-                        } else {
-                            $ret['crypto'] = 0;
-                        }
                     }
                 } else {
                     if ($guessJewel) {
@@ -290,8 +295,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
             try {
                 $account    = $this->get_user_id();
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid=:roundid AND turnid=:turnid";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $command->bindParam(":roundid", $roundid);
+                $command->bindParam(":turnid", $turnid);
                 $guessJewel = $command->queryOne();
 
                 $bldid = $this->getBlockId();
@@ -299,8 +306,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
-                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":roundid", $roundid);
+                    $command->bindParam(":turnid", $turnid);
+                    $command->bindParam(":account", $account);
                     $comresult = $command->queryOne();
 
                     $id1 = floor(($id1) * 1000) / 1000;
@@ -329,8 +339,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $comresult["box2"] = floatval($comresult["box2"]) + $id2;
                             $comresult["box3"] = floatval($comresult["box3"]) + $id3;
                             $comresult["box4"] = floatval($comresult["box4"]) + $id4;
-                            $sql               = "update " . TGuessJewel::getTableName() . " set box1=box1+{$id1},box2=box2+{$id2},box3=box3+{$id3},box4=box4+{$id4}  where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                            $sql               = "update " . TGuessJewel::getTableName() . " set box1=box1+{$id1},box2=box2+{$id2},box3=box3+{$id3},box4=box4+{$id4}  where roundid=:roundid AND turnid=:turnid AND account=:account";
                             $command           = TGuessJewel::getDb()->createCommand($sql);
+                            $command->bindParam(":roundid", $roundid);
+                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":account", $account);
                             $result            = $command->execute();
                             if ($result) {
                                 $ret = [
@@ -369,8 +382,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $comresult = $command->execute();
                             if ($comresult) {
                                 $status  = TGuessJewel::STATUS_GUESSING;
-                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND account={$account}";
+                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND account=:account";
                                 $command = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $roundid);
+                                $command->bindParam(":turnid", $turnid);
+                                $command->bindParam(":account", $account);
                                 $result  = $command->queryOne();
                                 $ret     = [
                                     'r'       => 0,
@@ -422,12 +438,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($account);
-                        if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
-                        } else {
-                            $ret['crypto'] = 0;
-                        }
                     }
                 } else {
                     if ($guessJewel) {
@@ -474,8 +484,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $result    = $filecache->get($key);
         if (!$result || $result['status'] != $status) {
             $resultlist  = '';
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $rid);
             $resultarray = $command->queryOne();
             if ($resultarray && count($resultarray)) {
                 $resultlist = strval($resultarray['resultlist']);
@@ -530,7 +541,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $ret       = array();
-            $account   = $this->get_user_id();
+            $account   = $this->get_account();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account);
             if (!$frequency) {
@@ -550,8 +561,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
                     if (!$guessjewelconfig) {
                         $gamename         = self::GAME_NAME;
-                        $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
+                        $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)=:name";
                         $command          = TGameConfig::getDb()->createCommand($sql);
+                        $command->bindParam(":name", $gamename);
                         $guessjewelconfig = $command->queryOne();
                         $filecache->set(self::GAME_NAME . 'config', $guessjewelconfig, 1);
                     }
@@ -571,8 +583,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
                             $r = $comresult['turnid'] == 1 ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
-                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid={$r} AND turnid={$t}";
+                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid=:roundid AND turnid=:turnid";
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
+                            $command->bindParam(":roundid", $r);
+                            $command->bindParam(":turnid", $t);
                             $lastsult = $command->queryOne();
                         }
 
@@ -587,19 +601,33 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and account={$account}";
-                        $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
+                        $command  = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(":roundid", $rid);
+                        $command->bindParam(":turnid", $tid);
+                        $command->bindParam(":account", $account);
+                        $myresult = $command->queryOne();
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
-                            $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and account={$account}";
-                            $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                            $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
+                            $command  = TGuessJewel::getDb()->createCommand($sql);
+                            $roundid  = $lastsult['roundid'];
+                            $turnid   = $lastsult['turnid'];
+                            $command->bindParam(":roundid", $roundid);
+                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":account", $account);
+                            $myresult = $command->queryOne();
+
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
-                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid={$rid} AND turnid={$tid} AND account={$account} AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
+                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid=:roundid AND turnid=:turnid AND account=:account AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
                                 $command = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $rid);
+                                $command->bindParam(":turnid", $tid);
+                                $command->bindParam(":account", $account);
                                 $command->execute();
                             }
                         }
@@ -642,6 +670,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $ret;
     }
 
+    public function actionBlockId() {
+        $service        = new \app\modules\luckyeosminer\models\EOSBlockService();
+        $bldid          = $service->getFreshBlockId();
+        $ret['r']       = 0;
+        $ret['rd']      = "OK";
+        $ret['blockid'] = $bldid;
+        return $ret;
+    }
+
     /**
      * 获取某局统计下注汇总
      * @param type $roundid
@@ -660,8 +697,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
-                    . "from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                    . "from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid";
             $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $roundid);
+            $command->bindParam(":turnid", $turnid);
             $result  = $command->queryOne();
 
             $turn = $result ?
@@ -766,9 +805,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 if ($toplist && count($toplist)) {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
+                            $top['minerid'][] = $item['account'];
                             $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
@@ -791,9 +828,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['account']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                            $top['minerid'][] = $nickname;
+                            $top['minerid'][] = $item['account'];
+                            ;
                             $count            = $item["box{$round['resultboxid']}"];
                             $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
@@ -807,11 +843,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = GXCApi::getUserInfo($account);
-            $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-
             foreach ($top['minerid'] as $id => $value) {
-                if ($value == $nickname) {
+                if ($value == $account) {
                     $tmp                 = $top['minerid'][0];
                     $top['minerid'][0]   = $value;
                     $top['minerid'][$id] = $tmp;
@@ -837,29 +870,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionCrypto() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $account = $this->get_user_id();
-            $server  = new CFrequency();
-            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
-                return $ret;
-            }
-            try {
-                $cache = Yii::$app->redisCache;
-                $asset = $cache->get(__FUNCTION__ . $account);
-                if (!$asset) {
-                    $asset = CrystalAsset::getInstance()->getAssertByUserid($account);
-                    $cache->set(__FUNCTION__ . $account, $asset, 1);
-                }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
-            } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
-                $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
-            }
-        }
-        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
-        }
         return $ret;
     }
 
@@ -867,7 +877,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -885,7 +895,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
                 if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
-                    $ret['myid'] = TUser::getMinerIDByUserid($account);
+                    $ret['myid'] = $account;
                     $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($account)));
                     $left        = $awardmodel->awardLefttime();
                     $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
@@ -915,7 +925,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -1017,7 +1027,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $account = $this->get_user_id();
+            $account = $this->get_account();
             $server  = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $account)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
@@ -1114,86 +1124,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $ret;
     }
 
-    public function actionPay() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1GXC");
-            }
-            $account = $this->get_user_id();
-            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
-            switch ($ret['r']) {
-                case 0:
-                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
-                    return $ret;
-                case 104:
-                    $ret = array('r' => -2, 'rd' => "余额不足");
-                    break;
-                case 105:
-                    $ret = array('r' => -2, 'rd' => "提现异常，请联系客服");
-                    break;
-                case 106:
-                    $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-                    break;
-                default :
-                    $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-                    break;
-            }
-            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'error', __METHOD__);
-            return $ret;
-        }
-        return $ret;
-    }
-
-    public function actionWithdraw() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
-            }
-            $account = $this->get_user_id();
-            $ca      = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret     = $ca->harvest($account, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
-            switch ($ret['r']) {
-                case 0:
-                    return array('r' => 0, 'rd' => "OK");
-                case 104:
-                    return array('r' => -2, 'rd' => "余额不足");
-                case 105:
-                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
-                case 106:
-                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-            }
-            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-        }
-        return $ret;
-    }
-
-    public function actionGetUserinfo() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $account = $this->get_user_id();
-            $result  = TGameUser::getDetailInfo($account);
-            if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => $result['headimg']];
-            }
-            return ['r' => -1, 'rd' => "Get user info failed"];
-        }
-        return $ret;
-    }
-
     public function actionGetCode() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account = $this->get_user_id();
-            $code    = TGameUser::getSharedCodeByUserid($account);
+            $account = $this->get_account();
+            $code    = TGameUser::getSharedCodeByAccount($account);
             if ($code) {
                 return ['r' => 0, 'rd' => "OK", 'code' => $code];
             }
@@ -1209,15 +1144,17 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionUserHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account    = $this->get_user_id();
+            $account    = $this->get_account();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
                 $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
                         . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
                         . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
-                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.account={$account} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
-                $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.account=:account and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
+                $command    = TGuessJewel::getDb()->createCommand($sql);
+                $command->bindParam(":account", $account);
+                $lastrecord = $command->queryAll();
                 foreach ($lastrecord as $i => $value) {
                     if (isset($value['settlement_block_info'])) {
                         $info = json_decode($value['settlement_block_info'], true);
@@ -1273,37 +1210,33 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionSharedHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $account    = $this->get_user_id();
+            $account    = $this->get_account();
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
-                $sql    = "select extint as account,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName(time()) . " where account={$account} and extint>0 group by extint";
-                $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                $sql     = "select shared as account,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName(time()) . " where account=:account and shared>'' group by shared";
+                $command = TGuessJewel::getDb()->createCommand($sql);
+                $command->bindParam(":account", $account);
+                $result  = $command->queryAll();
 
                 if ($result) {
                     foreach ($result as $i => $value) {
                         $rst['account']     = $value['account'];
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
-                        $uid                = $value['account'];
-                        $info               = GXCApi::getUserInfo($uid);
-                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                        $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }
                 }
-                $time   = strtotime("-1 month", time());
-                $sql    = "select extint as account,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where account={$account} and extint>0 group by extint";
-                $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                $time    = strtotime("-1 month", time());
+                $sql     = "select shared as account,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where account=:account and shared<>'' group by extint";
+                $command = TGuessJewel::getDb()->createCommand($sql);
+                $command->bindParam(":account", $account);
+                $result  = $command->queryAll();
                 if ($result) {
                     foreach ($result as $i => $value) {
                         $rst['account']     = $value['account'];
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
-                        $uid                = $value['account'];
-                        $info               = GXCApi::getUserInfo($uid);
-                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
-                        $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }
                 }
@@ -1321,25 +1254,32 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionSharedDetailHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $shareid = floatval($this->getRequestParam('default', 'account', 0));
+            $shared = strval($this->getRequestParam('default', 'account', 0));
             if ($shareid) {
-                $account    = $this->get_user_id();
+                $account    = $this->get_account();
                 $filecache  = Yii::$app->redisCache;
-                $lastrecord = $filecache->get(__METHOD__ . $account . $shareid);
+                $key        = __METHOD__ . "_" . $account . "_" . $shared;
+                $lastrecord = $filecache->get($key);
                 if (!$lastrecord) {
                     $time       = time();
-                    $sql        = "select roundid,turnid,cost,extint as account,ctime from " . TGameJewelFollow::getTableName($time) . " where account={$account} and extint={$shareid} order by ctime desc limit 30";
-                    $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                    $sql        = "select roundid,turnid,cost,shared as account,ctime from " . TGameJewelFollow::getTableName($time) . " where account=:account and shared=:shared order by ctime desc limit 30";
+                    $command    = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":account", $account);
+                    $command->bindParam(":shared", $shared);
+                    $lastrecord = $command->queryAll();
 
                     $time    = strtotime("-1 month", time());
-                    $sql     = "select roundid,turnid,cost,extint as account,ctime from " . TGameJewelFollow::getTableName($time) . " where account={$account} and extint={$shareid} order by ctime desc limit 30";
-                    $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                    $sql     = "select roundid,turnid,cost,shared as account,ctime from " . TGameJewelFollow::getTableName($time) . " where account=:account and shared=:shared order by ctime desc limit 30";
+                    $command = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":account", $account);
+                    $command->bindParam(":shared", $shared);
+                    $lrecord = $command->queryAll();
                     if ($lrecord) {
                         foreach ($lrecord as $id => $value) {
                             $lastrecord[] = $value;
                         }
                     }
-                    $filecache->set(__METHOD__ . $account . $shareid, $lastrecord, 60);
+                    $filecache->set($key, $lastrecord, 60);
                 }
                 return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }
