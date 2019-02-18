@@ -420,7 +420,6 @@
                 var self = this;
                 islogin && window.eosClient.getAccount(EOS_CONFIG.eosTo).then(res => {
                     self.pool = parseFloat(res.core_liquid_balance);
-                    console.log(res.core_liquid_balance, self.pool)
                 });
             },
             useVoucherReq: function (typeId, code) {
@@ -1091,7 +1090,7 @@
                 EOS_CONFIG.eosOptions,
                 EOS_CONFIG.network.protocol
             );
-            mainCon.refreshPool();
+            
 
             window.scatter = scatter;
             window.scatter.getIdentity({
@@ -1101,6 +1100,7 @@
                 mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
                 document.cookie = "account=" + mainCon.identity.name;
                 islogin = true;
+                mainCon.refreshPool();
                 console.log(mainCon.identity);
 
                 mainCon.getPep();
