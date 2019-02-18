@@ -20,6 +20,7 @@
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/eos/history" + interfaceDebug, //开奖历史
         getUserHistory: "/" + gamename + "/eos/user-history" + interfaceDebug, //用户投入历史
+        getblockId: "/" + gamename + "/eos/block-id" + interfaceDebug, //获得最新的block-id
     };
 
     var EOS_CONFIG = {
@@ -37,6 +38,7 @@
     var oTimeout = {
         getData: null,
         timeDown: null,
+        getNewBlockId: null,
     };
 
     var mainCon = new Vue({
@@ -164,6 +166,7 @@
 
             this.getVoucherInfo();
             this.getVoucherList();
+            this.getNewBlockId();
 
             Vue.http.options.timeout = 5000;
         },
@@ -366,6 +369,12 @@
                 // }
                 if (islogin) {
                     var memo = self.getMemo();
+
+                    //如果当前区块>锁定区块则取消交易
+                    if(self.curBlockNum >= self.lockBlockNum){
+                        self.popTip('投注失败，本局已锁定');
+                    }
+
                     window.eosClient.transaction(
                         {
                             actions: [
@@ -451,6 +460,17 @@
                 //     }, function (err) {
                 //         console.log(err);
                 //     });
+            },
+            getNewBlockId: function () {
+                var self = this;
+                clearTimeout(oTimeout.getNewBlockId);
+                self.$http.post(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (ret) {
+                        self.curBlockNum = ret.body.data.blockid;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    }, function (err) {
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    });
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
@@ -1052,7 +1072,6 @@
                 EOS_CONFIG.network.protocol
             );
             window.scatter = scatter;
-
             window.scatter.getIdentity({
                 accounts: [EOS_CONFIG.network]
             }).then((res) => {
