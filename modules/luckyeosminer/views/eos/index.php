@@ -48,6 +48,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 //        Vue::end();
         ?>
         <div id="guess" style="height: 100%;">
+            <audio loop="loop" style="display: none;" ref="music"></audio>
             <?php if (\app\modules\luckyeosminer\models\dividend\TDividend::DIVIDEND_OPEN) {
                 ?>
                 <div v-if="dividendsShow" style="display: none;">
@@ -351,11 +352,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     </div>
                     <div class="btn-box btn-box-bot">
                         <button class="btn-max" @click="setTurnMax"> MAX </button>
-                        <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                         </div>
+                        <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <button class="account-pay" @click="showPaypop" style="display: none;" >充值</button>
                         <div class="payarea">
                             <div>自动投入
