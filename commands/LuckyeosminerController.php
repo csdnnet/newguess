@@ -168,7 +168,7 @@ class LuckyeosminerController extends Controller {
                     }
                 }
             }
-            sleep(2);
+            sleep(1);
         }
     }
 

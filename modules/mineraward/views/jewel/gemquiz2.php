@@ -6,7 +6,7 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
-(YII_DEBUG || ($userid == 66655))&& $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 66655 || $userid == 65966))&& $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/jewel/public.css';
 $bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -29,7 +29,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
         <script type="text/javascript">
 <?php
 echo "var auth_url='" . \app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
-echo "var isDev=" . (YII_DEBUG || ($userid == 66655) ? "true" : "false");
+echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true" : "false");
 ?>
         </script>
         <?php $this->head() ?>
@@ -779,7 +779,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655) ? "true" : "false");
 
         </div>
         <?php $this->endBody() ?>
-        <?php if (YII_DEBUG || ($userid == 66655)) { ?>
+        <?php if (YII_DEBUG || ($userid == 66655 || $userid == 65966)) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();

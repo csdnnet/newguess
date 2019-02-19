@@ -670,19 +670,13 @@ class JewelController extends SiteController {
                     }
                 }
 
-                $key    = __METHOD__ . "_turnback_" . $userid;
+                $key    = __METHOD__ . "_turnback2_" . $userid;
                 $reback = $filecache->get($key);
-                if (!$reback) {
+                if (!$reback && $userid == 75263) {
                     $reback['expire'] = strtotime($date . " 00:00:00");
                     $filecache->set($key, $reback, 30 * 24 * 60 * 60);
                     $list             = [
-                        68361 => 982.936, 68970 => 782.33, 69595 => 523.854, 71771 => 506.055,
-                        66258 => 389.263, 74092 => 381.003, 68782 => 372.626, 87971 => 359.557,
-                        68515 => 358.563, 81422 => 341.305, 73326 => 130.01, 67433 => 116.395,
-                        69978 => 109.997, 66498 => 68.798, 88399 => 23.095, 88409 => 14.5,
-                        65987 => 13.52, 66703 => 12.4, 73861 => 11.545, 81381 => 10.53,
-                        67820 => 3.96, 88503 => 3.705, 79354 => 3, 73056 => 1.5,
-                        80105 => 1.49, 66750 => 1.18, 72551 => 1
+                        75263 => 199.77
                     ];
                     if (isset($list[$userid])) {
                         $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
