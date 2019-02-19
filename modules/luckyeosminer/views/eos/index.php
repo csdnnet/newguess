@@ -28,7 +28,7 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
         <meta name="description" content=""/>
         <meta name="keywords" content=""/>
         <meta name="robots" content="noarchive">
-        <title>幸运矿工</title>
+        <title><?php echo Yii::t("app", "Lucky Miner") ?></title>
         <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script> 
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>    
@@ -241,7 +241,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="header-own-list-miner"></div> 
                 <div class="header-own-list-user">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        个人中心
+                        <?php echo Yii::t("app", "Personal Center") ?>
                     </a>
                 </div>                  
                 <div class="header-own-list-wechat">
@@ -262,35 +262,35 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>                
                 <div class="header-own-list-invitation">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        My Invitation
+                        <?php echo Yii::t("app", "My Invitation") ?>
                     </a>
                 </div>
                 <div class="header-own-list-hone">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        Home
+                        <?php echo Yii::t("app", "Home") ?>
                     </a>
                 </div>
                 <!-- <li  @click="dividendsShow=true">分红</li> -->
-                <li class="header-own-list-contact" @click="showContact" style="display: none;">联系我们</li>
+                <li class="header-own-list-contact" @click="showContact" style="display: none;"><?php echo Yii::t("app", "Contact Us") ?></li>
                 <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
             </div>
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
                 <div class="header-pool">
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
+                    <p> <?php echo Yii::t("app", "Amount of prize pool") ?> <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
                 </div>
 
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
                     <div class="gameview">
                         <div class="cutstone">
-                            <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
-                            <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
+                            <p class="countDown" v-show="isShowCountDown"><?php echo Yii::t("app", "Start betting") ?> <em v-text="countDownBlock">-</em> <?php echo Yii::t("app", "left from the lottery block") ?></p>
+                            <p class="waitCut" style="display: none;" v-show="isShowWaitCut"><?php echo Yii::t("app", "Waiting for mining") ?>  <span>.</span><span>.</span><span>.</span></p>
                         </div>
                         <div class="blockinfo">
-                            <p>当前区块：<span v-html="curBlockNum"></span></p>
-                            <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                            <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                            <p><?php echo Yii::t("app", "Current Block") ?>：<span v-html="curBlockNum"></span></p>
+                            <p><?php echo Yii::t("app", "Locking Block") ?>：<span v-html="lockBlockNum"></span></p>
+                            <p><?php echo Yii::t("app", "Lottery Block") ?>：<span v-html="openBlockNum"></span></p>
                         </div>
                         <div>
                             <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -298,13 +298,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <p class="account-rule-box" @click="showHelpHint">
                             <i class="rule-icon"></i>
                         </p>
-                        <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1"
-                            : ""
-                ?>' style="display: none;"></a>
+                        <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php
+                        echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
+                        ?>' style="display: none;"></a>
                     </div>
                     <!--                <ul class="gamelist"></ul>-->
                     <div class="jewelsum">
-                        <p >本局投入总额：</p>
+                        <p ><?php echo Yii::t("app", "The total bet of this round") ?>：</p>
                         <ul class="wbox" >
                             <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                             <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -328,7 +328,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <!-- 滚动消息 -->
                 <div class="header-msg">
                     <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
-                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
+                    <p v-html="textNotice" class="header-p"><?php echo Yii::t("app", "The yield on a diamond is 50 times earnings") ?>!</p>
 
                 </div>
 
@@ -339,7 +339,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                                 <!-- icon -->
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
-                                <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn") ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
                                 <div class="bet-num" v-text="myturn[1]"></div>
 
                                 <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
@@ -347,7 +347,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </li>
                             <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
-                                <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn") ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                                 <div class="bet-num" v-text="myturn[2]"></div>
 
                                 <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
@@ -356,14 +356,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </li>
                             <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
-                                <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn") ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
                                 <div class="bet-num" v-text="myturn[3]"></div>
 
                                 <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                             </li>
                             <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
-                                <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn") ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
                                 <div class="bet-num" v-text="myturn[4]"></div>
 
                                 <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -385,18 +385,18 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <button class="btn-reduce" @click="setTurnReduce"></button>
                             <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
                             <button class="btn-add" @click="setTurnAdd"></button>
-                            <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
+                            <button class="btn-double" @click="setTurnDouble"> 2<?php echo Yii::t("app", "times") ?> </button>
                         </div>
                         <div class="btn-box btn-box-bot">
                             <button class="btn-max" @click="setTurnMax"> MAX </button>
                             <div class="account-box">
-                                <p class="account-num-txt">账户余额</p>
+                                <p class="account-num-txt"><?php echo Yii::t("app", "Account Balance") ?></p>
                                 <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                             </div>
-                            <button class="btn-reset" @click="setTurnReset"> 重置 </button>
-                            <button class="account-pay" @click="showPaypop" style="display: none;" >充值</button>
+                            <button class="btn-reset" @click="setTurnReset"> <?php echo Yii::t("app", "Reset") ?> </button>
+                            <button class="account-pay" @click="showPaypop" style="display: none;" > <?php echo Yii::t("app", "Deposit") ?></button>
                             <div class="payarea">
-                                <div>自动投入
+                                <div><?php echo Yii::t("app", "Auto-bet") ?>
                                     &nbsp;
                                     <div class="totast" v-show="hasauotoTap">
                                         <div class="title">
@@ -415,7 +415,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 </div>
                             </div>
                             <div>
-                                <button class="btn-pay" @click="gemTap(typeId, true)"> 投入 </button>
+                                <button class="btn-pay" @click="gemTap(typeId, true)"> <?php echo Yii::t("app", "Bet") ?> </button>
                             </div>
                         </div>
                     </div>
@@ -425,7 +425,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="right-statis">
                     <div class="cale-box" style="display: ;">
                         <dl class="calc calc-pre wbox" >
-                            <dt>上轮</dt>
+                            <dt><?php echo Yii::t("app", "Last Round") ?></dt>
                             <dd class="calcbox lastred">
                                 <i class="i-jewel i-jewel-red"></i>
                                 <span v-text="lastround[1]"></span>
@@ -444,7 +444,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </dd>
                         </dl>
                         <dl class="calc calc-now wbox">
-                            <dt>本轮</dt>
+                            <dt><?php echo Yii::t("app", "This Round") ?></dt>
                             <dd class="calcbox thisred">
                                 <i class="i-jewel i-jewel-red"></i>
                                 <span v-text="thisround[1]"></span>
@@ -468,24 +468,24 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
                 <!-- 统计 -->
                 <div class="contactus" style="display: none;">
-                    <p>客服微信号：Lucky_miners</p>
+                    <p><?php echo Yii::t("app", "Customer Service WeChat ID") ?>：Lucky_miners</p>
                 </div>
 
                 <div class="re-table-box">
                     <ul>
-                        <li :class="isShowHistory?'on':''" @click="clickHistory">游戏历史</li>
-                        <li :class="isShowUserHistory?'on':''" @click="clickUserHistory">参与历史</li>
+                        <li :class="isShowHistory?'on':''" @click="clickHistory"><?php echo Yii::t("app", "Game History") ?></li>
+                        <li :class="isShowUserHistory?'on':''" @click="clickUserHistory"><?php echo Yii::t("app", "Record") ?></li>
                     </ul>
                     <table v-show="isShowHistory">
                         <thead>
                             <tr>
-                                <th class="row-cell-x">轮次</th> 
-                                <th class="row-cell-x">结果</th> 
+                                <th class="row-cell-x"><?php echo Yii::t("app", "Match") ?></th> 
+                                <th class="row-cell-x"><?php echo Yii::t("app", "Result") ?></th> 
 <!--                                 <th class="row-cell-x">开始区块</th> 
                                 <th class="row-cell-x">结束区块</th>  -->
-                                <th class="row-cell-x">开奖区块</th> 
-                                <th class="row-cell-x">倍数</th> 
-                                <th class="row-cell-x">验证</th> 
+                                <th class="row-cell-x"><?php echo Yii::t("app", "Lottery Block") ?></th> 
+                                <th class="row-cell-x"><?php echo Yii::t("app", "Times") ?></th> 
+                                <th class="row-cell-x"><?php echo Yii::t("app", "Verify") ?></th> 
                             </tr>
                         </thead>
                         <tbody>
@@ -496,7 +496,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <td class="row-cell-x" v-html="value.end_block_id"></td> -->
                                 <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
-                                <td class="row-cell-x" @click="varHistory(value)"><a>验证</a></td>
+                                <td class="row-cell-x" @click="varHistory(value)"><a><?php echo Yii::t("app", "Verify") ?></a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -504,14 +504,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <table style="display: none" v-show="isShowUserHistory">
                         <thead>
                             <tr>
-                                <th class="row-cell">参与时间</th> 
-                                <th class="row-cell">铁矿</th> 
-                                <th class="row-cell">银矿</th> 
-                                <th class="row-cell">金矿</th> 
-                                <th class="row-cell">钻石</th> 
-                                <th class="row-cell">状态</th> 
-                                <th class="row-cell">奖励</th> 
-                                <th class="row-cell">验证</th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Participation Time") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Iron") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Silver") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Gold") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Dimond") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "State") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Reward") ?></th> 
+                                <th class="row-cell"><?php echo Yii::t("app", "Verify") ?></th> 
                             </tr>
                         </thead>
                         <tbody>
@@ -548,48 +548,28 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
             </div>
 
-            <!--不再提示-->
-            <div class="quiz-pop" style="display:none;">
-                <div class="g-popwp">
-                    <div class="g-pop-main">
-                        <div class="g-pop-txt">
-                            <p>您确定花费EOS猜矿石种类？<br/></p>
-
-                            <p class="g-lblbox" >
-                                <input type="checkbox"/>
-                                <label for="tip" class="g-lbltip">今日不再提示</label>
-                            </p>
-                        </div>
-                        <div class="g-popbtn g-margin-30">
-                            <a class="btn btn-2 quiz-pop-bg-btn">取消</a>
-                            <a class="btn btn-1 quiz-pop-bg-btn">确 定</a>
-                        </div>
-                        <a class="g-close quiz-pop-bg-btn"></a>
-                    </div>
-                </div>
-            </div>
             <!--自动下注弹窗-->
             <div class="quiz-pop autoinfopop" style="display:none;" v-show="showAutoInfo">
                 <div class="g-popwp">
                     <div class="g-pop-main-big-tit">
-                        <h1>自动投入确认</h1>
+                        <h1><?php echo Yii::t("app", "Auto-bet Confirmation") ?> </h1>
                         <div class="settings">
-                            <p>自动投入信息：(单位EOS)</p>
+                            <p><?php echo Yii::t("app", "Auto-bet Info") ?>：(EOS)</p>
                             <div class="vals">
                                 <div>
-                                    <span>铁矿</span> 
+                                    <span><?php echo Yii::t("app", "Iron") ?></span> 
                                     <input type="number" v-model="autoturn['1']" @blur="blurOfv"> 
                                 </div>
                                 <div>
-                                    <span>银矿</span> 
+                                    <span><?php echo Yii::t("app", "Silver") ?></span> 
                                     <input type="number" v-model="autoturn['2']" @blur="blurOfv"> 
                                 </div>
                                 <div>
-                                    <span>金矿</span> 
+                                    <span><?php echo Yii::t("app", "Gold") ?></span> 
                                     <input type="number" v-model="autoturn['3']" @blur="blurOfv"> 
                                 </div>
                                 <div>
-                                    <span>钻石</span> 
+                                    <span><?php echo Yii::t("app", "Dimond") ?></span> 
                                     <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
                             </div>
@@ -626,16 +606,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="g-pop-main-big-tit">
                         <h1>玩法说明</h1>
                         <ul class="quiz-help-list">
-                            <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
-                            <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                            <li>3.每次投入需要花费EOS，猜中矿工开采出来的矿石即可获得相应奖励。</li>
-                            <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
-                            <li>5.矿石选定规则如下：</li>
-                            <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOShain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
-                                矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
-                            </li>
-                            <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
-                            <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
+                            <li><?php echo Yii::t("app", "description1") ?></li>
+                            <li><?php echo Yii::t("app", "description2") ?></li>
+                            <li><?php echo Yii::t("app", "description3") ?></li>
+                            <li><?php echo Yii::t("app", "description4") ?></li>
+                            <li><?php echo Yii::t("app", "description5") ?></li>
+                            <li><?php echo Yii::t("app", "description5 detail") ?></li>
+                            <li><?php echo Yii::t("app", "description5 note") ?></li>
+                            <li><?php echo Yii::t("app", "Please contact customer service for further question") ?></li>
                         </ul>
                         <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
                     </div>
@@ -647,7 +625,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
-                            <p class="ctr">EOS余额不足</p>
+                            <p class="ctr">EOS<?php echo Yii::t("app", "Insufficient Funds") ?></p>
                         </div>
                         <div class="g-popbtn">
                             <a class="btn btn-2" @click="hideRecharge">取消</a>
@@ -662,14 +640,14 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main g-pop-share">
                         <div>
-                            <p class="ctr g-pop-share-title">您的邀请码</p>
-                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php //echo $code;   ?>¥</p>
+                            <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "Your Invitation Code") ?></p>
+                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php //echo $code;                                 ?>¥</p>
 
                         </div>
 
                         <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分EOS奖池吧 ¥<?php //echo $code;   ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，打开布洛克城，马上瓜分EOS奖池吧 ¥<?php //echo $code;                                 ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                         </div>
 
                         <div class="g-pop-txt">
@@ -694,16 +672,16 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main-mid">
                         <div class="quiz-pop-result">
-                            <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                            <h1><?php echo Yii::t("app", "You Won") ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                            <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
+                            <h2><?php echo Yii::t("app", "My Earnings") ?>：<em v-text="floatMy"></em>EOS</h2>
 
-                            <p style="font-size: 14px;">(EOS链上处理将在3s左右自动入账)</p>
+                            <p style="font-size: 14px;">(<?php echo Yii::t("app", "EOS will automatically be credited around 3s") ?>)</p>
 
-                            <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
+                            <p class="timecal" style="display: none;"><?php echo Yii::t("app", "Take a break") ?>（<em>90s</em>）</p>
 
-                            <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
+                            <p class="quiz-nextgame"><?php echo Yii::t("app", "The next round will start right away.") ?><span>.</span><span>.</span><span>.</span></p>
                         </div>
                     </div>
                 </div>
@@ -714,39 +692,19 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div class="g-popwp">
                     <div class="g-pop-main-mid g-pop-main-mid-noget ">
                         <div class="quiz-pop-result">
-                            <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                            <h1><?php echo Yii::t("app", "Result of this round") ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                            <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
+                            <h2 v-text="textTipResult"><?php echo Yii::t("app", "Unfortunately, you have not earned") ?></h2>
 
-                            <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
+                            <p class="timecal" style="display: none;"><?php echo Yii::t("app", "Take a break") ?>（<em>90s</em>）</p>
 
-                            <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
+                            <p class="quiz-nextgame"><?php echo Yii::t("app", "The next round will start right away.") ?><span>.</span><span>.</span><span>.</span></p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 充值 -->
-            <div class="g-popwp quiz-pay-page" style="display:none;" v-show="isShowRechargePop">
-                <div class="pay-pop-box">
-                    <div class="pay-title">
-                        <p>充值</p>
-                        <i @click="hideRechargePop"> X </i>
-                    </div>
-                    <!-- 选项 -->
-                    <div class="pay-type-box">
-                        <p class="pay-name">支付类型</p>
-                        <p class="pay-select">EOS</p>
-                    </div>
-                    <!-- 数 -->
-                    <div class="pay-num-box">
-                        <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的EOS数量"  style="text-indent:10px;" ref="paynumber"/></div>
-                    </div>
-                    <!-- 按钮 -->
-                    <button class="pay-btn" @click="recharge">立即充值</button>
-                </div>
-            </div>
 
             <div class="g-popwp quiz-pop coupon-pop" style="display: none;" v-show="isShowCouponPop">
                 <div class="cun-pop-box">
@@ -841,13 +799,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
         <?php $this->endBody() ?>
- 
-<?php if (YII_DEBUG) { ?>
+
+        <?php if (YII_DEBUG) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();
             </script>
-<?php } ?>
+        <?php } ?>
         <script>
             (function (documents, windows) {
                 var domElement = documents.documentElement,
