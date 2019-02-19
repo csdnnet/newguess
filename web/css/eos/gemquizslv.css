@@ -149,7 +149,7 @@ html,body{ height:100%;}
 .btn-reset{ height: 70px; line-height: 70px; width: 200px; float: left; margin-left: 18px; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
 .btn-pay{ height: 88px; width: 690px; float: left; background-color: rgba(78, 146, 247, 1); border: none; }
 /*账户 规则*/
-.account-box{ float: left; width: 292px; height: 70px; font-size: 22px; text-align: center;}
+.account-box{ float: left; width: 272px; height: 70px; font-size: 22px; text-align: center;}
 .account-num{ height: 35px; float: left; display: block; line-height: 35px; width: 100%;  }
 .account-num-txt{ color: rgba(153, 153, 153, 1); }
 .account-num span{  float: left; height: 100%; width: 100%; font-size: 22px; text-align: center; color: rgba(78, 146, 247, 1); }
