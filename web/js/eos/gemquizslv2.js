@@ -1092,8 +1092,7 @@
             );
             
 
-            window.scatter = scatter;
-            window.scatter.getIdentity({
+            scatter.getIdentity({
                 accounts: [EOS_CONFIG.network]
             }).then((res) => {
                 if (!res) return;
