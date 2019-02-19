@@ -268,7 +268,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     if ($result && ($result['code'] == "100" || $result['code'] == "105")) {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {
-                        return array('r' => -1, 'rd' => 'OK');
+                        return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
             }
@@ -322,9 +322,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      */
     public function getRealBet($startBlockNum, $endBlockNum) {
         try {
-            $aop       = $this->aop;
-            $result    = null;
-            $params    = [];
+            $aop    = $this->aop;
+            $result = null;
+            $params = [];
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl         = "{$item}/eos/realBet";

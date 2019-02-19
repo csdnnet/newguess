@@ -191,8 +191,7 @@ class LuckyeosminerController extends Controller {
                 return true;
             }
             usleep(200000);
-            $nid = $this->getBlockId
-                    ();
+            $nid = $this->getBlockId();
         }
     }
 
