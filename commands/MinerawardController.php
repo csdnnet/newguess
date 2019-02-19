@@ -83,7 +83,7 @@ class MinerawardController extends Controller {
      */
     public function getBlockId() {
         $binfo = $this->getNowBlock();
-        return $binfo['headBlockNum'];
+        return $binfo['blockId'];
     }
 
     /**
