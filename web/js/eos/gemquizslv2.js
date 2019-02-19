@@ -27,7 +27,8 @@
         network: {
             protocol: "https",
             blockchain: "eos",
-            host: "mainnet.eoscannon.io",
+            host: "mainnet.meet.one",
+            // host: "mainnet.eoscannon.io",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
             getInfo: "/v1/chain/get_info",
@@ -1062,19 +1063,19 @@
         //     "width": 750,
         // });
 
-        for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
-            quiz[j].style.transformOrigin = "top left";
-            quiz[j].style.transform = "scale(" + zoomW + ")";
-            quiz[j].style.height = '1334px';
-            quiz[j].style.width = '750px';
-        }
+        // for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
+        //     quiz[j].style.transformOrigin = "top left";
+        //     quiz[j].style.transform = "scale(" + zoomW + ")";
+        //     quiz[j].style.height = '1334px';
+        //     quiz[j].style.width = '750px';
+        // }
 
-        for (var k = 0, popwp = document.getElementsByClassName('g-popwp'), popwpLen = popwp.length; k < popwpLen; k++) {
-            popwp[k].style.transformOrigin = "top left";
-            popwp[k].style.transform = "scale(" + zoomW + ")";
-            popwp[k].style.height = '1334px';
-            popwp[k].style.width = '750px';
-        }
+        // for (var k = 0, popwp = document.getElementsByClassName('g-popwp'), popwpLen = popwp.length; k < popwpLen; k++) {
+        //     popwp[k].style.transformOrigin = "top left";
+        //     popwp[k].style.transform = "scale(" + zoomW + ")";
+        //     popwp[k].style.height = '1334px';
+        //     popwp[k].style.width = '750px';
+        // }
 
         for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
             a[i].addEventListener('touchstart', function () { }, false);

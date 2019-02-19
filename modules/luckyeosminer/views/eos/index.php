@@ -47,7 +47,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 //        ]);
 //        Vue::end();
         ?>
-        <div id="guess" style="height: 100%;">
+        <div id="guess" class="bg" style="height: 100%;">
             <audio loop="loop" style="display: none;" ref="music"></audio>
             <?php if (\app\modules\luckyeosminer\models\dividend\TDividend::DIVIDEND_OPEN) {
                 ?>

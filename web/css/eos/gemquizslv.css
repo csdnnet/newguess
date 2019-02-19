@@ -1,5 +1,6 @@
 html,body{ height:100%;}
-.quiz{ padding-bottom:10px; width:750px; height:100%; background-color: #101E33; overflow-y:auto; display: block; background-size:100%;}
+.bg { background-color: #17161C; width: 100%; height: 100%; }
+.quiz{ padding-bottom:10px; width:750px; height:100%; background-color: #101E33; overflow-y:auto; display: block; background-size:100%; margin: 0 auto; }
 
 .header-msg{display: block; height: 110px; width: 100%; background-color: rgba(78, 146, 247, 0.3); position: relative; }
 .header-msg img{display: block; position: absolute; float: left; margin-left: 32px; top: 10px; width: 45px; height: 42px; margin-right: 32px; }
