@@ -169,7 +169,13 @@
             this.getVoucherList();
             this.getNewBlockId();
 
+            
+
             Vue.http.options.timeout = 5000;
+        },
+        mounted: function(){
+            this.$refs.music.src = '/audio/bg.mp3';
+            this.$refs.music.play();
         },
         computed: {
             reverseround: function () {
