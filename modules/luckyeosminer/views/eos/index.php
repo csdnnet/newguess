@@ -249,6 +249,11 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>                  
                 <div class="header-own-list-telegram">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                </div> 
+                <div class="header-own-list-phone">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        400-234526
+                    </a>
                 </div>                
                 <div class="header-own-list-bonus">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
@@ -616,7 +621,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
             </div>
             <!--帮助-->
-            <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
+            <div class="" style="display:none;" v-show="isShowHelpHint">
                 <div class="g-popwp">
                     <div class="g-pop-main-big-tit">
                         <h1>玩法说明</h1>
@@ -694,7 +699,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
 
-                            <p>(EOS链上处理将在3s左右自动入账)</p>
+                            <p style="font-size: 14px;">(EOS链上处理将在3s左右自动入账)</p>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 

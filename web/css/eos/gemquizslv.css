@@ -14,10 +14,11 @@ html,body{ height:100%;}
 .header-own-list{ position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/miner/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 30px; text-align: center; margin-left: 30px; }
-.header-own-list-miner { width: 200px;  height: 100%; background: url(/img/eos/gemquiz/logo.png?v=2) no-repeat center center; background-size: 170px 34px; float: left; }
+.header-own-list-miner { width: 250px;  height: 100%; background: url(/img/eos/gemquiz/logo.png?v=2) no-repeat center center; background-size: 170px 34px; float: left; }
 .header-own-list-user {font-size: 14px; color: #fff; line-height: 60px; width: 140px; text-align: center; float: right; }
-.header-own-list-wechat {width: 60px; height: 60px; float: left; }
-.header-own-list-telegram {width: 60px; height: 60px; float: left; }
+.header-own-list-wechat {width: 40px; height: 60px; float: left; background: url(/img/eos/gemquiz/wechat.png?v=2) no-repeat center center;  }
+.header-own-list-telegram {width: 40px; height: 60px; float: left; background: url(/img/eos/gemquiz/telegram.png?v=2) no-repeat center center;  }
+.header-own-list-phone {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: left; }
 .header-own-list-bonus {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-invitation {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-hone {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
@@ -304,7 +305,7 @@ html,body{ height:100%;}
 	0%{ transform:translateY(0); opacity:0;}
 	100%{ transform:translateY(-50px); opacity:1;}
 }
-.quiz-help-list{ margin-bottom:10px; padding:15px 20px 0; height:880px; font-size:26px; line-height:1.4; color:#555147; overflow:hidden; overflow-y:auto;}
+.quiz-help-list{ margin-bottom:10px; padding:15px 20px 0; max-height:500px; font-size:14px; line-height:1.4; color:#555147; overflow:hidden; overflow-y:auto;}
 .quiz-help-list li{ margin-bottom:5px;}
 
 /* pop end*/
@@ -316,15 +317,15 @@ html,body{ height:100%;}
     font-style: normal;
     font-weight: normal;
 }
-.quiz-pop .g-pop-main-mid{ top:340px; -webkit-transform:translate(-50%,0);}
+/*.quiz-pop .g-pop-main-mid{ top:50%; -webkit-transform:translate(-50%,0);}*/
 .quiz-pop .g-pop-main{ width: 420px; height: 280px; border: 4px solid rgba(163, 197, 247, 1); border-radius: 6px; }
-.quiz-pop-result{ position:relative; height:100%; font-size: 22px; color: rgba(254, 254, 254, 1); text-align:center;}
-.quiz-pop-result .imgbox-3,.quiz-pop-result .imgbox-4{ width:395px; height:260px;}
-.quiz-pop-result h1{ margin-bottom:20px; padding-top:25px; height:66px; font-size: 40px; color: rgba(254, 254, 254, 1);}
-.quiz-pop-result h2{ margin-top:20px; margin-bottom: 30px; font-size:30px;}
+.quiz-pop-result{ position:relative; width: 500px; height:460px; font-size: 22px; color: rgba(254, 254, 254, 1); text-align:center;}
+.quiz-pop-result .imgbox-3,.quiz-pop-result .imgbox-4{ width:395px; height:180px;}
+.quiz-pop-result h1{ margin-bottom:10px; padding-top:25px; height:66px; font-size: 32px; color: rgba(254, 254, 254, 1);}
+.quiz-pop-result h2{ margin-top:20px; margin-bottom: 30px; font-size:18px;}
 .quiz-pop-result h2 em{ color: rgba(255, 255, 255, 1); margin-right: 10px; font-size: 40px; }
 .quiz-pop-result .imgbox-4 + h2{ margin-top:20px; color: rgba(254, 254, 254, 1); }
-.quiz-nextgame{ position:absolute; left:0; right:0; bottom:25px; font-size:26px; color: rgba(254, 254, 254, 1);}
+.quiz-nextgame{ position:absolute; left:0; right:0; bottom:25px; font-size:18px; color: rgba(254, 254, 254, 1);}
 .quiz-nextgame span:nth-child(1){ -webkit-animation:loadingdot 1.5s linear infinite both;}
 .quiz-nextgame span:nth-child(2){ -webkit-animation:loadingdot2 1.5s linear infinite both;}
 .quiz-nextgame span:nth-child(3){ -webkit-animation:loadingdot3 1.5s linear infinite both;}
@@ -538,5 +539,5 @@ html,body{ height:100%;}
 [type=checkbox], [type=radio]{    box-sizing: border-box;padding: 0;}
 .payarea  .minerswitch-input:checked+.minerswitch-core{    border-color: #26a2ff; background-color: #26a2ff;}
 .payarea .minerswitch-input:checked+.minerswitch-core:before{    transform: scale(0);}
-.payarea  .minerswitch-input:checked+.minerswitch-core:after{    transform: translateX(40px);}
+.payarea  .minerswitch-input:checked+.minerswitch-core:after{    transform: translateX(20px);}
 /*wzk*/  
