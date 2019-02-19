@@ -21,7 +21,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
     public function actionIndex() {
-
         $this->layout = false;
         $server       = new CFrequency();
         $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
