@@ -170,11 +170,11 @@
             this.getVoucherList();
             this.getNewBlockId();
 
-            
+
 
             Vue.http.options.timeout = 5000;
         },
-        mounted: function(){
+        mounted: function () {
             this.$refs.music.src = '/audio/bg.mp3';
             this.$refs.music.play();
         },
@@ -480,6 +480,9 @@
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 if (islogin) {
                     self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
                         .then(function (res) {
@@ -548,6 +551,9 @@
             dataRender: function (callback) {
                 var self = this;
                 clearTimeout(oTimeout.getData);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -1084,6 +1090,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
@@ -1097,7 +1104,7 @@
                 EOS_CONFIG.eosOptions,
                 EOS_CONFIG.network.protocol
             );
-            
+
 
             scatter.getIdentity({
                 accounts: [EOS_CONFIG.network]
@@ -1123,14 +1130,15 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-
+        var orun = null;
         (function run() {
+            clearTimeout(orun);
             ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
             if (index >= imgsLen) {
                 index = 0;
             }
-            setTimeout(run, 40);
+            orun = setTimeout(run, 40);
         })();
     }
 
