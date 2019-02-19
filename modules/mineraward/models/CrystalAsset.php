@@ -432,9 +432,8 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     public function getHash($blockNum = false) {
         for ($i = 0; $i < 20; $i++) {
             $ret = $this->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                return ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
+            if ($ret) {
+                return $ret;
             }
             sleep(1);
         }
@@ -453,7 +452,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         if (!$binfo) {
             for ($i = 0; $i < 10; $i++) {
                 $binfo = $this->getBlock();
-                if ($binfo && isset($binfo['headBlockNum']) && $binfo['headBlockNum'] && $binfo['headBlockId'] && $binfo['timestamp'] && strlen($binfo['headBlockId']) > 10) {
+                if ($binfo) {
                     $cache->set($key, $binfo, 1);
                     return $binfo;
                 }
