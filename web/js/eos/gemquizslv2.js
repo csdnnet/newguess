@@ -112,7 +112,6 @@
             isShowCouponPop: false,
             isUseVoucherPoptip: false,
             isShowAutoTapTotast: false,
-            isShowOwnList: false,
             isShowHistory: true,
             isShowUserHistory: false,
             isShowValidatePop: false,

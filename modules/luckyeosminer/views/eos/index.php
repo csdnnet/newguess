@@ -237,49 +237,67 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/eos/gemquiz/loading.gif" /></div>
             </div>
 
+            <div class="header-notice">
+                <div class="header-own-list-miner"></div> 
+                <div class="header-own-list-user">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        个人中心
+                    </a>
+                </div>                  
+                <div class="header-own-list-wechat">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                </div>                  
+                <div class="header-own-list-telegram">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                </div>                
+                <div class="header-own-list-bonus">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        分红
+                    </a>
+                </div>                
+                <div class="header-own-list-invitation">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        My Invitation
+                    </a>
+                </div>
+                <div class="header-own-list-hone">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        Home
+                    </a>
+                </div>
+                <!-- <li  @click="dividendsShow=true">分红</li> -->
+                <li class="header-own-list-contact" @click="showContact" style="display: none;">联系我们</li>
+                <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
+            </div>
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz" style="display: none;" v-show="isShowMain" >
-                <div class="header-notice">
-                    <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
-                        <li class="header-own-list-user">
-                            <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                                个人中心
-                            </a>
-                        </li>
-                        <!-- <li  @click="dividendsShow=true">分红</li> -->
-                        <li class="header-own-list-contact" @click="showContact">联系我们</li>
-                    </ul>
-                    <img class="header-center" src="/img/eos/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <div class="header-pool">
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
-                    <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
+
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
-                    <div class="cutstone">
-                        <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
-                        <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
+                    <div class="gameview">
+                        <div class="cutstone">
+                            <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
+                            <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
+                        </div>
+                        <div class="blockinfo">
+                            <p>当前区块：<span v-html="curBlockNum"></span></p>
+                            <p>锁定区块：<span v-html="lockBlockNum"></span></p>
+                            <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                        </div>
+                        <div>
+                            <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+                        </div>
+                        <p class="account-rule-box" @click="showHelpHint">
+                            <i class="rule-icon"></i>
+                        </p>
+                        <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1"
+                            : ""
+                ?>' style="display: none;"></a>
                     </div>
-                    <div class="blockinfo">
-                        <p>当前区块：<span v-html="curBlockNum"></span></p>
-                        <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                        <p>开奖区块：<span v-html="openBlockNum"></span></p>
-                    </div>
-                    <div>
-                        <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
-                    </div>
-                    <p class="account-rule-box" @click="showHelpHint">
-                        <i class="rule-icon"></i>
-                    </p>
-                    <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1"
-                        : ""
-            ?>' style="display:;"></a>
                     <!--                <ul class="gamelist"></ul>-->
-
-                </div>
-                <!-- 滚动消息 -->
-                <div class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
-                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                     <div class="jewelsum">
                         <p >本局投入总额：</p>
                         <ul class="wbox" >
@@ -289,140 +307,157 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
                         </ul>
                     </div>
-                </div>
-                <!-- 分界线 -->
-                <div class="icon-box">
-                    <ul class="gamelist" >
-                        <li><i class='i-jewel i-jewel-question'></i></li>
-                        <li v-for="value,index in reverseround">
-                            <i class="i-jewel " 
-                               :class="jewelcnf[value]"
-                               ></i>
-                        </li>
-                    </ul>
-                </div>
 
-                <!-- 图标猜测区 -->
-                <div class="handler">
-                    <ul class="handler-list wbox" style="display: ;">
-                        <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
-                            <!-- icon -->
-                            <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
-                            <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
-                            <div class="bet-num" v-text="myturn[1]"></div>
-
-                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                        </li>
-                        <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
-                            <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
-                            <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
-                            <div class="bet-num" v-text="myturn[2]"></div>
-
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                </div>
-                        </li>
-                        <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
-                            <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
-                            <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
-                            <div class="bet-num" v-text="myturn[3]"></div>
-
-                            <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
-                        </li>
-                        <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
-                            <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
-                            <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
-                            <div class="bet-num" v-text="myturn[4]"></div>
-
-                            <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- 按钮 -->
-                <div class="bet-btn-box">
-                    <div class="btn-box btn-box-top">
-                        <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
-                        <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
-                        <button class="btn-add" @click="setTurnAdd"></button>
-                        <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
+                    <!-- 分界线 -->
+                    <div class="icon-box">
+                        <ul class="gamelist" >
+                            <li><i class='i-jewel i-jewel-question'></i></li>
+                            <li v-for="value,index in reverseround">
+                                <i class="i-jewel " 
+                                   :class="jewelcnf[value]"
+                                   ></i>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="btn-box btn-box-bot">
-                        <button class="btn-max" @click="setTurnMax"> MAX </button>
-                        <div class="account-box">
-                            <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
+                </div>
+                <!-- 滚动消息 -->
+                <div class="header-msg">
+                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
+
+                </div>
+
+                <div class="right-handler">
+                    <!-- 图标猜测区 -->
+                    <div class="handler">
+                        <ul class="handler-list wbox" style="display: ;">
+                            <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
+                                <!-- icon -->
+                                <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
+                                <p>猜中赚<span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
+                                <div class="bet-num" v-text="myturn[1]"></div>
+
+                                <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
+                                <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
+                            </li>
+                            <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
+                                <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
+                                <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
+                                <div class="bet-num" v-text="myturn[2]"></div>
+
+                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                                    <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                                    </div>
+                            </li>
+                            <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
+                                <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
+                                <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
+                                <div class="bet-num" v-text="myturn[3]"></div>
+
+                                <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
+                            </li>
+                            <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
+                                <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
+                                <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
+                                <div class="bet-num" v-text="myturn[4]"></div>
+
+                                <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="cur-num wbox">
+                            <li>0</li>
+                            <li>0</li>
+                            <li>0</li>
+                            <li>0</li>
+                        </ul>
+                    </div>
+
+                    <!-- 按钮 -->
+                    <div class="bet-btn-box">
+                        <div class="btn-box btn-box-top">
+                            <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
+                            <button class="btn-reduce" @click="setTurnReduce"></button>
+                            <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
+                            <button class="btn-add" @click="setTurnAdd"></button>
+                            <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                         </div>
-                        <button class="btn-reset" @click="setTurnReset"> 重置 </button>
-                        <button class="account-pay" @click="showPaypop" style="display: none;" >充值</button>
-                        <div class="payarea">
-                            <div>自动投入
-                                &nbsp;
-                                <div class="totast" v-show="hasauotoTap">
-                                    <div class="title">
-                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p> 
+                        <div class="btn-box btn-box-bot">
+                            <button class="btn-max" @click="setTurnMax"> MAX </button>
+                            <div class="account-box">
+                                <p class="account-num-txt">账户余额</p>
+                                <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
+                            </div>
+                            <button class="btn-reset" @click="setTurnReset"> 重置 </button>
+                            <button class="account-pay" @click="showPaypop" style="display: none;" >充值</button>
+                            <div class="payarea">
+                                <div>自动投入
+                                    &nbsp;
+                                    <div class="totast" v-show="hasauotoTap">
+                                        <div class="title">
+                                            <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="minercell-value">
+                                        <label class="minerswitch">
+                                            <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer" >
+                                            <span class="minerswitch-core"></span> 
+                                            <div class="minerswitch-label"></div>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
                             <div>
-                                <div class="minercell-value">
-                                    <label class="minerswitch">
-                                        <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer" >
-                                        <span class="minerswitch-core"></span> 
-                                        <div class="minerswitch-label"></div>
-                                    </label>
-                                </div>
-                            </div>
-                            <div>
-                                <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)"> 投入 </button>
+                                <button class="btn-pay" @click="gemTap(typeId, true)"> 投入 </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 统计 -->
-                <div class="cale-box" style="display: ;">
-                    <dl class="calc calc-pre wbox" >
-                        <dt>上轮</dt>
-                        <dd class="calcbox lastred">
-                            <i class="i-jewel i-jewel-red"></i>
-                            <span v-text="lastround[1]"></span>
-                        </dd>
-                        <dd class="calcbox lastgreen">
-                            <i class="i-jewel i-jewel-green"></i>
-                            <span v-text="lastround[2]"></span>
-                        </dd>
-                        <dd class="calcbox lastblue">
-                            <i class="i-jewel i-jewel-blue"></i>
-                            <span v-text="lastround[3]"></span>
-                        </dd>
-                        <dd class="calcbox lastpurple">
-                            <i class="i-jewel i-jewel-purple"></i>
-                            <span v-text="lastround[4]"></span>
-                        </dd>
-                    </dl>
-                    <dl class="calc calc-now wbox">
-                        <dt>本轮</dt>
-                        <dd class="calcbox thisred">
-                            <i class="i-jewel i-jewel-red"></i>
-                            <span v-text="thisround[1]"></span>
-                        </dd>
-                        <dd class="calcbox thisgreen">
-                            <i class="i-jewel i-jewel-green"></i>
-                            <span v-text="thisround[2]"></span>
-                        </dd>
-                        <dd class="calcbox thisblue">
-                            <i class="i-jewel i-jewel-blue"></i>
-                            <span v-text="thisround[3]"></span>
-                        </dd>
-                        <dd class="calcbox thispurple">
-                            <i class="i-jewel i-jewel-purple"></i>
-                            <span v-text="thisround[4]"></span>
-                        </dd>
-                    </dl>
+                <div class="right-statis">
+                    <div class="cale-box" style="display: ;">
+                        <dl class="calc calc-pre wbox" >
+                            <dt>上轮</dt>
+                            <dd class="calcbox lastred">
+                                <i class="i-jewel i-jewel-red"></i>
+                                <span v-text="lastround[1]"></span>
+                            </dd>
+                            <dd class="calcbox lastgreen">
+                                <i class="i-jewel i-jewel-green"></i>
+                                <span v-text="lastround[2]"></span>
+                            </dd>
+                            <dd class="calcbox lastblue">
+                                <i class="i-jewel i-jewel-blue"></i>
+                                <span v-text="lastround[3]"></span>
+                            </dd>
+                            <dd class="calcbox lastpurple">
+                                <i class="i-jewel i-jewel-purple"></i>
+                                <span v-text="lastround[4]"></span>
+                            </dd>
+                        </dl>
+                        <dl class="calc calc-now wbox">
+                            <dt>本轮</dt>
+                            <dd class="calcbox thisred">
+                                <i class="i-jewel i-jewel-red"></i>
+                                <span v-text="thisround[1]"></span>
+                            </dd>
+                            <dd class="calcbox thisgreen">
+                                <i class="i-jewel i-jewel-green"></i>
+                                <span v-text="thisround[2]"></span>
+                            </dd>
+                            <dd class="calcbox thisblue">
+                                <i class="i-jewel i-jewel-blue"></i>
+                                <span v-text="thisround[3]"></span>
+                            </dd>
+                            <dd class="calcbox thispurple">
+                                <i class="i-jewel i-jewel-purple"></i>
+                                <span v-text="thisround[4]"></span>
+                            </dd>
+                        </dl>
+                    </div>
                 </div>
                 <!-- main end -->
 
