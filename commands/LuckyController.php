@@ -22,6 +22,7 @@ use app\modules\lucky\models\TGuessJewelRoundTotal;
 use app\modules\lucky\models\CrystalAsset;
 use app\modules\lucky\models\TGameUser;
 use app\modules\lucky\models\TGuessJewelTopAward;
+use app\models\EOSBlockService;
 
 class LuckyController extends Controller {
 
@@ -30,7 +31,7 @@ class LuckyController extends Controller {
     private $eosservice = null;
 
     public function __construct($id, $module, $config = []) {
-        $this->eosservice = new \app\models\EOSBlockService();
+        $this->eosservice = new EOSBlockService();
         return parent::__construct($id, $module, $config);
     }
 
@@ -56,27 +57,13 @@ class LuckyController extends Controller {
         }
     }
 
-    public function actionUpdateBlock() {
-        $console = system('ps -ef | grep php | grep -w lucky/update-block | wc -l');
-        $count   = intval($console);
-        if ($count > 3) {
-            //最多100个任务同时进行,
-            //为保证只有2个在执行，故$count>3时，直接返回
-            return false;
-        }
-        while (true) {
-            $id = $this->eosservice->getFreshBlockId(true);
-            usleep(500000);
-        }
-    }
-
     /**
      * 获取Block number Hash info
      * @param type $blockNum
-     * @return ['blockId' => $blockNum, 'blockHash' => $info['id'], 'blockTime' => $time];
+     * @return boolean
      */
-    private function getHash($blockNum = false) {
-        return $this->eosservice->getBlockInfo($blockNum); //CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getHash($blockNum);
+    private function getHash($blockNum) {
+        return $this->eosservice->getBlockInfo($blockNum);
     }
 
     /**
@@ -460,7 +447,7 @@ class LuckyController extends Controller {
                                 unset($boxsum);
 
                                 //结算已经结束，进入返奖、统计、准备下局环境过程
-                                $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 本轮统计....\n");
                                 //轮统计
                                 $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
                                 $roundtotal = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
@@ -584,7 +571,7 @@ class LuckyController extends Controller {
         $startmem = memory_get_usage();
         $time     = time();
         $pid      = getmypid();
-        $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid % 5) . ".log";
+        $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
 
         $console = system('ps -ef|grep php|grep -w lucky/settlement|wc -l');
         $count   = intval($console);
@@ -690,6 +677,7 @@ class LuckyController extends Controller {
                     } else {
                         $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
                         $updatesql = "update " . TGuessJewel::getTableName() . " set status=:status WHERE roundid=:roundid AND turnid=:turnid AND userid=:userid";
+                        $command   = TGuessJewel::getDb()->createCommand($updatesql);
                         $command->bindParam(":status", $st);
                         $command->bindParam(":roundid", $roundid);
                         $command->bindParam(":turnid", $turnid);

@@ -70,9 +70,13 @@ class TGameFollow extends CGameActiveRecord {
             $tablename = self::tableName();
             $uid       = intval($userid);
             $time      = time();
-            $sql       = "insert into {$tablename}(userid, cost,des,ctime,orderid)VALUE ({$uid},{$cost},'{$description}',{$time},'{$orderid}')";
-
-            $cmd = self::getDb()->createCommand($sql);
+            $sql       = "insert into {$tablename}(userid, cost,des,ctime,orderid)VALUE (:userid, :cost,:des,:ctime,:orderid)";
+            $cmd       = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":userid", $uid);
+            $cmd->bindParam(":cost", $cost);
+            $cmd->bindParam(":des", $description);
+            $cmd->bindParam(":ctime", $time);
+            $cmd->bindParam(":orderid", $orderid);
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {

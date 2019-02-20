@@ -343,7 +343,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         }
                     }
                 } elseif ($lucklist && count($lucklist)) {
-                    $lucklist   = array_slice($lucklist, 0, 20);
+                    $lucklist   = array_slice($lucklist, 0, 200);
                     $luckidlist = array_rand($lucklist, self::LUCK_COUNT);
                     if (is_array($luckidlist)) {
                         foreach ($luckidlist as $key => $value) {

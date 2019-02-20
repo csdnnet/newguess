@@ -69,7 +69,7 @@ class TGameConfig extends ActiveRecord {
         $filecache        = \Yii::$app->redisCache;
         $key              = $gamename . 'config';
         $guessjewelconfig = $filecache->get($key);
-        if (!$guessjewelconfig) {
+        if (!$guessjewelconfig || $fresh) {
             $sql              = "select * from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
             $command          = TGameConfig::getDb()->createCommand($sql);
             $command->bindParam(":gamename", $gamename);

@@ -20,7 +20,7 @@ class EOSBlockService extends \app\models\BlockService {
     public $code = "EOS";
 
     public function formatBlockInfo($blockNum, $info) {
-        $info = json_decode($info, true);
+        $info = is_array($info) ? $info : json_decode($info, true);
         if ($info && isset($info['id']) && strlen($info['id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
             $time = $this->get_date_format($info['timestamp']); //$info['block_num']
             return ['blockId' => $blockNum, 'blockHash' => $info['id'], 'blockTime' => $time];
@@ -77,7 +77,7 @@ class EOSBlockService extends \app\models\BlockService {
                     $info = json_decode($info_base, true);
                     if ($info && $info['errno'] == 0) {
                         $data = $info['data'];
-                        $info = $this->formatBlockInfo($blockNum, $data);
+                        $block_info = $this->formatBlockInfo($blockNum, $data);
                         $this->setCache($idkey, $block_info, 60);
                         return $block_info;
                     }
