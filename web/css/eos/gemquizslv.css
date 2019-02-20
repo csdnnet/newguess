@@ -318,7 +318,7 @@ html,body{ height:100%;}
     font-weight: normal;
 }
 /*.quiz-pop .g-pop-main-mid{ top:50%; -webkit-transform:translate(-50%,0);}*/
-.quiz-pop .g-pop-main{ width: 420px; height: 280px; border: 4px solid rgba(163, 197, 247, 1); border-radius: 6px; }
+.quiz-pop .g-pop-main{ width: 300px; height: 220px; border: 4px solid rgba(163, 197, 247, 1); border-radius: 6px; }
 .quiz-pop .g-pop-main-mid-var h1{ color: #ffffff}
 .quiz-pop .g-pop-main-mid-var ul{ color: #ffffff; padding: 0 20px; }
 .quiz-pop .g-pop-main-mid-var li{ width: 100%; line-height: 65px; font-size: 18px; border-bottom: 1px solid #ffffff; text-overflow:ellipsis; word-break: break-all; }
