@@ -145,25 +145,14 @@ class CMyController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    protected function getHash($blockNum = '') {
-        $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $blockNum;
-        $ret       = $filecache->get($key);
-        if (!$ret) {
-            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret) {
-                $filecache->set($key, $ret, 1);
-            }
-        }
-        return $ret;
+    protected function getHash($blockNum) {
+        $service = new \app\models\EOSBlockService();
+        return $service->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        $info = $this->getHash();
-        if (!$info) {
-            $info = $this->getHash();
-        }
-        return $info ? $info['blockId'] : 0;
+        $service = new \app\models\EOSBlockService();
+        return $service->getFreshBlockId();
     }
 
 }

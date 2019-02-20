@@ -143,22 +143,19 @@ class LuckyeosminerController extends Controller {
     /**
      * 休眠等待到指定区块
      * @param type $bidend
-
-
      * @return boolean
      */
-    public function waitBlock($start_block, $wait_block_no) {
-        $oldbet = 0;
-        $nid    = $this->getBlockId();
-        $left   = $start_block + $wait_block_no - $nid;
+    public function waitBlock($bidend) {
+        $nid  = $this->getBlockId();
+        $left = $bidend - $nid;
         $this->log(date('H:i:s') . " \t waitBlock 开始休息等待{$left}区块 \n");
         while (true) {
             $this->log(".{$nid}.");
-            if ($nid >= $start_block + $wait_block_no) {
+            if ($nid >= $bidend) {
                 $this->log(date('H:i:s') . " \t等待结束 \n");
                 return true;
             }
-            usleep(200000);
+            usleep(300000);
             $nid = $this->getBlockId();
         }
     }
@@ -384,22 +381,25 @@ class LuckyeosminerController extends Controller {
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算开启....\n");
-//                                while (true) {
-//                                    $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
-//                                    $cmd       = TGuessJewel::getDb()->createCommand($sql);
-//                                    $cmd->bindParam(":roundid", $roundid);
-//                                    $cmd->bindParam(":turnid", $turnid);
-//                                    $cmd->bindParam(":status", $stat);
-//                                    $usercount = $cmd->queryOne();
-//                                    if (!$usercount || !$usercount['cnt']) {
+
+                                $instance = CrystalAsset::getInstance();
+                                while (true) {
+                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'], $resultboxid, 100, 0.1);
+                                    var_dump("ret", $ret);
+                                    if ($ret && $ret['r'] == 0) {
+                                        break;
+                                    }
+//                                    if ($ret && $ret['r'] != null && $ret['r'] == 0) {
 //                                        break;
 //                                    }
-//                                    if (time() - $bgtime > 120) {
-//                                        \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
-//                                    }
-//                                    $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
-//                                    usleep(500000);
-//                                }
+                                    if (time() - $bgtime > 120) {
+                                        \app\modules\luckyeosminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
+                                    }
+                                    $this->log(date('H:i:s') . " \t" . ($step) . "结算请求返回失败，0.5s后再次试探结算...\n");
+                                    usleep(500000);
+                                }
+
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 结算请求已发出....\n");
 
                                 $nbid                 = $this->getBlockId();
                                 $bgtime               = time();
@@ -447,9 +447,9 @@ class LuckyeosminerController extends Controller {
                                         $max       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                         $maxamount = floatval($max['max']);
-                                    unset($max);
+                                        unset($max);
 
-                                    $sql       = "select account,box{$resultboxid} box from " . TGuessJewel::getTableName()
+                                        $sql       = "select account,box{$resultboxid} box from " . TGuessJewel::getTableName()
                                                 . " where box{$resultboxid} =:maxamount  AND roundid=:roundid AND turnid=:turnid";
                                         $command   = TGuessJewel::getDb()->createCommand($sql);
                                         $command->bindParam(":maxamount", $maxamount);
