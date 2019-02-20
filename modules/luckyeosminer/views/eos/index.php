@@ -371,10 +371,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </li>
                         </ul>
                         <ul class="cur-num wbox">
-                            <li>0</li>
-                            <li>0</li>
-                            <li>0</li>
-                            <li>0</li>
+                            <li v-text="turncostArr[0]"></li>
+                            <li v-text="turncostArr[1]"></li>
+                            <li v-text="turncostArr[2]"></li>
+                            <li v-text="turncostArr[3]"></li>
                         </ul>
                     </div>
 
