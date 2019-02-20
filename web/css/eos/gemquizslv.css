@@ -147,7 +147,7 @@ html,body{ height:100%;}
 /*投入按钮*/
 .btn-box-bot button{ border-radius: 4px; font-size: 16px; color: #fff; outline: none; padding: 0; }
 .btn-box-bot { height: 178px; }
-.bet-btn-box{ position: relative; margin: 18px 19px 10px 19px;}
+.bet-btn-box{ position: relative; margin: 18px 18px 10px 18px;}
 .btn-box-top{ margin-bottom: 20px; height: 40px; border: 1px solid rgba(78, 146, 247, 1); border-radius: 4px;}
 .btn-box-top button{ outline: none; border: none; font-size: 16px; color: #fff; padding: 0;  }
 .btn-harf,.btn-num-wrap,.btn-double,.btn-max { height: 40px; line-height: 40px; background-color: rgba(65, 67, 78, 1); }
