@@ -371,10 +371,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             </li>
                         </ul>
                         <ul class="cur-num wbox">
-                            <li>0</li>
-                            <li>0</li>
-                            <li>0</li>
-                            <li>0</li>
+                            <li v-text="turncostArr[0]"></li>
+                            <li v-text="turncostArr[1]"></li>
+                            <li v-text="turncostArr[2]"></li>
+                            <li v-text="turncostArr[3]"></li>
                         </ul>
                     </div>
 
@@ -383,7 +383,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <div class="btn-box btn-box-top">
                             <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
                             <button class="btn-reduce" @click="setTurnReduce"></button>
-                            <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
+                            <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span> EOS</div>
                             <button class="btn-add" @click="setTurnAdd"></button>
                             <button class="btn-double" @click="setTurnDouble"> 2<?php echo Yii::t("app", "times") ?> </button>
                         </div>

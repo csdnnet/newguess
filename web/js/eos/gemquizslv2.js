@@ -59,10 +59,11 @@
             timeLft: 0,
             supmul: 40,
             turncost: 0.20,
-            turncostArr: [0.0001, 0, 0, 0],
+            changecost: 0.2,
+            turncostArr: [0, 0, 0, 0],
             turnDefault: 0.20,
             turnMax: 100.00,
-            turnMin: 0.10,
+            turnMin: 0.0001,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -139,6 +140,7 @@
                 4: '钻石',
             },
             defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
+            defaultTurnCostArr: [0, 0, 0, 0],
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
@@ -205,6 +207,7 @@
         watch: {
             sta: function () {
                 if (this.sta === 0) {
+                    this.turncostArr = this.defaultTurnCostArr;
                     this.getPep();
                     this.refreshPool();
                 } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
@@ -383,6 +386,11 @@
                         return;
                     }
 
+                    if(memo[1]<=0){
+                        self.popTip('投入额度错误');
+                        return;
+                    }
+
                     window.eosClient.transaction(
                         {
                             actions: [
@@ -396,18 +404,19 @@
                                     data: {
                                         from: self.identity.name,
                                         to: EOS_CONFIG.eosTo,
-                                        quantity: '0.0001 EOS',
+                                        quantity: memo[1] + ' EOS',
                                         // quantity: self.turncost.toFixed(4) + ' EOS',
-                                        memo: memo,
+                                        memo: memo[0],
                                     }
                                 }
                             ]
                         },
                         { broadcast: true, sign: true }
                     ).then(res => {
-                        console.log(res)
+                        console.log(res);
                         self.popTip('投入成功');
                         self.getPep();
+                        self.turncostArr = self.defaultTurnCostArr;
                     }).catch(err => {
                         console.log(err);
                     });
@@ -416,11 +425,13 @@
                 }
             },
             getMemo: function () {
-                var arr = [];
+                var arr = [], all = 0;
                 for (var i = 0; i < 4; i++) {
-                    arr[i] = this.turncostArr[i].toFixed(4);
+                    all += parseFloat(this.turncostArr[i]);
+                    arr[i] = parseFloat(this.turncostArr[i]).toFixed(4);
                 }
-                return arr.join(',');
+                all = all.toFixed(4);
+                return [arr.join(','), all];
             },
             refreshPool: function () {
                 var self = this;
@@ -901,37 +912,37 @@
                 this.typeId = typeId;
             },
             setTurnDouble: function () {
-                this.turncost = this.turncost * 2;
-                if (this.turncost > this.turnMax)
-                    this.turncost = this.turnMax;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncostArr[this.typeId - 1] = this.turncostArr[this.typeId - 1] * 2;
+                if (this.turncostArr[this.typeId - 1] > this.turnMax)
+                    this.turncostArr[this.typeId - 1] = this.turnMax;
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
             },
             setTurnAdd: function () {
-                this.turncost = genFloat(this.turncost) + 1;
-                if (this.turncost > this.turnMax)
-                    this.turncost = this.turnMax;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]) + this.changecost;
+                if (this.turncostArr[this.typeId - 1] > this.turnMax)
+                    this.turncostArr[this.typeId - 1] = this.turnMax;
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
             },
             setTurnReduce: function () {
-                this.turncost = this.turncost - 1;
-                if (this.turncost < this.turnMin)
-                    this.turncost = this.turnMin;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncostArr[this.typeId - 1] = this.turncostArr[this.typeId - 1] - this.changecost;
+                if (this.turncostArr[this.typeId - 1] < this.turnMin)
+                    this.turncostArr[this.typeId - 1] = this.turnMin;
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
             },
             setTurnMax: function () {
-                this.turncost = genFloat(this.turnMax);
-                if (this.turncost > this.crypto)
-                    this.turncost = this.crypto;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncostArr[this.typeId - 1] = genFloat(this.turnMax);
+                if (this.turncostArr[this.typeId - 1] > this.crypto)
+                    this.turncostArr[this.typeId - 1] = this.crypto;
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
             },
             setTurnHalve: function () {
-                this.turncost /= 2;
-                if (this.turncost < this.turnMin)
-                    this.turncost = this.turnMin;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncostArr[this.typeId - 1] /= 2;
+                if (this.turncostArr[this.typeId - 1] < this.turnMin)
+                    this.turncostArr[this.typeId - 1] = this.turnMin;
+                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
             },
             setTurnReset: function () {
-                this.turncost = genFloat(this.turnDefault).toFixed(2);
+                this.turncostArr[this.typeId - 1] = genFloat(this.turnDefault).toFixed(4);
             },
             //充值
             showPaypop: function () {

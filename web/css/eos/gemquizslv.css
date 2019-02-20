@@ -67,7 +67,7 @@ html,body{ height:100%;}
 .cutstone p{ height: 100%; line-height:60px; font-size: 16px; text-align:center; color:#fff; }
 .cutstone p em{ margin-right:6px; color:#EA9026;}
 
-.blockinfo { width: 150px; position: relative; left: 20px; top: 0px; font-size: 14px; text-align: center; }
+.blockinfo { width: 160px; position: relative; left: 20px; top: 0px; font-size: 14px; text-align: center; }
 .blockinfo p{margin: 0 0 16px 0; height: 30px; width: 100%; line-height: 30px; border-radius: 4px; }
 .blockinfo p:nth-child(1){ background-color: rgba(255, 255, 255, 1); color: rgba(17, 17, 17, 1); }
 .blockinfo p:nth-child(2){ background-color: rgba(255, 68, 68, 1); color: rgba(255, 255, 255, 1); }
@@ -138,7 +138,7 @@ html,body{ height:100%;}
 .handler-list .i-jewel-blue{ background-image:url(/img/miner/gemquiz/icon_guess3.png?v=2);}
 .handler-list .i-jewel-purple{ background-image:url(/img/miner/gemquiz/icon_guess4.png?v=2);}
 .handler-list p{ margin-top: 5px; width: 100%; height: 20px; font-size: 12px; }
-.bet-num{ box-sizing: border-box; width: 100%; height: 20px; line-height: 20px; font-size: 14px; color:#fff; text-align: center;}
+.bet-num{ box-sizing: border-box; width: 100%; height: 20px; line-height: 20px; font-size: 12px; color:#fff; text-align: center;}
 .actived .bet-num{ color:#4fe5f7;}
 
 .cur-num{ font-size: 14px; height: 30px; text-align:center; color:#fff; margin: 12px 14px;}
@@ -147,7 +147,7 @@ html,body{ height:100%;}
 /*投入按钮*/
 .btn-box-bot button{ border-radius: 4px; font-size: 16px; color: #fff; outline: none; padding: 0; }
 .btn-box-bot { height: 178px; }
-.bet-btn-box{ position: relative; margin: 20px 20px 10px 20px;}
+.bet-btn-box{ position: relative; margin: 18px 19px 10px 19px;}
 .btn-box-top{ margin-bottom: 20px; height: 40px; border: 1px solid rgba(78, 146, 247, 1); border-radius: 4px;}
 .btn-box-top button{ outline: none; border: none; font-size: 16px; color: #fff; padding: 0;  }
 .btn-harf,.btn-num-wrap,.btn-double,.btn-max { height: 40px; line-height: 40px; background-color: rgba(65, 67, 78, 1); }
@@ -155,7 +155,7 @@ html,body{ height:100%;}
 .btn-harf:active,.btn-double:active,.btn-max:active{ background-color: #666; }
 .btn-num-wrap{ float: left; width: 118px; font-size: 16px; color: #fff; text-align: center; }
 .btn-num-wrap input { float: left; height: 60px; width: 200px; color: #fff; background-color: #3c4243; font-size: 28px; text-indent: 40px; line-height: 60px; }
-.btn-double{ float: right; width: 70px; }
+.btn-double{ float: left; width: 70px; }
 .btn-add{float: left; height: 40px; width: 40px; padding: 0; background-color: rgba(78, 146, 247, 1); background-image: url(/img/miner/gemquiz/icon_add.png?v=2); background-repeat:no-repeat; background-position: center; background-size:20px 20px; }
 .btn-reduce{float: left; height: 40px; width: 40px; padding: 0; background-color: rgba(78, 146, 247, 1); background-image: url(/img/miner/gemquiz/icon_reduce.png?v=2); background-repeat: no-repeat; background-size: 20px 20px; background-position: center; }
 .btn-max{ float: left; width: 80px; border-radius: 0 10px 10px 0; background-color: rgba(65, 67, 78, 1); border: 1px solid rgba(78, 146, 247, 1); }
