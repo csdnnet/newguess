@@ -693,7 +693,6 @@ class LuckyeosminerController extends Controller {
                                 $turnid      = $lastguessJewel['turnid'];
                                 $resultboxid = $lastguessJewel['resultboxid'];
 
-
                                 $this->runEndExt($roundid, $turnid);
 
                                 $sleepBlockId = $lastguessJewel['start_block'] + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'] + $lastguessJewel['nextround_block_no'];
@@ -703,18 +702,19 @@ class LuckyeosminerController extends Controller {
                                 $this->log($str);
                                 $this->waitBlock($lastguessJewel['start_block'] + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'], $lastguessJewel['nextround_block_no']);
 
-                                $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
-                                $overtime = time();
-                                $status   = TGuessJewelRound::STATUS_GAME_OVER;
-                                $sql      = "update " . TGuessJewelRound::getTableName() . " set status={$status},endtime={$overtime} WHERE roundid={$roundid} AND turnid={$turnid}";
-                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
-
                                 $str  = date('H:i:s') . " \t" . ($step++) . " 准备下一局环境\n";
                                 $this->log($str);
                                 $time = time();
                                 list($nextroundid, $nextturnid) = $turnid >= TGuessJewelRound::MAXROUNDID ? array($roundid + 1,
                                     1) : array($roundid, $turnid + 1);
                                 $this->createTurn($nextroundid, $nextturnid);
+
+
+                                $str      = date('H:i:s') . " \t" . ($step++) . " 本局彻底结束\n";
+                                $overtime = time();
+                                $status   = TGuessJewelRound::STATUS_GAME_OVER;
+                                $sql      = "update " . TGuessJewelRound::getTableName() . " set status={$status},endtime={$overtime} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
                                 //新一轮退出脚本，再从定时任务重新启动
                                 if ($lastguessJewel['roundid'] % 20 == 0 && $lastguessJewel['turnid'] == TGuessJewelRound::MAXROUNDID) {
