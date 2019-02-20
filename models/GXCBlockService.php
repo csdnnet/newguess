@@ -6,7 +6,7 @@
  * and open the template in the editor.
  */
 
-namespace app\modules\lucky\models;
+namespace app\models;
 
 use Yii;
 

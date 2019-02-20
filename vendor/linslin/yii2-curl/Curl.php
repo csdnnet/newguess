@@ -622,7 +622,7 @@ class Curl
         $this->curl = curl_init($this->getUrl());
         curl_setopt_array($this->curl, $curlOptions);
         $response = curl_exec($this->curl);
-
+        
         //check if curl was successful
         if ($response === false) {
 

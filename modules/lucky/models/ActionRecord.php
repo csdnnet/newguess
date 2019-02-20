@@ -48,7 +48,7 @@ class ActionRecord {
         if (self::$_db !== null)
             return self::$_db;
         else {
-            self::$_db = Yii::$app->db_mineraward;
+            self::$_db = Yii::$app->db_lucky;
             if (self::$_db instanceof CDbConnection)
                 return self::$_db;
             else
