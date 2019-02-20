@@ -23,7 +23,7 @@ use yii\base\Exception;
  */
 class TGuessJewel extends CGameActiveRecord {
 
-    const GAME_NAME                   = TGameConfig::GAME_NAME;
+    const GAME_NAME                   = TGuessJewelRound::GAME_NAME;
     const STATUS_GUESSING             = 0;
     const STATUS_LOCKED_SETTLEMENTING = 1;
     const STATUS_UNREAD_BY_USER       = 2;
@@ -49,21 +49,21 @@ class TGuessJewel extends CGameActiveRecord {
             } catch (Exception $e) {
                 $command = $db->createCommand();
                 $command->createTable($tableName, array(
-                    'roundid'  => "int(11) NOT NULL",
-                    'turnid'   => "int(11) NOT NULL",
-                    'userid'   => "int(11) NOT NULL",
-                    'box1'     => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
-                    'box2'     => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
-                    'box3'     => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
-                    'box4'     => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
-                    'status'   => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
-                    'ctime'    => "int(11) DEFAULT '0' COMMENT 'create time'",
-                    'expire'   => "int(11) DEFAULT '0' COMMENT 'Expire time'",
-                    'income'   => "decimal(20,8) DEFAULT 0",
-                    'ext'      => "decimal(20,8) DEFAULT 0",
-                    'ext1'     => "int(11) DEFAULT '0'",
-                    'extstr'   => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
-                    'pid'      => "int(11) DEFAULT '0' COMMENT ''",
+                    'roundid' => "int(11) NOT NULL",
+                    'turnid'  => "int(11) NOT NULL",
+                    'userid'  => "int(11) NOT NULL",
+                    'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
+                    'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
+                    'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
+                    'box4'    => "decimal(20,8) DEFAULT 0 COMMENT 'Four box click number'",
+                    'status'  => "int(3) DEFAULT '0' COMMENT 'Status 0:guessing 1:locked 2:Settlemented and unread 3:game over'",
+                    'ctime'   => "int(11) DEFAULT '0' COMMENT 'create time'",
+                    'expire'  => "int(11) DEFAULT '0' COMMENT 'Expire time'",
+                    'income'  => "decimal(20,8) DEFAULT 0",
+                    'ext'     => "decimal(20,8) DEFAULT 0",
+                    'ext1'    => "int(11) DEFAULT '0'",
+                    'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
+                    'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
                 $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();

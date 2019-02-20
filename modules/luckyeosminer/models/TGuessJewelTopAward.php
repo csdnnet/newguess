@@ -432,7 +432,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $transaction = TGameConfig::getDb()->beginTransaction();
             $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total} WHERE trim(name)=:gamename";
             $command     = TGameConfig::getDb()->createCommand($sql);
-            $gamename    = TGameConfig::GAME_NAME;
+            $gamename    = TGuessJewelRound::GAME_NAME;
             $command->bindParam(":gamename", $gamename);
             $command->execute();
             $transaction->commit();

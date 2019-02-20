@@ -18,7 +18,7 @@ use app\modules\luckyeosminer\models\TGameUser;
 
 class EosController extends \app\modules\luckyeosminer\components\CMyController {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     public function actionIndex() {
         $this->layout = false;

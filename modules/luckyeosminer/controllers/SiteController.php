@@ -17,7 +17,7 @@ use app\modules\luckyeosminer\models\TGameUser;
 
 class SiteController extends \app\modules\luckyeosminer\components\CMyController {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     protected $devtype = 0;
 
