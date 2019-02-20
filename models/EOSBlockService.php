@@ -51,7 +51,7 @@ class EOSBlockService extends \app\models\BlockService {
     }
 
     public function deltaBlockTime() {
-        return 0.5;
+        return 1;
     }
 
     public function getInitBlockId() {
