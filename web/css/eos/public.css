@@ -39,21 +39,23 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 .g-pop-iframe{ position:fixed; left:0; top:0; right:0; bottom:0; z-index:1000;}
 .pay-iframe{ display:block; width:100%; height:100%;}
 
-.g-pop-main,.g-pop-main-big,.g-pop-main-big-tit,.g-pop-main-mid,.g-pop-main-mid-tit,.g-pop-main-big-th{ position:fixed; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); font-size:24px; background-repeat:no-repeat; background-size:100%;}
+.g-pop-main,.g-pop-main-big,.g-pop-main-big-tit,.g-pop-main-mid,.g-pop-main-mid-var,.g-pop-main-mid-tit,.g-pop-main-big-th{ position:fixed; left:50%; top:50%; -webkit-transform:translate(-50%,-50%); font-size:14px; background-repeat:no-repeat; background-size:100%;}
 .g-pop-main{ width: 420px; height: 280px; background-color: rgba(255, 255, 255, 1);}
 .g-pop-main-mid{ width:500px; height:460px; background:linear-gradient(225deg,rgba(252,215,208,1),rgba(181,33,233,1),rgba(85,39,200,1)); border-radius: 26px; }
 .g-pop-main-mid-noget { background:linear-gradient(225deg,rgba(252,215,208,1),rgba(153,153,153,1),rgba(102,102,102,1)); }
 .g-pop-main-mid-tit{ width:445px; height:457px; background-image:url(/img/miner/public/pop_midtitbg.png?v=1);}
+.g-pop-main-mid-var{ width:540px; height:860px; background-color: #999999; border-radius: 20px; }
+.g-pop-main-mid-var-h{ width:540px; height:600px; }
 .g-pop-main-big{ width:473px; height:588px; background-image:url(/img/miner/public/pop_bigtxtbg.png?v=1);}
 .g-pop-main-big-tit{ width:500px; max-height:600px; background-color: rgba(255, 255, 255, 1); border-radius: 26px; border: 4px solid rgba(163, 197, 247, 1); }
-.g-pop-main-big-tit h1,.g-pop-main-mid-tit h1{ height:60px; line-height:70px; font-size:18px; text-align:center; color: rgba(78, 146, 247, 1);}
+.g-pop-main-big-tit h1,.g-pop-main-mid-tit h1,.g-pop-main-mid-var h1{ height:60px; line-height:70px; font-size:18px; text-align:center; color: rgba(78, 146, 247, 1);}
 .g-pop-main-big-th{ width:467px; height:604px; background-image:url(/img/miner/public/pop_bg.png?v=1);}
 .g-pop-main-big-th h1{ height:60px; font-weight:bold; line-height:60px; font-size:30px; text-align:center; color:#fff; letter-spacing:2px; color:#555147;}
 .g-pop-main-big-th h1 span{ font-weight:normal; font-size:24px;}
 .g-popbtn{ position:relative; text-align:center;}
 .g-close{ position:absolute; top: 26px; right:26px; width:20px; height:20px; overflow:hidden; background: url(/img/miner/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
 
-.g-pop-txt,.g-pop-txt-loading{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:190px; word-break:break-all;}
+.g-pop-txt,.g-pop-txt-loading{ position:relative; box-sizing:border-box; padding:20px 20px 10px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:150px; word-break:break-all;}
 .g-i-gxn{ display:block; margin:-30px auto 20px; width:160px; height:55px; text-indent:-300%; background: url(/img/miner/public/gxn.png?v=1) no-repeat; background-size:160px auto; overflow:hidden;}
 .g-pop-txt-checkbox{ padding:20px 45px 50px;}
 .g-pop-txt-checkbox .g-lblbox{ position:absolute; left:40px; bottom:10px;}
@@ -75,7 +77,7 @@ input[type="checkbox"]:checked + .g-lbltip::after{ background-position:-150px -4
 }
 .g-pop-text{ position:relative; box-sizing:border-box; padding:20px 50px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; height:100%; word-break:break-all;}
 
-.btn{ display:inline-block; vertical-align:middle; margin:0 10px; border-radius: 6px; width:150px; height:54px; background-color: rgba(78, 146, 247, 1); line-height:54px; font-size:22px; color:#fff; text-align:center; letter-spacing:2px;}
+.btn{ display:inline-block; vertical-align:middle; margin:0 10px; border-radius: 6px; width:120px; height:40px; background-color: rgba(78, 146, 247, 1); line-height:40px; font-size:16px; color:#fff; text-align:center; letter-spacing:2px;}
 .btn-1{ background-position:0 -250px;}
 .btn-1:active{ background-position:0 -325px;}
 .btn-2{ background-position:0 -400px;}

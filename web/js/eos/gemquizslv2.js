@@ -147,7 +147,7 @@
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autoturn: { 1: 0.20, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
@@ -207,7 +207,7 @@
         watch: {
             sta: function () {
                 if (this.sta === 0) {
-                    this.turncostArr = this.defaultTurnCostArr;
+                    this.setTurnDefault();
                     this.getPep();
                     this.refreshPool();
                 } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
@@ -246,6 +246,12 @@
         filters: {
         },
         methods: {
+            setTurnDefault: function () {
+                this.$set(this.turncostArr, 0, this.defaultTurnCostArr[0]);
+                this.$set(this.turncostArr, 1, this.defaultTurnCostArr[1]);
+                this.$set(this.turncostArr, 2, this.defaultTurnCostArr[2]);
+                this.$set(this.turncostArr, 3, this.defaultTurnCostArr[3]);
+            },
             emitSettingFun: function (data) {
                 if (typeof this.autoturn['1'] !== "number" || typeof this.autoturn['2'] !== "number" || typeof this.autoturn['3'] !== "number" || typeof this.autoturn['4'] !== "number" || this.isSection(this.autoturn['1']) || this.isSection(this.autoturn['2']) || this.isSection(this.autoturn['3']) || this.isSection(this.autoturn['4']) || (this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4'] < 0.5)) {
                     this.popTip('自动投注设置非法,单项最低0.5，最高100，请重新设置');
@@ -386,8 +392,13 @@
                         return;
                     }
 
-                    if(memo[1]<=0){
+                    if (memo[1] <= 0) {
                         self.popTip('投入额度错误');
+                        return;
+                    }
+
+                    if (memo[1] > self.crypto) {
+                        self.popTip('余额不足');
                         return;
                     }
 
@@ -416,7 +427,8 @@
                         console.log(res);
                         self.popTip('投入成功');
                         self.getPep();
-                        self.turncostArr = self.defaultTurnCostArr;
+                        self.setTurnDefault();
+                        console.log(1, self.turncostArr)
                     }).catch(err => {
                         console.log(err);
                     });
@@ -766,8 +778,8 @@
                             default:
                         }
                     },
-                    function (err) {
-                    });
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -912,37 +924,37 @@
                 this.typeId = typeId;
             },
             setTurnDouble: function () {
-                this.turncostArr[this.typeId - 1] = this.turncostArr[this.typeId - 1] * 2;
+                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] * 2);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnAdd: function () {
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]) + this.changecost;
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]) + this.changecost);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnReduce: function () {
-                this.turncostArr[this.typeId - 1] = this.turncostArr[this.typeId - 1] - this.changecost;
+                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] - this.changecost);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnMax: function () {
-                this.turncostArr[this.typeId - 1] = genFloat(this.turnMax);
+                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] = genFloat(this.turnMax));
                 if (this.turncostArr[this.typeId - 1] > this.crypto)
                     this.turncostArr[this.typeId - 1] = this.crypto;
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnHalve: function () {
-                this.turncostArr[this.typeId - 1] /= 2;
+                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] / 2);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.turncostArr[this.typeId - 1] = genFloat(this.turncostArr[this.typeId - 1]).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnReset: function () {
-                this.turncostArr[this.typeId - 1] = genFloat(this.turnDefault).toFixed(4);
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(4));
             },
             //充值
             showPaypop: function () {
