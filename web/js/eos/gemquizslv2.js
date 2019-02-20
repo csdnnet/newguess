@@ -147,7 +147,7 @@
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autoturn: { 1: 0.20, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
@@ -246,7 +246,7 @@
         filters: {
         },
         methods: {
-            setTurnDefault:function(){
+            setTurnDefault: function () {
                 this.$set(this.turncostArr, 0, this.defaultTurnCostArr[0]);
                 this.$set(this.turncostArr, 1, this.defaultTurnCostArr[1]);
                 this.$set(this.turncostArr, 2, this.defaultTurnCostArr[2]);
@@ -392,8 +392,13 @@
                         return;
                     }
 
-                    if(memo[1]<=0){
+                    if (memo[1] <= 0) {
                         self.popTip('投入额度错误');
+                        return;
+                    }
+
+                    if (memo[1] > self.crypto) {
+                        self.popTip('余额不足');
                         return;
                     }
 
@@ -423,7 +428,7 @@
                         self.popTip('投入成功');
                         self.getPep();
                         self.setTurnDefault();
-                        console.log(1,self.turncostArr)
+                        console.log(1, self.turncostArr)
                     }).catch(err => {
                         console.log(err);
                     });
@@ -773,8 +778,8 @@
                             default:
                         }
                     },
-                    function (err) {
-                    });
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -943,7 +948,7 @@
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
             },
             setTurnHalve: function () {
-                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1]/2);
+                this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] / 2);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));

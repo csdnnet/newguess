@@ -284,7 +284,7 @@ html,body{ height:100%;}
 .z-1001{ z-index: 1001; }
 .quiz-pop-scroll{ position:absolute; left:0; top:52%; right:0; z-index:1001;}
 .quiz-pop-scroll .g-popwp{ height: auto!important; }
-.quiz-pop .g-pop-txt{ padding:74px 30px 10px;}
+.quiz-pop .g-pop-txt{ padding: 10px 30px 10px 30px;}
 .g-margin-30{ top: 30px; }
 .g-margin-60{ top: 60px; }
 .g-pop-txt p{ text-align: center;  }
@@ -434,10 +434,10 @@ html,body{ height:100%;}
 .cun-btn{ display: block; width: 323px; height: 103px; background: url(/img/miner/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close{ position:absolute; background: url(/img/miner/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 20px; height: 20px; right: 30px; top: 28px; }
 
-.quiz-pop .g-pop-share { height: 500px; width: 540px; }
-.g-pop-share-title { font-size: 34px; color: rgba(51, 51, 51, 1); margin-top: 52px; }
-.g-pop-share-code { font-size: 50px; color: rgba(78, 146, 247, 1); }
-.g-pop-share .btn { font-size: 30px; width: 230px; height: 70px; line-height: 70px; }
+.quiz-pop .g-pop-share { height: 360px; width: 500px; border-radius: 26px; }
+.g-pop-share-title { font-size: 22px; color: rgba(51, 51, 51, 1); margin-top: 30px; }
+.g-pop-share-code { font-size: 30px; color: rgba(78, 146, 247, 1); }
+.g-pop-share .btn { font-size: 18px; width: 200px; height: 50px; line-height: 50px; }
 
 .re-table-box {	margin-top: 50px; }
 .re-table-box ul{ height: 80px; background-color: rgba(65, 67, 78, 1); }
@@ -461,6 +461,10 @@ html,body{ height:100%;}
 .re-thead tr th:nth-child(4){ width: 10%; }
 .re-thead tr th:nth-child(5){ width: 10%; }
 .re-thead tr th:nth-child(6){ width: 10%; }
+
+.autoQuizBox { position: relative; padding-left: 25px; }
+.autoQuizBox input+span { display: inline-block; background-color: #fff; border-radius: 2px; width: 15px; height: 15px; border: 1px solid #0D1529; color: #0D1529; position: absolute; top: 5px; left: 0; }
+.autoQuizBox input:checked+span:after { content: '\2714'; position: absolute; font-size: 20px; left: 0; top: -6px; }
 
 
 /*wzk*/
@@ -543,4 +547,9 @@ html,body{ height:100%;}
 .payarea  .minerswitch-input:checked+.minerswitch-core{    border-color: #26a2ff; background-color: #26a2ff;}
 .payarea .minerswitch-input:checked+.minerswitch-core:before{    transform: scale(0);}
 .payarea  .minerswitch-input:checked+.minerswitch-core:after{    transform: translateX(20px);}
+.autoinfopop .g-popwp .g-pop-main-big-tit,.autoinfopop .g-popwp .g-pop-main-big-tit .quiz-help-list{ height: auto; }
+.autoinfopop .g-popwp .g-pop-main-big-tit .settings{padding: 15px 20px 0;color:#26a2ff;background-color: #333;border-radius: 8px;font-size: 14px;line-height: 30px;}
+.autoinfopop .g-popwp .g-pop-main-big-tit .settings input {font-weight: 600;font-size: 14px;margin:0 10px;}
+.autoinfopop .g-popwp .g-pop-main-big-tit  .confirmAuto{width: 80%;margin: 10px auto 20px;line-height: 60px;border-radius: 8px;background-color: #509fff;font-size: 16px;    text-align: center;color:#fff;}
+
 /*wzk*/  

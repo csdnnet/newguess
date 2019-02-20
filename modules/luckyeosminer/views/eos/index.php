@@ -494,7 +494,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
 <!--                                 <td class="row-cell-x" v-html="value.start_block_id"></td>
                                 <td class="row-cell-x" v-html="value.end_block_id"></td> -->
-                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="'<a target=_blank  href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                                 <td class="row-cell-x" @click="varHistory(value)"><a><?php echo Yii::t("app", "Verify") ?></a></td>
                             </tr>
@@ -641,7 +641,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <div class="g-pop-main g-pop-share">
                         <div>
                             <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "Your Invitation Code") ?></p>
-                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php //echo $code;                                 ?>¥</p>
+                            <p class="ctr g-pop-share-code" style="margin: 44px 0 0 0;">¥<?php //echo $code;                                 ?>¥</p>
 
                         </div>
 
