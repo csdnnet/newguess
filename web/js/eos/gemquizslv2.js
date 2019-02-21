@@ -27,7 +27,8 @@
         network: {
             protocol: "https",
             blockchain: "eos",
-            host: "mainnet.meet.one",
+            host: "api.eospark.com",
+            // host: "mainnet.meet.one",
             // host: "mainnet.eoscannon.io",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
@@ -596,7 +597,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                self.curBlockNum = data.block_info.blockid;
+                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
