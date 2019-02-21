@@ -606,7 +606,7 @@ class JewelController extends SiteController {
                     $tid    = $comresult['turnid'];
                     $rid    = $comresult['roundid'];
 
-                    $guessjewelconfig = TGameConfig::getConfig();
+                    $guessjewelconfig = TGameConfig::getConfig(self::GAME_NAME);
 
                     if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
                         if (!$guessjewelconfig || !$guessjewelconfig['status']) {

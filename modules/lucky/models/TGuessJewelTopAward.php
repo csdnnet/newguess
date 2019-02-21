@@ -428,7 +428,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
     public function settelment() {
         $dateid           = date("Ymd");
-        $guessjewelconfig = TGameConfig::getConfig();
+        $guessjewelconfig = TGameConfig::getConfig(TGuessJewelRound::GAME_NAME);
         $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
 
         $award_total = floatval($pool * 0.05 * 1000) / 1000;
