@@ -23,7 +23,7 @@ html,body{ height:100%;}
 .header-own-list-invitation {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-hone {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-lang {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
-.header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 0; top: 2px; }
+.header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
 .header-own-list-lang-en { position: relative; top: -15px; background:url(/img/eos/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right;  }
 .contactus p{ display: block; margin: 10px 0px 5px 0px; position: absolute; float: left; width: 750px; height: 62px; font-size: 32px; color: #fff; text-align:center; line-height: 62px;}
 
