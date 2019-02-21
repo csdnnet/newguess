@@ -179,7 +179,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <!-- 选项 -->
                     <div class="pay-type-box">
                         <p class="pay-name">提现类型</p>
-                        <p class="pay-select">GXC</p>
+                        <p class="pay-select">EOS</p>
                     </div>
                     <!-- 数 -->
                     <div class="pay-num-box">

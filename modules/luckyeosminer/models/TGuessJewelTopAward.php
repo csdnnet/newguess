@@ -32,22 +32,22 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     const TOP_COUNT         = 10;
 
     public static $TOP_AWARD = array(
-        '1'  => 100000000,
-        '2'  => 10000000,
-        '3'  => 5000000,
-        '4'  => 1000000,
-        '5'  => 1000000,
-        '6'  => 1000000,
-        '7'  => 1000000,
-        '8'  => 1000000,
-        '9'  => 1000000,
-        '10' => 1000000,
+        '1'  => 1.5,
+        '2'  => 1,
+        '3'  => 0.5,
+        '4'  => 0.25,
+        '5'  => 0.25,
+        '6'  => 0.25,
+        '7'  => 0.25,
+        '8'  => 0.25,
+        '9'  => 0.25,
+        '10' => 0.25,
     );
 
     const LUCK_COUNT = 1;
 
     public static $LUCK_AWARD = array(
-        '1' => 1000000,
+        '1' => 0.25,
     );
 
     public function __construct() {
@@ -80,7 +80,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'starthour'  => "int(11) unsigned DEFAULT '0'",
                     'endhour'    => "int(11) unsigned DEFAULT '0'",
                     'off'        => "int(2) unsigned DEFAULT '0'",
-                    'extint'     => "int(11)  DEFAULT '0'", //固定星期几开启，如若-1，则不遵循星期规则
+                    'day'        => "int(11)  DEFAULT '0'", //固定星期几开启，如若-1，则不遵循星期规则
                     'extint1'    => "int(11)  DEFAULT '0'",
                     'extstr'     => "varchar(32)  DEFAULT NULL",
                     'extstr1'    => "varchar(64)  DEFAULT NULL",
@@ -162,7 +162,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $filecache = Yii::$app->filecache;
         $cacheid   = $filecache->get(__CLASS__ . 'lastid');
         if (!$cacheid || $cacheid['id'] != $id) {
-            $sql     = "select id,status,starthour,endhour,off,extint from " . self::getTableName() . " where id=$id";
+            $sql     = "select id,status,starthour,endhour,off,day from " . self::getTableName() . " where id=$id";
             $cacheid = self::getDb()->createCommand($sql)->queryOne();
             if ($cacheid) {
                 $filecache->set(__CLASS__ . 'lastid', $cacheid, 60);
@@ -182,7 +182,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $off       = intval($cacheid['off']);
             $id        = intval($cacheid['id']);
             $status    = intval($cacheid['status']);
-            $daynum    = intval($cacheid['extint']);
+            $daynum    = intval($cacheid['day']);
             return array('start' => $starthour, 'end' => $endhour, 'id' => $id, 'off' => $off, 'status' => $status, 'day' => $daynum);
         }
         return false;
@@ -232,7 +232,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $endhour   = self::END_HOUR;
         $off       = 1;
         $day       = -1; //星期几，-1则不限制
-        $sql       = "select status,starthour,endhour,off,extint from " . self::getTableName() . " where id=$id";
+        $sql       = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id=$id";
         $row       = self::getDb()->createCommand($sql)->queryOne();
         if (!$row || !isset($row['status'])) {
             $sql   = "select * from " . self::getTableName() . " where id=1";
@@ -240,17 +240,17 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $ctime = time();
             if (!$row || !isset($row['status'])) {
                 $sql = "insert HIGH_PRIORITY into " . self::getTableName() .
-                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`,`extint`)value(1,0,0,0,0,'',$starthour,$endhour,$day)";
+                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`,`day`)value(1,0,0,0,0,'',$starthour,$endhour,$day)";
                 self::getDb()->createCommand($sql)->execute();
             } else {
                 $starthour = intval($row['starthour']);
                 $endhour   = intval($row['endhour']);
                 $off       = intval($row['off']);
-                $day       = intval($row['extint']);
+                $day       = intval($row['day']);
             }
             if ($day == -1 || $day == date("w")) {
                 $sql = "insert HIGH_PRIORITY into " . self::getTableName() .
-                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`, `off`,`extint`)value($id,0,$ctime,0,0,'',$starthour,$endhour,$off,$day)";
+                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`, `off`,`day`)value($id,0,$ctime,0,0,'',$starthour,$endhour,$off,$day)";
                 self::getDb()->createCommand($sql)->execute();
             }
             $status = self::STATUS_PREPARE;
@@ -259,7 +259,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $endhour   = intval($row['endhour']);
             $status    = intval($row['status']);
             $off       = intval($row['off']);
-            $day       = intval($row['extint']);
+            $day       = intval($row['day']);
         }
 
         if ($off || ($day != -1 && $day != date("w"))) { //设定了星期几，则判断是否符合星期调节
@@ -272,19 +272,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $lucklist = array();
             try {
                 $topusers = array();
-                $sql      = "select account,sum(income) slv from t_game_luckyeosminer_sliver where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
-                $alluser  = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
+                $sql      = "select account,sum(box1+box2+box3+box4) slv from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by account order by slv desc"; // limit " . self::TOP_COUNT;
+                $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
-                        $topusers[] = array('account' => $user['account'], 'minerid' => TUser::getMinerIDByUserid(intval($user['account'])), 'income' => $user['slv'], 'dot' => 0, 'type' => GANDROID_ID);
-                    }
-                }
-                unset($alluser);
-                $sql     = "select account,sum(income) slv from t_game_luckyeosminer_sliver_ios where ctime>=$starttime and ctime<$endtime and income>0 group by account order by slv desc"; // limit " . self::TOP_COUNT;
-                $alluser = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
-                if ($alluser && count($alluser)) {
-                    foreach ($alluser as $key => $user) {
-                        $topusers[] = array('account' => $user['account'], 'minerid' => TUser::getMinerIDByUserid(intval($user['account'])), 'income' => $user['slv'], 'dot' => 0, 'type' => GIOS_ID);
+                        $topusers[] = array('account' => $user['account'], 'income' => $user['slv']);
                     }
                 }
                 unset($alluser);
@@ -308,7 +300,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
                 if (count($toparray) < self::TOP_COUNT) {
                     for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
-                        $toparray[] = array('account' => 0, 'minerid' => 0, 'income' => 0, 'dot' => 1, 'type' => 0);
+                        $toparray[] = array('account' =>  "unknown", 'income' => 0);
                     }
                 }
                 unset($topusers);
@@ -316,22 +308,18 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 usort($toparray, __CLASS__ . "::topSort");
 
                 foreach ($toparray as $rank => $value) {
-                    $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? intval(self::$TOP_AWARD[$rank + 1]) : intval(self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                    $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
                     $toparray[$rank]['will'] = $cost;
                 }
 
                 $luckuser = array();
 
                 if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
-                    $sql         = "select account,sum(income) slv,count(turnid) count,1 from t_game_luckyeosminer_sliver "
-                            . " where ctime>=$starttime and ctime<$endtime and income>0  group by account order by rand() LIMIT " . (self::LUCK_COUNT + 5);
-                    $luckuserand = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
+                    $sql         = "select account,sum(box1+box2+box3+box4-income) slv,count(turnid) count from  " . TGuessJewel::tableName()
+                            . " where ctime>=$starttime and ctime<$endtime group by account order by rand() LIMIT " . (self::LUCK_COUNT + 5);
+                    $luckuserand = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                    $sql         = "select account,sum(income) slv,count(turnid) count,2 from t_game_luckyeosminer_sliver_ios "
-                            . " where ctime>=$starttime and ctime<$endtime and income>0  group by account order by rand() LIMIT " . (self::LUCK_COUNT + 5);
-                    $luckuserios = CGameActiveRecord::getDb()->createCommand($sql)->queryAll();
-
-                    $luckusers = ($luckuserand && $luckuserios) ? array_merge($luckuserand, $luckuserios) : (isset($luckuserand) ? $luckuserand : (isset($luckuserios) ? $luckuserios : ''));
+                    $luckusers = $luckuserand ? $luckuserand : [];
 
                     if ($luckusers && count($luckusers)) {
                         foreach ($luckusers as $i => $user) {
@@ -342,7 +330,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                 }
                             }
                             if (!$not && $user['count'] > 10) {
-                                $luckuser[] = array('account' => $user['account'], 'minerid' => TUser::getMinerIDByUserid(intval($user['account'])), 'income' => $user['slv'], 'type' => isset($user['1']) ? GANDROID_ID : GIOS_ID);
+                                $luckuser[] = array('account' => $user['account'],'income' => $user['slv']);
                             }
                             if (count($luckuser) >= self::LUCK_COUNT) {
                                 break;
@@ -370,17 +358,29 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $toplist = strval(json_encode($toparray));
                 try {
                     $transaction = self::getDb()->beginTransaction();
+                    $ctime       = time();
                     if ($status == self::STATUS_PREPARE && $hour >= $starthour) {
-                        $ctime  = time();
-                        $start  = ($hour >= $starthour && $hour <= $endhour) ? time() : 0;
-                        $end    = ($hour > $endhour) ? time() : 0;
-                        $status = self::model()->awardWorking() ? self::STATUS_PROGRESS : (self::STATUS_SETTLEMENT);
-
-                        $sql = "update " . self::getTableName() . " set toplist='$toplist',start=$start,status=$status,end=$end  where id=$id";
-                        self::getDb()->createCommand($sql)->execute();
+                        $start   = ($hour >= $starthour && $hour <= $endhour) ? time() : 0;
+                        $end     = ($hour > $endhour) ? time() : 0;
+                        $st      = self::model()->awardWorking() ? self::STATUS_PROGRESS : (self::STATUS_SETTLEMENT);
+                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,start=:start,status=:status,end=:end  where id=:id";
+                        $command = self::getDb()->createCommand($sql);
+                        $command->bindParam(":toplist", $toplist);
+                        $command->bindParam(":start", $start);
+                        $command->bindParam(":status", $st);
+                        $command->bindParam(":end", $end);
+                        $command->bindParam(":id", $id);
+                        $command->execute();
                     } else if ($status < self::STATUS_SETTLEMENT) {
-                        $sql = "update " . self::getTableName() . " set toplist='$toplist',status=" . ($hour >= $endhour ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS) . ",end=" . time() . "  where id=$id";
-                        self::getDb()->createCommand($sql)->execute();
+                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,status=:status,end=:end  where id=:id";
+                        $command = self::getDb()->createCommand($sql);
+                        $command->bindParam(":toplist", $toplist);
+                        $command->bindParam(":start", $start);
+                        $st      = ($hour >= $endhour ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS);
+                        $command->bindParam(":status", $st);
+                        $command->bindParam(":end", $ctime);
+                        $command->bindParam(":id", $id);
+                        $command->execute();
                     }
                     $transaction->commit();
                 } catch (Exception $ex) {
@@ -403,9 +403,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     $sql = "select status,toplist from " . self::getTableName() . " where id=$id";
                     $row = self::getDb()->createCommand($sql)->queryOne();
                     if ($row && $row['status'] == self::STATUS_SETTLEMENT) {
-
                         $this->settelment();
-
                         unset($toplist);
                     }
                 } catch (Exception $ex) {
@@ -424,14 +422,34 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     }
 
     public function settelment() {
-        $dateid = date("Ymd");
+        $dateid           = date("Ymd");
+        $guessjewelconfig = TGameConfig::getConfig();
+        $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
 
-        $sql       = "select status,toplist from t_game_luckyeosminer_top_award where id=$dateid";
+        $award_total = floatval($pool * 0.05 * 1000) / 1000;
+
+        try {
+            $transaction = TGameConfig::getDb()->beginTransaction();
+            $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total} WHERE trim(name)=:gamename";
+            $command     = TGameConfig::getDb()->createCommand($sql);
+            $gamename    = TGuessJewelRound::GAME_NAME;
+            $command->bindParam(":gamename", $gamename);
+            $command->execute();
+            $transaction->commit();
+        } catch (Exception $ex) {
+            if ($transaction) {
+                $transaction->rollback();
+            }
+            \app\models\CUtil::writeLog(__FUNCTION__, 0, "排行榜奖励结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+            throw new Exception("排行榜奖励结算失败");
+        }
+
+        $sql       = "select status,toplist from " . TGuessJewelTopAward::tableName() . " where id=$dateid";
         $otherrow  = CGameActiveRecord::getDb()->createCommand($sql)->queryOne();
         $luckusers = array();
         $toplist   = array();
 
-        if ($otherrow['status'] == 2) {
+        if ($otherrow['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
             $othertoplist = json_decode($otherrow['toplist'], true);
             foreach ($othertoplist as $i => $user) {
                 if (isset($user['luck']) && $user['luck'] == 1) {

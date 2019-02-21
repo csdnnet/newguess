@@ -44,7 +44,7 @@ class TSendmail extends \yii\db\ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->get('db_mineraward');
+        return Yii::$app->get('db_lucky');
     }
 
     /**

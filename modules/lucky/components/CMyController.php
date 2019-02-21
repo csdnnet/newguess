@@ -19,6 +19,13 @@ use app\modules\lucky\models\CrystalAsset;
  */
 class CMyController extends Controller {
 
+    protected $eosservice;
+
+    public function __construct($id, $module, $config = []) {
+        $this->eosservice = new \app\models\EOSBlockService();
+        parent::__construct($id, $module, $config);
+    }
+
     /**
      * 获取请求的参数
      * @param $type 参数类型，取值为"cookie"，"get"，"post"
@@ -90,40 +97,40 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
-        $access_token = CUtil::getRequestParam('cookie', 'token', '');
-        $debug        = CUtil::getRequestParam('get', 'debug', 0);
-        if (!$access_token) {
-            return ['r' => 403, 'rd' => '请登录'];
-        }
-        $info = GXCApi::getCheckToken($access_token);
-        if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-            return ['r' => 403, 'rd' => '登录态失效'];
-        }
-        $uid  = $info["data"]["userId"];
-        $uuid = $info["data"]["uuid"];
-        if (!$uid) {
-            return ['r' => 403, 'rd' => '登录态失效'];
-        }
-
-        $user_id = TGameUser::getUserIdByUID($uid);
-        if (!$user_id) {
-            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
-            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-            TGameUser::updateGameUser($uid, $uuid, $shared);
-            $user_id = TGameUser::getUserIdByUID($uid);
-        }
-        if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
-            Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                'name'     => "userId",
-                'value'    => $user_id,
-                'path'     => '/',
-                'domain'   => Yii::$app->params['root_domain'],
-                'expire'   => time() + 3600 * 24 * 7,
-                'httpOnly' => FALSE,
-                'secure'   => YII_ENV == "prod" ? true : false
-            ]));
-        }
-        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+//        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+//        $debug        = CUtil::getRequestParam('get', 'debug', 0);
+//        if (!$access_token) {
+//            return ['r' => 403, 'rd' => '请登录'];
+//        }
+//        $info = GXCApi::getCheckToken($access_token);
+//        if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
+//            return ['r' => 403, 'rd' => '登录态失效'];
+//        }
+//        $uid  = $info["data"]["userId"];
+//        $uuid = $info["data"]["uuid"];
+//        if (!$uid) {
+//            return ['r' => 403, 'rd' => '登录态失效'];
+//        }
+//
+//        $user_id = TGameUser::getUserIdByUID($uid);
+//        if (!$user_id) {
+//            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
+//            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+//            TGameUser::updateGameUser($uid, $uuid, $shared);
+//            $user_id = TGameUser::getUserIdByUID($uid);
+//        }
+//        if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
+//            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+//                'name'     => "userId",
+//                'value'    => $user_id,
+//                'path'     => '/',
+//                'domain'   => Yii::$app->params['root_domain'],
+//                'expire'   => time() + 3600 * 24 * 7,
+//                'httpOnly' => FALSE,
+//                'secure'   => YII_ENV == "prod" ? true : false
+//            ]));
+//        }
+        return $this->access = ['r' => 0, 'rd' => 'ok', 'user_id' => 1111]; //array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
     protected function authCheck($gamename = null) {
@@ -157,27 +164,12 @@ class CMyController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    protected function getHash($blockNum = false) {
-        $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $blockNum;
-        $info      = $filecache->get($key);
-        if (!$info) {
-            $ret = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] > 0 && isset($ret['headBlockId']) && $ret['headBlockId']) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-                $filecache->set($key, $info, 1);
-            }
-        }
-        return $info;
+    protected function getHash($blockNum) {
+        return $this->eosservice->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        $info = $this->getHash();
-        if (!$info) {
-            $info = $this->getHash();
-        }
-        return $info ? $info['blockId'] : 0;
+        return $this->eosservice->getFreshBlockId();
     }
 
 }

@@ -343,7 +343,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         }
                     }
                 } elseif ($lucklist && count($lucklist)) {
-                    $lucklist   = array_slice($lucklist, 0, 20);
+                    $lucklist   = array_slice($lucklist, 0, 200);
                     $luckidlist = array_rand($lucklist, self::LUCK_COUNT);
                     if (is_array($luckidlist)) {
                         foreach ($luckidlist as $key => $value) {
@@ -428,7 +428,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
     public function settelment() {
         $dateid           = date("Ymd");
-        $guessjewelconfig = TGameConfig::getConfig();
+        $guessjewelconfig = TGameConfig::getConfig(TGuessJewelRound::GAME_NAME);
         $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
 
         $award_total = floatval($pool * 0.05 * 1000) / 1000;
@@ -437,7 +437,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $transaction = TGameConfig::getDb()->beginTransaction();
             $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total} WHERE trim(name)=:gamename";
             $command     = TGameConfig::getDb()->createCommand($sql);
-            $gamename    = TGameConfig::GAME_NAME;
+            $gamename    = TGuessJewelRound::GAME_NAME;    
             $command->bindParam(":gamename", $gamename);
             $command->execute();
             $transaction->commit();
@@ -472,7 +472,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
         $result               = array_slice($toplist, 0, 10);
         $totalcost            = 0;
-        $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+        $crystalassetinstance = CrystalAsset::getInstance();
         if ($result && count($result)) {
             foreach ($result as $rank => $user) {
                 $result[$rank]['rank'] = $rank + 1;

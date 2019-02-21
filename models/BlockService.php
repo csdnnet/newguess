@@ -20,13 +20,14 @@ abstract class BlockService {
     public $code;
     public $curl;
 
-    public function __construct($crypto_code = false) {
+    public function __construct() {
         $this->code = $this->getCryptoCode();
         $curl       = new \linslin\yii2\curl\Curl();
         $curl->setOption(CURLOPT_TIMEOUT, 3);
+        $curl->setOption(CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.1 (KHTML, like Gecko) Chrome/14.0.835.163 Safari/535.1");
         $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_SSL_VERIFYHOST, false);
+        // $curl->setOption(CURLOPT_SSL_VERIFYHOST, false);
         $this->curl = $curl;
     }
 

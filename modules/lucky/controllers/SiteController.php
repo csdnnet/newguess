@@ -18,7 +18,7 @@ use app\modules\lucky\models\TGameUser;
 
 class SiteController extends \app\modules\lucky\components\CMyController {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {

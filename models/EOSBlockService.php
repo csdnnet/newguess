@@ -1,0 +1,203 @@
+<?php
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+namespace app\models;
+
+use Yii;
+
+/**
+ * Description of GXCBlockService
+ *
+ * @author 13986
+ */
+class EOSBlockService extends \app\models\BlockService {
+
+    public $code = "EOS";
+
+    public function formatBlockInfo($blockNum, $info) {
+        $info = is_array($info) ? $info : json_decode($info, true);
+        if ($info && isset($info['id']) && strlen($info['id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
+            $time = $this->get_date_format($info['timestamp']); //$info['block_num']
+            return ['blockId' => $blockNum, 'blockHash' => $info['id'], 'blockTime' => $time];
+        }
+        return false;
+    }
+
+    public function getCryptoCode() {
+        return "EOS";
+    }
+
+    public function getServiceUrls() {
+        $urls = [
+            "https://nodes.get-scatter.com",
+            "http://mainnet.meet.one",
+            "https://mainnet.eoscannon.io",
+            "https://mainnet.eoscannon.io",
+            "https://gamesky.eos.blockgo.vip",
+            "https://eos.greymass.com",
+            "https://api.eossweden.se",
+            "https://proxy.eosnode.tools",
+        ];
+        return $urls;
+    }
+
+    public function getBlockInfoUrl($blockNum) {
+        return "https://api.eospark.com/api?module=block&action=get_block_detail&apikey=270a2e03b7c502194f47dea90585eea2&block_num={$blockNum}";
+    }
+
+    public function deltaBlockTime() {
+        return 1;
+    }
+
+    public function getInitBlockId() {
+        return 43051836;
+    }
+
+    /**
+     * 获取指定区块信息
+     * @param type $blockNum
+     * @return boolean
+     */
+    public function getBlockInfo($blockNum) {
+        if (!is_int($blockNum) || $blockNum < 1) {
+            return FALSE;
+        }
+        $idkey = $this->blockInfoKey($blockNum);
+        $info  = $this->getCache($idkey);
+        if (!$info) {
+            $url = $this->getBlockInfoUrl($blockNum);
+            for ($i = 0; $i < 5; $i++) {
+                $info_base = $this->curl->get($url);
+                if ($info_base) {
+                    $info = json_decode($info_base, true);
+                    if ($info && $info['errno'] == 0) {
+                        $data = $info['data'];
+                        $block_info = $this->formatBlockInfo($blockNum, $data);
+                        $this->setCache($idkey, $block_info, 60);
+                        return $block_info;
+                    }
+                }
+                usleep(100000);
+            }
+            $urls   = $this->getServiceUrls(); // "https://block.gxb.io/api/block/{$blockNum}";
+            shuffle($urls);
+            $params = [
+                'block_num_or_id' => $blockNum,
+            ];
+            for ($i = 0; $i < 2; $i++) {
+                foreach ($urls as $url) {
+                    $info = $this->curl->setRawPostData(json_encode($params))
+                            ->post($url . "/v1/chain/get_block");
+                    if ($info) {
+                        $info = $this->formatBlockInfo($blockNum, $info);
+                        if ($info) {
+                            $this->setCache($idkey, $info, 60);
+                            return $info;
+                        }
+                    }
+                }
+            }
+        }
+        return $info;
+    }
+
+    /**
+     * 超级节点获取最新区块信息
+     * @return boolean
+     */
+    public function getNewBlockInfoFromSuperPeer() {
+        $urls = $this->getServiceUrls();
+        foreach ($urls as $url) {
+            $info_base = $this->curl->get($url . "/v1/chain/get_info");
+            if ($info_base) {
+                $info = json_decode($info_base, true);
+                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
+                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
+                    return ['blockId' => $info['head_block_num'], 'blockHash' => $info['head_block_id'], 'blockTime' => $time];
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 获取最新区块信息，优先从EOSPARK获取，其次从超级节点获取
+     * @return type
+     */
+    public function getLatestBlock() {
+        $url = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey=270a2e03b7c502194f47dea90585eea2";
+        for ($i = 0; $i < 5; $i++) {
+            $info_base = $this->curl->get($url);
+            if ($info_base) {
+                $info = json_decode($info_base, true);
+                if ($info && $info['errno'] == 0) {
+                    $data = $info['data'];
+                    $time = $this->get_date_format($data['timestamp']); //$info['block_num']
+                    return ['blockId' => $data['block_num'], 'blockHash' => $data['id'], 'blockTime' => $time];
+                }
+            }
+            usleep(100000);
+        }
+
+        return $this->getNewBlockInfoFromSuperPeer();
+    }
+
+    /**
+     * 获取最新Block ID
+     * @return type
+     */
+    public function setFreshBlockId() {
+        $idkey    = $this->blockLastKey();
+        $lastinfo = $this->getLatestBlock();
+        if ($lastinfo) {
+            $this->setCache($idkey, $lastinfo, 1);
+            return $lastinfo['blockId'];
+        }
+        return FALSE;
+    }
+
+    function get_date_format($timestamp) {
+        list($usec, $sec) = explode(".", $timestamp);
+        $date = strtotime($usec) + 8 * 60 * 60;
+        return $date . "." . $sec;
+    }
+
+    /**
+     * 获取最新Block ID
+     * @return type
+     */
+    public function getFreshBlockId($fresh = false) {
+        $idkey    = $this->blockLastKey();
+        $lastinfo = $this->getCache($idkey);
+        if ($lastinfo) {
+            $deltatime = $this->deltaBlockTime();
+            $delta     = microtime(true) - $lastinfo['blockTime'];
+            if (!$fresh && $lastinfo && $delta < $deltatime) {
+                return $lastinfo['blockId'];
+            }
+        }
+        return $this->setFreshBlockId();
+    }
+
+    public function getBalance($account) {
+        $urls   = $this->getServiceUrls();
+        $params = [
+            'account_name' => $account,
+        ];
+        foreach ($urls as $url) {
+            $info = $this->curl->setRawPostData(json_encode($params))
+                    ->post($url . "/v1/chain/get_account");
+            if ($info) {
+                $info    = json_decode($info, true);
+                $balance = floatval($info['core_liquid_balance']);
+                return $balance;
+            }
+        }
+    }
+
+}

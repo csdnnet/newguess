@@ -24,12 +24,13 @@ class GXCApi {
     }
 
     public static function getAuthUrl() {
-        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
-        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-        if ($shared) {
-            return self::getHost() . "/blockcity/auth/authorize?shared=" . $shared;
-        }
-        return self::getHost() . "/blockcity/auth/authorize";
+//        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
+//        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+//        if ($shared) {
+//            return self::getHost() . "/blockcity/auth/authorize?shared=" . $shared;
+//        }
+//        return self::getHost() . "/blockcity/auth/authorize";
+        return "#";
     }
 
     public static function getCheckToken($token) {

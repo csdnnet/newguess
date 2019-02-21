@@ -1,0 +1,29 @@
+html,body,p,ul,ol,input,figure,dl,dt,dd{ margin:0; padding:0; border:0;}
+ul,ol{list-style:none;}
+body{ -webkit-font-smoothing:antialiased; font-family:Arial,DroidSansFallback,Helvetica,Tahoma,\5FAE\8F6F\96C5\9ED1,sans-serif,Sans; -webkit-text-size-adjust:100%;}
+h1,h2,h3,h4,h5,h6,p{margin:0; font-size:100%; font-weight:normal;}
+img{ display:block; max-width:100%; border:0;}
+em,i{ font-style:normal;}
+a{text-decoration:none;}
+a,button,button:active,input{-webkit-tap-highlight-color:rgba(0,0,0,0); -webkit-tap-highlight-color:transparent;}
+section,article,aside,header,footer,nav,dialog,figure{ display:block; margin:0; padding:0;}
+html,body{ height:100%; overflow:hidden;}
+*{-webkit-user-select: none; }
+*:not(input,textarea) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none; 
+}
+
+.g-popbtn{ position:relative; text-align:center;}
+.btn{ display:inline-block; margin:0 10px; width:150px; height:54px; line-height:54px; font-weight:bold; font-size:22px; color:#fff; text-align:center; letter-spacing:2px; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000; background:url(/img/jewel/message/spr_public.png) no-repeat; background-size:250px auto; overflow:hidden;}
+.btn-1{ background-position:0 -250px;}
+.btn-1:active{ background-position:0 -325px;}
+.btn-2{ background-position:0 -400px;}
+.btn-2:active{ background-position:0 -475px;}
+.btn-3{ background-position:0 -550px;}
+
+.g-msgbox{ margin:0 auto; padding:7px 7px 0;}
+.g-msgbox-big{ margin:0 auto;}
+.g-msgbox-bg{ position:relative; width:444px; height:290px; background:url(/img/jewel/message/bg_box.png) no-repeat; background-size:444px auto;}
+.g-msgbox-txt{ padding:0 10px; height:145px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-box-pack:center; font-size:23px; color:#3a3a3a;}
+.g-msgbox-bg h1{ position:absolute; left:0; bottom:30px; right:0; font-weight:bold; font-size:22px; color:#fffc00; text-align:center; text-shadow:1px 1px 1px #000,-1px 1px 1px #000,1px -1px 1px #000,-1px -1px 1px #000;}

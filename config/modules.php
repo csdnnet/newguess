@@ -10,4 +10,7 @@ return [
     'luckyeosminer' => [
         'class' => 'app\modules\luckyeosminer\LuckyEosMinerModule',
     ],
+    'lucky'         => [
+        'class' => 'app\modules\lucky\LuckyModule',
+    ],
 ];

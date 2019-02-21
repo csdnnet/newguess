@@ -19,6 +19,13 @@ use app\modules\luckyeosminer\models\CrystalAsset;
  */
 class CMyController extends Controller {
 
+    protected $eosservice;
+
+    public function __construct($id, $module, $config = []) {
+        $this->eosservice = new \app\models\EOSBlockService();
+        parent::__construct($id, $module, $config);
+    }
+
     /**
      * 获取请求的参数
      * @param $type 参数类型，取值为"cookie"，"get"，"post"
@@ -145,25 +152,12 @@ class CMyController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    protected function getHash($blockNum = '') {
-        $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $blockNum;
-        $ret       = $filecache->get($key);
-        if (!$ret) {
-            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret) {
-                $filecache->set($key, $ret, 1);
-            }
-        }
-        return $ret;
+    protected function getHash($blockNum) {
+        return $this->eosservice->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        $info = $this->getHash();
-        if (!$info) {
-            $info = $this->getHash();
-        }
-        return $info ? $info['blockId'] : 0;
+        return $this->eosservice->getFreshBlockId();
     }
 
 }
