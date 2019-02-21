@@ -7,12 +7,12 @@ $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
 (YII_DEBUG || ($userid == 66655 || $userid == 65966))&& $bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/jewel/public.css';
-$bundler->css[] = 'css/jewel/gemquizslv.css';
+$bundler->css[] = 'css/lucky/public.css';
+$bundler->css[] = 'css/lucky/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
-$bundler->js[]  = 'js/jewel/gemquizslv2.js';
+$bundler->js[]  = 'js/lucky/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

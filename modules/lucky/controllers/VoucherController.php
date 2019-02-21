@@ -28,23 +28,23 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
 
     public function actionIndex() {
         $this->layout = false;
-        $agent        = $this->getRequestParam('get', 'agent', null);
-        $shared       = $this->getRequestParam('get', 'shared', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            if ($shared) {
-                Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                    'name'     => "shared",
-                    'value'    => $shared,
-                    'path'     => '/',
-                    'domain'   => Yii::$app->params['root_domain'],
-                    'expire'   => time() + 3600 * 24 * 7,
-                    'httpOnly' => FALSE,
-                    'secure'   => YII_ENV == "prod" ? true : false
-                ]));
-            }
-            return $this->redirect(GXCApi::getAuthUrl());
-        }
+//        $agent        = $this->getRequestParam('get', 'agent', null);
+//        $shared       = $this->getRequestParam('get', 'shared', null);
+//        $ret          = $this->authCheck(self::GAME_NAME);
+//        if ($ret['r'] == 403) {
+//            if ($shared) {
+//                Yii::$app->response->cookies->add(new \yii\web\Cookie([
+//                    'name'     => "shared",
+//                    'value'    => $shared,
+//                    'path'     => '/',
+//                    'domain'   => Yii::$app->params['root_domain'],
+//                    'expire'   => time() + 3600 * 24 * 7,
+//                    'httpOnly' => FALSE,
+//                    'secure'   => YII_ENV == "prod" ? true : false
+//                ]));
+//            }
+//            return $this->redirect(GXCApi::getAuthUrl());
+//        }
         $user_id = $this->get_user_id();
 
         $server    = new CFrequency();
