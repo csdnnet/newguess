@@ -19,6 +19,13 @@ use app\modules\lucky\models\CrystalAsset;
  */
 class CMyController extends Controller {
 
+    protected $eosservice;
+
+    public function __construct($id, $module, $config = []) {
+        $this->eosservice = new \app\models\EOSBlockService();
+        parent::__construct($id, $module, $config);
+    }
+
     /**
      * 获取请求的参数
      * @param $type 参数类型，取值为"cookie"，"get"，"post"
@@ -157,27 +164,12 @@ class CMyController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    protected function getHash($blockNum = false) {
-        $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $blockNum;
-        $info      = $filecache->get($key);
-        if (!$info) {
-            $ret = CrystalAsset::getInstance()->getBlock($blockNum);
-            if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] > 0 && isset($ret['headBlockId']) && $ret['headBlockId']) {
-                $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-                $filecache->set($key, $info, 1);
-            }
-        }
-        return $info;
+    protected function getHash($blockNum) {
+        return $this->eosservice->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        $info = $this->getHash();
-        if (!$info) {
-            $info = $this->getHash();
-        }
-        return $info ? $info['blockId'] : 0;
+        return $this->eosservice->getFreshBlockId();
     }
 
 }
