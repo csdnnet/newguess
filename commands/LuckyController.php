@@ -26,7 +26,7 @@ use app\models\EOSBlockService;
 
 class LuckyController extends Controller {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     private $eosservice = null;
 
