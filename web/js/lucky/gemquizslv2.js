@@ -2,7 +2,7 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-            gamename = 'mineraward';
+            gamename = 'lucky';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
