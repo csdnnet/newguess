@@ -255,7 +255,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <a @click="isShowChooseLang=!isShowChooseLang" class="header-own-list-lang-cn">
                         中文
                     </a>
-                    <a class="header-own-list-lang-en" v-show="isShowChooseLang">
+                    <a class="header-own-list-lang-en" v-show="isShowChooseLang" href="/luckyeosminer/eos/index?lang=en">
                         English
                     </a>
                 </div>
