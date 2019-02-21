@@ -93,7 +93,7 @@
             lsround: false,
             isTimeDown: false,
             ischarging: false,
-
+            isOpenSound: true,
             lockGetVoucher: false,
 
             /** [pop isvisible] */
@@ -177,8 +177,14 @@
             Vue.http.options.timeout = 5000;
         },
         mounted: function () {
+            var isOpenSound = getCookie('isOpenSound');
             this.$refs.music.src = '/audio/bg.mp3';
-            this.$refs.music.play();
+            if(isOpenSound === 'true'){
+                this.isOpenSound = true;
+                this.$refs.music.play();
+            }else{
+                this.isOpenSound = false;
+            }
         },
         computed: {
             reverseround: function () {
@@ -1085,6 +1091,16 @@
                 this.curVarHistory = data;
                 this.$refs.hcopyhash.setAttribute('data-clipboard-text', this.curVarHistoryBlockHash);
             },
+            changeSound: function(){
+                this.isOpenSound = !this.isOpenSound;
+                if(this.isOpenSound){
+                    setCookie('isOpenSound',true);
+                    this.$refs.music.play();
+                }else{
+                    setCookie('isOpenSound',false);
+                    this.$refs.music.pause();
+                }
+            }
         }
     });
 
@@ -1172,6 +1188,36 @@
             }
             orun = setTimeout(run, 40);
         })();
+    }
+
+    function getCookie(name) {
+        var _start, _end;
+        if (document.cookie.length > 0) {
+            _start = document.cookie.indexOf(name + "=");
+            if (_start != -1) {
+                _start = _start + name.length + 1;
+                _end = document.cookie.indexOf(";", _start);
+                if (_end == -1) {
+                    _end = document.cookie.length;
+                }
+                return unescape(document.cookie.substring(_start, _end));
+            }
+        }
+        return "";
+    }
+
+    function setCookie(name, value, daysToLive) {
+        var _cookie = name + "=" + encodeURIComponent(value);
+        var _nowDate = new Date();
+        if (typeof daysToLive === "number") {
+            _cookie += ";max-age=" + (daysToLive * 60 * 60 * 24);
+        } else {
+            _nowDate.setHours(23);
+            _nowDate.setMinutes(59);
+            _nowDate.setSeconds(59);
+            _cookie += ";expires=" + _nowDate.toUTCString();
+        }
+        document.cookie = _cookie;
     }
 
     function loadImage(arr, callback) {

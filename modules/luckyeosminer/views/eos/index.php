@@ -239,11 +239,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
             <div class="header-notice">
                 <div class="header-own-list-miner"></div> 
-                <div class="header-own-list-user">
-                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <?php echo Yii::t("app", "Personal Center") ?>
-                    </a>
-                </div>                  
+                
                 <div class="header-own-list-wechat">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                 </div>                  
@@ -254,7 +250,20 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         400-234526
                     </a>
-                </div>                
+                </div>
+                <div class="header-own-list-lang">
+                    <a @click="" class="header-own-list-lang-cn">
+                        中文
+                    </a>
+                    <a class="header-own-list-lang-en">
+                        English
+                    </a>
+                </div>
+                <div class="header-own-list-user">
+                    <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        <?php echo Yii::t("app", "Personal Center") ?>
+                    </a>
+                </div>    
                 <div class="header-own-list-bonus">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         分红
@@ -270,6 +279,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <?php echo Yii::t("app", "Home") ?>
                     </a>
                 </div>
+
                 <!-- <li  @click="dividendsShow=true">分红</li> -->
                 <li class="header-own-list-contact" @click="showContact" style="display: none;"><?php echo Yii::t("app", "Contact Us") ?></li>
                 <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
@@ -299,8 +309,8 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                             <i class="rule-icon"></i>
                         </p>
                         <p class="sound-box">
-                            <i class="sound-open-icon"  @click="showHelpHint"></i>
-                            <i class="sound-close-icon"  @click="showHelpHint"></i>
+                            <i class="sound-open-icon"  @click="changeSound" v-show="isOpenSound"></i>
+                            <i class="sound-close-icon"  @click="changeSound" v-show="!isOpenSound"></i>
                         </p>
                         <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php
                         echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
