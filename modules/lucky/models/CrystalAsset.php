@@ -37,141 +37,105 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    public static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'gxcminer',
-    );
+    const OSS_CRYSTAL_ACTION = 'luckyminer_eos';
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PRIVATE_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PRIVATE KEY-----
-MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/
-1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2
-xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQ
-kzJzpdvMpdsoruQboPuA3H6FkjDklllO6rptRxYbbMBj8GG7toLI7DIa9fKdV1os
-3jfajaLlBsL/WWvGwZeQ0cQudgZ5ymB7aAT4ZwHrwQUbBKb89dm/qIsl3rO7Ks10
-8s4MShYJIKOTzIWB5RMA7oR1IiNrpGAjk8SSfyK2VF2O6ScAS5Glztg/UbaJwzih
-fvxPbibfAgMBAAECggEAWCX5mCtyiQpgFrfcEFAeClolYavFC/cOToZWSSwJhmMA
-5fMp47D0Dm145GMxZM3py61Z1qhO5+jtwYPEBAEArY7fsrrmFO6YbOF+1FUUZB9w
-wVFXwAC0mzv6YkwRd6k/Dt5R5fdzysr86lP7OM/aUDZ4p9locYOdFNBUku5JWH4K
-O5Bm2Jy5kMNbTgClp+9SDeI7sFb5mdZMnagXkLwXMbCBny+u/e1U3t58/0GlZn6G
-L00JZj/6t0cFLHO6jfI647WlcWiQYIas3dblEC25cZq/mlGBJpDbZ880K8s2ASsE
-dDHpLN+tTDWqSdXewjdPEDaQnEgnS3MqPFRbNlsSQQKBgQD1NoXlgzMF+78gLl4J
-UK0wrZQG1U1PftGuQvRb5s1awYbTTvxWgsQW4KAIJmO7pTWtfOKPumGdiGLoxRzG
-EO2nxsA5sSZsUCJDlMzZ+AAosk4bBjgZk73wpi7b2KJWCuk9mm+tB/tVJZT/UQ04
-wKD7v9SscwBVI9DYa8muDED4LwKBgQDlgwEH3+R2PogoT6RGIu+pElIOI1JN422f
-t5lW6FE+SCvomYj/i3RO55zqy6oz1oKwe4TE61FP0gAOn73DkBRYVjsENg8t+xts
-qgEtqdcSnlihP5MaE9C5GHVO1sMpC9lMvuTLbdN9pKuWSE0MgahuCe3FcMZT0l7i
-mfyLKZJgUQKBgA/n0HmZsAaUVMpml4ztIb7Fk5N55IDijgFKsIUBjJJ1eSRdvDp0
-UvnU6ix9KPzz825kamG+SjSosxm8J2ilknTOjItxdTeTXxWZIkyFLKV3I1/XYG4w
-SiLA9Msn2yfPn19ylAnaObBFNsv02vGydP6/a7Ef6IadQx+2pidW/iPbAoGAHg0C
-JIrPOiBD6atL4hcO9D8+2TUMwMAHiYMbo8J1aMdAYItB4dvblb1D0YZrObBbmkoB
-/1qkYeQoN8H4sdN6pnpb7dg6MpYPaDH2R4lWbMyo5CwT0bVIfgPS0EjUctpnUGIq
-SOyPZYMbKGk9FWcgq4/HPzPd8/m2jMsGwx3lWZECgYBJiYCNSWbWfSkhwGQTCnJC
-UGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Ji
-b9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9
-H8Od6FpR3G8+B3khagwl0w==
------END PRIVATE KEY-----"
-    );
+    const OSS_CRYSTAL_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmyNzRyPDyvVT+
+oSoRfMAptubP2erIpcSSRvyBDE6cUF18pLNEif5lBat0UmtAjb2qjgI/Q7EC0TE1
+y4UYohaoPaoInYgP6KrJNxHjtg6rmHOOM2IJF23iKU+G6Q7s6EomoLfcDDWCxk01
+KYvuZbrCDPbHsc5S1ZfOu7OcFrZshEl1ERG/ZB+ZlO5roxS5bWvE0KTwMBPqR3RX
+bN40LGbI4k2DhEp1TluzPEy3B/gfKd1snxsReDeqYFHTItU07oi6F9aAVygbsXuC
+HVZ5bb1QgvGxO7LWYtwDzybeVphW6EA+qwHbnhebcP0rNYfbigpELAVAUaGaYU18
+PE1PEhjvAgMBAAECggEAXPEoJPvOUebyO2dCUzZqu5RCMWflr2S5Ey7dvWhHUlJy
+lmgNwk8H5fHv5sWbIQEbxbSXSfwF42UCAFFm3SBOcfjTDTQEQ6FLsw+uN3AX4sX0
+9zRpGFnnERYmTC8J8zlLQRVlAAoJs9Of6NU7NmGYXlTtHMFYEc8XZswwvfXmOLfl
+C5M5RSoQUHKcUO+q43K7z2xh7gViFDpyr+ruxhl8JMRaF9GAdodwvW8XUmi1UqpY
+j1gE1Ek9hINqLtbsEVAwR4dq8NF0QgsXyXcvxjphRU6KbNPCwESalPZoZVX8KRr9
+LAgfpK6CW8KqnaadbjHhissA9HfHPFgYQ7mq+tEhGQKBgQDQ7XGpdsZB/HyN480I
+AoooZzgD+tIUNiQJUEIWy1VAYcgoM3UUk/pADXLCOv52oFd301qtOMuNrvgEtthA
+qL2QLnbY1cEPgkFkEio+rvotlqysKQA39ILGHcp6iLX+f9M250Ni2WT6LinJHc5G
+pAFqLzMR9ABFb4Onzt9qpgRkewKBgQDMXLGQQANyRy9u+w+mOatzS+41EBfEr1xv
+bzw6aO4DirqR58BdIIkOn+EaJq/uY0+t1eIBUhMKohANOP7DrdCa15oMSzsm86D2
+0UIIuy0f87XKazfRIQl1J+jATMAc6AChIOqkHPMsFtWzP13ark2kDTre/OEPbL2G
+TZ5H12v1HQKBgAwlYbA6aXg4l30gOzE2BJYougbxM/lc1Gd+NPliRMiDZsF/jFTv
+7WJ/5aYJC/YViEA9F05uuNa5z01m29eWd77EFMCyXJDsP6TzsWUHgx/XXJ59m7el
+DV07KiRJglsTT1Iny7EZdlddC6zXgMB2lGZ56/wlNUbUHtFIo5Btql+1AoGAUR/6
+3OiMdbEMg2HmtHXwObTKuwXIaauzZgkiP42n7oAD0CfPlSh1P/j3wwnYjSmfV8Kw
+FRYfuPjcpmMZv1Qgm1c7L+YtdSkBnPk03YJwR17Xq6MkZUBYIMnW+398Q/1VQqFu
+g/d6EOZ/rshY2ZaX+6fE1wBL13OzSL1HN/2sPYECgYEAweHy3kdFPBeGvF4S4b5a
+zUS8iUdW8uTFYyUEH2k/9OGTvsfupptJkAZ7+LEL90BZauIazKBHEfW/zUlNpEQZ
+pBXBw+WhQF+O3o11dw4o4aiOLfQgfD2vNil+V3Cj5zk3IXC4FlKjCDWmKIo2/nNi
++ooaDrOo6+Kms5avn9mdPN0=
+-----END PRIVATE KEY-----";
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PUBLIC_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHl
-BO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5l
-Q4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6Xb
-zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
-5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoW
-CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
-3wIDAQAB
------END PUBLIC KEY-----"
-    );
-
-    /**
-     * pay type
-     */
-    const OSS_CRYSTAL_PAY_CRYSTAL = 1; //pay crystal
-
-    /**
-     *
-     * settlement action by pay type
-     */
-
-    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/add',
-    );
-
-    /**
-     *
-     * query typy by pay type
-     */
-    public static $OSS_CRYSTAL_QUERY_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/query',
-    );
+    const OSS_CRYSTAL_PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApsjc0cjw8r1U/qEqEXzA
+Kbbmz9nqyKXEkkb8gQxOnFBdfKSzRIn+ZQWrdFJrQI29qo4CP0OxAtExNcuFGKIW
+qD2qCJ2ID+iqyTcR47YOq5hzjjNiCRdt4ilPhukO7OhKJqC33Aw1gsZNNSmL7mW6
+wgz2x7HOUtWXzruznBa2bIRJdRERv2QfmZTua6MUuW1rxNCk8DAT6kd0V2zeNCxm
+yOJNg4RKdU5bszxMtwf4HyndbJ8bEXg3qmBR0yLVNO6IuhfWgFcoG7F7gh1WeW29
+UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
+7wIDAQAB
+-----END PUBLIC KEY-----";
 
     /**
      *
      * OSS domain
      */
-    public $oss_domain;
+    private $oss_domain;
 
     /**
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    public $appid = "gxcminer";
+    private $appid = null;
 
     /**
      *
      * private key ,every game or other action ,you can get a private key from OSS SERVER (lujing)
      */
-    public $private_key = null;
-    public $public_key  = null;
-
-    /**
-     * type id
-     */
-    public $typeid = -1;
+    private $private_key = null;
+    private $public_key  = null;
 
     /**
      *
      * action pay type 
      */
-    public $pay_type         = null;
-    private static $instance = [];
+    private static $instance = false;
+    private $aop;
 
     /**
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
-    public static function getInstance($typeid = 0) {
-        if (!isset(self::$OSS_CRYSTAL_ACTION[$typeid]) || !isset(self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid])) {
-            throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
-        }
-        if (!isset(self::$instance[$typeid])) {
+    public static function getInstance() {
+        if (!self::$instance) {
             $instance              = new CrystalAsset();
-            $instance->appid       = self::$OSS_CRYSTAL_ACTION[$typeid];
-            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->typeid      = intval($typeid);
-            $domain                = Yii::$app->params['gxc_pay_domain'];
+            $instance->appid       = self::OSS_CRYSTAL_ACTION;
+            $instance->private_key = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->public_key  = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $domain                = Yii::$app->params['eos_pay_domain'];
             $domains               = [];
             if (!is_array($domain)) {
                 $domains[] = $domain;
             } else {
                 $domains = $domain;
             }
-            $instance->oss_domain    = $domains;
-            self::$instance[$typeid] = $instance;
+            $instance->oss_domain         = $domains;
+            $instance->aop                = new \app\modules\lucky\components\AopClient();
+            $instance->aop->rsaPrivateKey = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->aop->appId         = self::OSS_CRYSTAL_ACTION;
+            self::$instance               = $instance;
         }
-        return self::$instance[$typeid];
+        return self::$instance;
     }
 
     /**
@@ -234,7 +198,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      */
     public function getAssertByUserid($userid, $crypto = "GXC") {
         try {
-            $aop                = new \app\modules\lucky\components\AopClient();
+            $aop                = $this->aop;
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;
@@ -257,7 +221,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     }
                 }
             }
-            throw new Exception(" OSS 获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+            throw new Exception("获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
@@ -298,7 +262,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }
             $amount             = floor($amount * 1000) / 1000;
             $amount             = strval(sprintf("%01.3f", $amount));
-            $aop                = new \app\modules\lucky\components\AopClient();
+            $aop                = $this->aop;
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;
@@ -325,22 +289,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
-                    /**
-                      SUCCESS("100","成功"),
-                      PARAM_ERROR("101","参数不合法"),
-                      SIGN_ERROR("102","签名异常"),
-                      APP_ERROR("103","appid不正确"),
-                      ASSET_INSUFFICIENT("104","用户可用资产不足"),
-                      WITHDRAW_ERROR("105","提现异常，请联系客服"),
-                      UPDATE_ERROR("106","资产更新异常，请联系客服"),
-                      BALANCE_ERROR("107","商户无此资产信息或商户账户余额不足，请联系客服"),
-                      ASSETFLOW_ERROR("109","资产流水入库异常，请联系客服"),
-                      UNKNOW_ERROR("110","未知异常，请联系客服"),
-                      NODEPOSIT_ERROR("111","资金后台维护中，请稍后进行充值"),
-                      NOWITHDRAW_ERROR("112","资金后台维护中，请稍后进行提现"),
-                      NOBET_ERROR("113","后台维护中，请稍后下注娱乐"),
-                      NOSETTLE_ERROR("114","后台维护中，暂不支持结算"),
-                     */
                     switch ($result['code']) {
                         case 104:
                             return array('r' => 104, 'rd' => "余额不足");
@@ -388,78 +336,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }
-    }
-
-    public function getBlock($blockNum = false) {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . strval($blockNum);
-        $info  = $cache->get($key);
-        if (!$info) {
-            $curl = new \linslin\yii2\curl\Curl();
-            $curl->setOption(CURLOPT_TIMEOUT, 3);
-            $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
-            for ($i = 0; $i < 5; $i++) {
-                foreach ($this->oss_domain as $item) {
-                    $url = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
-                    $ret = $curl->get($url);
-                    if ($ret) {
-                        $ret = json_decode($ret, true);
-                        if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
-                            $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                            $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-                            $cache->set($key, $info, 1);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        if (!$blockNum && (time() - strtotime($info['blockTime'])) > 2) {
-            $gxc     = new GXCBlockService();
-            $blockid = $gxc->getFreshBlockId();
-            $gxcinfo = $gxc->getBlockInfo($blockid);
-            $info    = ['blockId' => $gxcinfo['blockId'], 'blockHash' => $gxcinfo['blockHash'], 'blockTime' => $gxcinfo['blockTime']];
-            $cache->set($key, $info, 1);
-        }
-        return $info;
-    }
-
-    /**
-     * 获取Block number Hash info
-     * @param type $blockNum
-     * @return boolean
-     */
-    public function getHash($blockNum = false) {
-        for ($i = 0; $i < 20; $i++) {
-            $ret = $this->getBlock($blockNum);
-            if ($ret) {
-                return $ret;
-            }
-            sleep(1);
-        }
-        return false;
-    }
-
-    /**
-     * 获取最新区块
-     * @return type
-     * @throws \Exception
-     */
-    public function getNowBlock() {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . "blockinfo";
-        $binfo = $cache->get($key);
-        if (!$binfo) {
-            for ($i = 0; $i < 10; $i++) {
-                $binfo = $this->getBlock();
-                if ($binfo) {
-                    $cache->set($key, $binfo, 1);
-                    return $binfo;
-                }
-            }
-            throw new \Exception("Get Block Num error!");
-        }
-        return $binfo;
     }
 
 }

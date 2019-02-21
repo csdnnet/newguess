@@ -472,7 +472,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
         $result               = array_slice($toplist, 0, 10);
         $totalcost            = 0;
-        $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+        $crystalassetinstance = CrystalAsset::getInstance();
         if ($result && count($result)) {
             foreach ($result as $rank => $user) {
                 $result[$rank]['rank'] = $rank + 1;

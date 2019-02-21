@@ -153,7 +153,7 @@ class JewelController extends SiteController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -349,7 +349,7 @@ class JewelController extends SiteController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -662,7 +662,7 @@ class JewelController extends SiteController {
                         80105 => 1.49, 66750 => 1.18, 72551 => 1
                     ];
                     if (isset($list[$userid])) {
-                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                        $crystalAsset = CrystalAsset::getInstance();
                         $backamount   = floor($list[$userid] * 1000) / 1000;
                         $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
                         $ret          = ['r' => 100, 'rd' => "平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段前100局内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计27人，总返奖额度为5524GXC），返还您{$backamount}GXC，点击确认查收"];
@@ -679,7 +679,7 @@ class JewelController extends SiteController {
                         75263 => 199.77
                     ];
                     if (isset($list[$userid])) {
-                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                        $crystalAsset = CrystalAsset::getInstance();
                         $backamount   = floor($list[$userid] * 1000) / 1000;
                         $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
                         $ret          = ['r' => 100, 'rd' => "平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段前100局内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计27人，总返奖额度为5524GXC），返还您{$backamount}GXC，点击确认查收"];
@@ -1000,7 +1000,7 @@ class JewelController extends SiteController {
                 $cache = Yii::$app->redisCache;
                 $asset = $cache->get(__FUNCTION__ . $userid);
                 if (!$asset) {
-                    $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
+                    $asset = CrystalAsset::getInstance()->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
                 $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r'      => 0,
@@ -1281,7 +1281,7 @@ class JewelController extends SiteController {
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
             }
             $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ca     = CrystalAsset::getInstance();
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -1316,7 +1316,7 @@ class JewelController extends SiteController {
                 return array('r' => -2, 'rd' => "提现额小于1，无法提现");
             }
             $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ca     = CrystalAsset::getInstance();
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
