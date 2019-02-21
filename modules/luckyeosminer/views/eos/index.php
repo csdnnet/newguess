@@ -252,10 +252,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                     </a>
                 </div>
                 <div class="header-own-list-lang">
-                    <a @click="" class="header-own-list-lang-cn">
+                    <a @click="isShowChooseLang=!isShowChooseLang" class="header-own-list-lang-cn">
                         中文
                     </a>
-                    <a class="header-own-list-lang-en">
+                    <a class="header-own-list-lang-en" v-show="isShowChooseLang">
                         English
                     </a>
                 </div>

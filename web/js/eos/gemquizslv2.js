@@ -118,7 +118,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
-
+            isShowChooseLang: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
