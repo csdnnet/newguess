@@ -129,10 +129,10 @@ class TGameUser extends CGameActiveRecord {
         $redis    = Yii::$app->redisCache;
         $userinfo = $redis->get(__METHOD__ . $userid);
         if (!$userinfo) {
-            $r = GXCApi::getUserInfo($userid);
-            if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__METHOD__ . $userid, $r['data'], 3 * 60);
-                return $r['data'];
+            $r = self::getGameUserInfoByUserid($userid);
+            if ($r) {
+                $redis->set(__METHOD__ . $userid, $r, 3 * 60);
+                return $r;
             }
             return false;
         } else {
@@ -145,17 +145,13 @@ class TGameUser extends CGameActiveRecord {
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $result = GXCApi::getShareCode($user_id);
-        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
-            $code    = $result['data'];
-            $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
-            $command = self::getDb()->createCommand($sql);
-            $command->bindParam(":code", $code);
-            $command->bindParam(":id", $user_id);
-            $command->execute();
-            return $code;
-        }
-        return false;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
+        $command = self::getDb()->createCommand($sql);
+        $command->bindParam(":code", $code);
+        $command->bindParam(":id", $user_id);
+        $command->execute();
+        return $code;
     }
 
     public static function isFresh($userid, $date) {
