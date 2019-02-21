@@ -27,8 +27,8 @@
         network: {
             protocol: "https",
             blockchain: "eos",
-            host: "api.eospark.com",
-            // host: "mainnet.meet.one",
+            // host: "api.eospark.com",
+            host: "mainnet.meet.one",
             // host: "mainnet.eoscannon.io",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
@@ -507,7 +507,7 @@
                     return;
                 }
                 if (islogin) {
-                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo + '?apikey=a9564ebc3289b7a14551baf8ad5ec60a', {}, {emulateJSON: true, timeout: 500})
+                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, {emulateJSON: true, timeout: 500})
                             .then(function (res) {
                                 self.curBlockNum = res.body.head_block_num;
                                 oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);

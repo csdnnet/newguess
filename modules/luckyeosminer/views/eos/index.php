@@ -298,6 +298,10 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         <p class="account-rule-box" @click="showHelpHint">
                             <i class="rule-icon"></i>
                         </p>
+                        <p class="sound-box">
+                            <i class="sound-open-icon"  @click="showHelpHint"></i>
+                            <i class="sound-close-icon"  @click="showHelpHint"></i>
+                        </p>
                         <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php
                         echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
                         ?>' style="display: none;"></a>
