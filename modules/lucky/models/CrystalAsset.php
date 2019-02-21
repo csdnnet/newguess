@@ -197,6 +197,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return int  the result
      */
     public function getAssertByUserid($userid, $crypto = "EOS") {
+        return array('r' => 0, 'rd' => 'OK', 'crypto' => 1000);
         try {
             $aop                = $this->aop;
             $aop->rsaPrivateKey = $this->private_key;
