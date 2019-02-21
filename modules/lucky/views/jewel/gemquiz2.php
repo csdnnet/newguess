@@ -231,7 +231,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
                     <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
@@ -325,7 +325,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf"  @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> EOS</div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
@@ -334,7 +334,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                         </div>
                         <button class="account-pay" @click="showPaypop">充值</button>
                         <div class="payarea">
@@ -342,7 +342,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                                 &nbsp;
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p> 
+                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p> 
                                     </div>
                                 </div>
                             </div>
@@ -636,7 +636,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                             <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                            <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
+                            <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
 
                             <p>(GXC链上处理将在3s左右自动入账)</p>
 
@@ -676,7 +676,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     <!-- 选项 -->
                     <div class="pay-type-box">
                         <p class="pay-name">支付类型</p>
-                        <p class="pay-select">GXC</p>
+                        <p class="pay-select">EOS</p>
                     </div>
                     <!-- 数 -->
                     <div class="pay-num-box">
@@ -692,7 +692,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     <a class="cun-pop-close" @click="hideCouponPop"></a>
                     <div class="cun-pop-intro">
                         <p>代金券限量抢</p>
-                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
+                        <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;EOS</span></p>
                         <p class="cou-pop-time">有效期：3日</p>
                         <p class="cou-pop-limit">每人限领一张</p>
                     </div>

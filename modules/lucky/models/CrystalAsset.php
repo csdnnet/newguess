@@ -196,7 +196,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @param int $userid user id
      * @return int  the result
      */
-    public function getAssertByUserid($userid, $crypto = "GXC") {
+    public function getAssertByUserid($userid, $crypto = "EOS") {
         try {
             $aop                = $this->aop;
             $aop->rsaPrivateKey = $this->private_key;
@@ -229,7 +229,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         }
     }
 
-    public function getAmountByUserid($userid, $crypto = "GXC") {
+    public function getAmountByUserid($userid, $crypto = "EOS") {
         $r = $this->getAssertByUserid($userid, $crypto);
         if ($r['r'] == 0) {
             return $r['crypto'];
@@ -255,7 +255,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return type
      * @throws Exception
      */
-    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
+    public function harvest($userid, $type, $amount = 0, $assetCode = "EOS", $orderId = null, $ext = '') {
         try {
             if (abs($amount) < 0.01) {
                 return array('r' => 0, 'rd' => 'OK');

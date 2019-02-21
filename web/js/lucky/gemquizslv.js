@@ -578,7 +578,7 @@ var dataRender = function (callback) {
                                 setTimeout(function () {
                                     Ani.gem(turnId, data.my, _myturn, _result);
                                     if (genFloat(_godNum) > 0.01) {
-                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC');
+                                        textNotice.html('恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS');
                                     } else {
                                         textNotice.html('上局无人猜中');
                                     }

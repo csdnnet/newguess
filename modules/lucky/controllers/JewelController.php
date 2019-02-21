@@ -1183,7 +1183,7 @@ class JewelController extends SiteController {
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "EOS");
             switch ($ret['r']) {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
@@ -1218,7 +1218,7 @@ class JewelController extends SiteController {
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "EOS");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");

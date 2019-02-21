@@ -504,7 +504,7 @@
                                                 /*根据开奖结果添加水晶样式*/
                                                 self.gem();
                                                 if (genFloat(_godNum) > 0.1) {
-                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
                                                 } else {
                                                     self.textNotice = '上局无人猜中';
                                                 }
