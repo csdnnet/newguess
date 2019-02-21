@@ -551,7 +551,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         }
                     } else {
                         $lastsult = $comresult;
-                        if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
+                        if ($status < TGuessJewelRound::STATUS_GUESSING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
                             $r = $comresult['turnid'] == 1 ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
@@ -567,7 +567,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
                             'turnid'    => $tid,
-                            'top'       => $this->getToplist($account, $rid, $tid, $status, 2),
+                            'top'       => $this->getToplist($account, $rid, $tid, 2),
                             'round'     => $this->getRoundList($rid, $status),
                             'status'    => $status,
                             'chess'     => intval($lastsult['resultboxid'])
@@ -622,7 +622,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
-                        $ret['pool'] = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
+                        $ret['pool'] = $this->eosservice->getBalance("luckyminers1");
+                        ; //$guessjewelconfig ? $guessjewelconfig['income'] : 0;
                         $ret['r']    = 0;
                         $ret['rd']   = "OK";
                     }
@@ -762,9 +763,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * @param type $num
      * @return type
      */
-    protected function getToplist($account, $roundid, $turnid, $status, $num = 2) {
+    protected function getToplist($account, $roundid, $turnid, $num = 2) {
         $top   = [];
-        $round = TGuessJewelRound::getRound($roundid, $turnid, $status);
+        $round = TGuessJewelRound::getRound($roundid, $turnid);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
             $r = $roundid;
             $t = $turnid;

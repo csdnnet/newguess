@@ -84,7 +84,7 @@ class LuckyeosminerController extends Controller {
         $time    = time();
         $pid     = getmypid();
         $logfile = ($this->isWin() ? Yii::getAlias("@runtime") : "/data" ) . "/logs/" . self::GAME_NAME . "_collectBet_" . date("Ymd") . ".log";
-        $console = system('ps -ef|grep php|grep -w luckyeosminer/collect-bet|wc -l');
+        $console = system('ps -ef|grep php|grep -w luckyeosminer/collect-bet | wc -l');
         $count   = intval($console);
         if ($count > 2) {
             //最多100个任务同时进行,
@@ -110,6 +110,7 @@ class LuckyeosminerController extends Controller {
                 $ctime         = time();
                 $data          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
                 $list          = FALSE;
+                var_dump($data);
                 if ($data && $data['r'] == 0) {
                     $list  = $data['data'];
                     $count = count($list);
