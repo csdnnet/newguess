@@ -507,7 +507,7 @@
                     return;
                 }
                 if (islogin) {
-                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, {emulateJSON: true, timeout: 500})
+                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo + '?apikey=a9564ebc3289b7a14551baf8ad5ec60a', {}, {emulateJSON: true, timeout: 500})
                             .then(function (res) {
                                 self.curBlockNum = res.body.head_block_num;
                                 oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
