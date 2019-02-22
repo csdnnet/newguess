@@ -90,7 +90,6 @@ class TGameUser extends CGameActiveRecord {
         $sql     = "insert into " . self::tableName() . "(userid,nickname,code,ctime,shared)value(:userid,:nickname,:code,:ctime,:shared)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $userid);
-        $command->bindParam(":token", $token);
         $command->bindParam(":nickname", $nickname);
         $command->bindParam(":code", $code);
         $command->bindParam(":ctime", $ctime);
