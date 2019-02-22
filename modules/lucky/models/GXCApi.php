@@ -44,7 +44,7 @@ class GXCApi {
             if ($info && $info['code']==100) {
                 $userinfo = $info['data'];
                 $cache->set($key, $userinfo, 10);
-                return $info;
+                return $userinfo;
             }
         }
 
