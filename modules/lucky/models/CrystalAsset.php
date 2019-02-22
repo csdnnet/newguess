@@ -264,7 +264,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             $oldamount = $this->getAmountByUserid($userid, $crypto);
             $curl      = new \linslin\yii2\curl\Curl();
             foreach ($this->oss_domain as $item) {
-                $url = "{$item}/lbank/user/deposit";
+                $url = "{$item}/lbank/deposit";
                 if (in_array($type, [self::HAVEST_TYPE_GET, self::HAVEST_TYPE_WITHDRAW, self::HAVEST_TYPE_RETURN_AWARD, self::HAVEST_TYPE_SHARED_AWARD])) {
                     $url = "{$item}/lbank/user/withdraw";
                 }
