@@ -98,4 +98,6 @@ return [
     "No one guessed the last game"                                         => "No one guessed the last game",
     "Round board"                                                          => "Round board",
     "Start block"                                                          => "Start block",
+    "Time"                                                                 => "Time",
+    "Sure"                                                                 => "Sure",
 ];

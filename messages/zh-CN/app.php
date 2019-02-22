@@ -99,4 +99,6 @@ return [
     "No one guessed the last game"                                         => "上局无人猜中",
     "Round board"                                                          => "轮局",
     "Start block"                                                          => "开始区块",
+    "Time"                                                                 => "时间",
+    "Sure"                                                                 => "确定",
 ];
