@@ -76,7 +76,7 @@ class EOSBlockService extends \app\models\BlockService {
                 if ($info_base) {
                     $info = json_decode($info_base, true);
                     if ($info && $info['errno'] == 0) {
-                        $data = $info['data'];
+                        $data       = $info['data'];
                         $block_info = $this->formatBlockInfo($blockNum, $data);
                         $this->setCache($idkey, $block_info, 60);
                         return $block_info;
@@ -138,7 +138,9 @@ class EOSBlockService extends \app\models\BlockService {
                 if ($info && $info['errno'] == 0) {
                     $data = $info['data'];
                     $time = $this->get_date_format($data['timestamp']); //$info['block_num']
-                    return ['blockId' => $data['block_num'], 'blockHash' => $data['id'], 'blockTime' => $time];
+                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
+                        return ['blockId' => $data['block_num'], 'blockHash' => $data['id'], 'blockTime' => $time];
+                    }
                 }
             }
             usleep(100000);
