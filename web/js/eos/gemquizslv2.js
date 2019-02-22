@@ -151,6 +151,7 @@
             autoturn: {1: 0.20, 2: 0, 3: 0, 4: 0}, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
+            betLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
@@ -409,6 +410,11 @@
                         return;
                     }
 
+                    if (self.betLock) {
+                        self.popTip('等待上次投注');
+                        return;
+                    }
+                    self.betLock = true;
                     window.eosClient.transaction(
                             {
                                 actions: [
@@ -435,9 +441,10 @@
                         self.popTip('投入成功');
                         self.getPep();
                         self.setTurnDefault();
-                        console.log(1, self.turncostArr)
+                        self.betLock = false;
                     }).catch(err => {
                         console.log(err);
+                        self.betLock = false;
                     });
                 } else {
                     self.popTip('请登录');

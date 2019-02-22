@@ -266,7 +266,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>    
                 <div class="header-own-list-bonus">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        分红
+                        <?php echo Yii::t("app", "Dividend",[], $lang) ?>
                     </a>
                 </div>                
                 <div class="header-own-list-invitation">
