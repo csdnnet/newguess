@@ -22,6 +22,9 @@ html,body{ height:100%;}
 .header-own-list-bonus {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-invitation {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
 .header-own-list-hone {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
+.header-own-list-lang {font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right; }
+.header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
+.header-own-list-lang-en { position: relative; top: -15px; background:url(/img/eos/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #fff; line-height: 60px; width: 100px; text-align: center; float: right;  }
 .contactus p{ display: block; margin: 10px 0px 5px 0px; position: absolute; float: left; width: 750px; height: 62px; font-size: 32px; color: #fff; text-align:center; line-height: 62px;}
 
 .prize{ position:absolute; right:4px; top:0; z-index:100;} /*20160317*/
@@ -346,6 +349,10 @@ html,body{ height:100%;}
 }
 .timecal{ margin-top:5px; font-size:18px;}
 .timecal em{ margin-left:5px; color:#f00;}
+
+.sound-box{ position: absolute; top: 60px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #fff; }
+.sound-open-icon{ display: inline-block; background:url(/img/eos/gemquiz/sound_open.png?v=2) no-repeat; background-size: 100% 100%; width: 100%; height: 100%;}
+.sound-close-icon{ display: inline-block; background:url(/img/eos/gemquiz/sound_close.png?v=2) no-repeat; background-size: 100% 100%; width: 100%; height: 100%;}
 
 .handler-toggle,.handler-toggle em,.btn-quiz-recharge{ background:url(/img/miner/gemquiz/spr_ectbtn.png?v=2) no-repeat; background-size:150px auto; overflow:hidden;}/*20160309*/
 .handler-toggle{ position:absolute; right:0; top:-2px; box-sizing:border-box; padding:3px; width:144px; height:50px; background-position:0 -100px;}/*20160309*/

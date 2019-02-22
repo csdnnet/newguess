@@ -27,6 +27,7 @@
         network: {
             protocol: "https",
             blockchain: "eos",
+            // host: "api.eospark.com",
             host: "mainnet.meet.one",
             // host: "mainnet.eoscannon.io",
             port: 443,
@@ -92,7 +93,7 @@
             lsround: false,
             isTimeDown: false,
             ischarging: false,
-
+            isOpenSound: true,
             lockGetVoucher: false,
 
             /** [pop isvisible] */
@@ -117,7 +118,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
-
+            isShowChooseLang: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -176,8 +177,14 @@
             Vue.http.options.timeout = 5000;
         },
         mounted: function () {
+            var isOpenSound = getCookie('isOpenSound');
             this.$refs.music.src = '/audio/bg.mp3';
-            this.$refs.music.play();
+            if(isOpenSound === 'true'){
+                this.isOpenSound = true;
+                this.$refs.music.play();
+            }else{
+                this.isOpenSound = false;
+            }
         },
         computed: {
             reverseround: function () {
@@ -584,28 +591,29 @@
                     return;
                 }
                 this.$http.post(oInterface.getData, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            switch (ret.body.r) {
-                                case 0:
-                                    var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
-                                    _tid = parseInt(data.turnid);
-                                    if (self.turnId !== _tid) {
-                                        self.turnId = _tid;
-                                        self.getHistory();
-                                        self.isRe = true;
-                                    }
-                                    self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
-                                    self.myturn = data.myturn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.result = data.chess;
-                                    self.turn = data.turn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.my = data.my || 0;
-                                    self.round = data.round;
-                                    self.lastround = data.lastround;
-                                    self.roundId = data.roundid;
-                                    self.curBlockNum = data.block_info.blockid;
-                                    self.lockBlockNum = data.block_info.end_block;
-                                    self.openBlockNum = data.block_info.settlement_block;
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
+                                _tid = parseInt(data.turnid);
+                                if (self.turnId !== _tid) {
+                                    self.turnId = _tid;
+                                    self.getHistory();
+                                    self.isRe = true;
+                                }
+                                self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
+                                self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                self.result = data.chess;
+                                self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                self.my = data.my || 0;
+                                self.round = data.round;
+                                self.lastround = data.lastround;
+                                self.roundId = data.roundid;
+                                // self.curBlockNum = data.block_info.blockid;
+                                self.lockBlockNum = data.block_info.end_block;
+                                self.openBlockNum = data.block_info.settlement_block;
+
 
 
                                     self.thisround = data.thisround;
@@ -1083,6 +1091,16 @@
                 this.curVarHistory = data;
                 this.$refs.hcopyhash.setAttribute('data-clipboard-text', this.curVarHistoryBlockHash);
             },
+            changeSound: function(){
+                this.isOpenSound = !this.isOpenSound;
+                if(this.isOpenSound){
+                    setCookie('isOpenSound',true);
+                    this.$refs.music.play();
+                }else{
+                    setCookie('isOpenSound',false);
+                    this.$refs.music.pause();
+                }
+            }
         }
     });
 
@@ -1170,6 +1188,36 @@
             }
             orun = setTimeout(run, 40);
         })();
+    }
+
+    function getCookie(name) {
+        var _start, _end;
+        if (document.cookie.length > 0) {
+            _start = document.cookie.indexOf(name + "=");
+            if (_start != -1) {
+                _start = _start + name.length + 1;
+                _end = document.cookie.indexOf(";", _start);
+                if (_end == -1) {
+                    _end = document.cookie.length;
+                }
+                return unescape(document.cookie.substring(_start, _end));
+            }
+        }
+        return "";
+    }
+
+    function setCookie(name, value, daysToLive) {
+        var _cookie = name + "=" + encodeURIComponent(value);
+        var _nowDate = new Date();
+        if (typeof daysToLive === "number") {
+            _cookie += ";max-age=" + (daysToLive * 60 * 60 * 24);
+        } else {
+            _nowDate.setHours(23);
+            _nowDate.setMinutes(59);
+            _nowDate.setSeconds(59);
+            _cookie += ";expires=" + _nowDate.toUTCString();
+        }
+        document.cookie = _cookie;
     }
 
     function loadImage(arr, callback) {
