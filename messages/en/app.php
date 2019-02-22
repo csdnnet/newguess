@@ -96,4 +96,5 @@ return [
     "Valid Until"                                                          => "Valid Until",
     "Dividend"                                                             => "Dividend",
     "No one guessed the last game"                                         => "No one guessed the last game",
+    "Round board"                                                          => "Round board",
 ];
