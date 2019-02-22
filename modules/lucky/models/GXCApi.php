@@ -24,13 +24,13 @@ class GXCApi {
     }
 
     public static function getAuthUrl() {
-//        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
-//        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-//        if ($shared) {
-//            return self::getHost() . "/blockcity/auth/authorize?shared=" . $shared;
-//        }
-//        return self::getHost() . "/blockcity/auth/authorize";
-        return "#";
+        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
+        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+        $code   = CUtil::getRequestParam('default', 'code', 0);
+        if ($shared) {
+            return self::getHost() . "/lbank/auth/callback?code={$code}&shared=" . $shared;
+        }
+        return self::getHost() . "/lbank/auth/callback?code={$code}";
     }
 
     public static function getCheckToken($token) {
@@ -39,10 +39,9 @@ class GXCApi {
         $info  = $cache->get($key);
         if (!$info) {
             $curl = new \linslin\yii2\curl\Curl();
-            $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
-            $info = $curl->get($url);
+            $url  = self::getHost() . "/lbank/auth/token";
+            $info = $curl->setPostParams(['token' => $token])->post($url, false);
             if ($info) {
-                $info = json_decode($info, true);
                 $cache->set($key, $info, 10);
                 return $info;
             }

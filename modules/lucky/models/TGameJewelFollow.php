@@ -101,7 +101,7 @@ class TGameJewelFollow extends CGameActiveRecord {
             $tablename  = self::tableName();
             $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid,userid,type, cost,des,ctime,orderid,shared)VALUE (:roundid, :turnid, :userid, :type,:cost,:des,:ctime,:orderid,:extint)";
+            $sql        = "insert into {$tablename}(roundid, turnid,userid,type, cost,des,ctime,orderid,shared)VALUE (:roundid, :turnid, :userid, :type,:cost,:des,:ctime,:orderid,:shared)";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);

@@ -1333,7 +1333,7 @@ class JewelController extends SiteController {
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
                 $time   = time();
-                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and extint>0 group by extint";
+                $sql    = "select shared as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and cost>0 group by shared";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                 if ($result && count($result)) {
@@ -1342,14 +1342,14 @@ class JewelController extends SiteController {
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['userid'];
-                        $info               = GXCApi::getUserInfo($uid);
-                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                        $info               = TGameUser::getDetailInfo($uid);
+                        $nickname           = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                         $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }
                 }
                 $time   = strtotime("-1 month", time());
-                $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint>0 group by extint";
+                $sql    = "select shared as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and cost>0 group by shared";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($result && count($result)) {
                     foreach ($result as $i => $value) {
@@ -1357,8 +1357,8 @@ class JewelController extends SiteController {
                         $rst['sharedaward'] = $value['sharedaward'];
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['userid'];
-                        $info               = GXCApi::getUserInfo($uid);
-                        $nickname           = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                        $info               = TGameUser::getDetailInfo($uid);
+                        $nickname           = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                         $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }
@@ -1384,11 +1384,11 @@ class JewelController extends SiteController {
                 $lastrecord = $filecache->get(__METHOD__ . $userid . $shareid);
                 if (!$lastrecord) {
                     $time       = time();
-                    $sql        = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
+                    $sql        = "select roundid,turnid,cost,shared as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and shared={$shareid} order by ctime desc limit 30";
                     $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
                     $time    = strtotime("-1 month", time());
-                    $sql     = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
+                    $sql     = "select roundid,turnid,cost,shared as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and shared={$shareid} order by ctime desc limit 30";
                     $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                     if ($lrecord) {
                         foreach ($lrecord as $id => $value) {

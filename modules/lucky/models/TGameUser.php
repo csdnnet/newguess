@@ -25,51 +25,34 @@ class TGameUser extends CGameActiveRecord {
     }
 
     public static function getTableName() {
-        $logTableName = 't_game_user';
+        $tableName = 't_game_user';
         $db           = self::getDb();
         try {
-            $db->createCommand("SHOW FULL COLUMNS FROM  $logTableName")->queryAll();
+            $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
         } catch (Exception $e) {
             $command      = $db->createCommand();
-            $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
-            $command->createTable($logTableName, array(
-                'id'       => 'pk',
+            $tableOptions = "  CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
+            $command->createTable($tableName, array(
                 'userid'   => 'varchar(64) NOT NULL',
-                'uuid'     => 'varchar(64) NOT NULL',
                 'status'   => "int(11) DEFAULT '1'",
-                'cost'     => 'decimal(20,8) default 0',
-                'ctime'    => 'int(11) default 0',
                 'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
-                'extint'   => 'int(11) default 0',
+                'ctime'    => 'int(11) default 0',
+                'utime'   => 'int(11) default 0',
+                'shared'  => 'varchar(64) default ""',
                 'code'     => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
-            $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
+            $command->addPrimaryKey($tableName . "_key", $tableName, array('userid'))->execute();
+            $command->createIndex("index_code", $tableName, array('code'))->execute();
         }
-        return $logTableName;
-    }
-
-    public static function getGameUserInfoByUid($UID) {
-        $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $UID);
-        if (!$userinfo) {
-            $sql      = "select * from " . self::tableName() . " where userid=:userid ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":userid", $UID)->queryOne();
-            if ($userinfo && isset($userinfo['id'])) {
-                $redis->set(__METHOD__ . $UID, $userinfo, 3 * 60);
-                return $userinfo;
-            }
-            return false;
-        } else {
-            return $userinfo;
-        }
+        return $tableName;
     }
 
     public static function getGameUserInfoByUserid($userid) {
         $redis    = Yii::$app->redisCache;
         $userinfo = $redis->get(__METHOD__ . $userid);
         if (!$userinfo) {
-            $sql      = "select * from " . self::tableName() . " where id=:id ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            $sql      = "select * from " . self::tableName() . " where userid=:userid ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":userid", $userid)->queryOne();
             if ($userinfo && isset($userinfo['id'])) {
                 $redis->set(__METHOD__ . $userid, $userinfo, 3 * 60);
                 return $userinfo;
@@ -80,46 +63,30 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-    public static function getUserIdByUID($UID) {
-        $r = self::getGameUserInfoByUid($UID);
-        if ($r && isset($r['id'])) {
-            return $r['id'];
-        }
-        return false;
-    }
-
-    public static function getUIDByUserId($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
-        if ($r) {
-            return $r['userid'];
-        }
-        return false;
-    }
 
     public static function getSharedByUserId($user_id) {
         $r = self::getGameUserInfoByUserid($user_id);
         if ($r) {
-            return $r['extint'];
+            return $r['shared'];
         }
         return false;
     }
 
-    public static function updateGameUser($UID, $uuid, $shared = 0) {
+    public static function updateGameUser($userid, $nickname='unknown',$shared = 0) {
         $start   = microtime(true);
-        $code    = 0;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
-        $sql     = "insert into " . self::tableName() . "(userid,uuid,code,ctime,extint)value(:userid,:uuid,:code,:ctime,:extint)";
+        $sql     = "insert into " . self::tableName() . "(userid,nickname,code,ctime,shared)value(:userid,:nickname,:code,:ctime,:shared)";
         $command = self::getDb()->createCommand($sql);
-        $command->bindParam(":userid", $UID);
-        $command->bindParam(":uuid", $uuid);
+        $command->bindParam(":userid", $userid);
+        $command->bindParam(":nickname", $nickname);
         $command->bindParam(":code", $code);
         $command->bindParam(":ctime", $ctime);
-        $command->bindParam(":extint", $shared);
+        $command->bindParam(":shared", $shared);
         $r       = $command->execute();
         if ($r) {
-            $userid = self::getUserIdByUID($UID);
             $code   = self::getSharedCodeByUserid($userid);
-            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$UID},$uuid,$shared", microtime(TRUE) - $start, 'info', __METHOD__);
+            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$userid},$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }
         return false;
@@ -140,16 +107,16 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-    public static function getSharedCodeByUserid($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
+    public static function getSharedCodeByUserid($userid) {
+        $r = self::getGameUserInfoByUserid($userid);
         if ($r && $r['code']) {
             return $r['code'];
         }
         $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
-        $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
+        $sql     = "update " . self::tableName() . " set code=:code where userid=:userid ";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":code", $code);
-        $command->bindParam(":id", $user_id);
+        $command->bindParam(":userid", $userid);
         $command->execute();
         return $code;
     }
