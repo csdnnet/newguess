@@ -53,7 +53,7 @@ class JewelController extends SiteController {
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
             }
-            //return $this->redirect(GXCApi::getAuthUrl());
+            return $this->redirect(GXCApi::getAuthUrl());
         }
         $user_id = $this->get_user_id();
 
@@ -77,7 +77,7 @@ class JewelController extends SiteController {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403) {
-            // return $this->redirect(GXCApi::getAuthUrl());
+            return $this->redirect(GXCApi::getAuthUrl());
         }
 
         $user_id   = $this->get_user_id();
@@ -97,7 +97,7 @@ class JewelController extends SiteController {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 403) {
-            //  return $this->redirect(GXCApi::getAuthUrl());
+            return $this->redirect(GXCApi::getAuthUrl());
         }
 
         $user_id   = $this->get_user_id();
@@ -121,16 +121,16 @@ class JewelController extends SiteController {
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
 
-            if ($money < 0.5) {
+            if ($money < TGuessJewelRound::MIN_BET) {
                 return $ret = [
                     'r'  => -1,
-                    'rd' => '投入最低为0.5'
+                    'rd' => '投入最低为' . TGuessJewelRound::MIN_BET
                 ];
             }
-            if ($money > 100) {
+            if ($money > TGuessJewelRound::MAX_BET) {
                 return $ret = [
                     'r'  => -1,
-                    'rd' => '最高投入为100'
+                    'rd' => '最高投入为' . TGuessJewelRound::MAX_BET
                 ];
             }
             try {
@@ -151,10 +151,10 @@ class JewelController extends SiteController {
                     $cost      = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
-                        if (floatval($comresult["box{$id}"]) + $money > 100) {
+                        if (floatval($comresult["box{$id}"]) + $money > TGuessJewelRound::MAX_BET) {
                             return $ret = [
                                 'r'  => -1,
-                                'rd' => '单局每个矿石最高投入为100'
+                                'rd' => '单局每个矿石最高投入为'. TGuessJewelRound::MAX_BET
                             ];
                         }
                     }

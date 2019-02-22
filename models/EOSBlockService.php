@@ -118,7 +118,9 @@ class EOSBlockService extends \app\models\BlockService {
                 $info = json_decode($info_base, true);
                 if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
                     $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
-                    return ['blockId' => $info['head_block_num'], 'blockHash' => $info['head_block_id'], 'blockTime' => $time];
+                    if (microtime(TRUE) - $time < 2 * $this->deltaBlockTime()) {
+                        return ['blockId' => $info['head_block_num'], 'blockHash' => $info['head_block_id'], 'blockTime' => $time];
+                    }
                 }
             }
         }
@@ -157,7 +159,8 @@ class EOSBlockService extends \app\models\BlockService {
         $idkey    = $this->blockLastKey();
         $lastinfo = $this->getLatestBlock();
         if ($lastinfo) {
-            $this->setCache($idkey, $lastinfo, 1);
+            $lastinfo['cache_time'] = microtime(TRUE);
+            $this->setCache($idkey, $lastinfo, 60);
             return $lastinfo['blockId'];
         }
         return FALSE;
@@ -177,9 +180,10 @@ class EOSBlockService extends \app\models\BlockService {
         $idkey    = $this->blockLastKey();
         $lastinfo = $this->getCache($idkey);
         if ($lastinfo) {
-            $deltatime = $this->deltaBlockTime();
-            $delta     = microtime(true) - $lastinfo['blockTime'];
-            if (!$fresh && $lastinfo && $delta < $deltatime) {
+            $deltatime  = $this->deltaBlockTime();
+            $cache_time = $lastinfo['cache_time'];
+            $delta      = microtime(true) - $cache_time;
+            if (!$fresh && $lastinfo && $delta < 0.3) {
                 return $lastinfo['blockId'];
             }
         }

@@ -26,7 +26,7 @@ class TGameUser extends CGameActiveRecord {
 
     public static function getTableName() {
         $tableName = 't_game_user';
-        $db           = self::getDb();
+        $db        = self::getDb();
         try {
             $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
         } catch (Exception $e) {
@@ -37,8 +37,8 @@ class TGameUser extends CGameActiveRecord {
                 'status'   => "int(11) DEFAULT '1'",
                 'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
                 'ctime'    => 'int(11) default 0',
-                'utime'   => 'int(11) default 0',
-                'shared'  => 'varchar(64) default ""',
+                'utime'    => 'int(11) default 0',
+                'shared'   => 'varchar(64) default ""',
                 'code'     => 'varchar(32) default NULL'
                     ), $tableOptions)->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('userid'))->execute();
@@ -63,7 +63,6 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-
     public static function getSharedByUserId($user_id) {
         $r = self::getGameUserInfoByUserid($user_id);
         if ($r) {
@@ -72,7 +71,7 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
-    public static function updateGameUser($userid, $nickname='unknown',$shared = 0) {
+    public static function updateGameUser($userid, $nickname = 'unknown', $shared = 0) {
         $start   = microtime(true);
         $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
@@ -85,7 +84,7 @@ class TGameUser extends CGameActiveRecord {
         $command->bindParam(":shared", $shared);
         $r       = $command->execute();
         if ($r) {
-            $code   = self::getSharedCodeByUserid($userid);
+            $code = self::getSharedCodeByUserid($userid);
             \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$userid},$shared", microtime(TRUE) - $start, 'info', __METHOD__);
             return true;
         }

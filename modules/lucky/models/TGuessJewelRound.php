@@ -32,6 +32,8 @@ class TGuessJewelRound extends CGameActiveRecord {
     const DEALTA_SELETEMENT_BLOCK_NUM = 5;
     const REWARD_SCALE                = 0.97; //返奖比例，0.03为平台收入
     const REWARD_SHARED_SCALE         = 0.002; //邀请奖励比例，0.002发给邀请人
+    const MIN_BET = 0.5;
+    CONST MAX_BET = 100;
 
     public static function tableName() {
         return self::getTableName();
@@ -253,7 +255,7 @@ class TGuessJewelRound extends CGameActiveRecord {
      */
     public static function getRound($roundid, $turnid) {
         $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ ."_". $roundid ."_". $turnid;
+        $key       = __METHOD__ . "_" . $roundid . "_" . $turnid;
         $comresult = $filecache->get($key);
         if (!$comresult) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
