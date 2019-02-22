@@ -23,12 +23,16 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionIndex() {
         $this->layout = false;
         $server       = new CFrequency();
+        $lang        = $this->getRequestParam('get', 'lang', 'zh-CN');
         $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
         if (!$frequency) {
             return $this->returnJson(4403, "访问过于频繁，请稍后再试", []);
         }
-
-        return $this->render('index');
+        $langList = ['en', 'zh-CN'];
+        if(!in_array($lang, $langList)){
+            $lang = 'zh-CN';
+        }
+        return $this->render('index', ['lang' => $lang]);
     }
 
     //个人中心
