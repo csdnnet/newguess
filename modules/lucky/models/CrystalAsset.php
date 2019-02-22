@@ -208,7 +208,11 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["token"]     = TGameUser::getToken($userid);
                     $params["assetCode"] = strtolower($crypto);
                     $params["timestamp"] = time();
-                    $result              = $curl->setPostParams($params)->post($url, false);
+                    $result              = $curl->setPostParams($params)->post($url);
+                    if ($result) {
+                        $result = json_decode($result, TRUE);
+                    }
+
                     if ($result && $result['code'] == "100") {
                         $data    = $result['data'];
                         $balance = $data['balance'];
@@ -270,7 +274,10 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $params["assetCode"] = strtolower($crypto);
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
-                $result              = $curl->setPostParams($params)->post($url, false);
+                $result              = $curl->setPostParams($params)->post($url);
+                if ($result) {
+                    $result = json_decode($result, TRUE);
+                }
 
                 if (!$result && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
                     break;
