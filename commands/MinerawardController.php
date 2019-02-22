@@ -400,14 +400,6 @@ class MinerawardController extends Controller {
 
                                 $resultboxid = $lastguessJewel['resultboxid'];
 
-                                $bgtime          = time();
-                                $settle_block_id = $start_block + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'];
-                                $this->log(date('H:i:s') . " \t" . ($step++) . " 等待获取开始结算区块{$settle_block_id}信息 \n");
-                                $this->waitBlock($settle_block_id);
-
-                                if (time() - $bgtime > 30) {
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
-                                }
 
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 再试探锁定所有用户押注 \n");
                                 //锁定投注（停止本局投注）
@@ -474,6 +466,16 @@ class MinerawardController extends Controller {
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算完成....\n");
 
                                 $this->afterSettlement($roundid, $turnid, $resultboxid); //结算完后其他任务
+
+                                $bgtime          = time();
+                                $settle_block_id = $start_block + $lastguessJewel['expire_block_no'] + $lastguessJewel['settle_block_no'];
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 等待获取开始结算区块{$settle_block_id}信息 \n");
+                                $this->waitBlock($settle_block_id);
+
+                                if (time() - $bgtime > 30) {
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取区块信息1超时1分钟，请关注。。。。。。");
+                                }
+
 
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 对押注、奖励进行统计\n");
 
@@ -682,10 +684,9 @@ class MinerawardController extends Controller {
 
     public function actionSettlement() {
         $startmem = memory_get_usage();
-        $time     = time();
-        $pid      = getmypid();
-        $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid % 5) . ".log";
-
+        $time    = time();
+        $pid     = getmypid();
+        $logfile = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") ."_".($pid). ".log";
         $console = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
         $count   = intval($console);
         if ($count > 5) {
@@ -790,17 +791,18 @@ class MinerawardController extends Controller {
                 unset($alluser);
                 unset($crystalassetinstance);
             }
-            $endtime  = time();
+            $endtime = time();
             $endmem   = memory_get_usage();
             $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
             if ($deltamem > 50) {
                 break;
             }
+
             $console =  system('ps -ef|grep crond|grep -w crond |wc -l');
             $count   = intval($console);
+	    $this->log("\t crond service....".$count." \n",$logfile);
             if ($count <4) {
-                 system('systemctl restart crond');
-                return false;
+                 system('systemctl start crond');
             }
            
             $str = "pid:{$pid}sleep 2s....\n";

@@ -146,14 +146,15 @@ class JewelController extends SiteController {
                 ];
             }
             try {
-                $userid     = $this->get_user_id();
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                $command    = TGuessJewelRound::getDb()->createCommand($sql);
-                $guessJewel = $command->queryOne();
+                $userid = $this->get_user_id();
+//                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+//                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+//                $guessJewel = $command->queryOne();
 
-                $bldid = $this->getBlockId();
+                $guessJewel = TGuessJewelRound::getRound($roundid, $turnid);
+                $bldid      = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
