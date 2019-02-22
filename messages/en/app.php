@@ -73,6 +73,7 @@ return [
     "The next round will start right away."                                => "The next round will start right away.",
     "Result of this round"                                                 => "Result of this round",
     "Unfortunately, you have not earned"                                   => "Unfortunately, you have not earned",
+    "It is a pity that you did not participate in this game"               => "It is a pity that you did not participate in this game",
     "Payment Types"                                                        => "Payment Types",
     "Deposit Immediately"                                                  => "Deposit Immediately",
     "Limited Vouchers"                                                     => "Limited Vouchers",

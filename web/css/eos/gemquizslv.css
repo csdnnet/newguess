@@ -70,7 +70,7 @@ html,body{ height:100%;}
 .cutstone p{ height: 100%; line-height:60px; font-size: 16px; text-align:center; color:#fff; }
 .cutstone p em{ margin-right:6px; color:#EA9026;}
 
-.blockinfo { width: 160px; position: relative; left: 20px; top: 0px; font-size: 14px; text-align: center; }
+.blockinfo { width: 170px; position: relative; left: 20px; top: 0px; font-size: 14px; text-align: center; }
 .blockinfo p{margin: 0 0 16px 0; height: 30px; width: 100%; line-height: 30px; border-radius: 4px; }
 .blockinfo p:nth-child(1){ background-color: rgba(255, 255, 255, 1); color: rgba(17, 17, 17, 1); }
 .blockinfo p:nth-child(2){ background-color: rgba(255, 68, 68, 1); color: rgba(255, 255, 255, 1); }

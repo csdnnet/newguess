@@ -123,8 +123,8 @@
             textPoptip: '',
             textErrtip: '',
             textMaxGemtip: '',
-            textTipResult: '很遗憾，您没有获得收益',
-            textNotice: '开出钻石可获得高额50倍收益哦！',
+            textTipResult: lang_msgntip,
+            textNotice: lang_msgtip,
             textUseVoucherPoptip: '',
 
             /** [game config] */
@@ -135,10 +135,10 @@
                 4: 'i-jewel-purple',
             },
             resultConfig: {
-                1: '铁矿',
-                2: '银矿',
-                3: '金矿',
-                4: '钻石',
+                1: lang_Iron,
+                2: lang_Silver,
+                3: lang_Gold,
+                4: lang_Dimond,
             },
             defaultAutoTapCnf: {'1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0},
             defaultTurnCostArr: [0, 0, 0, 0],
@@ -151,6 +151,7 @@
             autoturn: {1: 0.20, 2: 0, 3: 0, 4: 0}, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
+            betLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
@@ -409,6 +410,11 @@
                         return;
                     }
 
+                    if (self.betLock) {
+                        self.popTip('等待上次投注');
+                        return;
+                    }
+                    self.betLock = true;
                     window.eosClient.transaction(
                             {
                                 actions: [
@@ -435,9 +441,10 @@
                         self.popTip('投入成功');
                         self.getPep();
                         self.setTurnDefault();
-                        console.log(1, self.turncostArr)
+                        self.betLock = false;
                     }).catch(err => {
                         console.log(err);
+                        self.betLock = false;
                     });
                 } else {
                     self.popTip('请登录');
@@ -909,7 +916,7 @@
 
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
-                        this.textTipResult = '很遗憾，您没有获得收益';
+                        this.textTipResult = lang_msgntip;
                     } else {
                         this.textTipResult = '真可惜，您没有参与本局游戏';
                     }
