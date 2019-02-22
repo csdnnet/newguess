@@ -36,40 +36,19 @@ class GXCApi {
     public static function getCheckToken($token) {
         $cache = Yii::$app->redisCache;
         $key   = __METHOD__ . $token;
-        $info  = $cache->get($key);
-        if (!$info) {
+        $userinfo  = $cache->get($key);
+        if (!$userinfo) {
             $curl = new \linslin\yii2\curl\Curl();
             $url  = self::getHost() . "/lbank/auth/token";
             $info = $curl->setPostParams(['token' => $token])->post($url, false);
-            if ($info) {
-                $cache->set($key, $info, 10);
+            if ($info && $info['code']==100) {
+                $userinfo = $info['data'];
+                $cache->set($key, $userinfo, 10);
                 return $info;
             }
         }
 
-        return $info;
-    }
-
-    /**
-     * 获取用户信息
-     * @param type $userid
-     * @return boolean
-     */
-    public static function getUserInfo($userid) {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . $userid;
-        $info  = $cache->get($key);
-        if (!$info) {
-            $uid  = TGameUser::getUIDByUserId($userid);
-            $curl = new \linslin\yii2\curl\Curl();
-            $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                $cache->set($key, $info, 30);
-            }
-        }
-        return $info;
+        return $userinfo;
     }
 
     public static function getShareCode($userid) {
