@@ -253,7 +253,7 @@ class TGuessJewelRound extends CGameActiveRecord {
      */
     public static function getRound($roundid, $turnid) {
         $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $roundid . $turnid;
+        $key       = __METHOD__ ."_". $roundid ."_". $turnid;
         $comresult = $filecache->get($key);
         if (!$comresult) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
