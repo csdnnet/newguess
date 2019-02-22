@@ -259,7 +259,7 @@ class TGuessJewelRound extends CGameActiveRecord {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
-            $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 * 60 : 1);
+            $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 : 1);
         }
         return $comresult;
     }
