@@ -154,7 +154,7 @@ class JewelController extends SiteController {
                         if (floatval($comresult["box{$id}"]) + $money > TGuessJewelRound::MAX_BET) {
                             return $ret = [
                                 'r'  => -1,
-                                'rd' => '单局每个矿石最高投入为'. TGuessJewelRound::MAX_BET
+                                'rd' => '单局每个矿石最高投入为' . TGuessJewelRound::MAX_BET
                             ];
                         }
                     }
@@ -669,7 +669,7 @@ class JewelController extends SiteController {
                             'blockid'               => $bldid,
                             'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
                             'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + 1) : 0,
+                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
                             'settlement_block_info' => ($comresult['settlement_block']),
                         ];
 
