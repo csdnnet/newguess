@@ -349,7 +349,6 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                 <div class="header-msg">
                     <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p"></p>
-
                 </div>
 
                 <div class="right-handler">
@@ -360,6 +359,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                                 <!-- icon -->
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
                                 <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
+
                                 <div class="bet-num" v-text="myturn[1]"></div>
 
                                 <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
@@ -368,6 +368,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
                                 <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
+
                                 <div class="bet-num" v-text="myturn[2]"></div>
 
                                 <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>

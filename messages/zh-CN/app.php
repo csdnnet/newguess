@@ -95,4 +95,5 @@ return [
     "The PHP implementation of the CRC16 algorithm is as follows"          => "CRC16算法的PHP实现如下",
     "Voucher"                                                              => "代金券",
     "Valid Until"                                                          => "有效期至",
+    "Dividend"                                                             => "分红",
 ];

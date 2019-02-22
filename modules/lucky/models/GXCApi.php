@@ -24,53 +24,31 @@ class GXCApi {
     }
 
     public static function getAuthUrl() {
-//        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
-//        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-//        if ($shared) {
-//            return self::getHost() . "/blockcity/auth/authorize?shared=" . $shared;
-//        }
-//        return self::getHost() . "/blockcity/auth/authorize";
-        return "#";
+        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
+        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+        $code   = CUtil::getRequestParam('default', 'code', 0);
+        if ($shared) {
+            return self::getHost() . "/lbank/auth/callback?code={$code}&shared=" . $shared;
+        }
+        return self::getHost() . "/lbank/auth/callback?code={$code}";
     }
 
     public static function getCheckToken($token) {
         $cache = Yii::$app->redisCache;
         $key   = __METHOD__ . $token;
-        $info  = $cache->get($key);
-        if (!$info) {
+        $userinfo  = $cache->get($key);
+        if (!$userinfo) {
             $curl = new \linslin\yii2\curl\Curl();
-            $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                $cache->set($key, $info, 10);
-                return $info;
+            $url  = self::getHost() . "/lbank/auth/token";
+            $info = $curl->setPostParams(['token' => $token])->post($url, false);
+            if ($info && $info['code']==100) {
+                $userinfo = $info['data'];
+                $cache->set($key, $userinfo, 10);
+                return $userinfo;
             }
         }
 
-        return $info;
-    }
-
-    /**
-     * 获取用户信息
-     * @param type $userid
-     * @return boolean
-     */
-    public static function getUserInfo($userid) {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . $userid;
-        $info  = $cache->get($key);
-        if (!$info) {
-            $uid  = TGameUser::getUIDByUserId($userid);
-            $curl = new \linslin\yii2\curl\Curl();
-            $url  = self::getHost() . "/blockcity/user/get?userId={$uid}";
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                $cache->set($key, $info, 30);
-            }
-        }
-        return $info;
+        return $userinfo;
     }
 
     public static function getShareCode($userid) {

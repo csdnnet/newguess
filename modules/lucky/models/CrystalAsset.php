@@ -197,28 +197,26 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return int  the result
      */
     public function getAssertByUserid($userid, $crypto = "EOS") {
-        return array('r' => 0, 'rd' => 'OK', 'crypto' => 1000);
         try {
-            $aop                = $this->aop;
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
+            $result = null;
+            $params = [];
+            $curl   = new \linslin\yii2\curl\Curl();
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
-                    $aop->gatewayUrl     = "{$item}/blockcity/assetList";
+                    $url                 = "{$item}/lbank/user/balance";
                     //组装系统参数
-                    $params["appId"]     = $this->appid;
-                    $params["userId"]    = TGameUser::getUIDByUserId($userid);
+                    $params["token"]     = TGameUser::getToken($userid);
+                    $params["assetCode"] = strtolower($crypto);
                     $params["timestamp"] = time();
-                    $result              = $aop->execute([], $params);
+                    $result              = $curl->setPostParams($params)->post($url);
+                    if ($result) {
+                        $result = json_decode($result, TRUE);
+                    }
+
                     if ($result && $result['code'] == "100") {
-                        $datalist = $result['data'];
-                        foreach ($datalist as $value) {
-                            if ($value['assetCode'] == $crypto) {
-                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
-                            }
-                        }
+                        $data    = $result['data'];
+                        $balance = $data['balance'];
+                        return isset($balance[$crypto]) ? $balance[$crypto] : 0;
                     }
                 }
             }
@@ -249,45 +247,45 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * 
      * @param type $userid
      * @param type $type
-     * @param type $assetCode
+     * @param type $crypto
      * @param type $amount
-     * @param string $orderId
-     * @param type $ext
      * @return type
      * @throws Exception
      */
-    public function harvest($userid, $type, $amount = 0, $assetCode = "EOS", $orderId = null, $ext = '') {
+    public function harvest($userid, $type, $amount = 0, $crypto = "EOS") {
         try {
             if (abs($amount) < 0.01) {
                 return array('r' => 0, 'rd' => 'OK');
             }
-            $amount             = floor($amount * 1000) / 1000;
-            $amount             = strval(sprintf("%01.3f", $amount));
-            $aop                = $this->aop;
-            $aop->rsaPrivateKey = $this->private_key;
-            $aop->appId         = $this->appid;
-            $result             = null;
-            $params             = [];
-            if (!$orderId) {
-                $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-            }
-            $oldamount = $this->getAmountByUserid($userid, $assetCode);
+            $amount    = floor($amount * 1000) / 1000;
+            $amount    = strval(sprintf("%01.3f", $amount));
+            $result    = null;
+            $params    = [];
+            $oldamount = $this->getAmountByUserid($userid, $crypto);
+            $curl      = new \linslin\yii2\curl\Curl();
             foreach ($this->oss_domain as $item) {
-                $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
+                $url = "{$item}/lbank/deposit";
+                if (in_array($type, [self::HAVEST_TYPE_GET, self::HAVEST_TYPE_WITHDRAW, self::HAVEST_TYPE_RETURN_AWARD, self::HAVEST_TYPE_SHARED_AWARD])) {
+                    $url = "{$item}/lbank/user/withdraw";
+                }
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
-                $params["appId"]     = $this->appid;
-                $params["userId"]    = TGameUser::getUIDByUserId($userid);
-                $params["type"]      = $type;
-                $params["assetCode"] = $assetCode;
+                $params["userId"]    = $userid;
+                $params["token"]     = TGameUser::getToken($userid);
+                $params["assetCode"] = strtolower($crypto);
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
-                $params["bizId"]     = $orderId;
-                $result              = $aop->execute([], $params);
-                if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
+                $result              = $curl->setPostParams($params)->post($url);
+                if ($result) {
+                    $result = json_decode($result, TRUE);
+                }
+
+                if (!$result && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
                     break;
                 } elseif ($result && $result['code'] == 100) {
+                    $data    = $result['data'];
+                    $orderId = $data['orderNo'];
                     $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
-                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
+                    return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
                     switch ($result['code']) {
@@ -301,7 +299,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     return array('r' => -1, 'rd' => $result['message']);
                 }
             }
-            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
+            throw new Exception(" 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");

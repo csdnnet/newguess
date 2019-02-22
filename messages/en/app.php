@@ -13,7 +13,7 @@ return [
     "Lottery Block"                                                        => "Lottery Block",
     "The yield on a diamond is 50 times earnings"                          => "The yield on a diamond is 50 times earnings",
     "The total bet of this round"                                          => "The total bet of this round",
-    "Guess earn"                                                           => "Guess earn ",
+    "Guess earn"                                                           => "earn ",
     "times"                                                                => "times",
     "Reset"                                                                => "Reset",
     "Account Balance"                                                      => "Account Balance",
@@ -94,4 +94,5 @@ return [
     "The PHP implementation of the CRC16 algorithm is as follows"          => "The PHP implementation of the CRC16 algorithm is as follows",
     "Voucher"                                                              => "Voucher",
     "Valid Until"                                                          => "Valid Until",
+    "Dividend"                                                             => "Dividend",
 ];
