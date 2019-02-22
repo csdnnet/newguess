@@ -101,4 +101,9 @@ return [
     "Start block"                                                          => "开始区块",
     "Time"                                                                 => "时间",
     "Sure"                                                                 => "确定",
+    "The network is not good. Please try again later"                      => "网络不好，请稍后再试",
+    "The betting failed and the Bureau was locked in"                      => "投注失败，本局已锁定",
+    "Error in input quota"                                                 => "投入额度错误",
+    "Invest successfully"                                                  => "投入成功",
+    "Replication success"                                                  => "复制成功",
 ];

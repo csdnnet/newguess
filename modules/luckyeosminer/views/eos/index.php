@@ -42,6 +42,23 @@ echo "var lang_Gold='" . Yii::t("app", "Gold",[], $lang) . "';";
 echo "var lang_Dimond='" . Yii::t("app", "Dimond",[], $lang) . "';";
 echo "var lang_msgtip='" . Yii::t("app", "The yield on a diamond is 50 times earnings",[], $lang) . "';";
 echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[], $lang) . "';";
+echo "var lang_notpart='" . Yii::t("app", "It is a pity that you did not participate in this game",[], $lang) . "';";
+echo "var lang_lsgamenotguess='" . Yii::t("app", "No one guessed the last game",[], $lang) . "';";
+echo "var lang_Awarded='" . Yii::t("app", "Awarded",[], $lang) . "';";
+echo "var lang_inthedraw='" . Yii::t("app", "In the draw",[], $lang) . "';";
+echo "var lang_tobeawarded='" . Yii::t("app", "To be awarded",[], $lang) . "';";
+echo "var lang_roundboard='" . Yii::t("app", "Round board",[], $lang) . "';";
+echo "var lang_startblock='" . Yii::t("app", "Start block",[], $lang) . "';";
+echo "var lang_lockblock='" . Yii::t("app", "Locking Block",[], $lang) . "';";
+echo "var lang_lotteryblock='" . Yii::t("app", "Lottery Block",[], $lang) . "';";
+echo "var lang_time='" . Yii::t("app", "Time",[], $lang) . "';";
+echo "var lang_result='" . Yii::t("app", "Result",[], $lang) . "';";
+echo "var lang_lotteryhash='" . Yii::t("app", "Lottery HASH",[], $lang) . "';";
+echo "var lang_networknotgood='" . Yii::t("app", "The network is not good. Please try again later",[], $lang) . "';";
+echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was locked in",[], $lang) . "';";
+echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
+echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
+echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
 ?>
         </script>
         <?php $this->head() ?>
@@ -326,10 +343,10 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                     <div class="jewelsum">
                         <p ><?php echo Yii::t("app", "The total bet of this round",[], $lang) ?>：</p>
                         <ul class="wbox" >
-                            <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                            <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                            <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                            <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
+                            <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(4) + '万')"></span></li>
+                            <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(4) + '万')"></span></li>
+                            <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(4) + '万')"></span></li>
+                            <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(4) + '万')"></span></li>
                         </ul>
                     </div>
 
@@ -349,6 +366,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                 <div class="header-msg">
                     <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p"></p>
+
                 </div>
 
                 <div class="right-handler">
@@ -358,8 +376,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                                 <!-- icon -->
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
-
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(4) + '万' : (myturn[1] * 2).toFixed(4)) : 'X2')"></span></p>
                                 <div class="bet-num" v-text="myturn[1]"></div>
 
                                 <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
@@ -367,8 +384,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             </li>
                             <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
-
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(4) + '万' : (myturn[2] * 3).toFixed(4)) : 'X3')"></span></p>
                                 <div class="bet-num" v-text="myturn[2]"></div>
 
                                 <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
@@ -377,14 +393,14 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             </li>
                             <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : 'X6')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(4) + '万' : (myturn[3] * 6).toFixed(4)) : 'X6')"></span></p>
                                 <div class="bet-num" v-text="myturn[3]"></div>
 
                                 <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                             </li>
                             <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : 'X50')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(4) + '万' : (myturn[4] * 50).toFixed(4)) : 'X50')"></span></p>
                                 <div class="bet-num" v-text="myturn[4]"></div>
 
                                 <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -538,13 +554,13 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                         <tbody>
                             <tr v-for="value,index in userHistory">
                                 <td class="row-cell" v-text="formatDateTime(parseInt(value.ctime) * 1000)"> </td>
-                                <td class="row-cell" v-text="parseFloat(value.box1).toFixed(2)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                                <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
-                                <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
-                                <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
+                                <td class="row-cell" v-text="parseFloat(value.box1).toFixed(4)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box2).toFixed(4)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box3).toFixed(4)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box4).toFixed(4)"></td>
+                                <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
+                                <td class="row-cell" v-text="parseFloat(value.income).toFixed(4)"></td>
+                                <td class="row-cell" @click="varUserHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -668,11 +684,11 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
 
                         <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分EOS奖池吧 ¥<?php //echo $code;                                 ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，打开，马上瓜分EOS奖池吧 ¥<?php //echo $code;                                 ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                         </div>
 
                         <div class="g-pop-txt">
-                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
+                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
                         </div>
                         <a class="g-close" @click="hideSharePop"></a>
                     </div>
@@ -750,19 +766,19 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                 <div class="g-popwp">
                     <div class="g-pop-main-mid-var">
                         <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
-                        <h1>过程全透明，结果可验证</h1>
+                        <h1><?php echo Yii::t("app", "The process is completely transparent and the results are verifiable",[], $lang) ?></h1>
                         <ul class="">
-                            <li v-html="'轮局：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
-                            <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
-                            <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
-                            <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
-                            <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
-                            <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
-                            <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                            <li ><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" >复制</a></li>
-                            <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
-                            <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
+                            <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                            <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(4)"></li>
+                            <li v-html="lang_Dimond + '：' + parseFloat(curVarUserHistory['box4']).toFixed(4)"></li>
+                            <li v-html="lang_Gold + '：' + parseFloat(curVarUserHistory['box3']).toFixed(4)"></li>
+                            <li v-html="lang_Silver + '：' + parseFloat(curVarUserHistory['box2']).toFixed(4)"></li>
+                            <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
+                            <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
+                            <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>
+                            <li ><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" ><?php echo Yii::t("app", "Click to copy",[], $lang) ?></a></li>
+                            <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
+                            <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                         </ul>
                     </div>
                 </div>
@@ -773,15 +789,15 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                 <div class="g-popwp">
                     <div class="g-pop-main-mid-var g-pop-main-mid-var-h">
                         <a class="cun-pop-close" @click="isShowHValidatePop=false;"></a>
-                        <h1>过程全透明，结果可验证</h1>
+                        <h1><?php echo Yii::t("app", "The process is completely transparent and the results are verifiable",[], $lang) ?></h1>
                         <ul class="">
-                            <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
-                            <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
-                            <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
-                            <li ><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" >复制</a></li>
-                            <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
-                            <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
+                            <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
+                            <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
+                            <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
+                            <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
+                            <li ><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" ><?php echo Yii::t("app", "Click to copy",[], $lang) ?></a></li>
+                            <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
+                            <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                         </ul>
                     </div>
                 </div>
@@ -795,7 +811,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             <p class="text_cent ctr" v-text="textPoptip"></p>
                         </div>
                         <div class="g-popbtn">
-                            <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
+                            <a class="err-hide btn btn-1" @click="hidePoptip"><?php echo Yii::t("app", "Sure",[], $lang) ?></a>
                         </div>
                         <a class="g-close err-hide" @click="hidePoptip"></a>
                     </div>
@@ -810,7 +826,7 @@ echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[
                             <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
                         </div>
                         <div class="g-popbtn">
-                            <a class="err-hide btn btn-1" @click="useVoucher">确定</a>
+                            <a class="err-hide btn btn-1" @click="useVoucher"><?php echo Yii::t("app", "Sure",[], $lang) ?></a>
                         </div>
                         <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
                     </div>

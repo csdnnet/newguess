@@ -100,4 +100,9 @@ return [
     "Start block"                                                          => "Start block",
     "Time"                                                                 => "Time",
     "Sure"                                                                 => "Sure",
+    "The network is not good. Please try again later"                      => "The network is not good. Please try again later",
+    "The betting failed and the Bureau was locked in"                      => "The betting failed and the Bureau was locked in",
+    "Error in input quota"                                                 => "Error in input quota",
+    "Invest successfully"                                                  => "Invest successfully",
+    "Replication success"                                                  => "Replication success",
 ];
