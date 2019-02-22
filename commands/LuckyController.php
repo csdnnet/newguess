@@ -313,23 +313,8 @@ class LuckyController extends Controller {
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算开启....\n");
-//                                while (true) {
-//                                    $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
-//                                    $cmd       = TGuessJewel::getDb()->createCommand($sql);
-//                                    $cmd->bindParam(":roundid", $roundid);
-//                                    $cmd->bindParam(":turnid", $turnid);
-//                                    $cmd->bindParam(":status", $stat);
-//                                    $usercount = $cmd->queryOne();
-//                                    if (!$usercount || !$usercount['cnt']) {
-//                                        break;
-//                                    }
-//                                    if (time() - $bgtime > 120) {
-//                                        \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
-//                                    }
-//                                    $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
-//                                    usleep(500000);
-//                                }
 
+                                
                                 $nbid                 = $this->getBlockId();
                                 $bgtime               = time();
                                 $settle_wait_block_id = $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM + $lastroundconfig['settle_block_no'];
