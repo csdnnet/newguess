@@ -59,6 +59,8 @@ echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was
 echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
 echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
 echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
+echo "var lang='" . $lang . "';";
+
 ?>
         </script>
         <?php $this->head() ?>
@@ -275,11 +277,10 @@ echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';"
                     </a>
                 </div>
                 <div class="header-own-list-lang">
-                    <a @click="isShowChooseLang=!isShowChooseLang" class="header-own-list-lang-cn">
+                    <a @click="isShowChooseLang=!isShowChooseLang" class="header-own-list-lang-cn" v-text="(lang=='en')?'English':'中文'">
                         中文
                     </a>
-                    <a class="header-own-list-lang-en" v-show="isShowChooseLang" href="/luckyeosminer/eos/index?lang=en">
-                        English
+                    <a class="header-own-list-lang-en" v-show="isShowChooseLang" @click="changelang" v-text="(lang=='en')?'中文':'English'">
                     </a>
                 </div>
                 <div class="header-own-list-user">
