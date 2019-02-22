@@ -96,4 +96,5 @@ return [
     "Voucher"                                                              => "代金券",
     "Valid Until"                                                          => "有效期至",
     "Dividend"                                                             => "分红",
+    "No one guessed the last game"                                         => "上局无人猜中",
 ];

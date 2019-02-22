@@ -95,4 +95,5 @@ return [
     "Voucher"                                                              => "Voucher",
     "Valid Until"                                                          => "Valid Until",
     "Dividend"                                                             => "Dividend",
+    "No one guessed the last game"                                         => "No one guessed the last game",
 ];
