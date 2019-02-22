@@ -47,6 +47,18 @@ class TGameUser extends CGameActiveRecord {
         return $tableName;
     }
 
+    public static function saveToken($userid, $token) {
+        $cache = \Yii::$app->redisCache;
+        $key   = "lbank_" . $userid . "_token";
+        $cache->set($key, $token, 24 * 60 * 60);
+    }
+
+    public static function getToken($userid) {
+        $cache = \Yii::$app->redisCache;
+        $key   = "lbank_" . $userid . "_token";
+        return $cache->get($key);
+    }
+
     public static function getGameUserInfoByUserid($userid) {
         $redis    = Yii::$app->redisCache;
         $userinfo = $redis->get(__METHOD__ . $userid);
@@ -78,6 +90,7 @@ class TGameUser extends CGameActiveRecord {
         $sql     = "insert into " . self::tableName() . "(userid,nickname,code,ctime,shared)value(:userid,:nickname,:code,:ctime,:shared)";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":userid", $userid);
+        $command->bindParam(":token", $token);
         $command->bindParam(":nickname", $nickname);
         $command->bindParam(":code", $code);
         $command->bindParam(":ctime", $ctime);

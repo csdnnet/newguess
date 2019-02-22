@@ -108,6 +108,7 @@ class CMyController extends Controller {
         }
         $user_id  = $info["userId"];
         $nickname = $info["nickname"];
+        TGameUser::saveToken($user_id, $access_token);
         if (!$user_id) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
