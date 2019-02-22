@@ -458,7 +458,6 @@ class LuckyeosminerController extends Controller {
                                         $command->bindParam(":turnid", $turnid);
                                         $topresult = $command->queryAll();
                                         $topresult = $topresult && count($topresult) ? $topresult : [];
-                                        unset($topresult);
                                     } else {
                                         $income    = 0;
                                         $cost      = 0;
