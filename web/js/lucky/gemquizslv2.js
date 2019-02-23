@@ -413,24 +413,14 @@
                 if (document.visibilityState == 'hidden') {
                     return;
                 }
-                if (islogin) {
-                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
-                        .then(function (res) {
-                            self.curBlockNum = res.body.head_block_num;
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        }, function (err) {
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        });
-                } else {
-                    self.$http.get(oInterface.getblockId, {}, { emulateJSON: true })
-                        .then(function (res) {
-                            var data = res.body.data;
-                            self.curBlockNum = data.blockid;
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        }, function (err) {
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        });
-                }
+                self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (res) {
+                        self.curBlockNum = res.body.head_block_num;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    }, function (err) {
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    });
+
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
