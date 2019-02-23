@@ -232,7 +232,6 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     </ul>
                     <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                     <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
-                    <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -598,25 +597,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
             </div>
 
             <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
-                <div class="g-popwp">
-                    <div class="g-pop-main g-pop-share">
-                        <div>
-                            <p class="ctr g-pop-share-title">您的邀请码</p>
-                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
 
-                        </div>
-
-                        <div class="g-popbtn g-margin-30">
-                            <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，马上瓜分EOS奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
-                        </div>
-
-                        <div class="g-pop-txt">
-                            <p class="ltr f28">点击复制发送给对方(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
-                        </div>
-                        <a class="g-close" @click="hideSharePop"></a>
-                    </div>
-                </div>
             </div>
 
             <!-- loading -->
