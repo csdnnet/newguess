@@ -433,7 +433,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
 <!--                                 <td class="row-cell-x" v-html="value.start_block_id"></td>
                                 <td class="row-cell-x" v-html="value.end_block_id"></td> -->
-                                <td class="row-cell-x" v-html="'<a href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
+                                <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                                 <td class="row-cell-x" @click="varHistory(value)"><a>验证</a></td>
                             </tr>
@@ -492,7 +492,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
-                            <p>您确定花费GXC猜矿石种类？<br/></p>
+                            <p>您确定花费EOS猜矿石种类？<br/></p>
 
                             <p class="g-lblbox" >
                                 <input type="checkbox"/>
@@ -513,7 +513,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     <div class="g-pop-main-big-tit">
                         <h1>自动投入确认</h1>
                         <div class="settings">
-                            <p>自动投入信息：(单位GXC)</p>
+                            <p>自动投入信息：(单位EOS)</p>
                             <div class="vals">
                                 <div>
                                     <span>铁矿</span> 
@@ -567,10 +567,10 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                         <ul class="quiz-help-list">
                             <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                             <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                            <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
+                            <li>3.每次投入需要花费EOS，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                             <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                             <li>5.矿石选定规则如下：</li>
-                            <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
+                            <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOS每0.5s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                                 矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                             </li>
                             <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
@@ -586,7 +586,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                 <div class="g-popwp">
                     <div class="g-pop-main">
                         <div class="g-pop-txt">
-                            <p class="ctr">GXC余额不足</p>
+                            <p class="ctr">EOS余额不足</p>
                         </div>
                         <div class="g-popbtn">
                             <a class="btn btn-2" @click="hideRecharge">取消</a>
@@ -608,11 +608,11 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
 
                         <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，马上瓜分EOS奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                         </div>
 
                         <div class="g-pop-txt">
-                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
+                            <p class="ltr f28">点击复制发送给对方(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
                         </div>
                         <a class="g-close" @click="hideSharePop"></a>
                     </div>
@@ -638,7 +638,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                             <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                             <h2>我的收益：<em v-text="floatMy"></em>EOS</h2>
 
-                            <p>(GXC链上处理将在3s左右自动入账)</p>
+                            <p>(EOS链上处理将在3s左右自动入账)</p>
 
                             <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
@@ -680,7 +680,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     </div>
                     <!-- 数 -->
                     <div class="pay-num-box">
-                        <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量"  style="text-indent:10px;" ref="paynumber"/></div>
+                        <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的EOS数量"  style="text-indent:10px;" ref="paynumber"/></div>
                     </div>
                     <!-- 按钮 -->
                     <button class="pay-btn" @click="recharge">立即充值</button>

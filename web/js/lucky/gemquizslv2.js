@@ -409,8 +409,8 @@
                                                 BlockCity.choosePay({
                                                     tradeNo: trade_no,
                                                     success: function () {
-                                                        self.getPep();  //支付成功刷新gxc数量
-                                                        self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                        self.getPep();  
+                                                        self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
                                                         self.isShowRechargePop = false;
                                                         self.ischarging = false;
                                                     },
@@ -561,7 +561,7 @@
                                 var data = ret.body.data;
                                 switch (ret.body.r) {
                                     case 0:
-                                        self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                        self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
                                         self.getVoucherList();
                                         self.isShowCouponPop = false;
                                         break;
@@ -705,7 +705,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
-                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'EOS代金券代替本次投入么？';
                         return;
                     }
                 }
