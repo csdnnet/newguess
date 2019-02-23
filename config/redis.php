@@ -8,10 +8,10 @@
 
 return [
     'class' => 'yii\redis\Connection',
-    'hostname' => 'r-t4nc7e6244d3c4d4.redis.singapore.rds.aliyuncs.com',
+    'hostname' => 'luckyredis.yzuzdk.ng.0001.apse1.cache.amazonaws.com',
     'port' => 6379,
-    'password'=>'sosbtc#asd*WQ921',
-    'database' => 1,
+//    'password'=>'sosbtc#asd*WQ921',
+    'database' => 0,
     'connectionTimeout'=> 1,
     'dataTimeout'=> 5,
     'socketClientFlags'=>STREAM_CLIENT_CONNECT | STREAM_CLIENT_PERSISTENT,

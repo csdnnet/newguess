@@ -341,7 +341,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
                 <!-- 滚动消息 -->
                 <div class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <img src="/img/eos/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p"><?php echo Yii::t("app", "The yield on a diamond is 50 times earnings",[], $lang) ?>!</p>
 
                 </div>

@@ -2,9 +2,9 @@
 
 return [
     'class'      => 'yii\db\Connection',
-    'dsn'        => 'mysql:host=rm-t4n0y22486kqqjrmu.mysql.singapore.rds.aliyuncs.com;dbname=luckyeosminer_main',
-    'username'   => 'luckyeosminer_user',
-    'password'   => 'userdUsGXCn!@#198p',
+    'dsn'        => 'mysql:host=luckyinstance.cb5yoejwguye.ap-southeast-1.rds.amazonaws.com;dbname=luckyeosminer_main',
+    'username'   => 'aws_root',//aws_root
+    'password'   => 'userdUsGXCn198p',//userdUsGXCn198p
     'charset'    => 'utf8',
     'attributes' => [PDO::ATTR_PERSISTENT => false], //长连接
 ];

@@ -2,9 +2,9 @@
 
 return [
     'class' => 'yii\db\Connection',
-    'dsn'        => 'mysql:host=rm-t4n0y22486kqqjrmu.mysql.singapore.rds.aliyuncs.com;dbname=game_log',
-    'username'   => 'game_log_user',
-    'password'   => 'logdUGuessn!@#198p',
+    'dsn'        => 'mysql:host=luckyinstance.cb5yoejwguye.ap-southeast-1.rds.amazonaws.com;dbname=game_log',
+    'username'   => 'aws_root',//aws_root
+    'password'   => 'userdUsGXCn198p',//userdUsGXCn198p
     'charset' => 'utf8',
     'attributes' => [PDO::ATTR_PERSISTENT => false], //长连接
 ];

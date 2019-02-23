@@ -1179,7 +1179,7 @@ class JewelController extends SiteController {
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1GXC");
+                return array('r' => -2, 'rd' => "充值额度至少1EOS");
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();

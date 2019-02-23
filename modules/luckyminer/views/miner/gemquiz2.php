@@ -263,7 +263,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 </div>
                 <!-- 滚动消息 -->
                 <div class="header-msg">
-                    <img src="/img/kcv3/gemquiz/icon_notice.png?v=2" />
+                    <img src="/img/miner/gemquiz/icon_notice.png?v=2" />
                     <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                     <div class="jewelsum">
                         <p >本局投入总额：</p>
