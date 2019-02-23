@@ -4,15 +4,12 @@ use app\assets\AppAssetN;
 use yii\helpers\Html;
 
 $bundler       = AppAssetN::register($this);
-$bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/jewel/public.css';
-// $bundler->css[] = '//unpkg.com/cube-ui/lib/cube.min.css';
 $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[] = 'js/lib/vue-resource.min.js';
-$bundler->js[] = 'js/jewel/usercenter.js';
-// <script src="https://unpkg.com/cube-ui/lib/cube.min.js"></script>
+$bundler->js[] = 'js/lucky/usercenter.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

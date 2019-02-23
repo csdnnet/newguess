@@ -21,9 +21,24 @@
         getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
     };
 
+    var EOS_CONFIG = {
+        network: {
+            protocol: "https",
+            blockchain: "eos",
+            // host: "api.eospark.com",
+            host: "mainnet.meet.one",
+            // host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+            getInfo: "/v1/chain/get_info",
+        },
+        eosOptions: {},
+    };
+
     var oTimeout = {
         getData: null,
         timeDown: null,
+        getNewBlockId: null,
     };
 
     var mainCon = new Vue({
@@ -148,6 +163,7 @@
 
             // this.getVoucherInfo();
             // this.getVoucherList();
+            this.getNewBlockId();
 
             Vue.http.options.timeout = 5000;
         },
@@ -391,6 +407,31 @@
                             console.log(err);
                         });
             },
+            getNewBlockId: function () {
+                var self = this;
+                clearTimeout(oTimeout.getNewBlockId);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
+                if (islogin) {
+                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                        .then(function (res) {
+                            self.curBlockNum = res.body.head_block_num;
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        }, function (err) {
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        });
+                } else {
+                    self.$http.get(oInterface.getblockId, {}, { emulateJSON: true })
+                        .then(function (res) {
+                            var data = res.body.data;
+                            self.curBlockNum = data.blockid;
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        }, function (err) {
+                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        });
+                }
+            },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
                 if (value > 0) {
@@ -460,7 +501,6 @@
                                     self.round = data.round;
                                     self.lastround = data.lastround;
                                     self.roundId = data.roundid;
-                                    self.curBlockNum = data.block_info.blockid;
                                     self.lockBlockNum = data.block_info.end_block;
                                     self.openBlockNum = data.block_info.settlement_block;
 

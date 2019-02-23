@@ -87,7 +87,7 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('提现' + value + 'GXC成功');
+                                    self.popTip('提现' + value + 'EOS成功');
                                     self.isShowWithdrawPop = false;
                                     break;
                                 default:
