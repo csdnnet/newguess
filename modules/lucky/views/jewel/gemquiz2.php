@@ -251,7 +251,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
                     </p>
-                    <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
+                    <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;" style="display: none;"></a>
                     <!--                <ul class="gamelist"></ul>-->
 
                 </div>

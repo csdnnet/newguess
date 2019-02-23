@@ -146,8 +146,8 @@
             this.getHistory();
             // this.getUserHistory();
 
-            this.getVoucherInfo();
-            this.getVoucherList();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
 
             Vue.http.options.timeout = 5000;
         },
