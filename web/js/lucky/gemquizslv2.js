@@ -21,9 +21,24 @@
         getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
     };
 
+    var EOS_CONFIG = {
+        network: {
+            protocol: "https",
+            blockchain: "eos",
+            // host: "api.eospark.com",
+            host: "mainnet.meet.one",
+            // host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+            getInfo: "/v1/chain/get_info",
+        },
+        eosOptions: {},
+    };
+
     var oTimeout = {
         getData: null,
         timeDown: null,
+        getNewBlockId: null,
     };
 
     var mainCon = new Vue({
@@ -146,8 +161,9 @@
             this.getHistory();
             // this.getUserHistory();
 
-            this.getVoucherInfo();
-            this.getVoucherList();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
+            this.getNewBlockId();
 
             Vue.http.options.timeout = 5000;
         },
@@ -391,6 +407,21 @@
                             console.log(err);
                         });
             },
+            getNewBlockId: function () {
+                var self = this;
+                clearTimeout(oTimeout.getNewBlockId);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
+                self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (res) {
+                        self.curBlockNum = res.body.head_block_num;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    }, function (err) {
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    });
+
+            },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
                 if (value > 0) {
@@ -409,8 +440,8 @@
                                                 BlockCity.choosePay({
                                                     tradeNo: trade_no,
                                                     success: function () {
-                                                        self.getPep();  //支付成功刷新gxc数量
-                                                        self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                        self.getPep();  
+                                                        self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
                                                         self.isShowRechargePop = false;
                                                         self.ischarging = false;
                                                     },
@@ -460,7 +491,6 @@
                                     self.round = data.round;
                                     self.lastround = data.lastround;
                                     self.roundId = data.roundid;
-                                    self.curBlockNum = data.block_info.blockid;
                                     self.lockBlockNum = data.block_info.end_block;
                                     self.openBlockNum = data.block_info.settlement_block;
 
@@ -561,7 +591,7 @@
                                 var data = ret.body.data;
                                 switch (ret.body.r) {
                                     case 0:
-                                        self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                        self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
                                         self.getVoucherList();
                                         self.isShowCouponPop = false;
                                         break;
@@ -705,7 +735,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
-                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'EOS代金券代替本次投入么？';
                         return;
                     }
                 }
