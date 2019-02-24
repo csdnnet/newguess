@@ -22,10 +22,18 @@ use app\modules\mineraward\models\TGuessJewelRoundTotal;
 use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameUser;
 use app\modules\mineraward\models\TGuessJewelTopAward;
+use app\models\GXCBlockService;
 
 class MinerawardController extends Controller {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME           = TGameConfig::GAME_NAME;
+
+    private $gxcservice = null;
+
+    public function __construct($id, $module, $config = []) {
+        $this->gxcservice = new GXCBlockService();
+        return parent::__construct($id, $module, $config);
+    }
 
     /**
      * 是否为win环境
@@ -69,12 +77,8 @@ class MinerawardController extends Controller {
      * @param type $blockNum
      * @return boolean
      */
-    private function getHash($blockNum = false) {
-        return CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getHash($blockNum);
-    }
-
-    public function getNowBlock() {
-        return CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getBlock();
+    private function getHash($blockNum) {
+        return $this->gxcservice->getBlockInfo($blockNum);
     }
 
     /**
@@ -82,8 +86,7 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     public function getBlockId() {
-        $binfo = $this->getNowBlock();
-        return $binfo['blockId'];
+        return $this->gxcservice->getFreshBlockId();
     }
 
     /**
@@ -684,11 +687,11 @@ class MinerawardController extends Controller {
 
     public function actionSettlement() {
         $startmem = memory_get_usage();
-        $time    = time();
-        $pid     = getmypid();
-        $logfile = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") ."_".($pid). ".log";
-        $console = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
-        $count   = intval($console);
+        $time     = time();
+        $pid      = getmypid();
+        $logfile  = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid) . ".log";
+        $console  = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
+        $count    = intval($console);
         if ($count > 5) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
@@ -791,20 +794,20 @@ class MinerawardController extends Controller {
                 unset($alluser);
                 unset($crystalassetinstance);
             }
-            $endtime = time();
+            $endtime  = time();
             $endmem   = memory_get_usage();
             $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
             if ($deltamem > 50) {
                 break;
             }
 
-            $console =  system('ps -ef|grep crond|grep -w crond |wc -l');
+            $console = system('ps -ef|grep crond|grep -w crond |wc -l');
             $count   = intval($console);
-	    $this->log("\t crond service....".$count." \n",$logfile);
-            if ($count <4) {
-                 system('systemctl start crond');
+            $this->log("\t crond service...." . $count . " \n", $logfile);
+            if ($count < 4) {
+                system('systemctl start crond');
             }
-           
+
             $str = "pid:{$pid}sleep 2s....\n";
             $this->log($str, $logfile);
             sleep(2);
