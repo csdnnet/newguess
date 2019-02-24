@@ -38,7 +38,7 @@ abstract class BlockService {
 
     public function blockLastKey() {
         $code = $this->getCryptoCode();
-        return $code . "_block_last_info";
+        return $code . "_block_last_info1";
     }
 
     public function get($url) {
@@ -149,7 +149,7 @@ abstract class BlockService {
         $idkey     = $this->blockLastKey();
         $lastinfo  = $this->getCache($idkey);
         $deltatime = $this->deltaBlockTime();
-        if (!$fresh || $lastinfo && time() - $lastinfo['blockTime'] < 0.5 * $deltatime) {
+        if (!$fresh || ($lastinfo && time() - $lastinfo['blockTime'] < 0.5 * $deltatime)) {
             return $lastinfo['blockId'];
         }
         return $this->setFreshBlockId();

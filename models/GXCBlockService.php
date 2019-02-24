@@ -41,7 +41,7 @@ class GXCBlockService extends \app\models\BlockService {
     }
 
     public function getInitBlockId() {
-        return 17270400;
+        return 17537989;
     }
 
 }

@@ -26,7 +26,7 @@ use app\models\GXCBlockService;
 
 class MinerawardController extends Controller {
 
-    const GAME_NAME           = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGameConfig::GAME_NAME;
 
     private $gxcservice = null;
 
@@ -86,7 +86,7 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     public function getBlockId() {
-        return $this->gxcservice->getFreshBlockId();
+        return $this->gxcservice->getFreshBlockId(TRUE);
     }
 
     /**
