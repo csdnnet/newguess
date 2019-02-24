@@ -137,6 +137,15 @@ class LuckyeosminerController extends Controller {
                     }
                 }
             }
+
+            $sql = "select * from " . TGuessJewel::tableName() . " where status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+            $all = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+            foreach ($all as $bet) {
+                $account = $bet['account'];
+                $roundid = $bet['roundid'];
+                $turnid  = $bet['turnid'];
+                
+            }
             sleep(1);
         }
     }

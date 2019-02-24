@@ -226,7 +226,6 @@
                 this.winAfterCancell = this.$refs.autoQuiz.checked;
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;
-                ;
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
@@ -765,8 +764,10 @@
                         this.textTipResult = '真可惜，您没有参与本局游戏';
                     }
                     this.isShowNGetGemPop = true;
+		    this.isShowGetGemPop = false;
                 } else {
                     this.isShowGetGemPop = true;
+		    this.isShowNGetGemPop = false;
                     isDev && console.log(this.my);
                     if (this.winAfterCancell) {
                         this.autoTap = false;

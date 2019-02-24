@@ -12,7 +12,7 @@ namespace app\modules\luckyeosminer\models;
 use Yii;
 use app\models\CUtil;
 use app\modules\luckyeosminer\models\CollectRecord;
-use yii\base\Exception;
+use \Exception;
 use app\modules\luckyeosminer\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
@@ -265,6 +265,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $lowerLimit              = strval(sprintf("%01.4f", $lowerLimit));
                     $params["lowerLimit"]    = $lowerLimit;
                     $result                  = $aop->execute([], $params);
+                    
                     if ($result && ($result['code'] == "100" || $result['code'] == "105")) {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {

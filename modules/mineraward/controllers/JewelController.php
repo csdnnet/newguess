@@ -671,23 +671,14 @@ class JewelController extends SiteController {
                     }
                 }
 
-                $key    = __METHOD__ . "_turnback2_" . $userid;
-                $reback = $filecache->get($key);
-                if (!$reback && $userid == 75263) {
-                    $reback['expire'] = strtotime($date . " 00:00:00");
-                    $filecache->set($key, $reback, 30 * 24 * 60 * 60);
-                    $list             = [
-                        75263 => 199.77
-                    ];
-                    if (isset($list[$userid])) {
-                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-                        $backamount   = floor($list[$userid] * 1000) / 1000;
-                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
-                        $ret          = ['r' => 100, 'rd' => "平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段前100局内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计27人，总返奖额度为5524GXC），返还您{$backamount}GXC，点击确认查收"];
-                        return $ret;
-                    }
+                $key    = __METHOD__ . "_withdraw_limit_notice_" . $userid;
+                $notice = $filecache->get($key);
+                if (!$notice) {
+                    $notice['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
+                    $filecache->set($key, $notice, 30 * 24 * 60 * 60);
+                    $ret              = ['r' => 100, 'rd' => "由于手续费策略原因，从2月25日起，提现规则变更，施行阶梯收取手续费策略，当日累积提现小于500GXC，不收取费用，累积500-1000GXC部分收取1%手续费，累积1000-2000GXC部分收取2%手续费，累积大于2000GXC收取3%手续费，此限制并不影响绝大部分玩家，对受到影响的玩家表示抱歉"];
+                    return $ret;
                 }
-
 
                 $key    = __METHOD__ . "_turnback1_" . $userid;
                 $reback = $filecache->get($key);
@@ -1276,14 +1267,14 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $userid = $this->get_user_id();
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
             }
-            $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
+            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
@@ -1311,14 +1302,20 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $userid = $this->get_user_id();
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW, $userid)) {
+                $ret = array('r' => 403, 'rd' => '提现每分钟只允许操作1次');
+                return $ret;
+            }
+
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "提现额小于1，无法提现");
             }
-            $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
