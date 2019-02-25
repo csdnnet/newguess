@@ -29,7 +29,7 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
         <meta name="keywords" content=""/>
         <meta name="robots" content="noarchive">
         <title><?php echo Yii::t("app", "Lucky Miner",[], $lang) ?></title>
-        <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script> 
+        <!--<script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script> -->
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
         <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>    
         <style></style>
