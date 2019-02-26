@@ -88,6 +88,7 @@ return [
     "Algorithm Verification"                                               => "算法验证",
     "Withdrawal Type"                                                      => "提现类型",
     "Withdrawal Immediately"                                               => "立即提现",
+    "How much EOS do you want to withdraw?"                                => "请输入您要提现的EOS数量",
     "How much GXC do you want to withdraw?"                                => "请输入您要提现的GXC数量",
     "Invitee ID"                                                           => "被邀请人ID",
     "Nick Name"                                                            => "昵称",

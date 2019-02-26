@@ -1179,11 +1179,11 @@ class JewelController extends SiteController {
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1EOS");
+                return array('r' => -2, 'rd' => "充值额度至少1".CrystalAsset::SUPPORT_CRYPTO);
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "EOS");
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
             switch ($ret['r']) {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
@@ -1218,7 +1218,7 @@ class JewelController extends SiteController {
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "EOS");
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto);
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
@@ -1273,7 +1273,7 @@ class JewelController extends SiteController {
             if (!$lastrecord) {
                 $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
                         . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
-                        . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
+                        . "(t.start_block+t.expire_block_no+".TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM.") as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
                         . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
@@ -1302,7 +1302,7 @@ class JewelController extends SiteController {
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
-                        . "start_block+expire_block_no+1 as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
+                        . "start_block+expire_block_no+".TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM." as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {

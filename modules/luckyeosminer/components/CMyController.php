@@ -21,9 +21,18 @@ class CMyController extends Controller {
 
     protected $eosservice;
 
-    public function __construct($id, $module, $config = []) {
+    public function init() {
         $this->eosservice = new \app\models\EOSBlockService();
-        parent::__construct($id, $module, $config);
+        $lang             = $this->getRequestParam("default", "lang", false);
+        if ($lang) {
+            Yii::$app->language = $lang;
+            setcookie('lang', $lang);
+        } else {
+            $lang = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
+            if ($lang) {
+                Yii::$app->language = strtolower(str_replace('-', '_', $lang[0]));
+            }
+        }
     }
 
     /**

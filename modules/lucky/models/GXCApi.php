@@ -26,7 +26,7 @@ class GXCApi {
     public static function getAuthUrl() {
         $shared = CUtil::getRequestParam('cookie', 'shared', 0);
         $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-        $code   = CUtil::getRequestParam('default', 'code', 0);
+        $code   = CUtil::getRequestParam('default', 'access_code', 0);
         if ($shared) {
             return self::getHost() . "/lbank/auth/callback?code={$code}&shared=" . $shared;
         }

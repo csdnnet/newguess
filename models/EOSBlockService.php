@@ -47,7 +47,8 @@ class EOSBlockService extends \app\models\BlockService {
     }
 
     public function getBlockInfoUrl($blockNum) {
-        return "https://api.eospark.com/api?module=block&action=get_block_detail&apikey=270a2e03b7c502194f47dea90585eea2&block_num={$blockNum}";
+        $apikey = \Yii::$app->params['eospark_api_key'];
+        return "https://api.eospark.com/api?module=block&action=get_block_detail&apikey={$apikey}&block_num={$blockNum}";
     }
 
     public function deltaBlockTime() {
@@ -132,7 +133,8 @@ class EOSBlockService extends \app\models\BlockService {
      * @return type
      */
     public function getLatestBlock() {
-        $url = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey=270a2e03b7c502194f47dea90585eea2";
+        $apikey = \Yii::$app->params['eospark_api_key'];
+        $url = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey={$apikey}";
         for ($i = 0; $i < 5; $i++) {
             $info_base = $this->curl->get($url);
             if ($info_base) {

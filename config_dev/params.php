@@ -11,4 +11,5 @@ return [
     'gxc_pay_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
     'eos_auth_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
     'eos_pay_domain' => 'http://rouge.lendx.vip',//'.n0808.com', //根域名
+    'eospark_api_key'  => '270a2e03b7c502194f47dea90585eea2', //'.n0808.com', //根域名
 ];
