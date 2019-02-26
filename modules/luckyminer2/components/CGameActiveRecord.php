@@ -16,7 +16,7 @@
  * @property integer $expire
  */
 
-namespace app\modules\luckyminer\components;
+namespace app\modules\luckyminer2\components;
 
 use Yii;
 

@@ -1,22 +1,22 @@
 <?php
 
-namespace app\modules\luckyminer\controllers;
+namespace app\modules\luckyminer2\controllers;
 
 use Yii;
 use app\models\CUtil;
-use app\modules\luckyminer\components\CGameActiveRecord;
-use app\modules\luckyminer\models\TGameConfig;
-use app\modules\luckyminer\models\TGuessJewelRound;
-use app\modules\luckyminer\models\TGameGuessJewelTotal;
-use app\modules\luckyminer\models\TGuessJewel;
-use app\modules\luckyminer\models\TGuessJewelRoundTotal;
-use app\modules\luckyminer\components\CFrequency;
-use app\modules\luckyminer\models\CrystalAsset;
-use app\modules\luckyminer\models\TGameJewelFollow;
-use app\modules\luckyminer\models\GXCApi;
-use app\modules\luckyminer\models\TGameUser;
+use app\modules\luckyminer2\components\CGameActiveRecord;
+use app\modules\luckyminer2\models\TGameConfig;
+use app\modules\luckyminer2\models\TGuessJewelRound;
+use app\modules\luckyminer2\models\TGameGuessJewelTotal;
+use app\modules\luckyminer2\models\TGuessJewel;
+use app\modules\luckyminer2\models\TGuessJewelRoundTotal;
+use app\modules\luckyminer2\components\CFrequency;
+use app\modules\luckyminer2\models\CrystalAsset;
+use app\modules\luckyminer2\models\TGameJewelFollow;
+use app\modules\luckyminer2\models\GXCApi;
+use app\modules\luckyminer2\models\TGameUser;
 
-class MinerController extends \app\modules\luckyminer\components\CMyController {
+class MinerController extends \app\modules\luckyminer2\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
 
@@ -1053,7 +1053,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             try {
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
-                $awardmodel = \app\modules\luckyminer\models\TGuessJewelTopAward::model();
+                $awardmodel = \app\modules\luckyminer2\models\TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
                 if (!$lastrecord) {
                     $lastrecord = $awardmodel->getLastRecord();

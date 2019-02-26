@@ -15,7 +15,7 @@
  * @property string $ext
  */
 
-namespace app\modules\luckyminer\models;
+namespace app\modules\luckyminer2\models;
 
 use yii\base\Exception;
 

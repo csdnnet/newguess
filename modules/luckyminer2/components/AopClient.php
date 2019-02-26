@@ -1,10 +1,10 @@
 <?php
 
-namespace app\modules\luckyminer\components;
+namespace app\modules\luckyminer2\components;
 
 use Yii;
-use app\modules\luckyminer\components\Encrypt;
-use app\modules\luckyminer\components\SignData;
+use app\modules\luckyminer2\components\Encrypt;
+use app\modules\luckyminer2\components\SignData;
 use yii\base\Exception;
 use linslin\yii2\curl\Curl;
 

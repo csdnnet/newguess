@@ -7,11 +7,11 @@
  * Time: 14:06
  */
 
-namespace app\modules\luckyminer;
+namespace app\modules\luckyminer2;
 
 use yii\base\Module;
 
-class LuckyMinerModule extends Module {
+class LuckyMiner2Module extends Module {
 
     public function init() {
         parent::init();

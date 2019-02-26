@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\luckyminer\components;
+namespace app\modules\luckyminer2\components;
 
 use app\components\CRedis;
 use app\models\CUtil;

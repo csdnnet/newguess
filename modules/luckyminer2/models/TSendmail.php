@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\luckyminer\models;
+namespace app\modules\luckyminer2\models;
 
 use Yii;
 use app\models\CUtil;

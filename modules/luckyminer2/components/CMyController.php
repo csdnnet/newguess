@@ -5,14 +5,14 @@
  * All controller classes for this application should extend from this base class.
  */
 
-namespace app\modules\luckyminer\components;
+namespace app\modules\luckyminer2\components;
 
 use yii\web\Controller;
 use app\models\CUtil;
 use Yii;
-use app\modules\luckyminer\models\TGameUser;
-use app\modules\luckyminer\models\GXCApi;
-use app\modules\luckyminer\models\CrystalAsset;
+use app\modules\luckyminer2\models\TGameUser;
+use app\modules\luckyminer2\models\GXCApi;
+use app\modules\luckyminer2\models\CrystalAsset;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能

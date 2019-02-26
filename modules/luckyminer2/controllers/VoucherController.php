@@ -7,18 +7,18 @@
  * Time: 11:57
  */
 
-namespace app\modules\luckyminer\controllers;
+namespace app\modules\luckyminer2\controllers;
 
 use app\models\CUtil;
 use Yii;
-use app\modules\luckyminer\components\CMyController;
-use app\modules\luckyminer\models\TGuessJewel;
-use app\modules\luckyminer\models\GXCApi;
-use app\modules\luckyminer\models\voucher\VoucherList;
-use app\modules\luckyminer\components\CFrequency;
-use app\modules\luckyminer\models\TGuessJewelRound;
-use app\modules\luckyminer\models\TGameUser;
-use app\modules\luckyminer\models\CrystalAsset;
+use app\modules\luckyminer2\components\CMyController;
+use app\modules\luckyminer2\models\TGuessJewel;
+use app\modules\luckyminer2\models\GXCApi;
+use app\modules\luckyminer2\models\voucher\VoucherList;
+use app\modules\luckyminer2\components\CFrequency;
+use app\modules\luckyminer2\models\TGuessJewelRound;
+use app\modules\luckyminer2\models\TGameUser;
+use app\modules\luckyminer2\models\CrystalAsset;
 
 class VoucherController extends SiteController {
 

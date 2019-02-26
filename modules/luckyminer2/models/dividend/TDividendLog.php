@@ -6,7 +6,7 @@
  * and open the template in the editor.
  */
 
-namespace app\modules\luckyminer\models\dividend;
+namespace app\modules\luckyminer2\models\dividend;
 
 use Yii;
 

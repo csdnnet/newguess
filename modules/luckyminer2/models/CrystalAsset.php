@@ -7,13 +7,13 @@
  * Time: 18:21
  */
 
-namespace app\modules\luckyminer\models;
+namespace app\modules\luckyminer2\models;
 
 use Yii;
 use app\models\CUtil;
-use app\modules\luckyminer\models\CollectRecord;
+use app\modules\luckyminer2\models\CollectRecord;
 use yii\base\Exception;
-use app\modules\luckyminer\models\TSendmail;
+use app\modules\luckyminer2\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
 
@@ -234,7 +234,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      */
     public function getAssertByUserid($userid, $crypto = "GXC") {
         try {
-            $aop                = new \app\modules\luckyminer\components\AopClient();
+            $aop                = new \app\modules\luckyminer2\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;
@@ -296,7 +296,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             }
             $amount             = floor($amount * 1000) / 1000;
             $amount             = strval(sprintf("%01.3f", $amount));
-            $aop                = new \app\modules\luckyminer\components\AopClient();
+            $aop                = new \app\modules\luckyminer2\components\AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;

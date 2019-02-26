@@ -1,11 +1,11 @@
 <?php
 
-namespace app\modules\luckyminer\models;
+namespace app\modules\luckyminer2\models;
 
 use Yii;
-use app\modules\luckyminer\components\CGameActiveRecord;
+use app\modules\luckyminer2\components\CGameActiveRecord;
 use yii\base\Exception;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer2\models\GXCApi;
 
 /**
  * This is the model class for table "t_game_jewel_follow".

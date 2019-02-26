@@ -1,9 +1,9 @@
 <?php
 
-namespace app\modules\luckyminer\models\voucher;
+namespace app\modules\luckyminer2\models\voucher;
 
 use Yii;
-use app\modules\luckyminer\components\CGameActiveRecord;
+use app\modules\luckyminer2\components\CGameActiveRecord;
 use yii\base\Exception;
 
 /**

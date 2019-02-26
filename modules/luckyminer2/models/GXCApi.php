@@ -6,11 +6,11 @@
  * and open the template in the editor.
  */
 
-namespace app\modules\luckyminer\models;
+namespace app\modules\luckyminer2\models;
 
 use Yii;
 use app\models\CUtil;
-use app\modules\luckyminer\models\TGameUser;
+use app\modules\luckyminer2\models\TGameUser;
 
 /**
  * Description of GXCApi

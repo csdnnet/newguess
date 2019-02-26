@@ -28,7 +28,7 @@ YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
         <style></style>
         <script type="text/javascript">
 <?php
-echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . ";";
+echo "var auth_url=" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyminer2\models\GXCApi::getAuthUrl()) . ";";
 echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 ?>
         </script>
@@ -36,7 +36,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
     </head>
     <body >
         <div id="guess" style="height: 100%;">
-<?php if (\app\modules\luckyminer\models\dividend\TDividend::DIVIDEND_OPEN) {
+<?php if (\app\modules\luckyminer2\models\dividend\TDividend::DIVIDEND_OPEN) {
 ?>
                 <div v-if="dividendsShow" style="display: none;">
                     <div id="dividends">
