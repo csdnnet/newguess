@@ -21,7 +21,7 @@
           @click="isShowOwnList=false;"
         >
           <li class="header-own-list-user">
-            <a href="/luckyminer/miner/usercenter">个人中心</a>
+            <a href="/luckyminer/miner/usercenter">{{$t("Personal Center")}}</a>
           </li>
           <!-- <li  @click="dividendsShow=true">分红</li> -->
           <li class="header-own-list-contact" @click="showContact">联系我们</li>

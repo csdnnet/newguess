@@ -4,6 +4,7 @@ import Vue from 'vue';
 import App from './App';
 import router from './router';
 import VueResource from 'vue-resource'
+import i18n from './tools/i18n'
 import './assets/css/public.css';
 import './assets/css/gemquizslv.css';
 
@@ -14,6 +15,7 @@ Vue.http.options.timeout = 5000;
 /* eslint-disable no-new */
 new Vue({
     el: '#app',
+    i18n,
     router,
     components: {App},
     template: '<App/>'
