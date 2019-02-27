@@ -152,12 +152,12 @@ echo "var crypto_code='".\app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO.
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
                     <div class="btn-box btn-box-bot">
-                        <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                         </div>
+                        <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <!-- <button class="account-pay" @click="showPaypop">充值</button> -->
                         <div class="payarea">
                             <div>自动投入
