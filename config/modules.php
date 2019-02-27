@@ -13,7 +13,4 @@ return [
     'lucky'         => [
         'class' => 'app\modules\lucky\LuckyModule',
     ],
-    'luckyminer2'         => [
-        'class' => 'app\modules\luckyminer2\LuckyMiner2Module',
-    ],
 ];

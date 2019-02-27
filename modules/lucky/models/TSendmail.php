@@ -121,7 +121,7 @@ class TSendmail extends \yii\db\ActiveRecord {
         $result = $mailer->compose($compose)//'text/html', ['contactForm' => $param]
                 ->setTo($to)
                 ->setSubject($subject)
-                ->setTextBody($msg, 'text/html', 'utf-8')
+                ->setTextBody(get_called_class()." Msg:".$msg, 'text/html', 'utf-8')
                 ->send();
         return $result;
     }
