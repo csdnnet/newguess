@@ -17,7 +17,7 @@ use app\modules\lucky\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
 
-    const SUPPORT_CRYPTO = "LBCN";
+    const SUPPORT_CRYPTO = "USDT";
 
     /**
      * time out of the OSS server
@@ -214,11 +214,11 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["assetCode"] = strtolower($crypto);
                     $params["timestamp"] = time();
                     $result              = $curl->setPostParams($params)->post($url);
-                    Yii::error(__METHOD__ . " log:" . $result . " method:" . json_encode($curl));
+                    //Yii::error(__METHOD__ . " log:" . $result . " method:" . json_encode($curl));
                     if ($result) {
                         $ret = json_decode($result, TRUE);
                     }
-                    if ($ret && $ret['code'] == "100") {
+                    if ($ret && isset($ret['code']) && $ret['code'] == "100") {
                         $data    = $ret['data'];
                         $balance = $data['balance'];
                         return ['r' => 0, 'rd' => 'ok', 'crypto' => isset($balance[$crypto]) ? $balance[$crypto] : 0];
@@ -228,7 +228,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             if ($ret && isset($ret['code'])) {
                 return ['r' => $ret['code'], 'rd' => $ret['message']];
             }
-            throw new Exception("获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+            throw new Exception("获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . $result);
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getAssertByUserid  异常");
@@ -270,12 +270,13 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             $amount    = strval(sprintf("%01.3f", $amount));
             $result    = null;
             $params    = [];
+            $ret       = false;
             $oldamount = $this->getAmountByUserid($userid, $crypto);
             $curl      = new \linslin\yii2\curl\Curl();
             foreach ($this->oss_domain as $item) {
                 $url = "{$item}/lbank/deposit";
                 if (in_array($type, [self::HAVEST_TYPE_GET, self::HAVEST_TYPE_WITHDRAW, self::HAVEST_TYPE_RETURN_AWARD, self::HAVEST_TYPE_SHARED_AWARD])) {
-                    $url = "{$item}/lbank/user/withdraw";
+                    $url = "{$item}/lbank/withdraw";
                 }
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["userId"]    = $userid;
@@ -284,20 +285,21 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
                 $result              = $curl->setPostParams($params)->post($url);
+                Yii::error(__METHOD__ . " log:" . $result . " method:" . json_encode($curl));
                 if ($result) {
-                    $result = json_decode($result, TRUE);
+                    $ret = json_decode($result, TRUE);
                 }
 
-                if (!$result && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
+                if (!$ret && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
                     break;
-                } elseif ($result && $result['code'] == 100) {
-                    $data    = $result['data'];
+                } elseif ($ret && isset($ret['code']) && $ret['code'] == 100) {
+                    $data    = $ret['data'];
                     $orderId = $data['orderNo'];
                     $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId);
-                } elseif ($result && isset($result['code'])) {
-                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
-                    switch ($result['code']) {
+                } elseif ($ret && isset($ret['code']) && isset($ret['code'])) {
+                    CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($ret), 1, 'error', __METHOD__);
+                    switch ($ret['code']) {
                         case 104:
                             return array('r' => 104, 'rd' => "余额不足");
                         case 105:
@@ -305,10 +307,10 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                         case 106:
                             return array('r' => 106, 'rd' => "资产更新异常，请联系客服");
                     }
-                    return array('r' => -1, 'rd' => $result['message']);
+                    return array('r' => -1, 'rd' => $ret['message']);
                 }
             }
-            throw new Exception(" 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
+            throw new Exception(" 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . ($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");

@@ -39,7 +39,7 @@ class TGameUser extends CGameActiveRecord {
                 'ctime'    => 'int(11) default 0',
                 'utime'    => 'int(11) default 0',
                 'shared'   => 'varchar(64) default ""',
-                'code'     => 'varchar(32) default NULL'
+                'code'     => 'varchar(32) default ""'
                     ), $tableOptions)->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('userid'))->execute();
             $command->createIndex("index_code", $tableName, array('code'))->execute();

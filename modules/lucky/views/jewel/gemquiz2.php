@@ -28,8 +28,8 @@ $bundler->js[]  = 'js/lucky/gemquizslv2.js';
         <script type="text/javascript">
 <?php
 echo "var auth_url='" . \app\modules\lucky\models\GXCApi::getAuthUrl() . "';";
-echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true" : "false");
-echo "var crypto_code=".\app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO;
+echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true" : "false").";";
+echo "var crypto_code='".\app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO."';";
 ?>
         </script>
         <?php $this->head() ?>
@@ -387,7 +387,7 @@ echo "var crypto_code=".\app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO;
                     <div class="g-pop-main-big-tit">
                         <h1>玩法说明</h1>
                         <ul class="quiz-help-list">
-                            <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
+                            <li>1.<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                             <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
                             <li>3.每次投入需要花费<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                             <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>

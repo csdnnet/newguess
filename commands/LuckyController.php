@@ -310,13 +310,35 @@ class LuckyController extends Controller {
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
+                                
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
-                                $this->log(date('H:i:s') . " \t" . ($step++) . " 结算开启....\n");
+                                $bgtime               = time();
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
+                                while (true) {
+                                    $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
+                                    $cmd       = TGuessJewel::getDb()->createCommand($sql);
+                                    $cmd->bindParam(":roundid", $roundid);
+                                    $cmd->bindParam(":turnid", $turnid);
+                                    $cmd->bindParam(":status", $stat);
+                                    $usercount = $cmd->queryOne();
+                                    if (!$usercount || !$usercount['cnt']) {
+                                        break;
+                                    }
+                                    if (time() - $bgtime > 120) {
+                                        \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
+                                    }
+                                    $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
+                                    usleep(500000);
+                                }
+
+                                $this->log(date('H:i:s') . " \t" . ($step++) . " 结算完成....\n");
 
                                 
+                                
+                                
+                                
                                 $nbid                 = $this->getBlockId();
-                                $bgtime               = time();
                                 $settle_wait_block_id = $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM + $lastroundconfig['settle_block_no'];
                                 $delta_block          = $settle_wait_block_id - $nbid;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算间隔区块{$delta_block} \n");
@@ -370,7 +392,6 @@ class LuckyController extends Controller {
                                         $command->bindParam(":turnid", $turnid);
                                         $topresult = $command->queryAll();
                                         $topresult = $topresult && count($topresult) ? $topresult : [];
-                                        unset($topresult);
                                     } else {
                                         $income    = 0;
                                         $cost      = 0;
@@ -556,7 +577,7 @@ class LuckyController extends Controller {
         $startmem = memory_get_usage();
         $time     = time();
         $pid      = getmypid();
-        $logfile  = Yii::getAlias("@runtime") . "/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
+        $logfile  =  "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
 
         $console = system('ps -ef|grep php|grep -w lucky/settlement|wc -l');
         $count   = intval($console);
