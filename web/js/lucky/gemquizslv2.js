@@ -10,7 +10,7 @@
         gemTaps: "/" + gamename + "/jewel/clicks" + interfaceDebug, //自动下注接口
         getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
         getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
-        getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
+        // getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
         getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
         getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
@@ -307,7 +307,7 @@
                     if (self.crypto < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
-                        self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                        self.popTip('余额不足');
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
@@ -722,7 +722,7 @@
                             self.autoTap = false;
                             self.popTip('余额不足自动关闭自动投入');
                         }
-                        self.isShowRecharge = true;
+                        // self.isShowRecharge = true;
                         break;
                     default:
                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {

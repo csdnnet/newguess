@@ -158,7 +158,7 @@ echo "var crypto_code='".\app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO.
                             <p class="account-num-txt">账户余额</p>
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                         </div>
-                        <button class="account-pay" @click="showPaypop">充值</button>
+                        <!-- <button class="account-pay" @click="showPaypop">充值</button> -->
                         <div class="payarea">
                             <div>自动投入
                                 &nbsp;
