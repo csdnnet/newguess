@@ -11,7 +11,7 @@ $bundler->css[] = 'css/lucky/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
-$bundler->js[]  = 'js/eos/mgemquizslv2.js';
+$bundler->js[]  = 'js/eos/mgemquizslv.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -25,6 +25,9 @@ $bundler->js[]  = 'js/eos/mgemquizslv2.js';
     <meta name="keywords" content="" />
     <title>幸运矿工</title>
     <style></style>
+    <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
+    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
     <script type="text/javascript">
         <?php
         echo "var auth_url='" . \app\modules\lucky\models\GXCApi::getAuthUrl() . "';";
