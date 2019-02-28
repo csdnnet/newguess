@@ -25,88 +25,87 @@ $bundler->js[] = 'js/lucky/usercenter.js';
     <?php $this->head() ?>
     <style>
         /*个人中心*/
-            html,body{ height:100%; padding: 0; margin: 0; }
-            .quiz{ width:750px; height:100%; overflow-y:auto; display: block; background-size:100%;}
-            .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
-            .quiz-center{ background-color: #e4eaeb; }
-            .quiz-center-avatar{ width: 628px; height: 334px; margin-left: 61px; margin-top: 50px;background-color: #fff;border-radius: 10px;box-shadow: 4px 6px 10px #b0b5b6; }
-            .quiz-avatar-box{width: 100%;height: 100%;}
-            .quiz-avatar-box .quiz-avatar{width: 137px;height: 137px;padding-top: 68px;margin: 0 auto;}
-            .quiz-name{text-align: center;height: 100px;margin-top: 20px;font-size: 30px;color: #000;}
-            .quiz-per-box{margin: 66px 20px 0; width: 708px; height: 110px; background-color: #fff; box-shadow: 4px 6px 10px #b0b5b6; border-radius: 10px;}
-            .quiz-per-ul{padding: 0 20px;width: calc(100% - 40px);height: 100%;}
-            .quiz-per-ul li{width: 100%;height: 110px; border-bottom: 1px solid #9aa2a9;}
-            .quiz-per-ul li span{position: relative;top: -20px; left: 80px;font-size: 36px;}
-            .quiz-img-icon{ position: relative; left: 10px; top: 30px; height: 50px; width: 50px;}
-            .quiz-per-ul li:nth-child(0){ border-bottom: none; }
-            .quiz-arrow {display: inline-block;float: right;background-image: url(/img/jewel/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
+        html, body { height: 100%; padding: 0; margin: 0; }
+        .quiz { width: 750px; height: 100%; overflow-y: auto; display: block; background-size: 100%; }
+        .quiz-pop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1002; }
+        .quiz-center { background-color: #e4eaeb; }
+        .quiz-center-avatar { width: 628px; height: 334px; margin-left: 61px; margin-top: 50px; background-color: #ffffff; border-radius: 10px; box-shadow: 4px 6px 10px #b0b5b6; }
+        .quiz-avatar-box { width: 100%; height: 100%; }
+        .quiz-avatar-box .quiz-avatar { width: 137px; height: 137px; padding-top: 68px; margin: 0 auto; }
+        .quiz-name { text-align: center; height: 100px; margin-top: 20px; font-size: 30px; color: #000000; }
+        .quiz-per-box { margin: 66px 20px 0; width: 708px; height: 110px; background-color: #ffffff; box-shadow: 4px 6px 10px #b0b5b6; border-radius: 10px; }
+        .quiz-per-ul { padding: 0 20px; width: calc(100% - 40px); height: 100%; }
+        .quiz-per-ul li { width: 100%; height: 110px; border-bottom: 1px solid #9aa2a9; }
+        .quiz-per-ul li span { position: relative; top: -20px; left: 80px; font-size: 36px; }
+        .quiz-img-icon { position: relative; left: 10px; top: 30px; height: 50px; width: 50px; }
+        .quiz-per-ul li:nth-child(0) { border-bottom: none; }
+        .quiz-arrow { display: inline-block; float: right; background-image: url(/img/jewel/usercenter/per_jt.png); margin-right: 20px; margin-top: -5px; background-size: 100%; height: 30px; width: 30px; }
 
-            .record-list li{ position:relative;}
-            .record-list li::after{ position:absolute; left:0; right:0; bottom:0; height:1px; content:""; background-color:#e7e7e7; -webkit-transform:scaleY(.5); -webkit-transform-origin:center bottom;}
-            .arrowlink{ position:relative; display:block; padding:20px; font-size:32px; color:#888;}
-            .arrowlink h3{ font-size:28px; color:#333;}
+        .record-list li { position: relative; }
+        .record-list li::after { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; content: ''; background-color: #e7e7e7; -webkit-transform: scaleY(.5); -webkit-transform-origin: center bottom; }
+        .arrowlink { position: relative; display: block; padding: 20px; font-size: 32px; color: #888888; }
+        .arrowlink h3 { font-size: 28px; color: #333333; }
 
-            .wbox li { margin: 0px 6px; font-size: 30px; }
+        .wbox li { margin: 0 6px; font-size: 30px; }
 
-            /* 纪录 */
-            .g-popwp{ display: block; width:750px; height:100%; }
-            .re-table-box table{ width: 100%; border-collapse: collapse; }
-            .re-table-title {height: 80px; line-height: 80px; font-size: 40px; text-align: center;}
-            .re-table-title i {position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center;}
-            /* 每行 */
-            .row-cell,.row-cell-x{ width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; -webkit-user-select:text; }
-            /* thead */
-            .re-thead,.re-thead-x{ width: 100%; height: 75px; background-color: rgba(28, 28, 214, 0.7); text-overflow:ellipsis;word-break:keep-all; white-space:nowrap; padding: 0 5px; }
-            .re-thead tr th,.re-thead-x tr th{ height: 70px; color: #fff; border-right: 1px solid #fff; }
-            .re-thead tr th:nth-child(1){ width: 30%; }
-            .re-thead tr th:nth-child(2){ width: 10%; }
-            .re-thead tr th:nth-child(3){ width: 10%; }
-            .re-thead tr th:nth-child(4){ width: 10%; }
-            .re-thead tr th:nth-child(5){ width: 10%; }
-            .re-thead tr th:nth-child(6){ width: 10%; }
-            .re-thead tr th:nth-child(7){ width: 10%; }
-            /* tbody */
-            .re-table-num{ height: calc(100% - 75px); overflow: hidden; overflow-y:auto; }
-            .re-tbody tr td,.re-thead-x tr td{ font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #ddd; } 
-            .re-tbody tr td:nth-child(1){ width: 30%; }
-            .re-tbody tr td:nth-child(2){ width: 10%; }
-            .re-tbody tr td:nth-child(3){ width: 10%; }
-            .re-tbody tr td:nth-child(4){ width: 10%; }
-            .re-tbody tr td:nth-child(5){ width: 10%; }
-            .re-tbody tr td:nth-child(6){ width: 10%; }
-            .re-tbody tr td:nth-child(7){ width: 10%; }
+        /* 纪录 */
+        .g-popwp { display: block; width: 750px; height: 100%; }
+        .re-table-box table { width: 100%; border-collapse: collapse; }
+        .re-table-title { height: 80px; line-height: 80px; font-size: 40px; text-align: center; }
+        .re-table-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
+        /* 每行 */
+        .row-cell, .row-cell-x { width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow: ellipsis; word-break: keep-all; white-space: nowrap; padding: 0 5px; -webkit-user-select: text; }
+        /* thead */
+        .re-thead, .re-thead-x { width: 100%; height: 75px; background-color: rgba(28, 28, 214, .7); text-overflow: ellipsis; word-break: keep-all; white-space: nowrap; padding: 0 5px; }
+        .re-thead tr th, .re-thead-x tr th { height: 70px; color: #ffffff; border-right: 1px solid #ffffff; }
+        .re-thead tr th:nth-child(1) { width: 30%; }
+        .re-thead tr th:nth-child(2) { width: 10%; }
+        .re-thead tr th:nth-child(3) { width: 10%; }
+        .re-thead tr th:nth-child(4) { width: 10%; }
+        .re-thead tr th:nth-child(5) { width: 10%; }
+        .re-thead tr th:nth-child(6) { width: 10%; }
+        .re-thead tr th:nth-child(7) { width: 10%; }
+        /* tbody */
+        .re-table-num { height: calc(100% - 75px); overflow: hidden; overflow-y: auto; }
+        .re-tbody tr td, .re-thead-x tr td { font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #dddddd; } 
+        .re-tbody tr td:nth-child(1) { width: 30%; }
+        .re-tbody tr td:nth-child(2) { width: 10%; }
+        .re-tbody tr td:nth-child(3) { width: 10%; }
+        .re-tbody tr td:nth-child(4) { width: 10%; }
+        .re-tbody tr td:nth-child(5) { width: 10%; }
+        .re-tbody tr td:nth-child(6) { width: 10%; }
+        .re-tbody tr td:nth-child(7) { width: 10%; }
 
+        /* 账户详情 */
+        .re-table-box-x { width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto; margin-top: 15px; }
+        .re-thead-x { width: 200%; height: 80px; }
+        .re-thead-x tr th:nth-child(1) { width: 10%; }
+        .re-thead-x tr th:nth-child(2) { width: 10%; }
+        .re-thead-x tr th:nth-child(3) { width: 10%; }
+        .re-thead-x tr th:nth-child(4) { width: 10%; }
+        .re-thead-x tr th:nth-child(5) { width: 10%; }
+        .re-thead-x tr th:nth-child(6) { width: 10%; }
+        .re-thead-x tr th:nth-child(7) { width: 10%; }
+        .re-thead-x tr th:nth-child(8) { width: 10%; }
+        .re-thead-x tr th:nth-child(9) { width: 10%; }
+        .re-thead-x tr th:nth-child(10) { width: 10%; }
+        .re-tbody-x tr td:nth-child(1) { width: 10%; }
+        .re-tbody-x tr td:nth-child(2) { width: 10%; }
+        .re-tbody-x tr td:nth-child(3) { width: 10%; }
+        .re-tbody-x tr td:nth-child(4) { width: 10%; }
+        .re-tbody-x tr td:nth-child(5) { width: 10%; }
+        .re-tbody-x tr td:nth-child(6) { width: 10%; }
+        .re-tbody-x tr td:nth-child(7) { width: 10%; }
+        .re-tbody-x tr td:nth-child(8) { width: 10%; }
+        .re-tbody-x tr td:nth-child(9) { width: 10%; }
+        .re-tbody-x tr td:nth-child(10) { width: 10%; }
 
-            /* 账户详情 */
-            .re-table-box-x{ width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto;margin-top: 15px; }
-            .re-thead-x{ width: 200%; height: 80px; }
-            .re-thead-x tr th:nth-child(1){ width: 10%; }
-            .re-thead-x tr th:nth-child(2){ width: 10%; }
-            .re-thead-x tr th:nth-child(3){ width: 10%; }
-            .re-thead-x tr th:nth-child(4){ width: 10%; }
-            .re-thead-x tr th:nth-child(5){ width: 10%; }
-            .re-thead-x tr th:nth-child(6){ width: 10%; }
-            .re-thead-x tr th:nth-child(7){ width: 10%; }
-            .re-thead-x tr th:nth-child(8){ width: 10%; }
-            .re-thead-x tr th:nth-child(9){ width: 10%; }
-            .re-thead-x tr th:nth-child(10){ width: 10%; }
-            .re-tbody-x tr td:nth-child(1){ width: 10%; }
-            .re-tbody-x tr td:nth-child(2){ width: 10%; }
-            .re-tbody-x tr td:nth-child(3){ width: 10%; }
-            .re-tbody-x tr td:nth-child(4){ width: 10%; }
-            .re-tbody-x tr td:nth-child(5){ width: 10%; }
-            .re-tbody-x tr td:nth-child(6){ width: 10%; }
-            .re-tbody-x tr td:nth-child(7){ width: 10%; }
-            .re-tbody-x tr td:nth-child(8){ width: 10%; }
-            .re-tbody-x tr td:nth-child(9){ width: 10%; }
-            .re-tbody-x tr td:nth-child(10){ width: 10%; }
-
-            /* 校验 */
-            .ver-btn-box { width: calc(100% - 40px); height: 50px; padding: 0 10px; margin-top: 5px;  }
-            .ver-btn-box input { display: inline-block; height: 100%; margin-left: 10px; width: calc(100% - 20px); font-size: 30px; border: 1px solid red; border-radius: 10px; }
-            .ver-btn-box .ver-btn { margin-top: 10px; margin-left: 10px; width: calc(100% - 20px); height: 60px; background-color: tomato; border: none; outline: none; color: #fff; font-size: 30px; border-radius: 10px; }
-            .text-ind-2em {text-indent: 2em;}
-            .text-ind-4em {text-indent: 4em;}
+        /* 校验 */
+        .ver-btn-box { width: calc(100% - 40px); height: 50px; padding: 0 10px; margin-top: 5px; }
+        .ver-btn-box input { display: inline-block; height: 100%; margin-left: 10px; width: calc(100% - 20px); font-size: 30px; border: 1px solid red; border-radius: 10px; }
+        .ver-btn-box .ver-btn { margin-top: 10px; margin-left: 10px; width: calc(100% - 20px); height: 60px; background-color: tomato; border: none; outline: none; color: #ffffff; font-size: 30px; border-radius: 10px; }
+        .text-ind-2em { text-indent: 2em; }
+        .text-ind-4em { text-indent: 4em; }
         </style>
     <script type="text/javascript">
         <?php
