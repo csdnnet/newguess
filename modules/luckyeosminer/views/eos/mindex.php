@@ -30,9 +30,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
     <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
     <script type="text/javascript">
         <?php
-        echo "var auth_url='" . \app\modules\lucky\models\GXCApi::getAuthUrl() . "';";
         echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true" : "false") . ";";
-        echo "var crypto_code='" . \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO . "';";
+        echo "var crypto_code='" . \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO . "';";
         ?>
     </script>
     <?php $this->head() ?>
@@ -59,7 +58,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 </ul>
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
-                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                    <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
             </div>
             <div class="gamebox">
@@ -152,7 +151,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
                     <button class="btn-reduce" @click="setTurnReduce"></button>
                     <div class="btn-num-wrap"><span v-text="turncost">1.00</span>
-                        <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                        <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                     </div>
                     <button class="btn-add" @click="setTurnAdd"></button>
                     <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
@@ -162,7 +161,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <div class="account-box">
                         <p class="account-num-txt">账户余额</p>
                         <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;
-                                <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
+                                <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                     </div>
                     <button class="btn-max" @click="setTurnMax"> MAX </button>
                     <!-- <button class="account-pay" @click="showPaypop">充值</button> -->
@@ -172,7 +171,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             <div class="totast" v-show="hasauotoTap">
                                 <div class="title">
                                     <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:
-                                        <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                                        <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                                 </div>
                             </div>
                         </div>
@@ -323,7 +322,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
                         <p>您确定花费
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>猜矿石种类？<br /></p>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>猜矿石种类？<br /></p>
 
                         <p class="g-lblbox">
                             <input type="checkbox" />
@@ -345,7 +344,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <h1>自动投入确认</h1>
                     <div class="settings">
                         <p>自动投入信息：(单位
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                         <div class="vals">
                             <div>
                                 <span>铁矿</span>
@@ -401,7 +400,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             <?php echo app\modules\lucky\models\TGuessJewelRound::SUPPORT_BLOCKCHAIN; ?>矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
                         <li>3.每次投入需要花费
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>，猜中矿工开采出来的矿石即可获得相应奖励。</li>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
                         <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOS每0.5s产生一个区块，故需要等待0-1秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
@@ -421,7 +420,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
                         <p class="ctr">
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>余额不足</p>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>余额不足</p>
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" @click="hideRecharge">取消</a>
@@ -454,7 +453,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>我的收益：<em v-text="floatMy"></em>
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                         </h2>
 
                         <p>(EOS链上处理将在3s左右自动入账)</p>
@@ -496,12 +495,12 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="pay-type-box">
                     <p class="pay-name">支付类型</p>
                     <p class="pay-select">
-                        <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                        <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                     </p>
                 </div>
                 <!-- 数 -->
                 <div class="pay-num-box">
-                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>数量" style="text-indent:10px;" ref="paynumber" /></div>
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的<?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>数量" style="text-indent:10px;" ref="paynumber" /></div>
                 </div>
                 <!-- 按钮 -->
                 <button class="pay-btn" @click="recharge">立即充值</button>
@@ -514,7 +513,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="cun-pop-intro">
                     <p>代金券限量抢</p>
                     <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
+                            <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                     <p class="cou-pop-time">有效期：3日</p>
                     <p class="cou-pop-limit">每人限领一张</p>
                 </div>
