@@ -144,6 +144,7 @@
             autoturn: {1: 0.50, 2: 0, 3: 0, 4: 0}, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
+            betLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
@@ -353,13 +354,16 @@
                     crypto: self.turncost,
                 };
 
-                if (!self.isShowLoading) {
+                if (!self.betLock) {
+                    self.betLock = true;
                     self.isShowLoading = true;
                     self.$http.post(oInterface.gemTap, reqData, {emulateJSON: true})
                             .then(function (ret) {
+                            self.betLock = false;
                                 self.isShowLoading = false;
                                 self.updateGameInfo(ret);
                             }, function (err) {
+                            self.betLock = false;
                                 self.isShowLoading = false;
                                 self.popTip('网络不好，请稍后再试');
                             });
