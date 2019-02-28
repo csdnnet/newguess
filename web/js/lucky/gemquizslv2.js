@@ -22,18 +22,42 @@
     };
 
     var EOS_CONFIG = {
-        network: {
+        getInfo: "/v1/chain/get_info",
+    };
+
+    var NodePool = [
+        {
             protocol: "https",
             blockchain: "eos",
-            // host: "api.eospark.com",
             host: "mainnet.meet.one",
-            // host: "mainnet.eoscannon.io",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-            getInfo: "/v1/chain/get_info",
         },
-        eosOptions: {},
-    };
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "http",
+            blockchain: "eos",
+            host: "api-mainnet.starteos.io",
+            port: 80,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "http",
+            blockchain: "eos",
+            host: "api.helloeos.com.cn",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+    ];
+    var curNodePoolIndex = 0;
+    var curNodePoolErrNum = 0;
+    var nodePoolErrMax = 10;
 
     var oTimeout = {
         getData: null,
@@ -417,14 +441,22 @@
                 if (document.visibilityState == 'hidden') {
                     return;
                 }
-                self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
                     .then(function (res) {
                         self.curBlockNum = res.body.head_block_num;
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.catchEosNodeErr();
                     });
-
+            },
+            catchEosNodeErr() {
+                curNodePoolErrNum++;
+                if (curNodePoolErrNum >= nodePoolErrMax) {
+                    curNodePoolIndex++;
+                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
+                    curNodePoolErrNum = 0;
+                }
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;

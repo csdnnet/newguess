@@ -3,6 +3,7 @@
     var gamename = 'lucky';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var config = {
+        getUserInfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //用户信息
         crc16: "/" + gamename + "/jewel/crc16" + interfaceDebug,
     };
 
@@ -36,6 +37,7 @@
         },
         created: function () {
             this.isShowPerCenter = true;
+            this.getUserInfo();
         },
         computed: {
         },
@@ -44,6 +46,25 @@
         filters: {
         },
         methods: {
+            getUserInfo: function () {
+                var self = this;
+                self.$http.post(config.getUserInfo, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                var nickname = data.nickname, avator = data.headimg;
+                                self.nickname = nickname;
+                                if (avator) self.avator = avator;
+                                break;
+                            default:
+                                break;
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },
             /*错误提示框*/
             popTip: function (msg) {
                 this.textTippop = msg;
