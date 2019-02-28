@@ -18,6 +18,8 @@ use yii\base\Exception;
 class TGuessJewelRound extends CGameActiveRecord {
 
     const GAME_NAME = "lucky";
+    
+    const SUPPORT_BLOCKCHAIN = "EOS";
 
     /**
      * @return string the associated database table name
