@@ -237,6 +237,45 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
 
     /**
      * 
+     * return data : ["blockNum": 38905737,
+      "blockHash": "0251a7890a60553c9472f51894ef070e362993f5d6e552b5559fb7bb8b8d890e",
+      "timestamp": "2019-01-23T07:49:05.500",
+      "lastIrreversibleBlockNum": 38905402]
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getBetPage($account = '') {
+        try {
+            $aop    = $this->aop;
+            $result = null;
+            $params = [];
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl     = "{$item}/eos/betPage";
+                    //组装系统参数
+                    $params["appId"]     = $this->appid;
+                    $params["timestamp"] = time();
+                    $params["account"]   = $account;
+                    $params["page"]      = $page;
+                    $params["size"]      = $size;
+                    $result              = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }
+                }
+            }
+            throw new Exception(" 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
+    }
+
+    /**
+     * 
      * @param type $blockNum
      * @return array 
      * @throws Exception
