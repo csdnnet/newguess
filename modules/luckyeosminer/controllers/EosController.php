@@ -645,8 +645,29 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
-                        $ret['pool'] = $this->eosservice->getBalance("luckyminers1");
-                        ; //$guessjewelconfig ? $guessjewelconfig['income'] : 0;
+
+                        $key  = __METHOD__ . "_pool_" . $rid . "_" . $tid;
+                        $pool = $filecache->get($key);
+                        if (!$pool || ($pool['status'] < TGuessJewelRound::STATUS_GAME_SETTLEMENTED && $status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED)) {
+                            if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
+                                $t = $tid;
+                                $r = $rid;
+                            } else {
+                                $t = $tid == 1 ? TGuessJewelRound::MAXROUNDID : ($tid - 1);
+                                $r = $tid == 1 ? ($rid - 1) : $rid;
+                            }
+                            $info = CrystalAsset::getInstance()->getSettleInfo($r, $t);
+                            if ($info && $info['r'] == 0) {
+                                $data = $info['data'];
+                                $settleInfo  = $data['settleInfo'];
+                                $reward_pool = $settleInfo['rewardPool'];
+                                $pool        = ['pool' => $reward_pool, 'status' => $status];
+                                $filecache->set($key, $pool, 60);
+                            }
+                        }
+                        $ret['pool'] = ($pool && isset($pool['pool'])) ? $pool['pool'] : 0;
+                        //$ret['pool'] = $this->eosservice->getBalance("luckyminers1");
+                        //$guessjewelconfig ? $guessjewelconfig['income'] : 0;
                         $ret['r']    = 0;
                         $ret['rd']   = "OK";
                     }
