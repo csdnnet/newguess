@@ -2,7 +2,7 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-            gamename = 'lucky';
+        gamename = 'lucky';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
@@ -10,7 +10,7 @@
         gemTaps: "/" + gamename + "/jewel/clicks" + interfaceDebug, //自动下注接口
         getData: "/" + gamename + "/jewel/info" + interfaceDebug, //获得各种信息接口
         getPep: "/" + gamename + "/jewel/crypto" + interfaceDebug, //单独获取用户资产
-        getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
+        // getPay: "/" + gamename + "/jewel/pay" + interfaceDebug, //充值
         getWithdraw: "/" + gamename + "/jewel/withdraw" + interfaceDebug, //提现
         getUserinfo: "/" + gamename + "/jewel/get-userinfo" + interfaceDebug, //获取用户信息
         getVoucher: "/" + gamename + "/voucher/get" + interfaceDebug, //领取代金券
@@ -22,18 +22,45 @@
     };
 
     var EOS_CONFIG = {
-        network: {
+        getInfo: "/v1/chain/get_info",
+    };
+
+    var NodePool = [
+        {
             protocol: "https",
             blockchain: "eos",
-            // host: "api.eospark.com",
             host: "mainnet.meet.one",
-            // host: "mainnet.eoscannon.io",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-            getInfo: "/v1/chain/get_info",
         },
-        eosOptions: {},
-    };
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "http",
+            blockchain: "eos",
+            host: "api-mainnet.starteos.io",
+            port: 80,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eosio.sg",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+    ];
+
+    var nodePoolReqTime = [];
+    var curNodePoolIndex = 0;
+    var curNodePoolErrNum = 0;
+    var nodePoolErrMax = 3;
+    var nodePoolConfirm = false;
 
     var oTimeout = {
         getData: null,
@@ -68,17 +95,17 @@
             lockBlockNum: 0,
             openBlockNum: 0,
 
-            lastround: {1: 0, 2: 0, 3: 0, 4: 0},
-            thisround: {1: 0, 2: 0, 3: 0, 4: 0},
-            turn: {1: 0, 2: 0, 3: 0, 4: 0},
-            myturn: {1: 0, 2: 0, 3: 0, 4: 0},
+            lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            turn: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            myturn: { 1: 0, 2: 0, 3: 0, 4: 0 },
 
             canUseVoucherCode: '',
             voucherList: [],
             history: [],
             userHistory: [],
-            curVarUserHistory: {'settlement_block_info': '{}'},
-            curVarHistory: {'settlement_block_info': '{}'},
+            curVarUserHistory: { 'settlement_block_info': '{}' },
+            curVarHistory: { 'settlement_block_info': '{}' },
 
             /** [game status] */
             isRe: false,
@@ -134,16 +161,17 @@
                 3: '金矿',
                 4: '钻石',
             },
-            defaultAutoTapCnf: {'1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0},
+            defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: {1: 0.50, 2: 0, 3: 0, 4: 0}, //自动投入金额，默认全是0.5 0 0 0
+            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
+            betLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
@@ -157,14 +185,12 @@
             this.initClipboard();
             this.initHashClipboard();
             this.dataRender();
-
             this.getHistory();
             // this.getUserHistory();
 
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getNewBlockId();
-
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -307,7 +333,7 @@
                     if (self.crypto < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
-                        self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                        self.popTip('余额不足');
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
@@ -315,19 +341,19 @@
                         return;
                     }
                     self.autoBetLock = true;
-                    self.$http.post(oInterface.gemTaps, reqData, {emulateJSON: true})
-                            .then(function (ret) {
-                                self.autoBetLock = false;
-                                self.isShowLoading = false;
-                                self.hasTapNum_auto = self.turnId;
-                                self.updateGameInfo(ret);
-                            }, function (err) {
-                                self.autoBetLock = false;
-                                self.autoBet();
-                                self.hasTapNum_auto = -1;
-                                self.isShowLoading = false;
-                                self.popTip('网络不好，请稍后再试');
-                            });
+                    self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
+                        .then(function (ret) {
+                            self.autoBetLock = false;
+                            self.isShowLoading = false;
+                            self.hasTapNum_auto = self.turnId;
+                            self.updateGameInfo(ret);
+                        }, function (err) {
+                            self.autoBetLock = false;
+                            self.autoBet();
+                            self.hasTapNum_auto = -1;
+                            self.isShowLoading = false;
+                            self.popTip('网络不好，请稍后再试');
+                        });
                 }
             },
             /*矿石投入*/
@@ -353,16 +379,19 @@
                     crypto: self.turncost,
                 };
 
-                if (!self.isShowLoading) {
+                if (!self.betLock) {
+                    self.betLock = true;
                     self.isShowLoading = true;
-                    self.$http.post(oInterface.gemTap, reqData, {emulateJSON: true})
-                            .then(function (ret) {
-                                self.isShowLoading = false;
-                                self.updateGameInfo(ret);
-                            }, function (err) {
-                                self.isShowLoading = false;
-                                self.popTip('网络不好，请稍后再试');
-                            });
+                    self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
+                        .then(function (ret) {
+                            self.betLock = false;
+                            self.isShowLoading = false;
+                            self.updateGameInfo(ret);
+                        }, function (err) {
+                            self.betLock = false;
+                            self.isShowLoading = false;
+                            self.popTip('网络不好，请稍后再试');
+                        });
                 }
 
             },
@@ -377,35 +406,35 @@
                     turnid: self.turnId,
                     v_code: code,
                 };
-                self.$http.post(oInterface.useVoucher, reqData, {emulateJSON: true})
-                        .then(function (ret) {
-                            self.isShowLoading = false;
-                            self.updateGameInfo(ret);
-                            //如果下注成功。则取消代金券码
-                            if (ret.body.r === 0)
-                                self.canUseVoucherCode = '';
-                        }, function (err) {
-                            self.isShowLoading = false;
-                            self.popTip('网络不好，请稍后再试');
-                        });
+                self.$http.post(oInterface.useVoucher, reqData, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.isShowLoading = false;
+                        self.updateGameInfo(ret);
+                        //如果下注成功。则取消代金券码
+                        if (ret.body.r === 0)
+                            self.canUseVoucherCode = '';
+                    }, function (err) {
+                        self.isShowLoading = false;
+                        self.popTip('网络不好，请稍后再试');
+                    });
             },
             /*获得用户余额*/
             getPep: function () {
                 var self = this;
                 this.$http.post(oInterface.getPep, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.crypto = data.crypto;
-                                    break;
-                                default:
-                                    console.log(ret.body.rd);
-                            }
-                        }, function (err) {
-                            console.log(err);
-                        });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.crypto = data.crypto;
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
             },
             getNewBlockId: function () {
                 var self = this;
@@ -413,14 +442,56 @@
                 if (document.visibilityState == 'hidden') {
                     return;
                 }
-                self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                var reqStime = (new Date()).getTime();
+                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
                     .then(function (res) {
+                        !nodePoolConfirm && self.colReqTime(reqStime);
+                        console.log(nodePoolConfirm);
                         self.curBlockNum = res.body.head_block_num;
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
+                        console.log(10000);
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.catchEosNodeErr();
                     });
-
+            },
+            colReqTime(reqStime) {
+                var self = this;
+                nodePoolReqTime[curNodePoolIndex] || (nodePoolReqTime[curNodePoolIndex] = []);
+                if (nodePoolReqTime[curNodePoolIndex].length < 3) {
+                    nodePoolReqTime[curNodePoolIndex].push((new Date()).getTime() - reqStime);
+                }
+                if (nodePoolReqTime[curNodePoolIndex].length >= 3) {
+                    curNodePoolIndex++;
+                    if (nodePoolReqTime.length >= NodePool.length) {
+                        curNodePoolIndex = self.reqAvg();
+                        nodePoolConfirm = true;
+                    }
+                }
+            },
+            reqAvg() {
+                var resIndex = null;
+                for (var i = 0, minReq = null, curReq; i < nodePoolReqTime.length; i++) {
+                    curReq = 0;
+                    for (var j = 0; j < nodePoolReqTime[i].length; j++) {
+                        curReq += nodePoolReqTime[i][j];
+                    }
+                    if (!minReq || minReq > curReq) {
+                        minReq = curReq;
+                        resIndex = i;
+                    }
+                }
+                return resIndex;
+            },
+            catchEosNodeErr() {
+                curNodePoolErrNum++;
+                if (curNodePoolErrNum >= nodePoolErrMax) {
+                    nodePoolConfirm = false;
+                    curNodePoolErrNum = 0;
+                    NodePool.splice(curNodePoolIndex, 1);
+                    curNodePoolIndex++;
+                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
+                }
             },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
@@ -430,40 +501,40 @@
                         var self = this;
                         self.$http.post(oInterface.getPay, {
                             crypto: value
-                        }, {emulateJSON: true})
-                                .then(function (ret) {
-                                    var data = ret.body.data;
-                                    switch (ret.body.r) {
-                                        case 0:
-                                            var trade_no = data.trade_no;
-                                            if (typeof BlockCity !== "undefined") {
-                                                BlockCity.choosePay({
-                                                    tradeNo: trade_no,
-                                                    success: function () {
-                                                        self.getPep();  
-                                                        self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
-                                                        self.isShowRechargePop = false;
-                                                        self.ischarging = false;
-                                                    },
-                                                    fail: function (error) {
-                                                        self.popTip('支付失败：' + JSON.stringify(error));
-                                                        self.ischarging = false;
-                                                    },
-                                                    cancel: function () {
-                                                        console.log('取消支付');
-                                                        self.ischarging = false;
-                                                    }
-                                                });
-                                            }
-                                            break;
-                                        default:
-                                            self.popTip(ret.body.rd);
-                                            self.ischarging = false;
-                                    }
-                                }, function (err) {
-                                    self.popTip('支付失败：' + JSON.stringify(err));
-                                    self.ischarging = false;
-                                });
+                        }, { emulateJSON: true })
+                            .then(function (ret) {
+                                var data = ret.body.data;
+                                switch (ret.body.r) {
+                                    case 0:
+                                        var trade_no = data.trade_no;
+                                        if (typeof BlockCity !== "undefined") {
+                                            BlockCity.choosePay({
+                                                tradeNo: trade_no,
+                                                success: function () {
+                                                    self.getPep();
+                                                    self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
+                                                    self.isShowRechargePop = false;
+                                                    self.ischarging = false;
+                                                },
+                                                fail: function (error) {
+                                                    self.popTip('支付失败：' + JSON.stringify(error));
+                                                    self.ischarging = false;
+                                                },
+                                                cancel: function () {
+                                                    console.log('取消支付');
+                                                    self.ischarging = false;
+                                                }
+                                            });
+                                        }
+                                        break;
+                                    default:
+                                        self.popTip(ret.body.rd);
+                                        self.ischarging = false;
+                                }
+                            }, function (err) {
+                                self.popTip('支付失败：' + JSON.stringify(err));
+                                self.ischarging = false;
+                            });
                     }
                 }
             },
@@ -472,206 +543,204 @@
                 var self = this;
                 clearTimeout(oTimeout.getData);
                 this.$http.post(oInterface.getData, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            switch (ret.body.r) {
-                                case 0:
-                                    var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
-                                    _tid = parseInt(data.turnid);
-                                    if (self.turnId !== _tid) {
-                                        self.turnId = _tid;
-                                        self.getHistory();
-                                        self.isRe = true;
-                                    }
-                                    self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
-                                    self.myturn = data.myturn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.result = data.chess;
-                                    self.turn = data.turn || {1: 0, 2: 0, 3: 0, 4: 0};
-                                    self.my = data.my || 0;
-                                    self.round = data.round;
-                                    self.lastround = data.lastround;
-                                    self.roundId = data.roundid;
-                                    self.lockBlockNum = data.block_info.end_block;
-                                    self.openBlockNum = data.block_info.settlement_block;
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
+                                _tid = parseInt(data.turnid);
+                                if (self.turnId !== _tid) {
+                                    self.turnId = _tid;
+                                    self.getHistory();
+                                    self.isRe = true;
+                                }
+                                self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
+                                self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                self.result = data.chess;
+                                self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                self.my = data.my || 0;
+                                self.round = data.round;
+                                self.lastround = data.lastround;
+                                self.roundId = data.roundid;
+                                self.lockBlockNum = data.block_info.end_block;
+                                self.openBlockNum = data.block_info.settlement_block;
 
-                                    self.thisround = data.thisround;
-                                    self.changeStatus(self.sta);
-                                    switch (self.sta) {
-                                        case 0:
-                                            /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
-                                            self.isShowWaitCut = false;
-                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-                                            // self.timeLft = data.left;
-                                            self.isTimeDown = true;
-                                            // self.timeDown(data.left);
-                                            self.initGem();
-                                            //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
-                                            if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
-                                                self.autoBet();
-                                            }
-                                            break;
-                                        case 1:
-                                            self.isTimeDown = false;
-                                            self.isShowWaitCut = true;
-                                            /*循环状态直到状态2*/
-                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-                                            break;
-                                        case 2:
-                                        case 3:
-                                        case 4:
-                                        case - 2:
-                                            self.isTimeDown = false;
-                                            if (self.isRe) {
-                                                _topData = data.top || {};
-                                                var userid = _topData.minerid || "";
-                                                _godNum = _topData.god || 0;
-                                                if (userid.length > 1) {
-                                                    _useridList = userid[0] + '等' + userid.length + '人';
-                                                } else {
-                                                    _useridList = userid[0] || "";
-                                                }
-                                                self.isShowWaitCut = false;
-                                                /*根据开奖结果添加水晶样式*/
-                                                self.gem();
-                                                if (genFloat(_godNum) > 0.1) {
-                                                    self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>'+crypto_code;
-                                                } else {
-                                                    self.textNotice = '上局无人猜中';
-                                                }
-                                                self.isRe = false;
-                                            }
-                                            /*判断是否系统维护中*/
-                                            if (self.sta === -2) {
-                                                oTimeout.getData = setTimeout(function () {
-                                                    self.popTip('系统正在维护中');
-                                                    oTimeout.getData = setTimeout(self.dataRender, 5000);
-                                                }, 3 * 1000);
+                                self.thisround = data.thisround;
+                                self.changeStatus(self.sta);
+                                switch (self.sta) {
+                                    case 0:
+                                        /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
+                                        self.isShowWaitCut = false;
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        // self.timeLft = data.left;
+                                        self.isTimeDown = true;
+                                        // self.timeDown(data.left);
+                                        self.initGem();
+                                        //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
+                                        if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
+                                            self.autoBet();
+                                        }
+                                        break;
+                                    case 1:
+                                        self.isTimeDown = false;
+                                        self.isShowWaitCut = true;
+                                        /*循环状态直到状态2*/
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        break;
+                                    case 2:
+                                    case 3:
+                                    case 4:
+                                    case - 2:
+                                        self.isTimeDown = false;
+                                        if (self.isRe) {
+                                            _topData = data.top || {};
+                                            var userid = _topData.minerid || "";
+                                            _godNum = _topData.god || 0;
+                                            if (userid.length > 1) {
+                                                _useridList = userid[0] + '等' + userid.length + '人';
                                             } else {
-                                                oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                                _useridList = userid[0] || "";
                                             }
-                                            break;
-                                        case - 1:
+                                            self.isShowWaitCut = false;
+                                            /*根据开奖结果添加水晶样式*/
+                                            self.gem();
+                                            if (genFloat(_godNum) > 0.1) {
+                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
+                                            } else {
+                                                self.textNotice = '上局无人猜中';
+                                            }
+                                            self.isRe = false;
+                                        }
+                                        /*判断是否系统维护中*/
+                                        if (self.sta === -2) {
+                                            oTimeout.getData = setTimeout(function () {
+                                                self.popTip('系统正在维护中');
+                                                oTimeout.getData = setTimeout(self.dataRender, 5000);
+                                            }, 3 * 1000);
+                                        } else {
                                             oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-                                            break;
-                                        default:
-                                            self.popTip(ret.body.rd);
-                                    }
-                                    if (self.sta <= 1 || self.sta >= 3) {
-                                        self.pool = data.pool || 0;
-                                    }
-                                    break;
-                                case - 501:
-                                case 403: // useid失效
-                                case 132: // sessionid失效
-                                case 133: // origin失效
-                                    if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
-                                        window.location.href = auth_url;
-                                    break;
-                                default:
-                                    self.popTip(ret.body.rd);
-                                    oTimeout.getData = setTimeout(self.dataRender, 5000);
-                            }
-                            if (typeof callback === "function") {
-                                // Call it, since we have confirmed it is callable
-                                callback();
-                            }
-                        }, function (err) {
-                            self.popTip('请求超时');
-                            oTimeout.getData = setTimeout(self.dataRender, 2000);
-                            self.ischarging = false;
-                        });
+                                        }
+                                        break;
+                                    case - 1:
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        break;
+                                    default:
+                                        self.popTip(ret.body.rd);
+                                }
+                                if (self.sta <= 1 || self.sta >= 3) {
+                                    self.pool = data.pool || 0;
+                                }
+                                break;
+                            case - 501:
+                            case 403: // useid失效
+                            case 132: // sessionid失效
+                            case 133: // origin失效
+                                if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
+                                    window.location.href = auth_url;
+                                break;
+                            default:
+                                self.popTip(ret.body.rd);
+                                oTimeout.getData = setTimeout(self.dataRender, 5000);
+                        }
+                        if (typeof callback === "function") callback();
+                    }, function (err) {
+                        if (typeof callback === "function") callback();
+                        self.popTip('请求超时');
+                        oTimeout.getData = setTimeout(self.dataRender, 2000);
+                        self.ischarging = false;
+                    });
             },
             getVoucher: function () {
                 var self = this;
                 if (!self.lockGetVoucher) {
                     self.lockGetVoucher = true;
                     this.$http.post(oInterface.getVoucher, {
-                    }, {emulateJSON: true})
-                            .then(function (ret) {
-                                var data = ret.body.data;
-                                switch (ret.body.r) {
-                                    case 0:
-                                        self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
-                                        self.getVoucherList();
-                                        self.isShowCouponPop = false;
-                                        break;
-                                    default:
-                                        self.popTip(ret.body.rd);
-                                }
-                                self.lockGetVoucher = false;
-                            }, function (err) {
-                                self.popTip('网络不好，请稍后再试');
-                                self.lockGetVoucher = false;
-                            });
+                    }, { emulateJSON: true })
+                        .then(function (ret) {
+                            var data = ret.body.data;
+                            switch (ret.body.r) {
+                                case 0:
+                                    self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
+                                    self.getVoucherList();
+                                    self.isShowCouponPop = false;
+                                    break;
+                                default:
+                                    self.popTip(ret.body.rd);
+                            }
+                            self.lockGetVoucher = false;
+                        }, function (err) {
+                            self.popTip('网络不好，请稍后再试');
+                            self.lockGetVoucher = false;
+                        });
                 }
             },
             getVoucherInfo: function () {
                 var self = this;
                 this.$http.post(oInterface.getVoucherInfo, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.isShowCouponPop = true;
-                                    break;
-                                default:
-                                    console.log(ret.body.rd);
-                            }
-                        }, function (err) {
-                            console.log(err);
-                        });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowCouponPop = true;
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
             },
             getVoucherList: function () {
                 var self = this;
                 this.$http.post(oInterface.getVoucherList, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.voucherList = data.list;
-                                    if (data.can_use) {
-                                        self.filterUseVoucher();
-                                    }
-                                    break;
-                                default:
-                                    console.log(ret.body.rd);
-                            }
-                        }, function (err) {
-                            console.log(err);
-                        });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.voucherList = data.list;
+                                if (data.can_use) {
+                                    self.filterUseVoucher();
+                                }
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
             },
             getHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getHistory, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.history = data.history;
-                                    break;
-                                default:
-                            }
-                        }, function (err) {
-                        });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.history = data.history;
+                                break;
+                            default:
+                        }
+                    }, function (err) {
+                    });
             },
             getUserHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getUserHistory, {
-                }, {emulateJSON: true})
-                        .then(function (ret) {
-                            var data = ret.body.data;
-                            switch (ret.body.r) {
-                                case 0:
-                                    self.userHistory = data.history;
-                                    break;
-                                default:
-                            }
-                        },
-                                function (err) {
-                                });
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.userHistory = data.history;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -693,7 +762,7 @@
                             self.$set(self.autoturn, '4', a4 > 100 ? 100 : a4);
                         }
                         break;
-                        /*本局结束*/
+                    /*本局结束*/
                     case 1:
                     /*正在切割*/
                     case 2:
@@ -703,12 +772,12 @@
                             self.isShowErrPop = false;
                         }, 600);
                         break;
-                        /*本局结束*/
+                    /*本局结束*/
                     case 3:
                         self.popTip(ret.body.rd);
                         self.dataRender();
                         break;
-                        /*投入次数达到上限*/
+                    /*投入次数达到上限*/
                     case - 1:
                         self.textMaxGemtip = ret.body.rd;
                         self.isShowMaxGemPop = true;
@@ -716,13 +785,13 @@
                             self.isShowMaxGemPop = false;
                         }, 600);
                         break;
-                        /*余额不足*/
+                    /*余额不足*/
                     case - 2:
                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {//余额不足自动关闭自动投入
                             self.autoTap = false;
                             self.popTip('余额不足自动关闭自动投入');
                         }
-                        self.isShowRecharge = true;
+                        // self.isShowRecharge = true;
                         break;
                     default:
                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
@@ -973,7 +1042,7 @@
 
     (function initHtml() {
         var zoomH = window.innerHeight * 0.8 / 1334,
-                zoomW = window.innerWidth / 750;
+            zoomW = window.innerWidth / 750;
 
         // /*缩放*/
         // $('div.quiz,div.g-popwp').css({

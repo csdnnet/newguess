@@ -16,7 +16,7 @@ use \Exception;
 use app\modules\luckyeosminer\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
-
+    const SUPPORT_CRYPTO = "EOS";
     /**
      * time out of the OSS server
      */

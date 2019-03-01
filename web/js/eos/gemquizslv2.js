@@ -24,19 +24,46 @@
     };
 
     var EOS_CONFIG = {
-        network: {
-            protocol: "https",
-            blockchain: "eos",
-            // host: "api.eospark.com",
-            host: "mainnet.meet.one",
-            // host: "mainnet.eoscannon.io",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-            getInfo: "/v1/chain/get_info",
-        },
         eosOptions: {},
         eosTo: "luckyminers1",
+        getInfo: "/v1/chain/get_info",
     };
+
+    var NodePool = [
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.meet.one",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eoscannon.io",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "http",
+            blockchain: "eos",
+            host: "api-mainnet.starteos.io",
+            port: 80,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eosio.sg",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+    ];
+    var nodePoolReqTime = [];
+    var curNodePoolIndex = 0;
+    var curNodePoolErrNum = 0;
+    var nodePoolErrMax = 3;
+    var nodePoolConfirm = false;
 
     var oTimeout = {
         getData: null,
@@ -519,29 +546,55 @@
                 if (document.visibilityState == 'hidden') {
                     return;
                 }
-                if (islogin) {
-                    self.$http.get(EOS_CONFIG.network.protocol + '://' + EOS_CONFIG.network.host + EOS_CONFIG.network.getInfo, {}, { emulateJSON: true, timeout: 500 })
-                        .then(function (res) {
-                            self.curBlockNum = res.body.head_block_num;
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        }, function (err) {
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        });
-                    // window.eosClient.getInfo({}).then(
-                    //     res => {
-                    //         self.curBlockNum = res.head_block_num;
-                    //         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                    //     }
-                    // );
-                } else {
-                    self.$http.get(oInterface.getblockId, {}, { emulateJSON: true })
-                        .then(function (res) {
-                            var data = res.body.data;
-                            self.curBlockNum = data.blockid;
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        }, function (err) {
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
-                        });
+                var reqStime = (new Date()).getTime();
+                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (res) {
+                        !nodePoolConfirm && self.colReqTime(reqStime);
+                        console.log(nodePoolConfirm);
+                        self.curBlockNum = res.body.head_block_num;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                    }, function (err) {
+                        console.log(10000);
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.catchEosNodeErr();
+                    });
+            },
+            colReqTime(reqStime) {
+                var self = this;
+                nodePoolReqTime[curNodePoolIndex] || (nodePoolReqTime[curNodePoolIndex] = []);
+                if (nodePoolReqTime[curNodePoolIndex].length < 3) {
+                    nodePoolReqTime[curNodePoolIndex].push((new Date()).getTime() - reqStime);
+                }
+                if (nodePoolReqTime[curNodePoolIndex].length >= 3) {
+                    curNodePoolIndex++;
+                    if (nodePoolReqTime.length >= NodePool.length) {
+                        curNodePoolIndex = self.reqAvg();
+                        nodePoolConfirm = true;
+                    }
+                }
+            },
+            reqAvg() {
+                var resIndex = null;
+                for (var i = 0, minReq = null, curReq; i < nodePoolReqTime.length; i++) {
+                    curReq = 0;
+                    for (var j = 0; j < nodePoolReqTime[i].length; j++) {
+                        curReq += nodePoolReqTime[i][j];
+                    }
+                    if (!minReq || minReq > curReq) {
+                        minReq = curReq;
+                        resIndex = i;
+                    }
+                }
+                return resIndex;
+            },
+            catchEosNodeErr() {
+                curNodePoolErrNum++;
+                if (curNodePoolErrNum >= nodePoolErrMax) {
+                    nodePoolConfirm = false;
+                    curNodePoolErrNum = 0;
+                    NodePool.splice(curNodePoolIndex, 1);
+                    curNodePoolIndex++;
+                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
                 }
             },
             recharge: function () {
@@ -701,11 +754,9 @@
                                 self.popTip(ret.body.rd);
                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                         }
-                        if (typeof callback === "function") {
-                            // Call it, since we have confirmed it is callable
-                            callback();
-                        }
+                        if (typeof callback === "function") callback();
                     }, function (err) {
+                        if (typeof callback === "function") callback();
                         //self.popTip(JSON.stringify(err));
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
@@ -1160,15 +1211,15 @@
             const scatter = window.scatter;
             window.scatter = null;
             window.eosClient = scatter.eos(
-                EOS_CONFIG.network,
+                NodePool[curNodePoolIndex],
                 Eos,
                 EOS_CONFIG.eosOptions,
-                EOS_CONFIG.network.protocol
+                NodePool[curNodePoolIndex].protocol
             );
 
 
             scatter.getIdentity({
-                accounts: [EOS_CONFIG.network]
+                accounts: [NodePool[curNodePoolIndex]]
             }).then((res) => {
                 if (!res)
                     return;

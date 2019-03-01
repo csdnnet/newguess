@@ -544,11 +544,9 @@
                                 self.popTip(ret.body.rd);
                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                         }
-                        if (typeof callback === "function") {
-                            // Call it, since we have confirmed it is callable
-                            callback();
-                        }
+                        if (typeof callback === "function") callback();
                     }, function (err) {
+                        if (typeof callback === "function") callback();
                         self.popTip('请求超时');
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
@@ -643,8 +641,8 @@
                             default:
                         }
                     },
-                    function (err) {
-                    });
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -764,10 +762,10 @@
                         this.textTipResult = '真可惜，您没有参与本局游戏';
                     }
                     this.isShowNGetGemPop = true;
-		    this.isShowGetGemPop = false;
+                    this.isShowGetGemPop = false;
                 } else {
                     this.isShowGetGemPop = true;
-		    this.isShowNGetGemPop = false;
+                    this.isShowNGetGemPop = false;
                     isDev && console.log(this.my);
                     if (this.winAfterCancell) {
                         this.autoTap = false;

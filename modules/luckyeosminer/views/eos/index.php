@@ -265,13 +265,13 @@ echo "var lang='" . $lang . "';";
             <div class="header-notice">
                 <div class="header-own-list-miner"></div> 
                 
-                <div class="header-own-list-wechat">
+                <div class="header-own-list-wechat" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                 </div>                  
-                <div class="header-own-list-telegram">
+                <div class="header-own-list-telegram" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                 </div> 
-                <div class="header-own-list-phone">
+                <div class="header-own-list-phone" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         400-234526
                     </a>
@@ -283,22 +283,22 @@ echo "var lang='" . $lang . "';";
                     <a class="header-own-list-lang-en" v-show="isShowChooseLang" @click="changelang" v-text="(lang=='en')?'中文':'English'">
                     </a>
                 </div>
-                <div class="header-own-list-user">
+                <div class="header-own-list-user" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         <?php echo Yii::t("app", "Personal Center",[], $lang) ?>
                     </a>
                 </div>    
-                <div class="header-own-list-bonus">
+                <div class="header-own-list-bonus" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         <?php echo Yii::t("app", "Dividend",[], $lang) ?>
                     </a>
                 </div>                
-                <div class="header-own-list-invitation">
+                <div class="header-own-list-invitation" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         <?php echo Yii::t("app", "My Invitation",[], $lang) ?>
                     </a>
                 </div>
-                <div class="header-own-list-hone">
+                <div class="header-own-list-hone" style="display: none;">
                     <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                         <?php echo Yii::t("app", "Home",[], $lang) ?>
                     </a>
