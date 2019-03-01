@@ -17,7 +17,7 @@ use app\modules\luckyeosminer\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
 
-    const SUPPORT_CRYPTO         = "EOS";
+    const SUPPORT_CRYPTO = "EOS";
 
     /**
      * time out of the OSS server
@@ -308,9 +308,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["lowerLimit"]      = $lowerLimit;
                     $result                    = $aop->execute([], $params);
 
-                    if ($result && ($result['code'] == "100" || $result['code'] == "105")) {
+                    if ($result && isset($result['code']) && ($result['code'] == "100" || $result['code'] == "105")) {
                         return array('r' => 0, 'rd' => 'OK');
-                    } else {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
@@ -343,7 +343,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     $params["timestamp"] = time();
                     $params["periodNum"] = $periodNum;
                     $result              = $aop->execute([], $params);
-                    if ($result && $result['code'] == "100") {
+                    if ($result && isset($result['code']) && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
                     }
