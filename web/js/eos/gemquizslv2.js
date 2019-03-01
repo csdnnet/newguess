@@ -457,7 +457,7 @@
                                         to: EOS_CONFIG.eosTo,
                                         quantity: memo[1] + ' EOS',
                                         // quantity: self.turncost.toFixed(4) + ' EOS',
-                                        memo: memo[0],
+                                        memo: memo[0] + ',#' + self.openBlockNum,
                                     }
                                 }
                             ]
