@@ -481,6 +481,7 @@
                         resIndex = i;
                     }
                 }
+                nodePoolReqTime = [];
                 return resIndex;
             },
             catchEosNodeErr() {
@@ -489,8 +490,8 @@
                     nodePoolConfirm = false;
                     curNodePoolErrNum = 0;
                     NodePool.splice(curNodePoolIndex, 1);
-                    curNodePoolIndex++;
-                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
+
+                    curNodePoolIndex = 0;
                 }
             },
             recharge: function () {
