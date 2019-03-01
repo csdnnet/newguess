@@ -718,11 +718,9 @@
                                 self.popTip(ret.body.rd);
                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                         }
-                        if (typeof callback === "function") {
-                            // Call it, since we have confirmed it is callable
-                            callback();
-                        }
+                        if (typeof callback === "function") callback();
                     }, function (err) {
+                        if (typeof callback === "function") callback();
                         //self.popTip(JSON.stringify(err));
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
