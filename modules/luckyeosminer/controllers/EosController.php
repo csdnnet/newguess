@@ -1228,7 +1228,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $uinfo['settlement_block_info'] = $round['settlement_block'];
                         $uinfo['resultboxid']           = $value['luckyNum'];
 
-                        $info = json_decode($round['settlement_block_info'], true);
+                        $info = json_decode($round['settlement_block'], true);
                         if (isset($info['blockHash'])) {
                             $uinfo['crc16'] = CUtil::genCRC($info['blockHash']);
                         }

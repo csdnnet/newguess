@@ -16,7 +16,9 @@ use \Exception;
 use app\modules\luckyeosminer\models\TSendmail;
 
 class CrystalAsset extends CollectRecord {
-    const SUPPORT_CRYPTO = "EOS";
+
+    const SUPPORT_CRYPTO         = "EOS";
+
     /**
      * time out of the OSS server
      */
@@ -245,7 +247,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getBetPage($account = '') {
+    public function getBetPage($account = '', $page = 0, $size = 100) {
         try {
             $aop    = $this->aop;
             $result = null;
