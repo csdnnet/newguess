@@ -481,7 +481,7 @@
                 var arr = [], all = 0;
                 for (var i = 0; i < 4; i++) {
                     all += parseFloat(this.turncostArr[i]);
-                    arr[i] = parseFloat(this.turncostArr[i]).toFixed(4);
+                    arr[i] = parseFloat(this.turncostArr[i]);
                 }
                 all = all.toFixed(4);
                 return [arr.join(','), all];
