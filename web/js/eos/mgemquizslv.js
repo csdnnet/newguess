@@ -235,7 +235,7 @@
                 if (this.sta === 0) {
                     this.setTurnDefault();
                     this.getPep();
-                    this.refreshPool();
+                    // this.refreshPool();
                 } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
                     if (this.updateCrytoTid !== this.turnId) {
                         this.updateCrytoTid = this.turnId;
@@ -731,7 +731,7 @@
                                         self.popTip(ret.body.rd);
                                 }
                                 if (self.sta <= 1 || self.sta >= 3) {
-                                    // self.pool = data.pool || 0;
+                                    self.pool = data.pool || 0;
                                 }
                                 break;
                             case - 501:
@@ -1217,7 +1217,7 @@
                 mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
                 document.cookie = "account=" + mainCon.identity.name;
                 islogin = true;
-                mainCon.refreshPool();
+                // mainCon.refreshPool();
                 console.log(mainCon.identity);
 
                 mainCon.getPep();
