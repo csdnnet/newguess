@@ -627,6 +627,9 @@ class JewelController extends SiteController {
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
                             $lastsult = $command->queryOne();
                         }
+                        $status = intval($lastsult['status']);
+                        $tid    = $lastsult['turnid'];
+                        $rid    = $lastsult['roundid'];
 
                         $ret = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
@@ -667,10 +670,10 @@ class JewelController extends SiteController {
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
-                            'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
-                            'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
-                            'settlement_block_info' => ($comresult['settlement_block']),
+                            'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
+                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
+                            'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
@@ -823,7 +826,7 @@ class JewelController extends SiteController {
                             $info             = TGameUser::getDetailInfo($item['userid']);
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -849,7 +852,7 @@ class JewelController extends SiteController {
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -1179,7 +1182,7 @@ class JewelController extends SiteController {
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1".CrystalAsset::SUPPORT_CRYPTO);
+                return array('r' => -2, 'rd' => "充值额度至少1" . CrystalAsset::SUPPORT_CRYPTO);
             }
             $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
@@ -1273,7 +1276,7 @@ class JewelController extends SiteController {
             if (!$lastrecord) {
                 $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
                         . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
-                        . "(t.start_block+t.expire_block_no+".TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM.") as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
+                        . "(t.start_block+t.expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . ") as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
                         . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
@@ -1302,7 +1305,7 @@ class JewelController extends SiteController {
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
-                        . "start_block+expire_block_no+".TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM." as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
+                        . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {

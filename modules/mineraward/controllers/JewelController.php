@@ -68,11 +68,7 @@ class JewelController extends SiteController {
             $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
 
-        if (YII_DEBUG) {
-            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
-        } else {
-            return $this->render('gemquiz2min', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
-        }
+        return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
     }
 
     //个人中心
@@ -92,11 +88,7 @@ class JewelController extends SiteController {
             return $ret;
         }
 
-        if (YII_ENV_DEV) {
-            return $this->render('usercenter', ['agent' => $agent]);
-        } else {
-            return $this->render('usercentermin', ['agent' => $agent]);
-        }
+        return $this->render('usercenter', ['agent' => $agent]);
     }
 
     //代金券展示页
@@ -611,65 +603,59 @@ class JewelController extends SiteController {
 //                    }
 //                }
 //
-//
-//                $alert = $filecache->get(__METHOD__ . "_alert_" . $userid);
-//                if (!$alert) {
-//                    $alert['expire'] = strtotime($date . " 00:00:00");
-//                    $filecache->set(__METHOD__ . "_alert_" . $userid, $alert, 30 * 24 * 60 * 60);
-//                    $ret             = ['r' => 100, 'rd' => '平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了用户体验，甚至间接导致用户损失，但是对开奖区块已经事先确定，平台无法操控，不影响开奖结果，对于导致用户损失，平台决定对当时之前100局内参与的玩家给予一定补偿，补偿额度为玩家投入额度的5%，相应补偿在三日内直接转到相应玩家账户中，对于出现游戏体验问题，深表抱歉，谢谢大家的支持！'];
-//                    return $ret;
-//                }
-////                    $list = [65987 => 22.25, 66258 => 2612.5, 66491 => 96.5, 66498 => 191.5,
-////                        66703 => 41.5, 66750 => 7, 66957 => 263.29, 67005 => 211.75,
-////                        67433 => 265.57, 67638 => 6.5, 67820 => 35, 68309 => 23,
-////                        68361 => 2388.209, 68515 => 1039.5, 68782 => 1063.75,
-////                        68970 => 4386.85, 69099 => 0.5, 69595 => 2143.75,
-////                        69978 => 341.32, 71771 => 3895.2, 72551 => 1,
-////                        72875 => 79.31, 73056 => 1.5, 73068 => 188.5,
-////                        73235 => 131.5, 73326 => 1013.14, 73861 => 13,
-////                        73987 => 37, 74092 => 2346.08, 76147 => 391,
-////                        78776 => 108.5, 79354 => 3, 80105 => 33.5,
-////                        81381 => 11.5, 81422 => 1192.05, 82601 => 2,
-////                        86983 => 12.5, 87971 => 1419.68, 88399 => 58.5,
-////                        88409 => 14.5, 88476 => 7, 88503 => 75, 88577 => 1.5
-////                    ];
-////                    $list = [
-////                        68361 => 601.2654388, 68970 => 492.5947996, 69595 => 352.5752979, 71771 => 342.9333694,
-////                        66258 => 279.6657638, 74092 => 275.1912243, 68782 => 270.6533044, 87971 => 263.5736728,
-////                        68515 => 263.0352113, 81422 => 253.6863489, 73326 => 139.2253521, 67433 => 131.8499458,
-////                        69978 => 128.3840737, 66498 => 106.0660888, 88399 => 81.30823402, 88409 => 76.65222102,
-////                        65987 => 76.12134345, 66703 => 75.51462622, 73861 => 75.05146262, 81381 => 74.50162514,
-////                        67820 => 70.94257855, 88503 => 70.80444204, 79354 => 70.42253521, 73056 => 69.6099675,
-////                        80105 => 69.60455038, 66750 => 69.43661972, 72551 => 35.75297941, 88476 => 35.06229686,
-////                        69099 => 34.95666306, 88577 => 34.44745395, 82601 => 34.1928494, 67638 => 33.47778982,
-////                        76147 => 33.15872156, 68309 => 31.90682557, 86983 => 28.84615385, 66491 => 26.53304442,
-////                        73235 => 25.52600217, 72875 => 25.0092091, 73068 => 24.08829902, 73987 => 21.62513543,
-////                        67005 => 17.50270856, 66957 => 16.39869989, 78776 => 10
-////                    ];
-//
-//
-//                $key    = __METHOD__ . "_turnback_" . $userid;
-//                $reback = $filecache->get($key);
-//                if (!$reback) {
-//                    $reback['expire'] = strtotime($date . " 00:00:00");
-//                    $filecache->set($key, $reback, 30 * 24 * 60 * 60);
-//                    $list             = [
-//                        68361 => 982.936, 68970 => 782.33, 69595 => 523.854, 71771 => 506.055,
-//                        66258 => 389.263, 74092 => 381.003, 68782 => 372.626, 87971 => 359.557,
-//                        68515 => 358.563, 81422 => 341.305, 73326 => 130.01, 67433 => 116.395,
-//                        69978 => 109.997, 66498 => 68.798, 88399 => 23.095, 88409 => 14.5,
-//                        65987 => 13.52, 66703 => 12.4, 73861 => 11.545, 81381 => 10.53,
-//                        67820 => 3.96, 88503 => 3.705, 79354 => 3, 73056 => 1.5,
-//                        80105 => 1.49, 66750 => 1.18, 72551 => 1
-//                    ];
-//                    if (isset($list[$userid])) {
-//                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
-//                        $backamount   = floor($list[$userid] * 1000) / 1000;
-//                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
-//                        $ret          = ['r' => 100, 'rd' => "平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段前100局内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计27人，总返奖额度为5524GXC），返还您{$backamount}GXC，点击确认查收"];
-//                        return $ret;
-//                    }
-//                }
+                $key       = __METHOD__ . "_turnbacks_" . $userid;
+                $reback    = $filecache->get($key);
+                if (!$reback) {
+                    $reback['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
+                    $filecache->set($key, $reback, 30 * 24 * 60 * 60);
+                    $list             = [
+                        88773 => 393.771, 68782 => 214.744, 66957 => 171.523, 69223 => 100, 68778 => 89.205,
+                        71771 => 88.271, 67820 => 78.52, 65987 => 14.851, 67638 => 8.484, 68361 => 3.5,
+                        75765 => 3.26, 89089 => 2, 67551 => 1.5, 66750 => 0.53,
+                    ];
+                    if (isset($list[$userid])) {
+                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+                        $backamount   = floor($list[$userid] * 1000) / 1000;
+                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
+                        $ret          = ['r' => 100, 'rd' => "平台于2月21日18:05左右后台数据处理延迟，导致区块倒计波动较大，并不影响投入、开奖，但视觉错觉引起操作不便,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段1小时内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计14人，总返奖额度为1170GXC），返还您{$backamount}GXC，点击确认查收"];
+                        return $ret;
+                    } else {
+                        $ret = ['r' => 100, 'rd' => "平台于2月21日18:05左右后台数据处理延迟，导致区块倒计波动较大，并不影响投入、开奖，但视觉错觉引起操作不便,影响了您的用户体验，为表示歉意，平台将回滚奖池额度返还给在以上时段1小时内有参与行为，并在此期间亏损（定义为：投入-收益>0）的用户（共计14人，总返奖额度为1170GXC）"];
+                        return $ret;
+                    }
+                }
+
+                $key    = __METHOD__ . "_turnbackaward201902_" . $userid;
+                $reback = $filecache->get($key);
+                if (!$reback) {
+                    $reback['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
+                    $filecache->set($key, $reback, 30 * 24 * 60 * 60);
+                    $list             = [
+                        69223 => 1000, 68361 => 1000, 69781 => 800, 68970 => 800, 66612 => 800,
+                        67433 => 500, 66038 => 500, 73326 => 500, 86835 => 500, 69443 => 200,
+                        67252 => 200, 66026 => 200, 71771 => 200, 86419 => 200, 84311 => 200,
+                        66323 => 200, 68782 => 100, 65960 => 100, 77015 => 100, 66258 => 100,
+                        78776 => 100, 73056 => 100, 68515 => 100, 88773 => 100, 82282 => 100,
+                        77415 => 100, 65987 => 100, 66618 => 100, 71855 => 100, 66957 => 100,
+                        69595 => 100, 89669 => 100, 67005 => 100, 65966 => 100, 66293 => 100,
+                        74092 => 100, 68324 => 100, 66160 => 100, 81422 => 100, 85008 => 100,
+                    ];
+                    if (isset($list[$userid])) {
+                        $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+                        $backamount   = floor($list[$userid] * 1000) / 1000;
+                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $backamount);
+                        $ret          = ['r' => 100, 'rd' => "二月完毕，为表示二月对奖池贡献较大的用户，设立贡献奖，从奖池提取1万GXC作为奖金，本次将对贡献前40名按权重分配。游戏愉快，多中钻石！返还您{$backamount}GXC，点击确认查收"];
+                        return $ret;
+                    } else {
+                        $ret = ['r' => 100, 'rd' => "二月完毕，为表示二月对奖池贡献较大的用户，设立贡献奖，从奖池提取1万GXC作为奖金，本次将对贡献前40名按权重分配。游戏愉快，多中钻石！"];
+                        return $ret;
+                    }
+                }
+
+
+
+
+
 
                 $key    = __METHOD__ . "_withdraw_limit_notice_" . $userid;
                 $notice = $filecache->get($key);
@@ -679,16 +665,6 @@ class JewelController extends SiteController {
                     $ret              = ['r' => 100, 'rd' => "由于手续费策略原因，从2月25日起，提现规则变更，施行阶梯收取手续费策略，当日累积提现小于500GXC，不收取费用，累积500-1000GXC部分收取1%手续费，累积1000-2000GXC部分收取2%手续费，累积大于2000GXC收取3%手续费，此限制并不影响绝大部分玩家，对受到影响的玩家表示抱歉"];
                     return $ret;
                 }
-
-//                $key    = __METHOD__ . "_turnback1_" . $userid;
-//                $reback = $filecache->get($key);
-//                if (!$reback) {
-//                    $reback['expire'] = strtotime($date . " 00:00:00");
-//                    $filecache->set($key, $reback, 30 * 24 * 60 * 60);
-//                    $ret              = ['r' => 100, 'rd' => "平台于2月15日17:05左右、2月16日11:15左右、2月16日14:35左右拉取区块信息出现高延迟，导致终端显示“卡顿”,影响了您的用户体验，为表示歉意，平台回滚奖池额度返还给期间有损失的玩家，共计5524GXC"];
-//                    return $ret;
-//                }
-
 
                 $comresult = TGuessJewelRound::getLastResultRound();
 
@@ -718,8 +694,10 @@ class JewelController extends SiteController {
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
                             $lastsult = $command->queryOne();
                         }
-
-                        $ret = array(
+                        $status = intval($lastsult['status']);
+                        $tid    = $lastsult['turnid'];
+                        $rid    = $lastsult['roundid'];
+                        $ret    = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
@@ -758,10 +736,10 @@ class JewelController extends SiteController {
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
-                            'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
-                            'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + 1) : 0,
-                            'settlement_block_info' => ($comresult['settlement_block']),
+                            'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
+                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + 1) : 0,
+                            'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况

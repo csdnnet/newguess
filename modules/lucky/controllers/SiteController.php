@@ -174,7 +174,7 @@ class SiteController extends \app\modules\lucky\components\CMyController {
                             $info             = TGameUser::getDetailInfo($item['userid']);
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -200,7 +200,7 @@ class SiteController extends \app\modules\lucky\components\CMyController {
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }

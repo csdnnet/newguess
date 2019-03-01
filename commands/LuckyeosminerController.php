@@ -110,7 +110,6 @@ class LuckyeosminerController extends Controller {
                 $ctime         = time();
                 $data          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
                 $list          = FALSE;
-                var_dump($data);
                 if ($data && $data['r'] == 0) {
                     $list  = $data['data'];
                     $count = count($list);
@@ -121,7 +120,7 @@ class LuckyeosminerController extends Controller {
                         $box3    = $value['gold'];
                         $box4    = $value['diamond'];
                         //  $amount  = $value['amount'];
-                        $account = $value['account'];
+                        $account = $value['betAccount'];
                         $sql     = "insert into " . TGuessJewel::tableName() . " (roundid, turnid, account, box1, box2, box3, box4, status, ctime)value(:roundid, :turnid, :account, :box1, :box2, :box3, :box4, :status, :ctime) ON DUPLICATE KEY UPDATE box1 = :box1, box2 = :box2, box3 = :box3, box4 = :box4 ";
                         $cmd     = TGuessJewel::getDb()->createCommand($sql);
                         $cmd->bindParam(':roundid', $roundid);
@@ -394,16 +393,13 @@ class LuckyeosminerController extends Controller {
 
                                 $instance = CrystalAsset::getInstance();
                                 while (true) {
-                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'], $resultboxid, 100, 0.1);
-                                    var_dump("ret", $ret);
+                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'],$start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM, $resultboxid, 100, 0.1);
                                     if ($ret && $ret['r'] == 0) {
                                         break;
                                     }
-//                                    if ($ret && $ret['r'] != null && $ret['r'] == 0) {
-//                                        break;
-//                                    }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\luckyeosminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
+                                        \app\modules\luckyeosminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__."结算超时1分钟，请关注。。。。。。");
+                                        break;
                                     }
                                     $this->log(date('H:i:s') . " \t" . ($step) . "结算请求返回失败，0.5s后再次试探结算...\n");
                                     usleep(500000);

@@ -561,6 +561,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $command->bindParam(":turnid", $t);
                             $lastsult = $command->queryOne();
                         }
+                        $status = intval($lastsult['status']);
+                        $tid    = $lastsult['turnid'];
+                        $rid    = $lastsult['roundid'];
 
                         $ret = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
@@ -615,10 +618,10 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
-                            'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
-                            'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
-                            'settlement_block_info' => ($comresult['settlement_block']),
+                            'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
+                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
+                            'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
@@ -787,7 +790,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
                             $top['minerid'][] = $item['account'];
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 10000) / 10000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -812,7 +815,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $top['minerid'][] = $item['account'];
                             ;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 10000) / 10000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -1144,21 +1147,31 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
-                $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
-                        . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
-                        . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
-                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.account=:account and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
-                $command    = TGuessJewel::getDb()->createCommand($sql);
-                $command->bindParam(":account", $account);
-                $lastrecord = $command->queryAll();
-                foreach ($lastrecord as $i => $value) {
-                    if (isset($value['settlement_block_info'])) {
-                        $info = json_decode($value['settlement_block_info'], true);
-                        if (isset($info['blockHash'])) {
-                            $lastrecord[$i]['crc16'] = CUtil::genCRC($info['blockHash']);
-                        }
+                $asset = CrystalAsset::getInstance();
+                $r     = $asset->getBetList($account);
+                if ($r && isset($r['data'])) {
+                    $data = $r['data'];
+                    foreach ($data as $value) {
+                        
                     }
                 }
+
+//
+//                $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
+//                        . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
+//                        . "(t.start_block+t.expire_block_no+1) as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
+//                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.account=:account and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
+//                $command    = TGuessJewel::getDb()->createCommand($sql);
+//                $command->bindParam(":account", $account);
+//                $lastrecord = $command->queryAll();
+//                foreach ($lastrecord as $i => $value) {
+//                    if (isset($value['settlement_block_info'])) {
+//                        $info = json_decode($value['settlement_block_info'], true);
+//                        if (isset($info['blockHash'])) {
+//                            $lastrecord[$i]['crc16'] = CUtil::genCRC($info['blockHash']);
+//                        }
+//                    }
+//                }
                 $filecache->set(__METHOD__ . $account, $lastrecord, 30);
             }
             $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];

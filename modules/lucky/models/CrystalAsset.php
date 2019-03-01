@@ -277,6 +277,8 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $url = "{$item}/lbank/deposit";
                 if (in_array($type, [self::HAVEST_TYPE_GET, self::HAVEST_TYPE_WITHDRAW, self::HAVEST_TYPE_RETURN_AWARD, self::HAVEST_TYPE_SHARED_AWARD])) {
                     $url = "{$item}/lbank/withdraw";
+                } elseif ($oldamount - $amount < 0.5) {
+                    return array('r' => 104, 'rd' => "余额不足");
                 }
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["userId"]    = $userid;

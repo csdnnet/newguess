@@ -151,7 +151,7 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
                             $top['minerid'][] = $item['account'];
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 10000) / 10000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -175,7 +175,7 @@ class SiteController extends \app\modules\luckyeosminer\components\CMyController
                         if ($item["box{$round['resultboxid']}"] > 0) {
                             $top['minerid'][] = $item['account'];
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 10000) / 10000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }

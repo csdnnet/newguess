@@ -206,7 +206,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getBetList($account = '', $page = 0, $size = 100) {
+    public function getBetList($account = '') {
         try {
             $aop    = $this->aop;
             $result = null;
@@ -241,7 +241,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @return array 
      * @throws Exception
      */
-    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $luckyNum, $upperLimit = 100, $lowerLimit = 0.1) {
+    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $lotteryBlockNum, $luckyNum, $upperLimit = 100, $lowerLimit = 0.1) {
         try {
             $aop       = $this->aop;
             $result    = null;
@@ -250,22 +250,23 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
 
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
-                    $aop->gatewayUrl         = "{$item}/eos/doSettle";
+                    $aop->gatewayUrl           = "{$item}/eos/doSettle";
                     //组装系统参数
-                    $params["appId"]         = $this->appid;
-                    $params["timestamp"]     = time();
-                    $params["periodNum"]     = $periodNum;
-                    $params["startBlockNum"] = $startBlockNum;
-                    $params["endBlockNum"]   = $endBlockNum;
-                    $params["luckyNum"]      = $luckyNum;
-                    $upperLimit              = floor($upperLimit * 10000) / 10000;
-                    $upperLimit              = strval(sprintf("%01.4f", $upperLimit));
-                    $params["upperLimit"]    = $upperLimit;
-                    $lowerLimit              = floor($lowerLimit * 10000) / 10000;
-                    $lowerLimit              = strval(sprintf("%01.4f", $lowerLimit));
-                    $params["lowerLimit"]    = $lowerLimit;
-                    $result                  = $aop->execute([], $params);
-                    
+                    $params["appId"]           = $this->appid;
+                    $params["timestamp"]       = time();
+                    $params["periodNum"]       = $periodNum;
+                    $params["startBlockNum"]   = $startBlockNum;
+                    $params["endBlockNum"]     = $endBlockNum;
+                    $params["lotteryBlockNum"] = $lotteryBlockNum;
+                    $params["luckyNum"]        = $luckyNum;
+                    $upperLimit                = floor($upperLimit * 10000) / 10000;
+                    $upperLimit                = strval(sprintf("%01.4f", $upperLimit));
+                    $params["upperLimit"]      = $upperLimit;
+                    $lowerLimit                = floor($lowerLimit * 10000) / 10000;
+                    $lowerLimit                = strval(sprintf("%01.4f", $lowerLimit));
+                    $params["lowerLimit"]      = $lowerLimit;
+                    $result                    = $aop->execute([], $params);
+
                     if ($result && ($result['code'] == "100" || $result['code'] == "105")) {
                         return array('r' => 0, 'rd' => 'OK');
                     } else {

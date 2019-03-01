@@ -76,7 +76,7 @@ class EOSBlockService extends \app\models\BlockService {
                 $info_base = $this->curl->get($url);
                 if ($info_base) {
                     $info = json_decode($info_base, true);
-                    if ($info && $info['errno'] == 0) {
+                    if ($info && $info['errno'] == 0 && !isset($info['data']['code'])) {
                         $data       = $info['data'];
                         $block_info = $this->formatBlockInfo($blockNum, $data);
                         $this->setCache($idkey, $block_info, 60);
@@ -134,12 +134,12 @@ class EOSBlockService extends \app\models\BlockService {
      */
     public function getLatestBlock() {
         $apikey = \Yii::$app->params['eospark_api_key'];
-        $url = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey={$apikey}";
+        $url    = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey={$apikey}";
         for ($i = 0; $i < 5; $i++) {
             $info_base = $this->curl->get($url);
             if ($info_base) {
                 $info = json_decode($info_base, true);
-                if ($info && $info['errno'] == 0) {
+                if ($info && $info['errno'] == 0 && !isset($info['data']['code'])) {
                     $data = $info['data'];
                     $time = $this->get_date_format($data['timestamp']); //$info['block_num']
                     if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
