@@ -121,7 +121,7 @@ $bundler->js[] = 'js/lucky/usercenter.js';
             <div class="quiz-center-avatar">
                 <div class="quiz-avatar-box">
                     <img class="quiz-avatar" id="avator" v-bind:src="avator" />
-                    <p class="quiz-name" id="nickname" v-html="'ID+' + nickname">用户名</p>
+                    <p class="quiz-name" id="nickname" v-html="'ID：' + nickname">用户名</p>
                 </div>
             </div>
 
