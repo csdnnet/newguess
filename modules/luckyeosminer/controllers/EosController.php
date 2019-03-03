@@ -43,7 +43,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         if (YII_ENV_DEV) {
             return $this->render('usercenter', ['agent' => $agent]);
         } else {
-            return $this->render('usercentermin', ['agent' => $agent]);
+            return $this->render('usercenter', ['agent' => $agent]);
         }
     }
 

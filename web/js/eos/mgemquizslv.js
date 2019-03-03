@@ -91,7 +91,7 @@
             turncostArr: [0, 0, 0, 0],
             turnDefault: 0.20,
             turnMax: 100.00,
-            turnMin: 0.0001,
+            turnMin: 0.1,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -215,7 +215,7 @@
                 return genFloat(this.my || 0);
             },
             getPool: function () {
-                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(4) : (genFloat(this.pool).toFixed(4) / 10000).toFixed(4) + '万 ');
+                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(2) + '万 ');
             },
             countDownBlock: function () {
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
@@ -233,6 +233,7 @@
         watch: {
             sta: function () {
                 if (this.sta === 0) {
+                    this.betLock = false;
                     this.setTurnDefault();
                     this.getPep();
                     // this.refreshPool();
@@ -414,12 +415,12 @@
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
                     if (self.curBlockNum >= self.lockBlockNum) {
-                        self.popTip(lang_betfail);
+                        self.popTip("投注失败，本局已锁定");
                         return;
                     }
 
                     if (memo[1] <= 0) {
-                        self.popTip(lang_errquota);
+                        self.popTip('投入额度错误');
                         return;
                     }
 
@@ -455,14 +456,17 @@
                         },
                         { broadcast: true, sign: true }
                     ).then(res => {
-                        console.log(res);
-                        self.popTip(lang_betsuc);
+                        self.betLock = false;
+                        if (res.processed.block_num > self.lockBlockNum) {
+                            self.popTip('投注失败，稍后平台将返还');
+                        } else {
+                            self.popTip('投入成功');
+                        }
                         self.getPep();
                         self.setTurnDefault();
-                        self.betLock = false;
                     }).catch(err => {
-                        console.log(err);
                         self.betLock = false;
+                        console.log(err);
                     });
                 } else {
                     self.popTip('请登录');
@@ -894,7 +898,7 @@
                             self.autoTap = false;
                             self.popTip('余额不足自动关闭自动投入');
                         }
-                        // self.isShowRecharge = true;
+                        self.isShowRecharge = true;
                         break;
                     default:
                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
@@ -991,34 +995,34 @@
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] * 2);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnAdd: function () {
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]) + this.changecost);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReduce: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] - this.changecost);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnMax: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] = genFloat(this.turnMax));
                 if (this.turncostArr[this.typeId - 1] > this.crypto)
                     this.turncostArr[this.typeId - 1] = this.crypto;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnHalve: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] / 2);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReset: function () {
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(2));
             },
             //充值
             showPaypop: function () {
@@ -1150,13 +1154,6 @@
                     this.$refs.music.pause();
                 }
             },
-            changelang: function () {
-                if (lang == 'en') {
-                    location.href = '/luckyeosminer/eos/index?lang=zh-CN';
-                } else {
-                    location.href = '/luckyeosminer/eos/index?lang=en';
-                }
-            }
         }
     });
 

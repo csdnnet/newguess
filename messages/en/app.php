@@ -106,4 +106,5 @@ return [
     "Error in input quota"                                                 => "Bet amount error",
     "Invest successfully"                                                  => "Bet success",
     "Replication success"                                                  => "Replication success",
+    "Bet Fail"                                                             => "The betting failed and the platform will be returned later",
 ];
