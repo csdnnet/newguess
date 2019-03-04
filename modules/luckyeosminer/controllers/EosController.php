@@ -21,6 +21,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     public function actionIndex() {
+        $account      = $this->get_account();
         $this->layout = false;
         $server       = new CFrequency();
         $lang         = Yii::$app->language; //$this->getRequestParam('get', 'lang', 'zh-CN');
@@ -30,25 +31,27 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         }
 
         if ($this->isMobile()) {
-            return $this->render('mindex', ['lang' => $lang]);
+            return $this->render('mindex', ['lang' => $lang, 'account' => $account]);
         } else {
-            return $this->render('index', ['lang' => $lang]);
+            return $this->render('index', ['lang' => $lang, 'account' => $account]);
         }
     }
 
     //个人中心
     public function actionUsercenter() {
+        $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         if (YII_ENV_DEV) {
-            return $this->render('usercenter', ['agent' => $agent]);
+            return $this->render('usercenter', ['agent' => $agent, 'account' => $account]);
         } else {
-            return $this->render('usercenter', ['agent' => $agent]);
+            return $this->render('usercenter', ['agent' => $agent, 'account' => $account]);
         }
     }
 
     //代金券展示页
     public function actionCoupon() {
+        $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         if (YII_ENV_DEV) {
@@ -221,9 +224,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                                 ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
                         $ret['myturn'] = $myturn;
 
-                    //    $bldid             = $this->getBlockId();
+                        //    $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
-                     //       'blockid'               => $bldid,
+                            //       'blockid'               => $bldid,
                             'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
                             'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
                             'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,

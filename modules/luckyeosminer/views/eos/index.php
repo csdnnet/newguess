@@ -653,10 +653,10 @@ echo "var lang='" . $lang . "';";
             </div>
         </div>
 
-        <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+        <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
         <?php $this->endBody() ?>
 
-        <?php if (YII_DEBUG) { ?>
+        <?php if (YII_DEBUG ) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();

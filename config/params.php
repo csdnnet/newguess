@@ -10,6 +10,6 @@ return [
     'gxc_auth_domain' => 'https://luckyminers.io', 
     'gxc_pay_domain'  => 'https://luckyminers.io', 
     'eos_auth_domain' => 'https://luckyminers.io', 
-    'eos_pay_domain'  => 'http://luckyminers.io', 
+    'eos_pay_domain'  => 'https://luckyminers.io', 
     'eospark_api_key' => '270a2e03b7c502194f47dea90585eea2', 
 ];

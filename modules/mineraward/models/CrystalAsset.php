@@ -279,7 +279,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     const HAVEST_TYPE_GET          = 4;
     const HAVEST_TYPE_SHARED_AWARD = 5;
     const HAVEST_TYPE_RETURN_AWARD = 6;
-    const HAVEST_TYPE_FEE          = 10;
 
     /**
      * 
