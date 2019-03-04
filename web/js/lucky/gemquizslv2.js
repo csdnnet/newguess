@@ -192,7 +192,7 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getNewBlockId();
-            Vue.http.options.timeout = 5000;
+            Vue.http.options.timeout = 10000;
         },
         computed: {
             reverseround: function () {
