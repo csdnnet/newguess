@@ -8,8 +8,8 @@ $bundler->js[]  = 'js/lib/clipboard.min.js';
 (YII_DEBUG || ($account == "luckyminerio")) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/eos/mpublic.css';
 $bundler->css[] = 'css/eos/mgemquizslv.css';
-$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-// $bundler->js[] = 'js/lib/vue.min.js';
+// $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+$bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/eos/mgemquizslv.js';
 ?>
@@ -29,35 +29,35 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
     <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
     <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
     <script type="text/javascript">
-<?php
-echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
-echo "var lang_Iron='" . Yii::t("app", "Iron",[], $lang) . "';";
-echo "var lang_Silver='" . Yii::t("app", "Silver",[], $lang) . "';";
-echo "var lang_Gold='" . Yii::t("app", "Gold",[], $lang) . "';";
-echo "var lang_Dimond='" . Yii::t("app", "Dimond",[], $lang) . "';";
-echo "var lang_msgtip='" . Yii::t("app", "The yield on a diamond is 50 times earnings",[], $lang) . "';";
-echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[], $lang) . "';";
-echo "var lang_notpart='" . Yii::t("app", "It is a pity that you did not participate in this game",[], $lang) . "';";
-echo "var lang_lsgamenotguess='" . Yii::t("app", "No one guessed the last game",[], $lang) . "';";
-echo "var lang_Awarded='" . Yii::t("app", "Awarded",[], $lang) . "';";
-echo "var lang_inthedraw='" . Yii::t("app", "In the draw",[], $lang) . "';";
-echo "var lang_tobeawarded='" . Yii::t("app", "To be awarded",[], $lang) . "';";
-echo "var lang_roundboard='" . Yii::t("app", "Round board",[], $lang) . "';";
-echo "var lang_startblock='" . Yii::t("app", "Start block",[], $lang) . "';";
-echo "var lang_lockblock='" . Yii::t("app", "Locking Block",[], $lang) . "';";
-echo "var lang_lotteryblock='" . Yii::t("app", "Lottery Block",[], $lang) . "';";
-echo "var lang_time='" . Yii::t("app", "Time",[], $lang) . "';";
-echo "var lang_result='" . Yii::t("app", "Result",[], $lang) . "';";
-echo "var lang_lotteryhash='" . Yii::t("app", "Lottery HASH",[], $lang) . "';";
-echo "var lang_networknotgood='" . Yii::t("app", "The network is not good. Please try again later",[], $lang) . "';";
-echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was locked in",[], $lang) . "';";
-echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
-echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
-echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
-echo "var lang_betfail2='" . Yii::t("app", "Bet Fail",[], $lang) . "';";
-echo "var lang='" . $lang . "';";
-
-?>
+        <?php
+        echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+        echo "var lang_Iron='" . Yii::t("app", "Iron",[], $lang) . "';";
+        echo "var lang_Silver='" . Yii::t("app", "Silver",[], $lang) . "';";
+        echo "var lang_Gold='" . Yii::t("app", "Gold",[], $lang) . "';";
+        echo "var lang_Dimond='" . Yii::t("app", "Dimond",[], $lang) . "';";
+        echo "var lang_msgtip='" . Yii::t("app", "The yield on a diamond is 50 times earnings",[], $lang) . "';";
+        echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[], $lang) . "';";
+        echo "var lang_notpart='" . Yii::t("app", "It is a pity that you did not participate in this game",[], $lang) . "';";
+        echo "var lang_lsgamenotguess='" . Yii::t("app", "No one guessed the last game",[], $lang) . "';";
+        echo "var lang_Awarded='" . Yii::t("app", "Awarded",[], $lang) . "';";
+        echo "var lang_inthedraw='" . Yii::t("app", "In the draw",[], $lang) . "';";
+        echo "var lang_tobeawarded='" . Yii::t("app", "To be awarded",[], $lang) . "';";
+        echo "var lang_roundboard='" . Yii::t("app", "Round board",[], $lang) . "';";
+        echo "var lang_startblock='" . Yii::t("app", "Start block",[], $lang) . "';";
+        echo "var lang_lockblock='" . Yii::t("app", "Locking Block",[], $lang) . "';";
+        echo "var lang_lotteryblock='" . Yii::t("app", "Lottery Block",[], $lang) . "';";
+        echo "var lang_time='" . Yii::t("app", "Time",[], $lang) . "';";
+        echo "var lang_result='" . Yii::t("app", "Result",[], $lang) . "';";
+        echo "var lang_lotteryhash='" . Yii::t("app", "Lottery HASH",[], $lang) . "';";
+        echo "var lang_networknotgood='" . Yii::t("app", "The network is not good. Please try again later",[], $lang) . "';";
+        echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was locked in",[], $lang) . "';";
+        echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
+        echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
+        echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
+        echo "var lang_betfail2='" . Yii::t("app", "Bet Fail",[], $lang) . "';";
+        echo "var lang_wechatid='" . Yii::t("app", "Customer Service WeChat ID",[], $lang) . "';";
+        echo "var lang='" . $lang . "';";
+        ?>
         </script>
 
     <?php $this->head() ?>
@@ -76,11 +76,11 @@ echo "var lang='" . $lang . "';";
                 <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                     <li class="header-own-list-user">
                         <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                            个人中心
+                        <?php echo Yii::t("app", "Personal Center",[], $lang) ?>
                         </a>
                     </li>
                     <!-- <li  @click="dividendsShow=true">分红</li> -->
-                    <li class="header-own-list-contact" @click="showContact">联系我们</li>
+                    <li class="header-own-list-contact" @click="showContact"><?php echo Yii::t("app", "Contact Us",[], $lang) ?></li>
                 </ul>
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> <?php echo Yii::t("app", "Amount of prize pool",[], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
@@ -273,8 +273,8 @@ echo "var lang='" . $lang . "';";
 
             <div class="re-table-box">
                 <ul>
-                    <li :class="isShowHistory?'on':''" @click="clickHistory">游戏历史</li>
-                    <li :class="isShowUserHistory?'on':''" @click="clickUserHistory">参与历史</li>
+                    <li :class="isShowHistory?'on':''" @click="clickHistory"><?php echo Yii::t("app", "Game History",[], $lang) ?></li>
+                    <li :class="isShowUserHistory?'on':''" @click="clickUserHistory"><?php echo Yii::t("app", "Record",[], $lang) ?></li>
                 </ul>
                 <table v-show="isShowHistory">
                     <thead>
@@ -292,7 +292,7 @@ echo "var lang='" . $lang . "';";
                             <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
                             <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                             <td class="row-cell-x" v-html="value.resultmul"> </td>
-                            <td class="row-cell-x" @click="varHistory(value)"><a>验证</a></td>
+                            <td class="row-cell-x" @click="varHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>
                         </tr>
                     </tbody>
                 </table>

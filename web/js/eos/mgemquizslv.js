@@ -1103,7 +1103,7 @@
                 this.autoTap = false;
             },
             showContact: function () {
-                this.popTip('客服微信号：Lucky_miners001');
+                this.popTip(lang_wechatid + '：Lucky_miners001');
             },
             formatDateTime: function (inputTime) {
                 var date = new Date(inputTime);
