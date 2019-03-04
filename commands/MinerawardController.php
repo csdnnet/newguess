@@ -449,6 +449,7 @@ class MinerawardController extends Controller {
                                 $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
+                                $bgtime          = time();
                                 while (true) {
                                     $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
                                     $cmd       = TGuessJewel::getDb()->createCommand($sql);

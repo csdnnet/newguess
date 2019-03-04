@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($userid == 66655 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 117740 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/lucky/public.css';
 $bundler->css[] = 'css/lucky/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -28,7 +28,7 @@ $bundler->js[]  = 'js/lucky/gemquizslv2.js';
     <script type="text/javascript">
         <?php
         echo "var auth_url='" . \app\modules\lucky\models\GXCApi::getAuthUrl() . "';";
-        echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65966) ? "true" : "false") . ";";
+        echo "var isDev=" . (YII_DEBUG || ($userid == 117740 || $userid == 65966) ? "true" : "false") . ";";
         echo "var crypto_code='" . \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO . "';";
         ?>
     </script>
@@ -401,10 +401,10 @@ $bundler->js[]  = 'js/lucky/gemquizslv2.js';
                             <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
-                        <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOS每0.5s产生一个区块，故需要等待0-1秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
+                        <li>每局玩家投入时间为90个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（EOS每0.5s产生一个区块，故需要等待0-1秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                             矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                         </li>
-                        <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
+                        <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取4%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                         <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                     </ul>
                     <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
@@ -598,14 +598,14 @@ $bundler->js[]  = 'js/lucky/gemquizslv2.js';
 
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($userid == 66655 || $userid == 65966)) { ?>
+    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 65966)) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();
     </script>
     <?php 
 } ?>
-    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
 </body>
 
 </html>

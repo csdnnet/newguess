@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($userid == 66655 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($account == "luckyminerio")) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/eos/mpublic.css';
 $bundler->css[] = 'css/eos/mgemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -59,6 +59,7 @@ echo "var lang='" . $lang . "';";
 
 ?>
         </script>
+
     <?php $this->head() ?>
 </head>
 
@@ -622,14 +623,14 @@ echo "var lang='" . $lang . "';";
 
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($userid == 66655 || $userid == 65966)) { ?>
+    <?php if (YII_DEBUG || ($account == "luckyminerio")) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();
     </script>
     <?php 
 } ?>
-    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
 </body>
 
 </html>
