@@ -554,9 +554,13 @@
             dataRender: function (callback) {
                 var self = this;
                 clearTimeout(oTimeout.getData);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
+                        oNum.reqErrDataRender = 0;
                         switch (ret.body.r) {
                             case 0:
                                 var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
@@ -658,7 +662,7 @@
                     }, function (err) {
                         if (typeof callback === "function") callback();
                         oNum.reqErrDataRender++;
-                        if (oNum.reqErrDataRender > 5) {
+                        if (oNum.reqErrDataRender >= 3) {
                             oNum.reqErrDataRender = 0;
                             self.popTip('请求超时');
                         }
