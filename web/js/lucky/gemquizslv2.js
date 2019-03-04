@@ -554,6 +554,9 @@
             dataRender: function (callback) {
                 var self = this;
                 clearTimeout(oTimeout.getData);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {

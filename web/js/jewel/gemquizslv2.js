@@ -301,9 +301,9 @@
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.hasTapNum_auto = self.turnId;
                             self.autoBetLock = false;
                             self.isShowLoading = false;
-                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBetLock = false;
@@ -443,6 +443,9 @@
             dataRender: function (callback) {
                 var self = this;
                 clearTimeout(oTimeout.getData);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -989,14 +992,15 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-
+        var orun = null;
         (function run() {
+            clearTimeout(orun);
             ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
             if (index >= imgsLen) {
                 index = 0;
             }
-            setTimeout(run, 40);
+            orun = setTimeout(run, 40);
         })();
     }
 
