@@ -36,7 +36,7 @@
         {
             protocol: "https",
             blockchain: "eos",
-            host: "mainnet.eoscannon.io",
+            host: "api.helloeos.com.cn",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
@@ -1096,6 +1096,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
