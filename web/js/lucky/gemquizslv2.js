@@ -25,7 +25,7 @@
         getInfo: "/v1/chain/get_info",
     };
 
-    var NodePool = [
+    var ConfigNodePool = [
         {
             protocol: "https",
             blockchain: "eos",
@@ -55,6 +55,7 @@
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
     ];
+    var NodePool = ConfigNodePool.concat();
 
     var nodePoolReqTime = [];
     var curNodePoolIndex = 0;
@@ -66,6 +67,9 @@
         getData: null,
         timeDown: null,
         getNewBlockId: null,
+    };
+    var oNum = {
+        reqErrDataRender: 0,
     };
 
     var mainCon = new Vue({
@@ -436,6 +440,13 @@
                         console.log(err);
                     });
             },
+            quitPage() {
+                if (window.tfbody) {
+                    window.tfbody && window.tfbody.quit();
+                } else {
+                    window.webkit && messageHandlers.tfbody.postMessage("Back");
+                }
+            },
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
@@ -443,14 +454,14 @@
                     return;
                 }
                 var reqStime = (new Date()).getTime();
+                // console.log('nodepool length: ' + NodePool.length);
                 self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
                     .then(function (res) {
                         !nodePoolConfirm && self.colReqTime(reqStime);
-                        console.log(nodePoolConfirm);
                         self.curBlockNum = res.body.head_block_num;
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
-                        console.log(10000);
+                        console.log('request newblockid err');
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                         self.catchEosNodeErr();
                     });
@@ -481,6 +492,7 @@
                         resIndex = i;
                     }
                 }
+                nodePoolReqTime = [];
                 return resIndex;
             },
             catchEosNodeErr() {
@@ -489,8 +501,8 @@
                     nodePoolConfirm = false;
                     curNodePoolErrNum = 0;
                     NodePool.splice(curNodePoolIndex, 1);
-                    curNodePoolIndex++;
-                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
+                    if (NodePool.length === 0) NodePool = ConfigNodePool.concat();
+                    curNodePoolIndex = 0;
                 }
             },
             recharge: function () {
@@ -632,11 +644,11 @@
                                 }
                                 break;
                             case - 501:
-                            case 403: // useid失效
-                            case 132: // sessionid失效
-                            case 133: // origin失效
-                                if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
-                                    window.location.href = auth_url;
+                            case 403:   // 操作频繁
+                            case 4403: // userid失效
+                            case 132:
+                            case 133:
+                                self.popTip('登录态失效，请刷新页面重试', self.quitPage);
                                 break;
                             default:
                                 self.popTip(ret.body.rd);
@@ -645,7 +657,11 @@
                         if (typeof callback === "function") callback();
                     }, function (err) {
                         if (typeof callback === "function") callback();
-                        self.popTip('请求超时');
+                        oNum.reqErrDataRender++;
+                        if (oNum.reqErrDataRender > 5) {
+                            oNum.reqErrDataRender = 0;
+                            self.popTip('请求超时');
+                        }
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
@@ -791,6 +807,7 @@
                             self.autoTap = false;
                             self.popTip('余额不足自动关闭自动投入');
                         }
+                        self.popTip('余额不足');
                         // self.isShowRecharge = true;
                         break;
                     default:
@@ -874,11 +891,13 @@
             hideHelpHint: function () {
                 this.isShowHelpHint = false;
             },
-            popTip: function (msg) {
+            popTip: function (msg, callback) {
+                this.popTipcallback = callback;
                 this.textPoptip = msg;
                 this.isShowPoptip = true;
             },
             hidePoptip: function () {
+                typeof this.popTipcallback == 'function' && this.popTipcallback();
                 this.isShowPoptip = false;
             },
             chooseGems: function (typeId) {

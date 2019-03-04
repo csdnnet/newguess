@@ -6,8 +6,8 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 (YII_DEBUG || ($userid == 66655 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/lucky/public.css';
-$bundler->css[] = 'css/lucky/gemquizslv.css';
+$bundler->css[] = 'css/eos/mpublic.css';
+$bundler->css[] = 'css/eos/mgemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
@@ -49,7 +49,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="header-notice">
                 <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                     <li class="header-own-list-user">
-                        <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                        <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                             个人中心
                         </a>
                     </li>
@@ -143,6 +143,12 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         </div>
                     </li>
                 </ul>
+                <ul class="cur-num wbox">
+                            <li v-text="turncostArr[0]"></li>
+                            <li v-text="turncostArr[1]"></li>
+                            <li v-text="turncostArr[2]"></li>
+                            <li v-text="turncostArr[3]"></li>
+                </ul>
             </div>
 
             <!-- 按钮 -->
@@ -150,7 +156,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="btn-box btn-box-top">
                     <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
                     <button class="btn-reduce" @click="setTurnReduce"></button>
-                    <div class="btn-num-wrap"><span v-text="turncost">1.00</span>
+                    <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span>
                         <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                     </div>
                     <button class="btn-add" @click="setTurnAdd"></button>

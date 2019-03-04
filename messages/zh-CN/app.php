@@ -113,4 +113,5 @@ return [
     "Error in input quota"                                                 => "投入额度错误",
     "Invest successfully"                                                  => "投入成功",
     "Replication success"                                                  => "复制成功",
+    "Bet Fail"                                                             => "投注失败，稍后平台将返还",
 ];

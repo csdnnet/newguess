@@ -59,6 +59,7 @@ echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was
 echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
 echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
 echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
+echo "var lang_betfail2='" . Yii::t("app", "Bet Fail",[], $lang) . "';";
 echo "var lang='" . $lang . "';";
 
 ?>
@@ -74,189 +75,6 @@ echo "var lang='" . $lang . "';";
         ?>
         <div id="guess" class="bg" style="height: 100%;">
             <audio loop="loop" style="display: none;" ref="music"></audio>
-            <?php if (\app\modules\luckyeosminer\models\dividend\TDividend::DIVIDEND_OPEN) {
-                ?>
-                <div v-if="dividendsShow" style="display: none;">
-                    <div id="dividends">
-                        <div class="pledge">
-                            <div  class="close">
-                                <img src="/img/eos/poppage/close.png">
-                            </div>
-                            <div class="tabmodule module0">
-                                <div class="tablis">
-                                    <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
-                                        <img class="icon" src="/img/eos/poppage/screen.png" alt="">
-                                        <span> 分红池</span>
-                                    </div>
-                                    <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
-                                        <img class="icon" src="/img/eos/poppage/screen.png" alt="">
-                                        <span>我的分红记录</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="contentmodule module1" v-if="dividendsmodule==1">
-                                <div class="tablebox">
-                                    <div  class="table configScroll">
-                                        <div  class="header">
-                                            <div  class="rows flex">
-                                                <div >分红时间(UTC)</div>
-                                                <div >分红金额</div>
-                                            </div>
-                                        </div> 
-                                        <div  class="body">
-                                            <div  class="top">
-                                                <div  class="rows flex total">
-                                                    <div >总计</div> 
-                                                    <div >2910.8903&nbsp;<span >EOS</span></div>
-                                                </div>
-                                            </div> 
-                                            <div  class="content">
-                                                <div  class="rows flex">
-                                                    <div >2019-01-14</div> 
-                                                    <div >193.3984&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-13</div> 
-                                                    <div >193.3718&nbsp;<span >EOS</span></div>
-                                                </div>
-                                                <div  class="rows flex">
-                                                    <div >2019-01-12</div> 
-                                                    <div >194.9862&nbsp;<span >EOS</span></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="contentmodule" v-if="dividendsmodule==0">
-                                <div  class="red-box">
-                                    <div  class="red-top">
-                                        <div  class="close">
-                                            <img  src="/img/eos/poppage/question.png" class="icon_help">
-                                        </div>
-                                        <div  class="info">历史分红池累计</div> 
-                                        <div  class="total">
-                                            <img  src="/img/eos/poppage/eosicon.png" class="icon_eos">
-                                            <span>14222</span>
-                                            <span class="iconName">EOS</span>
-                                        </div>
-                                    </div>
-                                    <div class="red-con">
-                                        <div class="flex">
-                                            <div class="half">
-                                                <div class="title">我的预期收益</div>
-                                                <div class="value">
-                                                    <img src="/img/eos/poppage/eosicon.png" alt="" class="icon_eos">
-                                                    0
-                                                </div>
-                                            </div>
-                                            <div class="half">
-                                                <div class="title">每千个LMT收益</div>
-                                                <div class="value">
-                                                    <img src="/img/eos/poppage/eosicon.png" alt="" class="icon_eos">
-                                                    0
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="nextpool">
-                                    <div class="title">
-                                        <img src="/img/eos/poppage/timericon.png" alt="" srcset="">
-                                        下次分红时间： 00:21:25
-                                    </div>
-                                    <div class="content">
-                                        <div class="bottom_content">
-                                            <div class="title">当天分红池</div>
-                                            <div class="iconName">
-                                                <img src="/img/eos/poppage/eosicon.png" alt="" srcset="">
-                                            </div>
-                                            <div class="value">193.2490 <span>EOS</span></div>
-                                        </div>
-                                        <div class="top_content">
-                                            <div class="half tophalf">
-                                                <div class="s__half">
-                                                    <div class="title">我的LMT总量</div>
-                                                    <div class="value">0 <span>个</span></div>
-                                                </div>
-                                                <div class="s__half">
-                                                    <div class="title">LMT已生产量</div>
-                                                    <div class="value">1000 <span>个</span></div>
-                                                </div>
-                                            </div>
-                                            <div class="half tophalf">
-                                                <div class="s__half">
-                                                    <div class="title">我的预期收益</div>
-                                                    <div class="value">0 <span>EOS</span></div>
-                                                </div>
-                                                <div class="s__half">
-                                                    <div class="title">每千个LMT收益</div>
-                                                    <div class="value">0 <span>EOS</span></div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                <?php
-            }
-            ?>
-
             <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
                 <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
                 <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/eos/gemquiz/loading.gif" /></div>
@@ -344,10 +162,10 @@ echo "var lang='" . $lang . "';";
                     <div class="jewelsum">
                         <p ><?php echo Yii::t("app", "The total bet of this round",[], $lang) ?>：</p>
                         <ul class="wbox" >
-                            <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(4) + '万')"></span></li>
-                            <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(4) + '万')"></span></li>
-                            <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(4) + '万')"></span></li>
-                            <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(4) + '万')"></span></li>
+                            <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
+                            <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
+                            <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
+                            <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
                         </ul>
                     </div>
 
@@ -377,7 +195,7 @@ echo "var lang='" . $lang . "';";
                             <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                                 <!-- icon -->
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-red"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(4) + '万' : (myturn[1] * 2).toFixed(4)) : 'X2')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span  v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
                                 <div class="bet-num" v-text="myturn[1]"></div>
 
                                 <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
@@ -385,7 +203,7 @@ echo "var lang='" . $lang . "';";
                             </li>
                             <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-green"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(4) + '万' : (myturn[2] * 3).toFixed(4)) : 'X3')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
                                 <div class="bet-num" v-text="myturn[2]"></div>
 
                                 <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
@@ -394,14 +212,14 @@ echo "var lang='" . $lang . "';";
                             </li>
                             <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(4) + '万' : (myturn[3] * 6).toFixed(4)) : 'X6')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : 'X6')"></span></p>
                                 <div class="bet-num" v-text="myturn[3]"></div>
 
                                 <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                             </li>
                             <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
                                 <a class="jewelbg" ><i class="i-jewel i-jewel-purple"></i></a>
-                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(4) + '万' : (myturn[4] * 50).toFixed(4)) : 'X50')"></span></p>
+                                <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : 'X50')"></span></p>
                                 <div class="bet-num" v-text="myturn[4]"></div>
 
                                 <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -429,7 +247,7 @@ echo "var lang='" . $lang . "';";
                             <button class="btn-max" @click="setTurnMax"> MAX </button>
                             <div class="account-box">
                                 <p class="account-num-txt"><?php echo Yii::t("app", "Account Balance",[], $lang) ?></p>
-                                <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
+                                <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(2).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
                             </div>
                             <button class="btn-reset" @click="setTurnReset"> <?php echo Yii::t("app", "Reset",[], $lang) ?> </button>
                             <button class="account-pay" @click="showPaypop" style="display: none;" > <?php echo Yii::t("app", "Deposit",[], $lang) ?></button>
@@ -555,12 +373,12 @@ echo "var lang='" . $lang . "';";
                         <tbody>
                             <tr v-for="value,index in userHistory">
                                 <td class="row-cell" v-text="formatDateTime(parseInt(value.ctime) * 1000)"> </td>
-                                <td class="row-cell" v-text="parseFloat(value.box1).toFixed(4)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box2).toFixed(4)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box3).toFixed(4)"></td>
-                                <td class="row-cell" v-text="parseFloat(value.box4).toFixed(4)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box1).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                                 <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                                <td class="row-cell" v-text="parseFloat(value.income).toFixed(4)"></td>
+                                <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                                 <td class="row-cell" @click="varUserHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>
                             </tr>
                         </tbody>
@@ -770,10 +588,10 @@ echo "var lang='" . $lang . "';";
                         <h1><?php echo Yii::t("app", "The process is completely transparent and the results are verifiable",[], $lang) ?></h1>
                         <ul class="">
                             <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
-                            <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(4)"></li>
-                            <li v-html="lang_Dimond + '：' + parseFloat(curVarUserHistory['box4']).toFixed(4)"></li>
-                            <li v-html="lang_Gold + '：' + parseFloat(curVarUserHistory['box3']).toFixed(4)"></li>
-                            <li v-html="lang_Silver + '：' + parseFloat(curVarUserHistory['box2']).toFixed(4)"></li>
+                            <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
+                            <li v-html="lang_Dimond + '：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
+                            <li v-html="lang_Gold + '：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
+                            <li v-html="lang_Silver + '：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
                             <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
                             <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
                             <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>

@@ -91,7 +91,7 @@
             turncostArr: [0, 0, 0, 0],
             turnDefault: 0.20,
             turnMax: 100.00,
-            turnMin: 0.0001,
+            turnMin: 0.1,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
@@ -196,8 +196,8 @@
             this.getHistory();
             // this.getUserHistory();
 
-            this.getVoucherInfo();
-            this.getVoucherList();
+            // this.getVoucherInfo();
+            // this.getVoucherList();
             this.getNewBlockId();
 
 
@@ -224,7 +224,7 @@
                 return genFloat(this.my || 0);
             },
             getPool: function () {
-                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(4) : (genFloat(this.pool).toFixed(4) / 10000).toFixed(4) + '万 ');
+                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(2) + '万 ');
             },
             countDownBlock: function () {
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
@@ -242,9 +242,10 @@
         watch: {
             sta: function () {
                 if (this.sta === 0) {
+                    this.betLock = false;
                     this.setTurnDefault();
                     this.getPep();
-                    this.refreshPool();
+                    // this.refreshPool();
                 } else if (this.sta === 2 || this.sta === 3 || this.sta === 4) {
                     if (this.updateCrytoTid !== this.turnId) {
                         this.updateCrytoTid = this.turnId;
@@ -362,7 +363,7 @@
                     if (self.crypto < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
-                        self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                        self.popTip('余额不足');
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
@@ -464,14 +465,17 @@
                         },
                         { broadcast: true, sign: true }
                     ).then(res => {
-                        console.log(res);
-                        self.popTip(lang_betsuc);
+                        self.betLock = false;
+                        if (res.processed.block_num > self.lockBlockNum) {
+                            self.popTip(lang_betfail2);
+                        } else {
+                            self.popTip(lang_betsuc);
+                        }
                         self.getPep();
                         self.setTurnDefault();
-                        self.betLock = false;
                     }).catch(err => {
-                        console.log(err);
                         self.betLock = false;
+                        console.log(err);
                     });
                 } else {
                     self.popTip('请登录');
@@ -481,7 +485,7 @@
                 var arr = [], all = 0;
                 for (var i = 0; i < 4; i++) {
                     all += parseFloat(this.turncostArr[i]);
-                    arr[i] = parseFloat(this.turncostArr[i]).toFixed(4);
+                    arr[i] = parseFloat(this.turncostArr[i]);
                 }
                 all = all.toFixed(4);
                 return [arr.join(','), all];
@@ -740,7 +744,7 @@
                                         self.popTip(ret.body.rd);
                                 }
                                 if (self.sta <= 1 || self.sta >= 3) {
-                                    // self.pool = data.pool || 0;
+                                    self.pool = data.pool || 0;
                                 }
                                 break;
                             case - 501:
@@ -1000,34 +1004,34 @@
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] * 2);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnAdd: function () {
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]) + this.changecost);
                 if (this.turncostArr[this.typeId - 1] > this.turnMax)
                     this.turncostArr[this.typeId - 1] = this.turnMax;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReduce: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] - this.changecost);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnMax: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] = genFloat(this.turnMax));
                 if (this.turncostArr[this.typeId - 1] > this.crypto)
                     this.turncostArr[this.typeId - 1] = this.crypto;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnHalve: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] / 2);
                 if (this.turncostArr[this.typeId - 1] < this.turnMin)
                     this.turncostArr[this.typeId - 1] = this.turnMin;
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReset: function () {
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(4));
+                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(2));
             },
             //充值
             showPaypop: function () {
@@ -1226,7 +1230,7 @@
                 mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
                 document.cookie = "account=" + mainCon.identity.name;
                 islogin = true;
-                mainCon.refreshPool();
+                // mainCon.refreshPool();
                 console.log(mainCon.identity);
 
                 mainCon.getPep();
