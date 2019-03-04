@@ -68,6 +68,9 @@
         timeDown: null,
         getNewBlockId: null,
     };
+    var oNum = {
+        reqErrDataRender: 0,
+    };
 
     var mainCon = new Vue({
         el: '#guess',
@@ -192,7 +195,7 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getNewBlockId();
-            Vue.http.options.timeout = 10000;
+            Vue.http.options.timeout = 5000;
         },
         computed: {
             reverseround: function () {
@@ -654,7 +657,11 @@
                         if (typeof callback === "function") callback();
                     }, function (err) {
                         if (typeof callback === "function") callback();
-                        self.popTip('请求超时');
+                        oNum.reqErrDataRender++;
+                        if (oNum.reqErrDataRender > 5) {
+                            oNum.reqErrDataRender = 0;
+                            self.popTip('请求超时');
+                        }
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
