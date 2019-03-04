@@ -171,6 +171,10 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         throw new Exception("OSS CRYSTAL Action Id or Private Key is undefined!");
     }
 
+    public function getAssetyCacheKey($userid, $crypto) {
+        return "user_asset_" . $userid . "_" . $crypto;
+    }
+
     /**
      * //主键id
       private Integer id;
@@ -198,32 +202,41 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      * @param int $userid user id
      * @return int  the result
      */
-    public function getAssertByUserid($userid) {
+    public function getAssertByUserid($userid, $crypto = false, $fresh = false) {
         try {
-            $crypto = strtolower(self::SUPPORT_CRYPTO);
+            $crypto = $crypto ? $crypto : strtolower(self::SUPPORT_CRYPTO);
             $result = null;
             $params = [];
             $ret    = false;
-            $curl   = new \linslin\yii2\curl\Curl();
-            foreach ($this->oss_domain as $item) {
-                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
-                    $ret                 = FALSE;
-                    $url                 = "{$item}/lbank/user/balance";
-                    //组装系统参数
-                    $params["token"]     = TGameUser::getToken($userid);
-                    $params["assetCode"] = strtolower($crypto);
-                    $params["timestamp"] = time();
-                    $result              = $curl->setPostParams($params)->post($url);
-                    //Yii::error(__METHOD__ . " log:" . $result . " method:" . json_encode($curl));
-                    if ($result) {
-                        $ret = json_decode($result, TRUE);
-                    }
-                    if ($ret && isset($ret['code']) && $ret['code'] == "100") {
-                        $data    = $ret['data'];
-                        $balance = $data['balance'];
-                        return ['r' => 0, 'rd' => 'ok', 'crypto' => isset($balance[$crypto]) ? $balance[$crypto] : 0];
+
+            $cache = \Yii::$app->redisCache;
+            $key   = $this->getAssetyCacheKey($userid, $crypto);
+            $info  = $cache->get($key);
+            if (!$info || $fresh) {
+                $curl = new \linslin\yii2\curl\Curl();
+                foreach ($this->oss_domain as $item) {
+                    for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                        $ret                 = FALSE;
+                        $url                 = "{$item}/lbank/user/balance";
+                        //组装系统参数
+                        $params["token"]     = TGameUser::getToken($userid);
+                        $params["assetCode"] = strtolower($crypto);
+                        $params["timestamp"] = time();
+                        $result              = $curl->setPostParams($params)->post($url);
+                        if ($result) {
+                            $ret = json_decode($result, TRUE);
+                        }
+                        if ($ret && isset($ret['code']) && $ret['code'] == "100") {
+                            $info = $ret['data'];
+                            $cache->set($key, $info, 30);
+                        }
                     }
                 }
+            }
+
+            if ($info) {
+                $balance = $info['balance'];
+                return ['r' => 0, 'rd' => 'ok', 'crypto' => isset($balance[$crypto]) ? $balance[$crypto] : 0];
             }
             if ($ret && isset($ret['code'])) {
                 return ['r' => $ret['code'], 'rd' => $ret['message']];
@@ -236,8 +249,8 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         }
     }
 
-    public function getAmountByUserid($userid) {
-        $ret = $this->getAssertByUserid($userid);
+    public function getAmountByUserid($userid, $crypto, $fresh = false) {
+        $ret   = $this->getAssertByUserid($userid, $crypto, $fresh = false);
         if ($ret && $ret['r'] == 0) {
             return $ret['crypto'];
         }
@@ -277,7 +290,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $url = "{$item}/lbank/deposit";
                 if (in_array($type, [self::HAVEST_TYPE_GET, self::HAVEST_TYPE_WITHDRAW, self::HAVEST_TYPE_RETURN_AWARD, self::HAVEST_TYPE_SHARED_AWARD])) {
                     $url = "{$item}/lbank/withdraw";
-                } elseif ($oldamount - $amount < 0.5) {
+                } elseif ($oldamount - $amount < 0) {
                     return array('r' => 104, 'rd' => "余额不足");
                 }
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
@@ -287,13 +300,12 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
                 $result              = $curl->setPostParams($params)->post($url);
-                Yii::error(__METHOD__ . " log:" . $result . " method:" . json_encode($curl));
                 if ($result) {
                     $ret = json_decode($result, TRUE);
                 }
 
-                if (!$ret && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
-                    break;
+                if (!$ret && ($this->getAmountByUserid($userid, $crypto, true) != $oldamount)) {// time out and crystal is changed
+                    return array('r' => 106, 'rd' => "资产更新异常，请联系客服");
                 } elseif ($ret && isset($ret['code']) && $ret['code'] == 100) {
                     $data    = $ret['data'];
                     $orderId = $data['orderNo'];

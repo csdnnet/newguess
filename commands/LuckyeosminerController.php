@@ -143,7 +143,6 @@ class LuckyeosminerController extends Controller {
                 $account = $bet['account'];
                 $roundid = $bet['roundid'];
                 $turnid  = $bet['turnid'];
-                
             }
             sleep(1);
         }
@@ -369,15 +368,14 @@ class LuckyeosminerController extends Controller {
                                 $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
 
                                 $systemincome += $willincome; //奖池总额
+//                                $basemul = $lastroundconfig["mul{$resultboxid}"]; //设定返奖倍数
+//                                if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {//返奖达到80%上限
+//                                    $mul = ($systemincome * 0.8) / $allcost['sumbox']; //调整返奖倍数
+//                                }
+//                                $mul = round($mul, 4);
+//                                $this->log(date('H:i:s') . " \t" . ($step++) . " 设定返奖倍数{$mul}\n");
 
-                                $mul = $lastroundconfig["mul{$resultboxid}"]; //设定返奖倍数
-                                if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {//返奖达到80%上限
-                                    $mul = ($systemincome * 0.8) / $allcost['sumbox']; //调整返奖倍数
-                                }
-                                $mul = round($mul, 4);
-                                $this->log(date('H:i:s') . " \t" . ($step++) . " 设定返奖倍数{$mul}\n");
-
-                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
+                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$lastroundconfig["mul{$resultboxid}"]} WHERE roundid={$roundid} AND turnid={$turnid}";
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 //结算
                                 //更新未中奖用户状态
@@ -393,13 +391,14 @@ class LuckyeosminerController extends Controller {
 
                                 $instance = CrystalAsset::getInstance();
                                 while (true) {
-                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'],$start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM, $resultboxid, 100, 0.1);
+                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'], $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM, $resultboxid, 100, 0.1);
                                     if ($ret && $ret['r'] == 0) {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\luckyeosminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__."结算超时1分钟，请关注。。。。。。");
-                                        break;
+                                        \app\modules\luckyeosminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__ . "结算超时1分钟，请关注。。。。。。");
+                                        TGameConfig::endGame();
+                                        throw new Exception(__METHOD__ . "结算请求发送失败，服务器异常。。。。。");
                                     }
                                     $this->log(date('H:i:s') . " \t" . ($step) . "结算请求返回失败，0.5s后再次试探结算...\n");
                                     usleep(500000);

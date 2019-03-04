@@ -178,6 +178,19 @@ class EOSBlockService extends \app\models\BlockService {
      * 获取最新Block ID
      * @return type
      */
+    public function getFreshBlockIdFrond() {
+        $idkey    = $this->blockLastKey();
+        $lastinfo = $this->getCache($idkey);
+        if ($lastinfo) {
+            return $lastinfo['blockId'];
+        }
+        return $this->setFreshBlockId();
+    }
+
+    /**
+     * 获取最新Block ID
+     * @return type
+     */
     public function getFreshBlockId($fresh = false) {
         $idkey    = $this->blockLastKey();
         $lastinfo = $this->getCache($idkey);

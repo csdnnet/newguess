@@ -168,7 +168,7 @@ class CMyController extends Controller {
     }
 
     protected function getBlockId() {
-        return $this->eosservice->getFreshBlockId();
+        return $this->eosservice->getFreshBlockIdFrond();
     }
 
 }

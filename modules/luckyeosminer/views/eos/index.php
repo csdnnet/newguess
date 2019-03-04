@@ -646,10 +646,10 @@ echo "var lang='" . $lang . "';";
                         <ul class="quiz-help-list">
                             <li><?php echo Yii::t("app", "description1",[], $lang) ?></li>
                             <li><?php echo Yii::t("app", "description2",[], $lang) ?></li>
-                            <li><?php echo Yii::t("app", "description3",[], $lang) ?></li>
+                            <li><?php echo Yii::t("app", "description3 EOS",[], $lang) ?></li>
                             <li><?php echo Yii::t("app", "description4",[], $lang) ?></li>
                             <li><?php echo Yii::t("app", "description5",[], $lang) ?></li>
-                            <li><?php echo Yii::t("app", "description5 detail",[], $lang) ?></li>
+                            <li><?php echo Yii::t("app", "description5 EOS detail",[], $lang) ?></li>
                             <li><?php echo Yii::t("app", "description5 note",[], $lang) ?></li>
                             <li><?php echo Yii::t("app", "Please contact customer service for further question",[], $lang) ?></li>
                         </ul>

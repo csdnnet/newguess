@@ -190,7 +190,7 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
 
 
                     if ($ret['r'] === 0) {
-                        $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
+                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
                         $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;

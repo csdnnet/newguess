@@ -25,13 +25,30 @@ class CMyController extends Controller {
         $this->eosservice = new \app\models\EOSBlockService();
         $lang             = $this->getRequestParam("default", "lang", false);
         if ($lang) {
-            Yii::$app->language = $lang;
-            setcookie('lang', $lang);
+            if (in_array($lang, ['zh-CN', 'en'])) {
+                Yii::$app->language = $lang;
+            } else {
+                $lang               = 'zh-CN';
+                Yii::$app->language = $lang;
+            }
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "lang",
+                'value'    => $lang,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
         } else {
             $lang = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
             if ($lang) {
-                Yii::$app->language = strtolower(str_replace('-', '_', $lang[0]));
+                $lang = strtolower(str_replace('-', '_', $lang[0]));
+                if (!in_array($lang, ['zh-CN', 'en'])) {
+                    $lang = FALSE;
+                }
             }
+            Yii::$app->language = $lang ? $lang : "zh-CN";
         }
     }
 
@@ -166,7 +183,7 @@ class CMyController extends Controller {
     }
 
     protected function getBlockId() {
-        return $this->eosservice->getFreshBlockId();
+        return $this->eosservice->getFreshBlockIdFrond();
     }
 
 }
