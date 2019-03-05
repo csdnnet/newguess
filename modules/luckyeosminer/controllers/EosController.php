@@ -15,12 +15,15 @@ use app\modules\luckyeosminer\models\CrystalAsset;
 use app\modules\luckyeosminer\models\TGameJewelFollow;
 use app\modules\luckyeosminer\models\GXCApi;
 use app\modules\luckyeosminer\models\TGameUser;
+use app\components\CDevice;
 
-class EosController extends \app\modules\luckyeosminer\components\CMyController {
+class EosController extends \app\modules\luckyeosminer\components\CMyController
+{
 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
-    public function actionIndex() {
+    public function actionIndex()
+    {
         $account      = $this->get_account();
         $this->layout = false;
         $server       = new CFrequency();
@@ -30,7 +33,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             return $this->returnJson(4403, "访问过于频繁，请稍后再试", []);
         }
 
-        if ($this->isMobile()) {
+        if (CDevice::isMobile()) {
             return $this->render('mindex', ['lang' => $lang, 'account' => $account]);
         } else {
             return $this->render('index', ['lang' => $lang, 'account' => $account]);
@@ -38,7 +41,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     }
 
     //个人中心
-    public function actionUsercenter() {
+    public function actionUsercenter()
+    {
         $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -50,7 +54,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     }
 
     //代金券展示页
-    public function actionCoupon() {
+    public function actionCoupon()
+    {
         $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -61,7 +66,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         }
     }
 
-    public function getRoundList($rid, $status) {
+    public function getRoundList($rid, $status)
+    {
         $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . "_" . $rid;
         $result    = $filecache->get($key);
@@ -119,7 +125,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取最新一局状态信息
      * @throws CHttpException
      */
-    public function actionInfo() {
+    public function actionInfo()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -203,7 +210,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $myresult = $command->queryOne();
 
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
-                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
+                                floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 10000) / 10000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
@@ -216,12 +223,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             }
                         }
                         $myturn        = $myresult ?
-                                [
-                            '1' => floatval($myresult['box1']),
-                            '2' => floatval($myresult['box2']),
-                            '3' => floatval($myresult['box3']),
-                            '4' => floatval($myresult['box4'])
-                                ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                            [
+                                '1' => floatval($myresult['box1']),
+                                '2' => floatval($myresult['box2']),
+                                '3' => floatval($myresult['box3']),
+                                '4' => floatval($myresult['box4'])
+                            ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
                         $ret['myturn'] = $myturn;
 
                         //    $bldid             = $this->getBlockId();
@@ -264,19 +271,34 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                     $ret['r']  = 99;
                     $ret['rd'] = "网络异常，请稍候再试";
                     CUtil::writeLog(
-                            __FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!", microtime(true) - $start, 'error', __METHOD__
+                        __FUNCTION__,
+                        0,
+                        "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!",
+                        microtime(true) - $start,
+                        'error',
+                        __METHOD__
                     );
                 }
             } catch (Exception $ex) {
                 CUtil::writeLog(
-                        __FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__
+                    __FUNCTION__,
+                    0,
+                    "ExceptionError:" . json_encode($ex->getMessage()),
+                    microtime(true) - $start,
+                    'error',
+                    __METHOD__
                 );
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         if ($ret['r'] != 0 || (microtime(true) - $start) > 2000) {
             CUtil::writeLog(
-                    __FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__
+                __FUNCTION__,
+                0,
+                "back data:" . json_encode($ret),
+                microtime(true) - $start,
+                'warning',
+                __METHOD__
             );
         }
         $code    = isset($ret['r']) ? $ret['r'] : 0;
@@ -286,7 +308,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $this->returnJson($code, $message, $ret);
     }
 
-    public function actionBlockId() {
+    public function actionBlockId()
+    {
         $service        = new \app\models\EOSBlockService();
         $bldid          = $service->getFreshBlockId();
         $ret['r']       = 0;
@@ -306,7 +329,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * @param type $cache
      * @return type
      */
-    protected function getTurn($roundid, $turnid, $cache = true) {
+    protected function getTurn($roundid, $turnid, $cache = true)
+    {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'turn_' . $roundid . $turnid;
         if ($cache) {
@@ -317,17 +341,17 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
 
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
-                    . "from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid";
+                . "from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid";
             $command = TGuessJewel::getDb()->createCommand($sql);
             $command->bindParam(":roundid", $roundid);
             $command->bindParam(":turnid", $turnid);
             $result  = $command->queryOne();
 
             $turn = $result ?
-                    [
-                '1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
-                '4' => floatval($result['box4sum'])
-                    ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                [
+                    '1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
+                    '4' => floatval($result['box4sum'])
+                ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
         return $turn;
@@ -338,7 +362,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * @param type $roundid
      * @return int
      */
-    protected function getRoundResultStatic($roundid) {
+    protected function getRoundResultStatic($roundid)
+    {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'round_statis_' . $roundid;
         $result    = $filecache->get($key);
@@ -384,7 +409,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取最后一轮配置信息……每秒刷新一次
      * @return type
      */
-    protected function getLastResultRound() {
+    protected function getLastResultRound()
+    {
         $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(self::GAME_NAME . 'lastresultround');
         if (!$comresult) {
@@ -405,7 +431,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * @param type $num
      * @return type
      */
-    protected function getToplist($account, $roundid, $turnid, $num = 2) {
+    protected function getToplist($account, $roundid, $turnid, $num = 2)
+    {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -445,14 +472,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $maxid   = $max ? floatval($max['max']) : 0;
 
                 $sql       = "select account,box{$round['resultboxid']} from " . TGuessJewel::getTableName()
-                        . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
+                    . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
                 $command   = TGuessJewel::getDb()->createCommand($sql);
                 $topresult = $command->queryAll();
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $top['minerid'][] = $item['account'];
-                            ;
+                            $top['minerid'][] = $item['account'];;
                             $count            = $item["box{$round['resultboxid']}"];
                             $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 10000) / 10000;
                             if (count($top['minerid']) > $num - 1) {
@@ -483,18 +509,22 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * @param type $inparam
      * @return int
      */
-    protected function exchangeFunc($inparam) {
+    protected function exchangeFunc($inparam)
+    {
         $param = floatval($inparam);
         if ($param < 1)
-            return 0;
+        return 0;
         return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(
-                        2, log($param, 2) - log($param, 7) - log(
-                                $param, 8
-                        )
-                ) + 3000);
+            2,
+            log($param, 2) - log($param, 7) - log(
+                $param,
+                8
+            )
+        ) + 3000);
     }
 
-    public function actionAwardstatus() {
+    public function actionAwardstatus()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -535,7 +565,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 $ret['id'] = date('Ymd');
             } catch (Exception $ex) {
                 CUtil::writeLog(
-                        __FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__
+                    __FUNCTION__,
+                    0,
+                    "ExceptionError:" . json_encode($ex->getMessage()),
+                    microtime(true) - $start,
+                    'error',
+                    __METHOD__
                 );
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
@@ -547,7 +582,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $this->returnJson($code, $message, $ret);
     }
 
-    public function actionAwardlist() {
+    public function actionAwardlist()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -573,7 +609,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                            $toplist['toplist'], true
+                                $toplist['toplist'],
+                                true
                             );
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
@@ -608,7 +645,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                            $toplist['toplist'], true
+                                $toplist['toplist'],
+                                true
                             );
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
@@ -652,7 +690,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 );
             } catch (Exception $ex) {
                 CUtil::writeLog(
-                        __FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__
+                    __FUNCTION__,
+                    0,
+                    "ExceptionError:" . json_encode($ex->getMessage()),
+                    microtime(true) - $start,
+                    'error',
+                    __METHOD__
                 );
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
@@ -664,7 +707,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $this->returnJson($code, $message, $ret);
     }
 
-    public function actionAward() {
+    public function actionAward()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -690,7 +734,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                            $toplist['toplist'], true
+                                $toplist['toplist'],
+                                true
                             );
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
@@ -716,7 +761,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                            $toplist['toplist'], true
+                                $toplist['toplist'],
+                                true
                             );
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
@@ -769,7 +815,12 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                 }
             } catch (Exception $ex) {
                 CUtil::writeLog(
-                        __FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__
+                    __FUNCTION__,
+                    0,
+                    "ExceptionError:" . json_encode($ex->getMessage()),
+                    microtime(true) - $start,
+                    'error',
+                    __METHOD__
                 );
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
@@ -777,7 +828,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         return $ret;
     }
 
-    public function actionGetCode() {
+    public function actionGetCode()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account = $this->get_account();
@@ -798,7 +850,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取历史投返记录
      * @return type
      */
-    public function actionUserHistory() {
+    public function actionUserHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account    = $this->get_account();
@@ -853,7 +906,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取历史投返记录
      * @return type
      */
-    public function actionHistory() {
+    public function actionHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $begin = floatval($this->getRequestParam('default', 'begin', 0));
@@ -863,8 +917,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
-                        . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
-                        . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
+                    . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
+                    . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
                     if (isset($value['settlement_block_info'])) {
@@ -890,7 +944,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取邀请人奖励记录
      * @return type
      */
-    public function actionSharedHistory() {
+    public function actionSharedHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account    = $this->get_account();
@@ -938,7 +993,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * 获取邀请人奖励对应某一个被邀请人记录详细
      * @return type
      */
-    public function actionSharedDetailHistory() {
+    public function actionSharedDetailHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $shared = strval($this->getRequestParam('default', 'account', 0));
@@ -983,7 +1039,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * CRC16算法
      * @return type
      */
-    public function actionCrc16() {
+    public function actionCrc16()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $ip        = Yii::$app->request->userIP;
@@ -1008,7 +1065,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      * CRC16算法
      * @return type
      */
-    public function actionList() {
+    public function actionList()
+    {
         $cache = Yii::$app->cache;
         /**
           'roundid' => "int(11) NOT NULL",
@@ -1025,40 +1083,4 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         $model = TGuessJewel::getDb()->createCommand($sql)->queryAll();
         return $this->render('list', ['model' => $model]);
     }
-
-    /* 移动端判断 */
-
-    public function isMobile() {
-        // 如果有HTTP_X_WAP_PROFILE则一定是移动设备
-        if (isset($_SERVER['HTTP_X_WAP_PROFILE'])) {
-            return true;
-        }
-        // 如果via信息含有wap则一定是移动设备,部分服务商会屏蔽该信息
-        if (isset($_SERVER['HTTP_VIA'])) {
-            // 找不到为flase,否则为true
-            return stristr($_SERVER['HTTP_VIA'], "wap") ? true : false;
-        }
-        // 脑残法，判断手机发送的客户端标志,兼容性有待提高
-        if (isset($_SERVER['HTTP_USER_AGENT'])) {
-            $clientkeywords = array(
-                'nokia', 'sony', 'ericsson', 'mot', 'samsung', 'htc', 'sgh', 'lg', 'sharp', 'sie-', 'philips',
-                'panasonic', 'alcatel', 'lenovo', 'iphone', 'ipod', 'blackberry', 'meizu', 'android', 'netfront',
-                'symbian', 'ucweb', 'windowsce', 'palm', 'operamini', 'operamobi', 'openwave', 'nexusone', 'cldc', 'midp', 'wap', 'mobile'
-            );
-            // 从HTTP_USER_AGENT中查找手机浏览器的关键字
-            if (preg_match("/(" . implode('|', $clientkeywords) . ")/i", strtolower($_SERVER['HTTP_USER_AGENT']))) {
-                return true;
-            }
-        }
-        // 协议法，因为有可能不准确，放到最后判断
-        if (isset($_SERVER['HTTP_ACCEPT'])) {
-            // 如果只支持wml并且不支持html那一定是移动设备
-            // 如果支持wml和html但是wml在html之前则是移动设备
-            if ((strpos($_SERVER['HTTP_ACCEPT'], 'vnd.wap.wml') !== false) && (strpos($_SERVER['HTTP_ACCEPT'], 'text/html') === false || (strpos($_SERVER['HTTP_ACCEPT'], 'vnd.wap.wml') < strpos($_SERVER['HTTP_ACCEPT'], 'text/html')))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
 }

@@ -15,12 +15,15 @@ use app\modules\lucky\models\CrystalAsset;
 use app\modules\lucky\models\TGameJewelFollow;
 use app\modules\lucky\models\GXCApi;
 use app\modules\lucky\models\TGameUser;
+use app\components\CDevice;
 
-class JewelController extends SiteController {
+class JewelController extends SiteController
+{
 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
-    public function afterAction($action, $result) {
+    public function afterAction($action, $result)
+    {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
             $r         = [];
             $r['r']    = $result['r'];
@@ -35,7 +38,8 @@ class JewelController extends SiteController {
         return parent::afterAction($action, $r);
     }
 
-    public function actionGemquiz() {
+    public function actionGemquiz()
+    {
 
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -49,7 +53,7 @@ class JewelController extends SiteController {
                     'path'     => '/',
                     'domain'   => Yii::$app->params['root_domain'],
                     'expire'   => time() + 3600 * 24 * 7,
-                    'httpOnly' => FALSE,
+                    'httpOnly' => false,
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
             }
@@ -65,14 +69,19 @@ class JewelController extends SiteController {
         }
 
         if ($shared)
-            $_COOKIE["shared"] = $shared;
+        $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
 
-        return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        if (CDevice::isMobile()) {
+            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        } else {
+            return $this->render('pcindex', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        }
     }
 
     //个人中心
-    public function actionUsercenter() {
+    public function actionUsercenter()
+    {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
@@ -92,7 +101,8 @@ class JewelController extends SiteController {
     }
 
     //代金券展示页
-    public function actionCoupon() {
+    public function actionCoupon()
+    {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $ret          = $this->authCheck(self::GAME_NAME);
@@ -111,17 +121,18 @@ class JewelController extends SiteController {
         return $this->render('coupon', ['agent' => $agent]);
     }
 
-    public function actionClick() {
+    public function actionClick()
+    {
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
         $id    = intval($this->getRequestParam('default', 'clickid', 0));
-        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
+        if (($ret['r'] == 0 || $ret['r'] == -100) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
 
-                        \Yii::error(__LINE__ . " cost:" . (microtime(true) - YII_BEGIN_TIME) . "s\n", "debug\info");
+            \Yii::error(__LINE__ . " cost:" . (microtime(true) - YII_BEGIN_TIME) . "s\n", "debug\info");
             $userid = $this->get_user_id();
             if ($money < TGuessJewelRound::MIN_BET) {
                 return $ret = [
@@ -136,8 +147,8 @@ class JewelController extends SiteController {
                 ];
             }
             try {
-//                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-//                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                //                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+                //                $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = TGuessJewelRound::getRound($roundid, $turnid); // $command->queryOne();
 
                 $bldid = $this->getBlockId();
@@ -193,7 +204,7 @@ class JewelController extends SiteController {
                             $status    = TGuessJewel::STATUS_GUESSING;
                             $time      = time();
                             $sql       = "insert into  " . TGuessJewel::getTableName()
-                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
+                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
                                          value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                             $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -222,24 +233,28 @@ class JewelController extends SiteController {
                                         '2' => (floatval($result['box2'])),
                                         '3' => (floatval($result['box3'])),
                                         '4' => (floatval($result['box4'])),
-                                ]];
+                                    ]
+                                ];
                             } else {
                                 $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                             }
                         } else {
                             if ($comresult && $comresult['status'] !== $status) {
                                 switch (intval($comresult['status'])) {
-                                    case TGuessJewelRound::STATUS_GUESSING: {
+                                    case TGuessJewelRound::STATUS_GUESSING:
+                                        {
                                             $ret = ['r' => 1, 'rd' => '游戏已经结束'];
                                             break;
                                         }
-                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING:
+                                        {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
                                     case TGuessJewelRound::STATUS_GAME_STATISED:
-                                    case TGuessJewelRound::STATUS_GAME_OVER: {
+                                    case TGuessJewelRound::STATUS_GAME_OVER:
+                                        {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
                                         }
@@ -272,17 +287,20 @@ class JewelController extends SiteController {
                 } else {
                     if ($guessJewel) {
                         switch (intval($guessJewel['status'])) {
-                            case TGuessJewelRound::STATUS_GUESSING: {
+                            case TGuessJewelRound::STATUS_GUESSING:
+                                {
                                     $ret = array('r' => 1, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
-                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING:
+                                {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
                             case TGuessJewelRound::STATUS_GAME_STATISED:
-                            case TGuessJewelRound::STATUS_GAME_OVER: {
+                            case TGuessJewelRound::STATUS_GAME_OVER:
+                                {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
@@ -298,17 +316,18 @@ class JewelController extends SiteController {
                     $ret['status'] = intval($guessJewel['status']);
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
             }
         }
-        if ((microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        if ((microtime(true) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         return $ret;
     }
 
-    public function actionClicks() {
+    public function actionClicks()
+    {
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -322,7 +341,7 @@ class JewelController extends SiteController {
                 'rd' => '投入最低为0.5'
             ];
         }
-        if (($id1 > 100 ) || ($id2 > 100 ) || ($id3 > 100 ) || ($id4 > 100 )) {
+        if (($id1 > 100) || ($id2 > 100) || ($id3 > 100) || ($id4 > 100)) {
             return $ret = [
                 'r'  => -1,
                 'rd' => '最高投入为100'
@@ -396,7 +415,7 @@ class JewelController extends SiteController {
                             $status    = TGuessJewel::STATUS_GUESSING;
                             $time      = time();
                             $sql       = "insert into  " . TGuessJewel::getTableName()
-                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
+                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
                                          value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box1=box1+{$id1},box2=box2+{$id2},box3=box3+{$id3},box4=box4+{$id4}";
                             $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -425,24 +444,28 @@ class JewelController extends SiteController {
                                         '2' => (floatval($result['box2'])),
                                         '3' => (floatval($result['box3'])),
                                         '4' => (floatval($result['box4'])),
-                                ]];
+                                    ]
+                                ];
                             } else {
                                 $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                             }
                         } else {
                             if ($comresult && $comresult['status'] !== $status) {
                                 switch (intval($comresult['status'])) {
-                                    case TGuessJewelRound::STATUS_GUESSING: {
+                                    case TGuessJewelRound::STATUS_GUESSING:
+                                        {
                                             $ret = ['r' => 1, 'rd' => '游戏已经结束'];
                                             break;
                                         }
-                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                                    case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING:
+                                        {
                                             $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
                                     case TGuessJewelRound::STATUS_GAME_STATISED:
-                                    case TGuessJewelRound::STATUS_GAME_OVER: {
+                                    case TGuessJewelRound::STATUS_GAME_OVER:
+                                        {
                                             $ret = ['r' => 3, 'rd' => '本局已经结束'];
                                             break;
                                         }
@@ -475,17 +498,20 @@ class JewelController extends SiteController {
                 } else {
                     if ($guessJewel) {
                         switch (intval($guessJewel['status'])) {
-                            case TGuessJewelRound::STATUS_GUESSING: {
+                            case TGuessJewelRound::STATUS_GUESSING:
+                                {
                                     $ret = array('r' => 1, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
-                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
+                            case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING:
+                                {
                                     $ret = array('r' => 2, 'rd' => '正在开矿，停止购买');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
                             case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
                             case TGuessJewelRound::STATUS_GAME_STATISED:
-                            case TGuessJewelRound::STATUS_GAME_OVER: {
+                            case TGuessJewelRound::STATUS_GAME_OVER:
+                                {
                                     $ret = array('r' => 3, 'rd' => '本局已经结束');                // 'expire' => $jewel->expire, //超时时间校对
                                     break;
                                 }
@@ -501,17 +527,18 @@ class JewelController extends SiteController {
                     $ret['status'] = intval($guessJewel['status']);
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常5，请稍候再试');
             }
         }
-        if ((microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        if ((microtime(true) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         return $ret;
     }
 
-    public function getRoundList($rid, $status) {
+    public function getRoundList($rid, $status)
+    {
         $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . "_" . $rid;
         $result    = $filecache->get($key);
@@ -568,7 +595,8 @@ class JewelController extends SiteController {
      * 获取最新一局状态信息
      * @throws CHttpException
      */
-    public function actionInfo() {
+    public function actionInfo()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -626,13 +654,13 @@ class JewelController extends SiteController {
                         );
                         $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and userid={$userid}";
                         $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-//我的得奖
+                        //我的得奖
 
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
                             $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and userid={$userid}";
                             $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
-                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
+                                floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
@@ -642,12 +670,12 @@ class JewelController extends SiteController {
                             }
                         }
                         $myturn        = $myresult ?
-                                [
-                            '1' => floatval($myresult['box1']),
-                            '2' => floatval($myresult['box2']),
-                            '3' => floatval($myresult['box3']),
-                            '4' => floatval($myresult['box4'])
-                                ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                            [
+                                '1' => floatval($myresult['box1']),
+                                '2' => floatval($myresult['box2']),
+                                '3' => floatval($myresult['box3']),
+                                '4' => floatval($myresult['box4'])
+                            ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
                         $ret['myturn'] = $myturn;
 
                         //   $bldid             = $this->getBlockId();
@@ -666,15 +694,15 @@ class JewelController extends SiteController {
                 } else {
                     $ret['r']  = 99;
                     $ret['rd'] = "网络异常，请稍候再试";
-                    CUtil::writeLog(__FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!", microtime(TRUE) - $start, 'error', __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!", microtime(true) - $start, 'error', __METHOD__);
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        if ($ret['r'] != 0 || (microtime(true) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         return $ret;
     }
@@ -683,7 +711,8 @@ class JewelController extends SiteController {
      * 获取Block ID
      * @return type
      */
-    public function actionBlockId() {
+    public function actionBlockId()
+    {
         $service        = new \app\models\EOSBlockService();
         $bldid          = $service->getFreshBlockIdFrond();
         $ret['r']       = 0;
@@ -701,11 +730,12 @@ class JewelController extends SiteController {
      * @param type $roundid
      * @return int
      */
-    protected function getRoundResultStatic($roundid) {
+    protected function getRoundResultStatic($roundid)
+    {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'round_statis_' . $roundid;
         $result    = $filecache->get($key);
-        $fresh     = FALSE;
+        $fresh     = false;
         $lastR     = TGuessJewelRound::getLastResultRound();
         if ($lastR['roundid'] == $roundid && $result && $result['status'] != $lastR['status']) {
             $fresh = true;
@@ -747,7 +777,8 @@ class JewelController extends SiteController {
      * 获取最后一轮配置信息……每秒刷新一次
      * @return type
      */
-    protected function getLastResultRound() {
+    protected function getLastResultRound()
+    {
         $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(self::GAME_NAME . 'lastresultround');
         if (!$comresult) {
@@ -768,7 +799,8 @@ class JewelController extends SiteController {
      * @param type $num
      * @return type
      */
-    protected function getToplist($userid, $roundid, $turnid, $status, $num = 2) {
+    protected function getToplist($userid, $roundid, $turnid, $status, $num = 2)
+    {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid, $status);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -810,7 +842,7 @@ class JewelController extends SiteController {
                 $maxid   = $max ? floatval($max['max']) : 0;
 
                 $sql       = "select userid,box{$round['resultboxid']} from " . TGuessJewel::getTableName()
-                        . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
+                    . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
                 $command   = TGuessJewel::getDb()->createCommand($sql);
                 $topresult = $command->queryAll();
                 if ($topresult && count($topresult) > 0) {
@@ -851,14 +883,16 @@ class JewelController extends SiteController {
      * @param type $inparam
      * @return int
      */
-    protected function exchangeFunc($inparam) {
+    protected function exchangeFunc($inparam)
+    {
         $param = floatval($inparam);
         if ($param < 1)
-            return 0;
+        return 0;
         return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2, log($param, 2) - log($param, 7) - log($param, 8)) + 3000);
     }
 
-    public function actionCrypto() {
+    public function actionCrypto()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -875,20 +909,23 @@ class JewelController extends SiteController {
                     $asset = CrystalAsset::getInstance()->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r'      => 0,
-                    'rd'     => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $ret = ($asset && $asset['r'] == 0) ? array(
+                    'crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r'      => 0,
+                    'rd'     => 'ok'
+                ) : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        if ($ret['r'] != 0 || (microtime(true) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         return $ret;
     }
 
-    public function actionAwardstatus() {
+    public function actionAwardstatus()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -913,7 +950,7 @@ class JewelController extends SiteController {
                     $ret['myid'] = TUser::getMinerIDByUserid($userid);
                     $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
                     $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -924,19 +961,20 @@ class JewelController extends SiteController {
                 } else {
                     $working       = $awardmodel->awardWorking();
                     $left          = $working ? 0 : $awardmodel->awardLefttime();
-                    $ret['left']   = ( $left && isset($left['left'])) ? intval($left['left']) : 0;
+                    $ret['left']   = ($left && isset($left['left'])) ? intval($left['left']) : 0;
                     $ret['status'] = -1; //活动进行中
                 }
                 $ret['id'] = date('Ymd');
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         return $ret;
     }
 
-    public function actionAwardlist() {
+    public function actionAwardlist()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -966,8 +1004,10 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
-                                        $top[] = array('rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => floatval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']);
+                                        $top[] = array(
+                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => floatval($this->exchangeFunc($user['income'])),
+                                            'will'    => $user['will']
+                                        );
                                     }
                                 }
                             }
@@ -979,7 +1019,7 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
                     $left     = $awardmodel->awardLefttime();
-                    $lefttime = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    $lefttime = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $lefttime = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $status   = 2; //等待结算
@@ -996,8 +1036,10 @@ class JewelController extends SiteController {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
-                                    $top[] = array('rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0);
+                                    $top[] = array(
+                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
+                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                    );
                                 }
                             }
                         }
@@ -1033,14 +1075,15 @@ class JewelController extends SiteController {
                     'left'   => $lefttime
                 );
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         return $ret;
     }
 
-    public function actionAward() {
+    public function actionAward()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -1068,8 +1111,10 @@ class JewelController extends SiteController {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
-                                    $top[] = array('rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0);
+                                    $top[] = array(
+                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
+                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                    );
                                 }
                             }
                         }
@@ -1080,7 +1125,7 @@ class JewelController extends SiteController {
                     }
                 }
 
-                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
+                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -1091,8 +1136,10 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
-                                        $top[] = array('rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => intval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']);
+                                        $top[] = array(
+                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => intval($this->exchangeFunc($user['income'])),
+                                            'will'    => $user['will']
+                                        );
                                     }
                                 }
                             }
@@ -1106,7 +1153,7 @@ class JewelController extends SiteController {
                     $ret['top']  = $award['top'];
                     $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
                     $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -1136,14 +1183,15 @@ class JewelController extends SiteController {
                     $ret['id'] = date('Ymd');
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         return $ret;
     }
 
-    public function actionPay() {
+    public function actionPay()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
@@ -1157,7 +1205,7 @@ class JewelController extends SiteController {
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
             switch ($ret['r']) {
                 case 0:
-                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(true) - $start, 'info', __METHOD__);
                     return $ret;
                 case 104:
                     $ret = array('r' => -2, 'rd' => "余额不足");
@@ -1168,17 +1216,18 @@ class JewelController extends SiteController {
                 case 106:
                     $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
                     break;
-                default :
+                default:
                     $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
                     break;
             }
-            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'error', __METHOD__);
+            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(true) - $start, 'error', __METHOD__);
             return $ret;
         }
         return $ret;
     }
 
-    public function actionWithdraw() {
+    public function actionWithdraw()
+    {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
@@ -1205,7 +1254,8 @@ class JewelController extends SiteController {
         return $ret;
     }
 
-    public function actionGetUserinfo() {
+    public function actionGetUserinfo()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
@@ -1218,7 +1268,8 @@ class JewelController extends SiteController {
         return $ret;
     }
 
-    public function actionGetCode() {
+    public function actionGetCode()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid = $this->get_user_id();
@@ -1235,7 +1286,8 @@ class JewelController extends SiteController {
      * 获取历史投返记录
      * @return type
      */
-    public function actionUserHistory() {
+    public function actionUserHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
@@ -1243,9 +1295,9 @@ class JewelController extends SiteController {
             $lastrecord = $filecache->get(__METHOD__ . $userid);
             if (!$lastrecord) {
                 $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
-                        . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
-                        . "(t.start_block+t.expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . ") as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
-                        . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
+                    . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
+                    . "(t.start_block+t.expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . ") as settlement_block_id,t.settlement_block as settlement_block_info,t.resultboxid "
+                    . " from " . TGuessJewel::getTableName() . " u," . TGuessJewelRound::tableName() . " t where u.userid={$userid} and t.roundid=u.roundid and t.turnid=u.turnid order by ctime desc limit 100";
                 $lastrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
                     if (isset($value['settlement_block_info'])) {
@@ -1266,15 +1318,16 @@ class JewelController extends SiteController {
      * 获取历史投返记录
      * @return type
      */
-    public function actionHistory() {
+    public function actionHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
-                        . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
-                        . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
+                    . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
+                    . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
                     if (isset($value['settlement_block_info'])) {
@@ -1296,7 +1349,8 @@ class JewelController extends SiteController {
      * 获取邀请人奖励记录
      * @return type
      */
-    public function actionSharedHistory() {
+    public function actionSharedHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
@@ -1345,7 +1399,8 @@ class JewelController extends SiteController {
      * 获取邀请人奖励对应某一个被邀请人记录详细
      * @return type
      */
-    public function actionSharedDetailHistory() {
+    public function actionSharedDetailHistory()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $shareid = floatval($this->getRequestParam('default', 'userid', 0));
@@ -1379,7 +1434,8 @@ class JewelController extends SiteController {
      * CRC16算法
      * @return type
      */
-    public function actionCrc16() {
+    public function actionCrc16()
+    {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $ip        = Yii::$app->request->userIP;
@@ -1401,7 +1457,8 @@ class JewelController extends SiteController {
      * CRC16算法
      * @return type
      */
-    public function actionList() {
+    public function actionList()
+    {
         $cache = Yii::$app->cache;
         /**
           'roundid' => "int(11) NOT NULL",
@@ -1418,5 +1475,4 @@ class JewelController extends SiteController {
         $model = TGuessJewel::getDb()->createCommand($sql)->queryAll();
         return $this->render('list', ['model' => $model]);
     }
-
 }
