@@ -19,6 +19,7 @@
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
         getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
+        getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
     };
 
     var oTimeout = {
@@ -149,6 +150,8 @@
 
             this.getVoucherInfo();
             this.getVoucherList();
+
+            this.getNewBlockId();
 
             Vue.http.options.timeout = 5000;
         },
@@ -394,6 +397,20 @@
                         console.log(err);
                     });
             },
+            getNewBlockId: function () {
+                var self = this;
+                clearTimeout(oTimeout.getNewBlockId);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
+                self.$http.get(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (res) {
+                        self.curBlockNum = res.body.head_block_num;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                    }, function (err) {
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                    });
+            },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
                 if (value > 0) {
@@ -466,7 +483,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                self.curBlockNum = data.block_info.blockid;
+                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -980,6 +997,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
