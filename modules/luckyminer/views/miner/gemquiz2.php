@@ -569,11 +569,27 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         </div>
 
         <!--文字浮层-->
-        <div class="quiz-pop-scroll" style="display:none;" v-show="isShowRankPop">
-            <div class="g-popwp g-pop-rank">
-                <div class="poptxt poptxt-2">
-                    <p></p>
-                </div>
+        <div class="quiz quiz-pop" style="display:none;" v-show="isShowRankPop">
+            <div class="g-pop-rank-title">贡献榜</div>
+            <div class="g-pop-rank">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="row-cell-x">排名</th>
+                            <th class="row-cell-x">贡献指数</th>
+                            <th class="row-cell-x">昵称</th>
+                            <th class="row-cell-x">奖励额度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="value,index in history">
+                            <td class="row-cell-x" v-html="index"></td>
+                            <td class="row-cell-x" v-html="index"></td>
+                            <td class="row-cell-x" v-html="'fadfadsfads'"> </td>
+                            <td class="row-cell-x color-4E92F7">1GXC</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
