@@ -151,8 +151,8 @@
             textPoptip: '',
             textErrtip: '',
             textMaxGemtip: '',
-            textTipResult: '很遗憾，您没有获得收益',
-            textNotice: '开出钻石可获得高额50倍收益哦！',
+            textTipResult: lang_msgntip,
+            textNotice: lang_msgtip,
             textUseVoucherPoptip: '',
 
             /** [game config] */
@@ -163,10 +163,10 @@
                 4: 'i-jewel-purple',
             },
             resultConfig: {
-                1: '铁矿',
-                2: '银矿',
-                3: '金矿',
-                4: '钻石',
+                1: lang_Iron,
+                2: lang_Silver,
+                3: lang_Gold,
+                4: lang_Dimond,
             },
             defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
             defaultTurnCostArr: [0, 0, 0, 0],
@@ -373,7 +373,7 @@
                             self.autoBet();
                             self.hasTapNum_auto = -1;
                             self.isShowLoading = false;
-                            self.popTip('网络不好，请稍后再试');
+                            self.popTip(lang_networknotgood);
                         });
                 }
             },
@@ -415,12 +415,12 @@
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
                     if (self.curBlockNum >= self.lockBlockNum) {
-                        self.popTip("投注失败，本局已锁定");
+                        self.popTip(lang_betfail);
                         return;
                     }
 
                     if (memo[1] <= 0) {
-                        self.popTip('投入额度错误');
+                        self.popTip(lang_errquota);
                         return;
                     }
 
@@ -458,9 +458,9 @@
                     ).then(res => {
                         self.betLock = false;
                         if (res.processed.block_num > self.lockBlockNum) {
-                            self.popTip('投注失败，稍后平台将返还');
+                            self.popTip(lang_betfail2);
                         } else {
-                            self.popTip('投入成功');
+                            self.popTip(lang_betsuc);
                         }
                         self.getPep();
                         self.setTurnDefault();
@@ -507,7 +507,7 @@
                             self.canUseVoucherCode = '';
                     }, function (err) {
                         self.isShowLoading = false;
-                        self.popTip('网络不好，请稍后再试');
+                        self.popTip(lang_networknotgood);
                     });
             },
             /*获得用户余额*/
@@ -713,7 +713,7 @@
                                             if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
                                             } else {
-                                                self.textNotice = '上局无人猜中';
+                                                self.textNotice = lang_lsgamenotguess;
                                             }
                                             self.isRe = false;
                                         }
@@ -962,9 +962,9 @@
 
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
-                        this.textTipResult = '很遗憾，您没有获得收益';
+                        this.textTipResult = lang_msgntip;
                     } else {
-                        this.textTipResult = '真可惜，您没有参与本局游戏';
+                        this.textTipResult = lang_notpart;
                     }
                     this.isShowNGetGemPop = true;
                 } else {
@@ -1043,7 +1043,7 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare');
                 clipboard.on('success', function (e) {
-                    self.popTip('复制成功');
+                    self.popTip(lang_repsuc);
                     self.isShowSharePop = false;
                 });
             },
@@ -1051,7 +1051,7 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyhash');
                 clipboard.on('success', function (e) {
-                    self.popTip('复制成功');
+                    self.popTip(lang_repsuc);
                 });
             },
             //初始化矿工动画
@@ -1103,7 +1103,7 @@
                 this.autoTap = false;
             },
             showContact: function () {
-                this.popTip('客服微信号：Lucky_miners001');
+                this.popTip(lang_wechatid + '：Lucky_miners001');
             },
             formatDateTime: function (inputTime) {
                 var date = new Date(inputTime);

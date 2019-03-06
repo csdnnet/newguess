@@ -97,6 +97,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
+            isShowRankPop: true,
 
             /** [game text] */
             textPoptip: '',
@@ -129,6 +130,7 @@
             autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2),//倍投倍率
             autoBetLock: false,
+            betLock: false,
             hasTapNum_auto: -1,//已经自动下注的局次
             winAfterCancell: false,
             showAutoInfo: false,//切换自动下注弹窗显示隐藏
@@ -224,7 +226,7 @@
                 }
                 this.winAfterCancell = this.$refs.autoQuiz.checked;
                 this.hasauotoTap = true;
-                this.hasTapNum_auto = this.turnId;;
+                this.hasTapNum_auto = this.turnId;
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
@@ -271,6 +273,11 @@
                 if (shouldhttpaction) {
                     //发起自动投入请求
                     console.log('发起自动投入请求');
+                    var myturn = this.myturn;
+                    if (myturn['1'] + myturn['2'] + myturn['3'] + myturn['4'] > 0) {
+                        console.log('已投注');
+                        return;
+                    }
                     var self = this;
                     self.isShowLoading = true;
                     /*投入请求*/
@@ -295,9 +302,9 @@
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.hasTapNum_auto = self.turnId;
                             self.autoBetLock = false;
                             self.isShowLoading = false;
-                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBetLock = false;
@@ -315,7 +322,6 @@
                     return;
                 }
                 var self = this;
-                self.isShowLoading = true;
 
                 //如果有可以使用的代金券
                 if (self.canUseVoucherCode && isUseVoucher) {
@@ -332,14 +338,20 @@
                     crypto: self.turncost,
                 };
 
+                if (!self.betLock) {
+                    self.betLock = true;
+                    self.isShowLoading = true;
                 self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
                     .then(function (ret) {
+                            self.betLock = false;
                         self.isShowLoading = false;
                         self.updateGameInfo(ret);
                     }, function (err) {
+                            self.betLock = false;
                         self.isShowLoading = false;
                         self.popTip('网络不好，请稍后再试');
                     });
+                }
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -431,6 +443,9 @@
             dataRender: function (callback) {
                 var self = this;
                 clearTimeout(oTimeout.getData);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -481,7 +496,6 @@
                                     case 3:
                                     case 4:
                                     case - 2:
-                                        // _dLeft = data.left >= 5 ? parseInt(data.left) : 5;
                                         self.isTimeDown = false;
                                         if (self.isRe) {
                                             _topData = data.top || {};
@@ -495,7 +509,7 @@
                                             self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
                                             self.gem();
-                                            if (genFloat(_godNum) > 0.01) {
+                                            if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
                                             } else {
                                                 self.textNotice = '上局无人猜中';
@@ -533,13 +547,11 @@
                                 self.popTip(ret.body.rd);
                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                         }
-                        if (typeof callback === "function") {
-                            // Call it, since we have confirmed it is callable
-                            callback();
-                        }
+                        if (typeof callback === "function") callback();
                     }, function (err) {
+                        if (typeof callback === "function") callback();
                         self.popTip('请求超时');
-                        oTimeout.getData = setTimeout(self.dataRender, 5000);
+                        oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
             },
@@ -645,10 +657,14 @@
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
-                            self.$set(self.autoturn, '1', Math.floor(parseFloat(data.myturn['1'] * self.autotimes) * 100) / 100);
-                            self.$set(self.autoturn, '2', Math.floor(parseFloat(data.myturn['2'] * self.autotimes) * 100) / 100);
-                            self.$set(self.autoturn, '3', Math.floor(parseFloat(data.myturn['3'] * self.autotimes) * 100) / 100);
-                            self.$set(self.autoturn, '4', Math.floor(parseFloat(data.myturn['4'] * self.autotimes) * 100) / 100);
+                            var a1 = genFloat(data.myturn['1'] * self.autotimes);
+                            var a2 = genFloat(data.myturn['2'] * self.autotimes);
+                            var a3 = genFloat(data.myturn['3'] * self.autotimes);
+                            var a4 = genFloat(data.myturn['4'] * self.autotimes);
+                            self.$set(self.autoturn, '1', a1 > 100 ? 100 : a1);
+                            self.$set(self.autoturn, '2', a2 > 100 ? 100 : a2);
+                            self.$set(self.autoturn, '3', a3 > 100 ? 100 : a3);
+                            self.$set(self.autoturn, '4', a4 > 100 ? 100 : a4);
                         }
                         break;
                     /*本局结束*/
@@ -739,15 +755,20 @@
             info: function () { },
             /*结果页弹层*/
             gem: function () {
-                if (this.my < 0.01) {
-                    if (this.myturn[1] !== 0 || this.myturn[2] !== 0 || this.myturn[3] !== 0 || this.myturn[4] !== 0) {
+                this.isShowNGetGemPop = false;
+                this.isShowGetGemPop = false;
+                if (genFloat(this.my) < 0.01) {
+                    if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
                     } else {
                         this.textTipResult = '真可惜，您没有参与本局游戏';
                     }
                     this.isShowNGetGemPop = true;
+                    this.isShowGetGemPop = false;
                 } else {
                     this.isShowGetGemPop = true;
+                    this.isShowNGetGemPop = false;
+                    isDev && console.log(this.my);
                     if (this.winAfterCancell) {
                         this.autoTap = false;
                     }
@@ -881,7 +902,7 @@
                 this.autoTap = false;
             },
             showContact: function () {
-                this.popTip('客服微信号：Lucky_miners');
+                this.popTip('客服微信号：Lucky_miners001');
             },
             formatDateTime: function (inputTime) {
                 var date = new Date(inputTime);
@@ -970,14 +991,15 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-
+        var orun = null;
         (function run() {
+            clearTimeout(orun);
             ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
             if (index >= imgsLen) {
                 index = 0;
             }
-            setTimeout(run, 40);
+            orun = setTimeout(run, 40);
         })();
     }
 

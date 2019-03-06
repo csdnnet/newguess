@@ -251,8 +251,8 @@ echo "var lang='" . $lang . "';";
                             </div>
                             <button class="btn-reset" @click="setTurnReset"> <?php echo Yii::t("app", "Reset",[], $lang) ?> </button>
                             <button class="account-pay" @click="showPaypop" style="display: none;" > <?php echo Yii::t("app", "Deposit",[], $lang) ?></button>
-                            <div class="payarea">
-                                <div><?php echo Yii::t("app", "Auto-bet",[], $lang) ?>
+                            <div class="payarea" style="display: none;">
+                                <div ><?php echo Yii::t("app", "Auto-bet",[], $lang) ?>
                                     &nbsp;
                                     <div class="totast" v-show="hasauotoTap">
                                         <div class="title">
@@ -337,8 +337,6 @@ echo "var lang='" . $lang . "';";
                             <tr>
                                 <th class="row-cell-x"><?php echo Yii::t("app", "Match",[], $lang) ?></th> 
                                 <th class="row-cell-x"><?php echo Yii::t("app", "Result",[], $lang) ?></th> 
-<!--                                 <th class="row-cell-x">开始区块</th> 
-                                <th class="row-cell-x">结束区块</th>  -->
                                 <th class="row-cell-x"><?php echo Yii::t("app", "Lottery Block",[], $lang) ?></th> 
                                 <th class="row-cell-x"><?php echo Yii::t("app", "Times",[], $lang) ?></th> 
                                 <th class="row-cell-x"><?php echo Yii::t("app", "Verify",[], $lang) ?></th> 
@@ -348,8 +346,6 @@ echo "var lang='" . $lang . "';";
                             <tr v-for="value,index in history">
                                 <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                                 <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
-<!--                                 <td class="row-cell-x" v-html="value.start_block_id"></td>
-                                <td class="row-cell-x" v-html="value.end_block_id"></td> -->
                                 <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                                 <td class="row-cell-x" v-html="value.resultmul"> </td>
                                 <td class="row-cell-x" @click="varHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>

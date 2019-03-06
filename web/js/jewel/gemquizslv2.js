@@ -19,11 +19,15 @@
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
         getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
+        getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
     };
 
     var oTimeout = {
         getData: null,
         timeDown: null,
+    };
+    var oNum = {
+        reqErrDataRender: 0,
     };
 
     var mainCon = new Vue({
@@ -149,6 +153,8 @@
 
             this.getVoucherInfo();
             this.getVoucherList();
+
+            this.getNewBlockId();
 
             Vue.http.options.timeout = 5000;
         },
@@ -394,6 +400,20 @@
                         console.log(err);
                     });
             },
+            getNewBlockId: function () {
+                var self = this;
+                clearTimeout(oTimeout.getNewBlockId);
+                if (document.visibilityState == 'hidden') {
+                    return;
+                }
+                self.$http.get(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
+                    .then(function (res) {
+                        self.curBlockNum = res.body.data.blockid;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                    }, function (err) {
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                    });
+            },
             recharge: function () {
                 var value = this.$refs.paynumber.value;
                 if (value > 0) {
@@ -449,6 +469,7 @@
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
+                        oNum.reqErrDataRender = 0;
                         switch (ret.body.r) {
                             case 0:
                                 var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
@@ -466,7 +487,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                self.curBlockNum = data.block_info.blockid;
+                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -538,6 +559,7 @@
                                 break;
                             case - 501:
                             case 403: // useid失效
+                            case 4403: // userid失效
                             case 132: // sessionid失效
                             case 133: // origin失效
                                 if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
@@ -550,7 +572,11 @@
                         if (typeof callback === "function") callback();
                     }, function (err) {
                         if (typeof callback === "function") callback();
-                        self.popTip('请求超时');
+                        oNum.reqErrDataRender++;
+                        if (oNum.reqErrDataRender >= 3) {
+                            oNum.reqErrDataRender = 0;
+                            self.popTip('请求超时');
+                        }
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
@@ -980,6 +1006,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });

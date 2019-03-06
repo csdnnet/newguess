@@ -785,7 +785,7 @@
                             }
                             self.lockGetVoucher = false;
                         }, function (err) {
-                            self.popTip(err);
+                            self.popTip('网络不好，请稍后再试');
                             self.lockGetVoucher = false;
                         });
                 }
