@@ -405,7 +405,7 @@
                 }
                 self.$http.get(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
                     .then(function (res) {
-                        self.curBlockNum = res.body.head_block_num;
+                        self.curBlockNum = res.body.data.blockid;
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
                     }, function (err) {
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
