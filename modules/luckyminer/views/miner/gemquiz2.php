@@ -568,6 +568,15 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             </div>
         </div>
 
+        <!--文字浮层-->
+        <div class="quiz-pop-scroll" style="display:none;" v-show="isShowRankPop">
+            <div class="g-popwp g-pop-rank">
+                <div class="poptxt poptxt-2">
+                    <p></p>
+                </div>
+            </div>
+        </div>
+
         <!--文字-->
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">
