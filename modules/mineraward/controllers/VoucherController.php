@@ -248,7 +248,8 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
-                return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+                return $ret;
             }
             $r = VoucherList::isWorking();
             if (!$r) {
@@ -278,8 +279,9 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                 return $ret;
             }
             $list    = VoucherList::getListByUserId($user_id);
-            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
-            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id}";
+            $can_use = 0;//VoucherList::dateUsed($user_id) ? 0 : 1;
+	    $time = time();
+            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>".$time;
             $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
             if (!$history || count($history) < 1) {
                 $can_use = 0;

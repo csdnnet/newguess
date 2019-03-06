@@ -6,12 +6,16 @@ use yii\helpers\Html;
 $bundler       = AppAssetN::register($this);
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/jewel/public.css';
-// $bundler->css[] = '//unpkg.com/cube-ui/lib/cube.min.css';
-$bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
-// $bundler->js[] = 'js/lib/vue.min.js';
-$bundler->js[] = 'js/lib/vue-resource.min.js';
-$bundler->js[] = 'js/jewel/usercenter.js';
+
+    $bundler->css[] = 'css/jewel/public.css';
+    // $bundler->css[] = '//unpkg.com/cube-ui/lib/cube.min.css';
+
+    $bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+    // $bundler->js[] = 'js/lib/vue.min.js';
+    $bundler->js[] = 'js/lib/vue-resource.min.js';
+
+    $bundler->js[] = 'js/jewel/usercenter.js';
+
 // <script src="https://unpkg.com/cube-ui/lib/cube.min.js"></script>
 ?>
 <?php $this->beginPage() ?>
@@ -113,7 +117,7 @@ $bundler->js[] = 'js/jewel/usercenter.js';
         </style>
         <script type="text/javascript">
 <?php
-echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+echo "var isDev=false;";
 ?>
         </script>
     </head>
@@ -130,13 +134,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
 
                 <div class="quiz-per-box">
                     <ul class="quiz-per-ul">
-                        <!--                        <li id="btn_openmyhistory" @click="showHistoryPop">
-                                                    <a>
-                                                        <img class="quiz-img-icon" src="/img/jewel/usercenter/per_water.png" />
-                                                        <span>游戏历史</span>
-                                                        <i class="quiz-arrow"></i>
-                                                    </a>
-                                                </li>-->
+<!--                        <li id="btn_openmyhistory" @click="showHistoryPop">
+                            <a>
+                                <img class="quiz-img-icon" src="/img/jewel/usercenter/per_water.png" />
+                                <span>游戏历史</span>
+                                <i class="quiz-arrow"></i>
+                            </a>
+                        </li>-->
                         <li id="btn_openver" @click="isShowVerPop=true">
                             <a>
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_ver.png" />
@@ -144,13 +148,13 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                                 <i class="quiz-arrow"></i>
                             </a>
                         </li>
-                        <!--                        <li id="btn_openmy" @click="showUserHistoryPop">
-                                                    <a >
-                                                        <img class="quiz-img-icon" src="/img/jewel/usercenter/per_account.png" />
-                                                        <span>参与详情</span>
-                                                        <i class="quiz-arrow"></i>
-                                                    </a>
-                                                </li>-->
+<!--                        <li id="btn_openmy" @click="showUserHistoryPop">
+                            <a >
+                                <img class="quiz-img-icon" src="/img/jewel/usercenter/per_account.png" />
+                                <span>参与详情</span>
+                                <i class="quiz-arrow"></i>
+                            </a>
+                        </li>-->
                         <li id="btn_openshare" @click="showSharedPop">
                             <a >
                                 <img class="quiz-img-icon" src="/img/jewel/usercenter/per_invite.png" />

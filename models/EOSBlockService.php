@@ -34,9 +34,9 @@ class EOSBlockService extends \app\models\BlockService {
 
     public function getServiceUrls() {
         $urls = [
+            "https://www.eosbeijing.one",
             "https://nodes.get-scatter.com",
             "http://mainnet.meet.one",
-            "https://mainnet.eoscannon.io",
             "https://mainnet.eoscannon.io",
             "https://gamesky.eos.blockgo.vip",
             "https://eos.greymass.com",

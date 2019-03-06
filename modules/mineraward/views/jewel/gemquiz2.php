@@ -3,10 +3,10 @@
 use app\assets\AppAssetN;
 use yii\helpers\Html;
 
-$bundler        = AppAssetN::register($this);
-$bundler->js[]  = 'js/lib/clipboard.min.js';
-$bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
-(YII_DEBUG || ($userid == 66655 || $userid == 65976))&& $bundler->js[]  = 'js/lib/vconsole.min.js';
+$bundler       = AppAssetN::register($this);
+$bundler->js[] = 'js/lib/clipboard.min.js';
+$bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
+(YII_DEBUG || $userid==66655 || $userid == 65976) && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/jewel/public.css';
 $bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -28,8 +28,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
         <style></style>
         <script type="text/javascript">
 <?php
-echo "var auth_url='" . \app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
-echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true" : "false");
+echo "var auth_url='".\app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
+echo "var isDev=" . (YII_DEBUG || ($userid == 66655  || $userid == 65976 ) ? "true;" : "false;");
 ?>
         </script>
         <?php $this->head() ?>
@@ -46,11 +46,11 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                             <div class="tablis">
                                 <div :class="dividendsmodule==0?'screen pool active':'screen pool'" @click="dividendsmodule=0">
                                     <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
-                                    <span> 分红池</span>
+                                <span> 分红池</span>
                                 </div>
                                 <div :class="dividendsmodule==1?'screen pool active':'screen pool'" @click="dividendsmodule=1">
                                     <img class="icon" src="/img/jewel/poppage/screen.png" alt="">
-                                    <span>我的分红记录</span>
+                                <span>我的分红记录</span>
                                 </div>
                             </div>
                         </div>
@@ -203,11 +203,11 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                                             </div>
                                         </div>
                                     </div>
-
+                                    
 
                                 </div>
                             </div>
-
+                        
                         </div>
 
                     </div>
@@ -231,7 +231,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                         <li class="header-own-list-contact" @click="showContact">联系我们</li>
                     </ul>
                     <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                    <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                    <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                     <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 </div>
                 <div class="gamebox">
@@ -243,7 +243,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                     <div class="blockinfo">
                         <p>当前区块：<span v-html="curBlockNum"></span></p>
                         <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                        <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                        <p>开矿区块：<span v-html="openBlockNum"></span></p>
                     </div>
                     <div>
                         <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -299,8 +299,8 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                             <div class="bet-num" v-text="myturn[2]"></div>
 
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                </div>
+                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                            </div>
                         </li>
                         <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                             <a class="jewelbg" ><i class="i-jewel i-jewel-blue"></i></a>
@@ -460,7 +460,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                                 <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
                                 <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                                 <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                                <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
+                                <td class="row-cell" v-text="(value.status >= 2 ? '已开矿' : (value.status == 1 ? '开矿中' : '待开矿'))"> </td>
                                 <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                                 <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                             </tr>
@@ -513,40 +513,39 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                     <div class="g-pop-main-big-tit">
                         <h1>自动投入确认</h1>
                         <div class="settings">
-                            <p>自动投入信息：(单位GXC)</p>
-                            <div class="vals">
-                                <div>
-                                    <span>铁矿</span> 
+                       <p>自动投入信息：(单位GXC)</p>
+                       <div class="vals">
+                            <div>
+                                <span>铁矿</span> 
                                     <input type="number" v-model="autoturn['1']" @blur="blurOfv"> 
                                 </div>
-                                <div>
-                                    <span>银矿</span> 
+                            <div>
+                                <span>银矿</span> 
                                     <input type="number" v-model="autoturn['2']" @blur="blurOfv"> 
                                 </div>
-                                <div>
-                                    <span>金矿</span> 
+                            <div>
+                                <span>金矿</span> 
                                     <input type="number" v-model="autoturn['3']" @blur="blurOfv"> 
                                 </div>
-                                <div>
-                                    <span>钻石</span> 
+                            <div>
+                                <span>钻石</span> 
                                     <input type="number" v-model="autoturn['4']" @blur="blurOfv"> 
                                 </div>
-
-                            </div>
-                            <div>
-                                <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
-                                倍
-                            </div>
-                            <div class="autoQuizBox" >
-                                <label for="autoQuiz">
-                                    <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
-                                    <span></span>
-                                    中奖后自动取消自动投入
-                                </label>
-                            </div>
                         </div>
-                        <ul class="quiz-help-list">
-                            <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
+                        <div>
+                            <span>倍率</span> <input type="number" placeholder="默认倍数为1，最高2倍"  v-model="autotimes" @blur="bluroftimes"> 
+                            倍
+                        </div>
+                        <div class="autoQuizBox" >
+                            <label for="autoQuiz">
+                                <input  type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
+                                <span></span>
+                                收益后自动取消自动投入
+                            </label>
+                        </div>
+                    </div>
+                    <ul class="quiz-help-list">
+                        <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
                             <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
                             <li>3.自动投入开启后，优惠券将无法使用。 </li>
                             <li>4.如余额不足，将自动关闭自动投入。 </li>
@@ -567,8 +566,8 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                         <ul class="quiz-help-list">
                             <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                             <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                            <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
-                            <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
+                            <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应收益</li>
+                            <li>4.每局矿工开采出矿石，矿场都会自动发放收益，100局为一轮。</li>
                             <li>5.矿石选定规则如下：</li>
                             <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                                 矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
@@ -603,7 +602,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                         <div>
                             <p class="ctr g-pop-share-title">您的邀请码</p>
                             <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥<?php echo $code; ?>¥</p>
-
+                            
                         </div>
 
                         <div class="g-popbtn g-margin-30">
@@ -719,8 +718,8 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                             <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
                             <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                             <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                            <li><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" >复制</a></li>
+                            <li v-html="'开矿区块：' + curVarUserHistory['settlement_block_id']"></li>
+                            <li><span v-html="'开矿HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" >复制</a></li>
                             <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                             <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                         </ul>
@@ -738,8 +737,8 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                             <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                             <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
                             <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
-                            <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
-                            <li ><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" >复制</a></li>
+                            <li v-html="'开矿区块：' + curVarHistory['settlement_block_id']"></li>
+                            <li ><span v-html="'开矿HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" >复制</a></li>
                             <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                             <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                         </ul>
@@ -776,10 +775,10 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                     </div>
                 </div>
             </div>
-
+            
         </div>
         <?php $this->endBody() ?>
-        <?php if (YII_DEBUG || ($userid == 66655 || $userid == 65976)) { ?>
+        <?php if (YII_DEBUG || $userid==66655  || $userid == 65976 ) { ?>
             <script>
                 // 初始化
                 var vConsole = new VConsole();

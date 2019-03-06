@@ -108,11 +108,7 @@ class JewelController extends SiteController {
             return $ret;
         }
 
-        if (YII_ENV_DEV) {
-            return $this->render('coupon', ['agent' => $agent]);
-        } else {
-            return $this->render('couponmin', ['agent' => $agent]);
-        }
+        return $this->render('coupon', ['agent' => $agent]);
     }
 
     public function actionClick() {
@@ -583,9 +579,9 @@ class JewelController extends SiteController {
             }
 
             try {
-
                 $filecache = Yii::$app->redisCache;
-//
+
+		$date         = date("Y-m-d");
 
 
 
@@ -1221,20 +1217,22 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
+            $crypto = floor($crypto * 1000) / 1000;
+            if ($crypto < 1) {
+                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
+            }
             $userid = $this->get_user_id();
+
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW, $userid)) {
                 $ret = array('r' => 403, 'rd' => '提现每分钟只允许操作1次');
                 return $ret;
             }
 
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
-            }
-            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+
+            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
@@ -1406,7 +1404,7 @@ class JewelController extends SiteController {
                     $time    = strtotime("-1 month", time());
                     $sql     = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
                     $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                    if ($lrecord) {
+                    if ($lrecord && count($lrecord)) {
                         foreach ($lrecord as $id => $value) {
                             $lastrecord[] = $value;
                         }

@@ -232,7 +232,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $endhour   = self::END_HOUR;
         $off       = 1;
         $day       = -1; //星期几，-1则不限制
-        $sql       = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id=$id";
+        $sql       = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
         $row       = self::getDb()->createCommand($sql)->queryOne();
         if (!$row || !isset($row['status'])) {
             $sql   = "select * from " . self::getTableName() . " where id=1";
@@ -272,13 +272,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $lucklist = array();
             try {
                 $topusers = array();
-                $sql      = "select userid,sum(box1+box2+box3+box4) slv from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid order by slv desc"; // limit " . self::TOP_COUNT;
+                //获取投注量排名
+                $sql      = "select userid,sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid order by bet desc"; // limit " . self::TOP_COUNT;
                 $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
                         $info       = TGameUser::getDetailInfo($user['userid']);
                         $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
-                        $topusers[] = array('userid' => $user['userid'], 'minerid' => $nickname, 'income' => $user['slv']);
+                        $topusers[] = array('userid' => $user['userid'], 'nickname' => $nickname, 'bet' => $user['bet']);
                     }
                 }
                 unset($alluser);
@@ -290,7 +291,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 if ($topusers && count($topusers) > self::TOP_COUNT) {
                     $lastuser = $topusers[self::TOP_COUNT - 1];
                     foreach ($topusers as $i => $user) {
-                        if ($lastuser['income'] > $user['income']) {
+                        if ($lastuser['bet'] > $user['bet']) {
                             $lucklist[] = $topusers[$i];
                         } else {
                             $toparray[] = $topusers[$i];
@@ -302,7 +303,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
                 if (count($toparray) < self::TOP_COUNT) {
                     for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
-                        $toparray[] = array('userid' => 0, 'minerid' => "unknown", 'income' => 0);
+                        $toparray[] = array('userid' => 0, 'nickname' => "unknown", 'bet' => 0);
                     }
                 }
                 unset($topusers);
@@ -317,7 +318,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $luckuser = array();
 
                 if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
-                    $sql         = "select userid,sum(box1+box2+box3+box4-income) slv,count(turnid) count from  " . TGuessJewel::tableName()
+                    $sql         = "select userid,sum(box1+box2+box3+box4-income) bet,count(turnid) count from  " . TGuessJewel::tableName()
                             . " where ctime>=$starttime and ctime<$endtime group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
                     $luckuserand = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
@@ -334,8 +335,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                             if (!$not && $user['count'] > 10) {
                                 $info       = TGameUser::getDetailInfo($user['userid']);
                                 $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
-                                $luckuser[] = array('userid'  => $user['userid'], 'minerid' => $nickname,
-                                    'income'  => $user['slv']);
+                                $luckuser[] = array('userid'  => $user['userid'], 'nickname' => $nickname,
+                                    'bet'  => $user['bet']);
                             }
                             if (count($luckuser) >= self::LUCK_COUNT) {
                                 break;
@@ -423,7 +424,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
     //put your code here
     public static function topSort($a, $b) {
-        return ($a['income'] > $b['income']) ? -1 : (($a['income'] == $b['income']) ? 0 : 1);
+        return ($a['bet'] > $b['bet']) ? -1 : (($a['bet'] == $b['bet']) ? 0 : 1);
     }
 
     public function settelment() {
@@ -524,7 +525,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $cost            = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
                 $cost            = floor($award_total * $cost / 5 * 1000) / 1000;
                 if (!isset($tmpuser['dot']) || !$tmpuser['dot']) {
-                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD, $tmpuser['type']);
+                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $tmpuser['type']);
                     $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
                     $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
                     if ($r['r'] != 0) {
@@ -561,7 +562,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $command->bindParam(":settlement", $settlement);
         $command->bindParam(":cost", $totalcost);
         $command->bindParam(":id", $dateid);
-        $st2        = self::STATUS_SETTLEMENT;
+        $st2        = self::STATUS_OVER;
         $command->bindParam(":status2", $st2);
         $command->execute();
 

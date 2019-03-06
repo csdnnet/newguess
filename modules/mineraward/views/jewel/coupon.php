@@ -50,8 +50,8 @@ YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
         </style>
         <script type="text/javascript">
 <?php
-echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\mineraward\models\GXCApi::getAuthUrl()) . "';";
-echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+echo "var auth_url='". \app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
+echo "var isDev=false;";
 ?>
         </script>
         <?php $this->head() ?>

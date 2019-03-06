@@ -30,6 +30,13 @@ class CrystalAsset extends CollectRecord {
     const GAME_GUESS_GEWEL_COST  = CollectRecord::GAME_GUESS_GEWEL_COST; //猜宝石消费
     const GAME_GUESS_GEWEL_BACK  = CollectRecord::GAME_GUESS_GEWEL_BACK; //猜宝石押注返还
 
+    const HAVEST_TYPE_PAY          = 1;
+    const HAVEST_TYPE_WITHDRAW     = 2;
+    const HAVEST_TYPE_PUT          = 3;
+    const HAVEST_TYPE_GET          = 4;
+    const HAVEST_TYPE_SHARED_AWARD = 5;
+    const HAVEST_TYPE_RETURN_AWARD = 6;
+
     /**
      * type of the action (games)
      */
@@ -256,13 +263,6 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         }
         return 0;
     }
-
-    const HAVEST_TYPE_PAY          = 1;
-    const HAVEST_TYPE_WITHDRAW     = 2;
-    const HAVEST_TYPE_PUT          = 3;
-    const HAVEST_TYPE_GET          = 4;
-    const HAVEST_TYPE_SHARED_AWARD = 5;
-    const HAVEST_TYPE_RETURN_AWARD = 6;
 
     /**
      * 

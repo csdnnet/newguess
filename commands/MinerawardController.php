@@ -217,7 +217,7 @@ class MinerawardController extends Controller {
         try {
             $sql = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
                     "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,start_block,expire_block_no,settle_block_no,settle_time,endtime,resultboxid,nextround_block_no)
-                value(:roundid,:turnid,:box1chance,:box2chance,:box3chance,:box4chance,:mul1,:mul2,:mul3,:mul4,:status,:ctime,:start_block,:expire_block_no,:settle_block_no,:settle_time,:endtime,:resultboxid,:nextround_block_no) ";
+                value(:roundid,:turnid,:box1chance,:box2chance,:box3chance,:box4chance,:mul1,:mul2,:mul3,:mul4,:status,:ctime,:start_block,:expire_block_no,:settle_block_no,:settle_time,:endtime,:resultboxid,:nextround_block_no) ON DUPLICATE KEY UPDATE endtime=0";
             $cmd = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);
@@ -242,7 +242,7 @@ class MinerawardController extends Controller {
 
             $sql = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
                     "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
-                  value({$roundid},{$turnid},0,0,0,0,0,{$ctime},0,0,0,0)";
+                  value({$roundid},{$turnid},0,0,0,0,0,{$ctime},0,0,0,0)  ON DUPLICATE KEY UPDATE endtime=0";
             $connection->createCommand($sql)->execute();
             $transaction->commit();
             return array('r' => 0, 'rd' => 'OK');
@@ -641,10 +641,18 @@ class MinerawardController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
 
+ 	           		$endmem   = memory_get_usage();
+        		    	$deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
+            			if ($deltamem > 100) {
+                			break;
+            			}
+
+
+
                                 //新一轮退出脚本，再从定时任务重新启动
-                                if ($lastguessJewel['roundid'] % 20 == 0 && $lastguessJewel['turnid'] == TGuessJewelRound::MAXROUNDID) {
-                                    break;
-                                }
+//                                if ($lastguessJewel['roundid'] % 20 == 0 && $lastguessJewel['turnid'] == TGuessJewelRound::MAXROUNDID) {
+//                                    break;
+//                                }
                             }
                         }
                     } elseif ($lastguessJewel) {
