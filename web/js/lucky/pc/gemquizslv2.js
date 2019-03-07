@@ -186,7 +186,7 @@
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
             this.initAnimate();
-            // this.getPep();
+            this.getPep();
             this.initClipboard();
             this.initHashClipboard();
             this.dataRender();
@@ -562,8 +562,8 @@
                                             BlockCity.choosePay({
                                                 tradeNo: trade_no,
                                                 success: function () {
-                                                    self.getPep();  //支付成功刷新EOS数量
-                                                    self.popTip('充值' + value + 'EOS成功，链上处理可能会有3-6s延迟');
+                                                    self.getPep();
+                                                    self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
                                                     self.isShowRechargePop = false;
                                                     self.ischarging = false;
                                                 },
@@ -617,11 +617,8 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
-
-
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
@@ -663,7 +660,7 @@
                                             /*根据开奖结果添加水晶样式*/
                                             self.gem();
                                             if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
+                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
                                             } else {
                                                 self.textNotice = lang_lsgamenotguess;
                                             }
@@ -723,7 +720,7 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('领取' + data.voucher.amount + 'EOS代金券成功，请到代金券列表查看');
+                                    self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
                                     self.getVoucherList();
                                     self.isShowCouponPop = false;
                                     break;
