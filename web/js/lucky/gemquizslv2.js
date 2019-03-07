@@ -29,6 +29,13 @@
         {
             protocol: "https",
             blockchain: "eos",
+            host: "www.eosbeijing.one",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "https",
+            blockchain: "eos",
             host: "mainnet.meet.one",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
@@ -45,13 +52,6 @@
             blockchain: "eos",
             host: "api-mainnet.starteos.io",
             port: 80,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
-        {
-            protocol: "https",
-            blockchain: "eos",
-            host: "mainnet.eosio.sg",
-            port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
     ];

@@ -273,10 +273,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         return 0;
     }
 
-    const HAVEST_TYPE_PAY          = 1;
-    const HAVEST_TYPE_WITHDRAW     = 2;
-    const HAVEST_TYPE_PUT          = 3;
-    const HAVEST_TYPE_GET          = 4;
+    const HAVEST_TYPE_PAY      = 1;
+    const HAVEST_TYPE_WITHDRAW = 2;
+    const HAVEST_TYPE_PUT      = 3;
+    const HAVEST_TYPE_GET      = 4;
     const HAVEST_TYPE_SHARED_AWARD = 5;
     const HAVEST_TYPE_RETURN_AWARD = 6;
 

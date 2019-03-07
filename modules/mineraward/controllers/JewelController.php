@@ -35,6 +35,7 @@ class JewelController extends SiteController {
         return parent::afterAction($action, $r);
     }
 
+
     public function actionGemquiz() {
 
         $this->layout = false;
@@ -88,8 +89,10 @@ class JewelController extends SiteController {
             return $ret;
         }
 
-        return $this->render('usercenter', ['agent' => $agent]);
+            return $this->render('usercenter', ['agent' => $agent]);
     }
+
+
 
     //代金券展示页
     public function actionCoupon() {

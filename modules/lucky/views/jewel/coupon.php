@@ -99,7 +99,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                 var vConsole = new VConsole();
             </script>
         <?php } ?>
-        <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
+        <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>
 </html>
 <?php $this->endPage() ?> 

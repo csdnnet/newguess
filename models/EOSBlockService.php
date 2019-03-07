@@ -38,6 +38,7 @@ class EOSBlockService extends \app\models\BlockService {
             "https://nodes.get-scatter.com",
             "http://mainnet.meet.one",
             "https://mainnet.eoscannon.io",
+            "https://mainnet.eoscannon.io",
             "https://gamesky.eos.blockgo.vip",
             "https://eos.greymass.com",
             "https://api.eossweden.se",

@@ -220,7 +220,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
 
             $cache = \Yii::$app->redisCache;
             $key   = $this->getAssetyCacheKey($userid, $crypto);
-            $info  = $cache->get($key);
+            $info  = false;//$cache->get($key);
             if (!$info || $fresh) {
                 $curl = new \linslin\yii2\curl\Curl();
                 foreach ($this->oss_domain as $item) {
