@@ -341,16 +341,16 @@
                 if (!self.betLock) {
                     self.betLock = true;
                     self.isShowLoading = true;
-                self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                    .then(function (ret) {
+                    self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
+                        .then(function (ret) {
                             self.betLock = false;
-                        self.isShowLoading = false;
-                        self.updateGameInfo(ret);
-                    }, function (err) {
+                            self.isShowLoading = false;
+                            self.updateGameInfo(ret);
+                        }, function (err) {
                             self.betLock = false;
-                        self.isShowLoading = false;
-                        self.popTip('网络不好，请稍后再试');
-                    });
+                            self.isShowLoading = false;
+                            self.popTip('网络不好，请稍后再试');
+                        });
                 }
             },
             useVoucherReq: function (typeId, code) {
@@ -644,8 +644,8 @@
                             default:
                         }
                     },
-                    function (err) {
-                    });
+                        function (err) {
+                        });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -943,6 +943,12 @@
                 this.curVarHistory = data;
                 this.$refs.hcopyhash.setAttribute('data-clipboard-text', this.curVarHistoryBlockHash);
             },
+            filterRankIndex: function (index) {
+                if (index < 3) {
+                    return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
+                }
+                return (index + 1)
+            }
         }
     });
 
