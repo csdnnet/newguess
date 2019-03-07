@@ -4,9 +4,7 @@ use app\assets\AppAssetN;
 use yii\helpers\Html;
 use aki\vue\Vue;
 
-// aki\vue\VueAsset::register($this);
 
-aki\vue\AxiosAsset::register($this);
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->js[]  = 'js/lib/vconsole.min.js';
@@ -133,7 +131,9 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
         <div class="quiz" style="display: none;" v-show="isShowMain">
             <div class="header-pool">
                 <p>
-                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
+                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> 
+                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                </p>
             </div>
 
             <div class="gamebox">
@@ -253,7 +253,9 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span> EOS</div>
+                        <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span> 
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                        </div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2
                             <?php echo Yii::t("app", "times", [], $lang) ?> </button>
@@ -264,7 +266,8 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                             <p class="account-num-txt">
                                 <?php echo Yii::t("app", "Account Balance", [], $lang) ?>
                             </p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(2).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(2).toString() + '万 ')">-</em> &nbsp;
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                         </div>
                         <button class="btn-reset" @click="setTurnReset">
                             <?php echo Yii::t("app", "Reset", [], $lang) ?> </button>
@@ -276,7 +279,8 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                                 &nbsp;
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
-                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p>
+                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:
+                                        <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                                     </div>
                                 </div>
                             </div>
@@ -469,7 +473,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                     </h1>
                     <div class="settings">
                         <p>
-                            <?php echo Yii::t("app", "Auto-bet Info", [], $lang) ?>：(EOS)</p>
+                            <?php echo Yii::t("app", "Auto-bet Info", [], $lang) ?>：(<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                         <div class="vals">
                             <div>
                                 <span>
@@ -562,7 +566,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ctr">EOS
+                        <p class="ctr"><?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                             <?php echo Yii::t("app", "Insufficient Funds", [], $lang) ?>
                         </p>
                     </div>
@@ -589,7 +593,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
 
                     <div class="g-popbtn g-margin-30">
                         <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开，马上瓜分EOS奖池吧 ¥<?php  ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，打开，马上瓜分奖池吧 ¥<?php  ?>¥" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
 
                     <div class="g-pop-txt">
@@ -619,7 +623,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
-                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>EOS</h2>
+                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em><?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></h2>
 
                         <p style="font-size: 14px;">(
                             <?php echo Yii::t("app", "EOS will automatically be credited around 3s", [], $lang) ?>)</p>
@@ -663,7 +667,8 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                 <a class="cun-pop-close" @click="hideCouponPop"></a>
                 <div class="cun-pop-intro">
                     <p>代金券限量抢</p>
-                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;EOS</span></p>
+                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;
+                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                     <p class="cou-pop-time">有效期：3日</p>
                     <p class="cou-pop-limit">每人限领一张</p>
                 </div>
