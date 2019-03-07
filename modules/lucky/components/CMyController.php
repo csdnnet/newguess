@@ -97,17 +97,17 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
-        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $access_token = YII_ENV_DEV ? "aaaaaaaaaaaaaaaaaaaaaaaaaaaa" : CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
-        $info = GXCApi::getCheckToken($access_token);
+        $info = YII_ENV_DEV ? ["openId" => 100000] : GXCApi::getCheckToken($access_token);
         if (!$info) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
         $user_id  = $info["openId"];
-        $nickname = $info["openId"];//$info["nickName"];
+        $nickname = $info["openId"]; //$info["nickName"];
         TGameUser::saveToken($user_id, $access_token);
         if (!$user_id) {
             return ['r' => 403, 'rd' => '登录态失效'];
