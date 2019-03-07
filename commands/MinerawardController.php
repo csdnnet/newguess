@@ -446,10 +446,10 @@ class MinerawardController extends Controller {
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
-                                $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $stat   = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
-                                $bgtime          = time();
+                                $bgtime = time();
                                 while (true) {
                                     $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
                                     $cmd       = TGuessJewel::getDb()->createCommand($sql);
@@ -641,11 +641,11 @@ class MinerawardController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
 
- 	           		$endmem   = memory_get_usage();
-        		    	$deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
-            			if ($deltamem > 100) {
-                			break;
-            			}
+                                $endmem   = memory_get_usage();
+                                $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
+                                if ($deltamem > 100) {
+                                    break;
+                                }
 
 
 
@@ -1012,6 +1012,20 @@ class MinerawardController extends Controller {
             $turnid  = $value[1];
             $sql     = "update " . TGuessJewel::tableName() . " set status=1 where roundid={$roundid} and turnid={$turnid}";
             TGuessJewel::getDb()->createCommand($sql)->execute();
+        }
+    }
+
+    public function actionRebug4() {
+        $cost = 29.3328; //3%作为平台收益
+        $cost = floor($cost * 1000) / 1000;
+
+        $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+        $uid                  = 77015;
+        $r                    = $crystalassetinstance->harvest($uid, CrystalAsset::HAVEST_TYPE_GET, $cost);
+        if ($r['r'] == 0) {
+            echo "\n   用户{$uid} 结算{$cost}成功！缘由：" . json_encode($r) . "\n";
+        } else {
+            echo "\n   用户{$uid} 结算{$cost}失败！缘由：" . json_encode($r) . "\n";
         }
     }
 
