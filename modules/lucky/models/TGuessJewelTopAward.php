@@ -569,4 +569,207 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return $result;
     }
 
+    
+    
+    
+    public function getUser() {
+        $start     = microtime(true);
+        $startmem  = memory_get_usage();
+        echo '开始内存：' . memory_get_usage() . "\n";
+        $id        = date("Ymd");
+        $hour      = date("H");
+        $starthour = self::START_HOUR;
+        $endhour   = self::END_HOUR;
+        $off       = 1;
+        $day       = -1; //星期几，-1则不限制
+        $sql       = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
+        $row       = self::getDb()->createCommand($sql)->queryOne();
+        if (!$row || !isset($row['status'])) {
+            $sql   = "select * from " . self::getTableName() . " where id=1";
+            $row   = self::getDb()->createCommand($sql)->queryOne();
+            $ctime = time();
+            if (!$row || !isset($row['status'])) {
+                $sql = "insert HIGH_PRIORITY into " . self::getTableName() .
+                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`,`day`)value(1,0,0,0,0,'',$starthour,$endhour,$day)";
+                self::getDb()->createCommand($sql)->execute();
+            } else {
+                $starthour = intval($row['starthour']);
+                $endhour   = intval($row['endhour']);
+                $off       = intval($row['off']);
+                $day       = intval($row['day']);
+            }
+            if ($day == -1 || $day == date("w")) {
+                $sql = "insert HIGH_PRIORITY into " . self::getTableName() .
+                        "(`id`,`status`,`ctime`,`start`,`end`,`toplist`,`starthour`,`endhour`, `off`,`day`)value($id,0,$ctime,0,0,'',$starthour,$endhour,$off,$day)";
+                self::getDb()->createCommand($sql)->execute();
+            }
+            $status = self::STATUS_PREPARE;
+        } else {
+            $starthour = intval($row['starthour']);
+            $endhour   = intval($row['endhour']);
+            $status    = intval($row['status']);
+            $off       = intval($row['off']);
+            $day       = intval($row['day']);
+        }
+
+        if ($off || ($day != -1 && $day != date("w"))) { //设定了星期几，则判断是否符合星期调节
+            return;
+        }
+        $starttime = strtotime(date('Y-m-d ' . $starthour . ':00:00'));
+        $endtime   = strtotime(date('Y-m-d ' . $endhour . ':00:00'));
+
+        if ($hour >= $starthour && $status < self::STATUS_OVER && !$off) {
+            $lucklist = array();
+            try {
+                $topusers = array();
+                //获取投注量排名
+                $sql      = "select userid,sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid order by bet desc"; // limit " . self::TOP_COUNT;
+                $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                if ($alluser && count($alluser)) {
+                    foreach ($alluser as $key => $user) {
+                        $info       = TGameUser::getDetailInfo($user['userid']);
+                        $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $topusers[] = array('userid' => $user['userid'], 'nickname' => $nickname, 'bet' => $user['bet']);
+                    }
+                }
+                unset($alluser);
+
+                //排名排序
+                usort($topusers, __CLASS__ . "::topSort");
+
+                $toparray = array();
+                if ($topusers && count($topusers) > self::TOP_COUNT) {
+                    $lastuser = $topusers[self::TOP_COUNT - 1];
+                    foreach ($topusers as $i => $user) {
+                        if ($lastuser['bet'] > $user['bet']) {
+                            $lucklist[] = $topusers[$i];
+                        } else {
+                            $toparray[] = $topusers[$i];
+                        }
+                    }
+                } else {
+                    $toparray = $topusers;
+                }
+
+                if (count($toparray) < self::TOP_COUNT) {
+                    for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
+                        $toparray[] = array('userid' => 0, 'nickname' => "unknown", 'bet' => 0);
+                    }
+                }
+                unset($topusers);
+                //排名排序
+                usort($toparray, __CLASS__ . "::topSort");
+
+                foreach ($toparray as $rank => $value) {
+                    $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                    $toparray[$rank]['will'] = $cost;
+                }
+
+                $luckuser = array();
+
+                if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
+                    $sql         = "select userid,sum(box1+box2+box3+box4-income) bet,count(turnid) count from  " . TGuessJewel::tableName()
+                            . " where ctime>=$starttime and ctime<$endtime group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
+                    $luckuserand = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+
+                    $luckusers = $luckuserand ? $luckuserand : [];
+
+                    if ($luckusers && count($luckusers)) {
+                        foreach ($luckusers as $i => $user) {
+                            $not = false;
+                            foreach ($toparray as $j => $topuser) {
+                                if ($topuser['userid'] == $user['userid']) {
+                                    $not = true;
+                                }
+                            }
+                            if (!$not && $user['count'] > 10) {
+                                $info       = TGameUser::getDetailInfo($user['userid']);
+                                $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $luckuser[] = array('userid'  => $user['userid'], 'nickname' => $nickname,
+                                    'bet'  => $user['bet']);
+                            }
+                            if (count($luckuser) >= self::LUCK_COUNT) {
+                                break;
+                            }
+                        }
+                    }
+                } elseif ($lucklist && count($lucklist)) {
+                    $lucklist   = array_slice($lucklist, 0, 200);
+                    $luckidlist = array_rand($lucklist, self::LUCK_COUNT);
+                    if (is_array($luckidlist)) {
+                        foreach ($luckidlist as $key => $value) {
+                            $luckuser[] = $lucklist[$value];
+                        }
+                    } else {
+                        $luckuser[] = $lucklist[$luckidlist];
+                    }
+                }
+                if ($luckuser && count($luckuser)) {
+                    foreach ($luckuser as $i => $user) {
+                        $user['luck'] = 1;
+                        $toparray[]   = $user;
+                    }
+                }
+
+                $toplist = strval(json_encode($toparray));
+                try {
+                    $transaction = self::getDb()->beginTransaction();
+                    $ctime       = time();
+                    if ($status == self::STATUS_PREPARE && $hour >= $starthour) {
+                        $start   = ($hour >= $starthour && $hour <= $endhour) ? time() : 0;
+                        $end     = ($hour > $endhour) ? time() : 0;
+                        $st      = self::model()->awardWorking() ? self::STATUS_PROGRESS : (self::STATUS_SETTLEMENT);
+                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,start=:start,status=:status,end=:end  where id=:id";
+                        $command = self::getDb()->createCommand($sql);
+                        $command->bindParam(":toplist", $toplist);
+                        $command->bindParam(":start", $start);
+                        $command->bindParam(":status", $st);
+                        $command->bindParam(":end", $end);
+                        $command->bindParam(":id", $id);
+                        $command->execute();
+                    } else if ($status < self::STATUS_SETTLEMENT) {
+                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,status=:status,end=:end  where id=:id";
+                        $command = self::getDb()->createCommand($sql);
+                        $command->bindParam(":toplist", $toplist);
+                        $command->bindParam(":start", $start);
+                        $st      = ($hour >= $endhour ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS);
+                        $command->bindParam(":status", $st);
+                        $command->bindParam(":end", $ctime);
+                        $command->bindParam(":id", $id);
+                        $command->execute();
+                    }
+                    $transaction->commit();
+                } catch (Exception $ex) {
+                    if ($transaction) {
+                        $transaction->rollback();
+                    }
+                    echo "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
+                    CUtil::writeLog(__FUNCTION__, 0, "系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                }
+                unset($toparray);
+                unset($toplist);
+                unset($row);
+            } catch (Exception $ex) {
+                echo "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
+                CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+            }
+
+            if ($hour >= $endhour) {
+                try {
+                    $sql = "select status,toplist from " . self::getTableName() . " where id=$id";
+                    $row = self::getDb()->createCommand($sql)->queryOne();
+                    if ($row && $row['status'] == self::STATUS_SETTLEMENT) {
+                        $this->settelment();
+                        unset($toplist);
+                    }
+                } catch (Exception $ex) {
+                    echo "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
+                    CUtil::writeLog(__FUNCTION__, 0, "排名奖励发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                }
+            }
+            unset($lucklist);
+        }
+        unset($row);
+    }
+
 }

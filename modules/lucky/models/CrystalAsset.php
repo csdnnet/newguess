@@ -22,14 +22,13 @@ class CrystalAsset extends CollectRecord {
     /**
      * time out of the OSS server
      */
-    const OSS_TIMEOUT            = 2; //
+    const OSS_TIMEOUT              = 2; //
     /**
      * issues rooted in history
      */
-    const GAME_GUESS_GEWEL_AWARD = CollectRecord::GAME_GUESS_GEWEL_AWARD; //猜宝石奖励
-    const GAME_GUESS_GEWEL_COST  = CollectRecord::GAME_GUESS_GEWEL_COST; //猜宝石消费
-    const GAME_GUESS_GEWEL_BACK  = CollectRecord::GAME_GUESS_GEWEL_BACK; //猜宝石押注返还
-
+    const GAME_GUESS_GEWEL_AWARD   = CollectRecord::GAME_GUESS_GEWEL_AWARD; //猜宝石奖励
+    const GAME_GUESS_GEWEL_COST    = CollectRecord::GAME_GUESS_GEWEL_COST; //猜宝石消费
+    const GAME_GUESS_GEWEL_BACK    = CollectRecord::GAME_GUESS_GEWEL_BACK; //猜宝石押注返还
     const HAVEST_TYPE_PAY          = 1;
     const HAVEST_TYPE_WITHDRAW     = 2;
     const HAVEST_TYPE_PUT          = 3;
@@ -211,6 +210,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
      */
     public function getAssertByUserid($userid, $crypto = false, $fresh = false) {
         try {
+            if (YII_ENV_DEV) {
+                return ['r' => 0, 'rd' => 'ok', 'crypto' => 0];
+            }
             $crypto = $crypto ? $crypto : strtolower(self::SUPPORT_CRYPTO);
             $result = null;
             $params = [];

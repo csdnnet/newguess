@@ -71,7 +71,7 @@ class JewelController extends SiteController {
         if (CDevice::isMobile()) {
             return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id]);
         } else {
-            return $this->render('pcindex', ["lang" => Yii::$app->language,'agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+            return $this->render('pcindex', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id]);
         }
     }
 
@@ -1081,8 +1081,11 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     $top[] = array(
-                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                        'rank'     => isset($user['rank']) ? $user['rank'] : 0,
+                                        'nickname' => $user['nickname'],
+                                        "userid"   => $user['userid'],
+                                        'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                        'award'    => isset($user['award']) ? $user['award'] : 0
                                     );
                                 }
                             }
@@ -1106,8 +1109,11 @@ class JewelController extends SiteController {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
                                         $top[] = array(
-                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => intval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']
+                                            'rank'     => $rank + 1,
+                                            "userid"   => $user['userid'],
+                                            'nickname' => $user['nickname'],
+                                            'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                            'will'     => $user['will']
                                         );
                                     }
                                 }
@@ -1133,7 +1139,6 @@ class JewelController extends SiteController {
                     $ret['id'] = date('Ymd');
                 } elseif ($last) {
                     $working     = $awardmodel->awardWorking();
-                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
                     $ret['top']  = $lastaward['top'];
                     $ret['id']   = $lastaward['id'];
                     $dbcache     = Yii::$app->redisCache;
