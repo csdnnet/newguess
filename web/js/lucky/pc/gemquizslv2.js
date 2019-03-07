@@ -1121,7 +1121,6 @@
                 location.href = '/luckyeosminer/eos/index?lang=en';
             }
         }
-    }
     });
 
 (function initHtml() {
