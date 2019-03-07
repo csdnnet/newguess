@@ -21,9 +21,35 @@ class CMyController extends Controller {
 
     protected $eosservice;
 
-    public function __construct($id, $module, $config = []) {
+    public function init() {
         $this->eosservice = new \app\models\EOSBlockService();
-        parent::__construct($id, $module, $config);
+        $lang             = $this->getRequestParam("default", "lang", false);
+        if ($lang) {
+            if (in_array($lang, ['zh-CN', 'en'])) {
+                Yii::$app->language = $lang;
+            } else {
+                $lang               = 'zh-CN';
+                Yii::$app->language = $lang;
+            }
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "lang",
+                'value'    => $lang,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
+        } else {
+            $lang = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
+            if ($lang) {
+                $lang = strtolower(str_replace('-', '_', $lang[0]));
+                if (!in_array($lang, ['zh-CN', 'en'])) {
+                    $lang = FALSE;
+                }
+            }
+            Yii::$app->language = $lang ? $lang : "zh-CN";
+        }
     }
 
     /**
