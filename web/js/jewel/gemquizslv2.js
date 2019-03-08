@@ -28,6 +28,8 @@
     var oTimeout = {
         getData: null,
         timeDown: null,
+        ranktimeDown: null,
+        rankRefresh: null,
     };
     var oNum = {
         reqErrDataRender: 0,
@@ -198,11 +200,11 @@
                         return '未开始';
                     // return '还有' + this.rankLeft+ '开始';
                     case 0:
-                        return '准备中';
+                        return '准备中...';
                     case 1:
-                        return '进行中';
+                        return '进行中，距离结束还剩' + this.rankTimeLeft + 's';
                     case 2:
-                        return '结算中';
+                        return '结算中...';
                     case 3:
                         return '上期获奖名单';
                 }
@@ -218,6 +220,10 @@
                         this.getPep();
                     }
                 }
+            },
+            rankTimeLeft: function(){
+                this.rankLeft = this.rankTimeLeft;
+                this.rankTimeDown();
             },
             autotimes: function (val, old) {
                 if (val > 2) {
@@ -242,6 +248,12 @@
                     this.hasTapNum_auto = -1;
                     this.showAutoInfo = false;
                     this.$refs.minerswitch.checked = false
+                }
+            },
+            isShowRankPop: function(){
+                clearInterval(oTimeout.rankRefresh);
+                if(this.isShowRankPop){
+                    oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
                 }
             },
         },
@@ -785,7 +797,7 @@
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
-                                self.rankLeft = data.left;
+                                self.rankTimeLeft = data.left;
                                 break;
                             default:
                         }
@@ -803,7 +815,7 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
-                                self.rankLeft = data.left;
+                                self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
                                 break;
@@ -823,7 +835,7 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
-                                self.rankLeft = data.left;
+                                self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
                                 break;
@@ -844,6 +856,14 @@
                 time--;
                 this.timeLft = time;
                 oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
+            },
+            /*倒计时*/
+            rankTimeDown: function () {
+                clearTimeout(oTimeout.ranktimeDown);
+                if (time <= 0)
+                    return false;
+                this.rankLeft--;
+                oTimeout.ranktimeDown = setTimeout(this.rankTimeDown, 1000);
             },
             /*改变状态*/
             changeStatus: function (sta) {
