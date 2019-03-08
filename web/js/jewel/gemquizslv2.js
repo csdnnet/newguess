@@ -110,7 +110,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
-            isShowRankPop: true,
+            isShowRankPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -160,7 +160,7 @@
 
             this.getHistory();
             // this.getUserHistory();
-            this.showRankPop();
+            // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
 
@@ -1072,7 +1072,7 @@
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
-            }
+            },
         }
     });
 
