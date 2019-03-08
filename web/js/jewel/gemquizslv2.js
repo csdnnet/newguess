@@ -22,7 +22,7 @@
         getAwardStatus: "/" + gamename + "/jewel/awardstatus" + interfaceDebug, //排行榜状态
         getAward: "/" + gamename + "/jewel/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/jewel/awardlist" + interfaceDebug,       //排行榜结算数据
-	getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
+        getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
     };
 
     var oTimeout = {
@@ -205,7 +205,7 @@
                         return '结算中';
                     case 3:
                         return '上期获奖名单';
-            	}
+                }
             },
         },
         watch: {
@@ -244,14 +244,6 @@
                     this.$refs.minerswitch.checked = false
                 }
             },
-            rankStatus: function () {
-                console.log(3123.4)
-                if (this.rankStatus === 1 || this.rankStatus === 2) {
-                    this.getAward();
-                } else {
-                    this.getAwardList();
-                }
-            }
         },
         filters: {
         },
@@ -787,9 +779,13 @@
                             case 0:
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
+                                if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.getAward();
+                                } else {
+                                    self.getAwardList();
+                                }
                                 self.rankId = data.id;
                                 self.rankLeft = data.left;
-                                console.log(312321);
                                 break;
                             default:
                         }
