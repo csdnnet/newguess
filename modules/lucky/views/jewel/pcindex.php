@@ -2,18 +2,15 @@
 
 use app\assets\AppAssetN;
 use yii\helpers\Html;
-use aki\vue\Vue;
-
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-$bundler->js[]  = 'js/lib/vconsole.min.js';
-$bundler->css[] = 'css/lucky/pc/public.css';
-$bundler->css[] = 'css/lucky/pc/gemquizslv.css';
-//$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+$bundler->css[] = 'css/lucky/publicpc.css';
+$bundler->css[] = 'css/lucky/gemquizpc.css';
+
 $bundler->js[]  = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
-$bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
+$bundler->js[]  = 'js/lucky/gemquizpc.js';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -76,20 +73,20 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
         <audio loop="loop" style="display: none;" ref="music"></audio>
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
-            <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/eos/gemquiz/loading.gif" /></div>
+            <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/lucky/gemquiz/loading.gif" /></div>
         </div>
 
         <div class="header-notice">
             <div class="header-own-list-miner"></div>
 
             <div class="header-own-list-wechat" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
             </div>
             <div class="header-own-list-telegram" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
             </div>
             <div class="header-own-list-phone" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     400-234526
                 </a>
             </div>
@@ -101,22 +98,22 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                 </a>
             </div>
             <div class="header-own-list-user" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     <?php echo Yii::t("app", "Personal Center", [], $lang) ?>
                 </a>
             </div>
             <div class="header-own-list-bonus" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     <?php echo Yii::t("app", "Dividend", [], $lang) ?>
                 </a>
             </div>
             <div class="header-own-list-invitation" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     <?php echo Yii::t("app", "My Invitation", [], $lang) ?>
                 </a>
             </div>
             <div class="header-own-list-hone" style="display: none;">
-                <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
+                <a href='/lucky/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
                     <?php echo Yii::t("app", "Home", [], $lang) ?>
                 </a>
             </div>
@@ -125,7 +122,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
             <li class="header-own-list-contact" @click="showContact" style="display: none;">
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
-            <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
+            <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -165,7 +162,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                         <i class="sound-open-icon" @click="changeSound" v-show="isOpenSound"></i>
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
-                    <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php
+                    <a class="ticket-icon" href='/lucky/jewel/coupon<?php
                                                                             echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
                                                                             ?>' style="display: none;"></a>
                 </div>
@@ -193,7 +190,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
             </div>
             <!-- 滚动消息 -->
             <div class="header-msg">
-                <img src="/img/eos/gemquiz/icon_notice.png?v=2" />
+                <img src="/img/lucky/gemquiz/icon_notice.png?v=2" />
                 <p v-html="textNotice" class="header-p"></p>
 
             </div>
@@ -621,7 +618,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                         <h1>
                             <?php echo Yii::t("app", "You Won", [], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                        <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                        <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/lucky/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
                             <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em><?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></h2>
 
@@ -646,7 +643,7 @@ $bundler->js[]  = 'js/lucky/pc/gemquizslv2.js';
                         <h1>
                             <?php echo Yii::t("app", "Result of this round", [], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
-                        <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                        <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/lucky/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2 v-text="textTipResult">
                             <?php echo Yii::t("app", "Unfortunately, you have not earned", [], $lang) ?>
                         </h2>

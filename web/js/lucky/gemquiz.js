@@ -43,15 +43,15 @@
         {
             protocol: "https",
             blockchain: "eos",
-            host: "api.helloeos.com.cn",
+            host: "mainnet.eosio.sg",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
         {
-            protocol: "http",
+            protocol: "https",
             blockchain: "eos",
             host: "api-mainnet.starteos.io",
-            port: 80,
+            port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
     ];

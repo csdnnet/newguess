@@ -29,19 +29,19 @@
         {
             protocol: "https",
             blockchain: "eos",
-            host: "mainnet.meet.one",
+            host: "www.eosbeijing.one",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
         {
             protocol: "https",
             blockchain: "eos",
-            host: "api.helloeos.com.cn",
+            host: "mainnet.meet.one",
             port: 443,
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
         {
-            protocol: "http",
+            protocol: "https",
             blockchain: "eos",
             host: "api-mainnet.starteos.io",
             port: 80,
@@ -562,8 +562,8 @@
                                             BlockCity.choosePay({
                                                 tradeNo: trade_no,
                                                 success: function () {
-                                                    self.getPep();
-                                                    self.popTip('充值' + value + '成功，链上处理可能会有3s延迟');
+                                                    self.getPep();  
+                                                    self.popTip('充值' + value + '成功，链上处理可能会有3-6s延迟');
                                                     self.isShowRechargePop = false;
                                                     self.ischarging = false;
                                                 },

@@ -16,6 +16,7 @@ use app\modules\lucky\models\TGameJewelFollow;
 use app\modules\lucky\models\GXCApi;
 use app\modules\lucky\models\TGameUser;
 use app\components\CDevice;
+use app\modules\lucky\models\TGuessJewelTopAward;
 
 class JewelController extends SiteController {
 
@@ -1138,11 +1139,11 @@ class JewelController extends SiteController {
                     }
                     $ret['id'] = date('Ymd');
                 } elseif ($last) {
-                    $working     = $awardmodel->awardWorking();
-                    $ret['top']  = $lastaward['top'];
-                    $ret['id']   = $lastaward['id'];
-                    $dbcache     = Yii::$app->redisCache;
-                    $my          = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
+                    $working    = $awardmodel->awardWorking();
+                    $ret['top'] = $lastaward['top'];
+                    $ret['id']  = $lastaward['id'];
+                    $dbcache    = Yii::$app->redisCache;
+                    $my         = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
                     if (!$my) {
                         $my = intval($this->exchangeFunc($awardmodel->getUserSilver($userid, $lastaward['id'])));
                         $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
