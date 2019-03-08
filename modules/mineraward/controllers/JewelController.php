@@ -936,7 +936,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
@@ -987,7 +987,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
@@ -1096,7 +1096,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
