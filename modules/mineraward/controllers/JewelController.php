@@ -1170,8 +1170,9 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
+                    $ret['id'] = date('Ymd');
                     $ret['top'] = $award['top'];
-                  $bet = $awardmodel->getUserBet($userid, $award['id']);
+                    $bet = $awardmodel->getUserBet($userid, $ret['id']);
                     $mye = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
@@ -1183,7 +1184,6 @@ class JewelController extends SiteController {
                         $ret['left']   = $lefttime;
                         $ret['status'] = 1; //活动进行中
                     }
-                    $ret['id'] = date('Ymd');
                 } elseif ($last) {
                     $working    = $awardmodel->awardWorking();
                     $ret['top'] = $lastaward['top'];
