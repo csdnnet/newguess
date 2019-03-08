@@ -101,6 +101,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
+            isShowRankPop: true,
 
             /** [game text] */
             textPoptip: '',
@@ -970,6 +971,12 @@
                 this.curVarHistory = data;
                 this.$refs.hcopyhash.setAttribute('data-clipboard-text', this.curVarHistoryBlockHash);
             },
+            filterRankIndex: function (index) {
+                if (index < 3) {
+                    return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
+                }
+                return (index + 1)
+            }
         }
     });
 

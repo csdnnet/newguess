@@ -301,11 +301,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     $toparray = $topusers;
                 }
 
-                if (count($toparray) < self::TOP_COUNT) {
-                    for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
-                        $toparray[] = array('userid' => 0, 'nickname' => "unknown", 'bet' => 0);
-                    }
-                }
+//                if (count($toparray) < self::TOP_COUNT) {
+//                    for ($i = count($toparray); $i < self::TOP_COUNT; $i++) {
+//                        $toparray[] = array('userid' => 0, 'nickname' => "unknown", 'bet' => 0);
+//                    }
+//                }
                 unset($topusers);
                 //排名排序
                 usort($toparray, __CLASS__ . "::topSort");

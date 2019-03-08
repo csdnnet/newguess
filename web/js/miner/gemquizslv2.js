@@ -297,7 +297,7 @@
                     }
                     self.hasTapNum_auto = self.turnId;
                     if (self.autoBetLock) {
-                        return
+                        return;
                     }
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })

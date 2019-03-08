@@ -268,6 +268,7 @@ html,body{ height:100%;}
 /* pop 样式 */
 .close-btn{ font-family: '黑体'; color: '#888888'; position:absolute; font-weight: 800; font-size: 36px; right: 25px; display: inline-block; width: 30px;}
 .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
+.quiz-pop-rank { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px; z-index: 1002; }
 .z-1001{ z-index: 1001; }
 .quiz-pop-scroll{ position:absolute; left:0; top:52%; right:0; z-index:1001;}
 .quiz-pop-scroll .g-popwp{ height: auto!important; }
@@ -376,8 +377,8 @@ html,body{ height:100%;}
 .quiz-rank-detail dt{ font-size:13px; color:#959586;}
 .quiz-rank-detail dd{ color:#edc7a2;}
 .quiz-rank-detail em{ color:#ff460d;}/*20160317*/
-.i-quiz-rank{ position:absolute; left:-18px; top:50%; margin-top:-25px; width:50px; height:50px; text-align:left; background:url(/img/jewel/gemquiz/spr_rank.png?v=2) no-repeat; background-size:650px auto; text-indent:-300%; overflow:hidden;}
-.i-quiz-rank-1,.i-quiz-rank-2,.i-quiz-rank-3{ left:0; margin-top:-43px; width:62px; height:80px;}
+.i-quiz-rank { display: inline-block; vertical-align: middle; width: 50px; height: 50px; background: url(/img/miner/gemquiz/spr_rank.png?v=2) no-repeat; background-size: 650px auto; overflow: hidden; }
+.i-quiz-rank-1, .i-quiz-rank-2, .i-quiz-rank-3 { width: 62px; height: 80px; -webkit-transform: scale(.7); }
 .i-quiz-rank-2{ background-position:-75px 0;}
 .i-quiz-rank-3{ background-position:-150px 0;}
 .i-quiz-rank-4{ background-position:-225px -25px;}
@@ -388,8 +389,8 @@ html,body{ height:100%;}
 .i-quiz-rank-9{ background-position:-475px -25px;}
 .i-quiz-rank-10{ background-position:-525px -25px;}
 .i-quiz-rank-lucky{ width:55px; height:55px; background-position:-575px -25px; }/*20160315*/
-.quiz-rank-listbox{ margin:0 auto; padding-bottom:6px; width:520px; background-image:-webkit-linear-gradient(top,#565043,#37353d); border:2px solid #000; border-radius:8px;}
-.quiz-rank-listbox h3{ margin:0 auto 6px; width:238px; height:37px; line-height:37px; font-weight:bold; font-size:18px; color:#fff; text-align:center;}
+.quiz-rank-listbox { margin: 0 auto; padding-bottom: 6px; width: 520px; background-image: -webkit-linear-gradient(top,#565043,#37353d); border: 2px solid #000000; border-radius: 8px; }
+.quiz-rank-listbox h3 { margin: 0 auto 6px; width: 238px; height: 37px; line-height: 37px; font-weight: bold; font-size: 18px; color: #ffffff; text-align: center; }
 .quiz-rank-list{ padding-right:10px; text-align:right;}
 .quiz-rank-list li{ position:relative; box-sizing:border-box; display:inline-block; vertical-align:top; margin-bottom:6px; width:46%;}
 .quiz-rank-list .quiz-rank-ubox{ box-sizing:border-box; padding:2px; width:186px; background-color:#bb9f74; border:none;}
@@ -397,13 +398,13 @@ html,body{ height:100%;}
 .quiz-rank-list .quiz-rank-detail dl{ padding:6px 0;}
 .quiz-rank-list .quiz-rank-detail dl:first-child{ min-width:42%;}
 .quiz-rank-list .quiz-rank-detail dt{ color:#453b30;}
-.quiz-rank-list .quiz-rank-detail dd{ color:#fff;}
-.quiz-rank-finish{ font-weight:bold; font-size:20px; line-height:52px; text-align:center; color:#453b30;}/*20160315*/
-.quiz-rank-intro{ position:relative; padding-top:40px; color:#fff; box-sizing:border-box; display:-webkit-box; -webkit-box-pack:center; -webkit-box-orient:vertical;}
-.quiz-rank-intro dt{ position:absolute; left:0; top:0; padding:0 6px 0 14px; height:34px; line-height:34px; font-size:21px; background-color:#c24444;}
-.quiz-rank-intro dt::before{ position:absolute; right:-23px; top:0; width:0; height:0; content:""; border-bottom:34px solid #c24444; border-right:24px solid transparent;}
-.quiz-rank-intro dt::after{ position:absolute; left:0; right:-23px; bottom:0; content:""; height:1px; background-color:rgba(0,0,0,.8);}
-.quiz-rank-intro dd{ padding:0 14px; font-size:16px; line-height:1.4;}
+.quiz-rank-list .quiz-rank-detail dd { color: #ffffff; }
+.quiz-rank-finish { font-weight: bold; font-size: 20px; line-height: 52px; text-align: center; color: #453b30; }/*20160315*/
+.quiz-rank-intro { position: relative; padding-top: 40px; color: #ffffff; box-sizing: border-box; display: -webkit-box; -webkit-box-pack: center; -webkit-box-orient: vertical; }
+.quiz-rank-intro dt { position: absolute; left: 0; top: 0; padding: 0 6px 0 14px; height: 34px; line-height: 34px; font-size: 21px; background-color: #c24444; }
+.quiz-rank-intro dt::before { position: absolute; right: -23px; top: 0; width: 0; height: 0; content: ''; border-bottom: 34px solid #c24444; border-right: 24px solid transparent; }
+.quiz-rank-intro dt::after { position: absolute; left: 0; right: -23px; bottom: 0; content: ''; height: 1px; background-color: rgba(0,0,0,.8); }
+.quiz-rank-intro dd { padding: 0 14px; font-size: 16px; line-height: 1.4; }
 
 
 /* 领取 代金券 */
@@ -455,6 +456,16 @@ html,body{ height:100%;}
 .autoQuizBox { position: relative; padding-left: 40px; }
 .autoQuizBox input+span { display: inline-block; background-color: #fff; border-radius: 3px; width: 30px; height: 30px; border: 1px solid #0D1529; color: #0D1529; position: absolute; top: 5px; left: 0; }
 .autoQuizBox input:checked+span:after { content: '\2714'; position: absolute; font-size: 32px; left: 0; top: -6px; }
+
+.g-pop-rank { width: 720px; font-size: 22px; height: 1300px; }
+.g-pop-rank table { display: block; border-collapse: collapse; width: 100%; background-color: #ffffff; height: 1212px; overflow-y: scroll; border-radius: 0 0 10px 10px; }
+.g-pop-rank thead { background-color: #f2f4f7; }
+.g-pop-rank th { color: #666666; }
+.g-pop-rank td { color: #333333; }
+.g-pop-rank .row-cell-x { padding: 0; height: 80px; line-height: 80px; position: relative; }
+.g-pop-rank-title { height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
+
+.color-4E92F7 { color: #4e92f7!important; }
 
 /*wzk*/
 .configScroll::-webkit-scrollbar{width:4px;height:4px}
