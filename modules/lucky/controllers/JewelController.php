@@ -970,6 +970,8 @@ class JewelController extends SiteController {
                     $lastrecord = $awardmodel->getLastRecord();
                     $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
                 }
+                $config  = TGameConfig::getConfig();
+                $pool    = $config['income'];
                 $working = $awardmodel->awardWorking();
                 if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
                     $lastround = TGuessJewelRound::getLastResultRound();
@@ -987,7 +989,7 @@ class JewelController extends SiteController {
                                             'nickname' => $user['nickname'],
                                             'userid'   => $user['userid'],
                                             'bet'      => floatval($this->exchangeFunc($user['bet'])),
-                                            'will'     => $user['will']
+                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1111,7 +1113,9 @@ class JewelController extends SiteController {
                     }
                 }
 
-                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
+                $config = TGameConfig::getConfig();
+                $pool   = $config['income'];
+                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -1127,7 +1131,7 @@ class JewelController extends SiteController {
                                             "userid"   => $user['userid'],
                                             'nickname' => $user['nickname'],
                                             'bet'      => intval($this->exchangeFunc($user['bet'])),
-                                            'will'     => $user['will']
+                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
                                         );
                                     }
                                 }

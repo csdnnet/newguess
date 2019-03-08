@@ -70,7 +70,7 @@ class TGameConfig extends ActiveRecord {
         $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
         if (!$guessjewelconfig) {
             $gamename         = self::GAME_NAME;
-            $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
+            $sql              = "select * from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
             $command          = TGameConfig::getDb()->createCommand($sql);
             $command->bindParam(":gamename", $gamename);
             $guessjewelconfig = $command->queryOne();
