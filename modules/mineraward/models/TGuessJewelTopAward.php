@@ -87,7 +87,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     'extstr1'    => "varchar(64)  DEFAULT NULL",
                     'exttext'    => "text COLLATE utf8_bin",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('id'))->execute();
             }
         }
 
@@ -160,7 +159,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         if (!$id) {
             $id = date("Ymd");
         }
-        $filecache = Yii::$app->filecache;
+        $filecache = Yii::$app->redisCache;
         $cacheid   = $filecache->get(__CLASS__ . 'lastid');
         if (!$cacheid || $cacheid['id'] != $id) {
             $sql     = "select id,status,starthour,endhour,off,day from " . self::getTableName() . " where id=$id";
