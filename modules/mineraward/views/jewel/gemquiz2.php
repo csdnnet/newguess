@@ -120,8 +120,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                         <div class="bet-num" v-text="myturn[2]"></div>
 
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            </div>
+                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                        </div>
                     </li>
                     <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-blue"></i></a>
@@ -579,33 +579,33 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
                     </div>
                     <div class="g-pop-rank-list">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="row-cell-x">排名</th>
-                                <th class="row-cell-x">贡献指数</th>
-                                <th class="row-cell-x">昵称</th>
-                                <th class="row-cell-x">奖励额度</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">排名</th>
+                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">奖励额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                                 <tr v-for="value,index in rankList">
-                                <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
-                                <td class="row-cell-x" v-html="index"></td>
-                                <td class="row-cell-x" v-html="'1111111'"> </td>
-                                <td class="row-cell-x">1GXC</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="value['bet']"></td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['will'] + 'GXC'"></td>
+                                </tr>
+                            </tbody>
+                        </table>
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
                             <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
                             <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
+                    </div>
                 </div>
             </div>
-        </div>
         </div>
 
         <!--文字-->
