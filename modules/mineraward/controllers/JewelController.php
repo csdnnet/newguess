@@ -15,6 +15,7 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\TGameUser;
+use app\modules\mineraward\models\TGuessJewelTopAward;
 
 class JewelController extends SiteController {
 
@@ -34,7 +35,6 @@ class JewelController extends SiteController {
         }
         return parent::afterAction($action, $r);
     }
-
 
     public function actionGemquiz() {
 
@@ -89,10 +89,8 @@ class JewelController extends SiteController {
             return $ret;
         }
 
-            return $this->render('usercenter', ['agent' => $agent]);
+        return $this->render('usercenter', ['agent' => $agent]);
     }
-
-
 
     //代金券展示页
     public function actionCoupon() {
@@ -585,7 +583,7 @@ class JewelController extends SiteController {
             try {
                 $filecache = Yii::$app->redisCache;
 
-		$date         = date("Y-m-d");
+                $date = date("Y-m-d");
 
 
 
@@ -929,6 +927,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * 排行榜状态
+     * @return string
+     */
     public function actionAwardstatus() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -951,7 +953,7 @@ class JewelController extends SiteController {
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
                 $id        = date('Ymd');
-                if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
+                if (($awardmodel->awardWorking() || $lastrecord['status'] ==  TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
                     $bet = $awardmodel->getUserBet($userid, $id);
                     $mye = intval($this->exchangeFunc(floatval($bet)));
 
@@ -969,7 +971,7 @@ class JewelController extends SiteController {
                     $working       = $awardmodel->awardWorking();
                     $left          = $working ? 0 : $awardmodel->awardLefttime();
                     $ret['left']   = ($left && isset($left['left'])) ? intval($left['left']) : 0;
-                    $ret['status'] = -1; //活动进行中
+                    $ret['status'] = -1; //活动未开始
                 }
                 $ret['id'] = $id;
             } catch (Exception $ex) {
@@ -1045,8 +1047,13 @@ class JewelController extends SiteController {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
-                                    $top[] = array('rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0);
+                                    $top[] = array(
+                                        'rank'     => isset($user['rank']) ? $user['rank'] : 0,
+                                        'nickname' => $user['nickname'],
+                                        'userid'   => $user['userid'],
+                                        'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                        'award'    => isset($user['award']) ? $user['award'] : 0
+                                    );
                                 }
                             }
                         }
@@ -1102,7 +1109,7 @@ class JewelController extends SiteController {
             try {
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
-                $awardmodel = \app\modules\mineraward\models\TGuessJewelTopAward::model();
+                $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
                 if (!$lastrecord) {
                     $lastrecord = $awardmodel->getLastRecord();
@@ -1256,8 +1263,8 @@ class JewelController extends SiteController {
             }
 
 
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
