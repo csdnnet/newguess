@@ -68,7 +68,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="blockinfo">
                     <p>当前区块：<span v-html="curBlockNum"></span></p>
                     <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                    <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                    <p>开矿区块：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -281,7 +281,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                            <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
+                            <td class="row-cell" v-text="(value.status >= 2 ? '已开矿' : (value.status == 1 ? '开矿中' : '待开矿'))"> </td>
                             <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                         </tr>
@@ -361,7 +361,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <label for="autoQuiz">
                                 <input type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
                                 <span></span>
-                                中奖后自动取消自动投入
+                                收益后自动取消自动投入
                             </label>
                         </div>
                     </div>
@@ -388,8 +388,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                        <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
-                        <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
+                        <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应收益</li>
+                        <li>4.每局矿工开采出矿石，矿场都会自动发放收益，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
                         <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                             矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
@@ -541,8 +541,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
                         <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarUserHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                         <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                     </ul>
@@ -560,8 +560,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
