@@ -19,6 +19,9 @@
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/miner/history" + interfaceDebug, //开奖历史
         getUserHistory: "/" + gamename + "/miner/user-history" + interfaceDebug, //用户投入历史
+        getAwardStatus: "/" + gamename + "/miner/awardstatus" + interfaceDebug, //排行榜状态
+        getAward: "/" + gamename + "/miner/award" + interfaceDebug,       //排行榜实时数据
+        getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
     };
 
     var oTimeout = {
@@ -64,6 +67,13 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+
+            /** [game rank] */
+            rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
+            rankLeft: null, //离开始（或结束）还有剩余时间，单位s
+            rankMy: null,  //我的指数（排行指数）
+            rankId: null, //排行榜日期
+            rankList: [],
 
             /** [game status] */
             isRe: false,
@@ -147,7 +157,7 @@
 
             this.getHistory();
             // this.getUserHistory();
-
+            this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
 
@@ -176,7 +186,22 @@
             },
             curVarHistoryBlockTime: function () {
                 return JSON.parse(this.curVarHistory['settlement_block_info']).blockTime * 1000;
-            }
+            },
+            rankT1: function () {
+                switch (this.rankStatus) {
+                    case -1:
+                        return '未开始';
+                    // return '还有' + this.rankLeft+ '开始';
+                    case 0:
+                        return '准备中';
+                    case 1:
+                        return '进行中';
+                    case 2:
+                        return '结算中';
+                    case 3:
+                        return '上期获奖名单';
+                }
+            },
         },
         watch: {
             sta: function () {
@@ -212,6 +237,14 @@
                     this.hasTapNum_auto = -1;
                     this.showAutoInfo = false;
                     this.$refs.minerswitch.checked = false
+                }
+            },
+            rankStatus: function () {
+                console.log(3123.4)
+                if (this.rankStatus === 1 || this.rankStatus === 2) {
+                    this.getAward();
+                } else {
+                    this.getAwardList();
                 }
             }
         },
@@ -718,6 +751,66 @@
                 this.isUseVoucherPoptip = false;
                 this.useVoucherReq(this.typeId, this.canUseVoucherCode);
             },
+            getAwardStatus: function () {
+                var self = this;
+                self.$http.post(oInterface.getAwardStatus, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankStatus = data.status;
+                                self.rankMy = data.my;
+                                self.rankId = data.id;
+                                self.rankLeft = data.left;
+                                console.log(312321);
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getAward: function () {
+                var self = this;
+                self.$http.post(oInterface.getAward, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankMy = data.my;
+                                self.rankList = data.top;
+                                self.rankLeft = data.left;
+                                self.rankId = data.id;
+                                self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.getAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankMy = data.my;
+                                self.rankList = data.top;
+                                self.rankLeft = data.left;
+                                self.rankId = data.id;
+                                self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
             /*倒计时*/
             timeDown: function (time) {
                 clearTimeout(oTimeout.timeDown);
@@ -948,6 +1041,10 @@
                     return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
                 }
                 return (index + 1)
+            },
+            showRankPop: function () {
+                this.isShowRankPop = true;
+                this.getAwardStatus();
             }
         }
     });

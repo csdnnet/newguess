@@ -57,6 +57,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                 <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop">
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -570,28 +571,41 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
 
         <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
-            <div class="g-popwp ">
+            <div class="g-popwp">
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">贡献榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="row-cell-x">排名</th>
-                                <th class="row-cell-x">贡献指数</th>
-                                <th class="row-cell-x">昵称</th>
-                                <th class="row-cell-x">奖励额度</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="value,index in history">
-                                <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
-                                <td class="row-cell-x" v-html="index"></td>
-                                <td class="row-cell-x" v-html="'1111111'"> </td>
-                                <td class="row-cell-x">1GXC</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="g-pop-rank-con">
+                        <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="'我的收益指数:555'"></p>
+                        <p v-html="'排行榜日期：'+rankId">排行榜日期: 20190309</p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">排名</th>
+                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">奖励额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in rankList">
+                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="index"></td>
+                                    <td class="row-cell-x" v-html="'1111111'"> </td>
+                                    <td class="row-cell-x">1GXC</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
+                            <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </div>
