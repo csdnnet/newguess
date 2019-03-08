@@ -483,13 +483,13 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
                 $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '返奖失败！';
                 if ($r['r'] != 0) {
-                    TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                    TGameFollow::saveFollow($user['userid'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                     echo "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
                     CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                 } else {
                     $totalcost += $cost;
                     try {
-                        TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                        TGameFollow::saveFollow($user['userid'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                     } catch (Exception $ex) {
                         if ($transaction) {
                             $transaction->rollback();
@@ -526,13 +526,13 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
                 $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
                 if ($r['r'] != 0) {
-                    TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                    TGameFollow::saveFollow($tmpuser['userid'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                     echo "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
                     CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                 } else {
                     $totalcost += $cost;
                     try {
-                        TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                        TGameFollow::saveFollow($tmpuser['userid'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                     } catch (Exception $ex) {
                         if ($transaction) {
                             $transaction->rollback();
@@ -542,7 +542,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     }
                 }
 
-                unset($tmpuser['type']);
                 unset($tmpuser['will']);
                 $tmpuser['award'] = $cost;
                 $result[]         = $tmpuser;
