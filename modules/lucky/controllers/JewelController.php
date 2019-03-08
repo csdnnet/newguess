@@ -918,11 +918,14 @@ class JewelController extends SiteController {
 
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
+                $id        = date('Ymd');
                 if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
-                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
-                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
-                    $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
+                    $bet = $awardmodel->getUserBet($userid, $id);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
+
+                    $ret['my'] = intval($this->exchangeFunc($mye));
+                    $left      = $awardmodel->awardLefttime();
+                    $lefttime  = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -936,7 +939,7 @@ class JewelController extends SiteController {
                     $ret['left']   = ($left && isset($left['left'])) ? intval($left['left']) : 0;
                     $ret['status'] = -1; //活动进行中
                 }
-                $ret['id'] = date('Ymd');
+                $ret['id'] = $id;
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
@@ -976,8 +979,11 @@ class JewelController extends SiteController {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
                                         $top[] = array(
-                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => floatval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']
+                                            'rank'     => $rank + 1,
+                                            'nickname' => $user['nickname'],
+                                            'userid'   => $user['userid'],
+                                            'bet'      => floatval($this->exchangeFunc($user['bet'])),
+                                            'will'     => $user['will']
                                         );
                                     }
                                 }
@@ -1008,8 +1014,11 @@ class JewelController extends SiteController {
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     $top[] = array(
-                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                        'rank'     => isset($user['rank']) ? $user['rank'] : 0,
+                                        'nickname' => $user['nickname'],
+                                        'userid'   => $user['userid'],
+                                        'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                        'award'    => isset($user['award']) ? $user['award'] : 0
                                     );
                                 }
                             }
@@ -1027,7 +1036,8 @@ class JewelController extends SiteController {
                 $dbcache = Yii::$app->redisCache;
                 $my      = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
                 if (!$my || !isset($my[$award['id']])) {
-                    $mye = intval($this->exchangeFunc($awardmodel->getUserSilver($userid, $award['id'])));
+                    $bet = $awardmodel->getUserBet($userid, $award['id']);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
                     if ($mye > 0) {
                         $my[$award['id']] = $mye;
                         $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
@@ -1042,7 +1052,6 @@ class JewelController extends SiteController {
                     'top'    => $award['top'],
                     'id'     => $award['id'],
                     'status' => $status,
-                    'myid'   => TUser::getMinerIDByUserid($userid),
                     'left'   => $lefttime
                 );
             } catch (Exception $ex) {
@@ -1125,11 +1134,11 @@ class JewelController extends SiteController {
                         $award['turnid']  = $lastround['turnid'];
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
-                    $ret['myid'] = TUser::getMinerIDByUserid($userid);
-                    $ret['top']  = $award['top'];
-                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
-                    $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
+
+                    $ret['top'] = $award['top'];
+                    $ret['my']  = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
+                    $left       = $awardmodel->awardLefttime();
+                    $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -1145,7 +1154,9 @@ class JewelController extends SiteController {
                     $dbcache    = Yii::$app->redisCache;
                     $my         = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
                     if (!$my) {
-                        $my = intval($this->exchangeFunc($awardmodel->getUserSilver($userid, $lastaward['id'])));
+                        $bet = $awardmodel->getUserBet($userid, $lastaward['id']);
+                        $mye = intval($this->exchangeFunc(floatval($bet)));
+                        $my  = intval($this->exchangeFunc($mye));
                         $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
                     }
                     $ret['my']   = $my;

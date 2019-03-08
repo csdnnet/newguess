@@ -570,14 +570,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return $result;
     }
 
-    public function getUser($id = false) {
-        $id        = $id ? $id : date("Ymd");
-        $hour      = date("H");
-        $starthour = self::START_HOUR;
-        $endhour   = self::END_HOUR;
-
-        $sql = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
-        $row = self::getDb()->createCommand($sql)->queryOne();
+    public function getUserBet($userid, $id = false) {
+        $id   = $id ? $id : date("Ymd");
+        $hour = date("H");
+        $sql  = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
+        $row  = self::getDb()->createCommand($sql)->queryOne();
         if (!$row) {
             return false;
         }
@@ -595,7 +592,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $endtime   = strtotime(date('Y-m-d ' . $endhour . ':00:00'));
 
         if ($hour >= $starthour && $status < self::STATUS_OVER && !$off) {
-            $sql  = "select sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime and userid=:userid ";
+            $sql  = "select sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime and userid={$userid} ";
             $data = TGuessJewel::getDb()->createCommand($sql)->queryOne();
             return $data['bet'];
         }
