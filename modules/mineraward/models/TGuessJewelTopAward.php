@@ -479,7 +479,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $result[$rank]['rank']    = $rank + 1;
                 $cost                     = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
                 $cost                     = floor($award_total * $cost / 5 * 1000) / 1000;
-                $r                        = $crystalassetinstance->harvest($user['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD);
+                $r                        = $crystalassetinstance->harvest($user['userid'], CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $cost);
                 $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
                 $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '返奖失败！';
                 if ($r['r'] != 0) {
@@ -522,7 +522,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $tmpuser['luck']    = 1;
                 $cost               = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
                 $cost               = floor($award_total * $cost / 5 * 1000) / 1000;
-                $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::HAVEST_TYPE_RETURN_AWARD );
+                $r                  = $crystalassetinstance->harvest($tmpuser['userid'], CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $cost );
                 $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
                 $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
                 if ($r['r'] != 0) {
