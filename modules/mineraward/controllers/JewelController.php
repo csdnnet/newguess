@@ -598,7 +598,7 @@ class JewelController extends SiteController {
                     return $ret;
                 }
 
-                $comresult = TGuessJewelRound::getLastResultRound();
+                $comresult = TGuessJewelRound::getLastRound();
 
                 if ($comresult && isset($comresult['roundid'])) {
                     $status = intval($comresult['status']);
