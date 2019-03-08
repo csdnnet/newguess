@@ -15,6 +15,7 @@ use app\modules\mineraward\models\CrystalAsset;
 use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\GXCApi;
 use app\modules\mineraward\models\TGameUser;
+use app\components\CDevice;
 use app\modules\mineraward\models\TGuessJewelTopAward;
 
 class JewelController extends SiteController {
@@ -1170,7 +1171,9 @@ class JewelController extends SiteController {
                     }
 
                     $ret['top'] = $award['top'];
-                    $ret['my']  = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
+                  $bet = $awardmodel->getUserBet($userid, $award['id']);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
+                    $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
                     $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {

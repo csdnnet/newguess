@@ -564,6 +564,32 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                     </ul>
                 </div>
             </div>
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
+            <div class="g-popwp ">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">贡献榜</div>
+                    <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="row-cell-x">排名</th>
+                                <th class="row-cell-x">贡献指数</th>
+                                <th class="row-cell-x">昵称</th>
+                                <th class="row-cell-x">奖励额度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="value,index in history">
+                                <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                <td class="row-cell-x" v-html="index"></td>
+                                <td class="row-cell-x" v-html="'1111111'"> </td>
+                                <td class="row-cell-x">1GXC</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
         <!--文字-->

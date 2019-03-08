@@ -1075,7 +1075,7 @@ class JewelController extends SiteController {
             try {
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
-                $awardmodel = \app\modules\lucky\models\TGuessJewelTopAward::model();
+                $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
                 if (!$lastrecord) {
                     $lastrecord = $awardmodel->getLastRecord();
@@ -1136,7 +1136,9 @@ class JewelController extends SiteController {
                     }
 
                     $ret['top'] = $award['top'];
-                    $ret['my']  = intval($this->exchangeFunc($awardmodel->getUserSilver($userid)));
+                    $bet = $awardmodel->getUserBet($userid, $award['id']);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
+                    $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
                     $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
