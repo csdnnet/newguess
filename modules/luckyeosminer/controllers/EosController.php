@@ -16,6 +16,7 @@ use app\modules\luckyeosminer\models\TGameJewelFollow;
 use app\modules\luckyeosminer\models\GXCApi;
 use app\modules\luckyeosminer\models\TGameUser;
 use app\components\CDevice;
+use app\modules\luckyeosminer\models\TGuessJewelTopAward;
 
 class EosController extends \app\modules\luckyeosminer\components\CMyController
 {
@@ -544,11 +545,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
 
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
-                if (($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
-                    $ret['myid'] = $account;
-                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($account)));
-                    $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
+                $id        = date('Ymd');
+                if (($awardmodel->awardWorking() || $lastrecord['status'] ==  TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
+                    $bet = $awardmodel->getUserBet($account, $id);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
+
+                    $ret['my'] = intval($this->exchangeFunc($mye));
+                    $left      = $awardmodel->awardLefttime();
+                    $lefttime  = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -560,26 +564,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                     $working       = $awardmodel->awardWorking();
                     $left          = $working ? 0 : $awardmodel->awardLefttime();
                     $ret['left']   = ($left && isset($left['left'])) ? intval($left['left']) : 0;
-                    $ret['status'] = -1; //活动进行中
+                    $ret['status'] = -1; //活动未开始
                 }
-                $ret['id'] = date('Ymd');
+                $ret['id'] = $id;
             } catch (Exception $ex) {
-                CUtil::writeLog(
-                    __FUNCTION__,
-                    0,
-                    "ExceptionError:" . json_encode($ex->getMessage()),
-                    microtime(true) - $start,
-                    'error',
-                    __METHOD__
-                );
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        $code    = isset($ret['r']) ? $ret['r'] : 0;
-        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
-        unset($ret['r']);
-        unset($ret['rd']);
-        return $this->returnJson($code, $message, $ret);
+        return $ret;
     }
 
     public function actionAwardlist()
@@ -608,16 +601,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                         $toplist = $awardmodel->getToplist(false);
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                $toplist['toplist'],
-                                true
-                            );
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
                                         $top[] = array(
-                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => floatval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']
+                                            'rank'     => $rank + 1,
+                                            'account'   => $user['account'],
+                                            'bet'      => floatval($this->exchangeFunc($user['bet'])),
+                                            'will'     => $user['will']
                                         );
                                     }
                                 }
@@ -644,15 +636,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                $toplist['toplist'],
-                                true
-                            );
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     $top[] = array(
-                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                        'rank'     => isset($user['rank']) ? $user['rank'] : 0,
+                                        'account' => $user['account'],
+                                        'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                        'award'    => isset($user['award']) ? $user['award'] : 0
                                     );
                                 }
                             }
@@ -670,7 +661,8 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                 $dbcache = Yii::$app->redisCache;
                 $my      = $dbcache->get(self::GAME_NAME . "_{$account}_my");
                 if (!$my || !isset($my[$award['id']])) {
-                    $mye = intval($this->exchangeFunc($awardmodel->getUserSilver($account, $award['id'])));
+                    $bet = $awardmodel->getUserBet($account, $award['id']);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
                     if ($mye > 0) {
                         $my[$award['id']] = $mye;
                         $dbcache->set(self::GAME_NAME . "_{$account}_my", $my, $working ? 30 : 3600);
@@ -685,26 +677,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                     'top'    => $award['top'],
                     'id'     => $award['id'],
                     'status' => $status,
-                    'myid'   => TUser::getMinerIDByUserid($account),
                     'left'   => $lefttime
                 );
             } catch (Exception $ex) {
-                CUtil::writeLog(
-                    __FUNCTION__,
-                    0,
-                    "ExceptionError:" . json_encode($ex->getMessage()),
-                    microtime(true) - $start,
-                    'error',
-                    __METHOD__
-                );
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        $code    = isset($ret['r']) ? $ret['r'] : 0;
-        $message = isset($ret['rd']) ? $ret['rd'] : "OK";
-        unset($ret['r']);
-        unset($ret['rd']);
-        return $this->returnJson($code, $message, $ret);
+        return $ret;
     }
 
     public function actionAward()
@@ -721,7 +701,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
             try {
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
-                $awardmodel = \app\modules\luckyeosminer\models\TGuessJewelTopAward::model();
+                $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
                 if (!$lastrecord) {
                     $lastrecord = $awardmodel->getLastRecord();
@@ -733,15 +713,14 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                $toplist['toplist'],
-                                true
-                            );
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     $top[] = array(
-                                        'rank'    => isset($user['rank']) ? $user['rank'] : 0, 'minerid' => $user['minerid'],
-                                        'income'  => intval($this->exchangeFunc($user['income'])), 'award'   => isset($user['award']) ? $user['award'] : 0
+                                        'rank'     => isset($user['rank']) ? $user['rank'] : 0,
+                                        'account' => $user['account'],
+                                        'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                        'award'    => isset($user['award']) ? $user['award'] : 0
                                     );
                                 }
                             }
@@ -753,23 +732,22 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                     }
                 }
 
-                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT)) {
+                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
                         $toplist = $awardmodel->getToplist($last);
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode(
-                                $toplist['toplist'],
-                                true
-                            );
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
                                 foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
                                         $top[] = array(
-                                            'rank'    => $rank + 1, 'minerid' => $user['minerid'], 'income'  => intval($this->exchangeFunc($user['income'])),
-                                            'will'    => $user['will']
+                                            'rank'     => $rank + 1,
+                                            "account"   => $user['account'],
+                                            'bet'      => intval($this->exchangeFunc($user['bet'])),
+                                            'will'     => $user['will']
                                         );
                                     }
                                 }
@@ -780,11 +758,13 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                         $award['turnid']  = $lastround['turnid'];
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
-                    $ret['myid'] = TUser::getMinerIDByUserid($account);
-                    $ret['top']  = $award['top'];
-                    $ret['my']   = intval($this->exchangeFunc($awardmodel->getUserSilver($account)));
-                    $left        = $awardmodel->awardLefttime();
-                    $lefttime    = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
+
+                    $ret['top'] = $award['top'];
+                    $bet = $awardmodel->getUserBet($account, $award['id']);
+                    $mye = intval($this->exchangeFunc(floatval($bet)));
+                    $ret['my']  = $mye;
+                    $left       = $awardmodel->awardLefttime();
+                    $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $ret['left']   = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $ret['status'] = 2; //等待结算
@@ -794,14 +774,15 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                     }
                     $ret['id'] = date('Ymd');
                 } elseif ($last) {
-                    $working     = $awardmodel->awardWorking();
-                    $ret['myid'] = TUser::getMinerIDByUserid($account);
-                    $ret['top']  = $lastaward['top'];
-                    $ret['id']   = $lastaward['id'];
-                    $dbcache     = Yii::$app->redisCache;
-                    $my          = $dbcache->get(self::GAME_NAME . "_{$account}_my");
+                    $working    = $awardmodel->awardWorking();
+                    $ret['top'] = $lastaward['top'];
+                    $ret['id']  = $lastaward['id'];
+                    $dbcache    = Yii::$app->redisCache;
+                    $my         = $dbcache->get(self::GAME_NAME . "_{$account}_my");
                     if (!$my) {
-                        $my = intval($this->exchangeFunc($awardmodel->getUserSilver($account, $lastaward['id'])));
+                        $bet = $awardmodel->getUserBet($account, $lastaward['id']);
+                        $mye = intval($this->exchangeFunc(floatval($bet)));
+                        $my  = intval($this->exchangeFunc($mye));
                         $dbcache->set(self::GAME_NAME . "_{$account}_my", $my, $working ? 30 : 3600);
                     }
                     $ret['my']   = $my;
@@ -814,14 +795,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController
                     $ret['id'] = date('Ymd');
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(
-                    __FUNCTION__,
-                    0,
-                    "ExceptionError:" . json_encode($ex->getMessage()),
-                    microtime(true) - $start,
-                    'error',
-                    __METHOD__
-                );
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
