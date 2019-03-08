@@ -378,7 +378,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $command->bindParam(":id", $id);
                         $command->execute();
                     } else if ($status < self::STATUS_SETTLEMENT) {
-                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,status=:status,end=:end  where id=:id";
+                        $sql     = "update " . self::getTableName() . " set toplist=:toplist,start=:start,status=:status,end=:end  where id=:id";
                         $command = self::getDb()->createCommand($sql);
                         $command->bindParam(":toplist", $toplist);
                         $command->bindParam(":start", $start);
