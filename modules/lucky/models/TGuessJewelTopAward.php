@@ -5,6 +5,7 @@ namespace app\modules\lucky\models;
 use Yii;
 use app\modules\lucky\components\CGameActiveRecord;
 use yii\base\Exception;
+use app\models\CUtil;
 
 /**
  * This is the model class for table "t_game_luckyminer".
