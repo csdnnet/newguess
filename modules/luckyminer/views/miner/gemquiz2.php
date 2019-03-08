@@ -57,6 +57,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                 <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop">
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -67,7 +68,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="blockinfo">
                     <p>当前区块：<span v-html="curBlockNum"></span></p>
                     <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                    <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                    <p>开矿区块：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -280,7 +281,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                            <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
+                            <td class="row-cell" v-text="(value.status >= 2 ? '已开矿' : (value.status == 1 ? '开矿中' : '待开矿'))"> </td>
                             <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                         </tr>
@@ -360,7 +361,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <label for="autoQuiz">
                                 <input type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
                                 <span></span>
-                                中奖后自动取消自动投入
+                                收益后自动取消自动投入
                             </label>
                         </div>
                     </div>
@@ -387,8 +388,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                        <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应奖励。</li>
-                        <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
+                        <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应收益</li>
+                        <li>4.每局矿工开采出矿石，矿场都会自动发放收益，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
                         <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
                             矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
@@ -540,8 +541,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
                         <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarUserHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                         <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                     </ul>
@@ -559,8 +560,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
@@ -570,28 +571,41 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
 
         <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
-            <div class="g-popwp ">
+            <div class="g-popwp">
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">贡献榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="row-cell-x">排名</th>
-                                <th class="row-cell-x">贡献指数</th>
-                                <th class="row-cell-x">昵称</th>
-                                <th class="row-cell-x">奖励额度</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="value,index in history">
-                                <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
-                                <td class="row-cell-x" v-html="index"></td>
-                                <td class="row-cell-x" v-html="'1111111'"> </td>
-                                <td class="row-cell-x">1GXC</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="g-pop-rank-con">
+                        <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="'我的收益指数:'+(rankMy||0)"></p>
+                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">排名</th>
+                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">奖励额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in rankList">
+                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="index"></td>
+                                    <td class="row-cell-x" v-html="'1111111'"> </td>
+                                    <td class="row-cell-x">1GXC</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
+                            <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </div>

@@ -9,6 +9,7 @@ html, body { height: 100%; }
 .header-notice p span { font-size: 30px; color: #ff0000; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
 .header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
+.header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
 .header-own-list { position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/miner/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 30px; text-align: center; margin-left: 30px; }
@@ -398,14 +399,22 @@ html, body { height: 100%; }
 .autoQuizBox input + span { display: inline-block; background-color: #ffffff; border-radius: 3px; width: 30px; height: 30px; border: 1px solid #0d1529; color: #0d1529; position: absolute; top: 5px; left: 0; }
 .autoQuizBox input:checked + span:after { content: '\2714'; position: absolute; font-size: 32px; left: 0; top: -6px; }
 
+/*.g-pop-rank { width: 750px; font-size: 22px; height: 1334px; }*/
 .g-pop-rank { width: 720px; font-size: 22px; height: 1300px; }
-.g-pop-rank table { display: block; border-collapse: collapse; width: 100%; background-color: #ffffff; height: 1212px; overflow-y: scroll; border-radius: 0 0 10px 10px; }
-.g-pop-rank thead { background-color: #f2f4f7; }
+.g-pop-rank-list { height: 1032px; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88  border-radius: 0 0 10px 10px; */
+.g-pop-rank-list dl { padding: 5px 10px; }
+.g-pop-rank-list dt { line-height: 50px; font-size: 24px; }
+.g-pop-rank-list dd { line-height: 40px; font-size: 22px; }
+.g-pop-rank table { display: block; border-collapse: collapse; width: 100%; background-color: #ffffff; }
+.g-pop-rank thead { background-color: #f2f4f7; width: 100%; }
 .g-pop-rank th { color: #666666; }
 .g-pop-rank td { color: #333333; }
-.g-pop-rank .row-cell-x { padding: 0; height: 80px; line-height: 80px; position: relative; }
+.g-pop-rank .row-cell-x { height: 80px; line-height: 80px; position: relative; }
 .g-pop-rank-title { height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
-
+.g-pop-rank-con { background-color: #ffffff; text-align: center; font-size: 26px; }
+.g-pop-rank-con p { height: 60px; line-height: 60px; }
+.g-pop-rank-con p:nth-child(n) { background-color: #f2f4f7; }
+.g-pop-rank-con p:nth-child(2n) { background-color: #ffffff; }
 .color-4E92F7 { color: #4e92f7!important; }
 
 /*wzk*/
