@@ -476,28 +476,26 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
         if ($result && count($result)) {
             foreach ($result as $rank => $user) {
-                $result[$rank]['rank'] = $rank + 1;
-                $cost                  = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
-                $cost                  = floor($award_total * $cost / 5 * 1000) / 1000;
-                if (!$user['dot']) {
-                    $r                        = $crystalassetinstance->harvest($user['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD);
-                    $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
-                    $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '返奖失败！';
-                    if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-                        echo "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-                    } else {
-                        $totalcost += $cost;
-                        try {
-                            TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                        } catch (Exception $ex) {
-                            if ($transaction) {
-                                $transaction->rollback();
-                            }
-                            echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                $result[$rank]['rank']    = $rank + 1;
+                $cost                     = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                $cost                     = floor($award_total * $cost / 5 * 1000) / 1000;
+                $r                        = $crystalassetinstance->harvest($user['userid'], $cost, CrystalAsset::GAME_GUESS_GEWEL_AWARD);
+                $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
+                $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '返奖失败！';
+                if ($r['r'] != 0) {
+                    TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                    echo "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
+                    CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                } else {
+                    $totalcost += $cost;
+                    try {
+                        TGameFollow::saveFollow($user['userid'], $user['type'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                    } catch (Exception $ex) {
+                        if ($transaction) {
+                            $transaction->rollback();
                         }
+                        echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+                        CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                     }
                 }
                 unset($result[$rank]['will']);
@@ -520,29 +518,27 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
         if ($luckuser && count($luckuser) && is_array($luckuser)) {
             foreach ($luckuser as $id => $user) {
-                $tmpuser         = $user;
-                $tmpuser['luck'] = 1;
-                $cost            = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
-                $cost            = floor($award_total * $cost / 5 * 1000) / 1000;
-                if (!isset($tmpuser['dot']) || !$tmpuser['dot']) {
-                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $tmpuser['type']);
-                    $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
-                    $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
-                    if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-                        echo "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-                    } else {
-                        $totalcost += $cost;
-                        try {
-                            TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                        } catch (Exception $ex) {
-                            if ($transaction) {
-                                $transaction->rollback();
-                            }
-                            echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
-                            CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                $tmpuser            = $user;
+                $tmpuser['luck']    = 1;
+                $cost               = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
+                $cost               = floor($award_total * $cost / 5 * 1000) / 1000;
+                $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $cost, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $tmpuser['type']);
+                $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
+                $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
+                if ($r['r'] != 0) {
+                    TGameFollow::saveFollow($tmpuser['userid'], $tmpuser['type'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                    echo "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
+                    CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                } else {
+                    $totalcost += $cost;
+                    try {
+                        TGameFollow::saveFollow($tmpuser['userid'], $user['type'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                    } catch (Exception $ex) {
+                        if ($transaction) {
+                            $transaction->rollback();
                         }
+                        echo "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()) . "\n";
+                        CUtil::writeLog(__FUNCTION__, 0, "系统盈亏结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                     }
                 }
 
