@@ -144,7 +144,7 @@ class JewelController extends SiteController {
                 $guessJewel = TGuessJewelRound::getRound($roundid, $turnid);
                 $bldid      = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -340,7 +340,7 @@ class JewelController extends SiteController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -910,7 +910,7 @@ class JewelController extends SiteController {
                 $cache = Yii::$app->redisCache;
                 $asset = $cache->get(__FUNCTION__ . $userid);
                 if (!$asset) {
-                    $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
+                    $asset = CrystalAsset::getInstance()->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
                 $ret = ($asset && $asset['r'] == 0) ? array(
@@ -1223,7 +1223,7 @@ class JewelController extends SiteController {
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
             }
-            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ca  = CrystalAsset::getInstance();
             $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -1266,7 +1266,7 @@ class JewelController extends SiteController {
             }
 
 
-            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ca  = CrystalAsset::getInstance();
             $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:

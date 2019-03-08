@@ -897,6 +897,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * 排行榜状态
+     * @return string
+     */
     public function actionAwardstatus() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -904,7 +908,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
@@ -937,7 +941,7 @@ class JewelController extends SiteController {
                     $working       = $awardmodel->awardWorking();
                     $left          = $working ? 0 : $awardmodel->awardLefttime();
                     $ret['left']   = ($left && isset($left['left'])) ? intval($left['left']) : 0;
-                    $ret['status'] = -1; //活动进行中
+                    $ret['status'] = -1; //活动未开始
                 }
                 $ret['id'] = $id;
             } catch (Exception $ex) {
@@ -955,7 +959,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
@@ -1069,7 +1073,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
-                $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
+                $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
@@ -1135,8 +1139,9 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
+                    $ret['id'] = date('Ymd');
                     $ret['top'] = $award['top'];
-                    $bet = $awardmodel->getUserBet($userid, $award['id']);
+                    $bet = $awardmodel->getUserBet($userid, $ret['id']);
                     $mye = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
@@ -1148,7 +1153,6 @@ class JewelController extends SiteController {
                         $ret['left']   = $lefttime;
                         $ret['status'] = 1; //活动进行中
                     }
-                    $ret['id'] = date('Ymd');
                 } elseif ($last) {
                     $working    = $awardmodel->awardWorking();
                     $ret['top'] = $lastaward['top'];
@@ -1182,12 +1186,12 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $userid = $this->get_user_id();
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1" . CrystalAsset::SUPPORT_CRYPTO);
             }
-            $userid = $this->get_user_id();
             $ca     = CrystalAsset::getInstance();
             $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
             switch ($ret['r']) {

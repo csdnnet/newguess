@@ -37,17 +37,13 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    public static $OSS_CRYSTAL_ACTION = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS => 'gxcminer',
-    );
+    public static $OSS_CRYSTAL_ACTION = 'gxcminer';
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PRIVATE_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PRIVATE KEY-----
+    public static $OSS_CRYSTAL_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
 MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDb10GplEeqtUA/
 1DokUeUE7mdDaAMxWppoDPv2R9ge1CxuyViLJK+VZgftuZAzblL6cFIHEvkf0NN2
 xQlyjmVDgfNt0UkLNbsFiF2UcpKl7IZKfPsLcQhRrrqF1wDfx8u0xCwTV10ixFtQ
@@ -75,15 +71,13 @@ UGxGFCFmn1QB3z5kZO8uoCK8TvoEErCXcZZpDUjAoBQGCT/h3UdAw0RSTOgc02Ji
 b9ZYZz0PLPFzE69aLeVl/wS6vTwPKkiltC39OgHXshFa/3hk1542buhN9g4Ej2F9
 H8Od6FpR3G8+B3khagwl0w==
 -----END PRIVATE KEY-----"
-    );
+    ;
 
     /**
      *
      * the private key
      */
-    public static $OSS_CRYSTAL_PUBLIC_KEY = array(
-        self::OSS_CRYSTAL_GAME_JEWEL_GUESS =>
-        "-----BEGIN PUBLIC KEY-----
+    public static $OSS_CRYSTAL_PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA29dBqZRHqrVAP9Q6JFHl
 BO5nQ2gDMVqaaAz79kfYHtQsbslYiySvlWYH7bmQM25S+nBSBxL5H9DTdsUJco5l
 Q4HzbdFJCzW7BYhdlHKSpeyGSnz7C3EIUa66hdcA38fLtMQsE1ddIsRbUJMyc6Xb
@@ -92,7 +86,8 @@ zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
 CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
 3wIDAQAB
 -----END PUBLIC KEY-----"
-    );
+
+    ;
 
     /**
      * pay type
@@ -104,17 +99,13 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * settlement action by pay type
      */
 
-    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/add',
-    );
+    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = 'crystal/add';
 
     /**
      *
      * query typy by pay type
      */
-    public static $OSS_CRYSTAL_QUERY_ACTION = array(
-        self::OSS_CRYSTAL_PAY_CRYSTAL => 'crystal/query',
-    );
+    public static $OSS_CRYSTAL_QUERY_ACTION = 'crystal/query';
 
     /**
      *
@@ -145,22 +136,18 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * action pay type 
      */
     public $pay_type         = null;
-    private static $instance = [];
+    private static $instance = null;
 
     /**
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
-    public static function getInstance($typeid = 0) {
-        if (!isset(self::$OSS_CRYSTAL_ACTION[$typeid]) || !isset(self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid])) {
-            throw new Exception("OSS CRYSTAL Action id or private key type={$typeid} is undefined!");
-        }
-        if (!isset(self::$instance[$typeid])) {
+    public static function getInstance() {
+        if (!isset(self::$instance)) {
             $instance              = new CrystalAsset();
-            $instance->appid       = self::$OSS_CRYSTAL_ACTION[$typeid];
-            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY[$typeid];
-            $instance->typeid      = intval($typeid);
+            $instance->appid       = self::$OSS_CRYSTAL_ACTION;
+            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY;
             $domain                = Yii::$app->params['gxc_pay_domain'];
             $domains               = [];
             if (!is_array($domain)) {
@@ -168,10 +155,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             } else {
                 $domains = $domain;
             }
-            $instance->oss_domain    = $domains;
-            self::$instance[$typeid] = $instance;
+            $instance->oss_domain = $domains;
+            self::$instance       = $instance;
         }
-        return self::$instance[$typeid];
+        return self::$instance;
     }
 
     /**
@@ -273,10 +260,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         return 0;
     }
 
-    const HAVEST_TYPE_PAY      = 1;
-    const HAVEST_TYPE_WITHDRAW = 2;
-    const HAVEST_TYPE_PUT      = 3;
-    const HAVEST_TYPE_GET      = 4;
+    const HAVEST_TYPE_PAY          = 1;
+    const HAVEST_TYPE_WITHDRAW     = 2;
+    const HAVEST_TYPE_PUT          = 3;
+    const HAVEST_TYPE_GET          = 4;
     const HAVEST_TYPE_SHARED_AWARD = 5;
     const HAVEST_TYPE_RETURN_AWARD = 6;
 
