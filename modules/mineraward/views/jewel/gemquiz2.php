@@ -593,7 +593,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['will'] + 'GXC'"></td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
                                 </tr>
                             </tbody>
                         </table>
