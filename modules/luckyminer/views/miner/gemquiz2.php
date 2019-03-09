@@ -77,7 +77,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/luckyminer/miner/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
-                <i class="notice-icon" ></i>
+                <i class="notice-icon" @click="showNoticePop"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -566,6 +566,39 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">公告</div>
+                    <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="noticeTitle"></p>
+                        <p v-html="noticenotice"></p>
+                        <p v-html="'公告时间：'+ formatDateTime(noticetime)"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">指数</th>
+                                    <th class="row-cell-x">额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in noticeList">
+                                    <td class="row-cell-x" v-html="value['id']"></td>
+                                    <td class="row-cell-x" v-html="value['index']"></td>
+                                    <td class="row-cell-x" v-html="value['reward']"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

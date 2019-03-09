@@ -82,6 +82,12 @@
             rankId: null, //排行榜日期
             rankList: [],
 
+            /** [game notice] */
+            noticeList: [],
+            noticenotice: null,
+            noticetime: null,
+            noticetitle: null,
+
             /** [game status] */
             isRe: false,
             isGemHint: false,
@@ -115,6 +121,7 @@
             isShowValidatePop: false,
             isShowHValidatePop: false,
             isShowRankPop: false,
+            isShowNoticePop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -858,7 +865,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-
+                                data.data.list = self.noticeList;
+                                data.data.notice = self.noticenotice;
+                                data.data.time = self.noticetime;
+                                data.data.title = self.noticetitle;
                                 break;
                             default:
                         }
@@ -1109,6 +1119,10 @@
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
+            },
+            showNoticePop: function(){
+                this.isShowNoticePop = true;
+                this.getNotice();
             },
         }
     });
