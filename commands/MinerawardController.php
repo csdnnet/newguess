@@ -911,11 +911,9 @@ class MinerawardController extends Controller {
 
     private function runEndExt($roundid, $turnid) {
         try {
-            if (class_exists('TGuessJewelTopAward')) {
                 $topawardmodel = TGuessJewelTopAward::model();
                 $topawardmodel->setToplist();
                 unset($topawardmodel);
-            }
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
@@ -972,35 +970,7 @@ class MinerawardController extends Controller {
         }
     }
 
-    public function actionRebug2($roundid) {
-        //结算已经结束，进入返奖、统计、准备下局环境过程
-        $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
-        //轮统计
-        $sql        = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . "   WHERE roundid={$roundid}";
-        $roundtotal = TGuessJewelRoundTotal::getDb()->createCommand($sql)->queryOne();
-        try {
-            $resultlist  = '';
-            $str         = date('H:i:s') . " \t" . " resultlist error!\n";
-            $sql         = "select resultboxid from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND status=" . TGuessJewelRound::STATUS_GAME_OVER . " order by turnid asc";
-            $resultarray = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-            if ($resultarray && count($resultarray)) {
-                foreach ($resultarray as $i => $item) {
-                    $resultlist .= $item['resultboxid'];
-                }
-            }
-            unset($resultarray);
-            $transaction = TGuessJewelRoundTotal::getDb()->beginTransaction();
 
-            $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}' where roundid={$roundid}";
-            TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
-            $transaction->commit();
-        } catch (Exception $ex) {
-            if ($transaction) {
-                $transaction->rollback();
-            }
-            $str = "在第{$roundid}轮 ，系统进行本轮数据统计时发生错误！缘由：" . json_encode($ex->getMessage()) . "\n";
-        }
-    }
 
     public function actionRebug3() {
         //结算已经结束，进入返奖、统计、准备下局环境过程
