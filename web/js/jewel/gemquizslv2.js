@@ -82,6 +82,12 @@
             rankId: null, //排行榜日期
             rankList: [],
 
+            /** [game notice] */
+            noticeList: [],
+            noticeNotice: null,
+            noticeTime: null,
+            noticeTitle: null,
+
             /** [game status] */
             isRe: false,
             isGemHint: false,
@@ -115,6 +121,7 @@
             isShowValidatePop: false,
             isShowHValidatePop: false,
             isShowRankPop: false,
+            isShowNoticePop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -168,7 +175,6 @@
             this.getVoucherList();
 
             this.getNewBlockId();
-            this.getNotice();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -858,7 +864,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-
+                                self.noticeList = data.data.list;
+                                self.noticeNotice = data.data.notice;
+                                self.noticeTime = data.data.time;
+                                self.noticeTitle = data.data.title;
                                 break;
                             default:
                         }
@@ -1109,6 +1118,10 @@
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
+            },
+            showNoticePop: function(){
+                this.isShowNoticePop = true;
+                this.getNotice();
             },
         }
     });

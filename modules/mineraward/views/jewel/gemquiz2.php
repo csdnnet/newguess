@@ -473,7 +473,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
         <!-- 本场结果-遗憾 -->
         <div class="quiz-pop ngetGem z-1001" style="display:none;" v-show="isShowNGetGemPop">
             <div class="g-popwp">
-                <div class="g-pop-main-mid g-pop-main-mid-noget">
+                <div class="g-pop-main-mid g-pop-main-mid-noget ">
                     <div class="quiz-pop-result">
                         <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
@@ -568,6 +568,40 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 </div>
             </div>
         </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">公告</div>
+                    <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="noticeTitle"></p>
+                        <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
+                        <p v-html="noticeNotice" style="text-align: left;"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">指数</th>
+                                    <th class="row-cell-x">额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in noticeList">
+                                    <td class="row-cell-x" v-html="value['id']"></td>
+                                    <td class="row-cell-x" v-html="value['index']"></td>
+                                    <td class="row-cell-x" v-html="value['reward']"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
             <div class="g-popwp">

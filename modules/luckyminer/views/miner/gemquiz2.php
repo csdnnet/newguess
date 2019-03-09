@@ -377,7 +377,6 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     </ul>
                     <div class="confirmAuto" @click="emitSettingFun">确认</div>
                     <a class="g-close helpHintBtn" @click="showAutoInfo=false,closeAutominer()"></a>
-
                 </div>
             </div>
         </div>
@@ -578,8 +577,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
                     <div class="g-pop-rank-con">
                         <p v-html="noticeTitle"></p>
-                        <p v-html="noticeNotice" style="text-align: left;"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
+                        <p v-html="noticeNotice" style="text-align: left;"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
