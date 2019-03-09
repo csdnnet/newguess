@@ -33,7 +33,6 @@ class TGameFollow extends CGameActiveRecord {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
                 'userid'  => 'int(11)',
-                'type'    => "int(11) DEFAULT '1'",
                 'cost'    => 'decimal(20,2)',
                 'des'     => 'text CHARACTER SET utf8',
                 'ctime'   => 'int(11)',
@@ -56,8 +55,8 @@ class TGameFollow extends CGameActiveRecord {
         self::TYPE_LUCK_AWARD_FAILED => '幸运奖返奖失败',
     );
 
-    public static function saveFollow($userid, $devtype, $number, $type = 0, $orderid = -1) {
-        $cost = intval($number);
+    public static function saveFollow($userid, $number, $type = 0, $orderid = -1) {
+        $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
         }
@@ -70,9 +69,13 @@ class TGameFollow extends CGameActiveRecord {
             $tablename = self::tableName();
             $uid       = intval($userid);
             $time      = time();
-            $sql       = "insert into {$tablename}(userid, cost,des,ctime,orderid)VALUE ({$uid},{$cost},'{$description}',{$time},'{$orderid}')";
-
-            $cmd = self::getDb()->createCommand($sql);
+            $sql       = "insert into {$tablename}(userid, cost,des,ctime,orderid)VALUE (:userid, :cost,:des,:ctime,:orderid)";
+            $cmd       = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":userid", $uid);
+            $cmd->bindParam(":cost", $cost);
+            $cmd->bindParam(":des", $description);
+            $cmd->bindParam(":ctime", $time);
+            $cmd->bindParam(":orderid", $orderid);
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {

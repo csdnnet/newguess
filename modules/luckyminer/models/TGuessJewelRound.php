@@ -17,6 +17,7 @@ use yii\base\Exception;
  */
 class TGuessJewelRound extends CGameActiveRecord {
 
+    const GAME_NAME = "mineraward";
     /**
      * @return string the associated database table name
      */
@@ -27,6 +28,11 @@ class TGuessJewelRound extends CGameActiveRecord {
     const STATUS_GAME_STATISED        = 3;
     const STATUS_GAME_OVER            = 4;
     const MAXROUNDID                  = 100;
+    const DEALTA_SELETEMENT_BLOCK_NUM = 1;
+    const REWARD_SCALE                = 0.97; //返奖比例，0.03为平台收入
+    const REWARD_SHARED_SCALE         = 0.002; //邀请奖励比例，0.002发给邀请人
+    const MIN_BET = 0.5;
+    CONST MAX_BET = 100;
 
     public static function tableName() {
         return self::getTableName();
@@ -45,7 +51,6 @@ class TGuessJewelRound extends CGameActiveRecord {
                 $db->createCommand()->createTable($tableName, array(
                     'roundid'            => "int(11) NOT NULL  COMMENT 'Round ID'",
                     'turnid'             => "int(11) NOT NULL  COMMENT 'Turn ID'",
-                    'resultboxid'        => "int(3) DEFAULT '0' COMMENT '开箱结果 1-4'",
                     'box1chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box1 概率'",
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
@@ -101,11 +106,28 @@ class TGuessJewelRound extends CGameActiveRecord {
     public static function getLastResultRound() {
         $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(__METHOD__ . 'lastresultround');
-        if (!$comresult) {
-            $sql       = "select * from " . self::tableName() . " order by roundid desc,turnid desc limit 1";
+        if (!$comresult || TGuessJewelRound::STATUS_GUESSING != intval($comresult['status'])) {
+            $sql       = "select * from " . self::tableName() . " where status>-1 order by roundid desc,turnid desc limit 1";
             $command   = self::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
             $filecache->set(__METHOD__ . 'lastresultround', $comresult, 1);
+        }
+        return $comresult;
+    }
+
+    /**
+     * 获取最后一局信息
+     * @return type
+     */
+    public static function getLastRound($fresh = false) {
+        $filecache = Yii::$app->redisCache;
+        $key       = __METHOD__ . 'lastround';
+        $comresult = $filecache->get($key);
+        if (!$comresult || $fresh) {
+            $sql       = "select * from " . self::tableName() . " order by roundid desc,turnid desc limit 1";
+            $command   = self::getDb()->createCommand($sql);
+            $comresult = $command->queryOne();
+            $filecache->set($key, $comresult, 1);
         }
         return $comresult;
     }
@@ -118,13 +140,13 @@ class TGuessJewelRound extends CGameActiveRecord {
      */
     public static function getRound($roundid, $turnid) {
         $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ . $roundid . $turnid;
+        $key       = __METHOD__ . "_" . $roundid . "_" . $turnid;
         $comresult = $filecache->get($key);
         if (!$comresult) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
             $command   = TGuessJewelRound::getDb()->createCommand($sql);
             $comresult = $command->queryOne();
-            $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 * 60 : 1);
+            $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 : 1);
         }
         return $comresult;
     }

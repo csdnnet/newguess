@@ -65,4 +65,17 @@ class TGameConfig extends ActiveRecord {
         return Yii::$app->db_luckyminer;
     }
 
+    public static function getConfig() {
+        $filecache        = \Yii::$app->redisCache;
+        $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
+        if (!$guessjewelconfig) {
+            $gamename         = self::GAME_NAME;
+            $sql              = "select * from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
+            $command          = TGameConfig::getDb()->createCommand($sql);
+            $command->bindParam(":gamename", $gamename);
+            $guessjewelconfig = $command->queryOne();
+            $filecache->set(self::GAME_NAME . 'config', $guessjewelconfig, 1);
+        }
+        return $guessjewelconfig;
+    }
 }
