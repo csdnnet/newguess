@@ -81,7 +81,7 @@ class VoucherController extends SiteController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -278,8 +278,9 @@ class VoucherController extends SiteController {
                 return $ret;
             }
             $list    = VoucherList::getListByUserId($user_id);
-            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
-            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id}";
+            $can_use = 0;//VoucherList::dateUsed($user_id) ? 0 : 1;
+	    $time = time();
+            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>".$time;
             $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
             if (!$history || count($history) < 1) {
                 $can_use = 0;

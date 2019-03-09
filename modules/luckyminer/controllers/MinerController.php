@@ -122,14 +122,12 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 ];
             }
             try {
-                $userid     = $this->get_user_id();
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                $command    = TGuessJewelRound::getDb()->createCommand($sql);
-                $guessJewel = $command->queryOne();
+                $userid = $this->get_user_id();
 
-                $bldid = $this->getBlockId();
+                $guessJewel = TGuessJewelRound::getRound($roundid, $turnid);
+                $bldid      = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -218,7 +216,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                            $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                             break;
                                         }
                                     case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
@@ -274,7 +272,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                 $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
-                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                        $ret = array('r' => -99, 'rd' => '本局未开始');                // 'expire' => $jewel->expire, //超时时间校对
                     }
                 }
 
@@ -325,7 +323,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS, CrystalAsset::OSS_CRYSTAL_PAY_CRYSTAL);
+                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -341,8 +339,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     $cost  = 0 - $money;
 
                     if (!!$comresult && $comresult['status'] == $status) {
-                        if ((floatval($comresult["box1"]) + $id1 > 100) || (floatval($comresult["box2"]) + $id2 > 100) ||
-                                (floatval($comresult["box3"]) + $id3 > 100) || floatval($comresult["box4"]) + $id4 > 100) {
+                        if ((floatval($comresult["box1"]) + $id1 > 100) || (floatval($comresult["box2"]) + $id2 > 100) || (floatval($comresult["box3"]) + $id3 > 100) || floatval($comresult["box4"]) + $id4 > 100) {
                             return $ret = [
                                 'r'  => -1,
                                 'rd' => '单局每个矿石最高投入为100'
@@ -410,7 +407,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                         '2' => (floatval($result['box2'])),
                                         '3' => (floatval($result['box3'])),
                                         '4' => (floatval($result['box4'])),
-                                ]];
+                                    ]
+                                ];
                             } else {
                                 $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                             }
@@ -568,21 +566,15 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
 
             try {
                 $filecache = Yii::$app->redisCache;
-                $comresult = TGuessJewelRound::getLastResultRound();
+
+                $comresult = TGuessJewelRound::getLastRound();
 
                 if ($comresult && isset($comresult['roundid'])) {
                     $status = intval($comresult['status']);
                     $tid    = $comresult['turnid'];
                     $rid    = $comresult['roundid'];
 
-                    $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
-                    if (!$guessjewelconfig) {
-                        $gamename         = self::GAME_NAME;
-                        $sql              = "select status,income from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-                        $command          = TGameConfig::getDb()->createCommand($sql);
-                        $guessjewelconfig = $command->queryOne();
-                        $filecache->set(self::GAME_NAME . 'config', $guessjewelconfig, 1);
-                    }
+                    $guessjewelconfig = TGameConfig::getConfig();
 
                     if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
                         if (!$guessjewelconfig || !$guessjewelconfig['status']) {
@@ -603,8 +595,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
                             $lastsult = $command->queryOne();
                         }
-
-                        $ret = array(
+                        $status = intval($lastsult['status']);
+                        $tid    = $lastsult['turnid'];
+                        $rid    = $lastsult['roundid'];
+                        $ret    = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
@@ -643,10 +637,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
                             'blockid'               => $bldid,
-                            'start_blockid'         => $comresult['start_block'] ? intval($comresult['start_block']) : 0,
-                            'end_block'             => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no']) : 0,
-                            'settlement_block'      => $comresult['start_block'] ? intval($comresult['start_block'] + $comresult['expire_block_no'] + 1) : 0,
-                            'settlement_block_info' => ($comresult['settlement_block']),
+                            'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
+                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + 1) : 0,
+                            'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
@@ -667,6 +661,14 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
         }
+        return $ret;
+    }
+
+    public function actionBlockId() {
+        $bldid          = $this->getBlockId();
+        $ret['r']       = 0;
+        $ret['rd']      = "OK";
+        $ret['blockid'] = $bldid;
         return $ret;
     }
 
@@ -694,7 +696,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             $result  = $command->queryOne();
 
             $turn = $result ?
-                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
+                '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
         return $turn;
@@ -798,7 +801,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $info             = GXCApi::getUserInfo($item['userid']);
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -824,7 +827,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -877,17 +880,20 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 $cache = Yii::$app->redisCache;
                 $asset = $cache->get(__FUNCTION__ . $userid);
                 if (!$asset) {
-                    $asset = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS)->getAssertByUserid($userid);
+                    $asset = CrystalAsset::getInstance()->getAssertByUserid($userid);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
-                $ret = ($asset && $asset['r'] == 0) ? array('crypto' => floor(floatval($asset['crypto']) * 1000) / 1000, 'r' => 0, 'rd' => 'ok') : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
+                $ret = ($asset && $asset['r'] == 0) ? array(
+                    'crypto' => floor(floatval($asset['crypto']) * 100) / 100, 'r'      => 0,
+                    'rd'     => 'ok'
+                        ) : array('crypto' => 0, 'r' => -1, 'rd' => 'get failed！');
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
-        if ($ret['r'] != 0 || (microtime(TRUE) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
+        if ($ret['r'] != 0 || (microtime(true) - $start) > 2000) {
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         return $ret;
     }
@@ -947,6 +953,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         return $ret;
     }
 
+    /**
+     * 
+     * @return string|int
+     */
     public function actionAwardlist() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -965,6 +975,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     $lastrecord = $awardmodel->getLastRecord();
                     $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
                 }
+                $config  = TGameConfig::getConfig();
+                $pool    = $config['income'];
                 $working = $awardmodel->awardWorking();
                 if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
                     $lastround = TGuessJewelRound::getLastResultRound();
@@ -982,7 +994,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                             'nickname' => $user['nickname'],
                                             'userid'   => $user['userid'],
                                             'bet'      => floatval($this->exchangeFunc($user['bet'])),
-                                            'will'     => $user['will']
+                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -995,7 +1007,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
                     $left     = $awardmodel->awardLefttime();
-                    $lefttime = ($left && isset($left['working']) && $left['working'] == 1 ) ? intval($left['left']) : 0;
+                    $lefttime = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
                     if ($lefttime < 0) {
                         $lefttime = (180 + $lefttime) > 0 ? (180 + $lefttime) : 0;
                         $status   = 2; //等待结算
@@ -1106,6 +1118,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     }
                 }
 
+                $config = TGameConfig::getConfig();
+                $pool   = $config['income'];
                 if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
@@ -1122,7 +1136,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                             "userid"   => $user['userid'],
                                             'nickname' => $user['nickname'],
                                             'bet'      => intval($this->exchangeFunc($user['bet'])),
-                                            'will'     => $user['will']
+                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1134,9 +1148,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
+                    $ret['id']  = date('Ymd');
                     $ret['top'] = $award['top'];
-                  $bet = $awardmodel->getUserBet($userid, $award['id']);
-                    $mye = intval($this->exchangeFunc(floatval($bet)));
+                    $bet        = $awardmodel->getUserBet($userid, $ret['id']);
+                    $mye        = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
                     $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
@@ -1147,7 +1162,6 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         $ret['left']   = $lefttime;
                         $ret['status'] = 1; //活动进行中
                     }
-                    $ret['id'] = date('Ymd');
                 } elseif ($last) {
                     $working    = $awardmodel->awardWorking();
                     $ret['top'] = $lastaward['top'];
@@ -1187,7 +1201,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1GXC");
             }
-            $ca  = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $ca  = CrystalAsset::getInstance();
             $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
@@ -1222,8 +1236,16 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 return array('r' => -2, 'rd' => "提现额小于1，无法提现");
             }
             $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+
+            $server = new CFrequency();
+            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW, $userid)) {
+                $ret = array('r' => 403, 'rd' => '提现每分钟只允许操作1次');
+                return $ret;
+            }
+
+
+            $ca  = CrystalAsset::getInstance();
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
             switch ($ret['r']) {
                 case 0:
                     return array('r' => 0, 'rd' => "OK");
@@ -1245,7 +1267,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             $userid = $this->get_user_id();
             $result = TGameUser::getDetailInfo($userid);
             if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => $result['headimg']];
+                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
             }
             return ['r' => -1, 'rd' => "Get user info failed"];
         }
@@ -1303,9 +1325,6 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
     public function actionHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $begin = floatval($this->getRequestParam('default', 'begin', 0));
-            $size  = floatval($this->getRequestParam('default', 'size', 0));
-
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
@@ -1344,7 +1363,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and extint>0 group by extint";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
 
-                if ($result) {
+                if ($result && count($result)) {
                     foreach ($result as $i => $value) {
                         $rst['userid']      = $value['userid'];
                         $rst['sharedaward'] = $value['sharedaward'];
@@ -1359,7 +1378,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 $time   = strtotime("-1 month", time());
                 $sql    = "select extint as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint>0 group by extint";
                 $result = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                if ($result) {
+                if ($result && count($result)) {
                     foreach ($result as $i => $value) {
                         $rst['userid']      = $value['userid'];
                         $rst['sharedaward'] = $value['sharedaward'];
@@ -1398,7 +1417,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                     $time    = strtotime("-1 month", time());
                     $sql     = "select roundid,turnid,cost,extint as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and extint={$shareid} order by ctime desc limit 30";
                     $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                    if ($lrecord) {
+                    if ($lrecord && count($lrecord)) {
                         foreach ($lrecord as $id => $value) {
                             $lastrecord[] = $value;
                         }
@@ -1432,6 +1451,30 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
         }
         return $ret;
+    }
+
+    /**
+     * Notice
+     * @return type
+     */
+    public function actionNotice() {
+        $list = [
+            ['id' => 1, 'index' => 1, 'reward' => 100],
+            ['id' => 2, 'index' => 2, 'reward' => 50],
+            ['id' => 3, 'index' => 3, 'reward' => 50],
+            ['id' => 4, 'index' => 4, 'reward' => 10]
+        ];
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' =>
+            [
+                'title'  => "测试",
+                'time'   => time(),
+                'notice' => "ceshi",
+                'list'   => $list
+            ]
+        ];
     }
 
     /**

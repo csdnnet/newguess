@@ -33,14 +33,21 @@ class GXCApi {
     }
 
     public static function getCheckToken($token) {
-        $curl = new \linslin\yii2\curl\Curl();
-        $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
-        $info = $curl->get($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            return $info;
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . $token;
+        $info  = $cache->get($key);
+        if (!$info) {
+            $curl = new \linslin\yii2\curl\Curl();
+            $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
+            $info = $curl->get($url);
+            if ($info) {
+                $info = json_decode($info, true);
+                $cache->set($key, $info, 10);
+                return $info;
+            }
         }
-        return false;
+
+        return $info;
     }
 
     /**

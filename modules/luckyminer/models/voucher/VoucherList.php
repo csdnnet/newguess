@@ -134,7 +134,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $cmd->bindParam(":utime", $stime);
         $cmd->bindParam(":etime", $etime);
         $all   = $cmd->queryOne();
-        return $all ? TRUE : FALSE;
+        return $all && count($all) > 0 ? TRUE : FALSE;
     }
 
     /**

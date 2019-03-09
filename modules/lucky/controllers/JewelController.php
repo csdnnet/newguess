@@ -1456,7 +1456,7 @@ class JewelController extends SiteController {
             'rd'   => "OK",
             'data' =>
             [
-                'title'  => "测试",
+                'title'  => "贡献榜",
                 'time'   => time(),
                 'notice' => "ceshi",
                 'list'   => $list
