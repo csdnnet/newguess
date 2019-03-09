@@ -23,6 +23,7 @@
         getAward: "/" + gamename + "/jewel/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/jewel/awardlist" + interfaceDebug,       //排行榜结算数据
         getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
+        getNotice: "/" + gamename + "/jewel/notice" + interfaceDebug, //获得公告
     };
 
     var oTimeout = {
@@ -168,7 +169,7 @@
             this.getVoucherList();
 
             this.getNewBlockId();
-
+            this.getNotice();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -843,6 +844,23 @@
                                 self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+
                                 break;
                             default:
                         }
