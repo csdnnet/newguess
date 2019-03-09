@@ -126,7 +126,6 @@ class JewelController extends SiteController {
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $money   = floatval($this->getRequestParam('default', 'crypto', 0));
 
-            \Yii::error(__LINE__ . " cost:" . (microtime(true) - YII_BEGIN_TIME) . "s\n", "debug\info");
             $userid = $this->get_user_id();
             if ($money < TGuessJewelRound::MIN_BET) {
                 return $ret = [
@@ -1445,20 +1444,21 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionNotice() {
-        $list = [
-            ['id' => 1, 'index' => 1, 'reward' => 100],
-            ['id' => 2, 'index' => 2, 'reward' => 50],
-            ['id' => 3, 'index' => 3, 'reward' => 50],
-            ['id' => 4, 'index' => 4, 'reward' => 10]
-        ];
+//        $list = [
+//            ['id' => 1, 'index' => 1, 'reward' => 100],
+//            ['id' => 2, 'index' => 2, 'reward' => 50],
+//            ['id' => 3, 'index' => 3, 'reward' => 50],
+//            ['id' => 4, 'index' => 4, 'reward' => 10]
+//        ];
+        $list = [];
         return [
             'r'    => 0,
             'rd'   => "OK",
             'data' =>
             [
-                'title'  => "贡献榜",
-                'time'   => time(),
-                'notice' => "ceshi",
+                'title'  => "",
+                'time'   => strtotime("2019-03-10 10:00:00"),
+                'notice' => "",
                 'list'   => $list
             ]
         ];

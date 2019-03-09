@@ -5,14 +5,14 @@
  * All controller classes for this application should extend from this base class.
  */
 
-namespace app\modules\v1\components;
+namespace app\modules\eoschain\components;
 
 use yii\web\Controller;
 use app\models\CUtil;
 use Yii;
-use app\modules\v1\models\TGameUser;
-use app\modules\v1\models\GXCApi;
-use app\modules\v1\models\CrystalAsset;
+use app\modules\eoschain\models\TGameUser;
+use app\modules\eoschain\models\GXCApi;
+use app\modules\eoschain\models\CrystalAsset;
 
 /**
  * 继承自框架的控制器类，增加了session校验、鉴权功能

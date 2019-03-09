@@ -7,7 +7,7 @@
  * Time: 18:21
  */
 
-namespace app\modules\v1\models;
+namespace app\modules\eoschain\models;
 
 use Yii;
 use \Exception;

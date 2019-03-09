@@ -120,8 +120,8 @@ class EOSBlockService extends \app\models\BlockService {
                 $info = json_decode($info_base, true);
                 if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
                     $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
-                    if (microtime(TRUE) - $time < 2 * $this->deltaBlockTime()) {
-                        return ['blockId' => $info['head_block_num'], 'blockHash' => $info['head_block_id'], 'blockTime' => $time];
+                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
+                        return $info; //['blockId' => $info['head_block_num'], 'blockHash' => $info['head_block_id'], 'blockTime' => $time];
                     }
                 }
             }
@@ -130,28 +130,43 @@ class EOSBlockService extends \app\models\BlockService {
     }
 
     /**
-     * 获取最新区块信息，优先从EOSPARK获取，其次从超级节点获取
+     * 获取最新区块信息
      * @return type
      */
-    public function getLatestBlock() {
-        $apikey = \Yii::$app->params['eospark_api_key'];
-        $url    = "https://api.eospark.com/api?module=block&action=get_latest_block&apikey={$apikey}";
-        for ($i = 0; $i < 5; $i++) {
+    public function getLatestBlockInfo() {
+        $key  = __METHOD__ . "_get_info";
+        $data = $this->getCache($key);
+        if ($data || (microtime(TRUE) - $data['cache_time'] > 0.4)) {
+            $data      = FALSE;
+            $apikey    = \Yii::$app->params['eospark_api_key'];
+            $url       = "https://api.eospark.com/v1/chain/get_info?apikey={$apikey}";
             $info_base = $this->curl->get($url);
             if ($info_base) {
                 $info = json_decode($info_base, true);
-                if ($info && $info['errno'] == 0 && !isset($info['data']['code'])) {
-                    $data = $info['data'];
-                    $time = $this->get_date_format($data['timestamp']); //$info['block_num']
+                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
+                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
                     if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
-                        return ['blockId' => $data['block_num'], 'blockHash' => $data['id'], 'blockTime' => $time];
+                        $data = $info;
                     }
                 }
             }
-            usleep(100000);
+            $data = $data ? $data : $this->getNewBlockInfoFromSuperPeer();
+            if ($data) {
+                $data['cache_time'] = microtime(TRUE);
+                $this->setCache($key, $data, 3);
+            }
         }
+        return $data;
+    }
 
-        return $this->getNewBlockInfoFromSuperPeer();
+    /**
+     * 获取最新区块信息，优先从EOSPARK获取，其次从超级节点获取  3bab306696b697fbedc6ae87d0235ec9
+     * @return type
+     */
+    public function getLatestBlock() {
+        $data = $this->getLatestBlockInfo();
+        $time = $this->get_date_format($data['head_block_time']); //$info['block_num']
+        return ['blockId' => $data['head_block_num'], 'blockHash' => $data['head_block_id'], 'blockTime' => $time];
     }
 
     /**

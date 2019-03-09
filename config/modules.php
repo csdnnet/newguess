@@ -13,4 +13,7 @@ return [
     'lucky'         => [
         'class' => 'app\modules\lucky\LuckyModule',
     ],
+    'v1'            => [
+        'class' => 'app\modules\eoschain\EoschainModule',
+    ],
 ];

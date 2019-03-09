@@ -110,7 +110,7 @@ class Curl
      * Default curl options
      */
     protected $_defaultOptions = [
-        CURLOPT_USERAGENT      => 'Yii2-Curl-Agent',
+        CURLOPT_USERAGENT      => 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36',
         CURLOPT_TIMEOUT        => 30,
         CURLOPT_CONNECTTIMEOUT => 30,
         CURLOPT_RETURNTRANSFER => true,

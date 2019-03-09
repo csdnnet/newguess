@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\v1\components;
+namespace app\modules\eoschain\components;
 
 use app\components\CRedis;
 use app\models\CUtil;
