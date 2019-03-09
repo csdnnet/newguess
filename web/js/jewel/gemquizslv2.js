@@ -221,6 +221,11 @@
                     }
                 }
             },
+            turnId: function(){
+                if(this.isShowRankPop){
+                    this.getAwardStatus();
+                }
+            },
             rankTimeLeft: function(){
                 this.rankLeft = this.rankTimeLeft;
                 this.rankTimeDown();
@@ -251,10 +256,10 @@
                 }
             },
             isShowRankPop: function(){
-                clearInterval(oTimeout.rankRefresh);
-                if(this.isShowRankPop){
-                    oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
-                }
+                // clearInterval(oTimeout.rankRefresh);
+                // if(this.isShowRankPop){
+                //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
+                // }
             },
         },
         filters: {
