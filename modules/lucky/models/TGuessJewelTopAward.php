@@ -24,14 +24,15 @@ use app\models\CUtil;
  */
 class TGuessJewelTopAward extends CGameActiveRecord {
 
-    const STATUS_PREPARE    = 0;
-    const STATUS_PROGRESS   = 1;
-    const STATUS_SETTLEMENT = 2;
-    const STATUS_OVER       = 3;
-    const START_HOUR        = 20;
-    const END_HOUR          = 22;
-    const TOP_COUNT         = 10;
-    const AWARD_TOTAL_SCALE = 5; //奖励总奖池百分比例
+    const STATUS_PREPARE       = 0;
+    const STATUS_PROGRESS      = 1;
+    const STATUS_SETTLEMENTING = 2;
+    const STATUS_SETTLEMENT    = 3;
+    const STATUS_OVER          = 4;
+    const START_HOUR           = 20;
+    const END_HOUR             = 22;
+    const TOP_COUNT            = 10;
+    const AWARD_TOTAL_SCALE    = 5; //奖励总奖池百分比例
 
     public static $TOP_AWARD = array(//
         '1'  => 1.5,
@@ -396,7 +397,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     if ($status == self::STATUS_PREPARE && $hour >= $starthour) {
                         $start   = ($hour <= $endhour) ? time() : 0;
                         $end     = ($hour > $endhour) ? time() : 0;
-                        $st      = self::model()->awardWorking() ? self::STATUS_PROGRESS : (self::STATUS_SETTLEMENT);
+                        $st      = self::model()->awardWorking() ? self::STATUS_PROGRESS : (self::STATUS_SETTLEMENTING);
                         $sql     = "update " . self::getTableName() . " set toplist=:toplist,start=:start,status=:status,end=:end  where id=:id";
                         $command = self::getDb()->createCommand($sql);
                         $command->bindParam(":toplist", $toplist);
@@ -405,11 +406,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $command->bindParam(":end", $end);
                         $command->bindParam(":id", $id);
                         $command->execute();
-                    } else if ($status < self::STATUS_SETTLEMENT) {
+                    } else if ($status < self::STATUS_SETTLEMENTING) {
                         $sql     = "update " . self::getTableName() . " set toplist=:toplist,status=:status,end=:end  where id=:id";
                         $command = self::getDb()->createCommand($sql);
                         $command->bindParam(":toplist", $toplist);
-                        $st      = ($hour >= $endhour ? self::STATUS_SETTLEMENT : self::STATUS_PROGRESS);
+                        $st      = ($hour >= $endhour ? self::STATUS_SETTLEMENTING : self::STATUS_PROGRESS);
                         $command->bindParam(":status", $st);
                         $command->bindParam(":end", $ctime);
                         $command->bindParam(":id", $id);
@@ -433,7 +434,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
             if ($hour >= $endhour) {
                 try {
-                    $sql = "select status,toplist from " . self::getTableName() . " where id={$id} and status=" . self::STATUS_PROGRESS;
+                    $sql = "select status,toplist from " . self::getTableName() . " where id={$id} and status=" . self::STATUS_SETTLEMENTING;
                     $row = self::getDb()->createCommand($sql)->queryOne();
                     if ($row && isset($row['toplist']) && $row['toplist']) {
                         $this->settelment($id);
@@ -458,7 +459,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $dateid   = $id;
         $status   = self::STATUS_SETTLEMENT;
 
-        $sql     = "update " . self::getTableName() . " set status=:status where id=:id and status=" . self::STATUS_PROGRESS;
+        $sql     = "update " . self::getTableName() . " set status=:status where id=:id and status=" . self::STATUS_SETTLEMENTING;
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":status", $status);
         $command->bindParam(":id", $id);
@@ -515,7 +516,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     $result[$rank]['rank']    = $rank + 1;
                     $cost                     = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
                     $cost                     = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
-                    $r                        = $crystalassetinstance->harvest($user['userid'], CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $cost);
+                    $r                        = $crystalassetinstance->harvest($user['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
                     $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
                     $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : -1;
                     if ($r['r'] != 0) {
@@ -550,7 +551,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                     $tmpuser['luck']    = 1;
                     $cost               = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
                     $cost               = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
-                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $cost);
+                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
                     $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
                     $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
                     if ($r['r'] != 0) {
