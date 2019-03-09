@@ -1185,68 +1185,6 @@ class JewelController extends SiteController {
         return $ret;
     }
 
-    public function actionPay() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid = $this->get_user_id();
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1" . CrystalAsset::SUPPORT_CRYPTO);
-            }
-            $ca  = CrystalAsset::getInstance();
-            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
-            switch ($ret['r']) {
-                case 0:
-                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(true) - $start, 'info', __METHOD__);
-                    return $ret;
-                case 104:
-                    $ret = array('r' => -2, 'rd' => "余额不足");
-                    break;
-                case 105:
-                    $ret = array('r' => -2, 'rd' => "提现异常，请联系客服");
-                    break;
-                case 106:
-                    $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-                    break;
-                default:
-                    $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-                    break;
-            }
-            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(true) - $start, 'error', __METHOD__);
-            return $ret;
-        }
-        return $ret;
-    }
-
-    public function actionWithdraw() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
-            $crypto = floor($crypto * 1000) / 1000;
-            if ($crypto < 1) {
-                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
-            }
-            $userid = $this->get_user_id();
-            $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto);
-            switch ($ret['r']) {
-                case 0:
-                    return array('r' => 0, 'rd' => "OK");
-                case 104:
-                    return array('r' => -2, 'rd' => "余额不足");
-                case 105:
-                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
-                case 106:
-                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-            }
-            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-        }
-        return $ret;
-    }
-
     public function actionGetUserinfo() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
@@ -1256,19 +1194,6 @@ class JewelController extends SiteController {
                 return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
             }
             return ['r' => -1, 'rd' => "Get user info failed"];
-        }
-        return $ret;
-    }
-
-    public function actionGetCode() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid = $this->get_user_id();
-            $code   = TGameUser::getSharedCodeByUserid($userid);
-            if ($code) {
-                return ['r' => 0, 'rd' => "OK", 'code' => $code];
-            }
-            return ['r' => -1, 'rd' => "Get share code failed"];
         }
         return $ret;
     }
