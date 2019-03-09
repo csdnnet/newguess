@@ -401,8 +401,8 @@ html, body { height: 100%; }
 .autoQuizBox input:checked + span:after { content: '\2714'; position: absolute; font-size: 32px; left: 0; top: -6px; }
 
 /*.g-pop-rank { width: 750px; font-size: 22px; height: 1334px; }*/
-.g-pop-rank { width: 690px; font-size: 22px; height: 1100px; position: relative; }
-.g-pop-rank-list { height: 832px; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
+.g-pop-rank { width: 690px; font-size: 22px; height: 1200px; }
+.g-pop-rank-list { height: 932; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
 .g-pop-rank-list dl { padding: 5px 10px; }
 .g-pop-rank-list dt { line-height: 50px; font-size: 24px; }
 .g-pop-rank-list dd { line-height: 40px; font-size: 22px; }
@@ -411,7 +411,7 @@ html, body { height: 100%; }
 .g-pop-rank th { color: #666666; }
 .g-pop-rank td { color: #333333; }
 .g-pop-rank .row-cell-x { height: 80px; line-height: 80px; position: relative; width: 300px; }
-.g-pop-rank-title { height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
+.g-pop-rank-title { position: relative; height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
 .g-pop-rank-con { background-color: #ffffff; text-align: center; font-size: 26px; }
 .g-pop-rank-con p { height: auto; word-wrap:break-word; word-break:break-all; overflow: hidden; line-height: 60px; padding: 0 5px; }
 .g-pop-rank-con p:nth-child(n) { background-color: #f2f4f7; }
