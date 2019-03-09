@@ -19,6 +19,11 @@
         useVoucher: "/" + gamename + "/voucher/click" + interfaceDebug, //使用代金券
         getHistory: "/" + gamename + "/jewel/history" + interfaceDebug, //开奖历史
         getUserHistory: "/" + gamename + "/jewel/user-history" + interfaceDebug, //用户投入历史
+        getAwardStatus: "/" + gamename + "/jewel/awardstatus" + interfaceDebug, //排行榜状态
+        getAward: "/" + gamename + "/jewel/award" + interfaceDebug,       //排行榜实时数据
+        getAwardList: "/" + gamename + "/jewel/awardlist" + interfaceDebug,       //排行榜结算数据
+        getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
+        getNotice: "/" + gamename + "/jewel/notice" + interfaceDebug, //获得公告
     };
 
     var EOS_CONFIG = {
@@ -66,6 +71,8 @@
         getData: null,
         timeDown: null,
         getNewBlockId: null,
+        ranktimeDown: null,
+        rankRefresh: null,
     };
     var oNum = {
         reqErrDataRender: 0,
@@ -111,7 +118,17 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+            rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
+            rankLeft: null, //离开始（或结束）还有剩余时间，单位s
+            rankTimeLeft: null,
+            rankMy: null,  //我的指数（排行指数）
+            rankId: null, //排行榜日期
+            rankList: [],
 
+            noticeList: [],
+            noticeNotice: null,
+            noticeTime: null,
+            noticeTitle: null,
             /** [game status] */
             isRe: false,
             isGemHint: false,
@@ -144,6 +161,8 @@
             isShowValidatePop: false,
             isShowHValidatePop: false,
             isShowChooseLang: false,
+            isShowRankPop: false,
+            isShowNoticePop: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -235,7 +254,21 @@
             },
             curVarHistoryBlockTime: function () {
                 return JSON.parse(this.curVarHistory['settlement_block_info']).blockTime * 1000;
-            }
+            },
+            rankT1: function () {
+                switch (this.rankStatus) {
+                    case -1:
+                        return '未开始' + (this.rankLeft > 0 ? '还有' + formatLeftTimer(this.rankLeft) + '开始' : '');
+                    case 0:
+                        return '准备中...';
+                    case 1:
+                        return '进行中，距离结束还剩' + formatLeftTimer(this.rankLeft);
+                    case 2:
+                        return '结算中...';
+                    case 3:
+                        return '上期获奖名单';
+                }
+            },
         },
         watch: {
             sta: function () {
@@ -249,6 +282,15 @@
                         this.getPep();
                     }
                 }
+            },
+            turnId: function () {
+                if (this.isShowRankPop) {
+                    this.getAwardStatus();
+                }
+            },
+            rankTimeLeft: function () {
+                this.rankLeft = this.rankTimeLeft;
+                this.rankTimeDown();
             },
             autotimes: function (val, old) {
                 if (val > 2) {
@@ -274,7 +316,9 @@
                     this.showAutoInfo = false;
                     this.$refs.minerswitch.checked = false
                 }
-            }
+            },
+            isShowRankPop: function () {
+            },
         },
         filters: {
         },
@@ -294,7 +338,6 @@
                 this.winAfterCancell = this.$refs.autoQuiz.checked;
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;
-                ;
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
@@ -323,10 +366,9 @@
                 } else if (this.autotimes > 2) {
                     this.autotimes = 2.00;
                 } else {
-                    var array = val.split(".");
+                    var array = this.autotimes.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        val = array[0] + "." + array[1].substr(0, 2);
-                        this.autotimes = val;
+                        this.autotimes = array[0] + "." + array[1].substr(0, 2);
                     }
                 }
             },
@@ -370,9 +412,9 @@
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.hasTapNum_auto = self.turnId;
                             self.autoBetLock = false;
                             self.isShowLoading = false;
-                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBetLock = false;
@@ -874,6 +916,90 @@
                 this.isUseVoucherPoptip = false;
                 this.useVoucherReq(this.typeId, this.canUseVoucherCode);
             },
+            getAwardStatus: function () {
+                var self = this;
+                self.$http.post(oInterface.getAwardStatus, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankStatus = data.status;
+                                self.rankMy = data.my;
+                                if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.getAward();
+                                } else {
+                                    self.getAwardList();
+                                }
+                                self.rankId = data.id;
+                                self.rankTimeLeft = data.left;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getAward: function () {
+                var self = this;
+                self.$http.post(oInterface.getAward, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankMy = data.my;
+                                self.rankList = data.top;
+                                self.rankTimeLeft = data.left;
+                                self.rankId = data.id;
+                                self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.getAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.rankMy = data.my;
+                                self.rankList = data.top;
+                                self.rankTimeLeft = data.left;
+                                self.rankId = data.id;
+                                self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+                                self.noticeList = data.data.list;
+                                self.noticeNotice = data.data.notice;
+                                self.noticeTime = data.data.time;
+                                self.noticeTitle = data.data.title;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
             /*倒计时*/
             timeDown: function (time) {
                 clearTimeout(oTimeout.timeDown);
@@ -885,6 +1011,13 @@
                 time--;
                 this.timeLft = time;
                 oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
+            },
+            rankTimeDown: function () {
+                clearTimeout(oTimeout.ranktimeDown);
+                if (this.rankLeft <= 0)
+                    return false;
+                this.rankLeft--;
+                oTimeout.ranktimeDown = setTimeout(this.rankTimeDown, 1000);
             },
             /*改变状态*/
             changeStatus: function (sta) {
@@ -921,8 +1054,10 @@
                         this.textTipResult = lang_notpart;
                     }
                     this.isShowNGetGemPop = true;
+                    this.isShowGetGemPop = false;
                 } else {
                     this.isShowGetGemPop = true;
+                    this.isShowNGetGemPop = false;
                     isDev && console.log(this.my);
                     if (this.winAfterCancell) {
                         this.autoTap = false;
@@ -1116,7 +1251,21 @@
                 } else {
                     location.href = '/luckyeosminer/eos/index?lang=en';
                 }
-            }
+            },
+            filterRankIndex: function (index) {
+                if (index < 3) {
+                    return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
+                }
+                return (index + 1)
+            },
+            showRankPop: function () {
+                this.isShowRankPop = true;
+                this.getAwardStatus();
+            },
+            showNoticePop: function(){
+                this.isShowNoticePop = true;
+                this.getNotice();
+            },
         }
     });
 
@@ -1224,6 +1373,18 @@
             arrimg[i].src = arr[i];
             arrimg[i].onload = imgloadComplete;
         }
+    }
+    function formatLeftTimer(left) {
+        var days = parseInt(left / 60 / 60 / 24, 10);
+        var hours = parseInt(left / 60 / 60 % 24, 10);
+        var minutes = parseInt(left / 60 % 60, 10);
+        var seconds = parseInt(left % 60, 10);
+        var res = '';
+        res += (days > 0 ? days + "天" : '');
+        res += (hours > 0 ? hours + "小时" : '');
+        res += (minutes > 0 ? minutes + "分" : '');
+        res += seconds + "秒";
+        return res;
     }
 })(window);
 

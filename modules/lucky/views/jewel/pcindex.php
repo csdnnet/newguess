@@ -5,6 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
+(YII_DEBUG || $userid == 66655 || $userid == 65976) && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/lucky/publicpc.css';
 $bundler->css[] = 'css/lucky/gemquizpc.css';
 
@@ -123,6 +124,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
+	    <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -165,6 +167,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <a class="ticket-icon" href='/lucky/jewel/coupon<?php
                                                                             echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
                                                                             ?>' style="display: none;"></a>
+			<i class="notice-icon" @click="showNoticePop"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
@@ -722,6 +725,80 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">公告</div>
+                    <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="noticeTitle"></p>
+                        <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
+                        <p v-html="noticeNotice" style="text-align: left;"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">指数</th>
+                                    <th class="row-cell-x">额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in noticeList">
+                                    <td class="row-cell-x" v-html="value['id']"></td>
+                                    <td class="row-cell-x" v-html="value['index']"></td>
+                                    <td class="row-cell-x" v-html="value['reward']"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">贡献榜</div>
+                    <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="'我的收益指数:'+(rankMy||0)"></p>
+                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">排名</th>
+                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">奖励额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in rankList">
+                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="index"></td>
+                                    <td class="row-cell-x" v-html="'1111111'"> </td>
+                                    <td class="row-cell-x">1GXC</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
+                            <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </div>
