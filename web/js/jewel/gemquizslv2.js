@@ -163,7 +163,6 @@
             this.dataRender();
 
             this.getHistory();
-            // this.getUserHistory();
             // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
@@ -303,10 +302,9 @@
                 } else if (this.autotimes > 2) {
                     this.autotimes = 2.00;
                 } else {
-                    var array = val.split(".");
+                    var array = this.autotimes.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        val = array[0] + "." + array[1].substr(0, 2);
-                        this.autotimes = val;
+                        this.autotimes = array[0] + "." + array[1].substr(0, 2);
                     }
                 }
             },
