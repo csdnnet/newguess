@@ -175,7 +175,6 @@
             this.getVoucherList();
 
             this.getNewBlockId();
-            this.getNotice();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -865,10 +864,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-                                data.data.list = self.noticeList;
-                                data.data.notice = self.noticeNotice;
-                                data.data.time = self.noticeTime;
-                                data.data.title = self.noticeTitle;
+                                self.noticeList = data.data.list;
+                                self.noticeNotice = data.data.notice;
+                                self.noticeTime = data.data.time;
+                                self.noticeTitle = data.data.title;
                                 break;
                             default:
                         }
