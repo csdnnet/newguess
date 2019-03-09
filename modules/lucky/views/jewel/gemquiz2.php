@@ -56,8 +56,9 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 </ul>
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
-                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
-                </p>
+                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></p>
+                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop">
+		
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -68,7 +69,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <div class="blockinfo">
                     <p>当前区块：<span v-html="curBlockNum"></span></p>
                     <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                    <p>开奖区块：<span v-html="openBlockNum"></span></p>
+                    <p>开矿区块：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -77,6 +78,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:none;"></a>
+                <i class="notice-icon" @click="showNoticePop"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -114,14 +116,12 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                         <div class="bet-num" v-text="myturn[1]"></div>
 
                         <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                        <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
                     <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-green"></i></a>
                         <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                         <div class="bet-num" v-text="myturn[2]"></div>
 
-                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                             <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                             </div>
                     </li>
@@ -287,7 +287,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                             <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                            <td class="row-cell" v-text="(value.status >= 2 ? '已开奖' : (value.status == 1 ? '开奖中' : '待开奖'))"> </td>
+                            <td class="row-cell" v-text="(value.status >= 2 ? '已开矿' : (value.status == 1 ? '开矿中' : '待开矿'))"> </td>
                             <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                         </tr>
@@ -370,7 +370,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                             <label for="autoQuiz">
                                 <input type="checkbox" name="autoQuiz" id="autoQuiz" style="display: none;" ref="autoQuiz">
                                 <span></span>
-                                中奖后自动取消自动投入
+                                收益后自动取消自动投入
                             </label>
                         </div>
                     </div>
@@ -538,8 +538,8 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                         <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
                         <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarUserHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                         <li v-html="'结果：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                     </ul>
@@ -557,19 +557,58 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                         <li v-html="'轮局：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="'开始区块：' + curVarHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarHistory['end_block_id']"></li>
-                        <li v-html="'开奖区块：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="'开奖HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
+                        <li v-html="'开矿区块：' + curVarHistory['settlement_block_id']"></li>
+                        <li><span v-html="'开矿HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
                 </div>
             </div>
+        </div>
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">公告</div>
+                    <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="noticeTitle"></p>
+                        <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
+                        <p v-html="noticeNotice" style="text-align: left;"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">指数</th>
+                                    <th class="row-cell-x">额度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in noticeList">
+                                    <td class="row-cell-x" v-html="value['id']"></td>
+                                    <td class="row-cell-x" v-html="value['index']"></td>
+                                    <td class="row-cell-x" v-html="value['reward']"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowRankPop">
             <div class="g-popwp ">
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">贡献榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
+                    <div class="g-pop-rank-con">
+                        <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="'我的收益指数:'+(rankMy||0)"></p>
+                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
+                    </div>
+                    <div class="g-pop-rank-list">
                     <table>
                         <thead>
                             <tr>
@@ -580,7 +619,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="value,index in history">
+                                <tr v-for="value,index in rankList">
                                 <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
                                 <td class="row-cell-x" v-html="index"></td>
                                 <td class="row-cell-x" v-html="'1111111'"> </td>
@@ -588,6 +627,13 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                             </tr>
                         </tbody>
                     </table>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
+                            <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
                 </div>
             </div>
         </div>
