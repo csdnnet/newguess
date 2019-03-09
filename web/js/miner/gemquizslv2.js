@@ -84,9 +84,9 @@
 
             /** [game notice] */
             noticeList: [],
-            noticenotice: null,
-            noticetime: null,
-            noticetitle: null,
+            noticeNotice: null,
+            noticeTime: null,
+            noticeTitle: null,
 
             /** [game status] */
             isRe: false,
@@ -866,9 +866,9 @@
                         switch (ret.body.r) {
                             case 0:
                                 data.data.list = self.noticeList;
-                                data.data.notice = self.noticenotice;
-                                data.data.time = self.noticetime;
-                                data.data.title = self.noticetitle;
+                                data.data.notice = self.noticeNotice;
+                                data.data.time = self.noticeTime;
+                                data.data.title = self.noticeTitle;
                                 break;
                             default:
                         }

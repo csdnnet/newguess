@@ -578,8 +578,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
                     <div class="g-pop-rank-con">
                         <p v-html="noticeTitle"></p>
-                        <p v-html="noticenotice"></p>
-                        <p v-html="'公告时间：'+ formatDateTime(noticetime)"></p>
+                        <p v-html="noticeNotice"></p>
+                        <p v-html="'公告时间：'+ formatDateTime(noticeTime)"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
