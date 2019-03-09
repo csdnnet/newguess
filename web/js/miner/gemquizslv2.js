@@ -23,11 +23,14 @@
         getAward: "/" + gamename + "/miner/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
 	getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
+        getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
     };
 
     var oTimeout = {
         getData: null,
         timeDown: null,
+        ranktimeDown: null,
+        rankRefresh: null,
     };
     var oNum = {
         reqErrDataRender: 0,
@@ -71,10 +74,10 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
-
             /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
+            rankTimeLeft: null,
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
@@ -111,7 +114,7 @@
             isShowUserHistory: false,
             isShowValidatePop: false,
             isShowHValidatePop: false,
-            isShowRankPop: true,
+            isShowRankPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -138,16 +141,16 @@
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
             dividendsShow: false, //控制分红页面的显隐
-            dividendsmodule: 0,//分红页面tab
-            autoTap: false,//开启自动下注
-            hasauotoTap: false,//已经确认过开启自动下注
-            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 },//自动投入金额，默认全是0.5 0 0 0
-            autotimes: 1.00.toFixed(2),//倍投倍率
+            dividendsmodule: 0, //分红页面tab
+            autoTap: false, //开启自动下注
+            hasauotoTap: false, //已经确认过开启自动下注
+            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
             betLock: false,
-            hasTapNum_auto: -1,//已经自动下注的局次
+            hasTapNum_auto: -1, //已经自动下注的局次
             winAfterCancell: false,
-            showAutoInfo: false,//切换自动下注弹窗显示隐藏
+            showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
         },
         created: function () {
@@ -160,12 +163,12 @@
             this.dataRender();
 
             this.getHistory();
-            // this.getUserHistory();
-            this.showRankPop();
+            // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
-            this.getNewBlockId();
 
+            this.getNewBlockId();
+            this.getNotice();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -195,14 +198,13 @@
             rankT1: function () {
                 switch (this.rankStatus) {
                     case -1:
-                        return '未开始';
-                    // return '还有' + this.rankLeft+ '开始';
+                        return '未开始' + (this.rankLeft > 0 ? '还有' + formatLeftTimer(this.rankLeft) + '开始' : '');
                     case 0:
-                        return '准备中';
+                        return '准备中...';
                     case 1:
-                        return '进行中';
+                        return '进行中，距离结束还剩' + formatLeftTimer(this.rankLeft);
                     case 2:
-                        return '结算中';
+                        return '结算中...';
                     case 3:
                         return '上期获奖名单';
                 }
@@ -218,6 +220,15 @@
                         this.getPep();
                     }
                 }
+            },
+            turnId: function () {
+                if (this.isShowRankPop) {
+                    this.getAwardStatus();
+                }
+            },
+            rankTimeLeft: function () {
+                this.rankLeft = this.rankTimeLeft;
+                this.rankTimeDown();
             },
             autotimes: function (val, old) {
                 if (val > 2) {
@@ -244,14 +255,12 @@
                     this.$refs.minerswitch.checked = false
                 }
             },
-            rankStatus: function () {
-                console.log(3123.4)
-                if (this.rankStatus === 1 || this.rankStatus === 2) {
-                    this.getAward();
-                } else {
-                    this.getAwardList();
-                }
-            }
+            isShowRankPop: function () {
+                // clearInterval(oTimeout.rankRefresh);
+                // if(this.isShowRankPop){
+                //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
+                // }
+            },
         },
         filters: {
         },
@@ -293,10 +302,9 @@
                 } else if (this.autotimes > 2) {
                     this.autotimes = 2.00;
                 } else {
-                    var array = val.split(".");
+                    var array = this.autotimes.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        val = array[0] + "." + array[1].substr(0, 2);
-                        this.autotimes = val;
+                        this.autotimes = array[0] + "." + array[1].substr(0, 2);
                     }
                 }
             },
@@ -390,6 +398,7 @@
                             self.popTip('网络不好，请稍后再试');
                         });
                 }
+
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -579,7 +588,7 @@
                                             oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         }
                                         break;
-                                    case -1:
+                                    case - 1:
                                         oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         break;
                                     default:
@@ -607,7 +616,7 @@
                         oNum.reqErrDataRender++;
                         if (oNum.reqErrDataRender >= 3) {
                             oNum.reqErrDataRender = 0;
-                        self.popTip('请求超时');
+                            self.popTip('请求超时');
                         }
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
@@ -786,9 +795,13 @@
                             case 0:
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
+                                if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.getAward();
+                                } else {
+                                    self.getAwardList();
+                                }
                                 self.rankId = data.id;
-                                self.rankLeft = data.left;
-                                console.log(312321);
+                                self.rankTimeLeft = data.left;
                                 break;
                             default:
                         }
@@ -806,7 +819,7 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
-                                self.rankLeft = data.left;
+                                self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
                                 break;
@@ -826,9 +839,26 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
-                                self.rankLeft = data.left;
+                                self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+
                                 break;
                             default:
                         }
@@ -847,6 +877,14 @@
                 time--;
                 this.timeLft = time;
                 oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
+            },
+            /*倒计时*/
+            rankTimeDown: function () {
+                clearTimeout(oTimeout.ranktimeDown);
+                if (this.rankLeft <= 0)
+                    return false;
+                this.rankLeft--;
+                oTimeout.ranktimeDown = setTimeout(this.rankTimeDown, 1000);
             },
             /*改变状态*/
             changeStatus: function (sta) {
@@ -875,6 +913,7 @@
             gem: function () {
                 this.isShowNGetGemPop = false;
                 this.isShowGetGemPop = false;
+
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
@@ -1070,7 +1109,7 @@
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
-            }
+            },
         }
     });
 
@@ -1148,4 +1187,18 @@
             arrimg[i].onload = imgloadComplete;
         }
     }
+
+    function formatLeftTimer(left) {
+        var days = parseInt(left / 60 / 60 / 24, 10);
+        var hours = parseInt(left / 60 / 60 % 24, 10);
+        var minutes = parseInt(left / 60 % 60, 10);
+        var seconds = parseInt(left % 60, 10);
+        var res = '';
+        res += (days > 0 ? days + "天" : '');
+        res += (hours > 0 ? hours + "小时" : '');
+        res += (minutes > 0 ? minutes + "分" : '');
+        res += seconds + "秒";
+        return res;
+    }
+
 })(window);
