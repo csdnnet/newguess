@@ -1143,10 +1143,10 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
-                    $ret['id'] = date('Ymd');
+                    $ret['id']  = date('Ymd');
                     $ret['top'] = $award['top'];
-                    $bet = $awardmodel->getUserBet($userid, $ret['id']);
-                    $mye = intval($this->exchangeFunc(floatval($bet)));
+                    $bet        = $awardmodel->getUserBet($userid, $ret['id']);
+                    $mye        = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
                     $lefttime   = ($left && isset($left['working']) && $left['working'] == 1) ? intval($left['left']) : 0;
@@ -1196,8 +1196,8 @@ class JewelController extends SiteController {
             if ($crypto < 1) {
                 return array('r' => -2, 'rd' => "充值额度至少1" . CrystalAsset::SUPPORT_CRYPTO);
             }
-            $ca     = CrystalAsset::getInstance();
-            $ret    = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
+            $ca  = CrystalAsset::getInstance();
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $crypto);
             switch ($ret['r']) {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(true) - $start, 'info', __METHOD__);
@@ -1438,6 +1438,30 @@ class JewelController extends SiteController {
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
         }
         return $ret;
+    }
+
+    /**
+     * Notice
+     * @return type
+     */
+    public function actionNotice() {
+        $list = [
+            ['id' => 1, 'index' => 1, 'reward' => 100],
+            ['id' => 2, 'index' => 2, 'reward' => 50],
+            ['id' => 3, 'index' => 3, 'reward' => 50],
+            ['id' => 4, 'index' => 4, 'reward' => 10]
+        ];
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' =>
+            [
+                'title'  => "测试",
+                'time'   => time(),
+                'notice' => "ceshi",
+                'list'   => $list
+            ]
+        ];
     }
 
     /**

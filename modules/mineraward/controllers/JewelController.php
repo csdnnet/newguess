@@ -73,7 +73,7 @@ class JewelController extends SiteController {
         return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
     }
 
-    //个人中心
+//个人中心
     public function actionUsercenter() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -93,7 +93,7 @@ class JewelController extends SiteController {
         return $this->render('usercenter', ['agent' => $agent]);
     }
 
-    //代金券展示页
+//代金券展示页
     public function actionCoupon() {
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -983,6 +983,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * 
+     * @return string|int
+     */
     public function actionAwardlist() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -1477,6 +1481,30 @@ class JewelController extends SiteController {
             return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
         }
         return $ret;
+    }
+
+    /**
+     * Notice
+     * @return type
+     */
+    public function actionNotice() {
+        $list = [
+            ['id' => 1, 'index' => 1, 'reward' => 100],
+            ['id' => 2, 'index' => 2, 'reward' => 50],
+            ['id' => 3, 'index' => 3, 'reward' => 50],
+            ['id' => 4, 'index' => 4, 'reward' => 10]
+        ];
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' =>
+            [
+                'title'  => "测试",
+                'time'   => time(),
+                'notice' => "ceshi",
+                'list'   => $list
+            ]
+        ];
     }
 
     /**
