@@ -76,6 +76,7 @@
             /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
+            rankTimeLeft: null,
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
@@ -197,12 +198,11 @@
             rankT1: function () {
                 switch (this.rankStatus) {
                     case -1:
-                        return '未开始';
-                    // return '还有' + this.rankLeft+ '开始';
+                        return '未开始' + (this.rankLeft > 0 ? '还有' + formatLeftTimer(this.rankLeft) + '开始' : '');
                     case 0:
                         return '准备中...';
                     case 1:
-                        return '进行中，距离结束还剩' + this.rankTimeLeft + 's';
+                        return '进行中，距离结束还剩' + formatLeftTimer(this.rankLeft);
                     case 2:
                         return '结算中...';
                     case 3:
@@ -221,12 +221,12 @@
                     }
                 }
             },
-            turnId: function(){
-                if(this.isShowRankPop){
+            turnId: function () {
+                if (this.isShowRankPop) {
                     this.getAwardStatus();
                 }
             },
-            rankTimeLeft: function(){
+            rankTimeLeft: function () {
                 this.rankLeft = this.rankTimeLeft;
                 this.rankTimeDown();
             },
@@ -255,7 +255,7 @@
                     this.$refs.minerswitch.checked = false
                 }
             },
-            isShowRankPop: function(){
+            isShowRankPop: function () {
                 // clearInterval(oTimeout.rankRefresh);
                 // if(this.isShowRankPop){
                 //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
@@ -865,7 +865,7 @@
             /*倒计时*/
             rankTimeDown: function () {
                 clearTimeout(oTimeout.ranktimeDown);
-                if (time <= 0)
+                if (this.rankLeft <= 0)
                     return false;
                 this.rankLeft--;
                 oTimeout.ranktimeDown = setTimeout(this.rankTimeDown, 1000);
@@ -1171,4 +1171,18 @@
             arrimg[i].onload = imgloadComplete;
         }
     }
+
+    function formatLeftTimer(left) {
+        var days = parseInt(left / 60 / 60 / 24, 10);
+        var hours = parseInt(left / 60 / 60 % 24, 10);
+        var minutes = parseInt(left / 60 % 60, 10);
+        var seconds = parseInt(left % 60, 10);
+        var res = '';
+        res += (days > 0 ? days + "天" : '');
+        res += (hours > 0 ? hours + "小时" : '');
+        res += (minutes > 0 ? minutes + "分" : '');
+        res += seconds + "秒";
+        return res;
+    }
+
 })(window);
