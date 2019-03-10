@@ -951,6 +951,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * 获取最新的排行榜列表
+     * @return int
+     */
     public function actionAwardlist() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -969,10 +973,11 @@ class JewelController extends SiteController {
                     $lastrecord = $awardmodel->getLastRecord();
                     $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
                 }
-                $config  = TGameConfig::getConfig();
-                $pool    = $config['income'];
+
                 $working = $awardmodel->awardWorking();
-                if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
+                $award   = FALSE;
+                //活动进行中。。。
+                if ($working || ($lastrecord['status'] > TGuessJewelTopAward::STATUS_PREPARE && $lastrecord['status'] < TGuessJewelTopAward::STATUS_OVER)) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -988,7 +993,7 @@ class JewelController extends SiteController {
                                             'nickname' => $user['nickname'],
                                             'userid'   => $user['userid'],
                                             'bet'      => floatval($this->exchangeFunc($user['bet'])),
-                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
+                                            'will'     => floor($user['will'] * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1067,6 +1072,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * @param last 非0：获取最后一轮活动结果列表，0：获取正在进行中的结果列表，如果没有进行，则返回未到活动时间
+     * @return string
+     */
     public function actionAward() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -1112,9 +1121,7 @@ class JewelController extends SiteController {
                     }
                 }
 
-                $config = TGameConfig::getConfig();
-                $pool   = $config['income'];
-                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
+                if (!$last && ($awardmodel->awardWorking() || ($lastrecord['status'] > TGuessJewelTopAward::STATUS_PREPARE && $lastrecord['status'] < TGuessJewelTopAward::STATUS_OVER) )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -1130,7 +1137,7 @@ class JewelController extends SiteController {
                                             "userid"   => $user['userid'],
                                             'nickname' => $user['nickname'],
                                             'bet'      => intval($this->exchangeFunc($user['bet'])),
-                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
+                                            'will'     => floor($user['will'] * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1164,8 +1171,7 @@ class JewelController extends SiteController {
                     $my         = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
                     if (!$my) {
                         $bet = $awardmodel->getUserBet($userid, $lastaward['id']);
-                        $mye = intval($this->exchangeFunc(floatval($bet)));
-                        $my  = intval($this->exchangeFunc($mye));
+                        $my  = intval($this->exchangeFunc(floatval($bet)));
                         $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
                     }
                     $ret['my']   = $my;
