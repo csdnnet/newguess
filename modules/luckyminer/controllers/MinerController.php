@@ -21,6 +21,7 @@ use app\modules\luckyminer\models\TGuessJewelTopAward;
 class MinerController extends \app\modules\luckyminer\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_RANK_OPEN = true;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
@@ -71,9 +72,9 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         $code              = TGameUser::getSharedCodeByUserid($user_id);
 
         if (YII_DEBUG) {
-            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+            return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
         } else {
-            return $this->render('gemquiz2min', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+            return $this->render('gemquiz2min', ['agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
 

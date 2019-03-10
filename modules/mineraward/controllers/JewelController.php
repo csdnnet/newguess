@@ -21,6 +21,7 @@ use app\modules\mineraward\models\TGuessJewelTopAward;
 class JewelController extends SiteController {
 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
+    const GAME_RANK_OPEN = true;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
