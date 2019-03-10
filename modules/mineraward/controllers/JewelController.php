@@ -981,8 +981,8 @@ class JewelController extends SiteController {
     }
 
     /**
-     * 
-     * @return string|int
+     * 获取最新的排行榜列表
+     * @return int
      */
     public function actionAwardlist() {
         $start = microtime(true);
@@ -1002,10 +1002,11 @@ class JewelController extends SiteController {
                     $lastrecord = $awardmodel->getLastRecord();
                     $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
                 }
-                $config  = TGameConfig::getConfig();
-                $pool    = $config['income'];
+
                 $working = $awardmodel->awardWorking();
-                if ($working || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT) {
+                $award   = FALSE;
+                //活动进行中。。。
+                if ($working || ($lastrecord['status'] > TGuessJewelTopAward::STATUS_PREPARE && $lastrecord['status'] < TGuessJewelTopAward::STATUS_OVER)) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -1021,7 +1022,7 @@ class JewelController extends SiteController {
                                             'nickname' => $user['nickname'],
                                             'userid'   => $user['userid'],
                                             'bet'      => floatval($this->exchangeFunc($user['bet'])),
-                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
+                                            'will'     => floor($user['will'] * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1100,6 +1101,10 @@ class JewelController extends SiteController {
         return $ret;
     }
 
+    /**
+     * @param last 非0：获取最后一轮活动结果列表，0：获取正在进行中的结果列表，如果没有进行，则返回未到活动时间
+     * @return string
+     */
     public function actionAward() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
@@ -1145,9 +1150,7 @@ class JewelController extends SiteController {
                     }
                 }
 
-                $config = TGameConfig::getConfig();
-                $pool   = $config['income'];
-                if (!$last && ($awardmodel->awardWorking() || $lastrecord['status'] == TGuessJewelTopAward::STATUS_PROGRESS || $lastrecord['status'] == TGuessJewelTopAward::STATUS_SETTLEMENT )) {
+                if (!$last && ($awardmodel->awardWorking() || ($lastrecord['status'] > TGuessJewelTopAward::STATUS_PREPARE && $lastrecord['status'] < TGuessJewelTopAward::STATUS_OVER) )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
                     $award     = $filecache->get(self::GAME_NAME . 'awardlist');
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
@@ -1163,7 +1166,7 @@ class JewelController extends SiteController {
                                             "userid"   => $user['userid'],
                                             'nickname' => $user['nickname'],
                                             'bet'      => intval($this->exchangeFunc($user['bet'])),
-                                            'will'     => floor($user['will'] / 100 * $pool * 1000) / 1000,
+                                            'will'     => floor($user['will'] * 1000) / 1000,
                                         );
                                     }
                                 }
@@ -1197,8 +1200,7 @@ class JewelController extends SiteController {
                     $my         = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
                     if (!$my) {
                         $bet = $awardmodel->getUserBet($userid, $lastaward['id']);
-                        $mye = intval($this->exchangeFunc(floatval($bet)));
-                        $my  = intval($this->exchangeFunc($mye));
+                        $my  = intval($this->exchangeFunc(floatval($bet)));
                         $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
                     }
                     $ret['my']   = $my;
@@ -1211,7 +1213,7 @@ class JewelController extends SiteController {
                     $ret['id'] = date('Ymd');
                 }
             } catch (Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -1356,7 +1358,7 @@ class JewelController extends SiteController {
             $lastrecord = $filecache->get(__METHOD__);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
-                        . "start_block+expire_block_no+1 as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
+                        . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
                 foreach ($lastrecord as $i => $value) {
@@ -1485,20 +1487,21 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionNotice() {
-        $list = [
-            ['id' => 1, 'index' => 1, 'reward' => 100],
-            ['id' => 2, 'index' => 2, 'reward' => 50],
-            ['id' => 3, 'index' => 3, 'reward' => 50],
-            ['id' => 4, 'index' => 4, 'reward' => 10]
-        ];
+//        $list = [
+//            ['id' => 1, 'index' => 1, 'reward' => 100],
+//            ['id' => 2, 'index' => 2, 'reward' => 50],
+//            ['id' => 3, 'index' => 3, 'reward' => 50],
+//            ['id' => 4, 'index' => 4, 'reward' => 10]
+//        ];
+        $list = [];
         return [
             'r'    => 0,
             'rd'   => "OK",
             'data' =>
             [
-                'title'  => "测试",
-                'time'   => time(),
-                'notice' => "ceshi",
+                'title'  => "",
+                'time'   => strtotime("2019-03-10 10:00:00"),
+                'notice' => "",
                 'list'   => $list
             ]
         ];

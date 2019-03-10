@@ -110,10 +110,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $sql = "select id,status from " . self::getTableName() . "  order by id desc limit 1";
             $row = self::getDb()->createCommand($sql)->queryOne();
             if ($row) {
-                return array(
+                return [
                     'id'     => $row['id'],
-                    'status' => $row['status'],
-                );
+                    'status' => $row['status']
+                ];
             }
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
@@ -339,8 +339,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 //排名排序
                 usort($toparray, __CLASS__ . "::topSort");
 
+                $guessjewelconfig = TGameConfig::getConfig($gamename);
+                $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
+
+                $award_total = floatval($pool * self::AWARD_TOTAL_SCALE / 100 * 1000) / 1000;
+
                 foreach ($toparray as $rank => $value) {
                     $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                    $cost                    = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
                     $toparray[$rank]['will'] = $cost;
                 }
 
@@ -386,6 +392,9 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 if ($luckuser && count($luckuser)) {
                     foreach ($luckuser as $i => $user) {
                         $user['luck'] = 1;
+                        $cost         = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]);
+                        $cost         = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
+                        $user['will'] = $cost;
                         $toparray[]   = $user;
                     }
                 }
