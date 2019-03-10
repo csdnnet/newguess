@@ -21,6 +21,7 @@ use app\modules\luckyeosminer\models\TGuessJewelTopAward;
 class EosController extends \app\modules\luckyeosminer\components\CMyController {
 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
+    const GAME_RANK_OPEN = true;
 
     public function actionIndex() {
         $account      = $this->get_account();
@@ -33,9 +34,9 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         }
 
         if (CDevice::isMobile()) {
-            return $this->render('mindex', ['lang' => $lang, 'account' => $account]);
+            return $this->render('mindex', ['lang' => $lang, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN]);
         } else {
-            return $this->render('index', ['lang' => $lang, 'account' => $account]);
+            return $this->render('index', ['lang' => $lang, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
 

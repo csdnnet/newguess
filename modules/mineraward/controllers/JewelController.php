@@ -71,7 +71,7 @@ class JewelController extends SiteController {
             $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
 
-        return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+        return $this->render('gemquiz2', ['agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
     }
 
 //个人中心

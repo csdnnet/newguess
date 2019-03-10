@@ -123,7 +123,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-	    <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop">
+	    <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank?'':'none'; ?>">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -166,7 +166,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <a class="ticket-icon" href='/lucky/jewel/coupon<?php
                                                                             echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
                                                                             ?>' style="display: none;"></a>
-			<i class="notice-icon" @click="showNoticePop"></i>
+			<i class="notice-icon" @click="showNoticePop"  style="display: <?php echo $openrank?'':'none'; ?>"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">

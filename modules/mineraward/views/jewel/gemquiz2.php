@@ -57,7 +57,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                 <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
-                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop">
+                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank?'':'none'; ?>>
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -77,7 +77,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
-                <i class="notice-icon" @click="showNoticePop"></i>
+                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank?'':'none'; ?>"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>

@@ -21,6 +21,7 @@ use app\modules\lucky\models\TGuessJewelTopAward;
 class JewelController extends SiteController {
 
     const GAME_NAME = TGuessJewelRound::GAME_NAME;
+    const GAME_RANK_OPEN = true;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
@@ -70,9 +71,9 @@ class JewelController extends SiteController {
             $_COOKIE["shared"] = $shared;
         $code              = TGameUser::getSharedCodeByUserid($user_id);
         if (CDevice::isMobile()) {
-            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
         } else {
-            return $this->render('pcindex', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id]);
+            return $this->render('pcindex', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
 
