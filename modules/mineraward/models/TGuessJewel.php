@@ -23,7 +23,7 @@ use yii\base\Exception;
  */
 class TGuessJewel extends CGameActiveRecord {
 
-    const GAME_NAME                   = TGameConfig::GAME_NAME;
+    const GAME_NAME                   = TGuessJewelRound::GAME_NAME;
     const STATUS_GUESSING             = 0;
     const STATUS_LOCKED_SETTLEMENTING = 1;
     const STATUS_UNREAD_BY_USER       = 2;

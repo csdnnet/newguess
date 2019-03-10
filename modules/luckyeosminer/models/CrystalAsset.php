@@ -315,7 +315,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     }
                 }
             }
-            throw new Exception(" OSS 获取区块信息异常：Url".$aop->gatewayUrl . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+            throw new Exception(" OSS 获取区块信息异常：Url" . $aop->gatewayUrl . 'param:' . json_encode($params) . ' result:' . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
@@ -389,6 +389,27 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
             return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
         }
+    }
+
+    public function getPool() {
+        $filecache = Yii::$app->redisCache;
+        $round     = TGuessJewelRound::getLastResultRound();
+        $rid       = $round['roundid'];
+        $tid       = $round['turnid'];
+        $key       = __METHOD__ . "_pool";
+        $pool      = $filecache->get($key);
+        if (!$pool) {
+            $t    = $tid;
+            $r    = $rid;
+            $info = CrystalAsset::getInstance()->getSettleInfo($r, $t);
+            if ($info && $info['r'] == 0) {
+                $data       = $info['data'];
+                $settleInfo = $data['settleInfo'];
+                $pool       = $settleInfo['rewardPool'];
+                $filecache->set($key, $pool, 5);
+            }
+        }
+        return $pool ? $pool : 0;
     }
 
     public function getAssertByUserid($userid, $crypto = "GXC") {

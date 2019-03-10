@@ -33,7 +33,6 @@ class TGameFollow extends CGameActiveRecord {
             $db->createCommand()->createTable($logTableName, array(
                 'id'      => 'pk',
                 'account' => 'varchar(64)',
-                'type'    => "int(11) DEFAULT '1'",
                 'cost'    => 'decimal(20,2)',
                 'des'     => 'text CHARACTER SET utf8',
                 'ctime'   => 'int(11)',
@@ -56,8 +55,8 @@ class TGameFollow extends CGameActiveRecord {
         self::TYPE_LUCK_AWARD_FAILED => '幸运奖返奖失败',
     );
 
-    public static function saveFollow($account, $devtype, $number, $type = 0, $orderid = -1) {
-        $cost = intval($number);
+    public static function saveFollow($account,   $number, $type = 0, $orderid = -1) {
+        $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
         }
