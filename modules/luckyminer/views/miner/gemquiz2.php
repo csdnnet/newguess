@@ -608,14 +608,14 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">贡献榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数:'+(rankMy||0)"></p>
                         <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
-                            <thead>
+                            <thead v-show="(noticeList.length>0)">
                                 <tr>
                                     <th class="row-cell-x">排名</th>
                                     <th class="row-cell-x">贡献指数</th>
@@ -626,17 +626,18 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <tbody>
                                 <tr v-for="value,index in rankList">
                                     <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
-                                    <td class="row-cell-x" v-html="index"></td>
-                                    <td class="row-cell-x" v-html="'1111111'"> </td>
-                                    <td class="row-cell-x">1GXC</td>
+                                    <td class="row-cell-x" v-html="value['bet']"></td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
                                 </tr>
                             </tbody>
                         </table>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.活动时间内参与游戏且收益指数排名1-10名和1名幸运用户（活动时间内玩宝石猜猜10局以上的用户中随机抽取）将获得一定的秘银的奖励。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放秘银奖励（自动入账）。</dd>
-                            <dd>注：收益指数是指活动期间的收益、胜率综合指数。收益指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
+                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
                 </div>

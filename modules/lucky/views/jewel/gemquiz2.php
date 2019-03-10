@@ -603,17 +603,17 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的指数:'+(rankMy||0)"></p>
+                        <p v-html="'我的收益指数:'+(rankMy||0)"></p>
                         <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
-                            <thead>
+                            <thead v-show="(noticeList.length>0)">
                                 <tr>
                                     <th class="row-cell-x">排名</th>
-                                    <th class="row-cell-x">指数</th>
+                                    <th class="row-cell-x">贡献指数</th>
                                     <th class="row-cell-x">昵称</th>
                                     <th class="row-cell-x">奖励额度</th>
                                 </tr>
@@ -621,9 +621,9 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                             <tbody>
                                 <tr v-for="value,index in rankList">
                                     <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
-                                    <td class="row-cell-x" v-html="index"></td>
-                                    <td class="row-cell-x" v-html="'1111111'"> </td>
-                                    <td class="row-cell-x">1GXC</td>
+                                    <td class="row-cell-x" v-html="value['bet']"></td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
                                 </tr>
                             </tbody>
                         </table>
