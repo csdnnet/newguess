@@ -59,6 +59,7 @@
             chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
     ];
+    var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
     var curNodePoolIndex = 0;
     var curNodePoolErrNum = 0;
@@ -69,6 +70,8 @@
         getData: null,
         timeDown: null,
         getNewBlockId: null,
+    var oNum = {
+        reqErrDataRender: 0,
     };
 
     var mainCon = new Vue({
@@ -297,7 +300,6 @@
                 this.winAfterCancell = this.$refs.autoQuiz.checked;
                 this.hasauotoTap = true;
                 this.hasTapNum_auto = this.turnId;
-                ;
                 this.showAutoInfo = false;
             },
             isSection: function (num) {
@@ -326,10 +328,9 @@
                 } else if (this.autotimes > 2) {
                     this.autotimes = 2.00;
                 } else {
-                    var array = val.split(".");
+                    var array = this.autotimes.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        val = array[0] + "." + array[1].substr(0, 2);
-                        this.autotimes = val;
+                        this.autotimes = array[0] + "." + array[1].substr(0, 2);
                     }
                 }
             },
@@ -373,9 +374,9 @@
                     self.autoBetLock = true;
                     self.$http.post(oInterface.gemTaps, reqData, { emulateJSON: true })
                         .then(function (ret) {
+                            self.hasTapNum_auto = self.turnId;
                             self.autoBetLock = false;
                             self.isShowLoading = false;
-                            self.hasTapNum_auto = self.turnId;
                             self.updateGameInfo(ret);
                         }, function (err) {
                             self.autoBetLock = false;
@@ -558,7 +559,7 @@
                         self.curBlockNum = res.body.head_block_num;
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
-                        console.log(10000);
+                        console.log('request newblockid err');
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                         self.catchEosNodeErr();
                     });
@@ -589,6 +590,7 @@
                         resIndex = i;
                     }
                 }
+                nodePoolReqTime = [];
                 return resIndex;
             },
             catchEosNodeErr() {
@@ -597,8 +599,8 @@
                     nodePoolConfirm = false;
                     curNodePoolErrNum = 0;
                     NodePool.splice(curNodePoolIndex, 1);
-                    curNodePoolIndex++;
-                    if (curNodePoolIndex >= NodePool.length) curNodePoolIndex = 0;
+                    if (NodePool.length === 0) NodePool = ConfigNodePool.concat();
+                    curNodePoolIndex = 0;
                 }
             },
             recharge: function () {
@@ -657,6 +659,7 @@
                 this.$http.post(oInterface.getData, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
+                        oNum.reqErrDataRender = 0;
                         switch (ret.body.r) {
                             case 0:
                                 var _topData, _godNum, _tid, _useridList = "", data = ret.body.data;
@@ -761,7 +764,11 @@
                         if (typeof callback === "function") callback();
                     }, function (err) {
                         if (typeof callback === "function") callback();
-                        //self.popTip(JSON.stringify(err));
+                        oNum.reqErrDataRender++;
+                        if (oNum.reqErrDataRender >= 3) {
+                            oNum.reqErrDataRender = 0;
+                            self.popTip('请求超时');
+                        }
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
