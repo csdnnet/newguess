@@ -29,7 +29,7 @@
         getInfo: "/v1/chain/get_info",
     };
 
-    var NodePool = [
+    var ConfigNodePool = [
         {
             protocol: "https",
             blockchain: "eos",
