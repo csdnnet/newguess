@@ -575,14 +575,14 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
                         <p v-html="noticeNotice" style="text-align: left;"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
-                            <thead>
+                            <thead v-show="(noticeList.length>0)">
                                 <tr>
                                     <th class="row-cell-x">ID</th>
                                     <th class="row-cell-x">指数</th>
@@ -608,14 +608,14 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">贡献榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
+                    <div class="g-pop-rank-con">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数:'+(rankMy||0)"></p>
                         <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
-                            <thead v-show="(noticeList.length>0)">
+                            <thead>
                                 <tr>
                                     <th class="row-cell-x">排名</th>
                                     <th class="row-cell-x">贡献指数</th>
