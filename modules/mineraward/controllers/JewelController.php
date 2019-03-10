@@ -514,8 +514,9 @@ class JewelController extends SiteController {
         $result    = $filecache->get($key);
         if (!$result || $result['status'] != $status) {
             $resultlist  = '';
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $rid);
             $resultarray = $command->queryOne();
             if ($resultarray && count($resultarray)) {
                 $resultlist = strval($resultarray['resultlist']);
@@ -615,12 +616,14 @@ class JewelController extends SiteController {
                         return $ret;
                     } else {
                         $lastsult = $comresult;
-                        if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
+                        if ($status < TGuessJewelRound::STATUS_GUESSING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
-                            $r = ($comresult['turnid'] == 1) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
+                            $r = $comresult['turnid'] == 1 ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
-                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid={$r} AND turnid={$t}";
+                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid=:roundid AND turnid=:turnid";
                             $command  = TGuessJewelRound::getDb()->createCommand($sql);
+                            $command->bindParam(":roundid", $r);
+                            $command->bindParam(":turnid", $t);
                             $lastsult = $command->queryOne();
                         }
                         $status = intval($lastsult['status']);
@@ -637,19 +640,33 @@ class JewelController extends SiteController {
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and userid={$userid}";
-                        $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-//我的得奖
+                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and userid=:userid";
+                        $command  = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(":roundid", $rid);
+                        $command->bindParam(":turnid", $tid);
+                        $command->bindParam(":userid", $userid);
+                        $myresult = $command->queryOne();
+                        //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
-                            $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and userid={$userid}";
-                            $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                            $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and userid=:userid";
+                            $command  = TGuessJewel::getDb()->createCommand($sql);
+                            $roundid  = $lastsult['roundid'];
+                            $turnid   = $lastsult['turnid'];
+                            $command->bindParam(":roundid", $roundid);
+                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":userid", $userid);
+                            $myresult = $command->queryOne();
+
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
-                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid={$rid} AND turnid={$tid} AND userid={$userid} AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
+                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid=:roundid AND turnid=:turnid AND userid=:userid AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
                                 $command = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $rid);
+                                $command->bindParam(":turnid", $tid);
+                                $command->bindParam(":userid", $userid);
                                 $command->execute();
                             }
                         }
@@ -662,12 +679,12 @@ class JewelController extends SiteController {
                                 ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
                         $ret['myturn'] = $myturn;
 
-                        $bldid             = $this->getBlockId();
+                        //    $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
-                            'blockid'               => $bldid,
+                            //       'blockid'               => $bldid,
                             'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
                             'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
-                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + 1) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
                             'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
@@ -718,14 +735,17 @@ class JewelController extends SiteController {
 
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
-                    . "from " . TGuessJewel::tableName()
-                    . " where roundid={$roundid} AND turnid={$turnid}";
+                    . "from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid";
             $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $roundid);
+            $command->bindParam(":turnid", $turnid);
             $result  = $command->queryOne();
 
             $turn = $result ?
-                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
-                '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                    [
+                '1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
+                '4' => floatval($result['box4sum'])
+                    ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
         return $turn;
