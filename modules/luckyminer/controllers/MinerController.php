@@ -21,7 +21,7 @@ use app\modules\luckyminer\models\TGuessJewelTopAward;
 class MinerController extends \app\modules\luckyminer\components\CMyController {
 
     const GAME_NAME = TGameConfig::GAME_NAME;
-    const GAME_RANK_OPEN = true;
+    const GAME_RANK_OPEN = false;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
