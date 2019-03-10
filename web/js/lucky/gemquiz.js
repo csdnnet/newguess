@@ -78,6 +78,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
+    
     var oNum = {
         reqErrDataRender: 0,
     };

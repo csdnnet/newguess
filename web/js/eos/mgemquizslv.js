@@ -70,6 +70,8 @@
         getData: null,
         timeDown: null,
         getNewBlockId: null,
+    };
+    
     var oNum = {
         reqErrDataRender: 0,
     };
