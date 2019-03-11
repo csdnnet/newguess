@@ -274,14 +274,7 @@
                 // }
             },
             rankList: function () {
-                this.nrankList = this.rankList.concat();
-                for (var i = 0; i < this.nrankList.length; i++) {
-                    if (this.nrankList[i].rank == 0) {
-                        this.nrankList.concat(this.nrankList.splice(i, 1));
-                        console.log(this.nrankList)
-                        return;
-                    }
-                }
+                this.nrankList = this.rankList.slice();
             },
         },
         filters: {
