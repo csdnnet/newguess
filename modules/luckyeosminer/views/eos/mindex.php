@@ -116,7 +116,10 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:none;"></a>
-                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
+                <div class="notice-box">
+                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
+                </div>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -738,8 +741,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in rankList">
-                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                <tr v-for="value,index in nrankList">
+                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
                                     <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>

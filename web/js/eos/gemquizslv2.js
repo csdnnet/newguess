@@ -25,12 +25,8 @@
         getAwardList: "/" + gamename + "/eos/awardlist" + interfaceDebug,       //排行榜结算数据
         getblockId: "/" + gamename + "/eos/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/eos/notice" + interfaceDebug, //获得公告
-    };
-
-    var EOS_CONFIG = {
-        eosOptions: {},
-        eosTo: "luckyminers1",
-        getInfo: "/v1/chain/get_info",
+        getIsThereNotice: "/" + gamename + "/eos/new-notice" + interfaceDebug, //是否有未读公告
+        setReadNotice: "/" + gamename + "/eos/read-notice" + interfaceDebug, //标记已读公告
     };
 
     var ConfigNodePool = [
@@ -130,12 +126,15 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+            /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
             rankTimeLeft: null,
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
+            nrankList: [],
+            /** [game notice] */
             noticeList: [],
             noticeNotice: null,
             noticeTime: null,
@@ -176,6 +175,7 @@
             isShowChooseLang: false,
             isShowRankPop: false,
             isShowNoticePop: false,
+            isShowNoticeRedDot: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -228,6 +228,7 @@
 
             // this.getVoucherInfo();
             // this.getVoucherList();
+            this.getIsThereNotice();
             this.getNewBlockId();
 
 
@@ -332,6 +333,15 @@
                 }
             },
             isShowRankPop: function () {
+            },
+            rankList: function () {
+                this.nrankList = this.rankList.concat();
+                for (var i = 0; i < this.nrankList.length; i++) {
+                    if (this.nrankList[i].rank == 0) {
+                        this.nrankList.concat(this.nrankList.splice(i, 1));
+                        return;
+                    }
+                }
             },
         },
         filters: {
@@ -729,7 +739,6 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -917,6 +926,26 @@
                         function (err) {
                         });
             },
+            getIsThereNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getIsThereNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowNoticeRedDot = true;
+                                break;
+                            default:
+                        }
+                    });
+            },
+            setReadNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.setReadNotice, {
+                }, { emulateJSON: true }).then(function () {
+                    self.isShowNoticeRedDot = false;
+                });
+            },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
                 var self = this;
@@ -1084,6 +1113,7 @@
                 this.timeLft = time;
                 oTimeout.timeDown = setTimeout(this.timeDown, 1000, time);
             },
+            /*倒计时*/
             rankTimeDown: function () {
                 clearTimeout(oTimeout.ranktimeDown);
                 if (this.rankLeft <= 0)
@@ -1334,6 +1364,7 @@
             },
             showNoticePop: function(){
                 this.isShowNoticePop = true;
+                this.setReadNotice();
                 this.getNotice();
             },
         }

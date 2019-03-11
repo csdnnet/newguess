@@ -549,7 +549,6 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
