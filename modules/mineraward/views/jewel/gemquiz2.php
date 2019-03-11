@@ -77,7 +77,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
-                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
+                <div class="notice-box">
+                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
+                </div>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -610,7 +613,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
                     <div class="g-pop-rank-con">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的收益指数:'+(rankMy||0)"></p>
+                        <p v-html="'我的收益指数：'+(rankMy||0)"></p>
                         <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
                     </div>
                     <div class="g-pop-rank-list">
@@ -624,8 +627,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in rankList">
-                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                <tr v-for="value,index in nrankList">
+                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
                                     <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>

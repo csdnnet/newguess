@@ -24,6 +24,8 @@
         getAwardList: "/" + gamename + "/jewel/awardlist" + interfaceDebug,       //排行榜结算数据
         getblockId: "/" + gamename + "/jewel/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/jewel/notice" + interfaceDebug, //获得公告
+        getIsThereNotice: "/" + gamename + "/jewel/new-notice" + interfaceDebug, //是否有未读公告
+        setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
     };
 
     var oTimeout = {
@@ -81,6 +83,7 @@
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
+            nrankList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -122,6 +125,7 @@
             isShowHValidatePop: false,
             isShowRankPop: false,
             isShowNoticePop: false,
+            isShowNoticeRedDot: false,
 
             /** [game text] */
             textPoptip: '',
@@ -173,6 +177,8 @@
             // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
+
+            this.getIsThereNotice();
 
             this.getNewBlockId();
             Vue.http.options.timeout = 5000;
@@ -266,6 +272,15 @@
                 // if(this.isShowRankPop){
                 //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
                 // }
+            },
+            rankList: function () {
+                this.nrankList = this.rankList.concat();
+                for (var i = 0; i < this.nrankList.length; i++) {
+                    if (this.nrankList[i].rank == 0) {
+                        this.nrankList.concat(this.nrankList.splice(i, 1));
+                        return;
+                    }
+                }
             },
         },
         filters: {
@@ -720,6 +735,26 @@
                         function (err) {
                         });
             },
+            getIsThereNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getIsThereNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowNoticeRedDot = true;
+                                break;
+                            default:
+                        }
+                    });
+            },
+            setReadNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.setReadNotice, {
+                }, { emulateJSON: true }).then(function () {
+                    self.isShowNoticeRedDot = false;
+                });
+            },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
                 var self = this;
@@ -1119,8 +1154,9 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
+                this.setReadNotice();
                 this.getNotice();
             },
         }
