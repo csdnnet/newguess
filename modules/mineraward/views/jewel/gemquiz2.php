@@ -624,8 +624,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in rankList">
-                                    <td class="row-cell-x" v-html="filterRankIndex(index)"></td>
+                                <tr v-for="value,index in nrankList">
+                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
                                     <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>

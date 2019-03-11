@@ -81,6 +81,7 @@
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
+            nrankList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -266,6 +267,15 @@
                 // if(this.isShowRankPop){
                 //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
                 // }
+            },
+            rankList: function () {
+                this.nrankList = this.rankList;
+                for (var i = 0; i < this.nrankList.length; i++) {
+                    if (this.nrankList[i].rank == 0){
+                        this.nrankList.push(this.nrankList.splice(i,1));
+                        return;
+                    }
+                }
             },
         },
         filters: {
@@ -1119,7 +1129,7 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.getNotice();
             },
