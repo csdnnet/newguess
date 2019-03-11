@@ -269,10 +269,10 @@
                 // }
             },
             rankList: function () {
-                this.nrankList = this.rankList;
+                this.nrankList = this.rankList.concat();
                 for (var i = 0; i < this.nrankList.length; i++) {
                     if (this.nrankList[i].rank == 0){
-                        this.nrankList.push(this.nrankList.splice(i,1));
+                        this.nrankList.concat(this.nrankList.splice(i,1));
                         return;
                     }
                 }
