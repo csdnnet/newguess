@@ -12,7 +12,6 @@ namespace app\commands;
 use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
-use app\modules\luckyeosminer\components\CGameActiveRecord;
 use app\modules\luckyeosminer\models\TGameConfig;
 use app\modules\luckyeosminer\models\TGuessJewelRound;
 use app\modules\luckyeosminer\models\TGameGuessJewelTotal;
@@ -22,6 +21,7 @@ use app\modules\luckyeosminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyeosminer\models\CrystalAsset;
 use app\modules\luckyeosminer\models\TGameUser;
 use app\models\EOSBlockService;
+use app\modules\luckyeosminer\models\TGuessJewelTopAward;
 
 class LuckyeosminerController extends Controller {
 
@@ -839,11 +839,9 @@ class LuckyeosminerController extends Controller {
 
     private function runEndExt($roundid, $turnid) {
         try {
-            if (class_exists('TGuessJewelTopAward')) {
-                $topawardmodel = TGuessJewelTopAward::model();
-                $topawardmodel->setToplist();
-                unset($topawardmodel);
-            }
+            $topawardmodel = TGuessJewelTopAward::model();
+            $topawardmodel->setToplist();
+            unset($topawardmodel);
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }

@@ -28,6 +28,11 @@
         setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
     };
 
+    var EOS_CONFIG = {
+        getInfo: "/v1/chain/get_info",
+    };
+
+
     var ConfigNodePool = [
         {
             protocol: "https",

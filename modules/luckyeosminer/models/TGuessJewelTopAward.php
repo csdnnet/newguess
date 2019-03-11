@@ -225,6 +225,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     }
 
     public function setToplist() {
+        $gamename = TGuessJewelRound::GAME_NAME;
         $id    = date("Ymd");
         $hour  = date("H");
         $today = date("w");
@@ -381,7 +382,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 if ($luckuser && count($luckuser)) {
                     foreach ($luckuser as $i => $user) {
                         $user['luck'] = 1;
-                        $cost         = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]);
+                        $cost         = isset(self::$LUCK_AWARD[$i + 1]) ? (self::$LUCK_AWARD[$i + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]);
                         $cost         = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
                         $user['will'] = $cost;
                         $toparray[]   = $user;

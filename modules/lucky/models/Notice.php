@@ -13,14 +13,18 @@ use Yii;
 
 class Notice extends \yii\db\ActiveRecord {
 
+
+    public function getKey($id) {
+        return __METHOD__ . "_" . md5(json_encode($this->noticeData())) . "_" . $id;
+    }
+
     /**
      * 是否已读消息
      * @return boolean
      */
-    public function isReadNotice() {
-        $key   = md5(json_encode($this->noticeData()));
-        $cache = Yii::$app->redisCache;
-        $value = $cache->get($key);
+    public function isReadNotice($id) {
+        $key   = $this->getKey($id);
+        $value = Yii::$app->redisCache->get($key);
         if ($value) {
             return true;
         }
@@ -31,14 +35,10 @@ class Notice extends \yii\db\ActiveRecord {
      * 已读消息
      * @return boolean
      */
-    public function ReadNotice() {
-        $key   = __METHOD__ . md5(json_encode($this->noticeData()));
-        $cache = Yii::$app->redisCache;
-        $value = $cache->set($key, 1);
-        if ($value) {
-            return true;
-        }
-        return FALSE;
+    public function ReadNotice($id) {
+        $key   = $this->getKey($id);
+        $value = ["read" => 1];
+        Yii::$app->redisCache->set($key, $value);
     }
 
     public function noticeData() {

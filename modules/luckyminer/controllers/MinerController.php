@@ -17,6 +17,7 @@ use app\modules\luckyminer\models\GXCApi;
 use app\modules\luckyminer\models\TGameUser;
 use app\components\CDevice;
 use app\modules\luckyminer\models\TGuessJewelTopAward;
+use app\modules\luckyminer\models\Notice;
 
 class MinerController extends \app\modules\luckyminer\components\CMyController {
 
@@ -1458,81 +1459,18 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * Notice
      * @return type
      */
-    public function actionNotice() {
-        $list = [
-            ['id' => 1, 'index' => 1, 'reward' => 100],
-            ['id' => 2, 'index' => 2, 'reward' => 50],
-            ['id' => 3, 'index' => 3, 'reward' => 50],
-            ['id' => 4, 'index' => 4, 'reward' => 10]
-        ];
-        return [
-            'r'    => 0,
-            'rd'   => "OK",
-            'data' =>
-            [
-                'title'  => "测试",
-                'time'   => time(),
-                'notice' => "ceshi",
-                'list'   => $list
-            ]
-        ];
-    }
-
-    /**
-     * 是否已读消息
-     * @return boolean
-     */
-    public function isReadNotice() {
-        $key   = md5(json_encode($this->noticeData()));
-        $cache = Yii::$app->redisCache;
-        $value = $cache->get($key);
-        if ($value) {
-            return true;
-        }
-        return FALSE;
-    }
-
-    /**
-     * 已读消息
-     * @return boolean
-     */
-    public function ReadNotice() {
-        $key   = __METHOD__ . md5(json_encode($this->noticeData()));
-        $cache = Yii::$app->redisCache;
-        $value = $cache->set($key, 1);
-        if ($value) {
-            return true;
-        }
-        return FALSE;
-    }
-
-    public function noticeData() {
-//          $list = [
-//            ['id' => 1, 'index' => 1, 'reward' => 100],
-//            ['id' => 2, 'index' => 2, 'reward' => 50],
-//            ['id' => 3, 'index' => 3, 'reward' => 50],
-//            ['id' => 4, 'index' => 4, 'reward' => 10]
-//        ];
-        $list = [];
-        return $data = [
-            'title'  => "",
-            'time'   => strtotime("2019-03-10 10:00:00"),
-            'notice' => "",
-            'read'   => 0,
-            'list'   => $list
-        ];
-    }
-
-    /**
-     * Notice
-     * @return type
-     */
     public function actionNewNotice() {
-        if ($this->isReadNotice()) {
-            return [
-                'r'  => -1,
-                'rd' => "OK",
-            ];
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            if ($notice->isReadNotice($userid)) {
+                return [
+                    'r'  => -1,
+                    'rd' => "OK",
+                ];
+            }
         }
         return [
             'r'  => 0,
@@ -1545,10 +1483,20 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * @return type
      */
     public function actionReadNotice() {
-        $this->ReadNotice();
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            $notice->ReadNotice($userid);
+            return [
+                'r'  => 0,
+                'rd' => "OK",
+            ];
+        }
         return [
-            'r'  => 0,
-            'rd' => "OK",
+            'r'  => -1,
+            'rd' => "Failed",
         ];
     }
 
@@ -1557,7 +1505,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * @return type
      */
     public function actionNotice() {
-        $data = $this->noticeData();
+        $notice = new Notice();
+        $data   = $notice->noticeData();
         return [
             'r'    => 0,
             'rd'   => "OK",

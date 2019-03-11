@@ -525,8 +525,9 @@ class JewelController extends SiteController {
         $result    = $filecache->get($key);
         if (!$result || $result['status'] != $status) {
             $resultlist  = '';
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $rid);
             $resultarray = $command->queryOne();
             if ($resultarray && count($resultarray)) {
                 $resultlist = strval($resultarray['resultlist']);
@@ -1145,9 +1146,9 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
-                    $ret['id']  = date('Ymd');
+                    $ret['id']  = $award('Ymd');
                     $ret['top'] = $award['top'];
-                    $bet        = $awardmodel->getUserBet($userid, $ret['id']);
+                    $bet        = $awardmodel->getUserBet($userid, $award['id']);
                     $mye        = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
@@ -1371,12 +1372,17 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionNewNotice() {
-        $notice = new Notice();
-        if ($notice->isReadNotice()) {
-            return [
-                'r'  => -1,
-                'rd' => "OK",
-            ];
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            if ($notice->isReadNotice($userid)) {
+                return [
+                    'r'  => -1,
+                    'rd' => "OK",
+                ];
+            }
         }
         return [
             'r'  => 0,
@@ -1389,11 +1395,20 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionReadNotice() {
-        $notice = new Notice();
-        $notice->ReadNotice();
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            $notice->ReadNotice($userid);
+            return [
+                'r'  => 0,
+                'rd' => "OK",
+            ];
+        }
         return [
-            'r'  => 0,
-            'rd' => "OK",
+            'r'  => -1,
+            'rd' => "Failed",
         ];
     }
 
@@ -1410,7 +1425,6 @@ class JewelController extends SiteController {
             'data' => $data
         ];
     }
-
     /**
      * CRC16算法
      * @return type

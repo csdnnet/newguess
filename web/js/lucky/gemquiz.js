@@ -28,6 +28,10 @@
         setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
     };
 
+    var EOS_CONFIG = {
+        getInfo: "/v1/chain/get_info",
+    };
+
     var ConfigNodePool = [
         {
             protocol: "https",
@@ -822,6 +826,7 @@
             },
             getIsThereNotice: function () {
                 var self = this;
+                self.isShowNoticeRedDot = false;
                 self.$http.post(oInterface.getIsThereNotice, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
