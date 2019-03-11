@@ -446,10 +446,10 @@ class MinerawardController extends Controller {
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
-                                $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                $stat   = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
-                                $bgtime          = time();
+                                $bgtime = time();
                                 while (true) {
                                     $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
                                     $cmd       = TGuessJewel::getDb()->createCommand($sql);
@@ -641,11 +641,11 @@ class MinerawardController extends Controller {
                                 TGuessJewelRound::getDb()->createCommand($sql)->execute();
 
 
- 	           		$endmem   = memory_get_usage();
-        		    	$deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
-            			if ($deltamem > 100) {
-                			break;
-            			}
+                                $endmem   = memory_get_usage();
+                                $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
+                                if ($deltamem > 100) {
+                                    break;
+                                }
 
 
 
@@ -696,11 +696,11 @@ class MinerawardController extends Controller {
 
     public function actionSettlement() {
         $startmem = memory_get_usage();
-        $time    = time();
-        $pid     = getmypid();
-        $logfile = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") ."_".($pid). ".log";
-        $console = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
-        $count   = intval($console);
+        $time     = time();
+        $pid      = getmypid();
+        $logfile  = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid) . ".log";
+        $console  = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
+        $count    = intval($console);
         if ($count > 5) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
@@ -816,7 +816,16 @@ class MinerawardController extends Controller {
             if ($count < 4) {
                 system('systemctl start crond');
             }
-
+            
+            if (YII_ENV_DEV) {
+                $console = system('ps -ef|grep redis|grep -w redis |wc -l');
+                $count   = intval($console);
+                $this->log("\t redis service...." . $count . " \n", $logfile);
+                if ($count < 4) {
+                    system('systemctl start redisd');
+                }
+            }
+            
             $str = "pid:{$pid}sleep 2s....\n";
             $this->log($str, $logfile);
             sleep(2);
@@ -911,9 +920,9 @@ class MinerawardController extends Controller {
 
     private function runEndExt($roundid, $turnid) {
         try {
-                $topawardmodel = TGuessJewelTopAward::model();
-                $topawardmodel->setToplist();
-                unset($topawardmodel);
+            $topawardmodel = TGuessJewelTopAward::model();
+            $topawardmodel->setToplist();
+            unset($topawardmodel);
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
@@ -969,8 +978,6 @@ class MinerawardController extends Controller {
             TGuessJewel::getDb()->createCommand("update " . TGuessJewel::tableName() . " set pid=0 where roundid={$roundid} and turnid={$turnid}")->execute();
         }
     }
-
-
 
     public function actionRebug3() {
         //结算已经结束，进入返奖、统计、准备下局环境过程

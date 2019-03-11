@@ -20,7 +20,7 @@ use app\modules\lucky\models\TGuessJewelTopAward;
 
 class JewelController extends SiteController {
 
-    const GAME_NAME = TGuessJewelRound::GAME_NAME;
+    const GAME_NAME      = TGuessJewelRound::GAME_NAME;
     const GAME_RANK_OPEN = true;
 
     public function afterAction($action, $result) {
@@ -1375,24 +1375,44 @@ class JewelController extends SiteController {
      * Notice
      * @return type
      */
+    public function actionNewNotice() {
+        $notice = new \app\modules\lucky\models\Notice();
+        if ($notice->isReadNotice()) {
+            return [
+                'r'  => -1,
+                'rd' => "OK",
+            ];
+        }
+        return [
+            'r'  => 0,
+            'rd' => "OK",
+        ];
+    }
+
+    /**
+     * Notice
+     * @return type
+     */
+    public function actionReadNotice() {
+        $notice = new \app\modules\lucky\models\Notice();
+        $notice->ReadNotice();
+        return [
+            'r'  => 0,
+            'rd' => "OK",
+        ];
+    }
+
+    /**
+     * Notice内容
+     * @return type
+     */
     public function actionNotice() {
-//        $list = [
-//            ['id' => 1, 'index' => 1, 'reward' => 100],
-//            ['id' => 2, 'index' => 2, 'reward' => 50],
-//            ['id' => 3, 'index' => 3, 'reward' => 50],
-//            ['id' => 4, 'index' => 4, 'reward' => 10]
-//        ];
-        $list = [];
+        $notice = new \app\modules\lucky\models\Notice();
+        $data   = $notice->noticeData();
         return [
             'r'    => 0,
             'rd'   => "OK",
-            'data' =>
-            [
-                'title'  => "",
-                'time'   => strtotime("2019-03-10 10:00:00"),
-                'notice' => "",
-                'list'   => $list
-            ]
+            'data' => $data
         ];
     }
 
