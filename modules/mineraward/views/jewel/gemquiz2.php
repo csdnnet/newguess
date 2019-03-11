@@ -77,7 +77,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
-                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
+                <div>
+                    <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
+                    <i class="reddot"></i>
+                </div>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
