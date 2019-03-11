@@ -401,12 +401,22 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
         if (!$pool) {
             $t    = $tid;
             $r    = $rid;
-            $info = CrystalAsset::getInstance()->getSettleInfo($r, $t);
+            $info = $this->getSettleInfo($r, $t);
             if ($info && $info['r'] == 0) {
                 $data       = $info['data'];
                 $settleInfo = $data['settleInfo'];
                 $pool       = $settleInfo['rewardPool'];
                 $filecache->set($key, $pool, 5);
+            } else {
+                $t    = $tid == 1 ? TGuessJewelRound::MAXROUNDID : ($tid - 1);
+                $r    = $tid == 1 ? ($rid - 1) : $rid;
+                $info = $this->getSettleInfo($r, $t);
+                if ($info && $info['r'] == 0) {
+                    $data       = $info['data'];
+                    $settleInfo = $data['settleInfo'];
+                    $pool       = $settleInfo['rewardPool'];
+                    $filecache->set($key, $pool, 5);
+                }
             }
         }
         return $pool ? $pool : 0;

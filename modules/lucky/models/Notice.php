@@ -10,10 +10,6 @@
 namespace app\modules\lucky\models;
 
 use Yii;
-use app\models\CUtil;
-use app\modules\lucky\models\CollectRecord;
-use yii\base\Exception;
-use app\modules\lucky\models\TSendmail;
 
 class Notice extends \yii\db\ActiveRecord {
 
