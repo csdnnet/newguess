@@ -20,7 +20,7 @@ use app\modules\luckyeosminer\models\TGuessJewelTopAward;
 
 class EosController extends \app\modules\luckyeosminer\components\CMyController {
 
-    const GAME_NAME = TGuessJewelRound::GAME_NAME;
+    const GAME_NAME      = TGuessJewelRound::GAME_NAME;
     const GAME_RANK_OPEN = true;
 
     public function actionIndex() {
@@ -248,6 +248,21 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
         }
         $code    = isset($ret['r']) ? $ret['r'] : 0;
         $message = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
+    }
+
+    /**
+     * 获取奖池
+     * @return type
+     */
+    public function actionPool() {
+        $ret['r']    = 0;
+        $ret['rd']   = "OK";
+        $ret['pool'] = CrystalAsset::getInstance()->getPool();
+        $code        = isset($ret['r']) ? $ret['r'] : 0;
+        $message     = isset($ret['rd']) ? $ret['rd'] : "OK";
         unset($ret['r']);
         unset($ret['rd']);
         return $this->returnJson($code, $message, $ret);
