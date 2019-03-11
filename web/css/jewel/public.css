@@ -212,7 +212,7 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 .g-i-welcomeback { position: absolute; left: 50%; top: -35px; margin-left: -175px; width: 350px; height: 85px; line-height: 48px; font-size: 22px; color: #ffffff; text-align: center; text-shadow: 1px 1px 1px #3e1c00,-1px 1px 1px #3e1c00,1px -1px 1px #3e1c00,-1px -1px 1px #3e1c00; background: url(/img/jewel/public/welcome_back_bg.png?v=1) no-repeat; background-size: 100%; }
 .g-pt-text { padding: 40px 6px 0; font-size: 24px; }
 .g-pt-text em { color: #ff2f2f; }
-.reddot { position: absolute; right: 20px; top: 100px; background: url(/img/public/reddot.png?v=1) no-repeat; background-size: 100%; width: 32px; height: 32px; }
+.reddot { position: absolute; top: -10px; left: -20px; background: url(/img/public/reddot.png?v=1) no-repeat; background-size: 100%; width: 32px; height: 32px; }
 .g-pop-notice-txt { box-sizing: border-box; margin: 30px auto 15px; padding: 10px 30px; width: 392px; height: 256px; font-size: 25px; line-height: 1.5; color: #dfd7c7; background-color: #7c6d5b; border-radius: 8px; }
 
 /** 充值 **/
