@@ -57,9 +57,9 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
-		</p>
-                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank?'':'none'; ?>">
-		
+                </p>
+                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -79,7 +79,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:none;"></a>
-                <i class="notice-icon" @click="showNoticePop"  style="display: <?php echo $openrank?'':'none'; ?>"></i>
+                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -123,8 +123,8 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                         <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                         <div class="bet-num" v-text="myturn[2]"></div>
 
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                            </div>
+                        <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
+                        </div>
                     </li>
                     <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-blue"></i></a>

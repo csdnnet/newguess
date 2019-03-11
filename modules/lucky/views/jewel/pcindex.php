@@ -123,13 +123,13 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-	    <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank?'':'none'; ?>">
+            <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
             <div class="header-pool">
                 <p>
-                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> 
+                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
             </div>
@@ -164,9 +164,9 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
                     <a class="ticket-icon" href='/lucky/jewel/coupon<?php
-                                                                            echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                            ?>' style="display: none;"></a>
-			<i class="notice-icon" @click="showNoticePop"  style="display: <?php echo $openrank?'':'none'; ?>"></i>
+                                                                    echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
+                                                                    ?>' style="display: none;"></a>
+                    <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
@@ -252,7 +252,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span> 
+                        <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span>
                             <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                         </div>
                         <button class="btn-add" @click="setTurnAdd"></button>
@@ -266,7 +266,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                                 <?php echo Yii::t("app", "Account Balance", [], $lang) ?>
                             </p>
                             <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(2).toString() + '万 ')">-</em> &nbsp;
-                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
+                                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                         </div>
                         <button class="btn-reset" @click="setTurnReset">
                             <?php echo Yii::t("app", "Reset", [], $lang) ?> </button>
@@ -279,7 +279,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                                 <div class="totast" v-show="hasauotoTap">
                                     <div class="title">
                                         <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:
-                                        <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                                     </div>
                                 </div>
                             </div>
@@ -472,7 +472,8 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     </h1>
                     <div class="settings">
                         <p>
-                            <?php echo Yii::t("app", "Auto-bet Info", [], $lang) ?>：(<?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                            <?php echo Yii::t("app", "Auto-bet Info", [], $lang) ?>：(
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
                         <div class="vals">
                             <div>
                                 <span>
@@ -565,7 +566,8 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ctr"><?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                        <p class="ctr">
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                             <?php echo Yii::t("app", "Insufficient Funds", [], $lang) ?>
                         </p>
                     </div>
@@ -622,7 +624,9 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/lucky/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
-                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em><?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></h2>
+                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                        </h2>
 
                         <p style="font-size: 14px;">(
                             <?php echo Yii::t("app", "EOS will automatically be credited around 3s", [], $lang) ?>)</p>
@@ -667,7 +671,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <div class="cun-pop-intro">
                     <p>代金券限量抢</p>
                     <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;
-                    <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
+                            <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                     <p class="cou-pop-time">有效期：3日</p>
                     <p class="cou-pop-limit">每人限领一张</p>
                 </div>

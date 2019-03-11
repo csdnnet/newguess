@@ -31,34 +31,34 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
     <script type="text/javascript">
         <?php
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
-        echo "var lang_Iron='" . Yii::t("app", "Iron",[], $lang) . "';";
-        echo "var lang_Silver='" . Yii::t("app", "Silver",[], $lang) . "';";
-        echo "var lang_Gold='" . Yii::t("app", "Gold",[], $lang) . "';";
-        echo "var lang_Dimond='" . Yii::t("app", "Dimond",[], $lang) . "';";
-        echo "var lang_msgtip='" . Yii::t("app", "The yield on a diamond is 50 times earnings",[], $lang) . "';";
-        echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned",[], $lang) . "';";
-        echo "var lang_notpart='" . Yii::t("app", "It is a pity that you did not participate in this game",[], $lang) . "';";
-        echo "var lang_lsgamenotguess='" . Yii::t("app", "No one guessed the last game",[], $lang) . "';";
-        echo "var lang_Awarded='" . Yii::t("app", "Awarded",[], $lang) . "';";
-        echo "var lang_inthedraw='" . Yii::t("app", "In the draw",[], $lang) . "';";
-        echo "var lang_tobeawarded='" . Yii::t("app", "To be awarded",[], $lang) . "';";
-        echo "var lang_roundboard='" . Yii::t("app", "Round board",[], $lang) . "';";
-        echo "var lang_startblock='" . Yii::t("app", "Start block",[], $lang) . "';";
-        echo "var lang_lockblock='" . Yii::t("app", "Locking Block",[], $lang) . "';";
-        echo "var lang_lotteryblock='" . Yii::t("app", "Lottery Block",[], $lang) . "';";
-        echo "var lang_time='" . Yii::t("app", "Time",[], $lang) . "';";
-        echo "var lang_result='" . Yii::t("app", "Result",[], $lang) . "';";
-        echo "var lang_lotteryhash='" . Yii::t("app", "Lottery HASH",[], $lang) . "';";
-        echo "var lang_networknotgood='" . Yii::t("app", "The network is not good. Please try again later",[], $lang) . "';";
-        echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was locked in",[], $lang) . "';";
-        echo "var lang_errquota='" . Yii::t("app", "Error in input quota",[], $lang) . "';";
-        echo "var lang_betsuc='" . Yii::t("app", "Invest successfully",[], $lang) . "';";
-        echo "var lang_repsuc='" . Yii::t("app", "Replication success",[], $lang) . "';";
-        echo "var lang_betfail2='" . Yii::t("app", "Bet Fail",[], $lang) . "';";
-        echo "var lang_wechatid='" . Yii::t("app", "Customer Service WeChat ID",[], $lang) . "';";
+        echo "var lang_Iron='" . Yii::t("app", "Iron", [], $lang) . "';";
+        echo "var lang_Silver='" . Yii::t("app", "Silver", [], $lang) . "';";
+        echo "var lang_Gold='" . Yii::t("app", "Gold", [], $lang) . "';";
+        echo "var lang_Dimond='" . Yii::t("app", "Dimond", [], $lang) . "';";
+        echo "var lang_msgtip='" . Yii::t("app", "The yield on a diamond is 50 times earnings", [], $lang) . "';";
+        echo "var lang_msgntip='" . Yii::t("app", "Unfortunately, you have not earned", [], $lang) . "';";
+        echo "var lang_notpart='" . Yii::t("app", "It is a pity that you did not participate in this game", [], $lang) . "';";
+        echo "var lang_lsgamenotguess='" . Yii::t("app", "No one guessed the last game", [], $lang) . "';";
+        echo "var lang_Awarded='" . Yii::t("app", "Awarded", [], $lang) . "';";
+        echo "var lang_inthedraw='" . Yii::t("app", "In the draw", [], $lang) . "';";
+        echo "var lang_tobeawarded='" . Yii::t("app", "To be awarded", [], $lang) . "';";
+        echo "var lang_roundboard='" . Yii::t("app", "Round board", [], $lang) . "';";
+        echo "var lang_startblock='" . Yii::t("app", "Start block", [], $lang) . "';";
+        echo "var lang_lockblock='" . Yii::t("app", "Locking Block", [], $lang) . "';";
+        echo "var lang_lotteryblock='" . Yii::t("app", "Lottery Block", [], $lang) . "';";
+        echo "var lang_time='" . Yii::t("app", "Time", [], $lang) . "';";
+        echo "var lang_result='" . Yii::t("app", "Result", [], $lang) . "';";
+        echo "var lang_lotteryhash='" . Yii::t("app", "Lottery HASH", [], $lang) . "';";
+        echo "var lang_networknotgood='" . Yii::t("app", "The network is not good. Please try again later", [], $lang) . "';";
+        echo "var lang_betfail='" . Yii::t("app", "The betting failed and the Bureau was locked in", [], $lang) . "';";
+        echo "var lang_errquota='" . Yii::t("app", "Error in input quota", [], $lang) . "';";
+        echo "var lang_betsuc='" . Yii::t("app", "Invest successfully", [], $lang) . "';";
+        echo "var lang_repsuc='" . Yii::t("app", "Replication success", [], $lang) . "';";
+        echo "var lang_betfail2='" . Yii::t("app", "Bet Fail", [], $lang) . "';";
+        echo "var lang_wechatid='" . Yii::t("app", "Customer Service WeChat ID", [], $lang) . "';";
         echo "var lang='" . $lang . "';";
         ?>
-        </script>
+    </script>
 
     <?php $this->head() ?>
 </head>
@@ -76,28 +76,38 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                     <li class="header-own-list-user">
                         <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
-                        <?php echo Yii::t("app", "Personal Center",[], $lang) ?>
+                            <?php echo Yii::t("app", "Personal Center", [], $lang) ?>
                         </a>
                     </li>
                     <!-- <li  @click="dividendsShow=true">分红</li> -->
-                    <li class="header-own-list-contact" @click="showContact"><?php echo Yii::t("app", "Contact Us",[], $lang) ?></li>
+                    <li class="header-own-list-contact" @click="showContact">
+                        <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
+                    </li>
                 </ul>
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                <p> <?php echo Yii::t("app", "Amount of prize pool",[], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
+                <p>
+                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank?'':'none'; ?>">
+                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
-                    <p class="countDown" v-show="isShowCountDown"><?php echo Yii::t("app", "Start betting",[], $lang) ?> <em v-text="countDownBlock">-</em> <?php echo Yii::t("app", "left from the lottery block",[], $lang) ?></p>
-                    <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> <?php echo Yii::t("app", "Waiting for mining",[], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                    <p class="countDown" v-show="isShowCountDown">
+                        <?php echo Yii::t("app", "Start betting", [], $lang) ?> <em v-text="countDownBlock">-</em>
+                        <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
+                    </p>
+                    <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
+                        <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div class="blockinfo">
-                    <p><?php echo Yii::t("app", "Current Block",[], $lang) ?>：<span v-html="curBlockNum"></span></p>
-                    <p><?php echo Yii::t("app", "Locking Block",[], $lang) ?>：<span v-html="lockBlockNum"></span></p>
-                    <p><?php echo Yii::t("app", "Lottery Block",[], $lang) ?>：<span v-html="openBlockNum"></span></p>
+                    <p>
+                        <?php echo Yii::t("app", "Current Block", [], $lang) ?>：<span v-html="curBlockNum"></span></p>
+                    <p>
+                        <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="lockBlockNum"></span></p>
+                    <p>
+                        <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
@@ -106,7 +116,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:none;"></a>
-                <i class="notice-icon" @click="showNoticePop"  style="display: <?php echo $openrank?'':'none'; ?>"></i>
+                <i class="notice-icon" @click="showNoticePop" style="display: <?php echo $openrank ? '' : 'none'; ?>"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -115,7 +125,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <img src="/img/lucky/gemquiz/icon_notice.png?v=2" />
                 <p v-html="textNotice" class="header-p"></p>
                 <div class="jewelsum">
-                    <p><?php echo Yii::t("app", "The total bet of this round",[], $lang) ?>：</p>
+                    <p>
+                        <?php echo Yii::t("app", "The total bet of this round", [], $lang) ?>：</p>
                     <ul class="wbox">
                         <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
                         <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
@@ -140,7 +151,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                         <!-- icon -->
                         <a class="jewelbg"><i class="i-jewel i-jewel-red"></i></a>
-                        <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
+                        <p>
+                            <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
                         <div class="bet-num" v-text="myturn[1]"></div>
 
                         <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
@@ -148,7 +160,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </li>
                     <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-green"></i></a>
-                        <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
+                        <p>
+                            <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
                         <div class="bet-num" v-text="myturn[2]"></div>
 
                         <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
@@ -157,14 +170,16 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </li>
                     <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-blue"></i></a>
-                        <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : 'X6')"></span></p>
+                        <p>
+                            <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : 'X6')"></span></p>
                         <div class="bet-num" v-text="myturn[3]"></div>
 
                         <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                     </li>
                     <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
                         <a class="jewelbg"><i class="i-jewel i-jewel-purple"></i></a>
-                        <p><?php echo Yii::t("app", "Guess earn",[], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : 'X50')"></span></p>
+                        <p>
+                            <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : 'X50')"></span></p>
                         <div class="bet-num" v-text="myturn[4]"></div>
 
                         <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
@@ -172,10 +187,10 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </li>
                 </ul>
                 <ul class="cur-num wbox">
-                            <li v-text="turncostArr[0]"></li>
-                            <li v-text="turncostArr[1]"></li>
-                            <li v-text="turncostArr[2]"></li>
-                            <li v-text="turncostArr[3]"></li>
+                    <li v-text="turncostArr[0]"></li>
+                    <li v-text="turncostArr[1]"></li>
+                    <li v-text="turncostArr[2]"></li>
+                    <li v-text="turncostArr[3]"></li>
                 </ul>
             </div>
 
@@ -188,19 +203,24 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                     </div>
                     <button class="btn-add" @click="setTurnAdd"></button>
-                    <button class="btn-double" @click="setTurnDouble"> 2<?php echo Yii::t("app", "times",[], $lang) ?> </button>
+                    <button class="btn-double" @click="setTurnDouble"> 2
+                        <?php echo Yii::t("app", "times", [], $lang) ?> </button>
                 </div>
                 <div class="btn-box btn-box-bot">
-                    <button class="btn-reset" @click="setTurnReset"> <?php echo Yii::t("app", "Reset",[], $lang) ?> </button>
+                    <button class="btn-reset" @click="setTurnReset">
+                        <?php echo Yii::t("app", "Reset", [], $lang) ?> </button>
                     <div class="account-box">
-                        <p class="account-num-txt"><?php echo Yii::t("app", "Account Balance",[], $lang) ?></p>
+                        <p class="account-num-txt">
+                            <?php echo Yii::t("app", "Account Balance", [], $lang) ?>
+                        </p>
                         <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;
                                 <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
                     </div>
                     <button class="btn-max" @click="setTurnMax"> MAX </button>
                     <!-- <button class="account-pay" @click="showPaypop">充值</button> -->
                     <div class="payarea">
-                        <div style="display: none;"><?php echo Yii::t("app", "Auto-bet",[], $lang) ?>
+                        <div style="display: none;">
+                            <?php echo Yii::t("app", "Auto-bet", [], $lang) ?>
                             &nbsp;
                             <div class="totast" v-show="hasauotoTap">
                                 <div class="title">
@@ -219,7 +239,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             </div>
                         </div>
                         <div>
-                            <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)"> <?php echo Yii::t("app", "Bet",[], $lang) ?>  </button>
+                            <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)">
+                                <?php echo Yii::t("app", "Bet", [], $lang) ?> </button>
                         </div>
                     </div>
                 </div>
@@ -228,7 +249,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">
                 <dl class="calc calc-pre wbox">
-                    <dt><?php echo Yii::t("app", "Last Round",[], $lang) ?></dt>
+                    <dt>
+                        <?php echo Yii::t("app", "Last Round", [], $lang) ?></dt>
                     <dd class="calcbox lastred">
                         <i class="i-jewel i-jewel-red"></i>
                         <span v-text="lastround[1]"></span>
@@ -247,7 +269,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </dd>
                 </dl>
                 <dl class="calc calc-now wbox">
-                    <dt><?php echo Yii::t("app", "This Round",[], $lang) ?></dt>
+                    <dt>
+                        <?php echo Yii::t("app", "This Round", [], $lang) ?></dt>
                     <dd class="calcbox thisred">
                         <i class="i-jewel i-jewel-red"></i>
                         <span v-text="thisround[1]"></span>
@@ -270,22 +293,37 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
 
             <!-- 统计 -->
             <div class="contactus" style="display: none;">
-                <p><?php echo Yii::t("app", "Customer Service WeChat ID",[], $lang) ?>：Lucky_miners</p>
+                <p>
+                    <?php echo Yii::t("app", "Customer Service WeChat ID", [], $lang) ?>：Lucky_miners</p>
             </div>
 
             <div class="re-table-box">
                 <ul>
-                    <li :class="isShowHistory?'on':''" @click="clickHistory"><?php echo Yii::t("app", "Game History",[], $lang) ?></li>
-                    <li :class="isShowUserHistory?'on':''" @click="clickUserHistory"><?php echo Yii::t("app", "Record",[], $lang) ?></li>
+                    <li :class="isShowHistory?'on':''" @click="clickHistory">
+                        <?php echo Yii::t("app", "Game History", [], $lang) ?>
+                    </li>
+                    <li :class="isShowUserHistory?'on':''" @click="clickUserHistory">
+                        <?php echo Yii::t("app", "Record", [], $lang) ?>
+                    </li>
                 </ul>
                 <table v-show="isShowHistory">
                     <thead>
                         <tr>
-                            <th class="row-cell-x"><?php echo Yii::t("app", "Match",[], $lang) ?></th>
-                            <th class="row-cell-x"><?php echo Yii::t("app", "Result",[], $lang) ?></th>
-                            <th class="row-cell-x"><?php echo Yii::t("app", "Lottery Block",[], $lang) ?></th>
-                            <th class="row-cell-x"><?php echo Yii::t("app", "Times",[], $lang) ?></th>
-                            <th class="row-cell-x"><?php echo Yii::t("app", "Verify",[], $lang) ?></th>
+                            <th class="row-cell-x">
+                                <?php echo Yii::t("app", "Match", [], $lang) ?>
+                            </th>
+                            <th class="row-cell-x">
+                                <?php echo Yii::t("app", "Result", [], $lang) ?>
+                            </th>
+                            <th class="row-cell-x">
+                                <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>
+                            </th>
+                            <th class="row-cell-x">
+                                <?php echo Yii::t("app", "Times", [], $lang) ?>
+                            </th>
+                            <th class="row-cell-x">
+                                <?php echo Yii::t("app", "Verify", [], $lang) ?>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -294,7 +332,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
                             <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                             <td class="row-cell-x" v-html="value.resultmul"> </td>
-                            <td class="row-cell-x" @click="varHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>
+                            <td class="row-cell-x" @click="varHistory(value)"><a>
+                                    <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -302,14 +341,30 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <table style="display: none" v-show="isShowUserHistory">
                     <thead>
                         <tr>
-                            <th class="row-cell"><?php echo Yii::t("app", "Participation Time",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Iron",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Silver",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Gold",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Dimond",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "State",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Reward",[], $lang) ?></th> 
-                            <th class="row-cell"><?php echo Yii::t("app", "Verify",[], $lang) ?></th> 
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Participation Time", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Iron", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Silver", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Gold", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Dimond", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "State", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Reward", [], $lang) ?>
+                            </th>
+                            <th class="row-cell">
+                                <?php echo Yii::t("app", "Verify", [], $lang) ?>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -321,7 +376,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
                             <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
-                            <td class="row-cell" @click="varUserHistory(value)"><a><?php echo Yii::t("app", "Verify",[], $lang) ?></a></td>
+                            <td class="row-cell" @click="varUserHistory(value)"><a>
+                                    <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -424,16 +480,34 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
         <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
             <div class="g-popwp">
                 <div class="g-pop-main-big-tit">
-                    <h1><?php echo Yii::t("app", "Game Description",[], $lang) ?></h1>
+                    <h1>
+                        <?php echo Yii::t("app", "Game Description", [], $lang) ?>
+                    </h1>
                     <ul class="quiz-help-list">
-                        <li><?php echo Yii::t("app", "description1",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description2",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description3 EOS",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description4",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description5",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description5 EOS detail",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "description5 note",[], $lang) ?></li>
-                        <li><?php echo Yii::t("app", "Please contact customer service for further question",[], $lang) ?></li>
+                        <li>
+                            <?php echo Yii::t("app", "description1", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description2", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description3 EOS", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description4", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description5", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description5 EOS detail", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "description5 note", [], $lang) ?>
+                        </li>
+                        <li>
+                            <?php echo Yii::t("app", "Please contact customer service for further question", [], $lang) ?>
+                        </li>
                     </ul>
                     <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
                 </div>
@@ -445,7 +519,9 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p class="ctr">EOS<?php echo Yii::t("app", "Insufficient Funds",[], $lang) ?></p>
+                        <p class="ctr">EOS
+                            <?php echo Yii::t("app", "Insufficient Funds", [], $lang) ?>
+                        </p>
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" @click="hideRecharge">取消</a>
@@ -474,18 +550,23 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid">
                     <div class="quiz-pop-result">
-                        <h1><?php echo Yii::t("app", "You Won",[], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                        <h1>
+                            <?php echo Yii::t("app", "You Won", [], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                        <h2><?php echo Yii::t("app", "My Earnings",[], $lang) ?>：<em v-text="floatMy"></em>
-                        EOS
+                        <h2>
+                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>
+                            EOS
                         </h2>
 
-                        <p>(<?php echo Yii::t("app", "EOS will automatically be credited around 3s",[], $lang) ?>)</p>
+                        <p>(
+                            <?php echo Yii::t("app", "EOS will automatically be credited around 3s", [], $lang) ?>)</p>
 
-                        <p class="timecal" style="display: none;"><?php echo Yii::t("app", "Take a break",[], $lang) ?>（<em>90s</em>）</p>
+                        <p class="timecal" style="display: none;">
+                            <?php echo Yii::t("app", "Take a break", [], $lang) ?>（<em>90s</em>）</p>
 
-                        <p class="quiz-nextgame"><?php echo Yii::t("app", "The next round will start right away.",[], $lang) ?><span>.</span><span>.</span><span>.</span></p>
+                        <p class="quiz-nextgame">
+                            <?php echo Yii::t("app", "The next round will start right away.", [], $lang) ?><span>.</span><span>.</span><span>.</span></p>
                     </div>
                 </div>
             </div>
@@ -496,14 +577,19 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid g-pop-main-mid-noget">
                     <div class="quiz-pop-result">
-                        <h1><?php echo Yii::t("app", "Result of this round",[], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                        <h1>
+                            <?php echo Yii::t("app", "Result of this round", [], $lang) ?><span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                         <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                        <h2 v-text="textTipResult"><?php echo Yii::t("app", "Unfortunately, you have not earned",[], $lang) ?></h2>
+                        <h2 v-text="textTipResult">
+                            <?php echo Yii::t("app", "Unfortunately, you have not earned", [], $lang) ?>
+                        </h2>
 
-                        <p class="timecal" style="display: none;"><?php echo Yii::t("app", "Take a break",[], $lang) ?>（<em>90s</em>）</p>
+                        <p class="timecal" style="display: none;">
+                            <?php echo Yii::t("app", "Take a break", [], $lang) ?>（<em>90s</em>）</p>
 
-                        <p class="quiz-nextgame"><?php echo Yii::t("app", "The next round will start right away.",[], $lang) ?><span>.</span><span>.</span><span>.</span></p>
+                        <p class="quiz-nextgame">
+                            <?php echo Yii::t("app", "The next round will start right away.", [], $lang) ?><span>.</span><span>.</span><span>.</span></p>
                     </div>
                 </div>
             </div>
@@ -556,7 +642,9 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid-var">
                     <a class="cun-pop-close" @click="isShowValidatePop=false;"></a>
-                    <h1><?php echo Yii::t("app", "The process is completely transparent and the results are verifiable",[], $lang) ?></h1>
+                    <h1>
+                        <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
+                    </h1>
                     <ul class="">
                         <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
                         <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
@@ -566,9 +654,10 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li ><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash" ><?php echo Yii::t("app", "Click to copy",[], $lang) ?></a></li>
-                            <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
-                            <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
+                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">
+                                <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
+                        <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
+                        <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                     </ul>
                 </div>
             </div>
@@ -579,13 +668,16 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid-var g-pop-main-mid-var-h">
                     <a class="cun-pop-close" @click="isShowHValidatePop=false;"></a>
-                    <h1><?php echo Yii::t("app", "The process is completely transparent and the results are verifiable",[], $lang) ?></h1>
+                    <h1>
+                        <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
+                    </h1>
                     <ul class="">
                         <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
-                        <li ><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash" ><?php echo Yii::t("app", "Click to copy",[], $lang) ?></a></li>
+                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">
+                                <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
@@ -674,7 +766,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <p class="text_cent ctr" v-text="textPoptip"></p>
                     </div>
                     <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="hidePoptip"><?php echo Yii::t("app", "Sure",[], $lang) ?></a>
+                        <a class="err-hide btn btn-1" @click="hidePoptip">
+                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
                     </div>
                     <a class="g-close err-hide" @click="hidePoptip"></a>
                 </div>
@@ -689,7 +782,8 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
                     </div>
                     <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="useVoucher"><?php echo Yii::t("app", "Sure",[], $lang) ?></a>
+                        <a class="err-hide btn btn-1" @click="useVoucher">
+                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
                     </div>
                     <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
                 </div>

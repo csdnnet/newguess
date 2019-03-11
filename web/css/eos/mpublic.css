@@ -233,4 +233,3 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 .num-pay input { display: inline-block; height: 100%; width: 100%; font-size: 32px; }
 .num-jian { width: calc(12% - 2px); border: 1px solid #ee5b18; }
 .pay-btn { margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 80px; background-color: tomato; border: none; outline: none; color: #ffffff; font-size: 36px; border-radius: 20px; }
-
