@@ -29,6 +29,12 @@
         setReadNotice: "/" + gamename + "/eos/read-notice" + interfaceDebug, //标记已读公告
     };
 
+    var EOS_CONFIG = {
+        eosOptions: {},
+        eosTo: "luckyminers1",
+        getInfo: "/v1/chain/get_info",
+    };
+
     var ConfigNodePool = [
         {
             protocol: "https",
