@@ -614,7 +614,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <div class="g-pop-rank-con">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的指数：'+(rankMy||0)"></p>
-                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
+                        <p v-html="rankTime"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
