@@ -5,6 +5,7 @@ use app\assets\AppAssetN;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/eos/main.css';
+$bundler->css[] = 'css/lib/swiper-3.4.0.min.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 $bundler->js[]  = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
@@ -95,7 +96,7 @@ $bundler->js[]  = 'js/eos/main.js';
                         <li class="swiper-slide">222222222222222222222222222</li>
                         <li class="swiper-slide">333333333333333333333333333</li>
                     </ul>
-                    <div class="swiper-scrollbar"></div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
 
@@ -131,11 +132,11 @@ $bundler->js[]  = 'js/eos/main.js';
 
             <!-- 规则面板 -->
             <div class="rulePanel">
-                <div class="g-pop-main-big-tit">
+                <div class="rule-box">
                     <h1>
                         <?php echo Yii::t("app", "Game Description", [], $lang) ?>
                     </h1>
-                    <ul class="quiz-help-list">
+                    <ul>
                         <li>
                             <?php echo Yii::t("app", "description1", [], $lang) ?>
                         </li>
@@ -143,7 +144,7 @@ $bundler->js[]  = 'js/eos/main.js';
                             <?php echo Yii::t("app", "description2", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description3 EOS", [], $lang) ?>
+                            <?php echo Yii::t("app", "description3", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description4", [], $lang) ?>
@@ -152,13 +153,10 @@ $bundler->js[]  = 'js/eos/main.js';
                             <?php echo Yii::t("app", "description5", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description5 EOS detail", [], $lang) ?>
+                            <?php echo Yii::t("app", "description5 Main detail", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description5 note", [], $lang) ?>
-                        </li>
-                        <li>
-                            <?php echo Yii::t("app", "Please contact customer service for further question", [], $lang) ?>
                         </li>
                     </ul>
                 </div>
@@ -202,8 +200,8 @@ $bundler->js[]  = 'js/eos/main.js';
 
         var mySwiper = new Swiper('.swiper-container', {
             autoplay: 3000,
-            scrollbar: {
-                el: '.swiper-scrollbar',
+            pagination: {
+                el: '.swiper-pagination',
             },
         })
     </script>
