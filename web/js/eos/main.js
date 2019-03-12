@@ -12,6 +12,8 @@
         el: '#guess',
         data: {
             /** [game data] */
+
+            isShowChooseLang: false,
         },
         created: function () {
 
@@ -27,6 +29,13 @@
         filters: {
         },
         methods: {
+            changelang: function () {
+                if (lang == 'en') {
+                    location.href = '/luckyeosminer/eos/main?lang=zh-CN';
+                } else {
+                    location.href = '/luckyeosminer/eos/main?lang=en';
+                }
+            },
         }
     });
 

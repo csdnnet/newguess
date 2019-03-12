@@ -59,9 +59,9 @@ $bundler->js[]  = 'js/eos/main.js';
 </head>
 
 <body>
-    <div id="guess" class="bg" style="height: 100%;">
+    <div id="guess" class="bg" style="">
         <div class="header-notice">
-            <div class="header-own-list-miner"></div>
+            <!-- <div class="header-own-list-miner"></div> -->
 
             <div class="header-own-list-wechat" style="display: none;">
                 <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
@@ -103,323 +103,49 @@ $bundler->js[]  = 'js/eos/main.js';
             </div>
 
             <!-- <li  @click="dividendsShow=true">分红</li> -->
-            <li class="header-own-list-contact" @click="showContact" style="display: none;">
+            <li class="header-own-list-contact" style="display: none;">
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
-            <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-            <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
         </div>
-        <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" style="display: none;" v-show="isShowMain">
-            <div class="header-pool">
-                <p>
-                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
-            </div>
 
-            <div class="gamebox">
-                <!-- 开矿倒数时间 -->
-                <div class="gameview">
-                    <div class="cutstone">
-                        <p class="countDown" v-show="isShowCountDown">
-                            <?php echo Yii::t("app", "Start betting", [], $lang) ?> <em v-text="countDownBlock">-</em>
-                            <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
-                        </p>
-                        <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                            <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
-                    </div>
-                    <div class="blockinfo">
-                        <p>
-                            <?php echo Yii::t("app", "Current Block", [], $lang) ?>：<span v-html="curBlockNum"></span></p>
-                        <p>
-                            <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="lockBlockNum"></span></p>
-                        <p>
-                            <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
-                    </div>
-                    <div>
-                        <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
-                    </div>
-                    <p class="account-rule-box" @click="showHelpHint">
-                        <i class="rule-icon"></i>
-                    </p>
-                    <p class="sound-box">
-                        <i class="sound-open-icon" @click="changeSound" v-show="isOpenSound"></i>
-                        <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
-                    </p>
-                    <a class="ticket-icon" href='/luckyeosminer/eos/coupon<?php
-                                                                            echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                            ?>' style="display: none;"></a>
-                    <div class="notice-box">
-                        <i class="notice-icon" @click="showNoticePop"></i>
-                        <i class="reddot" v-show="isShowNoticeRedDot"></i>
-                    </div>
-                </div>
-                <!--                <ul class="gamelist"></ul>-->
-                <div class="jewelsum">
-                    <p>
-                        <?php echo Yii::t("app", "The total bet of this round", [], $lang) ?>：</p>
-                    <ul class="wbox">
-                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
-                    </ul>
-                </div>
-
-                <!-- 分界线 -->
-                <div class="icon-box">
-                    <ul class="gamelist">
-                        <li><i class='i-jewel i-jewel-question'></i></li>
-                        <li v-for="value,index in reverseround">
-                            <i class="i-jewel " :class="jewelcnf[value]"></i>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!-- 滚动消息 -->
-            <div class="header-msg">
-                <img src="/img/eos/gemquiz/icon_notice.png?v=2" />
-                <p v-html="textNotice" class="header-p"></p>
+        <div class="quiz" style="display: ;">
+            <!-- 奖池面板 -->
+            <div class="poolPanel">
 
             </div>
 
-            <div class="right-handler">
-                <!-- 图标猜测区 -->
-                <div class="handler">
-                    <ul class="handler-list wbox" style="display: ;">
-                        <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
-                            <!-- icon -->
-                            <a class="jewelbg"><i class="i-jewel i-jewel-red"></i></a>
-                            <p>
-                                <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : 'X2')"></span></p>
-                            <div class="bet-num" v-text="myturn[1]"></div>
+            <!-- 入口面板 -->
+            <div class="entryPanel">
 
-                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                            <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
-                        </li>
-                        <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
-                            <a class="jewelbg"><i class="i-jewel i-jewel-green"></i></a>
-                            <p>
-                                <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : 'X3')"></span></p>
-                            <div class="bet-num" v-text="myturn[2]"></div>
-
-                            <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
-                                </div>
-                        </li>
-                        <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
-                            <a class="jewelbg"><i class="i-jewel i-jewel-blue"></i></a>
-                            <p>
-                                <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : 'X6')"></span></p>
-                            <div class="bet-num" v-text="myturn[3]"></div>
-
-                            <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
-                        </li>
-                        <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
-                            <a class="jewelbg"><i class="i-jewel i-jewel-purple"></i></a>
-                            <p>
-                                <?php echo Yii::t("app", "Guess earn", [], $lang) ?><span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : 'X50')"></span></p>
-                            <div class="bet-num" v-text="myturn[4]"></div>
-
-                            <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
-                            </div>
-                        </li>
-                    </ul>
-                    <ul class="cur-num wbox">
-                        <li v-text="turncostArr[0]"></li>
-                        <li v-text="turncostArr[1]"></li>
-                        <li v-text="turncostArr[2]"></li>
-                        <li v-text="turncostArr[3]"></li>
-                    </ul>
-                </div>
-
-                <!-- 按钮 -->
-                <div class="bet-btn-box">
-                    <div class="btn-box btn-box-top">
-                        <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
-                        <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncostArr[typeId-1]">1.00</span> EOS</div>
-                        <button class="btn-add" @click="setTurnAdd"></button>
-                        <button class="btn-double" @click="setTurnDouble"> 2
-                            <?php echo Yii::t("app", "times", [], $lang) ?> </button>
-                    </div>
-                    <div class="btn-box btn-box-bot">
-                        <button class="btn-max" @click="setTurnMax"> MAX </button>
-                        <div class="account-box">
-                            <p class="account-num-txt">
-                                <?php echo Yii::t("app", "Account Balance", [], $lang) ?>
-                            </p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(2).toString() + '万 ')">-</em> &nbsp;EOS</span></p>
-                        </div>
-                        <button class="btn-reset" @click="setTurnReset">
-                            <?php echo Yii::t("app", "Reset", [], $lang) ?> </button>
-                        <button class="account-pay" @click="showPaypop" style="display: none;">
-                            <?php echo Yii::t("app", "Deposit", [], $lang) ?></button>
-                        <div class="payarea" style="display: none;">
-                            <div>
-                                <?php echo Yii::t("app", "Auto-bet", [], $lang) ?>
-                                &nbsp;
-                                <div class="totast" v-show="hasauotoTap">
-                                    <div class="title">
-                                        <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:EOS)</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="minercell-value">
-                                    <label class="minerswitch">
-                                        <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer">
-                                        <span class="minerswitch-core"></span>
-                                        <div class="minerswitch-label"></div>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="btn-pay" @click="gemTap(typeId, true)">
-                                <?php echo Yii::t("app", "Bet", [], $lang) ?> </button>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <!-- 统计 -->
-            <div class="right-statis">
-                <div class="cale-box" style="display: ;">
-                    <dl class="calc calc-pre wbox">
-                        <dt>
-                            <?php echo Yii::t("app", "Last Round", [], $lang) ?></dt>
-                        <dd class="calcbox lastred">
-                            <i class="i-jewel i-jewel-red"></i>
-                            <span v-text="lastround[1]"></span>
-                        </dd>
-                        <dd class="calcbox lastgreen">
-                            <i class="i-jewel i-jewel-green"></i>
-                            <span v-text="lastround[2]"></span>
-                        </dd>
-                        <dd class="calcbox lastblue">
-                            <i class="i-jewel i-jewel-blue"></i>
-                            <span v-text="lastround[3]"></span>
-                        </dd>
-                        <dd class="calcbox lastpurple">
-                            <i class="i-jewel i-jewel-purple"></i>
-                            <span v-text="lastround[4]"></span>
-                        </dd>
-                    </dl>
-                    <dl class="calc calc-now wbox">
-                        <dt>
-                            <?php echo Yii::t("app", "This Round", [], $lang) ?></dt>
-                        <dd class="calcbox thisred">
-                            <i class="i-jewel i-jewel-red"></i>
-                            <span v-text="thisround[1]"></span>
-                        </dd>
-                        <dd class="calcbox thisgreen">
-                            <i class="i-jewel i-jewel-green"></i>
-                            <span v-text="thisround[2]"></span>
-                        </dd>
-                        <dd class="calcbox thisblue">
-                            <i class="i-jewel i-jewel-blue"></i>
-                            <span v-text="thisround[3]"></span>
-                        </dd>
-                        <dd class="calcbox thispurple">
-                            <i class="i-jewel i-jewel-purple"></i>
-                            <span v-text="thisround[4]"></span>
-                        </dd>
-                    </dl>
-                </div>
-            </div>
-            <!-- main end -->
-
-            <!-- 统计 -->
-            <div class="contactus" style="display: none;">
-                <p>
-                    <?php echo Yii::t("app", "Customer Service WeChat ID", [], $lang) ?>：Lucky_miners</p>
-            </div>
-
-            <div class="re-table-box">
+            <!-- 特色面板 -->
+            <div class="featuresPanel">
                 <ul>
-                    <li :class="isShowHistory?'on':''" @click="clickHistory">
-                        <?php echo Yii::t("app", "Game History", [], $lang) ?>
+                    <li><i class="icon-fea-1"></i>
+                        <p>即开即中</p>
                     </li>
-                    <li :class="isShowUserHistory?'on':''" @click="clickUserHistory">
-                        <?php echo Yii::t("app", "Record", [], $lang) ?>
+                    <li><i class="icon-fea-2"></i>
+                        <p>公平公正</p>
+                    </li>
+                    <li><i class="icon-fea-3"></i>
+                        <p>公开透明</p>
+                    </li>
+                    <li><i class="icon-fea-4"></i>
+                        <p>奖池为玩家所有</p>
+                    </li>
+                    <li><i class="icon-fea-5"></i>
+                        <p>定期大返奖</p>
                     </li>
                 </ul>
-                <table v-show="isShowHistory">
-                    <thead>
-                        <tr>
-                            <th class="row-cell-x">
-                                <?php echo Yii::t("app", "Match", [], $lang) ?>
-                            </th>
-                            <th class="row-cell-x">
-                                <?php echo Yii::t("app", "Result", [], $lang) ?>
-                            </th>
-                            <th class="row-cell-x">
-                                <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>
-                            </th>
-                            <th class="row-cell-x">
-                                <?php echo Yii::t("app", "Times", [], $lang) ?>
-                            </th>
-                            <th class="row-cell-x">
-                                <?php echo Yii::t("app", "Verify", [], $lang) ?>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="value,index in history">
-                            <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
-                            <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
-                            <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
-                            <td class="row-cell-x" v-html="value.resultmul"> </td>
-                            <td class="row-cell-x" @click="varHistory(value)"><a>
-                                    <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <table style="display: none" v-show="isShowUserHistory">
-                    <thead>
-                        <tr>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Participation Time", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Iron", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Silver", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Gold", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Dimond", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "State", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Reward", [], $lang) ?>
-                            </th>
-                            <th class="row-cell">
-                                <?php echo Yii::t("app", "Verify", [], $lang) ?>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="value,index in userHistory">
-                            <td class="row-cell" v-text="formatDateTime(parseInt(value.ctime) * 1000)"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.box1).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
-                            <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
-                            <td class="row-cell" @click="varUserHistory(value)"><a>
-                                    <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
+
+            <!-- 规则面板 -->
+            <div class="rulePanel">
+
+            </div>
+
+            <div style="clear:both"></div>
         </div>
     </div>
 
