@@ -38,16 +38,16 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 .header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
 .header-own-list-lang-en { position: relative; top: -15px; background: url(/img/eos/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #ffffff; line-height: 60px; width: 100px; text-align: center; float: right; }
 
-.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; }
+.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; font-size: 16px; color: #ffffff; }
 
 
 
-.entryPanel { width: 350px; height: 370px; background-color: #33323e; float: right; margin-top: 43px; }
+.entryPanel { width: 350px; height: 370px; background-color: #33323e; float: right; margin-top: 43px; font-size: 16px; color: #ffffff; }
 
 
 
-.featuresPanel { width: 1000px; height: 200px; float: left; margin-top: 20px; }
-.featuresPanel ul li { width: 184px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; }
+.featuresPanel { width: 1000px; height: 200px; float: left; margin-top: 20px; font-size: 14px; }
+.featuresPanel ul li { width: 184px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; color: #ffffff; }
 .featuresPanel ul li:nth-child(1) { margin-left: 0; }
 .featuresPanel ul li i { position: absolute; left: 42px; top: 20px; width: 100px; height: 100px; }
 .featuresPanel ul li .icon-fea-1 { background: url(/img/public/icon_fea1.png) no-repeat; background-size: 100% 100%; }
@@ -55,8 +55,13 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 .featuresPanel ul li .icon-fea-3 { background: url(/img/public/icon_fea3.png) no-repeat; background-size: 100% 100%; }
 .featuresPanel ul li .icon-fea-4 { background: url(/img/public/icon_fea4.png) no-repeat; background-size: 100% 100%; }
 .featuresPanel ul li .icon-fea-5 { background: url(/img/public/icon_fea5.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li p { width: 100%; font-size: 16px; color: #ffffff; line-height: 30px; text-align: center; margin-top: 160px; }
+.featuresPanel ul li p { width: 100%; color: #ffffff; line-height: 30px; text-align: center; margin-top: 140px; }
 
 
-.rulePanel { width: 1000px; height: 460px; background-color: #33323e; float: left; margin-top: 20px; }
+.rulePanel { width: 1000px; height: 460px; background-color: #33323e; float: left; margin-top: 20px; font-size: 16px; color: #ffffff; }
 
+
+
+.swiper-container { height: 300px; width: 600px; overflow: hidden; visibility: hidden; position: relative; }
+.swiper-wrapper { height: 100%; width: 100%; overflow: hidden; position: relative; }
+.swiper-slide { float: left; height: 100%; width: 100%; position: relative; }

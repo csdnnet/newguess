@@ -91,10 +91,11 @@ $bundler->js[]  = 'js/eos/main.js';
                 <div><?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?></div>
                 <div class="swiper-container">
                     <ul class="swiper-wrapper">
-                        <li class="swiper-slide"></li>
-                        <li class="swiper-slide"></li>
-                        <li class="swiper-slide"></li>
+                        <li class="swiper-slide">111111111111111111111111111</li>
+                        <li class="swiper-slide">222222222222222222222222222</li>
+                        <li class="swiper-slide">333333333333333333333333333</li>
                     </ul>
+                    <div class="swiper-scrollbar"></div>
                 </div>
             </div>
 
@@ -198,6 +199,13 @@ $bundler->js[]  = 'js/eos/main.js';
             windows.addEventListener(resizeEvt, setRem, false);
             documents.addEventListener('DOMContentLoaded', setRem, false);
         })(document, window);
+
+        var mySwiper = new Swiper('.swiper-container', {
+            autoplay: 3000,
+            scrollbar: {
+                el: '.swiper-scrollbar',
+            },
+        })
     </script>
 </body>
 
