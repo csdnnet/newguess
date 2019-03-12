@@ -38,21 +38,23 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 .header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
 .header-own-list-lang-en { position: relative; top: -15px; background: url(/img/eos/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #ffffff; line-height: 60px; width: 100px; text-align: center; float: right; }
 
-.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; font-size: 16px; color: #ffffff; text-align: center; }
+.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; font-size: 16px; color: #ffffff; text-align: center;}
 .poolPanel h1 { width: 100%; text-align: center; margin-top: 20px; font-size: 18px; }
-.poolPanel li { background-color: #ffffff; }
-.poolPanel .pool-title { font-size: 16px; color: #666666; line-height: 30px; margin-top: 10px; }
-.poolPanel .pool-num { font-size: 22px; color: #333333; line-height: 40px; }
-.poolPanel .pool-coin { font-size: 14px; color: #666666; line-height: 30px; }
+.poolPanel li { background-color: #fff; border-radius: 10px; }
+.poolPanel .pool-title {font-size: 16px; color: #666666; line-height: 30px; margin-top: 10px; }
+.poolPanel .pool-num {font-size: 22px; color: #333333; line-height: 40px; }
+.poolPanel .pool-coin {font-size: 14px; color: #666666; line-height: 30px; }
 
 .entryPanel { width: 350px; height: 370px; background-color: #33323e; float: right; margin-top: 43px; font-size: 16px; color: #ffffff; }
-.entryPanel .entry-box { margin: 27px 75px; }
+.entryPanel .entry-box { margin: 27px 75px;  }
 .entryPanel h1 { font-size: 18px; }
 .entryPanel ul li { margin-top: 35px; width: 200px; height: 50px; text-align: center; line-height: 50px; }
-.entryPanel .entry-blockcity { background-color: #4e92f7; }
+.entryPanel .entry-blockcity { background-color: rgba(78, 146, 247, 1); }
+.entryPanel .entry-lbank { background-color: rgba(237, 211, 127, 1); }
+.entryPanel .entry-eoschain { background-color: rgba(33, 33, 33, 1); }
 
 .featuresPanel { width: 1000px; height: 200px; float: left; margin-top: 20px; font-size: 14px; }
-.featuresPanel ul li { width: 164px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; color: #ffffff; padding: 0 10px; }
+.featuresPanel ul li { width: 164px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; color: #ffffff; padding: 0 10px;}
 .featuresPanel ul li:nth-child(1) { margin-left: 0; }
 .featuresPanel ul li i { position: absolute; left: 42px; top: 20px; width: 100px; height: 100px; }
 .featuresPanel ul li .icon-fea-1 { background: url(/img/public/icon_fea1.png) no-repeat; background-size: 100% 100%; }
@@ -65,7 +67,7 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 
 .rulePanel { width: 1000px; height: auto; background-color: #33323e; float: left; margin-top: 20px; font-size: 16px; color: #ffffff; }
 .rule-box { margin: 20px; }
-.rulePanel h1 { line-height: 50px; }
+.rulePanel h1 { line-height: 50px; font-size: 18px; }
 .rulePanel li { line-height: 30px; }
 
 

@@ -39,7 +39,7 @@ $bundler->js[]  = 'js/eos/main.js';
 <body>
     <div id="guess" class="bg" style="">
         <div class="header-notice">
-            <!-- <div class="header-own-list-miner"></div> -->
+            <div class="header-own-list-miner"></div>
 
             <div class="header-own-list-wechat" style="display: none;">
                 <a href='/luckyeosminer/eos/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
@@ -123,9 +123,9 @@ $bundler->js[]  = 'js/eos/main.js';
                 <div class="entry-box">
                     <h1><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></h1>
                     <ul>
-                        <li class="entry-blockcity">布洛克城入口</li>
-                        <li class="entry-blockcity">布洛克城入口</li>
-                        <li class="entry-blockcity">布洛克城入口</li>
+                        <li class="entry-blockcity">布洛克城</li>
+                        <li class="entry-lbank">LBank</li>
+                        <li class="entry-eoschain">EOS链上结算</li>
                     </ul>
                 </div>
             </div>
@@ -173,7 +173,7 @@ $bundler->js[]  = 'js/eos/main.js';
                         <li>
                             <?php echo Yii::t("app", "description5", [], $lang) ?>
                         </li>
-                        <li>
+                        <li style="padding-left: 20px;">
                             <?php echo Yii::t("app", "description5 Main detail", [], $lang) ?>
                         </li>
                         <li>
@@ -222,7 +222,7 @@ $bundler->js[]  = 'js/eos/main.js';
         var mySwiper = new Swiper('.swiper-container', {
             autoplay: 3000,
             pagination: {
-                el: '.swiper-pagination',
+              el: '.swiper-pagination',
             },
         })
     </script>
