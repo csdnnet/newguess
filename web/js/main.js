@@ -1,12 +1,8 @@
 (function (window, undefined) {
     'use strict';
     /*配置信息*/
-    var ua = navigator.userAgent.toLowerCase(),
-        gamename = 'luckyeosminer';
+    var ua = navigator.userAgent.toLowerCase();
     var interfaceDebug = (isDev ? '?debug=1' : '');
-    var oInterface = {
-        reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
-    };
 
     var mainCon = new Vue({
         el: '#guess',
@@ -31,9 +27,9 @@
         methods: {
             changelang: function () {
                 if (lang == 'en') {
-                    location.href = '/luckyeosminer/eos/main?lang=zh-CN';
+                    location.href = '/site/index?lang=zh-CN';
                 } else {
-                    location.href = '/luckyeosminer/eos/main?lang=en';
+                    location.href = '/site/index?lang=en';
                 }
             },
         }

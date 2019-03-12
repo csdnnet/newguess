@@ -12,20 +12,15 @@ use app\models\CUtil;
 
 class SiteController extends \app\components\CMyController {
 
-    public $layout    = false;
-    public $auth_code = 'fwagfwa4fg5132';
+    public $layout = false;
 
     /**
      * @inheritdoc
      */
     public function actions() {
         return [
-            'error'   => [
+            'error' => [
                 'class' => 'yii\web\ErrorAction',
-            ],
-            'captcha' => [
-                'class'           => 'yii\captcha\CaptchaAction',
-                'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
     }
@@ -36,7 +31,8 @@ class SiteController extends \app\components\CMyController {
      * @return string
      */
     public function actionIndex() {
-        return $this->render('index');
+        $lang = Yii::$app->language; //$this->getRequestParam('get', 'lang', 'zh-CN');
+        return $this->render('index', ['lang' => $lang]);
     }
 
     /**
