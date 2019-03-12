@@ -221,6 +221,17 @@
                         return '上期获奖名单';
                 }
             },
+            rankTime: function () {
+                if (this.rankId) {
+                    if (this.rankStatus == 1 || this.rankStatus == 2) {
+                        return '当前排行榜  日期：' + this.rankId;
+                    } else {
+                        return '上期排行榜  日期：' + this.rankId;
+                    }
+                } else {
+                    return '敬请期待';
+                }
+            }
         },
         watch: {
             sta: function () {
@@ -274,7 +285,14 @@
                 // }
             },
             rankList: function () {
-                this.nrankList = this.rankList.slice();
+                this.nrankList = this.rankList.concat();
+                for (var i = 0; i < this.nrankList.length; i++) {
+                    if (this.nrankList[i].rank == 0) {
+                        var tmp = this.nrankList.splice(i, 1);
+                        this.nrankList.push(tmp[0]);
+                        return;
+                    }
+                }
             },
         },
         filters: {

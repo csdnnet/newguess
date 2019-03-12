@@ -17,6 +17,7 @@ use app\modules\lucky\models\GXCApi;
 use app\modules\lucky\models\TGameUser;
 use app\components\CDevice;
 use app\modules\lucky\models\TGuessJewelTopAward;
+use app\modules\lucky\models\Notice;
 
 class JewelController extends SiteController {
 
@@ -524,8 +525,9 @@ class JewelController extends SiteController {
         $result    = $filecache->get($key);
         if (!$result || $result['status'] != $status) {
             $resultlist  = '';
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $rid);
             $resultarray = $command->queryOne();
             if ($resultarray && count($resultarray)) {
                 $resultlist = strval($resultarray['resultlist']);
@@ -599,18 +601,12 @@ class JewelController extends SiteController {
                     $rid    = $comresult['roundid'];
 
                     $guessjewelconfig = TGameConfig::getConfig(self::GAME_NAME);
-                    if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
-                        if (!$guessjewelconfig || !$guessjewelconfig['status']) {
-                            $ret['r']  = -2;
-                            $ret['rd'] = "系统正在维护";
-                        } else {
-                            $ret['r']  = -2;
-                            $ret['rd'] = "游戏暂时停止，请等待...";
-                        }
+                    if (!$guessjewelconfig || !$guessjewelconfig['status']) {
+                        $ret = ['r' => -2, 'rd' => "系统正在维护"];
                         return $ret;
                     } else {
                         $lastsult = $comresult;
-                        if ($status <= TGuessJewelRound::STATUS_GAME_WAITING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
+                        if ($status < TGuessJewelRound::STATUS_GUESSING) {
                             $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
                             $r = ($comresult['turnid'] == 1) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
 
@@ -633,8 +629,8 @@ class JewelController extends SiteController {
                         );
                         $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$rid} and turnid={$tid} and userid={$userid}";
                         $myresult = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-                        //我的得奖
 
+                        //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
                             $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid={$lastsult['roundid']} and turnid={$lastsult['turnid']} and userid={$userid}";
                             $myresult  = TGuessJewel::getDb()->createCommand($sql)->queryOne();
@@ -1150,9 +1146,9 @@ class JewelController extends SiteController {
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
 
-                    $ret['id']  = date('Ymd');
+                    $ret['id']  = $award('Ymd');
                     $ret['top'] = $award['top'];
-                    $bet        = $awardmodel->getUserBet($userid, $ret['id']);
+                    $bet        = $awardmodel->getUserBet($userid, $award['id']);
                     $mye        = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
@@ -1376,12 +1372,17 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionNewNotice() {
-        $notice = new \app\modules\lucky\models\Notice();
-        if ($notice->isReadNotice()) {
-            return [
-                'r'  => -1,
-                'rd' => "OK",
-            ];
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            if ($notice->isReadNotice($userid)) {
+                return [
+                    'r'  => -1,
+                    'rd' => "OK",
+                ];
+            }
         }
         return [
             'r'  => 0,
@@ -1394,11 +1395,20 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionReadNotice() {
-        $notice = new \app\modules\lucky\models\Notice();
-        $notice->ReadNotice();
+        $ret = $this->authCheck(self::GAME_NAME);
+        if ($ret['r'] == 0) {
+            $ret    = [];
+            $userid = $this->get_user_id();
+            $notice = new Notice();
+            $notice->ReadNotice($userid);
+            return [
+                'r'  => 0,
+                'rd' => "OK",
+            ];
+        }
         return [
-            'r'  => 0,
-            'rd' => "OK",
+            'r'  => -1,
+            'rd' => "Failed",
         ];
     }
 
@@ -1407,7 +1417,7 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionNotice() {
-        $notice = new \app\modules\lucky\models\Notice();
+        $notice = new Notice();
         $data   = $notice->noticeData();
         return [
             'r'    => 0,
@@ -1415,7 +1425,6 @@ class JewelController extends SiteController {
             'data' => $data
         ];
     }
-
     /**
      * CRC16算法
      * @return type

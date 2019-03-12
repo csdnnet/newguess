@@ -12,7 +12,6 @@ namespace app\commands;
 use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
-use app\modules\lucky\components\CGameActiveRecord;
 use app\modules\lucky\models\TGameConfig;
 use app\modules\lucky\models\TGuessJewelRound;
 use app\modules\lucky\models\TGameGuessJewelTotal;
@@ -310,10 +309,10 @@ class LuckyController extends Controller {
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
-                                
-                                $stat = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+
+                                $stat   = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
                                 $step++;
-                                $bgtime               = time();
+                                $bgtime = time();
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 等待结算....\n");
                                 while (true) {
                                     $sql       = "select count(*) cnt from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid  AND box{$resultboxid}>0 AND status=:status;";
@@ -334,10 +333,10 @@ class LuckyController extends Controller {
 
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算完成....\n");
 
-                                
-                                
-                                
-                                
+
+
+
+
                                 $nbid                 = $this->getBlockId();
                                 $settle_wait_block_id = $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM + $lastroundconfig['settle_block_no'];
                                 $delta_block          = $settle_wait_block_id - $nbid;
@@ -577,7 +576,7 @@ class LuckyController extends Controller {
         $startmem = memory_get_usage();
         $time     = time();
         $pid      = getmypid();
-        $logfile  =  "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
+        $logfile  = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
 
         $console = system('ps -ef|grep php|grep -w lucky/settlement|wc -l');
         $count   = intval($console);
@@ -769,11 +768,9 @@ class LuckyController extends Controller {
 
     private function runEndExt($roundid, $turnid) {
         try {
-            if (class_exists('TGuessJewelTopAward')) {
-                $topawardmodel = TGuessJewelTopAward::model();
-                $topawardmodel->setToplist();
-                unset($topawardmodel);
-            }
+            $topawardmodel = TGuessJewelTopAward::model();
+            $topawardmodel->setToplist();
+            unset($topawardmodel);
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
