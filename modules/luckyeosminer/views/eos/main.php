@@ -89,12 +89,30 @@ $bundler->js[]  = 'js/eos/main.js';
         <div class="quiz" style="display: ;">
             <!-- 奖池面板 -->
             <div class="poolPanel">
-                <div><?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?></div>
+                <h1><?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?></h1>
                 <div class="swiper-container">
                     <ul class="swiper-wrapper">
-                        <li class="swiper-slide">111111111111111111111111111</li>
-                        <li class="swiper-slide">222222222222222222222222222</li>
-                        <li class="swiper-slide">333333333333333333333333333</li>
+                        <li class="swiper-slide">
+                            <div>
+                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-num">13123123</p>
+                                <p class="pool-coin">GXC</p>
+                            </div>
+                        </li>
+                        <li class="swiper-slide">
+                            <div>
+                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-num">13123123</p>
+                                <p class="pool-coin">GXC</p>
+                            </div>
+                        </li>
+                        <li class="swiper-slide">
+                            <div>
+                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-num">13123123</p>
+                                <p class="pool-coin">GXC</p>
+                            </div>
+                        </li>
                     </ul>
                     <div class="swiper-pagination"></div>
                 </div>
@@ -102,12 +120,14 @@ $bundler->js[]  = 'js/eos/main.js';
 
             <!-- 入口面板 -->
             <div class="entryPanel">
-                <div><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></div>
-                <ul class="quiz-help-list">
-                    <li></li>
-                    <li></li>
-                    <li></li>
-                </ul>
+                <div class="entry-box">
+                    <h1><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></h1>
+                    <ul>
+                        <li class="entry-blockcity">布洛克城入口</li>
+                        <li class="entry-blockcity">布洛克城入口</li>
+                        <li class="entry-blockcity">布洛克城入口</li>
+                    </ul>
+                </div>
             </div>
 
             <!-- 特色面板 -->
@@ -128,6 +148,7 @@ $bundler->js[]  = 'js/eos/main.js';
                     <li><i class="icon-fea-5"></i>
                         <p><?php echo Yii::t("app", "Return prizes regularly", [], $lang) ?></p>
                     </li>
+                </ul>
             </div>
 
             <!-- 规则面板 -->

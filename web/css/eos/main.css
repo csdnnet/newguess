@@ -38,13 +38,18 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 .header-own-list-lang-cn::after { display: inline-block; content: url(/img/eos/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
 .header-own-list-lang-en { position: relative; top: -15px; background: url(/img/eos/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #ffffff; line-height: 60px; width: 100px; text-align: center; float: right; }
 
-.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; font-size: 16px; color: #ffffff; }
-
-
+.poolPanel { width: 630px; height: 370px; background-color: #33323e; float: left; margin-top: 43px; font-size: 16px; color: #ffffff; text-align: center; }
+.poolPanel h1 { width: 100%; text-align: center; margin-top: 20px; font-size: 18px; }
+.poolPanel li { background-color: #ffffff; }
+.poolPanel .pool-title { font-size: 16px; color: #666666; line-height: 30px; margin-top: 10px; }
+.poolPanel .pool-num { font-size: 22px; color: #333333; line-height: 40px; }
+.poolPanel .pool-coin { font-size: 14px; color: #666666; line-height: 30px; }
 
 .entryPanel { width: 350px; height: 370px; background-color: #33323e; float: right; margin-top: 43px; font-size: 16px; color: #ffffff; }
-
-
+.entryPanel .entry-box { margin: 27px 75px; }
+.entryPanel h1 { font-size: 18px; }
+.entryPanel ul li { margin-top: 35px; width: 200px; height: 50px; text-align: center; line-height: 50px; }
+.entryPanel .entry-blockcity { background-color: #4e92f7; }
 
 .featuresPanel { width: 1000px; height: 200px; float: left; margin-top: 20px; font-size: 14px; }
 .featuresPanel ul li { width: 164px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; color: #ffffff; padding: 0 10px; }
@@ -64,4 +69,4 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 .rulePanel li { line-height: 30px; }
 
 
-.swiper-container { height: 300px; width: 600px; }
+.swiper-container { height: 260px; width: 550px; margin-top: 30px; }
