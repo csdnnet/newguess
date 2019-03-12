@@ -119,4 +119,6 @@ return [
     "open and transparent"                                                 => "open and transparent",
     "The prize pool belongs to the player"                                 => "The prize pool belongs to the player",
     "Return prizes regularly"                                              => "Return prizes regularly",
+    "Block city"                                                           => "Block city",
+    "EOS Chain settlement"                                                 => "EOS Chain settlement",
 ];

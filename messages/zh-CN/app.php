@@ -119,4 +119,6 @@ return [
     "open and transparent"                                                 => "公开透明",
     "The prize pool belongs to the player"                                 => "奖池为玩家所有",
     "Return prizes regularly"                                              => "定期大返奖",
+    "Block city"                                                           => "布洛克城",
+    "EOS Chain settlement"                                                 => "EOS链上结算",
 ];

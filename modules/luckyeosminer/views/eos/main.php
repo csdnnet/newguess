@@ -94,21 +94,21 @@ $bundler->js[]  = 'js/eos/main.js';
                     <ul class="swiper-wrapper">
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
                                 <p class="pool-num">13123123</p>
                                 <p class="pool-coin">GXC</p>
                             </div>
                         </li>
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
                                 <p class="pool-num">13123123</p>
                                 <p class="pool-coin">GXC</p>
                             </div>
                         </li>
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title">布洛克城</p>
+                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
                                 <p class="pool-num">13123123</p>
                                 <p class="pool-coin">GXC</p>
                             </div>
@@ -123,9 +123,9 @@ $bundler->js[]  = 'js/eos/main.js';
                 <div class="entry-box">
                     <h1><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></h1>
                     <ul>
-                        <li class="entry-blockcity">布洛克城</li>
+                        <li class="entry-blockcity"><?php echo Yii::t("app", "Block city", [], $lang) ?></li>
                         <li class="entry-lbank">LBank</li>
-                        <li class="entry-eoschain">EOS链上结算</li>
+                        <li class="entry-eoschain"><?php echo Yii::t("app", "EOS Chain settlement", [], $lang) ?></li>
                     </ul>
                 </div>
             </div>
