@@ -137,7 +137,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
         <div class="quiz" style="display: none;" v-show="isShowMain">
             <div class="header-pool">
                 <p>
-                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> EOS</p>
+                    <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
             </div>
 
             <div class="gamebox">
