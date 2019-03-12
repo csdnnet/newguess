@@ -1,0 +1,223 @@
+<?php
+
+use app\assets\AppAssetN;
+use yii\helpers\Html;
+
+$bundler       = AppAssetN::register($this);
+YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
+$bundler->css[] = 'css/jewel/public.css';
+$bundler->js[] = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+// $bundler->js[] = 'js/lib/vue.min.js';
+$bundler->js[] = 'js/lib/vue-resource.min.js';
+$bundler->js[] = 'js/gxc/usercenter.js';
+?>
+<?php $this->beginPage() ?>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <title>个人中心</title>
+    <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
+    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
+    <?php $this->head() ?>
+    <style>
+        /*个人中心*/
+        html, body { height: 100%; padding: 0; margin: 0; }
+        .quiz { width: 750px; height: 100%; overflow-y: auto; display: block; background-size: 100%; }
+        .quiz-pop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1002; }
+        .quiz-center { background-color: #e4eaeb; }
+        .quiz-center-avatar { width: 628px; height: 334px; margin-left: 61px; margin-top: 50px; background-color: #ffffff; border-radius: 10px; box-shadow: 4px 6px 10px #b0b5b6; }
+        .quiz-avatar-box { width: 100%; height: 100%; }
+        .quiz-avatar-box .quiz-avatar { width: 137px; height: 137px; padding-top: 68px; margin: 0 auto; }
+        .quiz-name { text-align: center; height: 100px; margin-top: 20px; font-size: 30px; color: #000000; }
+        .quiz-per-box { margin: 66px 20px 0; width: 708px; height: 110px; background-color: #ffffff; box-shadow: 4px 6px 10px #b0b5b6; border-radius: 10px; }
+        .quiz-per-ul { padding: 0 20px; width: calc(100% - 40px); height: 100%; }
+        .quiz-per-ul li { width: 100%; height: 110px; border-bottom: 1px solid #9aa2a9; }
+        .quiz-per-ul li span { position: relative; top: -20px; left: 80px; font-size: 36px; }
+        .quiz-img-icon { position: relative; left: 10px; top: 30px; height: 50px; width: 50px; }
+        .quiz-per-ul li:nth-child(0) { border-bottom: none; }
+        .quiz-arrow { display: inline-block; float: right; background-image: url(/img/jewel/usercenter/per_jt.png); margin-right: 20px; margin-top: -5px; background-size: 100%; height: 30px; width: 30px; }
+
+        .record-list li { position: relative; }
+        .record-list li::after { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; content: ''; background-color: #e7e7e7; -webkit-transform: scaleY(.5); -webkit-transform-origin: center bottom; }
+        .arrowlink { position: relative; display: block; padding: 20px; font-size: 32px; color: #888888; }
+        .arrowlink h3 { font-size: 28px; color: #333333; }
+
+        .wbox li { margin: 0 6px; font-size: 30px; }
+
+        /* 纪录 */
+        .g-popwp { display: block; width: 750px; height: 100%; }
+        .re-table-box table { width: 100%; border-collapse: collapse; }
+        .re-table-title { height: 80px; line-height: 80px; font-size: 40px; text-align: center; }
+        .re-table-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
+        /* 每行 */
+        .row-cell, .row-cell-x { width: 13%; text-align: center; font-size: 30px; font-weight: 100; text-overflow: ellipsis; word-break: keep-all; white-space: nowrap; padding: 0 5px; -webkit-user-select: text; }
+        /* thead */
+        .re-thead, .re-thead-x { width: 100%; height: 75px; background-color: rgba(28, 28, 214, .7); text-overflow: ellipsis; word-break: keep-all; white-space: nowrap; padding: 0 5px; }
+        .re-thead tr th, .re-thead-x tr th { height: 70px; color: #ffffff; border-right: 1px solid #ffffff; }
+        .re-thead tr th:nth-child(1) { width: 30%; }
+        .re-thead tr th:nth-child(2) { width: 10%; }
+        .re-thead tr th:nth-child(3) { width: 10%; }
+        .re-thead tr th:nth-child(4) { width: 10%; }
+        .re-thead tr th:nth-child(5) { width: 10%; }
+        .re-thead tr th:nth-child(6) { width: 10%; }
+        .re-thead tr th:nth-child(7) { width: 10%; }
+        /* tbody */
+        .re-table-num { height: calc(100% - 75px); overflow: hidden; overflow-y: auto; }
+        .re-tbody tr td, .re-thead-x tr td { font-size: 24px; height: 70px; color: #5e5e5e; border-bottom: 1px solid #dddddd; } 
+        .re-tbody tr td:nth-child(1) { width: 30%; }
+        .re-tbody tr td:nth-child(2) { width: 10%; }
+        .re-tbody tr td:nth-child(3) { width: 10%; }
+        .re-tbody tr td:nth-child(4) { width: 10%; }
+        .re-tbody tr td:nth-child(5) { width: 10%; }
+        .re-tbody tr td:nth-child(6) { width: 10%; }
+        .re-tbody tr td:nth-child(7) { width: 10%; }
+
+        /* 账户详情 */
+        .re-table-box-x { width: 750px; height: 1254px; border-collapse: collapse; overflow: hidden; overflow-x: auto; overflow-y: auto; margin-top: 15px; }
+        .re-thead-x { width: 200%; height: 80px; }
+        .re-thead-x tr th:nth-child(1) { width: 10%; }
+        .re-thead-x tr th:nth-child(2) { width: 10%; }
+        .re-thead-x tr th:nth-child(3) { width: 10%; }
+        .re-thead-x tr th:nth-child(4) { width: 10%; }
+        .re-thead-x tr th:nth-child(5) { width: 10%; }
+        .re-thead-x tr th:nth-child(6) { width: 10%; }
+        .re-thead-x tr th:nth-child(7) { width: 10%; }
+        .re-thead-x tr th:nth-child(8) { width: 10%; }
+        .re-thead-x tr th:nth-child(9) { width: 10%; }
+        .re-thead-x tr th:nth-child(10) { width: 10%; }
+        .re-tbody-x tr td:nth-child(1) { width: 10%; }
+        .re-tbody-x tr td:nth-child(2) { width: 10%; }
+        .re-tbody-x tr td:nth-child(3) { width: 10%; }
+        .re-tbody-x tr td:nth-child(4) { width: 10%; }
+        .re-tbody-x tr td:nth-child(5) { width: 10%; }
+        .re-tbody-x tr td:nth-child(6) { width: 10%; }
+        .re-tbody-x tr td:nth-child(7) { width: 10%; }
+        .re-tbody-x tr td:nth-child(8) { width: 10%; }
+        .re-tbody-x tr td:nth-child(9) { width: 10%; }
+        .re-tbody-x tr td:nth-child(10) { width: 10%; }
+
+        /* 校验 */
+        .ver-btn-box { width: calc(100% - 40px); height: 50px; padding: 0 10px; margin-top: 5px; }
+        .ver-btn-box input { display: inline-block; height: 100%; margin-left: 10px; width: calc(100% - 20px); font-size: 30px; border: 1px solid red; border-radius: 10px; }
+        .ver-btn-box .ver-btn { margin-top: 10px; margin-left: 10px; width: calc(100% - 20px); height: 60px; background-color: tomato; border: none; outline: none; color: #ffffff; font-size: 30px; border-radius: 10px; }
+        .text-ind-2em { text-indent: 2em; }
+        .text-ind-4em { text-indent: 4em; }
+        </style>
+    <script type="text/javascript">
+        <?php
+        echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+        ?>
+    </script>
+</head>
+
+<body>
+    <div id="usercenter" style="height: 100%;">
+        <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
+        <div class="quiz quiz-center" id='per-center' style="display: none;" v-show="isShowPerCenter">
+            <div class="quiz-center-avatar">
+                <div class="quiz-avatar-box">
+                    <img class="quiz-avatar" id="avator" v-bind:src="avator" />
+                    <p class="quiz-name" id="nickname" v-html="'ID：' + nickname">用户名</p>
+                </div>
+            </div>
+
+            <div class="quiz-per-box">
+                <ul class="quiz-per-ul">
+                    <li id="btn_openver" @click="isShowVerPop=true">
+                        <a>
+                            <img class="quiz-img-icon" src="/img/jewel/usercenter/per_ver.png" />
+                            <span>算法验证</span>
+                            <i class="quiz-arrow"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="g-popwp quiz-pop" style="display: none; background-color: #fff;" id="pop_ver" v-show="isShowVerPop">
+            <div class="re-table-title">算法验证<i id="btn_closeverpop" @click="isShowVerPop=false"> X </i></div>
+            <div class="ver-btn-box">
+                <input type="text" placeholder="请输入您要校验的Hash" style="text-indent:20px;" id="input_hash" ref="inputHash" />
+                <button class="ver-btn" id="btn_ver" @click="verify">校验</button>
+                <!-- 表头 固定表头  -->
+                <div class="re-table-box-x" style="font-size: 22px;">
+                    <p>CRC16算法的PHP实现如下：</p>
+                    <p>public function genCRC16($input) {</p>
+                    <p class="text-ind-2em">$crc_table = array(</p>
+                    <p class="text-ind-4em">0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,</p>
+                    <p class="text-ind-4em">0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,</p>
+                    <p class="text-ind-4em">0x1231, 0x210, 0x3273, 0x2252, 0x52b5, 0x4294, 0x72f7, 0x62d6,</p>
+                    <p class="text-ind-4em">0x9339, 0x8318, 0xb37b, 0xa35a, 0xd3bd, 0xc39c, 0xf3ff, 0xe3de,</p>
+                    <p class="text-ind-4em">0x2462, 0x3443, 0x420, 0x1401, 0x64e6, 0x74c7, 0x44a4, 0x5485,</p>
+                    <p class="text-ind-4em">0xa56a, 0xb54b, 0x8528, 0x9509, 0xe5ee, 0xf5cf, 0xc5ac, 0xd58d,</p>
+                    <p class="text-ind-4em">0x3653, 0x2672, 0x1611, 0x630, 0x76d7, 0x66f6, 0x5695, 0x46b4,</p>
+                    <p class="text-ind-4em">0xb75b, 0xa77a, 0x9719, 0x8738, 0xf7df, 0xe7fe, 0xd79d, 0xc7bc,</p>
+                    <p class="text-ind-4em">0x48c4, 0x58e5, 0x6886, 0x78a7, 0x840, 0x1861, 0x2802, 0x3823,</p>
+                    <p class="text-ind-4em">0xc9cc, 0xd9ed, 0xe98e, 0xf9af, 0x8948, 0x9969, 0xa90a, 0xb92b,</p>
+                    <p class="text-ind-4em">0x5af5, 0x4ad4, 0x7ab7, 0x6a96, 0x1a71, 0xa50, 0x3a33, 0x2a12,</p>
+                    <p class="text-ind-4em">0xdbfd, 0xcbdc, 0xfbbf, 0xeb9e, 0x9b79, 0x8b58, 0xbb3b, 0xab1a,</p>
+                    <p class="text-ind-4em">0x6ca6, 0x7c87, 0x4ce4, 0x5cc5, 0x2c22, 0x3c03, 0xc60, 0x1c41,</p>
+                    <p class="text-ind-4em">0xedae, 0xfd8f, 0xcdec, 0xddcd, 0xad2a, 0xbd0b, 0x8d68, 0x9d49,</p>
+                    <p class="text-ind-4em">0x7e97, 0x6eb6, 0x5ed5, 0x4ef4, 0x3e13, 0x2e32, 0x1e51, 0xe70,</p>
+                    <p class="text-ind-4em">0xff9f, 0xefbe, 0xdfdd, 0xcffc, 0xbf1b, 0xaf3a, 0x9f59, 0x8f78,</p>
+                    <p class="text-ind-4em">0x9188, 0x81a9, 0xb1ca, 0xa1eb, 0xd10c, 0xc12d, 0xf14e, 0xe16f,</p>
+                    <p class="text-ind-4em">0x1080, 0xa1, 0x30c2, 0x20e3, 0x5004, 0x4025, 0x7046, 0x6067,</p>
+                    <p class="text-ind-4em">0x83b9, 0x9398, 0xa3fb, 0xb3da, 0xc33d, 0xd31c, 0xe37f, 0xf35e,</p>
+                    <p class="text-ind-4em">0x2b1, 0x1290, 0x22f3, 0x32d2, 0x4235, 0x5214, 0x6277, 0x7256,</p>
+                    <p class="text-ind-4em">0xb5ea, 0xa5cb, 0x95a8, 0x8589, 0xf56e, 0xe54f, 0xd52c, 0xc50d,</p>
+                    <p class="text-ind-4em">0x34e2, 0x24c3, 0x14a0, 0x481, 0x7466, 0x6447, 0x5424, 0x4405,</p>
+                    <p class="text-ind-4em">0xa7db, 0xb7fa, 0x8799, 0x97b8, 0xe75f, 0xf77e, 0xc71d, 0xd73c,</p>
+                    <p class="text-ind-4em">0x26d3, 0x36f2, 0x691, 0x16b0, 0x6657, 0x7676, 0x4615, 0x5634,</p>
+                    <p class="text-ind-4em">0xd94c, 0xc96d, 0xf90e, 0xe92f, 0x99c8, 0x89e9, 0xb98a, 0xa9ab,</p>
+                    <p class="text-ind-4em">0x5844, 0x4865, 0x7806, 0x6827, 0x18c0, 0x8e1, 0x3882, 0x28a3,</p>
+                    <p class="text-ind-4em">0xcb7d, 0xdb5c, 0xeb3f, 0xfb1e, 0x8bf9, 0x9bd8, 0xabbb, 0xbb9a,</p>
+                    <p class="text-ind-4em">0x4a75, 0x5a54, 0x6a37, 0x7a16, 0xaf1, 0x1ad0, 0x2ab3, 0x3a92,</p>
+                    <p class="text-ind-4em">0xfd2e, 0xed0f, 0xdd6c, 0xcd4d, 0xbdaa, 0xad8b, 0x9de8, 0x8dc9,</p>
+                    <p class="text-ind-4em">0x7c26, 0x6c07, 0x5c64, 0x4c45, 0x3ca2, 0x2c83, 0x1ce0, 0xcc1,</p>
+                    <p class="text-ind-4em">0xef1f, 0xff3e, 0xcf5d, 0xdf7c, 0xaf9b, 0xbfba, 0x8fd9, 0x9ff8,</p>
+                    <p class="text-ind-4em">0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93, 0x3eb2, 0xed1, 0x1ef0);</p>
+                    <p class="text-ind-2em">$crc = 0x0000;</p>
+                    <p class="text-ind-2em">for ($i = 0; $i &lt; strlen($input); $i++) {</p>
+                    <p class="text-ind-4em">$crc = $crc_table[(($crc &gt;&gt; 8) ^ ord($input[$i]))] ^ (($crc &lt;&lt; 8) &amp; 0x00FFFF);</p>
+                    <p class="text-ind-2em">}</p>
+                    <p class="text-ind-2em">return $crc;</p>
+                    <p>}</p>
+                </div>
+            </div>
+        </div>
+
+        <!--文字-->
+        <div id="quiz-pop" class="quiz-pop" style="display:none;" v-show="isShowTipPop">
+            <div class="g-popwp">
+                <div class="g-pop-main">
+                    <div class="g-pop-txt">
+                        <p class="text_cent ctr" v-html="textTippop"></p>
+                    </div>
+                    <div class="g-popbtn g-margin-30">
+                        <a class="err-hide btn btn-1" @click="isShowTipPop=false">确定</a>
+                    </div>
+                    <a class="g-close err-hide" @click="isShowTipPop=false"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php $this->endBody() ?>
+    <?php if (YII_DEBUG) { ?>
+    <script>
+        // 初始化
+        var vConsole = new VConsole();
+    </script>
+    <?php 
+} ?>
+</body>
+
+</html>
+<?php $this->endPage() ?> 

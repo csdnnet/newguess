@@ -3,7 +3,7 @@
 use app\assets\AppAssetN;
 
 $bundler        = AppAssetN::register($this);
-$bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/main.css';
 $bundler->css[] = 'css/lib/swiper-3.4.0.min.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
