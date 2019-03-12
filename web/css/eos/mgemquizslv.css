@@ -6,7 +6,7 @@ html, body { height: 100%; }
 .header-msg .header-p { display: block; float: right; width: calc(100% - 100px); height: 60px; left: 65px; font-size: 22px; color: #ffffff; text-align: left; line-height: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .header-notice { background-color: rgba(52, 52, 62, 1); height: 88px; width: 100%; }
 .header-notice p { float: left; width: calc(100% - 144px); height: 88px; font-size: 32px; color: #ffffff; line-height: 88px; text-align: center; }
-.header-notice p span { font-size: 22px; color: #ff0000; }
+.header-notice p span { font-size: 28px; color: #ff0000; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
 .header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
