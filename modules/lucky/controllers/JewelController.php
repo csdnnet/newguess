@@ -142,8 +142,6 @@ class JewelController extends SiteController {
                 ];
             }
             try {
-                //                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                //                $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = TGuessJewelRound::getRound($roundid, $turnid); // $command->queryOne();
 
                 $bldid = $this->getBlockId();

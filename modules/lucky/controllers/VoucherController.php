@@ -26,40 +26,6 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
         return parent::afterAction($action, $result);
     }
 
-    public function actionIndex() {
-        $this->layout = false;
-//        $agent        = $this->getRequestParam('get', 'agent', null);
-//        $shared       = $this->getRequestParam('get', 'shared', null);
-//        $ret          = $this->authCheck(self::GAME_NAME);
-//        if ($ret['r'] == 403) {
-//            if ($shared) {
-//                Yii::$app->response->cookies->add(new \yii\web\Cookie([
-//                    'name'     => "shared",
-//                    'value'    => $shared,
-//                    'path'     => '/',
-//                    'domain'   => Yii::$app->params['root_domain'],
-//                    'expire'   => time() + 3600 * 24 * 7,
-//                    'httpOnly' => FALSE,
-//                    'secure'   => YII_ENV == "prod" ? true : false
-//                ]));
-//            }
-//            return $this->redirect(GXCApi::getAuthUrl());
-//        }
-        $user_id = $this->get_user_id();
-
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
-        if (!$frequency) {
-            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-            return $ret;
-        }
-
-        if ($shared)
-            $_COOKIE["shared"] = $shared;
-        $code              = TGameUser::getSharedCodeByUserid($user_id);
-        return $this->render('index', ['agent' => $agent, 'code' => $code]);
-    }
-
     public function actionClick() {
         $start = microtime(true);
         $time  = time();
@@ -75,15 +41,12 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                $command    = TGuessJewelRound::getDb()->createCommand($sql);
-                $guessJewel = $command->queryOne();
+                $guessJewel = TGuessJewelRound::getRound($roundid, $turnid); // $command->queryOne();
 
                 $bldid = $this->getBlockId();
 
                 $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
-
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
@@ -100,8 +63,11 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
                             ];
                         }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid=:roundid AND turnid=:turnid AND userid=:userid";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(":roundid", $roundid);
+                        $command->bindParam(":turnid", $turnid);
+                        $command->bindParam(":userid", $userid);
                         $result                = $command->execute();
                         if ($result) {
                             $ret = [
@@ -161,7 +127,8 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
                                     '2' => (floatval($result['box2'])),
                                     '3' => (floatval($result['box3'])),
                                     '4' => (floatval($result['box4'])),
-                            ]];
+                                ]
+                            ];
                         } else {
                             $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                         }
@@ -173,7 +140,7 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
                                         break;
                                     }
                                 case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                        $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                        $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                         break;
                                     }
                                 case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
@@ -219,7 +186,7 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
                                 $ret = array('r' => 99, 'rd' => '网络异常4，请稍候再试');                // 'expire' => $jewel->expire, //超时时间校对
                         }
                     } else {
-                        $ret = array('r' => -99, 'rd' => '本轮未开始');                // 'expire' => $jewel->expire, //超时时间校对
+                        $ret = array('r' => -99, 'rd' => '本局未开始');                // 'expire' => $jewel->expire, //超时时间校对
                     }
                 }
 
@@ -279,11 +246,15 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
             }
             $list    = VoucherList::getListByUserId($user_id);
             $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
-            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id}";
-            $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-            if (!$history || count($history) < 1) {
-                $can_use = 0;
+            if (!$can_use) {
+                $time    = time();
+                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>" . $time;
+                $history = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                if ($history && count($history) > 0) {
+                    $can_use = 1;
+                }
             }
+
             return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;

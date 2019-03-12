@@ -25,8 +25,8 @@
         getAwardList: "/" + gamename + "/eos/awardlist" + interfaceDebug,       //排行榜结算数据
         getblockId: "/" + gamename + "/eos/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/eos/notice" + interfaceDebug, //获得公告
-        getIsThereNotice: "/" + gamename + "/jewel/new-notice" + interfaceDebug, //是否有未读公告
-        setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
+        getIsThereNotice: "/" + gamename + "/eos/new-notice" + interfaceDebug, //是否有未读公告
+        setReadNotice: "/" + gamename + "/eos/read-notice" + interfaceDebug, //标记已读公告
     };
 
     var EOS_CONFIG = {

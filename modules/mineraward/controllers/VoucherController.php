@@ -71,12 +71,11 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
 
             $userid = $this->get_user_id();
+
             $voucher = VoucherList::getVoucherByCode($vcode);
             $money   = $voucher['amount'];
             try {
-                $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                $command    = TGuessJewelRound::getDb()->createCommand($sql);
-                $guessJewel = $command->queryOne();
+                $guessJewel = TGuessJewelRound::getRound($roundid, $turnid); // $command->queryOne();
 
                 $bldid = $this->getBlockId();
 
@@ -98,8 +97,11 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                             ];
                         }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid=:roundid AND turnid=:turnid AND userid=:userid";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
+                        $command->bindParam(":roundid", $roundid);
+                        $command->bindParam(":turnid", $turnid);
+                        $command->bindParam(":userid", $userid);
                         $result                = $command->execute();
                         if ($result) {
                             $ret = [
@@ -159,7 +161,8 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                                     '2' => (floatval($result['box2'])),
                                     '3' => (floatval($result['box3'])),
                                     '4' => (floatval($result['box4'])),
-                            ]];
+                                ]
+                            ];
                         } else {
                             $ret = ['r' => 99, 'rd' => '网络异常2，请稍候再试'];
                         }
@@ -171,7 +174,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                                         break;
                                     }
                                 case TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING: {
-                                        $ret = ['r' => 2, 'rd' => '正在开矿，停止购买'];
+                                        $ret = ['r' => 2, 'rd' => '正在开矿，停止投入'];
                                         break;
                                     }
                                 case TGuessJewelRound::STATUS_GAME_SETTLEMENTED:
@@ -188,7 +191,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
 
 
                     if ($ret['r'] === 0) {
-                        $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
+                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
                         $asset       = $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
@@ -246,8 +249,7 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
             $r = VoucherList::isWorking();
             if (!$r) {
@@ -277,13 +279,16 @@ class VoucherController extends \app\modules\mineraward\controllers\SiteControll
                 return $ret;
             }
             $list    = VoucherList::getListByUserId($user_id);
-            $can_use = 0;//VoucherList::dateUsed($user_id) ? 0 : 1;
-	    $time = time();
-            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>".$time;
-            $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-            if (!$history || count($history) < 1) {
-                $can_use = 0;
+            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
+            if (!$can_use) {
+                $time    = time();
+                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>" . $time;
+                $history = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                if ($history && count($history) > 0) {
+                    $can_use = 1;
+                }
             }
+
             return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
         }
         return $ret;

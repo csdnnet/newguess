@@ -589,12 +589,12 @@ class JewelController extends SiteController {
 
 
 
-                $key    = __METHOD__ . "_withdraw_limit_notice_" . $userid;
+                $key    = __METHOD__ . "_notice111_" . $userid;
                 $notice = $filecache->get($key);
                 if (!$notice) {
                     $notice['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
                     $filecache->set($key, $notice, 30 * 24 * 60 * 60);
-                    $ret              = ['r' => 100, 'rd' => "由于手续费策略原因，从2月25日起，提现规则变更，施行阶梯收取手续费策略，当日累积提现小于500GXC，不收取费用，累积500-1000GXC部分收取1%手续费，累积1000-2000GXC部分收取2%手续费，累积大于2000GXC收取3%手续费，此限制并不影响绝大部分玩家，对受到影响的玩家表示抱歉"];
+                    $ret              = ['r' => 100, 'rd' => "系统将在4：30开始维护，耗时10分钟左右..."];
                     return $ret;
                 }
 
@@ -955,6 +955,7 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
@@ -1010,6 +1011,7 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
@@ -1131,6 +1133,7 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
@@ -1246,6 +1249,7 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
@@ -1281,6 +1285,7 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
+            $ret    = [];
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
@@ -1315,6 +1320,7 @@ class JewelController extends SiteController {
     public function actionGetUserinfo() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $result = TGameUser::getDetailInfo($userid);
             if ($result) {
@@ -1328,6 +1334,7 @@ class JewelController extends SiteController {
     public function actionGetCode() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
+            $ret    = [];
             $userid = $this->get_user_id();
             $code   = TGameUser::getSharedCodeByUserid($userid);
             if ($code) {

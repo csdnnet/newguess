@@ -739,7 +739,7 @@ class MinerawardController extends Controller {
                     $round   = $cache->get($key);
                     if (!$round) {
                         while (true) {
-                            $sql   = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid}";
+                            $sql   = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid} and resultmul>0;";
                             $round = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                             if ($round && isset($round['resultboxid']) && isset($round['resultmul'])) {
                                 if ($round['resultboxid'] * $round['resultmul']) {
@@ -816,7 +816,7 @@ class MinerawardController extends Controller {
             if ($count < 4) {
                 system('systemctl start crond');
             }
-            
+
             if (YII_ENV_DEV) {
                 $console = system('ps -ef|grep redis|grep -w redis |wc -l');
                 $count   = intval($console);
@@ -825,7 +825,7 @@ class MinerawardController extends Controller {
                     system('systemctl start redisd');
                 }
             }
-            
+
             $str = "pid:{$pid}sleep 2s....\n";
             $this->log($str, $logfile);
             sleep(2);
@@ -990,6 +990,24 @@ class MinerawardController extends Controller {
             $sql     = "update " . TGuessJewel::tableName() . " set status=1 where roundid={$roundid} and turnid={$turnid}";
             TGuessJewel::getDb()->createCommand($sql)->execute();
         }
+    }
+
+    public function actionRebug4() {
+        //结算已经结束，进入返奖、统计、准备下局环境过程
+        $sql = "select * from " . TGuessJewelRound::tableName() . " where roundid>880 and resultmul>0;";
+        $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
+        foreach ($all as $turn) {
+            $roundid     = $turn['roundid'];
+            $turnid      = $turn['turnid'];
+            $resultmul   = $turn['resultmul'];
+            $resultboxid = $turn['resultboxid'];
+            $sql         = "select * from " . TGuessJewel::tableName() . " where roundid={$roundid} and turnid={$turnid} and income<(box{$resultboxid}*{$resultmul}*0.9)";
+            $alldata = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+            foreach ($alldata as  $value) {
+                echo "{$roundid}-{$turnid}\t {$value['userid']}\n";
+            }
+        }
+
     }
 
 }

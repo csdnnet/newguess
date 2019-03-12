@@ -133,10 +133,10 @@ class VoucherList extends \yii\db\ActiveRecord {
      */
     public static function dateUsed($user_id, $date = false)
     {
-        $date  = $date ? $date : date("Ymd");
+        $date  = $date ? $date : date("Y-m-d");
         $stime = strtotime($date);
         $etime = $stime + 24 * 60 * 60;
-        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>0 and  utime>:utime and utime<:etime";
+        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>:utime and utime<:etime";
         $cmd   = self::getDb()->createCommand($sql);
         $cmd->bindParam(":userid", $user_id);
         $cmd->bindParam(":utime", $stime);

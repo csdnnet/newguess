@@ -18,7 +18,7 @@ class ActivityController extends Controller {
 
     const VOUCHERCODE_TOTAL_PER_DAY = 2000;
 
-    public function actionGenVoucherCode($module = 'mineraward', $date = false) {
+    public function actionGenVoucherCode($module, $date = false) {
         date_default_timezone_set('Asia/Shanghai');
         $date = $date ? $date : date("Ymd", time() + 24 * 60 * 60);
         $has  = false;
@@ -29,6 +29,8 @@ class ActivityController extends Controller {
             $has = \app\modules\luckyminer\models\voucher\VoucherList::findOne(['date' => $date]);
         } elseif ($module == 'luckyeosminer') {
             $has = \app\modules\luckyeosminer\models\voucher\VoucherList::findOne(['date' => $date]);
+        } elseif ($module == 'lucky') {
+            $has = \app\modules\lucky\models\voucher\VoucherList::findOne(['date' => $date]);
         }
 
         if (!$has) {
@@ -76,6 +78,18 @@ class ActivityController extends Controller {
                 foreach ($list as $code => $amount) {
                     $sql = "insert into " . \app\modules\luckyeosminer\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
                     $cmd = \app\modules\luckyeosminer\models\voucher\VoucherList::getDb()->createCommand($sql);
+                    $cmd->bindParam(":date", $date);
+                    $cmd->bindParam(":code", $code);
+                    $cmd->bindParam(":amount", $amount);
+                    $cmd->bindParam(":status", $status);
+                    $cmd->bindParam(":ctime", $ctime);
+                    $cmd->bindParam(":expire", $expire);
+                    $cmd->execute();
+                }
+            } elseif ($module == 'lucky') {
+                foreach ($list as $code => $amount) {
+                    $sql = "insert into " . \app\modules\lucky\models\voucher\VoucherList::tableName() . "(date,code,amount,status,ctime,expire)value(:date,:code,:amount,:status,:ctime,:expire);";
+                    $cmd = \app\modules\lucky\models\voucher\VoucherList::getDb()->createCommand($sql);
                     $cmd->bindParam(":date", $date);
                     $cmd->bindParam(":code", $code);
                     $cmd->bindParam(":amount", $amount);
