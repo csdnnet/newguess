@@ -47,15 +47,15 @@ h1, h2, h3, h4, h5, h6, span, time, a { -webkit-user-select: none; }
 
 
 .featuresPanel { width: 1000px; height: 200px; float: left; margin-top: 20px; }
-.featuresPanel ul li { width: 184px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; }
+.featuresPanel ul li { width: 184px; height: 200px; background-color: #33323e; float: left; margin-left: 20px; position: relative; }
 .featuresPanel ul li:nth-child(1) { margin-left: 0; }
-.featuresPanel ul li i { position: absolute; left: 0; right: 0; top: 30px; width: 100px; height: 100px; }
-.featuresPanel ul li .icon-fea-1 { width: 100%; background: url(/img/public/icon_fea_1.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li .icon-fea-2 { width: 100%; background: url(/img/public/icon_fea_2.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li .icon-fea-3 { width: 100%; background: url(/img/public/icon_fea_3.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li .icon-fea-4 { width: 100%; background: url(/img/public/icon_fea_4.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li .icon-fea-5 { width: 100%; background: url(/img/public/icon_fea_5.png) no-repeat; background-size: 100% 100%; }
-.featuresPanel ul li p { width: 100%; font-size: 16px; color: #ffffff; line-height: 30px; }
+.featuresPanel ul li i { position: absolute; left: 42px; top: 20px; width: 100px; height: 100px; }
+.featuresPanel ul li .icon-fea-1 { background: url(/img/public/icon_fea1.png) no-repeat; background-size: 100% 100%; }
+.featuresPanel ul li .icon-fea-2 { background: url(/img/public/icon_fea2.png) no-repeat; background-size: 100% 100%; }
+.featuresPanel ul li .icon-fea-3 { background: url(/img/public/icon_fea3.png) no-repeat; background-size: 100% 100%; }
+.featuresPanel ul li .icon-fea-4 { background: url(/img/public/icon_fea4.png) no-repeat; background-size: 100% 100%; }
+.featuresPanel ul li .icon-fea-5 { background: url(/img/public/icon_fea5.png) no-repeat; background-size: 100% 100%; }
+.featuresPanel ul li p { width: 100%; font-size: 16px; color: #ffffff; line-height: 30px; text-align: center; margin-top: 160px; }
 
 
 .rulePanel { width: 1000px; height: 460px; background-color: #33323e; float: left; margin-top: 20px; }

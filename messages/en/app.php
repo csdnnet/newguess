@@ -111,4 +111,10 @@ return [
     "Invest successfully"                                                  => "Bet success",
     "Replication success"                                                  => "Replication success",
     "Bet Fail"                                                             => "The betting failed and the platform will be returned later",
+    "Play the entrance"                                                    => "Play the entrance",
+    "Now draw the lottery now win the lottery"                             => "Now draw the lottery now win the lottery",
+    "justice and equity"                                                   => "justice and equity",
+    "open and transparent"                                                 => "open and transparent",
+    "The prize pool belongs to the player"                                 => "The prize pool belongs to the player",
+    "Return prizes regularly"                                              => "Return prizes regularly",
 ];

@@ -111,4 +111,10 @@ return [
     "Invest successfully"                                                  => "投入成功",
     "Replication success"                                                  => "复制成功",
     "Bet Fail"                                                             => "投注失败，稍后平台将返还",
+    "Play the entrance"                                                    => "玩法入口",
+    "Now draw the lottery now win the lottery"                             => "即开即中",
+    "justice and equity"                                                   => "公平公正",
+    "open and transparent"                                                 => "公开透明",
+    "The prize pool belongs to the player"                                 => "奖池为玩家所有",
+    "Return prizes regularly"                                              => "定期大返奖",
 ];
