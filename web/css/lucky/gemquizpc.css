@@ -377,12 +377,12 @@ html, body { height: 100%; }
 .cun-pop-box { width: 400px; background: #ffffff; margin: 100px auto; position: relative; border-radius: 10px; }
 .cun-pop-intro { width: 100%; height: 346px; border-radius: 10px 10px 0 0; background: linear-gradient(to top right, #4d2def, #3f87ff); }
 .cun-pop-intro p:nth-child(1) { padding-top: 104px; font-size: 26px; color: #ffffff; }
-.cun-pop-avatar { position: absolute; top: -90px; left: 60px; width: 200px; height: 160px; background: url(/img/miner/gemquiz/pop_cou.png?v=2) no-repeat; }
-.cou-pop-num { height: 120px; line-height: 120px; font-size: 48px; }
+.cun-pop-avatar { position: absolute; top: -90px; left: 60px; width: 300px; height: 220px; background-image: url(/img/miner/gemquiz/pop_cou.png?v=2); background-repeat:  no-repeat; background-size: 100% 100%; }
+.cou-pop-num { height: 120px; line-height: 120px; font-size: 60px; }
 .cou-pop-num span { font-size: 28px; }
-.cou-pop-time { margin-top: 0; font-size: 24px; }
-.cun-pop-intro .cou-pop-limit { margin-top: 20px; font-size: 20px; color: #f10a20; }
-.cun-btn-box { width: 100%; height: 120px; }
+.cou-pop-time { margin-top: 0; font-size: 22px; }
+.cun-pop-intro .cou-pop-limit { margin-top: 20px; font-size: 18px; color: #f10a20; }
+.cun-btn-box { width: 100%; height: 100px; }
 .cun-btn { display: block; width: 220px; height: 80px; background-size: 100% 100%; background-repeat: no-repeat; background-position: center; background-image: url(/img/miner/gemquiz/get_now_btn.png?v=2); outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close { position: absolute; background: url(/img/miner/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 20px; height: 20px; right: 15px; top: 15px; }
 
