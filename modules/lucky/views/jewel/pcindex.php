@@ -163,9 +163,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <i class="sound-open-icon" @click="changeSound" v-show="isOpenSound"></i>
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
-                    <a class="ticket-icon" href='/lucky/jewel/coupon<?php
-                                                                    echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                    ?>' style="display: none;"></a>
+                    <a class="ticket-icon" href='/lucky/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: ;"></a>
 	                <div class="notice-box">
 	                    <i class="notice-icon" @click="showNoticePop" ></i>
 	                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
