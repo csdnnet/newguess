@@ -358,12 +358,12 @@ html, body { height: 100%; }
 .coupon-pop p { width: 100%; color: #ffffff; text-align: center; }
 .cun-pop-box { width: 558px; height: 705px; background: #ffffff; position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; border-radius: 10px; }
 .cun-pop-intro { width: 100%; height: 546px; border-radius: 10px 10px 0 0; background: linear-gradient(to top right, #4d2def, #3f87ff); }
-.cun-pop-intro p:nth-child(1) { padding-top: 194px; font-size: 20px; color: #ffffff; }
+.cun-pop-intro p:nth-child(1) { padding-top: 194px; font-size: 28px; color: #ffffff; }
 .cun-pop-avatar { position: absolute; top: -90px; left: 60px; width: 400px; height: 324px; background: url(/img/jewel/gemquiz/pop_cou.png?v=2) no-repeat; }
 .cou-pop-num { height: 200px; line-height: 200px; font-size: 112px; }
 .cou-pop-num span { font-size: 20px; }
-.cou-pop-time { margin-top: 0; font-size: 16px; }
-.cun-pop-intro .cou-pop-limit { margin-top: 28px; font-size: 16px; color: #f10a20; }
+.cou-pop-time { margin-top: 0; font-size: 24px; }
+.cun-pop-intro .cou-pop-limit { margin-top: 28px; font-size: 26px; color: #f10a20; }
 .cun-btn-box { width: 100%; height: 159px; }
 .cun-btn { display: block; width: 323px; height: 103px; background: url(/img/jewel/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close { position: absolute; background: url(/img/jewel/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 30px; height: 30px; right: 30px; top: 28px; }
