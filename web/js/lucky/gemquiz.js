@@ -120,6 +120,7 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+            /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
             rankTimeLeft: null,

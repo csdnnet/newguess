@@ -845,14 +845,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
 
     <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     <?php $this->endBody() ?>
-
-    <?php if (YII_DEBUG) { ?>
-    <script>
-        // 初始化
-        var vConsole = new VConsole();
-    </script>
-    <?php 
-} ?>
     <script>
         (function(documents, windows) {
             var domElement = documents.documentElement,
