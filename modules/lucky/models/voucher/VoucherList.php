@@ -25,24 +25,21 @@ class VoucherList extends \yii\db\ActiveRecord {
 
     const VOUCHER_OPEN = true;
 
-    public static function tableName()
-    {
+    public static function tableName() {
         return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName()
-    {
+    public static function getTableName() {
         $tableName = 't_voucher_list';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
-            } catch(Exception $e) {
+            } catch (Exception $e) {
                 $command = $db->createCommand();
-                $command->createTable($tableName,
-                                      array(
+                $command->createTable($tableName, array(
                     'date'   => "int(11)  NOT NULL DEFAULT '0' COMMENT 'create date'",
                     'code'   => "varchar(16) NOT NULL",
                     'userid' => "int(11) NOT NULL default 0",
@@ -60,8 +57,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         return self::$tablename = $tableName;
     }
 
-    public static function getDb()
-    {
+    public static function getDb() {
         return Yii::$app->db_lucky;
     }
 
@@ -73,8 +69,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $className active record class name.
      * @return TGuessJewelRound the static model class
      */
-    public static function model()
-    {
+    public static function model() {
         if (!self::$instance) {
             self::$instance = new TGuessJewel();
         }
@@ -87,8 +82,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getListByUserId($userid, $begin_date = false)
-    {
+    public static function getListByUserId($userid, $begin_date = false) {
         $time   = time();
         $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
 
@@ -100,8 +94,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         return $all;
     }
 
-    public static function updateVCodeForUse($userid, $code)
-    {
+    public static function updateVCodeForUse($userid, $code) {
         try {
             $time   = time();
             $status = 1;
@@ -119,7 +112,7 @@ class VoucherList extends \yii\db\ActiveRecord {
             if ($ret) {
                 return true;
             }
-        } catch(Exception $ex) {
+        } catch (Exception $ex) {
             $cnn->rollBack();
         }
         return false;
@@ -131,8 +124,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param type $code
      * @return type
      */
-    public static function dateUsed($user_id, $date = false)
-    {
+    public static function dateUsed($user_id, $date = false) {
         $date  = $date ? $date : date("Ymd");
         $stime = strtotime($date);
         $etime = $stime + 24 * 60 * 60;
@@ -151,8 +143,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param type $code
      * @return type
      */
-    public static function isUsed($user_id, $code)
-    {
+    public static function isUsed($user_id, $code) {
         $time = time();
         $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
         $cmd  = self::getDb()->createCommand($sql);
@@ -168,8 +159,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucherByUserId($userid, $date = false)
-    {
+    public static function getVoucherByUserId($userid, $date = false) {
         $time   = time();
         $bgdate = $date ? $date : date("Ymd");
 
@@ -187,8 +177,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucher($userid)
-    {
+    public static function getVoucher($userid) {
         $time   = time();
         $bgdate = date("Ymd");
         $expire = $time + 3 * 60 * 60 * 24;
@@ -206,8 +195,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucherByCode($code, $expire = false)
-    {
+    public static function getVoucherByCode($code, $expire = false) {
         $expire = $expire ? $expire : time();
         $sql    = "select * from " . self::tableName() . " where code=:code and expire>:expire";
         $cmd    = self::getDb()->createCommand($sql);
@@ -220,23 +208,15 @@ class VoucherList extends \yii\db\ActiveRecord {
      * 
      * @return boolean
      */
-    public static function isWorking()
-    {
+    public static function isWorking() {
         if (self::VOUCHER_OPEN) {
-            $date         = date("Y-m-d");
-            $workdatelist = ['2019-01-24', '2019-01-25', '2019-01-26', '2019-01-27'];
-            if (in_array($date, $workdatelist)) {
-                $time = strtotime($date . " 21:00:00");
-                if ($time < time()) {
-                    $bgdate = date("Ymd");
-                    $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
-                    $cmd    = self::getDb()->createCommand($sql);
-                    $cmd->bindParam(":date", $bgdate);
-                    $ret    = $cmd->queryOne();
-                    if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
-                        return ['date' => $bgdate];
-                    }
-                }
+            $bgdate = date("Ymd");
+            $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
+            $cmd    = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":date", $bgdate);
+            $ret    = $cmd->queryOne();
+            if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
+                return ['date' => $bgdate];
             }
         }
         return false;
@@ -246,8 +226,7 @@ class VoucherList extends \yii\db\ActiveRecord {
      * 
      * @param type $date
      */
-    public static function setRedis($date)
-    {
+    public static function setRedis($date) {
         $redisCache = Yii::$app->redisCache;
     }
 
