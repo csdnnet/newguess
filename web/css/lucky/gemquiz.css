@@ -101,7 +101,7 @@ html, body { height: 100%; }
 
 .handler-notice { position: relative; height: 46px; line-height: 46px; font-size: 16px; text-align: center; color: #ffffff; background-color: #453b30; border-radius: 6px 6px 0 0; } /*20160309*/ /* overflow: hidden; */
 .handler-notice-pbox { position: relative; width: 100% ; right: 0; white-space: nowrap; }/*20160309*/
-.notice-box { position: absolute; right: 28px; top: 178px; }
+.notice-box { position: absolute; right: 28px; top: 228px; }
 .stage { position: absolute; top: 0; left: 0; bottom: 0; right: 0; overflow: hidden; }
 .stagebox { position: absolute; top: 0; left: 0; bottom: 0; right: 145px; overflow: hidden; }
 .stageInfo { height: 46px; }
