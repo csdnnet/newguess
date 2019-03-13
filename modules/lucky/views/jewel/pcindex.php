@@ -680,7 +680,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <div class="cun-pop-avatar"></div>
                 <!-- 按钮 -->
                 <div class="cun-btn-box">
-                    <button class="cun-btn" @click="getVoucher"></button>
+                    <a class="cun-btn" @click="getVoucher"></a>
                 </div>
             </div>
         </div>
