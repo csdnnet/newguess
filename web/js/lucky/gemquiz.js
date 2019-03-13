@@ -218,8 +218,8 @@
             this.getHistory();
             // this.getUserHistory();
 
-            // this.getVoucherInfo();
-            // this.getVoucherList();
+            this.getVoucherInfo();
+            this.getVoucherList();
             this.getIsThereNotice();
             this.getNewBlockId();
             Vue.http.options.timeout = 5000;

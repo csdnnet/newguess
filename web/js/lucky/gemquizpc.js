@@ -220,8 +220,8 @@
             this.getHistory();
             // this.getUserHistory();
 
-            // this.getVoucherInfo();
-            // this.getVoucherList();
+            this.getVoucherInfo();
+            this.getVoucherList();
             this.getIsThereNotice();
             this.getNewBlockId();
 
