@@ -120,6 +120,7 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+            /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
             rankTimeLeft: null,
@@ -217,8 +218,8 @@
             this.getHistory();
             // this.getUserHistory();
 
-            // this.getVoucherInfo();
-            // this.getVoucherList();
+            this.getVoucherInfo();
+            this.getVoucherList();
             this.getIsThereNotice();
             this.getNewBlockId();
             Vue.http.options.timeout = 5000;
@@ -920,7 +921,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
-                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'EOS代金券代替本次投入么？';
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'USDT代金券代替本次投入么？';
                         return;
                     }
                 }

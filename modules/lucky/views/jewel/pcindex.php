@@ -123,7 +123,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-            <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -132,6 +131,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
+                <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
 
             <div class="gamebox">
@@ -163,9 +163,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <i class="sound-open-icon" @click="changeSound" v-show="isOpenSound"></i>
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
-                    <a class="ticket-icon" href='/lucky/jewel/coupon<?php
-                                                                    echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                    ?>' style="display: none;"></a>
+                    <a class="ticket-icon" target="_blank" href='/lucky/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display: ;"></a>
 	                <div class="notice-box">
 	                    <i class="notice-icon" @click="showNoticePop" ></i>
 	                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
@@ -682,7 +680,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <div class="cun-pop-avatar"></div>
                 <!-- 按钮 -->
                 <div class="cun-btn-box">
-                    <button class="cun-btn" @click="getVoucher"></button>
+                    <a class="cun-btn" @click="getVoucher"></a>
                 </div>
             </div>
         </div>
@@ -845,14 +843,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
 
     <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     <?php $this->endBody() ?>
-
-    <?php if (YII_DEBUG) { ?>
-    <script>
-        // 初始化
-        var vConsole = new VConsole();
-    </script>
-    <?php 
-} ?>
     <script>
         (function(documents, windows) {
             var domElement = documents.documentElement,

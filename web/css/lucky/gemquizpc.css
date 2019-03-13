@@ -11,7 +11,7 @@ html, body { height: 100%; }
 .header-notice a { color: #ffffff; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
 .header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
-.header-rank { position: absolute; right: 150px; top: 5px; width: 50px; height: 50px; }
+.header-rank { position: absolute; left: 120px; top: 20px; width: 50px; height: 50px; }
 .header-own-list { position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/miner/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 30px; text-align: center; margin-left: 30px; }
@@ -112,7 +112,7 @@ html, body { height: 100%; }
 .handler { position: relative; width: 100%; height: 140px; margin-top: 20px; }
 .handler-notice { position: relative; height: 46px; line-height: 46px; font-size: 22px; text-align: center; color: #ffffff; background-color: #453b30; border-radius: 6px 6px 0 0; } /*20160309*/ /* overflow: hidden; */
 .handler-notice-pbox { position: relative; width: 100% ; right: 0; white-space: nowrap; }/*20160309*/
-.notice-box { position: absolute; right: 30px; top: 228px; }
+.notice-box { position: absolute; right: 20px; top: 138px; }
 .stage { position: absolute; top: 0; left: 0; bottom: 0; right: 0; overflow: hidden; }
 .stagebox { position: absolute; top: 0; left: 0; bottom: 0; right: 145px; overflow: hidden; }
 .stageInfo { height: 46px; }
@@ -165,8 +165,8 @@ html, body { height: 100%; }
 .account-pay { float: right; width: 140px; height: 70px; line-height: 70px; outline: none; border: 1px solid rgba(78, 146, 247, 1); background-color: transparent; font-size: 30px; color: #ffffff; }
 .account-rule-box { position: absolute; top: 20px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #ffffff; }
 .rule-icon { position: absolute; left: 0; width: 100%; height: 100%; background: url(/img/miner/gemquiz/rule.png?v=2) no-repeat; background-size: 100%; cursor: pointer; }
-.ticket-icon { position: absolute; right: 30px; top: 178px; width: 44px; height: 44px; background: url(/img/miner/gemquiz/ticket.png?v=2) no-repeat; background-size: 100%; }
-.notice-icon { position: absolute; left: -44px; top: 0; width: 44px; height: 44px; background: url(/img/miner/gemquiz/notice.png?v=2) no-repeat; background-size: 100%; }
+.ticket-icon { position: absolute; right: 20px; top: 104px; width: 28px; height: 28px; background: url(/img/miner/gemquiz/ticket.png?v=2) no-repeat; background-size: 100%; }
+.notice-icon { position: absolute; left: -28px; top: 0; width: 28px; height: 28px; background: url(/img/miner/gemquiz/notice.png?v=2) no-repeat; background-size: 100%; }
 
 .addnumbox { position: absolute; left: 0; right: 0; top: 0; font-size: 24px; color: #4fe5f7; text-shadow: 1px 1px 1px #000000,-1px 1px 1px #000000,1px -1px 1px #000000,-1px -1px 1px #000000; -webkit-animation: fadeOut .6s linear both; }
 .addnumbox .i-jewel { margin-top: -4px; width: 35px; height: 35px; }
@@ -372,18 +372,18 @@ html, body { height: 100%; }
 
 
 /* 领取 代金券 */
-.coupon-pop { height: 100%; background: rgba(0, 0, 0, .4); }
+.coupon-pop { height: 100%; }
 .coupon-pop p { width: 100%; color: #ffffff; text-align: center; }
-.cun-pop-box { width: 558px; height: 705px; background: #ffffff; position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; border-radius: 10px; }
-.cun-pop-intro { width: 100%; height: 546px; border-radius: 10px 10px 0 0; background: linear-gradient(to top right, #4d2def, #3f87ff); }
-.cun-pop-intro p:nth-child(1) { padding-top: 194px; font-size: 28px; color: #ffffff; }
-.cun-pop-avatar { position: absolute; top: -90px; left: 60px; width: 400px; height: 324px; background: url(/img/miner/gemquiz/pop_cou.png?v=2) no-repeat; }
-.cou-pop-num { height: 200px; line-height: 200px; font-size: 112px; }
+.cun-pop-box { width: 400px; background: #ffffff; margin: 100px auto; position: relative; border-radius: 10px; }
+.cun-pop-intro { width: 100%; height: 346px; border-radius: 10px 10px 0 0; background: linear-gradient(to top right, #4d2def, #3f87ff); }
+.cun-pop-intro p:nth-child(1) { padding-top: 104px; font-size: 26px; color: #ffffff; }
+.cun-pop-avatar { position: absolute; top: -90px; left: 60px; width: 300px; height: 220px; background-image: url(/img/miner/gemquiz/pop_cou.png?v=2); background-repeat:  no-repeat; background-size: 100% 100%; }
+.cou-pop-num { height: 120px; line-height: 120px; font-size: 60px; }
 .cou-pop-num span { font-size: 28px; }
-.cou-pop-time { margin-top: 0; font-size: 24px; }
-.cun-pop-intro .cou-pop-limit { margin-top: 28px; font-size: 24px; color: #f10a20; }
-.cun-btn-box { width: 100%; height: 159px; }
-.cun-btn { display: block; width: 323px; height: 103px; background: url(/img/miner/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
+.cou-pop-time { margin-top: 0; font-size: 22px; }
+.cun-pop-intro .cou-pop-limit { margin-top: 20px; font-size: 18px; color: #f10a20; }
+.cun-btn-box { width: 100%; height: 100px; }
+.cun-btn { display: block; width: 220px; height: 80px; background-size: 100% 100%; background-repeat: no-repeat; background-position: center; background-image: url(/img/miner/gemquiz/get_now_btn.png?v=2); outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close { position: absolute; background: url(/img/miner/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 20px; height: 20px; right: 15px; top: 15px; }
 
 .quiz-pop .g-pop-share { height: 360px; width: 500px; border-radius: 26px; }

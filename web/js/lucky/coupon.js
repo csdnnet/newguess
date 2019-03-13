@@ -3,7 +3,7 @@
     window.onload = function () {
         /*配置信息*/
         var ua = navigator.userAgent.toLowerCase(),
-            gamename = 'mineraward';
+            gamename = 'lucky';
         var interfaceDebug = (isDev ? '?debug=1' : '');
         var oInterface = {
             getVoucherList: "/" + gamename + "/voucher/list" + interfaceDebug, //代金券列表
@@ -68,7 +68,7 @@
                     return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
                 },
                 goGame: function () {
-                    location.href = '/mineraward/jewel/gemquiz' + (isDev ? '?debug=1' : '');
+                    location.href = '/lucky/jewel/gemquiz' + (isDev ? '?debug=1' : '');
                 },
             }
         });
