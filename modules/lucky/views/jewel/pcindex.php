@@ -123,7 +123,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-            <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -132,6 +131,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
+                <img class="header-rank" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
 
             <div class="gamebox">
