@@ -68,7 +68,7 @@
                     return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
                 },
                 goGame: function () {
-                    location.href = '/mineraward/jewel/gemquiz' + (isDev ? '?debug=1' : '');
+                    location.href = '/lucky/jewel/gemquiz' + (isDev ? '?debug=1' : '');
                 },
             }
         });
