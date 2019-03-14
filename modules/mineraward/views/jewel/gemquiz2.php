@@ -29,7 +29,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
     <style></style>
     <script type="text/javascript">
         <?php
-        echo "var auth_url='" . \app\modules\mineraward\models\GXCApi::getAuthUrl() . "';";
+        echo "var auth_url=" . \app\modules\mineraward\models\GXCApi::getAuthUrl() . ";";
         echo "var isDev=" . (YII_DEBUG || ($userid == 66655  || $userid == 65976) ? "true;" : "false;");
         ?>
     </script>
