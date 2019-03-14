@@ -131,7 +131,7 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
-            isShowActPop: true,
+            isShowActPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -174,7 +174,7 @@
             'v-pagination': Vue.Pagination,
         },
         created: function () {
-            this.isShowMain = false;
+            this.isShowMain = true;
             this.isShowLoadingDiv = false;
             this.initRequestAni();
             this.initAnimate();
@@ -900,6 +900,11 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
+                                // self.rankList = [
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // ];
                                 self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;

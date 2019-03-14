@@ -41,6 +41,9 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            pagetotal: 250,     // 记录总条数
+            pagedisplay: 10,   // 每页显示条数
+            pagecurrent: 2,   // 当前的页数
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -164,6 +167,9 @@
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
+        },
+        components: {
+            'v-pagination': Vue.Pagination,
         },
         created: function () {
             this.isShowMain = true;
@@ -1191,29 +1197,14 @@
                         clearTimeout(id);
                     };
                 }
+        },
+            pagechange: function (currentPage) {
+                console.log(currentPage);
+                // ajax请求, 向后台发送 currentPage, 来获取对应的数据
+
             }
         }
     });
-    var actpagin = new Vue({
-        el: '#actpagin',
-        data: {
-            // 当前页码
-            cur: 1,
-            // 总页数
-            all: 20,
-            msg: '3123321'
-        },
-        components: {
-            // 引用组件
-            'vue-pagination': Vue.Pagination
-        },
-        methods: {
-            listen: function (data) {
-                // 翻页事件
-                this.msg = '当前页码：' + data
-            }
-        }
-    })
 
     (function initHtml() {
         var zoomH = window.innerHeight * 0.8 / 1334,
