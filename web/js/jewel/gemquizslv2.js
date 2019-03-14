@@ -167,6 +167,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             this.getPep();
             this.initClipboard();
@@ -1170,6 +1171,26 @@
                 this.setReadNotice();
                 this.getNotice();
             },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+            }
         }
     });
 
@@ -1210,6 +1231,8 @@
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
+
+
     })();
 
     function genFloat(number) {
@@ -1219,15 +1242,26 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
         (function run() {
-            clearTimeout(orun);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
+
+                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 

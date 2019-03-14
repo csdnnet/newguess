@@ -36,7 +36,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
 </head>
 
 <body>
-    <div id="guess" style="height: 100%;">
+    <div id="guess" style="height: 100%; background: rgba(51, 50, 62, 1);">
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
             <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
@@ -55,7 +55,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <li class="header-own-list-contact" @click="showContact">联系我们</li>
                 </ul>
                 <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                 <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
@@ -338,7 +338,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main-big-tit">
                     <h1>自动投入确认</h1>
                     <div class="settings">
-                        <p>自动投入信息：(单位EOS)</p>
+                        <p>自动投入信息：(单位GXC)</p>
                         <div class="vals">
                             <div>
                                 <span>铁矿</span>
@@ -578,10 +578,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
+                    <div class="g-pop-rank-con" >
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;"></p>
+                        <p v-html="noticeNotice" style="text-align: left; white-space: pre-wrap;"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
@@ -614,7 +614,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <div class="g-pop-rank-con">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数：'+(rankMy||0)"></p>
-                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
+                        <p v-html="rankTime"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>

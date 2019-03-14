@@ -24,6 +24,8 @@
         getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
 	getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
+        getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
+        setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
     };
 
     var oTimeout = {
@@ -81,6 +83,7 @@
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
+            nrankList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -122,6 +125,7 @@
             isShowHValidatePop: false,
             isShowRankPop: false,
             isShowNoticePop: false,
+            isShowNoticeRedDot: false,
 
             /** [game text] */
             textPoptip: '',
@@ -163,6 +167,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             this.getPep();
             this.initClipboard();
@@ -173,6 +178,7 @@
             // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
+            this.getIsThereNotice();
 
             this.getNewBlockId();
             Vue.http.options.timeout = 5000;
@@ -534,7 +540,6 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -719,6 +724,26 @@
                     },
                         function (err) {
                         });
+            },
+            getIsThereNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getIsThereNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowNoticeRedDot = true;
+                                break;
+                            default:
+                        }
+                    });
+            },
+            setReadNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.setReadNotice, {
+                }, { emulateJSON: true }).then(function () {
+                    self.isShowNoticeRedDot = false;
+                });
             },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
@@ -1121,8 +1146,28 @@
             },
             showNoticePop: function(){
                 this.isShowNoticePop = true;
+                this.setReadNotice();
                 this.getNotice();
             },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+            }
         }
     });
 
@@ -1172,15 +1217,24 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
         (function run() {
-            clearTimeout(orun);
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
             ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
             if (index >= imgsLen) {
                 index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 
