@@ -22,7 +22,7 @@
         getAwardStatus: "/" + gamename + "/miner/awardstatus" + interfaceDebug, //排行榜状态
         getAward: "/" + gamename + "/miner/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
-	getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
+	    getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
@@ -126,6 +126,7 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
+            isShowActPop: false,
 
             /** [game text] */
             textPoptip: '',
