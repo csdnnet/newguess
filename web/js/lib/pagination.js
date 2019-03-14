@@ -18,7 +18,7 @@
         template: template,
         data() {
             return {
-                current: this.currentPage
+                current: this.currentPage,
             }
         },
         props: {
@@ -80,7 +80,6 @@
         },
         methods: {
             setCurrent: function (idx) {
-                console.log(this.pagetotal, this.pagedisplay, this.pagecurrent)
                 if (this.current != idx && idx > 0 && idx < this.page + 1) {
                     this.current = idx;
                     this.$emit('pagechange', this.current);

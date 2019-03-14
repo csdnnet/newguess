@@ -1,7 +1,5 @@
-.pagination { overflow: hidden; display: table; margin: 0 auto; height: 50px; }
-.pagination li { float: left; height: 30px; border-radius: 5px; margin: 3px; color: #666666; }
-.pagination li :hover { background: #000000; }
-.pagination li :hover a { color: #ffffff; }
-.pagination li a { display: block; width: 30px; height: 30px; text-align: center; line-height: 30px; font-size: 12px; border-radius: 5px; text-decoration: none; }
+.pagination { overflow: hidden; display: table; margin: 0 auto; height: 60px; }
+.pagination li { float: left; height: 50px; border-radius: 5px; margin: 3px; color: #666666; }
+.pagination li a { display: block; width: 50px; height: 50px; text-align: center; line-height: 50px; font-size: 20px; border-radius: 5px; text-decoration: none; }
 .pagination .active { background: #000000; }
 .pagination .active a { color: #ffffff; }

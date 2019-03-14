@@ -679,7 +679,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <v-pagination :total="pagetotal" :current-page='pagecurrent' @pagechange="pagechange">
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange">
                             </v>
                             <dl>
                                 <dt>活动介绍：</dt>

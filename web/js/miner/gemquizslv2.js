@@ -42,9 +42,9 @@
         el: '#guess',
         data: {
             /**  [page] */
-            pagetotal: 150,     // 记录总条数
+            pagetotal: 250,     // 记录总条数
             pagedisplay: 10,   // 每页显示条数
-            pagecurrent: 5,   // 当前的页数
+            pagecurrent: 2,   // 当前的页数
 
             /** [game data] */
             roundId: 0,
