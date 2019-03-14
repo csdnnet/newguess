@@ -12,6 +12,7 @@ $bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/lib/pagination.js';
 $bundler->js[]  = 'js/jewel/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -78,7 +79,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
                 <div class="notice-box">
-                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
@@ -578,7 +579,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" >
+                    <div class="g-pop-rank-con">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
                         <p v-html="noticeNotice" style="text-align: left; white-space: pre-wrap;"></p>
