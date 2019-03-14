@@ -419,8 +419,8 @@ html, body { height: 100%; }
 .autoQuizBox input:checked + span:after { content: '\2714'; position: absolute; font-size: 20px; left: 0; top: -6px; }
 
 /*.g-pop-rank { width: 750px; font-size: 22px; height: 1334px; }*/
-.g-pop-rank { width: 690px; font-size: 22px; height: 700px; }
-.g-pop-rank-list { height: 530px; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
+.g-pop-rank { width: 690px; font-size: 22px; min-height: 700px; background-color: #ffffff; }
+.g-pop-rank-list { height: auto; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
 .g-pop-rank-list dl { padding: 5px 10px; }
 .g-pop-rank-list dt { line-height: 40px; font-size: 16px; }
 .g-pop-rank-list dd { line-height: 30px; font-size: 14px; }

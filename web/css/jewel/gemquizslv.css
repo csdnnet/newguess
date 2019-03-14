@@ -402,8 +402,8 @@ html, body { height: 100%; }
 .autoQuizBox input:checked + span:after { content: '\2714'; position: absolute; font-size: 32px; left: 0; top: -6px; }
 
 /*.g-pop-rank { width: 750px; font-size: 22px; height: 1334px; }*/
-.g-pop-rank { width: 690px; font-size: 22px; height: 1200px; }
-.g-pop-rank-list { height: 932px; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
+.g-pop-rank { width: 690px; font-size: 22px; min-height: 1200px; background-color: #fff; }
+.g-pop-rank-list { height: auto; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
 .g-pop-rank-list dl { padding: 5px 10px; }
 .g-pop-rank-list dt { line-height: 50px; font-size: 24px; }
 .g-pop-rank-list dd { line-height: 40px; font-size: 22px; }
