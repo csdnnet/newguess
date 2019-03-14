@@ -1,17 +1,7 @@
-ul, li { margin: 0; padding: 0; }
-
-.page-bar { -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
-
-.page-button-disabled { color: #dddddd !important; }
-
-.page-bar li { list-style: none; display: inline-block; }
-
-.page-bar li:first-child > a { margin-left: 0; }
-
-.page-bar a { border: 1px solid #dddddd; text-decoration: none; position: relative; float: left; padding: 6px 12px; margin-left: -1px; line-height: 1.42857143; color: #337ab7; cursor: pointer; }
-
-.page-bar a:hover { background-color: #eeeeee; }
-
-.page-bar .active a { color: #ffffff; cursor: default; background-color: #337ab7; border-color: #337ab7; }
-
-.page-bar i { font-style: normal; color: #d44950; margin: 0 4px; font-size: 12px; }
+.pagination { overflow: hidden; display: table; margin: 0 auto; height: 50px; }
+.pagination li { float: left; height: 30px; border-radius: 5px; margin: 3px; color: #666666; }
+.pagination li :hover { background: #000000; }
+.pagination li :hover a { color: #ffffff; }
+.pagination li a { display: block; width: 30px; height: 30px; text-align: center; line-height: 30px; font-size: 12px; border-radius: 5px; text-decoration: none; }
+.pagination .active { background: #000000; }
+.pagination .active a { color: #ffffff; }

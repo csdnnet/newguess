@@ -22,7 +22,7 @@
         getAwardStatus: "/" + gamename + "/miner/awardstatus" + interfaceDebug, //排行榜状态
         getAward: "/" + gamename + "/miner/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
-	    getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
+        getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
@@ -41,6 +41,11 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            /**  [page] */
+            pagetotal: 150,     // 记录总条数
+            pagedisplay: 10,   // 每页显示条数
+            pagecurrent: 5,   // 当前的页数
+
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -126,7 +131,7 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
-            isShowActPop: false,
+            isShowActPop: true,
 
             /** [game text] */
             textPoptip: '',
@@ -165,8 +170,11 @@
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
         },
+        components: {
+            'v-pagination': Vue.Pagination,
+        },
         created: function () {
-            this.isShowMain = true;
+            this.isShowMain = false;
             this.isShowLoadingDiv = false;
             this.initRequestAni();
             this.initAnimate();
@@ -1166,7 +1174,7 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1189,30 +1197,14 @@
                         clearTimeout(id);
                     };
                 }
+            },
+            pagechange: function (currentPage) {
+                console.log(currentPage);
+                // ajax请求, 向后台发送 currentPage, 来获取对应的数据
+
             }
         }
     });
-
-    var actpagin = new Vue({
-        el: '#actpagin',
-        data: {
-            // 当前页码
-            cur: 1,
-            // 总页数
-            all: 20,
-            msg: '3123321'
-        },
-        components: {
-            // 引用组件
-            'vue-pagination': Vue.Pagination
-        },
-        methods: {
-            listen: function (data) {
-                // 翻页事件
-                this.msg = '当前页码：' + data
-            }
-        }
-    })
 
     (function initHtml() {
         var zoomH = window.innerHeight * 0.8 / 1334,
@@ -1252,7 +1244,7 @@
             }
         });
 
-        
+
     })();
 
     function genFloat(number) {
@@ -1274,10 +1266,10 @@
             delta = now - then;
             if (delta > interval) {
                 then = now - (delta % interval);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
                 }
             }
         })();

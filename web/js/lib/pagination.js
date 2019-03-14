@@ -1,78 +1,89 @@
 (function (vue) {
     // html模板信息
-    var template = '<div class="page-bar"> \
-                     <ul> \
-                       <li><a :class="setButtonClass(0)" v-on:click="prvePage(cur)">上一页</a></li> \
-                       <li v-for="index in indexs"  :class="{ active: cur == index }"> \
-                          <a v-on:click="btnClick(index)">{{ index < 1 ? "..." : index }}</a> \
-                       </li> \
-                       <li><a :class="setButtonClass(1)" v-on:click="nextPage(cur)">下一页</a></li> \
-                     </ul> \
-                   </div>'
+    var template =
+        '<div> \
+            <div> \
+                <ul class="pagination"> \
+                    <li :class="{disabled: current == 1}"><a @click="setCurrent(current - 1)"> « </a></li> \
+                    <li :class="{disabled: current == 1}"><a @click="setCurrent(1)"> 首页 </a></li> \
+                    <li v-for="p in grouplist" :class="{active: current == p.val}"> <a @click="setCurrent(p.val)" > {{ p.text }} </a></li> \
+                    <li :class="{disabled: current == page}"><a @click="setCurrent(page)" > 尾页 </a></li> \
+                    <li :class="{disabled: current == page}"><a @click="setCurrent(current + 1)" > »</a></li> \
+                </ul> \
+            </div>  \
+        </div>';
+
 
     var pagination = vue.extend({
         template: template,
-        props: ['cur', 'all'],
+        data() {
+            return {
+                current: this.currentPage
+            }
+        },
+        props: {
+            pagetotal: {// 数据总条数
+                type: Number,
+                default: 100
+            },
+            pagedisplay: {// 每页显示条数
+                type: Number,
+                default: 10
+            },
+            currentPage: {// 当前页码
+                type: Number,
+                default: 5
+            },
+            pagegroup: {// 分页条数
+                type: Number,
+                default: 5,
+                coerce: function (v) {
+                    v = v > 0 ? v : 5;
+                    return v % 2 === 1 ? v : v + 1;
+                }
+            }
+        },
         computed: {
-            indexs: function () {
-                var left = 1
-                var right = this.pageall
-                var ar = []
-                if (this.pageall >= 11) {
-                    if (this.pagecur > 5 && this.pagecur < this.pageall - 4) {
-                        left = this.pagecur - 5
-                        right = this.pagecur + 4
-                    } else {
-                        if (this.pagecur <= 5) {
-                            left = 1
-                            right = 10
-                        } else {
-                            right = this.pageall
-                            left = this.pageall - 9
-                        }
+            page: function () { // 总页数
+                return Math.ceil(this.pagetotal / this.pagedisplay);
+            },
+            grouplist: function () { // 获取分页页码
+                var len = this.page, temp = [], list = [], count = Math.floor(this.pagegroup / 2), center = this.current;
+                if (len <= this.pagegroup) {
+                    while (len--) {
+                        temp.push({ text: this.page - len, val: this.page - len });
                     }
+                    ;
+                    return temp;
                 }
-                while (left <= right) {
-                    ar.push(left)
-                    left++
+                while (len--) {
+                    temp.push(this.page - len);
                 }
-                if (ar[0] > 1) {
-                    ar[0] = 1;
-                    ar[1] = -1;
+                ;
+                var idx = temp.indexOf(center);
+                (idx < count) && (center = center + count - idx);
+                (this.current > this.page - count) && (center = this.page - count);
+                temp = temp.splice(center - count - 1, this.pagegroup);
+                do {
+                    var t = temp.shift();
+                    list.push({
+                        text: t,
+                        val: t
+                    });
+                } while (temp.length);
+                if (this.page > this.pagegroup) {
+                    (this.current > count + 1) && list.unshift({ text: '...', val: list[0].val - 1 });
+                    (this.current < this.page - count) && list.push({ text: '...', val: list[list.length - 1].val + 1 });
                 }
-                if (ar[ar.length - 1] < this.pageall) {
-                    ar[ar.length - 1] = this.pageall;
-                    ar[ar.length - 2] = 0;
-                }
-                return ar
+                return list;
             }
         },
         methods: {
-            // 页码点击事件
-            btnClick: function (data) {
-                if (data < 1) return;
-                if (data != this.pagecur) {
-                    this.pagecur = data
-                    this.$dispatch('btn-click', data)
-                }
-            },
-            // 下一页
-            nextPage: function (data) {
-                if (this.pagecur >= this.pageall) return;
-                this.btnClick(this.pagecur + 1);
-            },
-            // 上一页
-            prvePage: function (data) {
-                if (this.pagecur <= 1) return;
-                this.btnClick(this.pagecur - 1);
-            },
-            // 设置按钮禁用样式
-            setButtonClass: function (isNextButton) {
-                if (isNextButton) {
-                    return this.pagecur >= this.pageall ? "page-button-disabled" : ""
-                }
-                else {
-                    return this.pagecur <= 1 ? "page-button-disabled" : ""
+            setCurrent: function (idx) {
+                console.log(this.pagetotal, this.pagedisplay, this.pagecurrent)
+                if (this.current != idx && idx > 0 && idx < this.page + 1) {
+                    this.current = idx;
+                    this.$emit('pagechange', this.current);
                 }
             }
         }

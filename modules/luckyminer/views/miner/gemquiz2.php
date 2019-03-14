@@ -8,6 +8,7 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/miner/public.css';
+$bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/miner/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
@@ -653,11 +654,11 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">活动</div>
-                    <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
+                    <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                     <div class="g-pop-rank-con">
-                        <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的收益指数：'+(rankMy||0)"></p>
-                        <p v-html="rankTime"></p>
+                        <p>上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p></p>
+                        <p></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
@@ -678,17 +679,15 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <div id="actpagin">
-                            <vue-pagination :cur.sync="cur" :all.sync="all" v-on:btn-click="listen"></vue-pagination>
-                            <p>{{msg}}</p>
-                        </div>
-                        <dl>
-                            <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
-                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
-                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
-                        </dl>
+                        <v-pagination :total="pagetotal" :current-page='pagecurrent' @pagechange="pagechange">
+                            </v>
+                            <dl>
+                                <dt>活动介绍：</dt>
+                                <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                                <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                                <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
+                                <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                            </dl>
                     </div>
                 </div>
             </div>
