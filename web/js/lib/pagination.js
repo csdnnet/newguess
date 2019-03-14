@@ -2,11 +2,11 @@
     // html模板信息
     var template = '<div class="page-bar"> \
                      <ul> \
-                       <li><a class="{{ setButtonClass(0) }}" v-on:click="prvePage(cur)">上一页</a></li> \
-                       <li v-for="index in indexs"  v-bind:class="{ active: cur == index }"> \
+                       <li><a :class="setButtonClass(0)" v-on:click="prvePage(cur)">上一页</a></li> \
+                       <li v-for="index in indexs"  :class="{ active: cur == index }"> \
                           <a v-on:click="btnClick(index)">{{ index < 1 ? "..." : index }}</a> \
                        </li> \
-                       <li><a class="{{ setButtonClass(1) }}" v-on:click="nextPage(cur)">下一页</a></li> \
+                       <li><a :class="setButtonClass(1)" v-on:click="nextPage(cur)">下一页</a></li> \
                      </ul> \
                    </div>'
 
