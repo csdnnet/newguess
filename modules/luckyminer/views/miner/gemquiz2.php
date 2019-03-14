@@ -677,6 +677,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                                 </tr>
                             </tbody>
                         </table>
+                        <div id="actpagin">
+                            <vue-pagination :cur.sync="cur" :all.sync="all" v-on:btn-click="listen"></vue-pagination>
+                            <p>{{msg}}</p>
+                        </div>
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
