@@ -578,10 +578,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
+                    <div class="g-pop-rank-con" >
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;"></p>
+                        <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"></p>
                     </div>
                     <div class="g-pop-rank-list">
                         <table>
