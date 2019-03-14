@@ -16,19 +16,19 @@
         computed: {
             indexs: function () {
                 var left = 1
-                var right = this.all
+                var right = this.pageall
                 var ar = []
-                if (this.all >= 11) {
-                    if (this.cur > 5 && this.cur < this.all - 4) {
-                        left = this.cur - 5
-                        right = this.cur + 4
+                if (this.pageall >= 11) {
+                    if (this.pagecur > 5 && this.pagecur < this.pageall - 4) {
+                        left = this.pagecur - 5
+                        right = this.pagecur + 4
                     } else {
-                        if (this.cur <= 5) {
+                        if (this.pagecur <= 5) {
                             left = 1
                             right = 10
                         } else {
-                            right = this.all
-                            left = this.all - 9
+                            right = this.pageall
+                            left = this.pageall - 9
                         }
                     }
                 }
@@ -40,8 +40,8 @@
                     ar[0] = 1;
                     ar[1] = -1;
                 }
-                if (ar[ar.length - 1] < this.all) {
-                    ar[ar.length - 1] = this.all;
+                if (ar[ar.length - 1] < this.pageall) {
+                    ar[ar.length - 1] = this.pageall;
                     ar[ar.length - 2] = 0;
                 }
                 return ar
@@ -51,28 +51,28 @@
             // 页码点击事件
             btnClick: function (data) {
                 if (data < 1) return;
-                if (data != this.cur) {
-                    this.cur = data
+                if (data != this.pagecur) {
+                    this.pagecur = data
                     this.$dispatch('btn-click', data)
                 }
             },
             // 下一页
             nextPage: function (data) {
-                if (this.cur >= this.all) return;
-                this.btnClick(this.cur + 1);
+                if (this.pagecur >= this.pageall) return;
+                this.btnClick(this.pagecur + 1);
             },
             // 上一页
             prvePage: function (data) {
-                if (this.cur <= 1) return;
-                this.btnClick(this.cur - 1);
+                if (this.pagecur <= 1) return;
+                this.btnClick(this.pagecur - 1);
             },
             // 设置按钮禁用样式
             setButtonClass: function (isNextButton) {
                 if (isNextButton) {
-                    return this.cur >= this.all ? "page-button-disabled" : ""
+                    return this.pagecur >= this.pageall ? "page-button-disabled" : ""
                 }
                 else {
-                    return this.cur <= 1 ? "page-button-disabled" : ""
+                    return this.pagecur <= 1 ? "page-button-disabled" : ""
                 }
             }
         }
