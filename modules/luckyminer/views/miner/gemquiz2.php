@@ -12,6 +12,7 @@ $bundler->css[] = 'css/miner/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/lib/pagination.js';
 $bundler->js[]  = 'js/miner/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -28,7 +29,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
     <style></style>
     <script type="text/javascript">
         <?php
-        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . "';";
+        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . "';";
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         ?>
     </script>
