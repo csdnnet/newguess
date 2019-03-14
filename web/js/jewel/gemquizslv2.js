@@ -126,6 +126,7 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
+            isShowActPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -1193,6 +1194,26 @@
             }
         }
     });
+    var actpagin = new Vue({
+        el: '#actpagin',
+        data: {
+            // 当前页码
+            cur: 1,
+            // 总页数
+            all: 20,
+            msg: '3123321'
+        },
+        components: {
+            // 引用组件
+            'vue-pagination': Vue.Pagination
+        },
+        methods: {
+            listen: function (data) {
+                // 翻页事件
+                this.msg = '当前页码：' + data
+            }
+        }
+    })
 
     (function initHtml() {
         var zoomH = window.innerHeight * 0.8 / 1334,
