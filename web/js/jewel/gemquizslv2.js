@@ -26,6 +26,9 @@
         getNotice: "/" + gamename + "/jewel/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/jewel/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
+        weekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        weekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        weekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var oTimeout = {
@@ -929,6 +932,56 @@
                         function (err) {
                         });
             },
+            weekWorking: function () {
+                var self = this;
+                self.$http.post(oInterface.weekWorking, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            weekList: function () {
+                var self = this;
+                self.$http.post(oInterface.weekList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            weekAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.weekAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
             /*倒计时*/
             timeDown: function (time) {
                 clearTimeout(oTimeout.timeDown);
@@ -1197,11 +1250,15 @@
                         clearTimeout(id);
                     };
                 }
-        },
+            },
             pagechange: function (currentPage) {
                 console.log(currentPage);
                 // ajax请求, 向后台发送 currentPage, 来获取对应的数据
 
+            },
+            showActPop: function(){
+                this.isShowActPop = true;
+                this.weekWorking();
             }
         }
     });

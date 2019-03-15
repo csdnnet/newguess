@@ -83,6 +83,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
+                <i class="act-icon"  @click="showActPop"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
