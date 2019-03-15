@@ -694,7 +694,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange"></v-pagination>
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
