@@ -701,7 +701,7 @@ class MinerawardController extends Controller {
         $logfile  = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . ($pid) . ".log";
         $console  = system('ps -ef|grep php|grep -w mineraward/settlement|wc -l');
         $count    = intval($console);
-        if ($count > 5) {
+        if ($count > 3) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
             return false;
@@ -803,6 +803,10 @@ class MinerawardController extends Controller {
                 unset($alluser);
                 unset($crystalassetinstance);
             }
+            
+            $lottery = new \app\modules\mineraward\models\weekend\LotteryList();
+            $lottery->settlement();
+            
             $endtime  = time();
             $endmem   = memory_get_usage();
             $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
@@ -822,6 +826,7 @@ class MinerawardController extends Controller {
                 $count   = intval($console);
                 $this->log("\t redis service...." . $count . " \n", $logfile);
                 if ($count < 4) {
+                    system('systemctl start redis');
                     system('systemctl start redisd');
                 }
             }

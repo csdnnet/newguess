@@ -43,16 +43,20 @@ class TGameFollow extends CGameActiveRecord {
         return $logTableName;
     }
 
-    const TYPE_AWARD             = 0;
-    const TYPE_AWARD_FAILED      = 1;
-    const TYPE_LUCK_AWARD        = 2;
-    const TYPE_LUCK_AWARD_FAILED = 3;
+    const TYPE_AWARD                = 0;
+    const TYPE_AWARD_FAILED         = 1;
+    const TYPE_LUCK_AWARD           = 2;
+    const TYPE_LUCK_AWARD_FAILED    = 3;
+    const TYPE_LOTTERY_AWARD        = 4;
+    const TYPE_LOTTERY_AWARD_FAILED = 5;
 
     public static $TYPE_DESCRIPTION = array(
-        self::TYPE_AWARD             => '排名奖',
-        self::TYPE_AWARD_FAILED      => '排名奖返奖失败',
-        self::TYPE_LUCK_AWARD        => '幸运奖',
-        self::TYPE_LUCK_AWARD_FAILED => '幸运奖返奖失败',
+        self::TYPE_AWARD                => '排名奖',
+        self::TYPE_AWARD_FAILED         => '排名奖返奖失败',
+        self::TYPE_LUCK_AWARD           => '幸运奖',
+        self::TYPE_LUCK_AWARD_FAILED    => '幸运奖返奖失败',
+        self::TYPE_LOTTERY_AWARD        => '幸运奖',
+        self::TYPE_LOTTERY_AWARD_FAILED => '幸运奖返奖失败',
     );
 
     public static function saveFollow($userid, $number, $type = 0, $orderid = -1) {
