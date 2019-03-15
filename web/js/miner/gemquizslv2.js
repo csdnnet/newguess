@@ -22,8 +22,10 @@
         getAwardStatus: "/" + gamename + "/miner/awardstatus" + interfaceDebug, //排行榜状态
         getAward: "/" + gamename + "/miner/award" + interfaceDebug,       //排行榜实时数据
         getAwardList: "/" + gamename + "/miner/awardlist" + interfaceDebug,       //排行榜结算数据
-	getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
+        getblockId: "/" + gamename + "/miner/block-id" + interfaceDebug, //获得最新的block-id
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
+        getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
+        setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
     };
 
     var oTimeout = {
@@ -39,6 +41,11 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            /**  [page] */
+            pagetotal: 250,     // 记录总条数
+            pagedisplay: 10,   // 每页显示条数
+            pagecurrent: 2,   // 当前的页数
+
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -81,6 +88,7 @@
             rankMy: null,  //我的指数（排行指数）
             rankId: null, //排行榜日期
             rankList: [],
+            nrankList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -122,6 +130,8 @@
             isShowHValidatePop: false,
             isShowRankPop: false,
             isShowNoticePop: false,
+            isShowNoticeRedDot: false,
+            isShowActPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -160,9 +170,13 @@
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
         },
+        components: {
+            'v-pagination': Vue.Pagination,
+        },
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             this.getPep();
             this.initClipboard();
@@ -173,6 +187,7 @@
             // this.showRankPop();
             this.getVoucherInfo();
             this.getVoucherList();
+            this.getIsThereNotice();
 
             this.getNewBlockId();
             Vue.http.options.timeout = 5000;
@@ -215,6 +230,17 @@
                         return '上期获奖名单';
                 }
             },
+            rankTime: function () {
+                if (this.rankId) {
+                    if (this.rankStatus == 1 || this.rankStatus == 2) {
+                        return '当前排行榜  日期：' + this.rankId;
+                    } else {
+                        return '上期排行榜  日期：' + this.rankId;
+                    }
+                } else {
+                    return '敬请期待';
+                }
+            }
         },
         watch: {
             sta: function () {
@@ -266,6 +292,16 @@
                 // if(this.isShowRankPop){
                 //     oTimeout.rankRefresh = setInterval(this.getAwardStatus, 5000);
                 // }
+            },
+            rankList: function () {
+                this.nrankList = this.rankList.concat();
+                for (var i = 0; i < this.nrankList.length; i++) {
+                    if (this.nrankList[i].rank == 0) {
+                        var tmp = this.nrankList.splice(i, 1);
+                        this.nrankList.push(tmp[0]);
+                        return;
+                    }
+                }
             },
         },
         filters: {
@@ -534,7 +570,6 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                // self.curBlockNum = data.block_info.blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -720,6 +755,26 @@
                         function (err) {
                         });
             },
+            getIsThereNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.getIsThereNotice, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.isShowNoticeRedDot = true;
+                                break;
+                            default:
+                        }
+                    });
+            },
+            setReadNotice: function () {
+                var self = this;
+                self.$http.post(oInterface.setReadNotice, {
+                }, { emulateJSON: true }).then(function () {
+                    self.isShowNoticeRedDot = false;
+                });
+            },
             updateGameInfo: function (ret) {
                 var data = ret.body.data;
                 var self = this;
@@ -845,6 +900,11 @@
                             case 0:
                                 self.rankMy = data.my;
                                 self.rankList = data.top;
+                                // self.rankList = [
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // {rank:1,bet:1,nickname:1,will:1},{rank:2,bet:1,nickname:1,will:1},{rank:3,bet:1,nickname:1,will:1},
+                                // ];
                                 self.rankTimeLeft = data.left;
                                 self.rankId = data.id;
                                 self.rankStatus = data.status;
@@ -1119,10 +1179,35 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
+                this.setReadNotice();
                 this.getNotice();
             },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+            },
+            pagechange: function (currentPage) {
+                console.log(currentPage);
+                // ajax请求, 向后台发送 currentPage, 来获取对应的数据
+
+            }
         }
     });
 
@@ -1163,6 +1248,8 @@
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
+
+
     })();
 
     function genFloat(number) {
@@ -1172,15 +1259,24 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
         (function run() {
-            clearTimeout(orun);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
+                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 

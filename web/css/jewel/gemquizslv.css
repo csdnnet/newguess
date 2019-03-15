@@ -403,8 +403,8 @@ html, body { height: 100%; }
 
 /*.g-pop-rank { width: 750px; font-size: 22px; height: 1334px; }*/
 .g-pop-rank { width: 690px; font-size: 22px; min-height: 1200px; background-color: #fff; }
-.g-pop-rank-list { height: auto; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
-.g-pop-rank-list dl { padding: 5px 10px; }
+.g-pop-rank-list { height: 1112px; overflow-y: scroll; background-color: #ffffff; }/*1300-180-88   */
+.g-pop-rank-list dl { text-align: left; padding: 5px 10px; }
 .g-pop-rank-list dt { line-height: 50px; font-size: 24px; }
 .g-pop-rank-list dd { line-height: 40px; font-size: 22px; }
 .g-pop-rank table { display: block; border-collapse: collapse; width: 100%; background-color: #ffffff; }

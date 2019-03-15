@@ -41,6 +41,9 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            pagetotal: 250,     // 记录总条数
+            pagedisplay: 10,   // 每页显示条数
+            pagecurrent: 2,   // 当前的页数
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -126,6 +129,7 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
+            isShowActPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -164,9 +168,13 @@
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
         },
+        components: {
+            'v-pagination': Vue.Pagination,
+        },
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             this.getPep();
             this.initClipboard();
@@ -1170,6 +1178,31 @@
                 this.setReadNotice();
                 this.getNotice();
             },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+        },
+            pagechange: function (currentPage) {
+                console.log(currentPage);
+                // ajax请求, 向后台发送 currentPage, 来获取对应的数据
+
+            }
         }
     });
 
@@ -1210,6 +1243,8 @@
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
+
+
     })();
 
     function genFloat(number) {
@@ -1219,15 +1254,26 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
         (function run() {
-            clearTimeout(orun);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
+
+                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 

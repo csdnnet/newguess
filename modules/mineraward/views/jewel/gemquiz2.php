@@ -8,10 +8,12 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 (YII_DEBUG || $userid == 66655 || $userid == 65976) && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/jewel/public.css';
+$bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/jewel/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/lib/pagination.js';
 $bundler->js[]  = 'js/jewel/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -78,7 +80,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
                 <div class="notice-box">
-                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
@@ -578,12 +580,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" >
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
+                        <p v-html="noticeNotice" style="text-align: left; white-space: pre-wrap;"></p>
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -611,12 +611,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead>
                                 <tr>
@@ -647,6 +645,50 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
             </div>
         </div>
 
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
+                    <div class="g-pop-rank-con">
+                        <p>上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p></p>
+                        <p></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">类型</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">状态</th>
+                                    <th class="row-cell-x">时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in nrankList">
+                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="value['bet']"></td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange"></v-pagination>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
+                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--文字-->
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">
