@@ -1262,7 +1262,7 @@
             },
             showActPop: function(){
                 this.isShowActPop = true;
-                this.weekWorking();
+                this.getWeekWorking();
             }
         }
     });
