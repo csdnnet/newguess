@@ -415,7 +415,7 @@ html, body { height: 100%; }
 .g-pop-rank .row-cell-x { height: 80px; line-height: 80px; position: relative; width: 300px; }
 .g-pop-rank-title { position: relative; height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
 .g-pop-rank-con { background-color: #ffffff; text-align: center; font-size: 26px; }
-.g-pop-rank-con p { height: auto; word-wrap: break-word; word-break: break-all; overflow: hidden; line-height: 60px; padding: 0 5px; }
+.g-pop-rank-con p { height: auto; word-wrap: break-word; word-break: break-all; overflow: hidden; line-height: 40px; padding: 0 5px; }
 .g-pop-rank-con p:nth-child(n) { background-color: #f2f4f7; }
 .g-pop-rank-con p:nth-child(2n) { background-color: #ffffff; }
 .color-4E92F7 { color: #4e92f7!important; }
