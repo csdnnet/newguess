@@ -83,6 +83,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
+                <i class="act-icon" @click="showActPop"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -636,9 +637,9 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
-                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
-                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                            <dd>2.活动时间内参与游戏，选取投入指数排名1-10名和1名幸运用户（玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                            <dd>3.活动结束后系统按最终排名发放奖励（自动入账）。</dd>
+                            <dd>注：投入指数是指活动期间的投入加权指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
                 </div>
