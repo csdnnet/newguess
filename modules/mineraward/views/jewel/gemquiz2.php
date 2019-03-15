@@ -678,7 +678,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                             </tbody>
                         </table>
                         <p v-html="weekHaveAward?'开奖时间' + formatDateTime(weekAwardTime):''"></p>
-                        <table>
+                        <table v-show="weekList.length>0">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
