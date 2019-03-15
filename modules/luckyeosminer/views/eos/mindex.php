@@ -693,12 +693,10 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" >
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
                         <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -725,12 +723,10 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead>
                                 <tr>

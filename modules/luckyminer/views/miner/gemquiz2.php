@@ -8,10 +8,12 @@ $bundler->js[] = 'js/lib/clipboard.min.js';
 $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
 YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/miner/public.css';
+$bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/miner/gemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 // $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/lib/pagination.js';
 $bundler->js[]  = 'js/miner/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -28,7 +30,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
     <style></style>
     <script type="text/javascript">
         <?php
-        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "'#'" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . "';";
+        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . "';";
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         ?>
     </script>
@@ -36,7 +38,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
 </head>
 
 <body>
-    <div id="guess" style="height: 100%;">
+    <div id="guess" style="height: 100%; background: rgba(51, 50, 62, 1);">
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
             <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/miner/gemquiz/loading.gif" /></div>
@@ -55,7 +57,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <li class="header-own-list-contact" @click="showContact">联系我们</li>
                 </ul>
                 <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                 <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
@@ -78,7 +80,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 </p>
                 <a class="ticket-icon" href='/luckyminer/miner/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
                 <div class="notice-box">
-                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
@@ -338,7 +340,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main-big-tit">
                     <h1>自动投入确认</h1>
                     <div class="settings">
-                        <p>自动投入信息：(单位EOS)</p>
+                        <p>自动投入信息：(单位GXC)</p>
                         <div class="vals">
                             <div>
                                 <span>铁矿</span>
@@ -578,12 +580,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
+                        <p v-html="noticeNotice" style="text-align: left; white-space: pre-wrap;"></p>
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -611,12 +611,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数：'+(rankMy||0)"></p>
-                        <p v-html="rankId?('排行榜日期：'+rankId):'敬请期待'"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
+                        <p v-html="rankTime"></p>
                         <table>
                             <thead>
                                 <tr>
@@ -635,6 +633,51 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                                 </tr>
                             </tbody>
                         </table>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
+                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
+                    <div class="g-pop-rank-con">
+                        <p>上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p></p>
+                        <p></p>
+                    </div>
+                    <div class="g-pop-rank-list">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">类型</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">状态</th>
+                                    <th class="row-cell-x">时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in nrankList">
+                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
+                                    <td class="row-cell-x" v-html="value['bet']"></td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
