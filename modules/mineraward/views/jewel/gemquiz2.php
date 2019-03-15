@@ -651,7 +651,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
         <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
-                    <div class="g-pop-rank-title">活动</div>
+                    <div class="g-pop-rank-title">幸运周日</div>
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
