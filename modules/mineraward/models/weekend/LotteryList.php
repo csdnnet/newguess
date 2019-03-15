@@ -117,7 +117,9 @@ class LotteryList extends \yii\db\ActiveRecord {
 
     public function settlement() {
         if (self::LOTTERY_OPEN) {
-            $ret = $this->getNewItem(TRUE);
+            $lottery = new Lottery();
+            $lottery->saveOrderid();
+            $ret     = $this->getNewItem(TRUE);
             if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_WORKING && time() > strtotime($ret['end_time'])) {
                 $start_time = strtotime($ret['start_time']);
                 $end_time   = strtotime($ret['end_time']);
