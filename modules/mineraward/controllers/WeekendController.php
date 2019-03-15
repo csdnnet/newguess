@@ -45,7 +45,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             $key   = __METHOD__ . "_{$userid}_{$page}_{$size}";
             $data  = $cache->get($key);
             if (!$data) {
-                $query      = Lottery::find()->where("userid={$userid}")->orderBy(['orderid desc']);
+                $query      = Lottery::find()->where("userid={$userid}")->orderBy('orderid desc');
 // 得到总数（但是还没有从数据库取数据）
                 $count      = $query->count();
 // 使用总数来创建一个分页对象
