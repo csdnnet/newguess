@@ -44,9 +44,9 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
-            pagetotal: 250,     // 记录总条数
-            pagedisplay: 10,   // 每页显示条数
-            pagecurrent: 2,   // 当前的页数
+            pagetotal: 0,     // 记录总条数
+            pagedisplay: 20,   // 每页显示条数
+            pagecurrent: 1,   // 当前的页数
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -94,6 +94,10 @@
 
             /** [game week] */
             weekList: [],
+            weekStatus: null,
+            weekHaveAward: false,
+            weekAwardTime: null,
+            weekAwardList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -941,13 +945,9 @@
                 self.$http.post(oInterface.getWeekWorking, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
-                        var data = ret.body.data;
-                        console.log(data)
-                        switch (ret.body.r) {
-                            case 0:
-
-                                break;
-                            default:
+                        self.weekStatus = ret.body.r;
+                        if (self.weekStatus !== 0) {
+                            self.getWeekAwardList();
                         }
                     },
                         function (err) {
@@ -957,13 +957,14 @@
                 var self = this;
                 self.$http.post(oInterface.getWeekList, {
                     page: page,
-                    size: 20,
+                    size: self.pagedisplay,
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.weekList = data.data;
+                                self.weekList = data.list;
+                                self.pagetotal = data.count;
                                 break;
                             default:
                         }
@@ -977,10 +978,13 @@
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
-                        console.log(data)
                         switch (ret.body.r) {
                             case 0:
-
+                                self.weekAwardTime = data.date;
+                                self.weekAwardList = data.list;
+                                if (data.list.length > 0) {
+                                    self.weekHaveAward = true;
+                                }
                                 break;
                             default:
                         }
@@ -1260,9 +1264,10 @@
             pagechange: function (currentPage) {
                 this.getWeekList(currentPage);
             },
-            showActPop: function(){
+            showActPop: function () {
                 this.isShowActPop = true;
                 this.getWeekWorking();
+                this.getWeekList(this.pagecurrent);
             }
         }
     });

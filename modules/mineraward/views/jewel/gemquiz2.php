@@ -652,12 +652,32 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">活动</div>
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
-                    <div class="g-pop-rank-con">
-                        <p>上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p></p>
-                        <p></p>
-                    </div>
-                    <div class="g-pop-rank-list">
+                    <div class="g-pop-rank-con g-pop-rank-list">
+                        <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="weekHaveAward?'获奖列表':''"></p>
+                        <table v-show="weekHaveAward">
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">订单ID</th>
+                                    <th class="row-cell-x">用户ID</th>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">奖励</th>
+                                    <th class="row-cell-x">时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in weekAwardList">
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['userid']"> </td>
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="value['award']"> </td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime'])"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p v-html="weekHaveAward?'开奖时间' + formatDateTime(weekAwardTime):''"></p>
                         <table>
                             <thead>
                                 <tr>
