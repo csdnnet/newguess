@@ -4,6 +4,8 @@ namespace app\modules\mineraward\models\weekend;
 
 use Yii;
 use yii\base\Exception;
+use app\modules\mineraward\models\TGuessJewelRound;
+use app\modules\mineraward\models\TGameFollow;
 
 /**
  * This is the model class for table "t_game_guess_jewel".
@@ -22,46 +24,45 @@ use yii\base\Exception;
  */
 class LotteryList extends \yii\db\ActiveRecord {
 
-    const LOTTERY_OPEN = true;
+    const LOTTERY_OPEN                 = true;
+    const LOTTERY_AWARD                = 5500;
+    const LOTTERY_STATUS_WORKING       = 0;
+    const LOTTERY_STATUS_SETTLEMENTING = 1;
+    const LOTTERY_STATUS_SETTLEMENTEND = 2;
 
-    public static function tableName()
-    {
+    public static function tableName() {
         return self::getTableName();
     }
 
     private static $tablename = '';
 
-    public static function getTableName()
-    {
+    public static function getTableName() {
         $tableName = 't_lottery_list';
         if (self::$tablename != $tableName) {
             $db = self::getDb();
             try {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
-            } catch(Exception $e) {
+            } catch (Exception $e) {
                 $command = $db->createCommand();
-                $command->createTable($tableName,
-                                      array(
-                    'date'    => "int(11)  NOT NULL DEFAULT '0' COMMENT 'create date'",
-                    'orderid' => "varchar(64) NOT NULL",
-                    'start'   => "int(11) default 0",
-                    'end'     => "int(11) default 0",
-                    'amount'  => "float(5,2)  NOT NULL DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
-                    'status'  => "int(3) NOT NULL DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
-                    'ctime'   => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
-                    'utime'   => "int(11) NOT NULL DEFAULT '0' COMMENT 'create time'",
-                    'expire'  => "int(11)  NOT NULL DEFAULT '0' COMMENT 'Expire time'",
+                $command->createTable($tableName, array(
+                    'date'           => "varchar(32)",
+                    'block_info'     => "varchar(512) default ''",
+                    'start_time'     => "varchar(32) default '0' COMMENT  'start time like 2019-03-03-10 10:00:00'",
+                    'end_time'       => "varchar(32) default '0'  COMMENT  'end time like 2019-03-03-10 10:00:00'",
+                    'total_award'    => "float(8,2)  NOT NULL DEFAULT 0  COMMENT 'award amount'",
+                    'status'         => "int(3) NOT NULL DEFAULT 0 COMMENT 'Status 0:working 1:settelementing,2:settelemented'",
+                    'awardlist'      => "varchar(512) default '' comment 'award list detail'",
+                    'settlementlist' => "varchar(512) default '' comment 'settlement list detail'",
+                    'ctime'          => "int(11)  DEFAULT '0' COMMENT 'create time'",
+                    'utime'          => "int(11)  DEFAULT '0' COMMENT 'create time'",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('date', 'code'))->execute();
-                $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('date'))->execute();
             }
         }
-
         return self::$tablename = $tableName;
     }
 
-    public static function getDb()
-    {
+    public static function getDb() {
         return Yii::$app->db_mineraward;
     }
 
@@ -73,182 +74,163 @@ class LotteryList extends \yii\db\ActiveRecord {
      * @param string $className active record class name.
      * @return TGuessJewelRound the static model class
      */
-    public static function model()
-    {
+    public static function model() {
         if (!self::$instance) {
-            self::$instance = new TGuessJewel();
+            self::$instance = new LotteryList();
         }
         return self::$instance;
-    }
-
-    /**
-     * 获取代金券列表
-     * @param type $userid
-     * @param string $begin_date like "20190101"
-     * @return type
-     */
-    public static function getListByUserId($userid, $begin_date = false)
-    {
-        $time   = time();
-        $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
-
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date>:date and userid=:userid order by date desc";
-        $cmd = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":date", $bgdate);
-        $cmd->bindParam(":userid", $userid);
-        $all = $cmd->queryAll();
-        return $all;
-    }
-
-    public static function updateVCodeForUse($userid, $code)
-    {
-        try {
-            $time   = time();
-            $status = 1;
-
-            $cnn = self::getDb()->beginTransaction();
-            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
-            $cmd = self::getDb()->createCommand($sql);
-            $cmd->bindParam(":utime", $time);
-            $cmd->bindParam(":time", $time);
-            $cmd->bindParam(":status", $status);
-            $cmd->bindParam(":userid", $userid);
-            $cmd->bindParam(":code", $code);
-            $ret = $cmd->execute();
-            $cnn->commit();
-            if ($ret) {
-                return true;
-            }
-        } catch(Exception $ex) {
-            $cnn->rollBack();
-        }
-        return false;
-    }
-
-    /**
-     * 某日是否使用过
-     * @param type $user_id
-     * @param type $code
-     * @return type
-     */
-    public static function dateUsed($user_id, $date = false)
-    {
-        $date  = $date ? $date : date("Y-m-d");
-        $stime = strtotime($date);
-        $etime = $stime + 24 * 60 * 60;
-        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>:utime and utime<:etime";
-        $cmd   = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":userid", $user_id);
-        $cmd->bindParam(":utime", $stime);
-        $cmd->bindParam(":etime", $etime);
-        $all   = $cmd->queryOne();
-        return $all && count($all) > 0 ? TRUE : FALSE;
-    }
-
-    /**
-     * 是否使用
-     * @param type $user_id
-     * @param type $code
-     * @return type
-     */
-    public static function isUsed($user_id, $code)
-    {
-        $time = time();
-        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
-        $cmd  = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":code", $code);
-        $cmd->bindParam(":userid", $user_id);
-        $all  = $cmd->queryOne();
-        return $all;
-    }
-
-    /**
-     * 获取代金券列表
-     * @param type $userid
-     * @param string $begin_date like "20190101"
-     * @return type
-     */
-    public static function getVoucherByUserId($userid, $date = false)
-    {
-        $time   = time();
-        $bgdate = $date ? $date : date("Ymd");
-
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date=:date and userid=:userid order by date desc";
-        $cmd = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":date", $bgdate);
-        $cmd->bindParam(":userid", $userid);
-        $all = $cmd->queryOne();
-        return $all;
-    }
-
-    /**
-     * 获取用户代金券列表
-     * @param type $userid
-     * @param string $begin_date like "20190101"
-     * @return type
-     */
-    public static function getVoucher($userid)
-    {
-        $time   = time();
-        $bgdate = date("Ymd");
-        $expire = $time + 3 * 60 * 60 * 24;
-
-        $sql = "update " . self::tableName() . " set userid=:userid where date=:date and userid=0 and 0 in  (select t.cnt from (select count(*) as cnt from " . self::tableName() . " where date=:date and userid=:userid ) t) limit 1";
-        $cmd = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":userid", $userid);
-        $cmd->bindParam(":date", $bgdate);
-        return $cmd->execute();
-    }
-
-    /**
-     * 获取代金券列表
-     * @param type $userid
-     * @param string $begin_date like "20190101"
-     * @return type
-     */
-    public static function getVoucherByCode($code, $expire = false)
-    {
-        $expire = $expire ? $expire : time();
-        $sql    = "select * from " . self::tableName() . " where code=:code and expire>:expire";
-        $cmd    = self::getDb()->createCommand($sql);
-        $cmd->bindParam(":code", $code);
-        $cmd->bindParam(":expire", $expire);
-        return $cmd->queryOne();
     }
 
     /**
      * 
      * @return boolean
      */
-    public static function isWorking()
-    {
-        if (self::VOUCHER_OPEN) {
-            $date         = date("Y-m-d");
-            $workdatelist = ['2019-01-24', '2019-01-25', '2019-01-26', '2019-01-27'];
-            if (in_array($date, $workdatelist)) {
-                $time = strtotime($date . " 21:00:00");
-                if ($time < time()) {
-                    $bgdate = date("Ymd");
-                    $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
-                    $cmd    = self::getDb()->createCommand($sql);
-                    $cmd->bindParam(":date", $bgdate);
-                    $ret    = $cmd->queryOne();
-                    if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
-                        return ['date' => $bgdate];
-                    }
+    public static function isWorking() {
+        if (self::LOTTERY_OPEN) {
+            $ret = $this->getNewItem();
+            if ($ret && isset($ret['status']) && $ret['status'] == 0) {
+                $start_time = strtotime($ret['start_time']);
+                $end_time   = strtotime($ret['end_time']);
+                $time       = time();
+                if ($time < $end_time && $time > $start_time) {
+                    return true;
                 }
             }
         }
         return false;
     }
 
-    /**
-     * 
-     * @param type $date
-     */
-    public static function setRedis($date)
-    {
-        $redisCache = Yii::$app->redisCache;
+    public function getNewItem($fresh = false) {
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . "_new_item";
+        $item  = $cache->get($key);
+        if (!$item || $fresh) {
+            $date = date("Ymd");
+            $sql  = "select * from " . self::tableName() . " where date<=:date order by id desc limit 1";
+            $cmd  = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":date", $date);
+            $item = $cmd->queryOne();
+            $cache->set($key, $item, $item['status'] < 2 ? 30 : 60 * 60);
+        }
+        return $item;
+    }
+
+    public function settlement() {
+        if (self::LOTTERY_OPEN) {
+            $ret = $this->getNewItem(TRUE);
+            if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_WORKING && time() > strtotime($ret['end_time'])) {
+                $start_time = strtotime($ret['start_time']);
+                $end_time   = strtotime($ret['end_time']);
+                $status     = TGuessJewelRound::STATUS_GAME_OVER;
+                $sql        = "select * from " . TGuessJewelRound::tableName() . " where ctime>:ctime  and status=:status order by ctime desc limit 1";
+                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $command->bindParam(":ctime", $end_time);
+                $command->bindParam(":status", $status);
+                $round      = $command->queryOne();
+                if ($round) {
+                    $block   = json_decode($round['settlement_block'], true);
+                    $hash    = $block['blockHash'];
+                    $crc16   = \app\models\CUtil::genCRC($hash);
+                    $sql     = "select * from " . Lottery::tableName() . " where ctime>=:ctime and ctime<=:etime and  crc16=:crc16 and (100-amount)<0.01";
+                    $command = Lottery::getDb()->createCommand($sql);
+                    $command->bindParam(":ctime", $start_time);
+                    $command->bindParam(":etime", $end_time);
+                    $command->bindParam(":crc16", $crc16);
+                    $all     = $command->queryAll();
+                    $items   = [];
+                    if ($all && count($all) > 0) {
+                        $count = count($all);
+                        $award = floor(self::LOTTERY_AWARD / $count * 100) / 100;
+                        foreach ($all as $value) {
+                            $item['orderid'] = $value['orderid'];
+                            $item['amount']  = $value['amount'];
+                            $item['userid']  = $value['userid'];
+                            $item['ctime']   = $value['ctime'];
+                            $item['award']   = $award;
+                            $items[]         = $item;
+                        }
+                    } else {
+                        $sql     = "select * from " . Lottery::tableName() . " where ctime>=:ctime and ctime<=:etime and  crc16=:crc16 and amount>=10";
+                        $command = Lottery::getDb()->createCommand($sql);
+                        $command->bindParam(":ctime", $start_time);
+                        $command->bindParam(":etime", $end_time);
+                        $command->bindParam(":crc16", $crc16);
+                        $all     = $command->queryAll();
+                        if ($all && count($all) > 0) {
+                            $count = count($all);
+                            $award = floor(self::LOTTERY_AWARD * 10 / 11 / $count * 100) / 100;
+                            foreach ($all as $value) {
+                                $item['orderid'] = $value['orderid'];
+                                $item['amount']  = $value['amount'];
+                                $item['userid']  = $value['userid'];
+                                $item['ctime']   = $value['ctime'];
+                                $item['award']   = $award;
+                                $items[]         = $item;
+                            }
+                        }
+
+                        $sql     = "select * from " . Lottery::tableName() . " where ctime>=:ctime and ctime<=:etime and  crc16=:crc16 and amount<10";
+                        $command = Lottery::getDb()->createCommand($sql);
+                        $command->bindParam(":ctime", $start_time);
+                        $command->bindParam(":etime", $end_time);
+                        $command->bindParam(":crc16", $crc16);
+                        $all     = $command->queryAll();
+                        if ($all && count($all) > 0) {
+                            $count = count($all);
+                            $award = floor(self::LOTTERY_AWARD / 11 / $count * 100) / 100;
+                            foreach ($all as $value) {
+                                $item['orderid'] = $value['orderid'];
+                                $item['amount']  = $value['amount'];
+                                $item['userid']  = $value['userid'];
+                                $item['ctime']   = $value['ctime'];
+                                $item['award']   = $award;
+                                $items[]         = $item;
+                            }
+                        }
+                    }
+                    $status    = self::LOTTERY_STATUS_SETTLEMENTING;
+                    $awardlist = json_encode($items);
+                    $sql       = "update " . self::tableName() . " set status=:status,awardlist=:awardlist where status=" . self::LOTTERY_STATUS_WORKING . "  and date=" . $ret['date'];
+                    $command   = self::getDb()->createCommand($sql);
+                    $command->bindParam(":status", $status);
+                    $command->bindParam(":awardlist", $awardlist);
+                    $command->execute();
+                }
+            }
+
+            $ret = $this->getNewItem(TRUE);
+            if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_SETTLEMENTING && time() > strtotime($ret['end_time'])) {
+                $status  = self::LOTTERY_STATUS_SETTLEMENTEND;
+                $sql     = "update " . self::tableName() . " set status=:status  where status=" . self::LOTTERY_STATUS_SETTLEMENTING . "  and date=" . $ret['date'];
+                $command = self::getDb()->createCommand($sql);
+                $command->bindParam(":status", $status);
+                $r       = $command->execute();
+                if (!!$r) {
+                    $awardlist            = json_decode($ret['awardlist'], TRUE);
+                    $crystalassetinstance = \app\modules\mineraward\models\CrystalAsset::getInstance();
+                    if ($awardlist && count($awardlist) > 0) {
+                        $settlementlist = [];
+                        foreach ($awardlist as $item) {
+                            $r               = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $item['award']);
+                            $item['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
+                            if ($r['r'] != 0) {
+                                TGameFollow::saveFollow($item['userid'], $item['award'], TGameFollow::TYPE_LOTTERY_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                                echo "用户{$item['userid']}获取幸运奖{$item['award']}GXC失败！缘由：" . json_encode($r) . "\n";
+                                CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}获取幸运奖{$item['award']}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                            } else {
+                                TGameFollow::saveFollow($item['userid'], $item['award'], TGameFollow::TYPE_LOTTERY_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                            }
+                            $settlementlist[] = $item;
+                        }
+                        $sql     = "update " . self::tableName() . " set  settlementlist=:settlementlist where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
+                        $command = self::getDb()->createCommand($sql);
+                        $command->bindParam(":settlementlist", json_encode($settlementlist));
+                        $command->execute();
+                    }
+                }
+            }
+        }
+        return false;
     }
 
 }
