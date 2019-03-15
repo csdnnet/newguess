@@ -43,8 +43,8 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             $size   = ($size > 50 || $size < 10) ? 20 : $size;
             $cache  = Yii::$app->redisCache;
             $key    = __METHOD__ . "_{$userid}_{$page}_{$size}";
-            $list   = $cache->get($key);
-            if (!$list) {
+            $data   = $cache->get($key);
+            if (!$data) {
                 $query      = Lottery::find([])->where(['userid' => $userid])->orderBy(['orderid desc']);
 // 得到总数（但是还没有从数据库取数据）
                 $count      = $query->count();
@@ -60,10 +60,11 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
                 foreach ($retlist as $value) {
                     $list[] = ['orderid' => $value['orderid'], 'amount' => $value['amount'], 'ctime' => $value['ctime']];
                 }
-                $cache->set($key, $list, 5);
+                $data = ['list' => $list, 'page' => $page, 'size' => $size, 'count' => $count];
+                $cache->set($key, $data, 5);
             }
 
-            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $list];
+            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $data];
         }
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
