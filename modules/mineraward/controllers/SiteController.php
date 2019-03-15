@@ -3,18 +3,12 @@
 namespace app\modules\mineraward\controllers;
 
 use Yii;
-use app\models\CUtil;
-use app\modules\mineraward\components\CGameActiveRecord;
 use app\modules\mineraward\models\TGameConfig;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameGuessJewelTotal;
 use app\modules\mineraward\models\TGuessJewel;
 use app\modules\mineraward\models\TGuessJewelRoundTotal;
-use app\modules\mineraward\components\CFrequency;
-use app\modules\mineraward\models\CrystalAsset;
-use app\modules\mineraward\models\TGameJewelFollow;
 use app\modules\mineraward\models\GXCApi;
-use app\modules\mineraward\models\TGameUser;
 
 class SiteController extends \app\modules\mineraward\components\CMyController {
 

@@ -144,12 +144,15 @@ class LotteryList extends \yii\db\ActiveRecord {
                         $count = count($all);
                         $award = floor(self::LOTTERY_AWARD / $count * 100) / 100;
                         foreach ($all as $value) {
-                            $item['orderid'] = $value['orderid'];
-                            $item['amount']  = $value['amount'];
-                            $item['userid']  = $value['userid'];
-                            $item['ctime']   = $value['ctime'];
-                            $item['award']   = $award;
-                            $items[]         = $item;
+                            $item['orderid']  = $value['orderid'];
+                            $item['amount']   = $value['amount'];
+                            $item['userid']   = $value['userid'];
+                            $info             = TGameUser::getDetailInfo($item['userid']);
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $item['nickname'] = $nickname;
+                            $item['ctime']    = $value['ctime'];
+                            $item['award']    = $award;
+                            $items[]          = $item;
                         }
                     } else {
                         $sql     = "select * from " . Lottery::tableName() . " where ctime>=:ctime and ctime<=:etime and  crc16=:crc16 and amount>=10";
@@ -162,12 +165,15 @@ class LotteryList extends \yii\db\ActiveRecord {
                             $count = count($all);
                             $award = floor(self::LOTTERY_AWARD * 10 / 11 / $count * 100) / 100;
                             foreach ($all as $value) {
-                                $item['orderid'] = $value['orderid'];
-                                $item['amount']  = $value['amount'];
-                                $item['userid']  = $value['userid'];
-                                $item['ctime']   = $value['ctime'];
-                                $item['award']   = $award;
-                                $items[]         = $item;
+                                $item['orderid']  = $value['orderid'];
+                                $item['amount']   = $value['amount'];
+                                $item['userid']   = $value['userid'];
+                                $info             = TGameUser::getDetailInfo($item['userid']);
+                                $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $item['nickname'] = $nickname;
+                                $item['ctime']    = $value['ctime'];
+                                $item['award']    = $award;
+                                $items[]          = $item;
                             }
                         }
 
@@ -181,12 +187,15 @@ class LotteryList extends \yii\db\ActiveRecord {
                             $count = count($all);
                             $award = floor(self::LOTTERY_AWARD / 11 / $count * 100) / 100;
                             foreach ($all as $value) {
-                                $item['orderid'] = $value['orderid'];
-                                $item['amount']  = $value['amount'];
-                                $item['userid']  = $value['userid'];
-                                $item['ctime']   = $value['ctime'];
-                                $item['award']   = $award;
-                                $items[]         = $item;
+                                $item['orderid']  = $value['orderid'];
+                                $item['amount']   = $value['amount'];
+                                $item['userid']   = $value['userid'];
+                                $info             = TGameUser::getDetailInfo($item['userid']);
+                                $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $item['nickname'] = $nickname;
+                                $item['ctime']    = $value['ctime'];
+                                $item['award']    = $award;
+                                $items[]          = $item;
                             }
                         }
                     }

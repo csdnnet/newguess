@@ -11,13 +11,10 @@ namespace app\modules\mineraward\controllers;
 
 use app\models\CUtil;
 use Yii;
-use app\modules\mineraward\models\TGuessJewel;
-use app\modules\mineraward\models\GXCApi;
-use app\modules\mineraward\models\voucher\VoucherList;
 use app\modules\mineraward\components\CFrequency;
-use app\modules\mineraward\models\TGuessJewelRound;
-use app\modules\mineraward\models\TGameUser;
-use app\modules\mineraward\models\CrystalAsset;
+use yii\data\Pagination;
+use app\modules\mineraward\models\weekend\Lottery;
+use app\modules\mineraward\models\weekend\LotteryList;
 
 class WeekendController extends \app\modules\mineraward\controllers\SiteController {
 
@@ -30,16 +27,43 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
         return $this->render('index', ['agent' => $agent, 'code' => $code]);
     }
 
-    public function action() {
+    public function actionList() {
         $start = microtime(true);
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
-        $id    = intval($this->getRequestParam('default', 'clickid', 0));
-        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
-            $roundid = intval($this->getRequestParam('default', 'roundid', 0));
-            $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
-            $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
+        if ($ret['r'] == 0) {
+            $server    = new CFrequency();
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            if (!$frequency) {
+                return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            }
+            $userid = $this->get_user_id();
+            $page   = intval($this->getRequestParam('default', 'page', 0));
+            $size   = intval($this->getRequestParam('default', 'size', 20));
+            $size   = ($size > 50 || $size < 10) ? 20 : $size;
+            $cache  = Yii::$app->redisCache;
+            $key    = __METHOD__ . "_{$userid}_{$page}_{$size}";
+            $list   = $cache->get($key);
+            if (!$list) {
+                $query      = Lottery::find([])->where(['userid' => $userid])->orderBy(['orderid desc']);
+// 得到总数（但是还没有从数据库取数据）
+                $count      = $query->count();
+// 使用总数来创建一个分页对象
+                $pagination = new Pagination(['totalCount' => $count]);
+                $pagination->setPageSize($size);
+                $pagination->setPage($page);
+// 使用分页对象来填充 limit 子句并取得文章数据
+                $retlist    = $query->offset($pagination->getOffset())
+                        ->limit($pagination->getLimit())
+                        ->all();
+                $list       = [];
+                foreach ($retlist as $value) {
+                    $list[] = ['orderid' => $value['orderid'], 'amount' => $value['amount'], 'ctime' => $value['ctime']];
+                }
+                $cache->set($key, $list, 5);
+            }
 
+            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $list];
         }
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
@@ -60,74 +84,40 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
-            $r = VoucherList::isWorking();
+            $r = LotteryList::isWorking();
             if (!$r) {
                 return ['r' => -1, 'rd' => '活动未开始'];
             }
-            $has = VoucherList::getVoucherByUserId($user_id);
-            if (!$has) {
-                return ['r' => 0, 'rd' => 'OK'];
-            }
-            return ['r' => -2, 'rd' => '您已经领取过代金券'];
+            return ['r' => 0, 'rd' => 'OK'];
         }
         return $ret;
     }
 
     /**
-     * 我的代金券列表
-     * @return string
+     * 活动状态
+     * @return int
      */
-    public function actionList() {
+    public function actionAwardList() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $user_id   = $this->get_user_id();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
+                return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
-            $list    = VoucherList::getListByUserId($user_id);
-            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
-            if (!$can_use) {
-                $time    = time();
-                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>" . $time;
-                $history = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                if ($history && count($history) > 0) {
-                    $can_use = 1;
+            $cache = Yii::$app->redisCache;
+            $key   = __METHOD__ . "_award_list";
+            $data  = $cache->get($key);
+            if (!$data) {
+                $data = LotteryList::getDb()->createCommand("select * from " . LotteryList::tableName()
+                                . " where status=" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
+                if ($data) {
+                    $cache->set($key, $data, 60);
                 }
             }
-
-            return ['r' => 0, 'rd' => 'OK', 'list' => $list, 'can_use' => $can_use];
-        }
-        return $ret;
-    }
-
-    /**
-     * 领取代金券
-     * @return string
-     */
-    public function actionGet() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
-            $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
-            if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
-            }
-            $result = VoucherList::getVoucher($user_id);
-            $has    = VoucherList::getVoucherByUserId($user_id);
-            if ($result) {
-                return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
-            } else {
-                if ($has) {
-                    $ret = ['r' => -1, 'rd' => '您已经领取过'];
-                } else {
-                    $ret = ['r' => -1, 'rd' => '没有存货了'];
-                }
-            }
+            $list = json_decode($data['settlementlist'], TRUE);
+            $ret  = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => $data['end_time'], 'list' => $list]];
         }
         return $ret;
     }
