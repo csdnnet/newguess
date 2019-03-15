@@ -32,12 +32,12 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
+            $userid = $this->get_user_id();
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
-            $userid = $this->get_user_id();
             $page   = intval($this->getRequestParam('default', 'page', 0));
             $size   = intval($this->getRequestParam('default', 'size', 20));
             $size   = ($size > 50 || $size < 10) ? 20 : $size;
@@ -64,7 +64,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
                 $cache->set($key, $data, 5);
             }
 
-            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $data];
+            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $list];
         }
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
