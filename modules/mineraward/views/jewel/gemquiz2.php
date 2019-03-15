@@ -614,13 +614,13 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的收益指数：'+(rankMy||0)"></p>
+                        <p v-html="'我的指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
                         <table>
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">排名</th>
-                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">指数</th>
                                     <th class="row-cell-x">昵称</th>
                                     <th class="row-cell-x">奖励额度</th>
                                 </tr>
@@ -636,9 +636,10 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         </table>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                            <dd>1.龙虎榜活动时间为每周六10点至22点。</dd>
                             <dd>2.活动时间内参与游戏，选取投入指数排名1-10名和1名幸运用户（玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.活动结束后系统按最终排名发放奖励（自动入账）。</dd>
+                            <dd>3.活动时间截止，完成最后一局游戏后开始进行龙虎榜结算，系统按最终排名发放奖励（自动入账）。</dd>
+                            <dd>4.分配比例，前三名分别为总奖励额度的30%、20%、10%，四至是十名及幸运奖为5%。</dd>
                             <dd>注：投入指数是指活动期间的投入加权指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
