@@ -26,6 +26,9 @@
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
+        weekWorking: "/" + gamename + "/miner/working" + interfaceDebug, //week是否进行中
+        weekList: "/" + gamename + "/miner/list" + interfaceDebug, //week投入记录
+        weekAwardList: "/" + gamename + "/miner/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var oTimeout = {
@@ -935,6 +938,54 @@
                         function (err) {
                         });
             },
+            weekWorking: function () {
+                var self = this;
+                self.$http.post(oInterface.weekWorking, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            weekList: function () {
+                var self = this;
+                self.$http.post(oInterface.weekList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            weekAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.weekAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        console.log(data)
+                        switch (ret.body.r) {
+                            case 0:
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
             /*倒计时*/
             timeDown: function (time) {
                 clearTimeout(oTimeout.timeDown);
@@ -1207,6 +1258,10 @@
                 console.log(currentPage);
                 // ajax请求, 向后台发送 currentPage, 来获取对应的数据
 
+            },
+            showActPop: function(){
+                this.isShowActPop = true;
+                this.weekWorking();
             }
         }
     });
