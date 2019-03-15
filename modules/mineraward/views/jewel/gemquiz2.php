@@ -662,19 +662,15 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
-                                    <th class="row-cell-x">类型</th>
                                     <th class="row-cell-x">数量</th>
-                                    <th class="row-cell-x">状态</th>
                                     <th class="row-cell-x">时间</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in nrankList">
-                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
-                                    <td class="row-cell-x" v-html="value['bet']"></td>
-                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                <tr v-for="value,index in weekList">
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime'])"> </td>
                                 </tr>
                             </tbody>
                         </table>

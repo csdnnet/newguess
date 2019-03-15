@@ -26,9 +26,9 @@
         getNotice: "/" + gamename + "/jewel/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/jewel/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/jewel/read-notice" + interfaceDebug, //标记已读公告
-        weekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
-        weekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
-        weekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var oTimeout = {
@@ -82,6 +82,7 @@
             userHistory: [],
             curVarUserHistory: { 'settlement_block_info': '{}' },
             curVarHistory: { 'settlement_block_info': '{}' },
+
             /** [game rank] */
             rankStatus: null,//排行榜状态，-1：未开始，0：准备中，1：进行中，2：结算中，3：结束
             rankLeft: null, //离开始（或结束）还有剩余时间，单位s
@@ -90,6 +91,9 @@
             rankId: null, //排行榜日期
             rankList: [],
             nrankList: [],
+
+            /** [game week] */
+            weekList: [],
 
             /** [game notice] */
             noticeList: [],
@@ -932,9 +936,9 @@
                         function (err) {
                         });
             },
-            weekWorking: function () {
+            getWeekWorking: function () {
                 var self = this;
-                self.$http.post(oInterface.weekWorking, {
+                self.$http.post(oInterface.getWeekWorking, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -949,15 +953,17 @@
                         function (err) {
                         });
             },
-            weekList: function () {
+            getWeekList: function (page) {
                 var self = this;
-                self.$http.post(oInterface.weekList, {
+                self.$http.post(oInterface.getWeekList, {
+                    page: page,
+                    size: 20,
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
-                        console.log(data)
                         switch (ret.body.r) {
                             case 0:
+                                self.weekList = data.data;
                                 break;
                             default:
                         }
@@ -965,9 +971,9 @@
                         function (err) {
                         });
             },
-            weekAwardList: function () {
+            getWeekAwardList: function () {
                 var self = this;
-                self.$http.post(oInterface.weekAwardList, {
+                self.$http.post(oInterface.getWeekAwardList, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1252,13 +1258,11 @@
                 }
             },
             pagechange: function (currentPage) {
-                console.log(currentPage);
-                // ajax请求, 向后台发送 currentPage, 来获取对应的数据
-
+                this.getWeekList(currentPage);
             },
             showActPop: function(){
                 this.isShowActPop = true;
-                this.weekWorking();
+                this.getWeekWorking();
             }
         }
     });
