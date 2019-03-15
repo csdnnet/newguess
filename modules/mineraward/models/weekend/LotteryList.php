@@ -106,11 +106,11 @@ class LotteryList extends \yii\db\ActiveRecord {
         $item  = $cache->get($key);
         if (!$item || $fresh) {
             $date = date("Ymd");
-            $sql  = "select * from " . self::tableName() . " where date<=:date order by id desc limit 1";
+            $sql  = "select * from " . self::tableName() . " where date<=:date order by date desc limit 1";
             $cmd  = self::getDb()->createCommand($sql);
             $cmd->bindParam(":date", $date);
             $item = $cmd->queryOne();
-            $cache->set($key, $item, $item['status'] < 2 ? 30 : 60 * 60);
+            $cache->set($key, $item, $item['status'] < self::LOTTERY_STATUS_SETTLEMENTEND ? 30 : 60 * 60);
         }
         return $item;
     }
