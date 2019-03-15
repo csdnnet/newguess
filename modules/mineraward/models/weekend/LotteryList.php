@@ -87,7 +87,7 @@ class LotteryList extends \yii\db\ActiveRecord {
      */
     public static function isWorking() {
         if (self::LOTTERY_OPEN) {
-            $ret = $this->getNewItem();
+            $ret = LotteryList::model()->getNewItem();
             if ($ret && isset($ret['status']) && $ret['status'] == 0) {
                 $start_time = strtotime($ret['start_time']);
                 $end_time   = strtotime($ret['end_time']);
