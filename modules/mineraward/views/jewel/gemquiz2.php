@@ -659,9 +659,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         <table v-show="weekHaveAward">
                             <thead>
                                 <tr>
-                                    <th class="row-cell-x">订单ID</th>
-                                    <th class="row-cell-x">用户ID</th>
                                     <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">ID</th>
                                     <th class="row-cell-x">数量</th>
                                     <th class="row-cell-x">奖励</th>
                                     <th class="row-cell-x">时间</th>
@@ -669,9 +668,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                             </thead>
                             <tbody>
                                 <tr v-for="value,index in weekAwardList">
-                                    <td class="row-cell-x" v-html="value['orderid']"></td>
-                                    <td class="row-cell-x" v-html="value['userid']"> </td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
                                     <td class="row-cell-x" v-html="value['amount']"></td>
                                     <td class="row-cell-x" v-html="value['award']"> </td>
                                     <td class="row-cell-x" v-html="formatDateTime(value['ctime'])"> </td>
@@ -698,10 +696,11 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
-                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
-                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                            <dd>1.幸运周日活动，每周五10点至22点。</dd>
+                            <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                            <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
+                            <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享500GXC，第二类分享5000GXC；</dd>
                         </dl>
                     </div>
                 </div>
