@@ -32,20 +32,20 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
         $time  = time();
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
-            $userid = $this->get_user_id();
+            $userid    = $this->get_user_id();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
-            $page   = intval($this->getRequestParam('default', 'page', 0));
-            $size   = intval($this->getRequestParam('default', 'size', 20));
-            $size   = ($size > 50 || $size < 10) ? 20 : $size;
-            $cache  = Yii::$app->redisCache;
-            $key    = __METHOD__ . "_{$userid}_{$page}_{$size}";
-            $data   = $cache->get($key);
+            $page  = intval($this->getRequestParam('default', 'page', 0));
+            $size  = intval($this->getRequestParam('default', 'size', 20));
+            $size  = ($size > 50 || $size < 10) ? 20 : $size;
+            $cache = Yii::$app->redisCache;
+            $key   = __METHOD__ . "_{$userid}_{$page}_{$size}";
+            $data  = $cache->get($key);
             if (!$data) {
-                $query      = Lottery::find([])->where(['userid' => $userid])->orderBy(['orderid desc']);
+                $query      = Lottery::find()->where("userid={$userid}")->orderBy(['orderid desc']);
 // 得到总数（但是还没有从数据库取数据）
                 $count      = $query->count();
 // 使用总数来创建一个分页对象
