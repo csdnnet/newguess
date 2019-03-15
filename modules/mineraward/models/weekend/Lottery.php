@@ -76,9 +76,9 @@ class Lottery extends \yii\db\ActiveRecord {
         return self::$instance;
     }
 
-    public function saveOrderid() {
+    public function saveOrderid($item) {
         if (self::LOTTERY_OPEN) {
-            $ret = $this->getNewItem();
+            $ret = $item;
             if ($ret && isset($ret['status']) && $ret['status'] == 0 && time() > strtotime($ret['start_time'])) {
                 $start_time = strtotime($ret['start_time']);
                 $end_time   = strtotime($ret['end_time']);
