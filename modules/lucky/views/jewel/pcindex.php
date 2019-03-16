@@ -784,7 +784,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                                     <th class="row-cell-x">排名</th>
                                     <th class="row-cell-x">贡献指数</th>
                                     <th class="row-cell-x">昵称</th>
-                                    <th class="row-cell-x">奖励额度</th>
+                                    <th class="row-cell-x" v-html="(rankStatus==1||rankStatus==2)?'预计奖励额度':'奖励额度'"></th>
                                 </tr>
                             </thead>
                             <tbody>
