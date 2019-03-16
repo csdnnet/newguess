@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($userid == 117740 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 117740 || $userid == 117933)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/lucky/public.css';
 $bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/lucky/gemquiz.css';
@@ -654,8 +654,8 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                         <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
                         <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
                         <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
-                        <p v-html="weekHaveAward?'获奖列表':''"></p>
-                        <table v-show="weekHaveAward">
+                        <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
+                        <table v-show="weekAwardList.length>0">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">昵称</th>
@@ -675,8 +675,8 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <p v-html="weekList.length>0?'用户流水':''"></p>
-                        <table v-show="weekList.length>0">
+                        <p v-html="(weekList.length>0?'用户流水':'')"></p>
+                        <table v-show="(weekList.length>0)">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
@@ -739,7 +739,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
 
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 65966)) { ?>
+    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 117933)) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();

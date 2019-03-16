@@ -1111,7 +1111,7 @@
                                 self.weekAwardTime = data.date;
                                 self.weekAwardList = data.list;
                                 self.weekAwardBlockInfo = data.block_info;
-                                if (data.list.length > 0) {
+                                if (data.block_info) {
                                     self.weekHaveAward = true;
                                 }
                                 break;
