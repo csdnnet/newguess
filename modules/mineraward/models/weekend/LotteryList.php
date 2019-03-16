@@ -52,6 +52,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                     'start_time'     => "varchar(32) default '0' COMMENT  'start time like 2019-03-03-10 10:00:00'",
                     'end_time'       => "varchar(32) default '0'  COMMENT  'end time like 2019-03-03-10 10:00:00'",
                     'total_award'    => "float(8,2)  NOT NULL DEFAULT 0  COMMENT 'award amount'",
+                    'left_award'     => "float(8,2)  NOT NULL DEFAULT 0  COMMENT 'left award amount'",
                     'status'         => "int(3) NOT NULL DEFAULT 0 COMMENT 'Status 0:working 1:settelementing,2:settelemented'",
                     'awardlist'      => "varchar(512) default '' comment 'award list detail'",
                     'settlementlist' => "varchar(512) default '' comment 'settlement list detail'",
@@ -123,14 +124,15 @@ class LotteryList extends \yii\db\ActiveRecord {
             $lottery = new Lottery();
             $lottery->saveOrderid($ret);
             if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_WORKING && time() > strtotime($ret['end_time'])) {
-                $start_time = strtotime($ret['start_time']);
-                $end_time   = strtotime($ret['end_time']);
-                $status     = TGuessJewelRound::STATUS_GAME_OVER;
-                $sql        = "select * from " . TGuessJewelRound::tableName() . " where ctime>:ctime  and status=:status order by ctime desc limit 1";
-                $command    = TGuessJewelRound::getDb()->createCommand($sql);
+                $start_time  = strtotime($ret['start_time']);
+                $end_time    = strtotime($ret['end_time']);
+                $total_award = $ret['total_award'];
+                $status      = TGuessJewelRound::STATUS_GAME_OVER;
+                $sql         = "select * from " . TGuessJewelRound::tableName() . " where ctime>:ctime  and status=:status order by ctime desc limit 1";
+                $command     = TGuessJewelRound::getDb()->createCommand($sql);
                 $command->bindParam(":ctime", $end_time);
                 $command->bindParam(":status", $status);
-                $round      = $command->queryOne();
+                $round       = $command->queryOne();
                 if ($round) {
                     $block   = json_decode($round['settlement_block'], true);
                     $hash    = $block['blockHash'];
@@ -144,7 +146,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                     $items   = [];
                     if ($all && count($all) > 0) {
                         $count = count($all);
-                        $award = floor(self::LOTTERY_AWARD / $count * 100) / 100;
+                        $award = floor($total_award / $count * 100) / 100;
                         foreach ($all as $value) {
                             $item['orderid']  = $value['orderid'];
                             $item['amount']   = $value['amount'];
@@ -165,7 +167,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                         $all     = $command->queryAll();
                         if ($all && count($all) > 0) {
                             $count = count($all);
-                            $award = floor(self::LOTTERY_AWARD * 10 / 11 / $count * 100) / 100;
+                            $award = floor($total_award * 10 / 11 / $count * 100) / 100;
                             foreach ($all as $value) {
                                 $item['orderid']  = $value['orderid'];
                                 $item['amount']   = $value['amount'];
@@ -187,7 +189,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                         $all     = $command->queryAll();
                         if ($all && count($all) > 0) {
                             $count = count($all);
-                            $award = floor(self::LOTTERY_AWARD / 11 / $count * 100) / 100;
+                            $award = floor($total_award / 11 / $count * 100) / 100;
                             foreach ($all as $value) {
                                 $item['orderid']  = $value['orderid'];
                                 $item['amount']   = $value['amount'];
@@ -215,34 +217,49 @@ class LotteryList extends \yii\db\ActiveRecord {
 
             $ret = $this->getNewItem(TRUE);
             if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_SETTLEMENTING && time() > strtotime($ret['end_time'])) {
-                $status  = self::LOTTERY_STATUS_SETTLEMENTEND;
-                $sql     = "update " . self::tableName() . " set status=:status  where status=" . self::LOTTERY_STATUS_SETTLEMENTING . "  and date=" . $ret['date'];
-                $command = self::getDb()->createCommand($sql);
+                $total_award = $ret['total_award'];
+                $status      = self::LOTTERY_STATUS_SETTLEMENTEND;
+                $sql         = "update " . self::tableName() . " set status=:status  where status=" . self::LOTTERY_STATUS_SETTLEMENTING . "  and date=" . $ret['date'];
+                $command     = self::getDb()->createCommand($sql);
                 $command->bindParam(":status", $status);
-                $r       = $command->execute();
+                $r           = $command->execute();
                 if (!!$r) {
                     $awardlist            = json_decode($ret['awardlist'], TRUE);
-                    $crystalassetinstance = \app\modules\mineraward\models\CrystalAsset::getInstance();
+                    $crystalassetinstance = CrystalAsset::getInstance();
+                    $settlementlist       = [];
+                    $total_amount         = 0;
                     if ($awardlist && count($awardlist) > 0) {
-                        $settlementlist = [];
                         foreach ($awardlist as $item) {
-                            $r               = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $item['award']);
-                            $item['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
+                            $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $item['award']);
                             if ($r['r'] != 0) {
                                 TGameFollow::saveFollow($item['userid'], $item['award'], TGameFollow::TYPE_LOTTERY_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
                                 echo "用户{$item['userid']}获取幸运奖{$item['award']}GXC失败！缘由：" . json_encode($r) . "\n";
                                 CUtil::writeLog(__FUNCTION__, 0, "用户{$item['userid']}获取幸运奖{$item['award']}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
                             } else {
+                                $total_amount += $item['award'];
                                 TGameFollow::saveFollow($item['userid'], $item['award'], TGameFollow::TYPE_LOTTERY_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
                             }
                             $settlementlist[] = $item;
                         }
-                        $sql            = "update " . self::tableName() . " set  settlementlist=:settlementlist where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
-                        $command        = self::getDb()->createCommand($sql);
-                        $settlementlist = json_encode($settlementlist);
-                        $command->bindParam(":settlementlist", $settlementlist);
-                        $command->execute();
                     }
+                    $left_award = $total_award - $total_amount;
+
+                    $sql     = "select sum(left_award) as left from " . self::tableName() . " where status=" . self::LOTTERY_STATUS_SETTLEMENTEND;
+                    $leftone = self::getDb()->createCommand($sql)->queryOne();
+
+                    $sql = "update " . self::tableName() . " set  left_award=0 where status=" . self::LOTTERY_STATUS_SETTLEMENTEND;
+                    self::getDb()->createCommand($sql)->execute();
+
+                    $history_left = $leftone['left'];
+
+                    $left_award = $left_award + $history_left;
+
+                    $sql     = "update " . self::tableName() . " set  settlementlist=:settlementlist,left_award=:left_award where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
+                    $command = self::getDb()->createCommand($sql);
+                    $slist   = json_encode($settlementlist);
+                    $command->bindParam(":settlementlist", $slist);
+                    $command->bindParam(":left_award", $left_award);
+                    $command->execute();
                 }
             }
         }

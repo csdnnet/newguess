@@ -777,4 +777,27 @@ class LuckyController extends Controller {
         return true;
     }
 
+    public function actionRebug() {
+        $totalcost = 172.2;
+        $list      = '[{"userid":"120340","nickname":"120340","bet":"36.00000000","will":10.763},{"userid":"120431","nickname":"120431","bet":"24.00000000","will":10.763},{"userid":"120500","nickname":"120500","bet":"19.50000000","will":10.763},{"userid":"117933","nickname":"117933","bet":"0.50000000","luck":1,"will":10.763}]';
+        $list      = json_decode($list, true);
+        foreach ($list as $item) {
+            \app\modules\lucky\models\CrystalAsset::getInstance()->harvest($item['userid'], 5, $item['will']);
+            $totalcost += $item['will'];
+        }
+        $dateid     = 20190316;
+        $result     = '[{"userid":"119467","nickname":"119467","bet":"595.87000000","rank":1,"award":64.58},{"userid":"118629","nickname":"118629","bet":"407.50000000","rank":2,"award":43.053},{"userid":"120433","nickname":"120433","bet":"406.75000000","rank":3,"award":21.526},{"userid":"120342","nickname":"120342","bet":"322.50000000","rank":4,"award":10.763},{"userid":"120455","nickname":"120455","bet":"78.50000000","rank":5,"award":10.763},{"userid":"120417","nickname":"120417","bet":"73.00000000","rank":6,"award":10.763},{"userid":"118959","nickname":"118959","bet":"39.00000000","rank":7,"award":10.763},{"userid":"120340","nickname":"120340","bet":"36.00000000","rank":8,"award":10.763},{"userid":"120431","nickname":"120431","bet":"24.00000000","rank":9,"award":10.763},{"userid":"120500","nickname":"120500","bet":"19.50000000","rank":10,"award":10.763},{"userid":"117933","nickname":"117933","bet":"0.50000000","luck":1,"award":10.763}]';
+        $settlement = $result;
+        $st         = TGuessJewelTopAward::STATUS_OVER;
+        $st2        = TGuessJewelTopAward::STATUS_SETTLEMENT;
+        $sql        = "update " . TGuessJewelTopAward::getTableName() . " set status=:status,settlement=:settlement,cost=:cost  where id=:id and status=:status2";
+        $command    = TGuessJewelTopAward::getDb()->createCommand($sql);
+        $command->bindParam(":status", $st);
+        $command->bindParam(":settlement", $settlement);
+        $command->bindParam(":cost", $totalcost);
+        $command->bindParam(":id", $dateid);
+        $command->bindParam(":status2", $st2);
+        $command->execute();
+    }
+
 }
