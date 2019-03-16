@@ -69,7 +69,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
     //        ]);
     //        Vue::end();
     ?>
-    <div id="guess" class="bg" style="height: 100%; background: rgba(51, 50, 62, 1);">
+    <div id="guess" class="bg" style="height: 100%;">
         <audio loop="loop" style="display: none;" ref="music"></audio>
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
