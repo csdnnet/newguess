@@ -1082,6 +1082,8 @@ class JewelController extends SiteController {
                 return $ret;
             }
             try {
+                $ret['r']  = 0;
+                $ret['rd'] = "ok";
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();

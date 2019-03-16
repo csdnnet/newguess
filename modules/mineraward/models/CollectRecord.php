@@ -92,9 +92,8 @@ class CollectRecord extends \yii\db\ActiveRecord {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $userid  = intval($userid);
-            $type    = intval($type) | 0;
-            $amount  = floatval($amount) | 0;
-            $status  = intval($status) | 0;
+            $type    = intval($type);
+            $status  = intval($status);
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();
             $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, type,amount,orderid,status,ctime)
