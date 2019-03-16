@@ -78,7 +78,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
                 </p>
-                <a class="ticket-icon" href='/lucky/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:;"></a>
+                <a class="ticket-icon" href='/lucky/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'></a>
                 <div class="notice-box">
                     <i class="notice-icon" @click="showNoticePop" ></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>

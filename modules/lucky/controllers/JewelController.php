@@ -115,7 +115,7 @@ class JewelController extends SiteController {
             return $ret;
         }
 
-        return $this->render('coupon', ["lang" => Yii::$app->language, 'agent' => $agent]);
+        return $this->render('coupon', ["lang" => Yii::$app->language, 'agent' => $agent, 'userid' => $user_id]);
     }
 
     public function actionClick() {
@@ -1122,6 +1122,7 @@ class JewelController extends SiteController {
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
                         $toplist = $awardmodel->getToplist($last);
                         $top     = array();
+                        $id      = date("Ymd");
                         if ($toplist && isset($toplist['toplist'])) {
                             $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
@@ -1137,16 +1138,18 @@ class JewelController extends SiteController {
                                     }
                                 }
                             }
+                            $id = $toplist['id'];
                         }
                         $award['top']     = $top;
+                        $award['id']      = $id;
                         $award['roundid'] = $lastround['roundid'];
                         $award['turnid']  = $lastround['turnid'];
                         $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
                     }
-
-                    $ret['id']  = $award('Ymd');
+                    $id         = isset($award['id']) ? $award['id'] : date("Ymd");
+                    $ret['id']  = $id;
                     $ret['top'] = $award['top'];
-                    $bet        = $awardmodel->getUserBet($userid, $award['id']);
+                    $bet        = $awardmodel->getUserBet($userid, $id);
                     $mye        = intval($this->exchangeFunc(floatval($bet)));
                     $ret['my']  = $mye;
                     $left       = $awardmodel->awardLefttime();
@@ -1423,6 +1426,7 @@ class JewelController extends SiteController {
             'data' => $data
         ];
     }
+
     /**
      * CRC16算法
      * @return type

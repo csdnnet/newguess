@@ -1141,6 +1141,10 @@ class JewelController extends SiteController {
                 return $ret;
             }
             try {
+                $ret        = array(
+                    'r'  => 0,
+                    'rd' => 'ok',
+                );
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();
@@ -1249,7 +1253,10 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $ret    = [];
+            $ret    = array(
+                'r'  => 0,
+                'rd' => 'ok',
+            );
             $userid = $this->get_user_id();
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;

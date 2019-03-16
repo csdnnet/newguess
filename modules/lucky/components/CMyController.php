@@ -130,13 +130,13 @@ class CMyController extends Controller {
         }
         $info = YII_ENV_DEV ? ["openId" => 100000] : GXCApi::getCheckToken($access_token);
         if (!$info) {
-            return ['r' => 403, 'rd' => '登录态失效'];
+            return ['r' => 403, 'rd' => '登录态失效1'];
         }
         $user_id  = $info["openId"];
         $nickname = $info["openId"]; //$info["nickName"];
         TGameUser::saveToken($user_id, $access_token);
         if (!$user_id) {
-            return ['r' => 403, 'rd' => '登录态失效'];
+            return ['r' => 403, 'rd' => '登录态失效2'];
         }
         $userinfo = TGameUser::getDetailInfo($user_id);
         if (!$userinfo) {

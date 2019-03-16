@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler       = AppAssetN::register($this);
 // $bundler->js[] = "js/lib/blockcity-js-sdk.min.js";
-YII_DEBUG && $bundler->js[] = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 117740 || $userid == 65966)) &&  $bundler->js[] = 'js/lib/vconsole.min.js';
 
 $bundler->css[] = 'css/lucky/public.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -73,11 +73,11 @@ $bundler->js[]  = 'js/lucky/coupon.js';
             margin: 26px 0 30px 34px;
             width: 686px;
             height: 240px;
-            background: url(/img/jewel/gemquiz/list_bg.png) no-repeat;
+            background: url(/img/lucky/gemquiz/list_bg.png) no-repeat;
         }
 
         .cou-li-disable {
-            background: url(/img/jewel/gemquiz/list_bg2.png) no-repeat;
+            background: url(/img/lucky/gemquiz/list_bg2.png) no-repeat;
         }
 
         .cou-li-box {
@@ -188,7 +188,7 @@ $bundler->js[]  = 'js/lucky/coupon.js';
         </div>
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG) { ?>
+    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 65966)) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();

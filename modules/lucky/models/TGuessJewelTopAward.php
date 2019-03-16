@@ -390,6 +390,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                         $luckuser[] = $lucklist[$luckidlist];
                     }
                 }
+                $toparray = array_slice($toparray, 0, self::TOP_COUNT);
                 if ($luckuser && count($luckuser)) {
                     foreach ($luckuser as $i => $user) {
                         $user['luck'] = 1;

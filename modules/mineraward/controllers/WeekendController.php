@@ -64,7 +64,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
                 $cache->set($key, $data, 5);
             }
 
-            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $list];
+            $ret = ['r' => 0, 'rd' => 'OK', 'data' => $data];
         }
         if ((microtime(TRUE) - $start) > 2000) {
             CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(TRUE) - $start, 'warning', __METHOD__);
