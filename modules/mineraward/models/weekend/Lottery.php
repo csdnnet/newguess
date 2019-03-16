@@ -96,7 +96,7 @@ class Lottery extends \yii\db\ActiveRecord {
                     $amount  = $value['amount'];
                     $crc16   = \app\models\CUtil::genCRC($orderid);
                     $ctime   = $value['ctime'];
-                    $sql     = "insert into " . self::tableName() . "(orderid,userid,amount,crc16,ctime)value(:orderid,:userid,:amount,:crc16,:ctime)";
+                    $sql     = "insert into " . self::tableName() . "(orderid,userid,amount,crc16,ctime)value(:orderid,:userid,:amount,:crc16,:ctime) ON DUPLICATE KEY UPDATE utime=" . $ctime;
                     $command = self::getDb()->createCommand($sql);
                     $command->bindParam(":orderid", $orderid);
                     $command->bindParam(":userid", $userid);
