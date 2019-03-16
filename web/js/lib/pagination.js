@@ -28,11 +28,11 @@
             },
             pagedisplay: {// 每页显示条数
                 type: Number,
-                default: 10
+                default: 20
             },
             currentPage: {// 当前页码
                 type: Number,
-                default: 5
+                default: 1
             },
             pagegroup: {// 分页条数
                 type: Number,

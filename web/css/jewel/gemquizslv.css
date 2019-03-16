@@ -412,7 +412,7 @@ html, body { height: 100%; }
 .g-pop-rank thead { background-color: #f2f4f7; width: 100%; }
 .g-pop-rank th { color: #666666; }
 .g-pop-rank td { color: #333333; }
-.g-pop-rank .row-cell-x { height: 80px; line-height: 80px; position: relative; width: 300px; }
+.g-pop-rank .row-cell-x { height: 60px; line-height: 60px; position: relative; width: 300px; }
 .g-pop-rank-title { position: relative; height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
 .g-pop-rank-con { background-color: #ffffff; text-align: center; font-size: 26px; }
 .g-pop-rank-con p { height: auto; word-wrap: break-word; word-break: break-all; overflow: hidden; line-height: 40px; padding: 0 5px; }

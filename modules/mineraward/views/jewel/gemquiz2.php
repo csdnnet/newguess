@@ -672,7 +672,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <td class="row-cell-x" v-html="value['orderid']"></td>
                                     <td class="row-cell-x" v-html="value['amount']"></td>
                                     <td class="row-cell-x" v-html="value['award']"> </td>
-                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime'])"> </td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -683,13 +683,15 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <th class="row-cell-x">ID</th>
                                     <th class="row-cell-x">数量</th>
                                     <th class="row-cell-x">时间</th>
+                                    <th class="row-cell-x">幸运值</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr v-for="value,index in weekList">
                                     <td class="row-cell-x" v-html="value['orderid']"></td>
                                     <td class="row-cell-x" v-html="value['amount']"></td>
-                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime'])"> </td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
                                 </tr>
                             </tbody>
                         </table>
