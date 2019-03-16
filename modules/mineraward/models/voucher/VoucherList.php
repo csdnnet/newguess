@@ -223,20 +223,13 @@ class VoucherList extends \yii\db\ActiveRecord {
     public static function isWorking()
     {
         if (self::VOUCHER_OPEN) {
-            $date         = date("Y-m-d");
-            $workdatelist = ['2019-01-24', '2019-01-25', '2019-01-26', '2019-01-27'];
-            if (in_array($date, $workdatelist)) {
-                $time = strtotime($date . " 21:00:00");
-                if ($time < time()) {
-                    $bgdate = date("Ymd");
-                    $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
-                    $cmd    = self::getDb()->createCommand($sql);
-                    $cmd->bindParam(":date", $bgdate);
-                    $ret    = $cmd->queryOne();
-                    if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
-                        return ['date' => $bgdate];
-                    }
-                }
+            $bgdate = date("Ymd");
+            $sql    = "select count(*) cnt from " . self::tableName() . " where date=:date ";
+            $cmd    = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":date", $bgdate);
+            $ret    = $cmd->queryOne();
+            if ($ret && isset($ret['cnt']) && $ret['cnt'] > 0) {
+                return ['date' => $bgdate];
             }
         }
         return false;

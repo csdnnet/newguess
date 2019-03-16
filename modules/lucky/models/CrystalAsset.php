@@ -220,7 +220,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
 
             $cache = \Yii::$app->redisCache;
             $key   = $this->getAssetyCacheKey($userid, $crypto);
-            $info  = false;//$cache->get($key);
+            $info  = false; //$cache->get($key);
             if (!$info || $fresh) {
                 $curl = new \linslin\yii2\curl\Curl();
                 foreach ($this->oss_domain as $item) {
@@ -248,7 +248,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 return ['r' => 0, 'rd' => 'ok', 'crypto' => isset($balance[$crypto]) ? $balance[$crypto] : 0];
             }
             if ($ret && isset($ret['code'])) {
-                return ['r' => $ret['code'], 'rd' => $ret['message']];
+                return ['r' => -1, 'rd' => "code:" . $ret['code'] . "msg:" . $ret['message']];
             }
             throw new Exception("获取账户信息异常：" . 'param:' . json_encode($params) . ' result:' . $result);
         } catch (Exception $ex) {
