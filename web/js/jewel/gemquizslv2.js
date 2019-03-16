@@ -98,6 +98,7 @@
             weekHaveAward: false,
             weekAwardTime: null,
             weekAwardList: [],
+            weekAwardBlockInfo: null,
 
             /** [game notice] */
             noticeList: [],
@@ -982,6 +983,7 @@
                             case 0:
                                 self.weekAwardTime = data.date;
                                 self.weekAwardList = data.list;
+                                self.weekAwardBlockInfo = data.block_info;
                                 if (data.list.length > 0) {
                                     self.weekHaveAward = true;
                                 }

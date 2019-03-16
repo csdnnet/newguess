@@ -655,6 +655,9 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
                         <p v-html="weekHaveAward?'获奖列表':''"></p>
                         <table v-show="weekHaveAward">
                             <thead>
@@ -663,7 +666,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <th class="row-cell-x">ID</th>
                                     <th class="row-cell-x">数量</th>
                                     <th class="row-cell-x">奖励</th>
-                                    <th class="row-cell-x">时间</th>
+                                    <th class="row-cell-x">幸运值</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -672,11 +675,11 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <td class="row-cell-x" v-html="value['orderid']"></td>
                                     <td class="row-cell-x" v-html="value['amount']"></td>
                                     <td class="row-cell-x" v-html="value['award']"> </td>
-                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p v-html="weekHaveAward?'开奖时间' + weekAwardTime:''"></p>
+                        <p v-html="weekList.length>0?'用户流水':''"></p>
                         <table v-show="weekList.length>0">
                             <thead>
                                 <tr>
