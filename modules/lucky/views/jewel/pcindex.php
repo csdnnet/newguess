@@ -168,6 +168,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
 	                    <i class="notice-icon" @click="showNoticePop" ></i>
 	                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
 	                </div>
+                	<i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
@@ -739,12 +740,10 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" >
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)" ></p>
                         <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"  ></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -774,13 +773,13 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的收益指数：'+(rankMy||0)"></p>
+                        <p v-html="'我的指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
                         <table>
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">排名</th>
-                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">指数</th>
                                     <th class="row-cell-x">昵称</th>
                                     <th class="row-cell-x" v-html="(rankStatus==1||rankStatus==2)?'预计奖励额度':'奖励额度'"></th>
                                 </tr>
@@ -790,22 +789,87 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                                     <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'USDT'"></td>
                                 </tr>
                             </tbody>
                         </table>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
-                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
-                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                            <dd>1.龙虎榜活动时间为每周六10点至22点。</dd>
+                            <dd>2.活动时间内参与游戏，选取投入指数排名1-10名和1名幸运用户（玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
+                            <dd>3.活动时间截止，完成最后一局游戏后开始进行龙虎榜结算，系统按最终排名发放奖励（自动入账）。</dd>
+                            <dd>4.分配比例，前三名分别为总奖励额度的30%、20%、10%，四至是十名及幸运奖为5%。</dd>
+                            <dd>注：投入指数是指活动期间的投入加权指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">幸运周日</div>
+                    <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
+                    <div class="g-pop-rank-con g-pop-rank-list">
+                        <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
+                        <p v-html="weekHaveAward?'获奖列表':''"></p>
+                        <table v-show="weekHaveAward">
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">奖励</th>
+                                    <th class="row-cell-x">幸运值</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in weekAwardList">
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="value['award']"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p v-html="weekList.length>0?'用户流水':''"></p>
+                        <table v-show="weekList.length>0">
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">时间</th>
+                                    <th class="row-cell-x">幸运值</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in weekList">
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.幸运周日活动，每周日10点至22点。</dd>
+                            <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                            <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
+                            <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10USDT的ID为一类，10USDT<=N<100USDT为二类，N=100USDT为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50USDT，第二类分享500USDT；</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--文字-->
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">

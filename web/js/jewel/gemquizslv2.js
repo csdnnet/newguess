@@ -768,6 +768,7 @@
             },
             getIsThereNotice: function () {
                 var self = this;
+                self.isShowNoticeRedDot = false;
                 self.$http.post(oInterface.getIsThereNotice, {
                 }, { emulateJSON: true })
                     .then(function (ret) {
