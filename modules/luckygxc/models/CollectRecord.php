@@ -92,7 +92,6 @@ class CollectRecord extends \yii\db\ActiveRecord {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $type    = intval($type) | 0;
-            $amount  = floatval($amount) | 0;
             $status  = intval($status) | 0;
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();
