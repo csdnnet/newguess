@@ -83,7 +83,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                <i class="act-icon" @click="showActPop"></i>
+                <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -655,6 +655,9 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
                         <p v-html="weekHaveAward?'获奖列表':''"></p>
                         <table v-show="weekHaveAward">
                             <thead>
@@ -663,7 +666,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <th class="row-cell-x">ID</th>
                                     <th class="row-cell-x">数量</th>
                                     <th class="row-cell-x">奖励</th>
-                                    <th class="row-cell-x">时间</th>
+                                    <th class="row-cell-x">幸运值</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -672,11 +675,11 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                                     <td class="row-cell-x" v-html="value['orderid']"></td>
                                     <td class="row-cell-x" v-html="value['amount']"></td>
                                     <td class="row-cell-x" v-html="value['award']"> </td>
-                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p v-html="weekHaveAward?'开奖时间' + weekAwardTime:''"></p>
+                        <p v-html="weekList.length>0?'用户流水':''"></p>
                         <table v-show="weekList.length>0">
                             <thead>
                                 <tr>
@@ -698,7 +701,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                         <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.幸运周日活动，每周五10点至22点。</dd>
+                            <dd>1.幸运周日活动，每周日10点至22点。</dd>
                             <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
                             <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                             <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
