@@ -6,6 +6,8 @@ use Yii;
 use yii\base\Exception;
 use app\modules\mineraward\models\TGuessJewelRound;
 use app\modules\mineraward\models\TGameFollow;
+use app\modules\mineraward\models\TGameUser;
+use app\modules\mineraward\models\CrystalAsset;
 
 /**
  * This is the model class for table "t_game_guess_jewel".
@@ -132,7 +134,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                 if ($round) {
                     $block   = json_decode($round['settlement_block'], true);
                     $hash    = $block['blockHash'];
-                    $crc16   = \app\models\CUtil::genCRC($hash);
+                    $crc16   = YII_ENV_DEV ? 25435 : \app\models\CUtil::genCRC($hash);
                     $sql     = "select * from " . Lottery::tableName() . " where ctime>=:ctime and ctime<=:etime and  crc16=:crc16 and (100-amount)<0.01";
                     $command = Lottery::getDb()->createCommand($sql);
                     $command->bindParam(":ctime", $start_time);
@@ -199,10 +201,12 @@ class LotteryList extends \yii\db\ActiveRecord {
                             }
                         }
                     }
-                    $status    = self::LOTTERY_STATUS_SETTLEMENTING;
-                    $awardlist = json_encode($items);
-                    $sql       = "update " . self::tableName() . " set status=:status,awardlist=:awardlist where status=" . self::LOTTERY_STATUS_WORKING . "  and date=" . $ret['date'];
-                    $command   = self::getDb()->createCommand($sql);
+                    $status     = self::LOTTERY_STATUS_SETTLEMENTING;
+                    $awardlist  = json_encode($items);
+                    $block_info = $round['settlement_block'];
+                    $sql        = "update " . self::tableName() . " set status=:status,awardlist=:awardlist,block_info=:block_info where status=" . self::LOTTERY_STATUS_WORKING . "  and date=" . $ret['date'];
+                    $command    = self::getDb()->createCommand($sql);
+                    $command->bindParam(":block_info", $block_info);
                     $command->bindParam(":status", $status);
                     $command->bindParam(":awardlist", $awardlist);
                     $command->execute();
@@ -233,9 +237,10 @@ class LotteryList extends \yii\db\ActiveRecord {
                             }
                             $settlementlist[] = $item;
                         }
-                        $sql     = "update " . self::tableName() . " set  settlementlist=:settlementlist where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
-                        $command = self::getDb()->createCommand($sql);
-                        $command->bindParam(":settlementlist", json_encode($settlementlist));
+                        $sql            = "update " . self::tableName() . " set  settlementlist=:settlementlist where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
+                        $command        = self::getDb()->createCommand($sql);
+                        $settlementlist = json_encode($settlementlist);
+                        $command->bindParam(":settlementlist", $settlementlist);
                         $command->execute();
                     }
                 }

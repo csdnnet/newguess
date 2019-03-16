@@ -114,11 +114,12 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
                 $data = LotteryList::getDb()->createCommand("select * from " . LotteryList::tableName()
                                 . " where status=" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
                 if ($data) {
-                    $cache->set($key, $data, 60);
+                    $cache->set($key, $data, YII_ENV_DEV ? 3 : 60);
                 }
             }
-            $list = json_decode($data['settlementlist'], TRUE);
-            $ret  = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => $data['end_time'], 'list' => $list]];
+            $list       = json_decode($data['settlementlist'], TRUE);
+            $block_info = json_decode($data['block_info'], TRUE);
+            $ret        = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => $data['end_time'], 'list' => $list ? $list : [], 'block_info' => $block_info ? $block_info : []]];
         }
         return $ret;
     }
