@@ -772,19 +772,17 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
                         <p v-html="'我的收益指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">排名</th>
                                     <th class="row-cell-x">贡献指数</th>
                                     <th class="row-cell-x">昵称</th>
-                                    <th class="row-cell-x">奖励额度</th>
+                                    <th class="row-cell-x" v-html="(rankStatus==1||rankStatus==2)?'预计奖励额度':'奖励额度'"></th>
                                 </tr>
                             </thead>
                             <tbody>
