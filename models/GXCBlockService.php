@@ -32,8 +32,8 @@ class GXCBlockService extends \app\models\BlockService {
         return "GXC";
     }
 
-    public function getBlockInfoUrl($blockNum) {
-        return "https://block.gxb.io/api/block/{$blockNum}";
+    public function getBlockInfoUrl() {
+        return ["rpc" => "https://node17.gxb.io/rpc", "rpc" => "https://node16.gxb.io/rpc", "rpc" => "https://node15.gxb.io/rpc"];
     }
 
     public function deltaBlockTime() {
@@ -41,7 +41,76 @@ class GXCBlockService extends \app\models\BlockService {
     }
 
     public function getInitBlockId() {
+        $urls = $this->getBlockInfoUrl();
+        foreach ($urls as $method => $url) {
+            if ($method == 'rpc') {
+                $curl = $this->curl;
+                $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
+                $data = [
+                    'jsonrpc' => '2.0',
+                    'method'  => 'get_dynamic_global_properties',
+                    'id'      => 1,
+                ];
+                $curl->setPostParams(json_encode($data));
+                $info = $curl->post($url);
+                if ($info) {
+                    break;
+                }
+            } elseif ($method == 'get') {
+                $info = $this->curl->get($url . "/" . $blockNum);
+                if ($info) {
+                    break;
+                }
+            }
+        }
         return 17537989;
+    }
+
+    /**
+     * 获取指定区块信息
+     * @param type $blockNum
+     * @return boolean
+     */
+    public function getBlockInfo($blockNum) {
+        if (!is_int($blockNum) || $blockNum < 1) {
+            return FALSE;
+        }
+        $idkey = $this->blockInfoKey($blockNum);
+        $info  = $this->getCache($idkey);
+        if (!$info) {
+            $urls = $this->getBlockInfoUrl();
+            foreach ($urls as $method => $url) {
+                if ($method == 'rpc') {
+                    $curl = $this->curl;
+                    $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
+                    $data = [
+                        'jsonrpc' => '2.0',
+                        'method'  => 'get_block',
+                        'id'      => 1,
+                        'params'  => [$blockNum]
+                    ];
+                    $curl->setPostParams(json_encode($data));
+                    $info = $curl->post($url);
+                    if ($info) {
+                        $info = $this->formatBlockInfo($blockNum, $info);
+                        if ($info) {
+                            $this->setCache($idkey, $info, 60);
+                            break;
+                        }
+                    }
+                } elseif ($method == 'get') {
+                    $info = $this->curl->get($url . "/" . $blockNum);
+                    if ($info) {
+                        $info = $this->formatBlockInfo($blockNum, $info);
+                        if ($info) {
+                            $this->setCache($idkey, $info, 60);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        return $info;
     }
 
 }

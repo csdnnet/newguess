@@ -29,7 +29,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     const STATUS_SETTLEMENTING = 2;
     const STATUS_SETTLEMENT    = 3;
     const STATUS_OVER          = 4;
-    const START_HOUR           = 20;
+    const START_HOUR           = 10;
     const END_HOUR             = 22;
     const TOP_COUNT            = 10;
     const AWARD_TOTAL_SCALE    = 5; //奖励总奖池百分比例

@@ -13,8 +13,8 @@ use app\models\CUtil;
 use Yii;
 use app\modules\lucky\components\CFrequency;
 use yii\data\Pagination;
-use app\modules\lucky\models\weekend\Lottery;
-use app\modules\lucky\models\weekend\LotteryList;
+use app\modules\lucky\models\Lottery;
+use app\modules\lucky\models\LotteryList;
 
 class WeekendController extends \app\modules\lucky\controllers\SiteController {
 
@@ -119,7 +119,7 @@ class WeekendController extends \app\modules\lucky\controllers\SiteController {
             }
             $list       = json_decode($data['settlementlist'], TRUE);
             $block_info = json_decode($data['block_info'], TRUE);
-            $ret        = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => $data['end_time'], 'list' => $list ? $list : [], 'block_info' => $block_info ? $block_info : []]];
+            $ret        = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => isset($data['end_time']) ? $data['end_time'] : null, 'list' => $list ? $list : null, 'block_info' => $block_info ? $block_info : null]];
         }
         return $ret;
     }

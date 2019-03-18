@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($userid == 117740 || $userid == 65966)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || ($userid == 117740 || $userid == 117933)) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/lucky/public.css';
 $bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/lucky/gemquiz.css';
@@ -30,7 +30,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
     <script type="text/javascript">
         <?php
         echo "var auth_url='" . \app\modules\lucky\models\GXCApi::getAuthUrl() . "';";
-        echo "var isDev=" . (YII_DEBUG || ($userid == 117740 || $userid == 65966) ? "true" : "false") . ";";
+        echo "var isDev=" . (YII_DEBUG || ($userid == 117740 || $userid == 117933) ? "true" : "false") . ";";
         echo "var crypto_code='" . \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO . "';";
         ?>
     </script>
@@ -739,7 +739,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
 
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 65966)) { ?>
+    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 117933)) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();

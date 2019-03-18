@@ -78,7 +78,9 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     private function getHash($blockNum) {
-        return $this->gxcservice->getBlockInfo($blockNum);
+        $instance = CrystalAsset::getInstance();
+        return $instance->getHash($blockNum);
+        //   return $this->gxcservice->getBlockInfo($blockNum);
     }
 
     /**
@@ -86,7 +88,9 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     public function getBlockId() {
-        return $this->gxcservice->getFreshBlockId(TRUE);
+        $instance = CrystalAsset::getInstance();
+        return $instance->getHash();
+        // return $this->gxcservice->getFreshBlockId(TRUE);
     }
 
     /**
@@ -376,10 +380,17 @@ class MinerawardController extends Controller {
                                 $this->waitBlock($opbid);
                                 $blockinfo = $this->getHash($opbid);
                                 if (!$blockinfo || !$blockinfo['blockHash']) {
-                                    $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
-                                    break;
+                                    $blockinfo = $this->getHash($opbid);
+                                    if (!$blockinfo || !$blockinfo['blockHash']) {
+                                        $blockinfo = $this->getHash($opbid);
+                                        if (!$blockinfo || !$blockinfo['blockHash']) {
+                                            $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
+                                            \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                            break;
+                                        }
+                                    }
                                 }
+
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
@@ -803,10 +814,13 @@ class MinerawardController extends Controller {
                 unset($alluser);
                 unset($crystalassetinstance);
             }
-            
+
             $lottery = new \app\modules\mineraward\models\weekend\LotteryList();
             $lottery->settlement();
-            
+
+            $service = new \app\modules\mineraward\models\GXCBlockService();
+            $service->getFreshBlockId(true);
+
             $endtime  = time();
             $endmem   = memory_get_usage();
             $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);
@@ -1007,12 +1021,11 @@ class MinerawardController extends Controller {
             $resultmul   = $turn['resultmul'];
             $resultboxid = $turn['resultboxid'];
             $sql         = "select * from " . TGuessJewel::tableName() . " where roundid={$roundid} and turnid={$turnid} and income<(box{$resultboxid}*{$resultmul}*0.9)";
-            $alldata = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-            foreach ($alldata as  $value) {
+            $alldata     = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+            foreach ($alldata as $value) {
                 echo "{$roundid}-{$turnid}\t {$value['userid']}\n";
             }
         }
-
     }
 
 }

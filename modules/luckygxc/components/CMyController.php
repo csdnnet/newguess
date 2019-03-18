@@ -23,7 +23,7 @@ class CMyController extends Controller {
 
     public function init() {
         $this->blockservice = new \app\models\GXCBlockService();
-        $lang             = $this->getRequestParam("default", "lang", false);
+        $lang               = $this->getRequestParam("default", "lang", false);
         if ($lang) {
             if (in_array($lang, ['zh-CN', 'en'])) {
                 Yii::$app->language = $lang;
@@ -40,7 +40,7 @@ class CMyController extends Controller {
                 'httpOnly' => FALSE,
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
-        } else {
+        } elseif (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
             $lang = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
             if ($lang) {
                 $lang = strtolower(str_replace('-', '_', $lang[0]));
@@ -49,7 +49,10 @@ class CMyController extends Controller {
                 }
             }
             Yii::$app->language = $lang ? $lang : "zh-CN";
+        } else {
+            Yii::$app->language = $lang ? $lang : "zh-CN";
         }
+        return parent::init();
     }
 
     /**

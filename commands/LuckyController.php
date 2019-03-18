@@ -693,6 +693,10 @@ class LuckyController extends Controller {
                 unset($alluser);
                 unset($crystalassetinstance);
             }
+
+            $lottery = new \app\modules\lucky\models\LotteryList();
+            $lottery->settlement();
+
             $endtime  = time();
             $endmem   = memory_get_usage();
             $deltamem = round(($endmem - $startmem) / 1024 / 1024, 2);

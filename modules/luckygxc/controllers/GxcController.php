@@ -12,7 +12,6 @@ use app\modules\luckygxc\models\TGuessJewelRoundTotal;
 use app\modules\luckygxc\components\CFrequency;
 use app\modules\luckygxc\models\CrystalAsset;
 use app\modules\luckygxc\models\TGameJewelFollow;
-use app\modules\luckygxc\models\GXCApi;
 use app\modules\luckygxc\models\TGameUser;
 use app\components\CDevice;
 use app\modules\luckygxc\models\TGuessJewelTopAward;

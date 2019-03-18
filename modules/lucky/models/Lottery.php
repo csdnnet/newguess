@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\lucky\models\weekend;
+namespace app\modules\lucky\models;
 
 use Yii;
 use yii\base\Exception;
