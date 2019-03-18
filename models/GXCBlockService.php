@@ -58,7 +58,7 @@ class GXCBlockService extends \app\models\BlockService {
                 }
             }
         }
-        return 18161960;
+        return false;
     }
 
     /**
@@ -86,7 +86,7 @@ class GXCBlockService extends \app\models\BlockService {
                     ];
                     $curl->setRequestBody(json_encode($data));
                     $info = $curl->post($url);
-                    $info = json_decode($info,true);
+                    $info = json_decode($info, true);
                     if ($info && isset($info['result'])) {
                         $info = $this->formatBlockInfo($blockNum, $info['result']);
                         if ($info) {
@@ -109,6 +109,37 @@ class GXCBlockService extends \app\models\BlockService {
             }
         }
         return $info;
+    }
+
+    /**
+     * 获取最新区块信息，优先从EOSPARK获取，其次从超级节点获取  3bab306696b697fbedc6ae87d0235ec9
+     * @return type
+     */
+    public function getLatestBlock() {
+        for ($i = 0; $i < 10; $i++) {
+            $id   = $this->getInitBlockId();
+            $info = $this->getBlockInfo($id);
+            if ($info) {
+                return $info;
+            }
+            sleep(1);
+        }
+        return false;
+    }
+
+    /**
+     * 获取最新Block ID
+     * @return type
+     */
+    public function setFreshBlockId() {
+        $idkey    = $this->blockLastKey();
+        $lastinfo = $this->getLatestBlock();
+        if ($lastinfo) {
+            $lastinfo['cache_time'] = microtime(TRUE);
+            $this->setCache($idkey, $lastinfo, 60);
+            return $lastinfo['blockId'];
+        }
+        return FALSE;
     }
 
 }
