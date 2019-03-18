@@ -32,7 +32,7 @@ class GXCBlockService extends \app\models\BlockService {
         return "GXC";
     }
 
-    public function getBlockInfoUrl() {
+    public function getBlockInfoUrl($blockNum = '') {
         return ["rpc" => "https://node17.gxb.io/rpc", "rpc" => "https://node16.gxb.io/rpc", "rpc" => "https://node15.gxb.io/rpc"];
     }
 
