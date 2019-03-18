@@ -20,7 +20,6 @@ class GXCBlockService extends \app\models\BlockService {
     public $code = "GXC";
 
     public function formatBlockInfo($blockNum, $info) {
-        $info = json_decode($info, true);
         if ($info && isset($info['block_id']) && strlen($info['block_id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
             $time = strtotime($info['timestamp']) + 8 * 60 * 60;
             return ['blockId' => $blockNum, 'blockHash' => $info['block_id'], 'blockTime' => $time];
@@ -87,6 +86,7 @@ class GXCBlockService extends \app\models\BlockService {
                     ];
                     $curl->setRequestBody(json_encode($data));
                     $info = $curl->post($url);
+                    $info = json_decode($info);
                     if ($info && isset($info['result'])) {
                         $info = $this->formatBlockInfo($blockNum, $info['result']);
                         if ($info) {
