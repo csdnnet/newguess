@@ -94,6 +94,7 @@ class GXCBlockService extends \app\models\BlockService {
                             break;
                         }
                     }
+                    continue;
                 } elseif ($method == 'get') {
                     $info = $this->curl->get($url . "/" . $blockNum);
                     if ($info) {
@@ -103,6 +104,7 @@ class GXCBlockService extends \app\models\BlockService {
                             break;
                         }
                     }
+                    continue;
                 }
             }
         }
