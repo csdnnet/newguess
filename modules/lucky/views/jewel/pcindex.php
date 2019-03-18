@@ -817,8 +817,8 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
                         <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
                         <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
-                        <p v-html="weekHaveAward?'获奖列表':''"></p>
-                        <table v-show="weekHaveAward">
+                        <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
+                        <table v-show="weekAwardList.length>0">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">昵称</th>
