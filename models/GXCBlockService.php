@@ -46,24 +46,20 @@ class GXCBlockService extends \app\models\BlockService {
             if ($method == 'rpc') {
                 $curl = $this->curl;
                 $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
+                $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
                 $data = [
                     'jsonrpc' => '2.0',
                     'method'  => 'get_dynamic_global_properties',
                     'id'      => 1,
                 ];
-                $curl->setPostParams(json_encode($data));
+                $curl->setRequestBody(json_encode($data));
                 $info = $curl->post($url);
-                if ($info) {
-                    break;
-                }
-            } elseif ($method == 'get') {
-                $info = $this->curl->get($url . "/" . $blockNum);
-                if ($info) {
-                    break;
+                if ($info && isset($info['result']) && isset($info['result']['head_block_number'])) {
+                    return $info['result']['head_block_number'];
                 }
             }
         }
-        return 17537989;
+        return 18161960;
     }
 
     /**
@@ -89,10 +85,10 @@ class GXCBlockService extends \app\models\BlockService {
                         'id'      => 1,
                         'params'  => [$blockNum]
                     ];
-                    $curl->setPostParams(json_encode($data));
+                    $curl->setRequestBody(json_encode($data));
                     $info = $curl->post($url);
-                    if ($info) {
-                        $info = $this->formatBlockInfo($blockNum, $info);
+                    if ($info && isset($info['result'])) {
+                        $info = $this->formatBlockInfo($blockNum, $info['result']);
                         if ($info) {
                             $this->setCache($idkey, $info, 60);
                             break;
