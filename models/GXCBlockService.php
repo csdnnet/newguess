@@ -86,7 +86,7 @@ class GXCBlockService extends \app\models\BlockService {
                     ];
                     $curl->setRequestBody(json_encode($data));
                     $info = $curl->post($url);
-                    $info = json_decode($info);
+                    $info = json_decode($info,true);
                     if ($info && isset($info['result'])) {
                         $info = $this->formatBlockInfo($blockNum, $info['result']);
                         if ($info) {
