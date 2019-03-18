@@ -65,7 +65,7 @@ class MinerawardController extends Controller {
             //为保证只有2个在执行，故$count>3时，直接返回
             return false;
         }
-        $service = new \app\modules\mineraward\models\GXCBlockService();
+        $service = new GXCBlockService();
         while (true) {
             $id = $service->getFreshBlockId(true);
             usleep(500000);
@@ -818,7 +818,7 @@ class MinerawardController extends Controller {
             $lottery = new \app\modules\mineraward\models\weekend\LotteryList();
             $lottery->settlement();
 
-            $service = new \app\modules\mineraward\models\GXCBlockService();
+            $service = new GXCBlockService();
             $service->getFreshBlockId(true);
 
             $endtime  = time();
