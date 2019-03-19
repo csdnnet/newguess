@@ -3,7 +3,9 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckygxc',
-        islogin = false;
+        islogin = false,
+        gscatter,
+        gxc;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/gxc/reset" + interfaceDebug, //重置下注接口
@@ -38,9 +40,9 @@
     const network = {
         blockchain: 'gxc',
         protocol: 'https',
-        host: 'testnet.gxchain.org',
+        host: 'node1.gxb.io',
         port: 443,
-        chainId: 'c2af30ef9340ff81fd61654295e98a1ff04b23189748f86727d0b26b40bb0ff4'
+        chainId: '4f7d07969c446f8342033acb3ab2ae5044cbe0fde93db02de75bd17fa8fd84b8'
     }
 
     var ConfigNodePool = [
@@ -94,7 +96,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-
+    
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -232,7 +234,6 @@
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
             this.initAnimate();
-            // this.getPep();
             this.initClipboard();
             this.initHashClipboard();
             this.dataRender();
@@ -594,8 +595,8 @@
                 // islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
                 //     self.pool = parseFloat(res.core_liquid_balance);
                 // });
-
-                islogin && const account = await gxc.getAccount('wangguanwen5')
+                
+                // if(islogin) var account = await gxc.getAccount('wangguanwen5')
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -621,9 +622,13 @@
                     });
             },
             /*获得用户余额*/
-            getPep: function () {
+            getPep: async function () {
                 var self = this;
-                islogin && const account = await gxc.getAccount('wangguanwen5')
+                if(islogin) {
+                    var account = await gxc.getAccount('wangguanwen5');
+                    console.log(account)
+                    // self.crypto = data.crypto;
+                }
 
                 // islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
                 //     GXCbalance => {
@@ -1395,14 +1400,14 @@
             filterRankIndex: function (index) {
                 if (index < 3) {
                     return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
-                }
+            }
                 return (index + 1)
             },
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function () {
+            showNoticePop: function(){
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1448,21 +1453,36 @@
             }
         });
 
-        GScatterJS.gscatter.connect('exampleApp').then(async connected => {
+        GScatterJS.gscatter.connect('app').then(async connected => {
             if (!connected) return false;
             let account
             gscatter = GScatterJS.gscatter;
 
             gxc = gscatter.gxc(network);
+            // console.log(gxc, gscatter.identity)
 
-            if (gscatter.identity) {
-                mainCon.identity = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
-
-                document.cookie = "account=" + mainCon.identity.name;
-                islogin = true;
-
-                mainCon.getPep();
+            try {
+                await gscatter.suggestNetwork(network);
+            } catch (err) {
+                console.error(err)
+                return;
             }
+
+            try {
+                await gscatter.getIdentity({ accounts: [network] })
+            } catch (err) {
+                console.error(err)
+                return;
+            }
+
+            account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
+            console.log(account)
+            mainCon.identity = account;
+
+            document.cookie = "account=" + mainCon.identity.name;
+            islogin = true;
+
+            mainCon.getPep();
         });
 
         // document.addEventListener('scatterLoaded', function () {
