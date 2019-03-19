@@ -534,8 +534,17 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer('wangguanwen5', 'memo info', '1 GXC', true).then(trx => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '1 GXC', true).then(trx => {
                         console.log(`transfer success`, trx);
+
+                        self.betLock = false;
+                        if (res.processed.block_num > self.lockBlockNum) {
+                            self.popTip(lang_betfail2);
+                        } else {
+                            self.popTip(lang_betsuc);
+                        }
+                        self.getPep();
+                        self.setTurnDefault();
                     }).catch(error => {
                         if (error.code === 432) {
                             alert('you don\'t authorize identity!')
