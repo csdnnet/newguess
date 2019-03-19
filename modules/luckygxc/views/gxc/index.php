@@ -9,11 +9,12 @@ use aki\vue\Vue;
 aki\vue\AxiosAsset::register($this);
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-$bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
+// $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
 $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/public.css';
 $bundler->css[] = 'css/gxc/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+$bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
 $bundler->js[]  = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/gemquizslv2.js';
@@ -170,12 +171,12 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
                     <a class="ticket-icon" href='/luckygxc/gxc/coupon<?php
-                                                                            echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                            ?>' style="display: none;"></a>
-	                <div class="notice-box">
-	                    <i class="notice-icon" @click="showNoticePop" ></i>
-	                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
-	                </div>
+                                                                        echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
+                                                                        ?>' style="display: none;"></a>
+                    <div class="notice-box">
+                        <i class="notice-icon" @click="showNoticePop"></i>
+                        <i class="reddot" v-show="isShowNoticeRedDot"></i>
+                    </div>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
