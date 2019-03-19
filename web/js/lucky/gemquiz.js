@@ -82,7 +82,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -1057,7 +1057,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.weekList = data.list;
+                                self.weekList = data.list || [];
                                 self.pagetotal = parseInt(data.count);
                                 break;
                             default:
@@ -1075,7 +1075,7 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.weekAwardTime = data.date;
-                                self.weekAwardList = data.list;
+                                self.weekAwardList = data.list || [];
                                 self.weekAwardBlockInfo = data.block_info;
                                 if (data.block_info) {
                                     self.weekHaveAward = true;
@@ -1333,7 +1333,7 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1365,7 +1365,7 @@
                 this.getWeekWorking();
                 this.getWeekList(this.pagecurrent);
             },
-            crc16: function(val){
+            crc16: function (val) {
                 var crc_table = [
                     0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
                     0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
@@ -1466,10 +1466,10 @@
             delta = now - then;
             if (delta > interval) {
                 then = now - (delta % interval);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
                 }
             }
         })();

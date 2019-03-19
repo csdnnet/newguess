@@ -1091,7 +1091,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.weekList = data.list;
+                                self.weekList = data.list || [];
                                 self.pagetotal = parseInt(data.count);
                                 break;
                             default:
@@ -1109,7 +1109,7 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.weekAwardTime = data.date;
-                                self.weekAwardList = data.list;
+                                self.weekAwardList = data.list || [];
                                 self.weekAwardBlockInfo = data.block_info;
                                 if (data.block_info) {
                                     self.weekHaveAward = true;
