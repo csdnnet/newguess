@@ -35,6 +35,14 @@
         getInfo: "/v1/chain/get_info",
     };
 
+    const network = {
+        blockchain: 'gxc',
+        protocol: 'https',
+        host: 'testnet.gxchain.org',
+        port: 443,
+        chainId: 'c2af30ef9340ff81fd61654295e98a1ff04b23189748f86727d0b26b40bb0ff4'
+    }
+
     var ConfigNodePool = [
         {
             protocol: "https",
@@ -86,7 +94,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -235,7 +243,7 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getIsThereNotice();
-            this.getNewBlockId();
+            // this.getNewBlockId();
 
 
 
@@ -524,40 +532,50 @@
                         return;
                     }
                     self.betLock = true;
-                    window.gxcClient.transaction(
-                        {
-                            actions: [
-                                {
-                                    account: 'gxcio.token',
-                                    name: 'transfer',
-                                    authorization: [{
-                                        actor: self.identity.name,
-                                        permission: self.identity.authority,
-                                    }],
-                                    data: {
-                                        from: self.identity.name,
-                                        to: GXC_CONFIG.gxcTo,
-                                        quantity: memo[1] + ' GXC',
-                                        // quantity: self.turncost.toFixed(4) + ' GXC',
-                                        memo: memo[0] + ',#' + self.openBlockNum,
-                                    }
-                                }
-                            ]
-                        },
-                        { broadcast: true, sign: true }
-                    ).then(res => {
-                        self.betLock = false;
-                        if (res.processed.block_num > self.lockBlockNum) {
-                            self.popTip(lang_betfail2);
-                        } else {
-                            self.popTip(lang_betsuc);
+
+                    gxc.transfer('wangguanwen5', 'memo info', '1 GXC', true).then(trx => {
+                        console.log(`transfer success`, trx);
+                    }).catch(error => {
+                        if (error.code === 432) {
+                            alert('you don\'t authorize identity!')
                         }
-                        self.getPep();
-                        self.setTurnDefault();
-                    }).catch(err => {
-                        self.betLock = false;
-                        console.log(err);
+                        console.error(error);
                     });
+
+                    // window.gxcClient.transaction(
+                    //     {
+                    //         actions: [
+                    //             {
+                    //                 account: 'gxcio.token',
+                    //                 name: 'transfer',
+                    //                 authorization: [{
+                    //                     actor: self.identity.name,
+                    //                     permission: self.identity.authority,
+                    //                 }],
+                    //                 data: {
+                    //                     from: self.identity.name,
+                    //                     to: GXC_CONFIG.gxcTo,
+                    //                     quantity: memo[1] + ' GXC',
+                    //                     // quantity: self.turncost.toFixed(4) + ' GXC',
+                    //                     memo: memo[0] + ',#' + self.openBlockNum,
+                    //                 }
+                    //             }
+                    //         ]
+                    //     },
+                    //     { broadcast: true, sign: true }
+                    // ).then(res => {
+                    //     self.betLock = false;
+                    //     if (res.processed.block_num > self.lockBlockNum) {
+                    //         self.popTip(lang_betfail2);
+                    //     } else {
+                    //         self.popTip(lang_betsuc);
+                    //     }
+                    //     self.getPep();
+                    //     self.setTurnDefault();
+                    // }).catch(err => {
+                    //     self.betLock = false;
+                    //     console.log(err);
+                    // });
                 } else {
                     self.popTip('请登录');
                 }
@@ -573,9 +591,11 @@
             },
             refreshPool: function () {
                 var self = this;
-                islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
-                    self.pool = parseFloat(res.core_liquid_balance);
-                });
+                // islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
+                //     self.pool = parseFloat(res.core_liquid_balance);
+                // });
+
+                islogin && const account = await gxc.getAccount('wangguanwen5')
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -603,12 +623,14 @@
             /*获得用户余额*/
             getPep: function () {
                 var self = this;
-                islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
-                    GXCbalance => {
-                        console.log(GXCbalance);
-                        self.crypto = parseFloat(GXCbalance[0]);
-                    }
-                );
+                islogin && const account = await gxc.getAccount('wangguanwen5')
+
+                // islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
+                //     GXCbalance => {
+                //         console.log(GXCbalance);
+                //         self.crypto = parseFloat(GXCbalance[0]);
+                //     }
+                // );
 
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
@@ -1373,14 +1395,14 @@
             filterRankIndex: function (index) {
                 if (index < 3) {
                     return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
-            }
+                }
                 return (index + 1)
             },
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1421,38 +1443,55 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.getNewBlockId();
+                // mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
 
-        document.addEventListener('scatterLoaded', function () {
-            const scatter = window.scatter;
-            window.scatter = null;
-            window.gxcClient = scatter.gxc(
-                NodePool[curNodePoolIndex],
-                Gxc,
-                GXC_CONFIG.gxcOptions,
-                NodePool[curNodePoolIndex].protocol
-            );
+        GScatterJS.gscatter.connect('exampleApp').then(async connected => {
+            if (!connected) return false;
+            let account
+            gscatter = GScatterJS.gscatter;
 
+            gxc = gscatter.gxc(network);
 
-            scatter.getIdentity({
-                accounts: [NodePool[curNodePoolIndex]]
-            }).then((res) => {
-                if (!res)
-                    return;
-                mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'gxc') : undefined;
+            if (gscatter.identity) {
+                mainCon.identity = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
+
                 document.cookie = "account=" + mainCon.identity.name;
                 islogin = true;
-                // mainCon.refreshPool();
-                console.log(mainCon.identity);
 
                 mainCon.getPep();
-            }).catch(error => {
-                console.error(error)
-            });
+            }
         });
+
+        // document.addEventListener('scatterLoaded', function () {
+        //     const scatter = window.scatter;
+        //     window.scatter = null;
+        //     window.gxcClient = scatter.gxc(
+        //         NodePool[curNodePoolIndex],
+        //         Gxc,
+        //         GXC_CONFIG.gxcOptions,
+        //         NodePool[curNodePoolIndex].protocol
+        //     );
+
+
+        //     scatter.getIdentity({
+        //         accounts: [NodePool[curNodePoolIndex]]
+        //     }).then((res) => {
+        //         if (!res)
+        //             return;
+        //         mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'gxc') : undefined;
+        //         document.cookie = "account=" + mainCon.identity.name;
+        //         islogin = true;
+        //         // mainCon.refreshPool();
+        //         console.log(mainCon.identity);
+
+        //         mainCon.getPep();
+        //     }).catch(error => {
+        //         console.error(error)
+        //     });
+        // });
     })();
 
     function genFloat(number) {
