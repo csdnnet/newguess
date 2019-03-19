@@ -123,7 +123,7 @@ class GXCBlockService extends \app\models\BlockService {
             if ($info) {
                 return $info;
             }
-            sleep(1);
+            usleep(300000);
         }
         return false;
     }

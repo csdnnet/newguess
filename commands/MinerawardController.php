@@ -78,9 +78,7 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     private function getHash($blockNum) {
-        $instance = CrystalAsset::getInstance();
-        return $instance->getHash($blockNum);
-        //   return $this->gxcservice->getBlockInfo($blockNum);
+        return $this->gxcservice->getBlockInfo($blockNum);
     }
 
     /**
@@ -88,9 +86,7 @@ class MinerawardController extends Controller {
      * @return boolean
      */
     public function getBlockId() {
-        $instance = CrystalAsset::getInstance();
-        return $instance->getHash();
-        // return $this->gxcservice->getFreshBlockId(TRUE);
+        return $this->gxcservice->getFreshBlockId(TRUE);
     }
 
     /**
@@ -385,19 +381,18 @@ class MinerawardController extends Controller {
                                         $blockinfo = $this->getHash($opbid);
                                         if (!$blockinfo || !$blockinfo['blockHash']) {
                                             $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                            \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                            \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注1。。。。。。");
                                             break;
                                         }
                                     }
                                 }
-
                                 $blockhash   = $blockinfo['blockHash'];
                                 $resultboxid = $this->getResultId2($lastguessJewel, $blockhash);
 
                                 $settlement_block = json_encode($blockinfo);
                                 if (!$settlement_block) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    \app\modules\mineraward\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注2。。。。。。");
                                     break;
                                 }
                                 $sql     = "update " . TGuessJewelRound::getTableName()

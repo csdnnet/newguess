@@ -71,71 +71,28 @@ abstract class BlockService {
      * @param type $blockNum
      * @return boolean
      */
-    public function getBlockInfo($blockNum) {
-        if (!is_int($blockNum) || $blockNum < 1) {
-            return FALSE;
-        }
-        $idkey = $this->blockInfoKey($blockNum);
-        $info  = $this->getCache($idkey);
-        if (!$info) {
-            $urls = $this->getBlockInfoUrl($blockNum); // "https://block.gxb.io/api/block/{$blockNum}";
-            if (is_array($urls)) {
-                foreach ($urls as $url) {
-                    $info = $this->curl->get($url);
-                    if ($info) {
-                        $info = $this->formatBlockInfo($blockNum, $info);
-                        if ($info) {
-                            $this->setCache($idkey, $info, 60);
-                            break;
-                        }
-                    }
-                }
-            } else {
-                $info = $this->curl->get($urls);
-                if ($info) {
-                    $info = $this->formatBlockInfo($blockNum, $info);
-                    if ($info) {
-                        $this->setCache($idkey, $info, 60);
-                    }
-                }
-            }
-        }
-        return $info;
-    }
+    public abstract function getBlockInfo($blockNum);
 
     /**
      * 获取最新Block ID
      * @return type
      */
     public function setFreshBlockId() {
-        $idkey    = $this->blockLastKey();
-        $lastinfo = $this->getCache($idkey);
-        if (!$lastinfo) {
-            $lastid = $this->getInitBlockId();
-        } else {
-            $lastid = $lastinfo['blockId'];
-        }
-        while (true) {
-            $nextid = $lastid + 1;
-            $info   = $this->getBlockInfo($nextid);
-            if ($info) {
-                $deltatime = $this->deltaBlockTime();
-                if (time() - $info['blockTime'] > 2 * $deltatime) {
-                    $lastid = $nextid + intval((time() - $info['blockTime']) / $deltatime);
-                    $this->setCache($idkey, $info);
-                    continue;
-                }
-                $lastid = $nextid;
-            }
-            if ($lastid != $nextid) {
+        $idkey     = $this->blockLastKey();
+        $lastinfo  = $this->getCache($idkey);
+        $lastid    = $this->getInitBlockId();
+        $deltatime = $this->deltaBlockTime();
+        if (!$lastinfo || time() - $lastinfo['blockTime'] > 0.8 * $deltatime) {
+            while (true) {
                 $info = $this->getBlockInfo($lastid);
-                if (!$info) {
-                    $lastid = $lastid - 2;
-                    continue;
+                if ($info) {
+                    $deltatime = $this->deltaBlockTime();
+                    if (time() - $info['blockTime'] > $deltatime) {
+                        $lastid++;
+                        $this->setCache($idkey, $info);
+                        continue;
+                    }
                 }
-
-                $this->setCache($idkey, $info);
-                break;
             }
         }
         return $lastinfo['blockId'];
@@ -149,7 +106,7 @@ abstract class BlockService {
         $idkey     = $this->blockLastKey();
         $lastinfo  = $this->getCache($idkey);
         $deltatime = $this->deltaBlockTime();
-        if (!$fresh || ($lastinfo && time() - $lastinfo['blockTime'] < 0.5 * $deltatime)) {
+        if (!$fresh || ($lastinfo && time() - $lastinfo['blockTime'] < 0.8 * $deltatime)) {
             return $lastinfo['blockId'];
         }
         return $this->setFreshBlockId();

@@ -585,36 +585,27 @@ class JewelController extends SiteController {
                 $filecache = Yii::$app->redisCache;
 
                 $date = date("Y-m-d");
-
-                $key     = __METHOD__ . "_reback0318_" . $userid;
-                $voucher = $filecache->get($key);
-                if (!$voucher) {
-                    $voucher['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
-                    $filecache->set($key, $voucher, 30 * 24 * 60 * 60);
-                    $list = [
-                        68361 => 2357.59, 65966 => 817.26, 76147 => 447.42, 66323 => 441.15,
-                        82282 => 399.54, 82601 => 236.77, 67005 => 190.47, 73241 => 155.485, 77181 => 143.60,
-                        69560 => 101, 92066 => 41.11, 67243 => 31.97, 75824 => 23.06, 68253 => 16.80, 73326 => 14.89, 89854 => 12.63,
-                        92225 => 12.13, 91902 => 10, 73861 => 9.99, 86835 => 7.57, 66038 => 5,
-                        83189 => 3.06, 92269 => 3, 76534 => 2.91, 85008 => 1.88, 91062 => 1.78,
-                        92296 => 1.71, 70143 => 1.18, 91416 => 1, 80105 => 0.5,
-                    ];
-                    if (isset($list[$userid])) {
-                        $crystalAsset = CrystalAsset::getInstance();
-                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_RETURN_AWARD, $list[$userid]);
-                        $ret          = ['r' => 100, 'rd' => "3月18日截止23:30全天三次出现网络异常，经排查为后台服务器网络异常导致，给各位玩家带来了不好的体验，实在抱歉！现决定对今日上午10点至23:30有亏损的玩家进行回滚补偿，经统计，应补偿您{$list[$userid]}GXC，点击确定查收"];
-                        return $ret;
-                    }
-                }
-
-                $key    = __METHOD__ . "_notice111_" . $userid;
-                $notice = $filecache->get($key);
-                if (!$notice) {
-                    $notice['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
-                    $filecache->set($key, $notice, 30 * 24 * 60 * 60);
-                    $ret              = ['r' => 100, 'rd' => "系统将在4：30开始维护，耗时10分钟左右..."];
-                    return $ret;
-                }
+//
+//                $key     = __METHOD__ . "_reback0318_" . $userid;
+//                $voucher = $filecache->get($key);
+//                if (!$voucher) {
+//                    $voucher['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
+//                    $filecache->set($key, $voucher, 30 * 24 * 60 * 60);
+//                    $list = [
+//                        68361 => 2357.59, 65966 => 817.26, 76147 => 447.42, 66323 => 441.15,
+//                        82282 => 399.54, 82601 => 236.77, 67005 => 190.47, 73241 => 155.485, 77181 => 143.60,
+//                        69560 => 101, 92066 => 41.11, 67243 => 31.97, 75824 => 23.06, 68253 => 16.80, 73326 => 14.89, 89854 => 12.63,
+//                        92225 => 12.13, 91902 => 10, 73861 => 9.99, 86835 => 7.57, 66038 => 5,
+//                        83189 => 3.06, 92269 => 3, 76534 => 2.91, 85008 => 1.88, 91062 => 1.78,
+//                        92296 => 1.71, 70143 => 1.18, 91416 => 1, 80105 => 0.5,
+//                    ];
+//                    if (isset($list[$userid])) {
+//                        $crystalAsset = CrystalAsset::getInstance();
+//                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $list[$userid]);
+//                        $ret          = ['r' => 100, 'rd' => "3月18日至19日凌晨多次出现网络异常，经排查为后台服务器网络异常导致，给各位玩家带来了不好的体验，实在抱歉！现决定对今日上午10点至暂停维护阶段有亏损的玩家进行回滚补偿，经统计，应补偿您{$list[$userid]}GXC，点击确定查收"];
+//                        return $ret;
+//                    }
+//                }
 
                 $comresult = TGuessJewelRound::getLastRound();
 

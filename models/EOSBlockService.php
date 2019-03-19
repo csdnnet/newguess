@@ -57,7 +57,10 @@ class EOSBlockService extends \app\models\BlockService {
     }
 
     public function getInitBlockId() {
-        return 43051836;
+        $info = $this->getLatestBlock();
+        if ($info && isset($info['blockId'])) {
+            return $info['blockId'];
+        }
     }
 
     /**
