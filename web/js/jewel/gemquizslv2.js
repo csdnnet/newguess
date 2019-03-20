@@ -1369,6 +1369,8 @@
         var then = Date.now();
         var interval = 1000 / fps;
         var delta;
+        var canvas = document.getElementById('canvas');
+        var ctx = canvas.getContext("2d");
         (function run() {
             window.requestAnimationFrame(run);
 
@@ -1377,7 +1379,10 @@
             if (delta > interval) {
                 then = now - (delta % interval);
 
-                ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                ctx.drawImage(imgArr[index], 0, 0);
+
+                // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+
                 index++;
                 if (index >= imgsLen) {
                     index = 0;

@@ -73,7 +73,8 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                     <p>开矿区块：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
-                    <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+                    <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                    <canvas id="canvas" width='260' height='308'></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
@@ -705,52 +706,46 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                             <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
                             <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                             <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
-                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享500GXC，第二类分享5000GXC；</dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textPoptip"></p>
-                    </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
-                    </div>
-                    <a class="g-close err-hide" @click="hidePoptip"></a>
-                </div>
-            </div>
-        </div>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享500GXC，第二类分享5000GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="hidePoptip">确定</a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hidePoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
 
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
-                    </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="useVoucher">确定</a>
-                    </div>
-                    <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
-                </div>
-            </div>
-        </div>
+                                    <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="useVoucher">确定</a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
 
-    </div>
-    <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || $userid == 66655  || $userid == 65976) { ?>
-    <script>
-        // 初始化
-        var vConsole = new VConsole();
-    </script>
-    <?php 
-} ?>
-    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
+                    </div>
+                    <?php $this->endBody() ?>
+                    <?php if (YII_DEBUG || $userid == 66655  || $userid == 65976) { ?>
+                    <script>
+                        // 初始化
+                        var vConsole = new VConsole();
+                    </script>
+                    <?php 
+                } ?>
+                    <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
 </body>
 
 </html>
