@@ -1256,7 +1256,11 @@
                 }
 
                 loadImage(imgArr, function (newimgArr) {
-                    animation(document.getElementById('i-kuanggong'), newimgArr);
+                    // animation(document.getElementById('i-kuanggong'), newimgArr);
+
+                    var canvas = document.getElementById('canvas');
+                    var ctx = canvas.getContext("2d");
+                    ctx.drawImage(imgArr[0], 0, 0);
                 });
             },
             hideRechargePop: function () {

@@ -50,6 +50,9 @@ html, body { height: 100%; }
 /* game box */
 .gamebox { width: 100%; height: 280px; background: url(/img/jewel/gemquiz/bg2.png?v=2) no-repeat; background-size: 100% 340px; }
 .i-kuanggong { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 308px; background-repeat: no-repeat; background-size: 100%; }
+
+#canvas { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 308px; background-repeat: no-repeat; background-size: 100%; }
+
 .cutstone { width: 100%; height: 60px; }
 .countDown { padding: 0 20px; color: #ffffff; font-size: 18px; text-align: center; line-height: 60px; }
 /*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/

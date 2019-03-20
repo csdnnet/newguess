@@ -110,14 +110,15 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
-                    <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+                    <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                    <canvas id="canvas" width='260' height='308' ></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
                 </p>
                 <a class="ticket-icon" href='/mineraward/jewel/coupon<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>' style="display:none;"></a>
                 <div class="notice-box">
-                    <i class="notice-icon" @click="showNoticePop" ></i>
+                    <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
