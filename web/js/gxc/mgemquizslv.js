@@ -3,7 +3,9 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckygxc',
-        islogin = false;
+        islogin = false,
+        gscatter,
+        gxc;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/gxc/reset" + interfaceDebug, //重置下注接口
@@ -35,6 +37,13 @@
         getInfo: "/v1/chain/get_info",
     };
 
+    const network = {
+        blockchain: 'gxc',
+        protocol: 'https',
+        host: 'node1.gxb.io',
+        port: 443,
+        chainId: '4f7d07969c446f8342033acb3ab2ae5044cbe0fde93db02de75bd17fa8fd84b8'
+    }
     var ConfigNodePool = [
         {
             protocol: "https",
@@ -79,7 +88,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -229,7 +238,7 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getIsThereNotice();
-            this.getNewBlockId();
+            // this.getNewBlockId();
 
 
 
@@ -271,7 +280,7 @@
                         return '结算中...';
                     case 3:
                         return '上期获奖名单';
-            }
+                }
             },
             rankTime: function () {
                 if (this.rankId) {
@@ -508,28 +517,10 @@
                         return;
                     }
                     self.betLock = true;
-                    window.gxcClient.transaction(
-                        {
-                            actions: [
-                                {
-                                    account: 'gxcio.token',
-                                    name: 'transfer',
-                                    authorization: [{
-                                        actor: self.identity.name,
-                                        permission: self.identity.authority,
-                                    }],
-                                    data: {
-                                        from: self.identity.name,
-                                        to: GXC_CONFIG.gxcTo,
-                                        quantity: memo[1] + ' GXC',
-                                        // quantity: self.turncost.toFixed(4) + ' GXC',
-                                        memo: memo[0] + ',#' + self.openBlockNum,
-                                    }
-                                }
-                            ]
-                        },
-                        { broadcast: true, sign: true }
-                    ).then(res => {
+
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '1 GXC', true).then(trx => {
+                        console.log(`transfer success`, trx);
+
                         self.betLock = false;
                         if (res.processed.block_num > self.lockBlockNum) {
                             self.popTip(lang_betfail2);
@@ -538,10 +529,46 @@
                         }
                         self.getPep();
                         self.setTurnDefault();
-                    }).catch(err => {
-                        self.betLock = false;
-                        console.log(err);
+                    }).catch(error => {
+                        if (error.code === 432) {
+                            alert('you don\'t authorize identity!')
+                        }
+                        console.error(error);
                     });
+                    // window.gxcClient.transaction(
+                    //     {
+                    //         actions: [
+                    //             {
+                    //                 account: 'gxcio.token',
+                    //                 name: 'transfer',
+                    //                 authorization: [{
+                    //                     actor: self.identity.name,
+                    //                     permission: self.identity.authority,
+                    //                 }],
+                    //                 data: {
+                    //                     from: self.identity.name,
+                    //                     to: GXC_CONFIG.gxcTo,
+                    //                     quantity: memo[1] + ' GXC',
+                    //                     // quantity: self.turncost.toFixed(4) + ' GXC',
+                    //                     memo: memo[0] + ',#' + self.openBlockNum,
+                    //                 }
+                    //             }
+                    //         ]
+                    //     },
+                    //     { broadcast: true, sign: true }
+                    // ).then(res => {
+                    //     self.betLock = false;
+                    //     if (res.processed.block_num > self.lockBlockNum) {
+                    //         self.popTip(lang_betfail2);
+                    //     } else {
+                    //         self.popTip(lang_betsuc);
+                    //     }
+                    //     self.getPep();
+                    //     self.setTurnDefault();
+                    // }).catch(err => {
+                    //     self.betLock = false;
+                    //     console.log(err);
+                    // });
                 } else {
                     self.popTip('请登录');
                 }
@@ -557,9 +584,10 @@
             },
             refreshPool: function () {
                 var self = this;
-                islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
-                    self.pool = parseFloat(res.core_liquid_balance);
-                });
+                // islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
+                //     self.pool = parseFloat(res.core_liquid_balance);
+                // });
+                // if(islogin) var account = await gxc.getAccount('wangguanwen5')
             },
             useVoucherReq: function (typeId, code) {
                 var self = this;
@@ -585,14 +613,19 @@
                     });
             },
             /*获得用户余额*/
-            getPep: function () {
+            getPep: async function () {
                 var self = this;
-                islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
-                    GXCbalance => {
-                        console.log(GXCbalance);
-                        self.crypto = parseFloat(GXCbalance[0]);
-                    }
-                );
+                if (islogin) {
+                    var account = await gxc.getAccount('wangguanwen5');
+                    console.log(account)
+                    // self.crypto = data.crypto;
+                }
+                // islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
+                //     GXCbalance => {
+                //         console.log(GXCbalance);
+                //         self.crypto = parseFloat(GXCbalance[0]);
+                //     }
+                // );
 
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
@@ -1256,7 +1289,8 @@
                 }
 
                 loadImage(imgArr, function (newimgArr) {
-                    animation(document.getElementById('i-kuanggong'), newimgArr);
+                    animation(document.getElementById('canvas'), newimgArr);
+                    // animation(document.getElementById('i-kuanggong'), newimgArr);
                 });
             },
             hideRechargePop: function () {
@@ -1358,10 +1392,70 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
+            },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+            },
+            crc16: function (val) {
+                var crc_table = [
+                    0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
+                    0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
+                    0x1231, 0x210, 0x3273, 0x2252, 0x52b5, 0x4294, 0x72f7, 0x62d6,
+                    0x9339, 0x8318, 0xb37b, 0xa35a, 0xd3bd, 0xc39c, 0xf3ff, 0xe3de,
+                    0x2462, 0x3443, 0x420, 0x1401, 0x64e6, 0x74c7, 0x44a4, 0x5485,
+                    0xa56a, 0xb54b, 0x8528, 0x9509, 0xe5ee, 0xf5cf, 0xc5ac, 0xd58d,
+                    0x3653, 0x2672, 0x1611, 0x630, 0x76d7, 0x66f6, 0x5695, 0x46b4,
+                    0xb75b, 0xa77a, 0x9719, 0x8738, 0xf7df, 0xe7fe, 0xd79d, 0xc7bc,
+                    0x48c4, 0x58e5, 0x6886, 0x78a7, 0x840, 0x1861, 0x2802, 0x3823,
+                    0xc9cc, 0xd9ed, 0xe98e, 0xf9af, 0x8948, 0x9969, 0xa90a, 0xb92b,
+                    0x5af5, 0x4ad4, 0x7ab7, 0x6a96, 0x1a71, 0xa50, 0x3a33, 0x2a12,
+                    0xdbfd, 0xcbdc, 0xfbbf, 0xeb9e, 0x9b79, 0x8b58, 0xbb3b, 0xab1a,
+                    0x6ca6, 0x7c87, 0x4ce4, 0x5cc5, 0x2c22, 0x3c03, 0xc60, 0x1c41,
+                    0xedae, 0xfd8f, 0xcdec, 0xddcd, 0xad2a, 0xbd0b, 0x8d68, 0x9d49,
+                    0x7e97, 0x6eb6, 0x5ed5, 0x4ef4, 0x3e13, 0x2e32, 0x1e51, 0xe70,
+                    0xff9f, 0xefbe, 0xdfdd, 0xcffc, 0xbf1b, 0xaf3a, 0x9f59, 0x8f78,
+                    0x9188, 0x81a9, 0xb1ca, 0xa1eb, 0xd10c, 0xc12d, 0xf14e, 0xe16f,
+                    0x1080, 0xa1, 0x30c2, 0x20e3, 0x5004, 0x4025, 0x7046, 0x6067,
+                    0x83b9, 0x9398, 0xa3fb, 0xb3da, 0xc33d, 0xd31c, 0xe37f, 0xf35e,
+                    0x2b1, 0x1290, 0x22f3, 0x32d2, 0x4235, 0x5214, 0x6277, 0x7256,
+                    0xb5ea, 0xa5cb, 0x95a8, 0x8589, 0xf56e, 0xe54f, 0xd52c, 0xc50d,
+                    0x34e2, 0x24c3, 0x14a0, 0x481, 0x7466, 0x6447, 0x5424, 0x4405,
+                    0xa7db, 0xb7fa, 0x8799, 0x97b8, 0xe75f, 0xf77e, 0xc71d, 0xd73c,
+                    0x26d3, 0x36f2, 0x691, 0x16b0, 0x6657, 0x7676, 0x4615, 0x5634,
+                    0xd94c, 0xc96d, 0xf90e, 0xe92f, 0x99c8, 0x89e9, 0xb98a, 0xa9ab,
+                    0x5844, 0x4865, 0x7806, 0x6827, 0x18c0, 0x8e1, 0x3882, 0x28a3,
+                    0xcb7d, 0xdb5c, 0xeb3f, 0xfb1e, 0x8bf9, 0x9bd8, 0xabbb, 0xbb9a,
+                    0x4a75, 0x5a54, 0x6a37, 0x7a16, 0xaf1, 0x1ad0, 0x2ab3, 0x3a92,
+                    0xfd2e, 0xed0f, 0xdd6c, 0xcd4d, 0xbdaa, 0xad8b, 0x9de8, 0x8dc9,
+                    0x7c26, 0x6c07, 0x5c64, 0x4c45, 0x3ca2, 0x2c83, 0x1ce0, 0xcc1,
+                    0xef1f, 0xff3e, 0xcf5d, 0xdf7c, 0xaf9b, 0xbfba, 0x8fd9, 0x9ff8,
+                    0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93, 0x3eb2, 0xed1, 0x1ef0];
+                var crc = 0x0000;
+                for (var i = 0; i < val.length; i++) {
+                    crc = crc_table[((crc >> 8) ^ val[i].charCodeAt())] ^ ((crc << 8) & 0x00FFFF);
+                }
+                return crc;
             },
         }
     });
@@ -1399,38 +1493,64 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.getNewBlockId();
+                // mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
 
-        document.addEventListener('scatterLoaded', function () {
-            const scatter = window.scatter;
-            window.scatter = null;
-            window.gxcClient = scatter.gxc(
-                NodePool[curNodePoolIndex],
-                Gxc,
-                GXC_CONFIG.gxcOptions,
-                NodePool[curNodePoolIndex].protocol
-            );
+        GScatterJS.gscatter.connect('app').then(async connected => {
+            if (!connected) return false;
+            let account
+            gscatter = GScatterJS.gscatter;
 
+            gxc = gscatter.gxc(network);
+            // console.log(gxc, gscatter.identity)
 
-            scatter.getIdentity({
-                accounts: [NodePool[curNodePoolIndex]]
-            }).then((res) => {
-                if (!res)
-                    return;
-                mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'gxc') : undefined;
-                document.cookie = "account=" + mainCon.identity.name;
-                islogin = true;
-                // mainCon.refreshPool();
-                console.log(mainCon.identity);
+            try {
+                await gscatter.suggestNetwork(network);
+            } catch (err) {
+                console.error(err)
+                return;
+            }
 
-                mainCon.getPep();
-            }).catch(error => {
-                console.error(error)
-            });
+            try {
+                await gscatter.getIdentity({ accounts: [network] })
+            } catch (err) {
+                console.error(err)
+                return;
+            }
+            account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
+            console.log(account)
+            mainCon.identity = account;
+            document.cookie = "account=" + mainCon.identity.name;
+            islogin = true;
+
+            mainCon.getPep();
         });
+        // document.addEventListener('scatterLoaded', function () {
+        //     const scatter = window.scatter;
+        //     window.scatter = null;
+        //     window.gxcClient = scatter.gxc(
+        //         NodePool[curNodePoolIndex],
+        //         Gxc,
+        //         GXC_CONFIG.gxcOptions,
+        //         NodePool[curNodePoolIndex].protocol
+        //     );
+        //     scatter.getIdentity({
+        //         accounts: [NodePool[curNodePoolIndex]]
+        //     }).then((res) => {
+        //         if (!res)
+        //             return;
+        //         mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'gxc') : undefined;
+        //         document.cookie = "account=" + mainCon.identity.name;
+        //         islogin = true;
+        //         // mainCon.refreshPool();
+        //         console.log(mainCon.identity);
+        //         mainCon.getPep();
+        //     }).catch(error => {
+        //         console.error(error)
+        //     });
+        // });
     })();
 
     function genFloat(number) {
@@ -1440,15 +1560,30 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
+        var canvas = document.getElementById('canvas');
+        var ctx = canvas.getContext("2d");
         (function run() {
-            clearTimeout(orun);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(imgArr[index], 0, 0);
+
+                // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 
