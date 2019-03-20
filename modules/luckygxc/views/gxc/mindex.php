@@ -9,6 +9,7 @@ $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->css[] = 'css/gxc/mpublic.css';
 $bundler->css[] = 'css/gxc/mgemquizslv.css';
 // $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+$bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
 $bundler->js[] = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/mgemquizslv.js';
@@ -25,9 +26,6 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
     <meta name="keywords" content="" />
     <title>幸运矿工</title>
     <style></style>
-    <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
-    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
     <script type="text/javascript">
         <?php
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
@@ -111,7 +109,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
-                    <canvas id="canvas" width='260' height='308' ></canvas>
+                    <canvas id="canvas" width='260' height='308'></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
