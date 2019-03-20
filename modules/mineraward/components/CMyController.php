@@ -97,13 +97,14 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
+        $agent        = $this->getRequestParam('get', 'agent', null);
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
 
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
-        $info = GXCApi::getCheckToken($access_token);
+        $info = GXCApi::getCheckToken($access_token, $agent);
         if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
