@@ -32,7 +32,15 @@ class GXCBlockService extends \app\models\BlockService {
     }
 
     public function getBlockInfoUrl($blockNum = '') {
-        return ["rpc" => "https://node17.gxb.io/rpc", "rpc" => "https://node16.gxb.io/rpc", "rpc" => "https://node15.gxb.io/rpc"];
+        return [
+            "rpc" => "https://node17.gxb.io/rpc",
+            "rpc" => "https://node16.gxb.io/rpc",
+            "rpc" => "https://node15.gxb.io/rpc",
+            "rpc" => "https://node1.gxb.io/rpc",
+            "rpc" => "https://node5.gxb.io/rpc",
+            "rpc" => "https://node8.gxb.io/rpc",
+            "rpc" => "https://node11.gxb.io/rpc"
+        ];
     }
 
     public function deltaBlockTime() {
@@ -86,16 +94,20 @@ class GXCBlockService extends \app\models\BlockService {
                         'params'  => [$blockNum]
                     ];
                     $curl->setRequestBody(json_encode($data));
-                    $info = $curl->post($url);
-                    $info = json_decode($info, true);
-                    if ($info && isset($info['result'])) {
-                        $info = $this->formatBlockInfo($blockNum, $info['result']);
-                        if ($info) {
-                            $this->setCache($idkey, $info, 60);
-                            break;
+                    for ($i = 0; $i < 3; $i++) {//尝试3次
+                        $info = $curl->post($url);
+                        $info = json_decode($info, true);
+                        if ($info && isset($info['result']) && isset($info['result']['block_id'])) {
+                            $info = $this->formatBlockInfo($blockNum, $info['result']);
+                            if ($info && isset($info['blockId'])) {
+                                $this->setCache($idkey, $info, 60);
+                                break;
+                            }
                         }
                     }
-                    continue;
+                    if ($info && isset($info['blockId'])) {
+                        break;
+                    }
                 } elseif ($method == 'get') {
                     $info = $this->curl->get($url . "/" . $blockNum);
                     if ($info) {
@@ -105,7 +117,6 @@ class GXCBlockService extends \app\models\BlockService {
                             break;
                         }
                     }
-                    continue;
                 }
             }
         }
