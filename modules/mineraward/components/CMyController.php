@@ -97,13 +97,14 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
+        $agent        = $this->getRequestParam('get', 'agent', null);
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
 
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
-        $info = GXCApi::getCheckToken($access_token);
+        $info = GXCApi::getCheckToken($access_token, $agent);
         if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
@@ -115,6 +116,7 @@ class CMyController extends Controller {
         }
 
         $user_id = TGameUser::getUserIdByUID($uid);
+        $shared  = 0;
         if (!$user_id) {
             $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
             $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
@@ -131,6 +133,9 @@ class CMyController extends Controller {
                 'httpOnly' => FALSE,
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
+        }
+        if ($agent) {
+            $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
         }
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }

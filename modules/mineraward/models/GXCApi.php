@@ -32,13 +32,13 @@ class GXCApi {
         return self::getHost() . "/blockcity/auth/authorize";
     }
 
-    public static function getCheckToken($token) {
+    public static function getCheckToken($token, $agent = false) {
         $cache = Yii::$app->redisCache;
         $key   = __METHOD__ . $token;
         $info  = $cache->get($key);
         if (!$info) {
             $curl = new \linslin\yii2\curl\Curl();
-            $url  = self::getHost() . "/blockcity/auth/token?token=" . $token;
+            $url  = self::getHost() . "/blockcity/auth/token?token=" . $token . ($agent ? "&agent=" . $agent : "");
             $info = $curl->get($url);
             if ($info) {
                 $info = json_decode($info, true);
@@ -46,7 +46,6 @@ class GXCApi {
                 return $info;
             }
         }
-
         return $info;
     }
 
