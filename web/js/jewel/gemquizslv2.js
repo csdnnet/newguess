@@ -1378,7 +1378,7 @@
             delta = now - then;
             if (delta > interval) {
                 then = now - (delta % interval);
-
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(imgArr[index], 0, 0);
 
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';

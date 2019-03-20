@@ -1417,7 +1417,7 @@
                     };
                 }
             },
-            crc16: function(val){
+            crc16: function (val) {
                 var crc_table = [
                     0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
                     0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
@@ -1493,7 +1493,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.getNewBlockId();
+                // mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
@@ -1575,7 +1575,7 @@
             delta = now - then;
             if (delta > interval) {
                 then = now - (delta % interval);
-
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(imgArr[index], 0, 0);
 
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
