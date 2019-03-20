@@ -32,9 +32,7 @@
     };
 
     var GXC_CONFIG = {
-        gxcOptions: {},
-        gxcTo: "luckyminers1",
-        getInfo: "/v1/chain/get_info",
+        gxcTo: "gxclucky001",
     };
 
     const network = {
