@@ -116,6 +116,7 @@ class CMyController extends Controller {
         }
 
         $user_id = TGameUser::getUserIdByUID($uid);
+        $shared  = 0;
         if (!$user_id) {
             $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
             $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
@@ -132,6 +133,9 @@ class CMyController extends Controller {
                 'httpOnly' => FALSE,
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
+        }
+        if ($agent) {
+            $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
         }
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
