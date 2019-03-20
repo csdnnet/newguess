@@ -47,33 +47,26 @@
     var ConfigNodePool = [
         {
             protocol: "https",
-            blockchain: "gxc",
-            host: "www.gxcbeijing.one",
+            host: "node1.gxb.io",
             port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "mainnet.meet.one",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "mainnet.gxcio.sg",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "api-mainnet.startgxc.io",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
+        // {
+        //     protocol: "https",
+        //     host: "node15.gxb.io",
+        //     port: 443,
+        // },
+        // {
+        //     protocol: "https",
+        //     host: "node16.gxb.io",
+        //     port: 443,
+        // },
+        // {
+        //     protocol: "https",
+        //     host: "node11.gxb.io",
+        //     port: 443,
+        // },
     ];
+
     var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
     var curNodePoolIndex = 0;
@@ -238,11 +231,12 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getIsThereNotice();
-            // this.getNewBlockId();
+            this.getNewBlockId();
 
 
 
             Vue.http.options.timeout = 5000;
+            // Vue.http.options.xhr = { withCredentials: true }
         },
         computed: {
             reverseround: function () {
@@ -643,15 +637,15 @@
                     return;
                 }
                 var reqStime = (new Date()).getTime();
-                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + GXC_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
+
+                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', { "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }, { timeout: 1000 })
                     .then(function (res) {
                         !nodePoolConfirm && self.colReqTime(reqStime);
-                        console.log(nodePoolConfirm);
-                        self.curBlockNum = res.body.head_block_num;
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.curBlockNum = res.body.result.head_block_number;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                     }, function (err) {
                         console.log('request newblockid err');
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                         self.catchGxcNodeErr();
                     });
             },
@@ -1487,7 +1481,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                // mainCon.getNewBlockId();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
