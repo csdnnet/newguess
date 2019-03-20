@@ -19,4 +19,7 @@ return [
     'luckygxc'      => [
         'class' => 'app\modules\luckygxc\LuckyGxcMinerModule',
     ],
+    'luckyln'         => [
+        'class' => 'app\modules\luckyln\LuckylnModule',
+    ],
 ];

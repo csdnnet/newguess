@@ -76,6 +76,7 @@ $config = [
         'db_game'          => require(__DIR__ . '/db_game.php'),
         'db_luckyminer'    => require(__DIR__ . '/db_luckyminer.php'),
         'db_lucky'         => require(__DIR__ . '/db_lucky.php'),
+        'db_luckyln'         => require(__DIR__ . '/db_luckyln.php'),
         'db_luckyeosminer' => require(__DIR__ . '/db_luckyeosminer.php'),
         'db_luckygxcminer' => require(__DIR__ . '/db_luckygxcminer.php'),
         'db_mineraward'    => require(__DIR__ . '/db_mineraward.php'),
