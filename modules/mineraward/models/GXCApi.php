@@ -39,11 +39,17 @@ class GXCApi {
         if (!$info) {
             $curl = new \linslin\yii2\curl\Curl();
             $url  = self::getHost() . "/blockcity/auth/token?token=" . $token . ($agent ? "&agent=" . $agent : "");
-            $info = $curl->get($url);
-            if ($info) {
-                $info = json_decode($info, true);
-                $cache->set($key, $info, 10);
-                return $info;
+            $curl->setOption(CURLOPT_TIMEOUT, 1);
+            $curl->setOption(CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.1 (KHTML, like Gecko) Chrome/14.0.835.163 Safari/535.1");
+            $curl->setOption(CURLOPT_CONNECTTIMEOUT, 1);
+            for ($i = 0; $i < 3; $i++) {
+                $info      = $curl->get($url);
+                $http_code = $curl->getInfo(CURLINFO_HTTP_CODE);
+                if ($http_code == 200 && $info) {
+                    $info = json_decode($info, true);
+                    $cache->set($key, $info, 10);
+                    return $info;
+                }
             }
         }
         return $info;
@@ -77,7 +83,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => self::getHost() . "/mineraward/jewel/gemquiz?shared=" . $userid
+            "url"     => self::getHost() . "/mineraward/jewel/gemquiz?agent=blockcity&shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)

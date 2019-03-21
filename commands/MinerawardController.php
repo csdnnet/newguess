@@ -837,6 +837,8 @@ class MinerawardController extends Controller {
                 if ($count < 4) {
                     system('systemctl start redis');
                     system('systemctl start redisd');
+                    system('systemctl restart redis');
+                    system('systemctl restart redisd');
                 }
             }
 

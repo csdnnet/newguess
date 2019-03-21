@@ -100,6 +100,8 @@ class CMyController extends Controller {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
+        $shared       = CUtil::getRequestParam('cookie', 'shared', 0);
+        $shared       = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
 
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
@@ -108,7 +110,7 @@ class CMyController extends Controller {
         if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
             return ['r' => 403, 'rd' => '登录态失效'];
         }
-
+        
         $uid  = $info["data"]["userId"];
         $uuid = $info["data"]["uuid"];
         if (!$uid) {
@@ -118,8 +120,6 @@ class CMyController extends Controller {
         $user_id = TGameUser::getUserIdByUID($uid);
         $shared  = 0;
         if (!$user_id) {
-            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
-            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
             TGameUser::updateGameUser($uid, $uuid, $shared);
             $user_id = TGameUser::getUserIdByUID($uid);
         }
@@ -134,9 +134,11 @@ class CMyController extends Controller {
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
         }
+        
         if ($agent) {
             $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
         }
+
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 

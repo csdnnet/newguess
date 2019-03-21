@@ -59,8 +59,8 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                var nickname = data.nickname, avator = data.headimg;
-                                self.nickname = nickname;
+                                var nickname = data.nickname, avator = data.headimg, userid = data.userid;
+                                self.nickname = nickname+"(ID:"+userid+")";
                                 if (avator) self.avator = avator;
                                 break;
                             default:
