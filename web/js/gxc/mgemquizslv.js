@@ -220,6 +220,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
