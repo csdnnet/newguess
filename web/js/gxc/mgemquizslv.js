@@ -78,6 +78,7 @@
         getNewBlockId: null,
         ranktimeDown: null,
         rankRefresh: null,
+        initGxcNodeWss: null,
     };
 
     var oNum = {
@@ -643,15 +644,11 @@
                 }
             },
             initGxcNodeWss: function () {
+                var self = this;
                 var _curNodePoolIndex = curNodePoolIndex;
                 var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
-                    setInterval(function () {
-                        if (document.visibilityState == 'hidden') {
-                            return;
-                        }
-                        ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
-                    }, 2000);
+                    ws.sendMsg();
                 };
 
                 ws.onmessage = function (evt) {
@@ -676,6 +673,15 @@
                     if (_curNodePoolIndex != curNodePoolIndex) {
                         self.initGxcNodeWss();
                     }
+                }
+
+                ws.sendMsg = function () {
+                    if (document.visibilityState == 'hidden') {
+                        return;
+                    }
+                    clearTimeout(oTimeout.initGxcNodeWss);
+                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+                    ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
                 }
             },
             getNewBlockId: function () {
@@ -1528,7 +1534,11 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.isNoSupportWs && mainCon.getNewBlockId();
+                if (mainCon.isNoSupportWs) {
+                    mainCon.getNewBlockId();
+                } else {
+                    mainCon.initGxcNodeWss();
+                }
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
