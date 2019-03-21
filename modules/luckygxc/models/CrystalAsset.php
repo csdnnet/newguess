@@ -14,6 +14,7 @@ use app\models\CUtil;
 use app\modules\luckygxc\models\CollectRecord;
 use \Exception;
 use app\modules\luckygxc\models\TSendmail;
+use app\modules\luckygxc\components\AopClient;
 
 class CrystalAsset extends CollectRecord {
 
@@ -39,39 +40,39 @@ class CrystalAsset extends CollectRecord {
      *
      * the action id
      */
-    const OSS_CRYSTAL_ACTION = 'luckyminer_gxc';
+    const OSS_CRYSTAL_ACTION = 'gxcminer';
 
     /**
      *
      * the private key
      */
     const OSS_CRYSTAL_PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmyNzRyPDyvVT+
-oSoRfMAptubP2erIpcSSRvyBDE6cUF18pLNEif5lBat0UmtAjb2qjgI/Q7EC0TE1
-y4UYohaoPaoInYgP6KrJNxHjtg6rmHOOM2IJF23iKU+G6Q7s6EomoLfcDDWCxk01
-KYvuZbrCDPbHsc5S1ZfOu7OcFrZshEl1ERG/ZB+ZlO5roxS5bWvE0KTwMBPqR3RX
-bN40LGbI4k2DhEp1TluzPEy3B/gfKd1snxsReDeqYFHTItU07oi6F9aAVygbsXuC
-HVZ5bb1QgvGxO7LWYtwDzybeVphW6EA+qwHbnhebcP0rNYfbigpELAVAUaGaYU18
-PE1PEhjvAgMBAAECggEAXPEoJPvOUebyO2dCUzZqu5RCMWflr2S5Ey7dvWhHUlJy
-lmgNwk8H5fHv5sWbIQEbxbSXSfwF42UCAFFm3SBOcfjTDTQEQ6FLsw+uN3AX4sX0
-9zRpGFnnERYmTC8J8zlLQRVlAAoJs9Of6NU7NmGYXlTtHMFYEc8XZswwvfXmOLfl
-C5M5RSoQUHKcUO+q43K7z2xh7gViFDpyr+ruxhl8JMRaF9GAdodwvW8XUmi1UqpY
-j1gE1Ek9hINqLtbsEVAwR4dq8NF0QgsXyXcvxjphRU6KbNPCwESalPZoZVX8KRr9
-LAgfpK6CW8KqnaadbjHhissA9HfHPFgYQ7mq+tEhGQKBgQDQ7XGpdsZB/HyN480I
-AoooZzgD+tIUNiQJUEIWy1VAYcgoM3UUk/pADXLCOv52oFd301qtOMuNrvgEtthA
-qL2QLnbY1cEPgkFkEio+rvotlqysKQA39ILGHcp6iLX+f9M250Ni2WT6LinJHc5G
-pAFqLzMR9ABFb4Onzt9qpgRkewKBgQDMXLGQQANyRy9u+w+mOatzS+41EBfEr1xv
-bzw6aO4DirqR58BdIIkOn+EaJq/uY0+t1eIBUhMKohANOP7DrdCa15oMSzsm86D2
-0UIIuy0f87XKazfRIQl1J+jATMAc6AChIOqkHPMsFtWzP13ark2kDTre/OEPbL2G
-TZ5H12v1HQKBgAwlYbA6aXg4l30gOzE2BJYougbxM/lc1Gd+NPliRMiDZsF/jFTv
-7WJ/5aYJC/YViEA9F05uuNa5z01m29eWd77EFMCyXJDsP6TzsWUHgx/XXJ59m7el
-DV07KiRJglsTT1Iny7EZdlddC6zXgMB2lGZ56/wlNUbUHtFIo5Btql+1AoGAUR/6
-3OiMdbEMg2HmtHXwObTKuwXIaauzZgkiP42n7oAD0CfPlSh1P/j3wwnYjSmfV8Kw
-FRYfuPjcpmMZv1Qgm1c7L+YtdSkBnPk03YJwR17Xq6MkZUBYIMnW+398Q/1VQqFu
-g/d6EOZ/rshY2ZaX+6fE1wBL13OzSL1HN/2sPYECgYEAweHy3kdFPBeGvF4S4b5a
-zUS8iUdW8uTFYyUEH2k/9OGTvsfupptJkAZ7+LEL90BZauIazKBHEfW/zUlNpEQZ
-pBXBw+WhQF+O3o11dw4o4aiOLfQgfD2vNil+V3Cj5zk3IXC4FlKjCDWmKIo2/nNi
-+ooaDrOo6+Kms5avn9mdPN0=
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDJ/r1AIGX2MlIa
+zy+SnFOqaMDnG4UOHlZU1jc35qrfN+y4uEq0RM3iXoEiaPKP6Y3JlSqJ18uMpUBV
+me2/7NUGdv8vwR3cVYXGB4n62HgnxR9nKmjU1D3bdhsgacf3u9M6NjNp8RkzwgL6
+B8xzMJdfwWJWCCviqiSR+xYZ7Moc9knbJvr+uRF01LLRPCVWYCgfQ7X8th5tMSYG
+XIrREtpdKJU9pkRkAMhgoIC6b7+XY3+Zf0iHDUwyoRNOqo20M9SWdoSN7DJGc9+j
+nqiVNgUEzLnE1DXmRRcY9b8f2H7bs3G1C+jUW/1Ejhn1uk+qg+ziJWjlDvt9HkDq
+elH7r6sXAgMBAAECggEBALY1KKeo0fDEMZXnYKViiIIGXkPaaipzKTL7zPGLDIWw
+X8O80f5Mtl9FGj1c57jzV6gH+0g+NWmYQzE0WecvjnV3b/e2vuXa64HXmRqCm9hc
+E1ivQ8L/9RB7ODsD0JLihcZT0Ar3peEvWBoMYNtjcJi6y6aJVnTvP2/DS4t1Mlfu
+I0hcDZGiNtIZZK8HNFBXj4M4GXqDAVitoytalTYyAm0zZjPxwCd4T3SjjrUiesHw
+5Bbh9aE/xShEnATpSSLT5hpA2Gn/MxzlAYUKa5edKzFpdqQjV15skTkDysj6auz5
+sP3cAeoJAFHn5hjDqk/9kN7dhRh1/ym0l6Yqy9wH5TkCgYEA8vJnkUsnThdxPRAg
+sSoPbauOQotQsoD+ZKReNjRuV2NRhNBXHtB3B0Q0zi6aIM9wthLdJhT9ND74ZdBE
+eLs/r5LjDaDkFRRD3/3kLfQ2EvMk+/1C6RHaGmVJqsnTauVaJTb0D2NnDzit0blj
+aw/AMYQb/JZGwBbL/s8/9zE9d1MCgYEA1NkQ3jHcqxmpAutIDRKbOG2w8/ZNdky1
+uXvzcQL27wXRl9dfrgfMbgUE6OBvw/XC27bs+piqpvwOebRMQVdaEcTfQ+bLE58C
+g8JGUDvzd1oI8ydGExouTW9qms8Ml3UXrjJm9UFTvO5zOtSLkmkqLTqYXGb7/ZSL
+hrNsDw6o2K0CgYAuuDT4eOZfGxz4rDBNQZRj97jMzTPAkBPb0MwZSm3pujzD+Li4
+QUiSiihJeibDpoC7UtdaanDi6jUkhy+TtBakMfAd/9G8x//hhFasC6mWbVGwb9y9
+K2Sw7MeE43kXtnFmdLHsf6YjBDhQ+4DF5uqD2y7ynQeQCxJBtyNK6xox5wKBgCwu
+stWsvAW4WeEFPfuYtSfNfUHnCsVXvxE1rZ7z4pZTOuKuDmptq/3ahN5iWFDxHvXE
+zwRl1Ga9Q7P3vSyDGWs+1qmdquHzy+3V0gqtpyhLRDhVGrK0aJAiZJqmCBMYd0Xt
+qHmYie1aAglgPWiy89JXq3Di38QPpbbcX73waRQxAoGADGqTHaUJRkHVur+tP9eI
++glUWaIG/KZsGBJ1Z61LOZf4n5UVRkGctv6p85888QI/yFsLnGWaOjeUQOG4CF6N
+LqfEg70+Lffm80eCpnIe6ke6OW8hUAb5/AWOzPCTI/uVO5A1/h1WBV/JRvlnx8TO
+LnxdZ/DW5x8bqVwJSdDynBs=
 -----END PRIVATE KEY-----";
 
     /**
@@ -79,13 +80,13 @@ pBXBw+WhQF+O3o11dw4o4aiOLfQgfD2vNil+V3Cj5zk3IXC4FlKjCDWmKIo2/nNi
      * the private key
      */
     const OSS_CRYSTAL_PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApsjc0cjw8r1U/qEqEXzA
-Kbbmz9nqyKXEkkb8gQxOnFBdfKSzRIn+ZQWrdFJrQI29qo4CP0OxAtExNcuFGKIW
-qD2qCJ2ID+iqyTcR47YOq5hzjjNiCRdt4ilPhukO7OhKJqC33Aw1gsZNNSmL7mW6
-wgz2x7HOUtWXzruznBa2bIRJdRERv2QfmZTua6MUuW1rxNCk8DAT6kd0V2zeNCxm
-yOJNg4RKdU5bszxMtwf4HyndbJ8bEXg3qmBR0yLVNO6IuhfWgFcoG7F7gh1WeW29
-UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
-7wIDAQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyf69QCBl9jJSGs8vkpxT
+qmjA5xuFDh5WVNY3N+aq3zfsuLhKtETN4l6BImjyj+mNyZUqidfLjKVAVZntv+zV
+Bnb/L8Ed3FWFxgeJ+th4J8UfZypo1NQ923YbIGnH97vTOjYzafEZM8IC+gfMczCX
+X8FiVggr4qokkfsWGezKHPZJ2yb6/rkRdNSy0TwlVmAoH0O1/LYebTEmBlyK0RLa
+XSiVPaZEZADIYKCAum+/l2N/mX9Ihw1MMqETTqqNtDPUlnaEjewyRnPfo56olTYF
+BMy5xNQ15kUXGPW/H9h+27NxtQvo1Fv9RI4Z9bpPqoPs4iVo5Q77fR5A6npR+6+r
+FwIDAQAB
 -----END PUBLIC KEY-----";
 
     /**
@@ -132,7 +133,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $domains = $domain;
             }
             $instance->oss_domain         = $domains;
-            $instance->aop                = new \app\modules\luckygxc\components\AopClient();
+            $instance->aop                = new AopClient();
             $instance->aop->rsaPrivateKey = self::OSS_CRYSTAL_PRIVATE_KEY;
             $instance->aop->appId         = self::OSS_CRYSTAL_ACTION;
             self::$instance               = $instance;
