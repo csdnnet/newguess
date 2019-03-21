@@ -48,16 +48,16 @@
             host: "node1.gxb.io",
             port: 443,
         },
-        // {
-        //     protocol: "https",
-        //     host: "node15.gxb.io",
-        //     port: 443,
-        // },
-        // {
-        //     protocol: "https",
-        //     host: "node16.gxb.io",
-        //     port: 443,
-        // },
+        {
+            protocol: "https",
+            host: "node15.gxb.io",
+            port: 443,
+        },
+        {
+            protocol: "https",
+            host: "node16.gxb.io",
+            port: 443,
+        },
         // {
         //     protocol: "https",
         //     host: "node11.gxb.io",
@@ -78,6 +78,7 @@
         getNewBlockId: null,
         ranktimeDown: null,
         rankRefresh: null,
+        initGxcNodeWss: null,
     };
 
     var oNum = {
@@ -176,6 +177,8 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
+            isNoSupportWs: false,
+
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -217,6 +220,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
@@ -229,9 +233,9 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getIsThereNotice();
-            this.getNewBlockId();
+            // this.getNewBlockId();
 
-
+            this.initGxcNodeWss();
 
             Vue.http.options.timeout = 5000;
             // Vue.http.options.xhr = { withCredentials: true }
@@ -510,7 +514,8 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '0.01 GXC', true).then(res => {
+                        // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
                         self.betLock = false;
@@ -628,6 +633,58 @@
                 //         console.log(err);
                 //     });
             },
+            gxcNodeWss: function () {
+                var self = this;
+                if ("WebSocket" in window) {
+                    // 打开一个 web socket
+                    self.initGxcNodeWss();
+                } else {
+                    // 浏览器不支持 WebSocket
+                    this.isNoSupportWs = true;
+                    this.getNewBlockId();
+                }
+            },
+            initGxcNodeWss: function () {
+                var self = this;
+                var _curNodePoolIndex = curNodePoolIndex;
+                var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
+                ws.onopen = function () {
+                    ws.sendMsg();
+                };
+
+                ws.onmessage = function (evt) {
+                    var data;
+                    try {
+                        data = JSON.parse(evt.data);
+                    } catch (e) {
+                        data = {};
+                    }
+                    self.curBlockNum = data.result.head_block_number;
+                };
+
+                ws.onclose = function () {
+                    self.catchGxcNodeErr();
+                    if (_curNodePoolIndex != curNodePoolIndex) {
+                        self.initGxcNodeWss();
+                    }
+                };
+
+                ws.onerror = function () {
+                    self.catchGxcNodeErr();
+                    if (_curNodePoolIndex != curNodePoolIndex) {
+                        self.initGxcNodeWss();
+                    }
+                }
+
+                ws.sendMsg = function () {
+                    if (document.visibilityState == 'hidden') {
+                        return;
+                    }
+                    clearTimeout(oTimeout.initGxcNodeWss);
+                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+                    ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
+                }
+            },
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
@@ -635,7 +692,6 @@
                     return;
                 }
                 var reqStime = (new Date()).getTime();
-
                 self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', { "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }, { timeout: 1000 })
                     .then(function (res) {
                         !nodePoolConfirm && self.colReqTime(reqStime);
@@ -1479,7 +1535,11 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.getNewBlockId();
+                if (mainCon.isNoSupportWs) {
+                    mainCon.getNewBlockId();
+                } else {
+                    mainCon.initGxcNodeWss();
+                }
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });

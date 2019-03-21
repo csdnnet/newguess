@@ -74,7 +74,7 @@ $bundler->js[]  = 'js/jewel/gemquizslv2.js';
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
-                    <canvas id="canvas" width='260' height='308'></canvas>
+                    <canvas id="canvas" width='260' height='260'></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>

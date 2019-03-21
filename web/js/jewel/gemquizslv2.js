@@ -31,11 +31,42 @@
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
+    var ConfigNodePool = [
+        {
+            protocol: "https",
+            host: "node1.gxb.io",
+            port: 443,
+        },
+        {
+            protocol: "https",
+            host: "node15.gxb.io",
+            port: 443,
+        },
+        {
+            protocol: "https",
+            host: "node16.gxb.io",
+            port: 443,
+        },
+        // {
+        //     protocol: "https",
+        //     host: "node11.gxb.io",
+        //     port: 443,
+        // },
+    ];
+
+    var NodePool = ConfigNodePool.concat();
+    var nodePoolReqTime = [];
+    var curNodePoolIndex = 0;
+    var curNodePoolErrNum = 0;
+    var nodePoolErrMax = 3;
+    var nodePoolConfirm = false;
     var oTimeout = {
         getData: null,
         timeDown: null,
+        getNewBlockId: null,
         ranktimeDown: null,
         rankRefresh: null,
+        initGxcNodeWss: null,
     };
     var oNum = {
         reqErrDataRender: 0,
@@ -142,7 +173,8 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isShowActPop: false,
-
+            isNoSupportWs: false,
+	    
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -199,8 +231,9 @@
             this.getVoucherList();
 
             this.getIsThereNotice();
+            // this.getNewBlockId();
 
-            this.getNewBlockId();
+            this.initGxcNodeWss();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -494,20 +527,116 @@
                         console.log(err);
                     });
             },
+	    gxcNodeWss: function () {
+                var self = this;
+                if ("WebSocket" in window) {
+                    // 打开一个 web socket
+                    self.initGxcNodeWss();
+                } else {
+                    // 浏览器不支持 WebSocket
+                    this.isNoSupportWs = true;
+                    this.getNewBlockId();
+                }
+            },
+            initGxcNodeWss: function () {
+                var self = this;
+                var _curNodePoolIndex = curNodePoolIndex;
+                var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
+                ws.onopen = function () {
+                    ws.sendMsg();
+                };
+
+                ws.onmessage = function (evt) {
+                    var data;
+                    try {
+                        data = JSON.parse(evt.data);
+                    } catch (e) {
+                        data = {};
+                    }
+                    self.curBlockNum = data.result.head_block_number;
+                };
+
+                ws.onclose = function () {
+                    self.catchGxcNodeErr();
+                    if (_curNodePoolIndex != curNodePoolIndex) {
+                        self.initGxcNodeWss();
+                    }
+                };
+
+                ws.onerror = function () {
+                    self.catchGxcNodeErr();
+                    if (_curNodePoolIndex != curNodePoolIndex) {
+                        self.initGxcNodeWss();
+                    }
+                }
+
+                ws.sendMsg = function () {
+                    if (document.visibilityState == 'hidden') {
+                        return;
+                    }
+                    clearTimeout(oTimeout.initGxcNodeWss);
+                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+                    ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
+                }
+            },
             getNewBlockId: function () {
                 var self = this;
                 clearTimeout(oTimeout.getNewBlockId);
                 if (document.visibilityState == 'hidden') {
                     return;
                 }
-                self.$http.get(oInterface.getblockId, {}, { emulateJSON: true, timeout: 500 })
+                var reqStime = (new Date()).getTime();
+                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', { "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }, { timeout: 1000 })
                     .then(function (res) {
-                        self.curBlockNum = res.body.data.blockid;
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                        !nodePoolConfirm && self.colReqTime(reqStime);
+                        self.curBlockNum = res.body.result.head_block_number;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                     }, function (err) {
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 2000);
+                        console.log('request newblockid err');
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
+                        self.catchGxcNodeErr();
                     });
             },
+            colReqTime(reqStime) {
+                var self = this;
+                nodePoolReqTime[curNodePoolIndex] || (nodePoolReqTime[curNodePoolIndex] = []);
+                if (nodePoolReqTime[curNodePoolIndex].length < 3) {
+                    nodePoolReqTime[curNodePoolIndex].push((new Date()).getTime() - reqStime);
+                }
+                if (nodePoolReqTime[curNodePoolIndex].length >= 3) {
+                    curNodePoolIndex++;
+                    if (nodePoolReqTime.length >= NodePool.length) {
+                        curNodePoolIndex = self.reqAvg();
+                        nodePoolConfirm = true;
+                    }
+                }
+            },
+            reqAvg() {
+                var resIndex = null;
+                for (var i = 0, minReq = null, curReq; i < nodePoolReqTime.length; i++) {
+                    curReq = 0;
+                    for (var j = 0; j < nodePoolReqTime[i].length; j++) {
+                        curReq += nodePoolReqTime[i][j];
+                    }
+                    if (!minReq || minReq > curReq) {
+                        minReq = curReq;
+                        resIndex = i;
+                    }
+                }
+                nodePoolReqTime = [];
+                return resIndex;
+            },
+            catchGxcNodeErr() {
+                curNodePoolErrNum++;
+                if (curNodePoolErrNum >= nodePoolErrMax) {
+                    nodePoolConfirm = false;
+                    curNodePoolErrNum = 0;
+                    NodePool.splice(curNodePoolIndex, 1);
+                    if (NodePool.length === 0) NodePool = ConfigNodePool.concat();
+                    curNodePoolIndex = 0;
+                }
+            },
+
             recharge: function () {
                 var value = this.$refs.paynumber.value;
                 if (value > 0) {
@@ -1147,7 +1276,8 @@
                 }
 
                 loadImage(imgArr, function (newimgArr) {
-                    animation(document.getElementById('i-kuanggong'), newimgArr);
+                    animation(document.getElementById('canvas'), newimgArr);
+                    // animation(document.getElementById('i-kuanggong'), newimgArr);
                 });
             },
             hideRechargePop: function () {
@@ -1348,7 +1478,11 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                mainCon.getNewBlockId();
+                if (mainCon.isNoSupportWs) {
+                	mainCon.getNewBlockId();
+                } else {
+                    mainCon.initGxcNodeWss();
+                }
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
