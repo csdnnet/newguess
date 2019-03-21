@@ -32,9 +32,7 @@
     };
 
     var GXC_CONFIG = {
-        gxcOptions: {},
-        gxcTo: "luckyminers1",
-        getInfo: "/v1/chain/get_info",
+        gxcTo: "gxclucky001",
     };
 
     const network = {
@@ -47,33 +45,26 @@
     var ConfigNodePool = [
         {
             protocol: "https",
-            blockchain: "gxc",
-            host: "www.gxcbeijing.one",
+            host: "node1.gxb.io",
             port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "mainnet.meet.one",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "mainnet.gxcio.sg",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
-        {
-            protocol: "https",
-            blockchain: "gxc",
-            host: "api-mainnet.startgxc.io",
-            port: 443,
-            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
-        },
+        // {
+        //     protocol: "https",
+        //     host: "node15.gxb.io",
+        //     port: 443,
+        // },
+        // {
+        //     protocol: "https",
+        //     host: "node16.gxb.io",
+        //     port: 443,
+        // },
+        // {
+        //     protocol: "https",
+        //     host: "node11.gxb.io",
+        //     port: 443,
+        // },
     ];
+
     var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
     var curNodePoolIndex = 0;
@@ -238,11 +229,12 @@
             // this.getVoucherInfo();
             // this.getVoucherList();
             this.getIsThereNotice();
-            // this.getNewBlockId();
+            this.getNewBlockId();
 
 
 
             Vue.http.options.timeout = 5000;
+            // Vue.http.options.xhr = { withCredentials: true }
         },
         computed: {
             reverseround: function () {
@@ -518,8 +510,8 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '1 GXC', true).then(trx => {
-                        console.log(`transfer success`, trx);
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
+                        console.log(`transfer success`, res);
 
                         self.betLock = false;
                         if (res.processed.block_num > self.lockBlockNum) {
@@ -533,6 +525,7 @@
                         if (error.code === 432) {
                             alert('you don\'t authorize identity!')
                         }
+                        self.betLock = false;
                         console.error(error);
                     });
                     // window.gxcClient.transaction(
@@ -616,16 +609,9 @@
             getPep: async function () {
                 var self = this;
                 if (islogin) {
-                    var account = await gxc.getAccount('wangguanwen5');
-                    console.log(account)
-                    // self.crypto = data.crypto;
+                    var account = await gxc.getAccountBalances('wangguanwen5');
+                    self.crypto = account && account[0] && (account[0].amount / 100000 || 0);
                 }
-                // islogin && window.gxcClient.getCurrencyBalance('gxcio.token', self.identity.name, 'GXC').then(
-                //     GXCbalance => {
-                //         console.log(GXCbalance);
-                //         self.crypto = parseFloat(GXCbalance[0]);
-                //     }
-                // );
 
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
@@ -649,15 +635,15 @@
                     return;
                 }
                 var reqStime = (new Date()).getTime();
-                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + GXC_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
+
+                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', { "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }, { timeout: 1000 })
                     .then(function (res) {
                         !nodePoolConfirm && self.colReqTime(reqStime);
-                        console.log(nodePoolConfirm);
-                        self.curBlockNum = res.body.head_block_num;
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.curBlockNum = res.body.result.head_block_number;
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                     }, function (err) {
                         console.log('request newblockid err');
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                         self.catchGxcNodeErr();
                     });
             },
@@ -1493,7 +1479,7 @@
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
-                // mainCon.getNewBlockId();
+                mainCon.getNewBlockId();
                 mainCon.dataRender(mainCon.completeLoading);
             }
         });
@@ -1504,7 +1490,6 @@
             gscatter = GScatterJS.gscatter;
 
             gxc = gscatter.gxc(network);
-            // console.log(gxc, gscatter.identity)
 
             try {
                 await gscatter.suggestNetwork(network);
@@ -1520,37 +1505,12 @@
                 return;
             }
             account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
-            console.log(account)
             mainCon.identity = account;
             document.cookie = "account=" + mainCon.identity.name;
             islogin = true;
 
             mainCon.getPep();
         });
-        // document.addEventListener('scatterLoaded', function () {
-        //     const scatter = window.scatter;
-        //     window.scatter = null;
-        //     window.gxcClient = scatter.gxc(
-        //         NodePool[curNodePoolIndex],
-        //         Gxc,
-        //         GXC_CONFIG.gxcOptions,
-        //         NodePool[curNodePoolIndex].protocol
-        //     );
-        //     scatter.getIdentity({
-        //         accounts: [NodePool[curNodePoolIndex]]
-        //     }).then((res) => {
-        //         if (!res)
-        //             return;
-        //         mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'gxc') : undefined;
-        //         document.cookie = "account=" + mainCon.identity.name;
-        //         islogin = true;
-        //         // mainCon.refreshPool();
-        //         console.log(mainCon.identity);
-        //         mainCon.getPep();
-        //     }).catch(error => {
-        //         console.error(error)
-        //     });
-        // });
     })();
 
     function genFloat(number) {
