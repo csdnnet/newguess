@@ -1340,7 +1340,7 @@ class JewelController extends SiteController {
             $userid = $this->get_user_id();
             $result = TGameUser::getDetailInfo($userid);
             if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
+                return ['r' => 0, 'rd' => "OK", 'userid' => $userid, 'nickname' => $result['nickname'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
             }
             return ['r' => -1, 'rd' => "Get user info failed"];
         }
