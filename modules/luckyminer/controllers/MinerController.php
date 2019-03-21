@@ -109,7 +109,8 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
-            $money   = floatval($this->getRequestParam('default', 'crypto', 0));
+            $crypto  = floatval($this->getRequestParam('default', 'crypto', 0));
+            $money   = floatval($this->getRequestParam('default', 'amount', 0));
 
             if ($money < 0.5) {
                 return $ret = [
@@ -132,8 +133,12 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
-                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND userid=:userid AND crypto=:crypto";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
+                    $command->bindParam(":roundid", $roundid);
+                    $command->bindParam(":turnid", $turnid);
+                    $command->bindParam(":userid", $userid);
+                    $command->bindParam(":crypto", $crypto);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
                     $cost      = 0 - $money;
@@ -147,9 +152,9 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                         }
                     }
 
-                    $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
+                    $consumeresult = $crystalAsset->harvest($userid, $crypto, CrystalAsset::HAVEST_TYPE_PUT, $money);
                     if ($consumeresult['r'] == 0) {
-                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
+                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
                         if (!!$comresult && $comresult['status'] == $status) {
                             $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
                             $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
@@ -161,6 +166,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                                     'rd'      => 'ok',
                                     'roundid' => $roundid,
                                     'turnid'  => $turnid,
+                                    'crypto'  => $crypto,
                                     'myturn'  => [
                                         '1' => floatval($comresult['box1']),
                                         '2' => floatval($comresult['box2']),
@@ -177,13 +183,14 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $status    = TGuessJewel::STATUS_GUESSING;
                             $time      = time();
                             $sql       = "insert into  " . TGuessJewel::getTableName()
-                                    . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
-                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
+                                    . "(roundid, turnid, userid,crypto, box1, box2, box3, box4, status, ctime)
+                                         value(:roundid, :turnid, :userid,:crypto, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                             $command   = TGuessJewel::getDb()->createCommand($sql);
                             $command->bindParam(':roundid', $roundid);
                             $command->bindParam(':turnid', $turnid);
                             $command->bindParam(':userid', $userid);
+                            $command->bindParam(':crypto', $crypto);
                             $command->bindParam(':box1', $box[1]);
                             $command->bindParam(':box2', $box[2]);
                             $command->bindParam(':box3', $box[3]);
@@ -193,14 +200,19 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                             $comresult = $command->execute();
                             if ($comresult) {
                                 $status  = TGuessJewel::STATUS_GUESSING;
-                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=turnid AND userid=userid AND crypto=:crypto";
                                 $command = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $roundid);
+                                $command->bindParam(":turnid", $turnid);
+                                $command->bindParam(":userid", $userid);
+                                $command->bindParam(":crypto", $crypto);
                                 $result  = $command->queryOne();
                                 $ret     = [
                                     'r'       => 0,
                                     'rd'      => 'ok',
                                     'roundid' => $roundid,
                                     'turnid'  => $turnid,
+                                    'crypto'  => $crypto,
                                     'myturn'  => [
                                         '1' => (floatval($result['box1'])),
                                         '2' => (floatval($result['box2'])),
@@ -246,11 +258,11 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid);
+                        $asset       = $crystalAsset->getAssertByUserid($userid, $crypto);
                         if ($asset && $asset['r'] == 0) {
-                            $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
+                            $ret['amount'] = floor(floatval($asset['amount']) * 1000) / 1000;
                         } else {
-                            $ret['crypto'] = 0;
+                            $ret['amount'] = 0;
                         }
                     }
                 } else {
@@ -681,7 +693,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * @param type $cache
      * @return type
      */
-    protected function getTurn($roundid, $turnid, $cache = true) {
+    protected function getTurn($roundid, $turnid, $crypto, $cache = true) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'turn_' . $roundid . $turnid;
         if ($cache) {
@@ -693,8 +705,11 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
                     . "from " . TGuessJewel::tableName()
-                    . " where roundid={$roundid} AND turnid={$turnid}";
+                    . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
             $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $roundid);
+            $command->bindParam(":turnid", $turnid);
+            $command->bindParam(":crypto", $crypto);
             $result  = $command->queryOne();
 
             $turn = $result ?
@@ -710,7 +725,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * @param type $roundid
      * @return int
      */
-    protected function getRoundResultStatic($roundid) {
+    protected function getRoundResultStatic($roundid, $crypto) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'round_statis_' . $roundid;
         $result    = $filecache->get($key);
@@ -721,8 +736,10 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         }
         if (!$result || !$fresh) {
             $lastroundid = intval($roundid);
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$lastroundid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid and crypto=:crypto";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $lastroundid);
+            $command->bindParam(":crypto", $crypto);
             $last        = $command->queryOne();
             $lastround   = array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
             if ($last && isset($last['resultlist']) && strlen($last['resultlist']) == TGuessJewelRound::MAXROUNDID) {
@@ -732,7 +749,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
                 $lastround["3"] = substr_count($resultliststr, '3');
                 $lastround["4"] = substr_count($resultliststr, '4');
             } else {
-                $sql             = "select box1,box2 ,box3,box4,resultboxid from " . TGuessJewelRound::getTableName() . "  where roundid={$lastroundid} AND status>" . TGuessJewelRound::STATUS_GAME_SETTLEMENTED;
+                $sql             = "select resultboxid from " . TGuessJewelRound::getTableName() . "  where roundid={$lastroundid} AND status>" . TGuessJewelRound::STATUS_GAME_SETTLEMENTED;
                 $command         = TGuessJewelRound::getDb()->createCommand($sql);
                 $lastroundresult = $command->queryAll();
                 if ($lastroundresult && count($lastroundresult) > 0) {
@@ -777,7 +794,7 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
      * @param type $num
      * @return type
      */
-    protected function getToplist($userid, $roundid, $turnid, $status, $num = 2) {
+    protected function getToplist($userid, $roundid, $turnid, $crypto, $status, $num = 2) {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid, $status);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -792,8 +809,11 @@ class MinerController extends \app\modules\luckyminer\components\CMyController {
         $key       = self::GAME_NAME . __METHOD__ . $r . "_" . $t . "_" . $num;
         $top       = $filecache->get($key);
         if (!$top) {
-            $sql       = "select toplist,resultid from " . TGameGuessJewelTotal::getTableName() . " where roundid={$r} AND turnid={$t}";
+            $sql       = "select toplist,resultid from " . TGameGuessJewelTotal::getTableName() . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
             $command   = TGameGuessJewelTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $r);
+            $command->bindParam(":turnid", $t);
+            $command->bindParam(":crypto", $crypto);
             $topresult = $command->queryOne();
             if ($topresult && isset($topresult['toplist'])) {
                 $toplist = json_decode($topresult['toplist'], true);

@@ -122,8 +122,8 @@ class LotteryList extends \yii\db\ActiveRecord {
         if (self::LOTTERY_OPEN) {
             $ret     = $this->getNewItem(TRUE);
             $lottery = new Lottery();
-            $lottery->saveOrderid($ret);
-            if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_WORKING && time() > strtotime($ret['end_time'])) {
+            $over    = $lottery->saveOrderid($ret);
+            if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_WORKING && $over) {
                 $start_time  = strtotime($ret['start_time']);
                 $end_time    = strtotime($ret['end_time']);
                 $total_award = $ret['total_award'];

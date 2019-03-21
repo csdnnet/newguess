@@ -303,13 +303,14 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             try {
                 $topusers = array();
                 //获取投注量排名
-                $sql      = "select userid,sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid order by bet desc"; // limit " . self::TOP_COUNT;
+                $sql      = "select userid,crypto,sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime  group by userid,crypto order by bet desc"; // limit " . self::TOP_COUNT;
                 $alluser  = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
-                        $info       = TGameUser::getDetailInfo($user['userid']);
-                        $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
-                        $topusers[] = [
+                        $info                = TGameUser::getDetailInfo($user['userid']);
+                        $nickname            = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $crypto              = $user['crypto'];
+                        $topusers[$crypto][] = [
                             'userid'   => $user['userid'],
                             'nickname' => $nickname,
                             'bet'      => $user['bet']
@@ -319,74 +320,99 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 unset($alluser);
 
                 //排名排序
-                usort($topusers, __CLASS__ . "::topSort");
+                foreach ($topusers as $crypto => $list) {
+                    usort($list, __CLASS__ . "::topSort");
+                    $topusers[$crypto] = $list;
+                }
+
 
                 $toparray = array();
-                if ($topusers && count($topusers) > self::TOP_COUNT) {
-                    $lastuser = $topusers[self::TOP_COUNT - 1];
-                    foreach ($topusers as $i => $user) {
-                        if ($lastuser['bet'] > $user['bet']) {
-                            $lucklist[] = $topusers[$i];
-                        } else {
-                            $toparray[] = $topusers[$i];
+
+                foreach ($topusers as $crypto => $list) {
+                    if ($list && count($list) > self::TOP_COUNT) {
+                        $lastuser[$crypto] = $list[self::TOP_COUNT - 1];
+                        foreach ($list as $i => $user) {
+                            if ($lastuser[$crypto]['bet'] > $list['bet']) {
+                                $lucklist[$crypto][] = $list[$i];
+                            } else {
+                                $toparray[$crypto][] = $list[$i];
+                            }
                         }
+                    } else {
+                        $toparray[$crypto] = $list;
                     }
-                } else {
-                    $toparray = $topusers;
                 }
+
 
                 unset($topusers);
                 //排名排序
-                usort($toparray, __CLASS__ . "::topSort");
+                //    usort($toparray, __CLASS__ . "::topSort");
+                foreach ($toparray as $crypto => $list) {
+                    usort($list, __CLASS__ . "::topSort");
+                    $toparray[$crypto] = $list;
+                }
 
-                foreach ($toparray as $rank => $value) {
-                    $cost                    = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
-                    $toparray[$rank]['will'] = $cost;
+                foreach ($toparray as $crypto => $list) {
+                    foreach ($list as $rank => $value) {
+                        $cost                             = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                        $toparray[$crypto][$rank]['will'] = $cost;
+                    }
                 }
 
                 $luckuser = array();
 
-                if ((!$lucklist || !count($lucklist)) && self::LUCK_COUNT > 0) {
-                    $sql         = "select userid,sum(box1+box2+box3+box4) bet,count(turnid) count from  " . TGuessJewel::tableName()
-                            . " where ctime>=$starttime and ctime<$endtime group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
-                    $luckuserand = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                if ($lucklist && count($lucklist)) {
+                    foreach ($lucklist as $crypto => $list) {
+                        if ((!$list || !count($list)) && self::LUCK_COUNT > 0) {
+                            $sql         = "select userid,sum(box1+box2+box3+box4) bet,count(turnid) count from  " . TGuessJewel::tableName()
+                                    . " where crypto=:crypto and ctime>=:starttime and ctime<:endtime group by userid order by rand() LIMIT " . (self::LUCK_COUNT + 5);
+                            $command     = TGuessJewel::getDb()->createCommand($sql);
+                            $command->bindParam(":crypto", $crypto);
+                            $command->bindParam(":starttime", $starttime);
+                            $command->bindParam(":endtime", $endtime);
+                            $luckuserand = $command->queryAll();
 
-                    $luckusers = $luckuserand ? $luckuserand : [];
+                            $luckusers = $luckuserand ? $luckuserand : [];
 
-                    if ($luckusers && count($luckusers)) {
-                        foreach ($luckusers as $i => $user) {
-                            $not = false;
-                            foreach ($toparray as $j => $topuser) {
-                                if ($topuser['userid'] == $user['userid']) {
-                                    $not = true;
+                            if ($luckusers && count($luckusers)) {
+                                foreach ($luckusers as $i => $user) {
+                                    $not = false;
+                                    foreach ($toparray as $j => $topuser) {
+                                        if ($topuser['userid'] == $user['userid']) {
+                                            $not = true;
+                                        }
+                                    }
+                                    if (!$not && $user['count'] > 10) {
+                                        $info                = TGameUser::getDetailInfo($user['userid']);
+                                        $nickname            = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                        $luckuser[$crypto][] = array('userid'   => $user['userid'], 'nickname' => $nickname,
+                                            'bet'      => $user['bet']);
+                                    }
+                                    if (count($luckuser[$crypto]) >= self::LUCK_COUNT) {
+                                        break;
+                                    }
                                 }
                             }
-                            if (!$not && $user['count'] > 10) {
-                                $info       = TGameUser::getDetailInfo($user['userid']);
-                                $nickname   = isset($info['nickname']) ? $info['nickname'] : 'unknown';
-                                $luckuser[] = array('userid'   => $user['userid'], 'nickname' => $nickname,
-                                    'bet'      => $user['bet']);
-                            }
-                            if (count($luckuser) >= self::LUCK_COUNT) {
-                                break;
+                        } elseif ($list && count($list)) {
+                            $list       = array_slice($list, 0, 200);
+                            $luckidlist = array_rand($list, self::LUCK_COUNT);
+                            if (is_array($luckidlist)) {
+                                foreach ($luckidlist as $key => $value) {
+                                    $luckuser[$crypto][] = $list[$value];
+                                }
+                            } else {
+                                $luckuser[$crypto][] = $list[$luckidlist];
                             }
                         }
-                    }
-                } elseif ($lucklist && count($lucklist)) {
-                    $lucklist   = array_slice($lucklist, 0, 200);
-                    $luckidlist = array_rand($lucklist, self::LUCK_COUNT);
-                    if (is_array($luckidlist)) {
-                        foreach ($luckidlist as $key => $value) {
-                            $luckuser[] = $lucklist[$value];
-                        }
-                    } else {
-                        $luckuser[] = $lucklist[$luckidlist];
                     }
                 }
+
                 if ($luckuser && count($luckuser)) {
-                    foreach ($luckuser as $i => $user) {
-                        $user['luck'] = 1;
-                        $toparray[]   = $user;
+                    foreach ($luckuser as $crypto => $list) {
+                        foreach ($list as $i => $user) {
+                            $user['luck']        = 1;
+                            $toparray[$crypto][] = $user;
+                        }
                     }
                 }
 
@@ -494,11 +520,15 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
             if ($otherrow['status'] == self::STATUS_SETTLEMENT) {
                 $othertoplist = json_decode($otherrow['toplist'], true);
-                foreach ($othertoplist as $i => $user) {
-                    if (isset($user['luck']) && $user['luck'] == 1) {
-                        $luckusers[] = $user;
-                    } else {
-                        $toplist[] = $user;
+                if ($othertoplist && count($othertoplist)) {
+                    foreach ($othertoplist as $crypto => $list) {
+                        foreach ($list as $i => $user) {
+                            if (isset($user['luck']) && $user['luck'] == 1) {
+                                $luckusers[$crypto][] = $user;
+                            } else {
+                                $toplist[$crypto][] = $user;
+                            }
+                        }
                     }
                 }
             } else {
@@ -506,71 +536,83 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             }
 
             //排名排序
-            usort($toplist, __CLASS__ . "::topSort");
-
-            $result               = array_slice($toplist, 0, 10);
-            $totalcost            = 0;
-            $crystalassetinstance = CrystalAsset::getInstance();
-            if ($result && count($result)) {
-                foreach ($result as $rank => $user) {
-                    $result[$rank]['rank']    = $rank + 1;
-                    $cost                     = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
-                    $cost                     = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
-                    $r                        = $crystalassetinstance->harvest($user['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
-                    $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
-                    $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : -1;
-                    if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($user['userid'], $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-                        echo "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-                    } else {
-                        $totalcost += $cost;
-                        TGameFollow::saveFollow($user['userid'], $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
-                    }
-                    unset($result[$rank]['will']);
-                    $result[$rank]['award'] = $cost;
-                }
-            }
-            $luckuser = array();
-            if ($luckusers && count($luckusers) > 1) {
-                $luckid = array_rand($luckusers, self::LUCK_COUNT);
-                if (is_array($luckid)) {
-                    foreach ($luckid as $key => $value) {
-                        $luckuser[] = $luckusers[$value];
-                    }
-                } else {
-                    $luckuser[] = $luckusers[$luckid];
-                }
-            } elseif (count($luckusers) == 1) {
-                $luckuser = $luckusers;
+            foreach ($toplist as $crypto => $list) {
+                usort($list, __CLASS__ . "::topSort");
+                $toplist[$crypto] = $list;
             }
 
-            if ($luckuser && count($luckuser) && is_array($luckuser)) {
-                foreach ($luckuser as $id => $user) {
-                    $tmpuser            = $user;
-                    $tmpuser['luck']    = 1;
-                    $cost               = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
-                    $cost               = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
-                    $r                  = $crystalassetinstance->harvest($tmpuser['userid'], CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
-                    $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
-                    $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
-                    if ($r['r'] != 0) {
-                        TGameFollow::saveFollow($tmpuser['userid'], $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
-                        echo "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r) . "\n";
-                        CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}GXC失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
-                    } else {
-                        $totalcost += $cost;
-                        TGameFollow::saveFollow($tmpuser['userid'], $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+            foreach ($toplist as $crypto => $list) {
+                $result               = array_slice($list, 0, 10);
+                $totalcost            = 0;
+                $crystalassetinstance = CrystalAsset::getInstance();
+                if ($result && count($result)) {
+                    foreach ($result as $rank => $user) {
+                        $result[$rank]['rank']    = $rank + 1;
+                        $cost                     = isset(self::$TOP_AWARD[$rank + 1]) ? (self::$TOP_AWARD[$rank + 1]) : (self::$TOP_AWARD[count(self::$TOP_AWARD) - 1]); //获得奖励
+                        $cost                     = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
+                        $r                        = $crystalassetinstance->harvest($user['userid'], $crypto, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
+                        $result[$rank]['award']   = ($r['r'] == 0) ? $cost : 0;
+                        $result[$rank]['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : -1;
+                        if ($r['r'] != 0) {
+                            TGameFollow::saveFollow($user['userid'], $crypto, $cost, TGameFollow::TYPE_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                            echo "用户{$user['userid']}获取奖励{$cost}{$crypto}失败！缘由：" . json_encode($r) . "\n";
+                            CUtil::writeLog(__FUNCTION__, 0, "用户{$user['userid']}获取奖励{$cost}{$crypto}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                        } else {
+                            $totalcost += $cost;
+                            TGameFollow::saveFollow($user['userid'], $crypto, $cost, TGameFollow::TYPE_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                        }
+                        unset($result[$rank]['will']);
+                        $result[$rank]['award'] = $cost;
+                    }
+                }
+                $allresult[$crypto] = $result;
+            }
+
+            if ($luckusers && count($luckusers)) {
+                foreach ($luckusers as $crypto => $list) {
+                    $luckuser = array();
+                    if ($list && count($list) > 1) {
+                        $luckid = array_rand($list, self::LUCK_COUNT);
+                        if (is_array($luckid)) {
+                            foreach ($luckid as $key => $value) {
+                                $luckuser[$crypto][] = $list[$value];
+                            }
+                        } else {
+                            $luckuser[$crypto][] = $list[$luckid];
+                        }
+                    } elseif (count($list) == 1) {
+                        $luckuser[$crypto] = $list;
                     }
 
-                    unset($tmpuser['will']);
-                    $tmpuser['award'] = $cost;
-                    $result[]         = $tmpuser;
+                    if ($luckuser[$crypto] && count($luckuser[$crypto]) && is_array($luckuser[$crypto])) {
+                        foreach ($luckuser[$crypto] as $id => $user) {
+                            $tmpuser            = $user;
+                            $tmpuser['luck']    = 1;
+                            $cost               = isset(self::$LUCK_AWARD[$id + 1]) ? (self::$LUCK_AWARD[$id + 1]) : (self::$LUCK_AWARD[count(self::$LUCK_AWARD) - 1]); //获得奖励intval(self::$LUCK_AWARD[$id + 1]); //获得奖励
+                            $cost               = floor($award_total * $cost / self::AWARD_TOTAL_SCALE * 1000) / 1000;
+                            $r                  = $crystalassetinstance->harvest($tmpuser['userid'], $crypto, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
+                            $tmpuser['award']   = ($r['r'] == 0) ? $cost : 0;
+                            $tmpuser['orderid'] = ($r['r'] == 0) ? (isset($r['orderid']) ? $r['orderid'] : '') : '获取幸运奖失败！';
+                            if ($r['r'] != 0) {
+                                TGameFollow::saveFollow($tmpuser['userid'], $crypto, $cost, TGameFollow::TYPE_LUCK_AWARD_FAILED, isset($r['orderid']) ? $r['orderid'] : '');
+                                echo "用户{$tmpuser['userid']}获取幸运奖{$cost}{$crypto}失败！缘由：" . json_encode($r) . "\n";
+                                CUtil::writeLog(__FUNCTION__, 0, "用户{$tmpuser['userid']}获取幸运奖{$cost}{$crypto}失败！缘由：" . json_encode($r), 0, 'error', __METHOD__);
+                            } else {
+                                $totalcost += $cost;
+                                TGameFollow::saveFollow($tmpuser['userid'], $crypto, $cost, TGameFollow::TYPE_LUCK_AWARD, isset($r['orderid']) ? $r['orderid'] : '');
+                            }
+
+                            unset($tmpuser['will']);
+                            $tmpuser['award']     = $cost;
+                            $allresult[$crypto][] = $tmpuser;
+                        }
+                    }
                 }
             }
+
             unset($crystalassetinstance);
 
-            $settlement = json_encode($result);
+            $settlement = json_encode($allresult);
             $st         = self::STATUS_OVER;
             $st2        = self::STATUS_SETTLEMENT;
             $sql        = "update " . self::getTableName() . " set status=:status,settlement=:settlement,cost=:cost  where id=:id and status=:status2";

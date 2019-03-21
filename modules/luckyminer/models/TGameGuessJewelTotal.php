@@ -47,6 +47,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
                 $command->createTable($tableName, array(
                     'roundid'   => "int(11) NOT NULL COMMENT '轮次'",
                     'turnid'    => "int(11) NOT NULL COMMENT '局次'",
+                    'crypto'    => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'box1in'    => "decimal(20,8) DEFAULT 0 COMMENT '1号收入'",
                     'box2in'    => "decimal(20,8) DEFAULT 0 COMMENT '2号收入'",
                     'box3in'    => "decimal(20,8) DEFAULT 0 COMMENT '3号收入'",
@@ -86,9 +87,12 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
         return self::$instance;
     }
 
-    public static function getRecord($roundid, $turnid) {
-        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+    public static function getRecord($roundid, $turnid, $crypto) {
+        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid=:roundid AND turnid=:turnid AND crypto=:crypto";
         $command   = self::getDb()->createCommand($sql);
+        $command->bindParam(":roundid", $roundid);
+        $command->bindParam(":turnid", $turnid);
+        $command->bindParam(":crypto", $crypto);
         $topresult = $command->queryOne();
         return $topresult;
     }
