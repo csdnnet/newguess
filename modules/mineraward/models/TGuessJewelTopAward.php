@@ -35,22 +35,22 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     const AWARD_TOTAL_SCALE    = 5; //奖励总奖池百分比例
 
     public static $TOP_AWARD = array(//
-        '1'  => 1.5,
-        '2'  => 1,
-        '3'  => 0.5,
-        '4'  => 0.25,
-        '5'  => 0.25,
-        '6'  => 0.25,
-        '7'  => 0.25,
-        '8'  => 0.25,
-        '9'  => 0.25,
-        '10' => 0.25,
+        '1'  => 1.8, //33%
+        '2'  => 0.9, //22%
+        '3'  => 0.45, //11%
+        '4'  => 0.4, //8
+        '5'  => 0.35, //7
+        '6'  => 0.3, //6
+        '7'  => 0.25, //5
+        '8'  => 0.2, //4
+        '9'  => 0.25, //3
+        '10' => 0.1, //2
     );
 
     const LUCK_COUNT = 1;
 
     public static $LUCK_AWARD = array(
-        '1' => 0.25,
+        '1' => 0.1, //2
     );
 
     public function __construct() {
@@ -226,11 +226,11 @@ class TGuessJewelTopAward extends CGameActiveRecord {
 
     public function setToplist() {
         $gamename = TGuessJewelRound::GAME_NAME;
-        $id    = date("Ymd");
-        $hour  = date("H");
-        $today = date("w");
-        $sql   = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
-        $row   = self::getDb()->createCommand($sql)->queryOne();
+        $id       = date("Ymd");
+        $hour     = date("H");
+        $today    = date("w");
+        $sql      = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
+        $row      = self::getDb()->createCommand($sql)->queryOne();
         if (!$row) {
             $sql     = "select * from " . self::getTableName() . " where id=1";
             $row     = self::getDb()->createCommand($sql)->queryOne();

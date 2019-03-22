@@ -233,4 +233,8 @@ class SiteController extends \app\modules\mineraward\components\CMyController {
         return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2, log($param, 2) - log($param, 7) - log($param, 8)) + 3000);
     }
 
+    public function func($param) {
+        return pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2, log($param, 2) - log($param, 7) - log($param, 8));
+    }
+
 }

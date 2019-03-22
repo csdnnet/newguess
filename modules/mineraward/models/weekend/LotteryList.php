@@ -164,11 +164,11 @@ class LotteryList extends \yii\db\ActiveRecord {
                         $command->bindParam(":ctime", $start_time);
                         $command->bindParam(":etime", $end_time);
                         $command->bindParam(":crc16", $crc16);
-                        $all     = $command->queryAll();
-                        if ($all && count($all) > 0) {
-                            $count = count($all);
+                        $all1    = $command->queryAll();
+                        if ($all1 && count($all1) > 0) {
+                            $count = count($all1);
                             $award = floor($total_award * 10 / 11 / $count * 100) / 100;
-                            foreach ($all as $value) {
+                            foreach ($all1 as $value) {
                                 $item['orderid']  = $value['orderid'];
                                 $item['amount']   = $value['amount'];
                                 $item['userid']   = $value['userid'];
@@ -189,7 +189,13 @@ class LotteryList extends \yii\db\ActiveRecord {
                         $all     = $command->queryAll();
                         if ($all && count($all) > 0) {
                             $count = count($all);
-                            $award = floor($total_award / 11 / $count * 100) / 100;
+                            if (count($all1) == 0 && $count < 12) {
+                                $award = $total_award / 11;
+                            } elseif (count($all1) == 0) {
+                                $award = floor($total_award / $count * 100) / 100;
+                            } else {
+                                $award = floor($total_award / 11 / $count * 100) / 100;
+                            }
                             foreach ($all as $value) {
                                 $item['orderid']  = $value['orderid'];
                                 $item['amount']   = $value['amount'];

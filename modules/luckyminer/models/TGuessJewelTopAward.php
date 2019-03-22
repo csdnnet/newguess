@@ -627,7 +627,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         return TRUE;
     }
 
-    public function getUserBet($userid, $id = false) {
+    public function getUserBet($userid, $crypto, $id = false) {
         $id   = $id ? $id : date("Ymd");
         $hour = date("H");
         $sql  = "select status,starthour,endhour,off,day from " . self::getTableName() . " where id={$id}";
@@ -649,8 +649,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $endtime   = strtotime(date('Y-m-d ' . $endhour . ':00:00'));
 
         if ($hour >= $starthour && $status < self::STATUS_OVER && !$off) {
-            $sql  = "select sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime and userid={$userid} ";
-            $data = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+            $sql     = "select sum(box1+box2+box3+box4) bet from " . TGuessJewel::tableName() . " where ctime>=$starttime and ctime<$endtime and userid={$userid} and crypto=:crypto ";
+            $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":crypto", $crypto);
+            $data    = $command->queryOne();
             return $data['bet'];
         }
         return FALSE;

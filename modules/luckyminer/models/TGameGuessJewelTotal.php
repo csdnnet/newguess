@@ -65,7 +65,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
                     'extstr1'   => "varchar(64) COLLATE utf8_bin DEFAULT NULL",
                     'extstr2'   => "varchar(255) COLLATE utf8_bin DEFAULT NULL",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'crypto'))->execute();
             }
         }
 
