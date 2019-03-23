@@ -10,6 +10,8 @@ html, body { height: 100%; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
 .header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
+.header-rank.active { -webkit-animation: aniActicon 1s linear infinite; }
+
 .header-own-list { position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/jewel/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 30px; text-align: center; margin-left: 30px; }
@@ -165,7 +167,8 @@ html, body { height: 100%; }
 	42% { -webkit-transform: rotate(0deg); }
 	49% { -webkit-transform: rotate(-20deg); }
 	56% { -webkit-transform: rotate(0deg); }
-	100% { -webkit-transform: rotate(0deg); } }
+	100% { -webkit-transform: rotate(0deg); } 
+}
 
 .addnumbox { position: absolute; left: 0; right: 0; top: 0; font-size: 24px; color: #4fe5f7; text-shadow: 1px 1px 1px #000000,-1px 1px 1px #000000,1px -1px 1px #000000,-1px -1px 1px #000000; -webkit-animation: fadeOut .6s linear both; }
 .addnumbox .i-jewel { margin-top: -4px; width: 35px; height: 35px; }

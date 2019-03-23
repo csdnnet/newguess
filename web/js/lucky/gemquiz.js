@@ -242,6 +242,8 @@
             this.getVoucherList();
             this.getIsThereNotice();
             this.getNewBlockId();
+
+            this.getAwardStatus();
             Vue.http.options.timeout = 5000;
         },
         computed: {
