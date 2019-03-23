@@ -244,7 +244,7 @@
             this.getNewBlockId();
 
 
-
+            this.getAwardStatus();
             Vue.http.options.timeout = 5000;
         },
         mounted: function () {

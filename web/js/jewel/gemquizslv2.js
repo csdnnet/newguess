@@ -233,6 +233,8 @@
             this.getIsThereNotice();
             // this.getNewBlockId();
 
+            this.getAwardStatus();
+
             this.initGxcNodeWss();
             Vue.http.options.timeout = 5000;
         },
