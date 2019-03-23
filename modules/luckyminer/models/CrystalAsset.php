@@ -271,14 +271,14 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * 
      * @param type $userid
      * @param type $type
-     * @param type $assetCode
+     * @param type $crypto
      * @param type $amount
      * @param string $orderId
      * @param type $ext
      * @return type
      * @throws Exception
      */
-    public function harvest($userid, $type, $amount = 0, $assetCode = "GXC", $orderId = null, $ext = '') {
+    public function harvest($userid, $type, $amount = 0, $crypto = "GXC", $orderId = null, $ext = '') {
         try {
             if (abs($amount) < 0.01) {
                 return array('r' => 0, 'rd' => 'OK');
@@ -293,22 +293,22 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
             if (!$orderId) {
                 $orderId = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
             }
-            $oldamount = $this->getAmountByUserid($userid, $assetCode);
+            $oldamount = $this->getAmountByUserid($userid, $crypto);
             foreach ($this->oss_domain as $item) {
                 $aop->gatewayUrl     = "{$item}/blockcity/assetUpdate";
                 //组装系统参数appId+userId+type+assetCode+amount+timestamp+bizId
                 $params["appId"]     = $this->appid;
                 $params["userId"]    = TGameUser::getUIDByUserId($userid);
                 $params["type"]      = $type;
-                $params["assetCode"] = $assetCode;
+                $params["assetCode"] = $crypto;
                 $params["amount"]    = $amount;
                 $params["timestamp"] = time();
                 $params["bizId"]     = $orderId;
                 $result              = $aop->execute([], $params);
-                if (!$result && ($this->getAmountByUserid($userid, $assetCode) != $oldamount)) {// time out and crystal is changed
+                if (!$result && ($this->getAmountByUserid($userid, $crypto) != $oldamount)) {// time out and crystal is changed
                     break;
                 } elseif ($result && $result['code'] == 100) {
-                    $this->saveAccount($userid, $type, $amount, $orderId, 1, time());
+                    $this->saveAccount($userid, $type, $crypto, $amount, $orderId, 1, time());
                     return array('r' => 0, 'rd' => 'OK', 'orderid' => $orderId, 'trade_no' => $result['data']['trade_no']);
                 } elseif ($result && isset($result['code'])) {
                     CUtil::writeLog(__FUNCTION__, 0, 'param:' . json_encode($params) . ' result:' . json_encode($result), 1, 'error', __METHOD__);
@@ -339,7 +339,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => -1, 'rd' => $result['message']);
                 }
             }
-            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$assetCode}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
+            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");
@@ -358,10 +358,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      * @param type $ext
      * @param type $device_id
      */
-    protected function saveAccount($userid, $type = CollectRecord::ERROR, $amount, $orderid = '', $status = '', $ctime = 0) {
+    protected function saveAccount($userid, $type = CollectRecord::ERROR, $crypto, $amount, $orderid = '', $status = '', $ctime = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            CollectRecord::KeepAccount($userid, $type, $amount, $orderid, $status, $ctime);
+            CollectRecord::KeepAccount($userid, $type, $crypto, $amount, $orderid, $status, $ctime);
         } catch (Exception $exc) {
             CUtil::writeLog($func, 99, 'insert data to ' . CollectRecord::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " " . $exc->getMessage(), "出入账异常");

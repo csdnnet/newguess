@@ -52,6 +52,7 @@ class TGuessJewel extends CGameActiveRecord {
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
                     'userid'  => "int(11) NOT NULL",
+                    'crypto'  => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
                     'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
                     'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
@@ -65,19 +66,15 @@ class TGuessJewel extends CGameActiveRecord {
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid', 'crypto'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
             }
         }
         return self::$tablename = $tableName;
     }
 
-    public function transformBoxData($boxdata) {
-        return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
-    }
-
     public static function extfunc($roundid, $turnid, $resultboxid) {
-        $sql = "select userid,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
+        $sql = "select userid,crypto,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid} group by userid,crypto";
         $all = self::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $value) {
             dividend\TDividend::updateDividend($value['userid'], $value["total_push"]);

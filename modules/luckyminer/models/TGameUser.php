@@ -41,7 +41,7 @@ class TGameUser extends CGameActiveRecord {
                 'ctime'    => 'int(11) default 0',
                 'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
                 'extint'   => 'int(11) default 0',
-                'code'     => 'varchar(32) default NULL'
+                'code'     => "varchar(32) default NULL COMMENT 'share code'"
                     ), $tableOptions)->execute();
             $command->createIndex("index_userid", $logTableName, array('userid'))->execute();
         }

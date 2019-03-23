@@ -592,25 +592,20 @@ class JewelController extends SiteController {
                 $filecache = Yii::$app->redisCache;
 
                 $date      = date("Y-m-d");
-                $comresult = TGuessJewelRound::getLastResultRound();
+                $comresult = TGuessJewelRound::getLastRound();
                 if ($comresult && isset($comresult['roundid'])) {
                     $status = intval($comresult['status']);
                     $tid    = $comresult['turnid'];
                     $rid    = $comresult['roundid'];
 
                     $guessjewelconfig = TGameConfig::getConfig(self::GAME_NAME);
-                    if (!$guessjewelconfig || !$guessjewelconfig['status']) {
+                    if ($status < TGuessJewelRound::STATUS_GUESSING && (!$guessjewelconfig || !$guessjewelconfig['status'])) {
                         $ret = ['r' => -2, 'rd' => "系统正在维护"];
                         return $ret;
                     } else {
                         $lastsult = $comresult;
                         if ($status < TGuessJewelRound::STATUS_GUESSING) {
-                            $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
-                            $r = ($comresult['turnid'] == 1) ? ($comresult['roundid'] - 1) : $comresult['roundid'];
-
-                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid={$r} AND turnid={$t}";
-                            $command  = TGuessJewelRound::getDb()->createCommand($sql);
-                            $lastsult = $command->queryOne();
+                            $lastsult = TGuessJewelRound::getLastResultRound();
                         }
                         $status   = intval($lastsult['status']);
                         $tid      = $lastsult['turnid'];
@@ -1082,8 +1077,8 @@ class JewelController extends SiteController {
                 return $ret;
             }
             try {
-                $ret['r']  = 0;
-                $ret['rd'] = "ok";
+                $ret['r']   = 0;
+                $ret['rd']  = "ok";
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();

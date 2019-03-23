@@ -18,6 +18,7 @@ use yii\base\Exception;
 class TGuessJewelRound extends CGameActiveRecord {
 
     const GAME_NAME = "mineraward";
+    
     /**
      * @return string the associated database table name
      */
@@ -55,10 +56,6 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
                     'box4chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box4 概率'",
-                    'box1'               => "decimal(20,8) DEFAULT 0",
-                    'box2'               => "decimal(20,8) DEFAULT 0",
-                    'box3'               => "decimal(20,8) DEFAULT 0",
-                    'box4'               => "decimal(20,8) DEFAULT 0",
                     'mul1'               => "int(11) DEFAULT NULL",
                     'mul2'               => "int(11) DEFAULT NULL",
                     'mul3'               => "int(11) DEFAULT NULL",

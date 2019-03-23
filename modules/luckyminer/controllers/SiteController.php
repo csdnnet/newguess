@@ -53,7 +53,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
      * @param type $cache
      * @return type
      */
-    protected function getTurn($roundid, $turnid, $cache = true) {
+    protected function getTurn($roundid, $turnid, $crypto, $cache = true) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'turn_' . $roundid . $turnid;
         if ($cache) {
@@ -65,12 +65,16 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
                     . "from " . TGuessJewel::tableName()
-                    . " where roundid={$roundid} AND turnid={$turnid}";
+                    . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
             $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $roundid);
+            $command->bindParam(":turnid", $turnid);
+            $command->bindParam(":crypto", $crypto);
             $result  = $command->queryOne();
 
             $turn = $result ?
-                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']),
+                '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
             $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
         }
         return $turn;
@@ -81,7 +85,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
      * @param type $roundid
      * @return int
      */
-    protected function getRoundResultStatic($roundid) {
+    protected function getRoundResultStatic($roundid, $crypto) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'round_statis_' . $roundid;
         $result    = $filecache->get($key);
@@ -92,8 +96,10 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
         }
         if (!$result || !$fresh) {
             $lastroundid = intval($roundid);
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$lastroundid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid and crypto=:crypto";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $lastroundid);
+            $command->bindParam(":crypto", $crypto);
             $last        = $command->queryOne();
             $lastround   = array('1' => 0, '2' => 0, '3' => 0, '4' => 0);
             if ($last && isset($last['resultlist']) && strlen($last['resultlist']) == TGuessJewelRound::MAXROUNDID) {
@@ -103,7 +109,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                 $lastround["3"] = substr_count($resultliststr, '3');
                 $lastround["4"] = substr_count($resultliststr, '4');
             } else {
-                $sql             = "select box1,box2 ,box3,box4,resultboxid from " . TGuessJewelRound::getTableName() . "  where roundid={$lastroundid} AND status>" . TGuessJewelRound::STATUS_GAME_SETTLEMENTED;
+                $sql             = "select resultboxid from " . TGuessJewelRound::getTableName() . "  where roundid={$lastroundid} AND status>" . TGuessJewelRound::STATUS_GAME_SETTLEMENTED;
                 $command         = TGuessJewelRound::getDb()->createCommand($sql);
                 $lastroundresult = $command->queryAll();
                 if ($lastroundresult && count($lastroundresult) > 0) {
@@ -148,7 +154,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
      * @param type $num
      * @return type
      */
-    protected function getToplist($userid, $roundid, $turnid, $status, $num = 2) {
+    protected function getToplist($userid, $roundid, $turnid, $crypto, $status, $num = 2) {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid, $status);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -163,8 +169,11 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
         $key       = self::GAME_NAME . __METHOD__ . $r . "_" . $t . "_" . $num;
         $top       = $filecache->get($key);
         if (!$top) {
-            $sql       = "select toplist,resultid from " . TGameGuessJewelTotal::getTableName() . " where roundid={$r} AND turnid={$t}";
+            $sql       = "select toplist,resultid from " . TGameGuessJewelTotal::getTableName() . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
             $command   = TGameGuessJewelTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $r);
+            $command->bindParam(":turnid", $t);
+            $command->bindParam(":crypto", $crypto);
             $topresult = $command->queryOne();
             if ($topresult && isset($topresult['toplist'])) {
                 $toplist = json_decode($topresult['toplist'], true);
@@ -174,7 +183,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                             $info             = GXCApi::getUserInfo($item['userid']);
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -184,14 +193,20 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                     }
                 }
             } else {
-                $sql     = "select MAX(box{$round['resultboxid']}) max from " . TGuessJewel::getTableName() . " where roundid={$r} AND turnid={$t}";
+                $sql     = "select MAX(box{$round['resultboxid']}) max from " . TGuessJewel::getTableName() . "  where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
                 $command = TGuessJewel::getDb()->createCommand($sql);
+                $command->bindParam(":roundid", $r);
+                $command->bindParam(":turnid", $t);
+                $command->bindParam(":crypto", $crypto);
                 $max     = $command->queryOne();
                 $maxid   = $max ? floatval($max['max']) : 0;
 
                 $sql       = "select userid,box{$round['resultboxid']} from " . TGuessJewel::getTableName()
-                        . " where roundid={$r} AND turnid={$t} AND box{$round['resultboxid']} ={$maxid} ";
+                        . " where roundid=:roundid AND turnid=:turnid AND box{$round['resultboxid']} ={$maxid} and crypto=:crypto ";
                 $command   = TGuessJewel::getDb()->createCommand($sql);
+                $command->bindParam(":roundid", $r);
+                $command->bindParam(":turnid", $t);
+                $command->bindParam(":crypto", $crypto);
                 $topresult = $command->queryAll();
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
@@ -200,7 +215,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                             $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * intval($round["resultmul"]) * 1000) / 1000;
+                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }

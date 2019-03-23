@@ -76,6 +76,11 @@ class Lottery extends \yii\db\ActiveRecord {
         return self::$instance;
     }
 
+    /**
+     * 
+     * @param type $item
+     * @return boolean  
+     */
     public function saveOrderid($item) {
         if (self::LOTTERY_OPEN) {
             $ret = $item;
@@ -87,6 +92,18 @@ class Lottery extends \yii\db\ActiveRecord {
                 if ($r) {
                     $bgorderid = $r['orderid'];
                 }
+
+                $status  = TGuessJewelRound::STATUS_GAME_OVER;
+                $sql     = "select * from " . TGuessJewelRound::tableName() . " where ctime>:ctime  and status=:status order by ctime asc limit 1";
+                $command = TGuessJewelRound::getDb()->createCommand($sql);
+                $command->bindParam(":ctime", $end_time);
+                $command->bindParam(":status", $status);
+                $round   = $command->queryOne();
+
+                if ($round) {
+                    $end_time = $round['ctime'];
+                }
+
                 $sql = "select * from " . CollectRecord::tableName()
                         . " where ctime>={$start_time} and ctime<={$end_time} and type=" . CrystalAsset::HAVEST_TYPE_PUT . ($bgorderid ? " and orderid>'{$bgorderid}'" : "");
                 $all = CollectRecord::getDb()->createCommand($sql)->queryAll();
@@ -105,7 +122,9 @@ class Lottery extends \yii\db\ActiveRecord {
                     $command->bindParam(":ctime", $ctime);
                     $command->execute();
                 }
-                return true;
+                if (!!$round) {
+                    return true;
+                }
             }
         }
         return false;

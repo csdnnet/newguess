@@ -681,6 +681,22 @@
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
+
+                                if (self.isRe) {
+                                    _topData = data.top || {};
+                                    var userid = _topData.minerid || "";
+                                    _godNum = _topData.god || 0;
+                                    if (userid.length > 1) {
+                                        _useridList = userid[0] + '等' + userid.length + '人';
+                                    } else {
+                                        _useridList = userid[0] || "";
+                                    }
+                                    if (genFloat(_godNum) > 0.1) {
+                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
+                                    } else {
+                                        self.textNotice = '上局无人猜中';
+                                    }
+                                }
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -707,22 +723,9 @@
                                     case - 2:
                                         self.isTimeDown = false;
                                         if (self.isRe) {
-                                            _topData = data.top || {};
-                                            var userid = _topData.minerid || "";
-                                            _godNum = _topData.god || 0;
-                                            if (userid.length > 1) {
-                                                _useridList = userid[0] + '等' + userid.length + '人';
-                                            } else {
-                                                _useridList = userid[0] || "";
-                                            }
                                             self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
                                             self.gem();
-                                            if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
-                                            } else {
-                                                self.textNotice = '上局无人猜中';
-                                            }
                                             self.isRe = false;
                                         }
                                         /*判断是否系统维护中*/
@@ -744,6 +747,8 @@
                                 if (self.sta <= 1 || self.sta >= 3) {
                                     self.pool = data.pool || 0;
                                 }
+
+
                                 break;
                             case - 501:
                             case 403:   // 操作频繁

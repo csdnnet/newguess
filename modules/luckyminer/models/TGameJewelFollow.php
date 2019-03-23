@@ -42,6 +42,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'roundid' => 'int(11) NOT NULL ',
                     'turnid'  => 'int(11) NOT NULL',
                     'userid'  => 'int(11) NOT NULL ',
+                    'crypto'  => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'type'    => "int(11) DEFAULT '1'",
                     'cost'    => 'decimal(20,8) default 0',
                     'des'     => 'text CHARACTER SET utf8 ',
@@ -85,7 +86,7 @@ class TGameJewelFollow extends CGameActiveRecord {
         self::TYPE_AWARD_SHARED => '邀请奖励',
     );
 
-    public static function saveFollow($roundid, $turnid, $userid, $number, $type = 0, $orderid = -1, $extint = 0) {
+    public static function saveFollow($roundid, $turnid, $userid, $crypto, $number, $type = 0, $orderid = -1, $extint = 0) {
         $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');

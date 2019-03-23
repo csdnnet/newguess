@@ -61,10 +61,11 @@ class VoucherController extends SiteController {
     }
 
     public function actionClick() {
-        $start = microtime(true);
-        $time  = time();
-        $ret   = $this->authCheck(self::GAME_NAME);
-        $id    = intval($this->getRequestParam('default', 'clickid', 0));
+        $start  = microtime(true);
+        $time   = time();
+        $ret    = $this->authCheck(self::GAME_NAME);
+        $id     = intval($this->getRequestParam('default', 'clickid', 0));
+        $crypto = CUtil::getRequestParam('default', 'crypto', 0);
         if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
@@ -72,7 +73,7 @@ class VoucherController extends SiteController {
 
             $userid = $this->get_user_id();
 
-            $voucher = VoucherList::getVoucherByCode($vcode);
+            $voucher = VoucherList::getVoucherByCode($vcode, $crypto);
             $money   = $voucher['amount'];
             try {
                 $sql        = "select status,start_block,expire_block_no,cost from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
@@ -84,7 +85,7 @@ class VoucherController extends SiteController {
                 $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
-                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                    $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} and crypto='{$crypto}'";
                     $command   = TGuessJewel::getDb()->createCommand($sql);
                     $comresult = $command->queryOne();
                     $money     = floor($money * 1000) / 1000;
@@ -99,7 +100,7 @@ class VoucherController extends SiteController {
                             ];
                         }
                         $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                        $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} and crypto='{$crypto}'";
                         $command               = TGuessJewel::getDb()->createCommand($sql);
                         $result                = $command->execute();
                         if ($result) {
@@ -108,6 +109,7 @@ class VoucherController extends SiteController {
                                 'rd'      => 'ok',
                                 'roundid' => $roundid,
                                 'turnid'  => $turnid,
+                                'crypto'  => $crypto,
                                 'myturn'  => [
                                     '1' => floatval($comresult['box1']),
                                     '2' => floatval($comresult['box2']),
@@ -119,7 +121,7 @@ class VoucherController extends SiteController {
                             $ret = ['r' => 99, 'rd' => '网络异常1，请稍候再试'];
                         }
                     } elseif (!$comresult) {
-                        $v = VoucherList::updateVCodeForUse($userid, $vcode);
+                        $v = VoucherList::updateVCodeForUse($userid, $crypto, $vcode);
                         if (!$v) {
                             return $ret = [
                                 'r'  => -1,
@@ -131,13 +133,14 @@ class VoucherController extends SiteController {
                         $status    = TGuessJewel::STATUS_GUESSING;
                         $time      = time();
                         $sql       = "insert into  " . TGuessJewel::getTableName()
-                                . "(roundid, turnid, userid, box1, box2, box3, box4, status, ctime)
-                                         value(:roundid, :turnid, :userid, :box1, :box2, :box3, :box4, :status, :ctime)
+                                . "(roundid, turnid, userid,crypto, box1, box2, box3, box4, status, ctime)
+                                         value(:roundid, :turnid, :userid,:crypto, :box1, :box2, :box3, :box4, :status, :ctime)
                                          ON DUPLICATE KEY UPDATE  box{$id}=box{$id}+{$money}";
                         $command   = TGuessJewel::getDb()->createCommand($sql);
                         $command->bindParam(':roundid', $roundid);
                         $command->bindParam(':turnid', $turnid);
                         $command->bindParam(':userid', $userid);
+                        $command->bindParam(':crypto', $crypto);
                         $command->bindParam(':box1', $box[1]);
                         $command->bindParam(':box2', $box[2]);
                         $command->bindParam(':box3', $box[3]);
@@ -147,7 +150,7 @@ class VoucherController extends SiteController {
                         $comresult = $command->execute();
                         if ($comresult) {
                             $status  = TGuessJewel::STATUS_GUESSING;
-                            $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                            $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} and crypto='{$crypto}";
                             $command = TGuessJewel::getDb()->createCommand($sql);
                             $result  = $command->queryOne();
                             $ret     = [
@@ -155,6 +158,7 @@ class VoucherController extends SiteController {
                                 'rd'      => 'ok',
                                 'roundid' => $roundid,
                                 'turnid'  => $turnid,
+                                'crypto'  => $crypto,
                                 'myturn'  => [
                                     '1' => (floatval($result['box1'])),
                                     '2' => (floatval($result['box2'])),
@@ -189,8 +193,8 @@ class VoucherController extends SiteController {
 
 
                     if ($ret['r'] === 0) {
-                        $ret['turn'] = $this->getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid);
+                        $ret['turn'] = $this->getTurn($roundid, $turnid, $crypto, false); //turn
+                        $asset       = $crystalAsset->getAssertByUserid($userid, $crypto);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
                         } else {
@@ -250,11 +254,12 @@ class VoucherController extends SiteController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $r = VoucherList::isWorking();
+            $crypto = CUtil::getRequestParam('default', 'crypto', 0);
+            $r      = VoucherList::isWorking();
             if (!$r) {
                 return ['r' => -1, 'rd' => '活动未开始'];
             }
-            $has = VoucherList::getVoucherByUserId($user_id);
+            $has = VoucherList::getVoucherByUserId($user_id, $crypto);
             if (!$has) {
                 return ['r' => 0, 'rd' => 'OK'];
             }
@@ -277,10 +282,11 @@ class VoucherController extends SiteController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $list    = VoucherList::getListByUserId($user_id);
-            $can_use = 0;//VoucherList::dateUsed($user_id) ? 0 : 1;
-	    $time = time();
-            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>".$time;
+            $crypto  = CUtil::getRequestParam('default', 'crypto', 0);
+            $list    = VoucherList::getListByUserId($user_id, $crypto);
+            $can_use = 0; //VoucherList::dateUsed($user_id) ? 0 : 1;
+            $time    = time();
+            $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and crypto='{$crypto}' and status=0 and expire>" . $time;
             $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
             if (!$history || count($history) < 1) {
                 $can_use = 0;
@@ -304,8 +310,9 @@ class VoucherController extends SiteController {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $result = VoucherList::getVoucher($user_id);
-            $has    = VoucherList::getVoucherByUserId($user_id);
+            $crypto = CUtil::getRequestParam('default', 'crypto', 0);
+            $result = VoucherList::getVoucher($user_id, $crypto);
+            $has    = VoucherList::getVoucherByUserId($user_id, $crypto);
             if ($result) {
                 return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
             } else {
