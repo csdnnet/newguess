@@ -43,7 +43,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         '6'  => 0.3, //6
         '7'  => 0.25, //5
         '8'  => 0.2, //4
-        '9'  => 0.25, //3
+        '9'  => 0.15, //3
         '10' => 0.1, //2
     );
 
