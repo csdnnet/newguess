@@ -580,12 +580,12 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                     <div class="g-pop-rank-title">活动</div>
                     <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
                     <ul>
-                        <li :class="activeId===1?'active':''">
+                        <li :class="activeIdList[1]?'active':''">
                             <div class="act-list-mark"><i></i><span>进行中</span></div>
                             <span>龙虎榜</span>
                             <a @click="showRankPop">进入</a>
                         </li>
-                        <li :class="activeId===2?'active':''">
+                        <li :class="activeIdList[2]?'active':''">
                             <div class="act-list-mark"><i></i><span>进行中</span></div>
                             <span>幸运周日</span>
                             <a @click="showActPop">进入</a>
