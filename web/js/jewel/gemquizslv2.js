@@ -175,7 +175,7 @@
             isShowNoticeRedDot: false,
             isShowActPop: false,
             isNoSupportWs: false,
-	    isShowActListPop: false,
+	          isShowActListPop: false,
 	    
             /** [game text] */
             textPoptip: '',

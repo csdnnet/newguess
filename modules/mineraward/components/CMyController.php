@@ -98,32 +98,56 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
         $agent        = $this->getRequestParam('get', 'agent', null);
-        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $access_token = CUtil::getRequestParam('cookie', 'token', null);
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
         $shared       = CUtil::getRequestParam('cookie', 'shared', 0);
         $shared       = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+        $user_id      = CUtil::getRequestParam('cookie', 'userId', 0);
 
+        $cache = Yii::$app->redisCache;
+        $key   = __METHOD__ . "_" . $access_token;
         if (!$access_token) {
             return ['r' => 403, 'rd' => '请登录'];
         }
-        $info = GXCApi::getCheckToken($access_token, $agent);
-        if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-            return ['r' => 403, 'rd' => '登录态失效'];
-        }
-        
-        $uid  = $info["data"]["userId"];
-        $uuid = $info["data"]["uuid"];
-        if (!$uid) {
-            return ['r' => 403, 'rd' => '登录态失效'];
+
+        $info = $cache->get($key);
+
+        if ($access_token && !$agent && $info && $info['userId'] == $user_id) {
+            return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
         }
 
-        $user_id = TGameUser::getUserIdByUID($uid);
-        $shared  = 0;
-        if (!$user_id) {
-            TGameUser::updateGameUser($uid, $uuid, $shared);
-            $user_id = TGameUser::getUserIdByUID($uid);
+        if ($access_token && $agent) {
+            $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
         }
-        if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
+
+        if ($info && $user_id != $info['userId']) {
+            return ['r' => 403, 'rd' => '请登录'];
+        }
+
+        if (!$info || $agent) {
+            $tokenInfo = GXCApi::getCheckToken($access_token, "blockcity");
+            if (!$tokenInfo || !($tokenInfo["code"] == 100)) {
+                return ['r' => 403, 'rd' => '登录态失效'];
+            }
+
+            $uid  = $tokenInfo["data"]["userId"];
+            $uuid = $tokenInfo["data"]["uuid"];
+            if (!$uid) {
+                return ['r' => 403, 'rd' => '登录态失效'];
+            }
+            $user_id = TGameUser::getUserIdByUID($uid);
+            if (!$user_id) {
+                TGameUser::updateGameUser($uid, $uuid, $shared);
+                $user_id = TGameUser::getUserIdByUID($uid);
+            }
+            $info           = [];
+            $info['uid']    = $uid;
+            $info['uuid']   = $uuid;
+            $info['token']  = $access_token;
+            $info['userId'] = $user_id;
+
+            $cache->set($key, $info, 30 * 24 * 60 * 60);
+
             Yii::$app->response->cookies->add(new \yii\web\Cookie([
                 'name'     => "userId",
                 'value'    => $user_id,
@@ -134,12 +158,8 @@ class CMyController extends Controller {
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
         }
-        
-        if ($agent) {
-            $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
-        }
 
-        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $info['userId']);
     }
 
     protected function authCheck($gamename = null) {
