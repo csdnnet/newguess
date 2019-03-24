@@ -97,11 +97,12 @@ class CMyController extends Controller {
      * @return array('iRet' => 0, 'sMsg' => 'ok', 'userid' => $user_id)
      */
     protected function checkAccess() {
-        $agent        = $this->getRequestParam('get', 'agent', null);
+        $agent  = $this->getRequestParam('get', 'agent', null);
+        $debug  = CUtil::getRequestParam('get', 'debug', 0);
+        $shared = CUtil::getRequestParam('cookie', 'shared', 0);
+        $shared = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+
         $access_token = CUtil::getRequestParam('cookie', 'token', null);
-        $debug        = CUtil::getRequestParam('get', 'debug', 0);
-        $shared       = CUtil::getRequestParam('cookie', 'shared', 0);
-        $shared       = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
         $user_id      = CUtil::getRequestParam('cookie', 'userId', 0);
 
         $cache = Yii::$app->redisCache;
@@ -114,10 +115,6 @@ class CMyController extends Controller {
 
         if ($access_token && !$agent && $info && $info['userId'] == $user_id) {
             return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $info['userId']);
-        }
-
-        if ($access_token && $agent) {
-            $this->redirect("/mineraward/jewel/gemquiz" . ($shared ? "?shared={$shared}" : ""));
         }
 
         if ($info && $user_id != $info['userId']) {
@@ -158,7 +155,7 @@ class CMyController extends Controller {
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
         }
-
+        
         return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $info['userId']);
     }
 
