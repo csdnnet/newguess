@@ -680,7 +680,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                                     </tr>
                                 </tbody>
                             </table>
-                            <p v-html="weekList.length>0?'用户流水':''"></p>
+                            <p v-html="weekList.length>0?'流水记录':''"></p>
                             <table v-show="weekList.length>0">
                                 <thead>
                                     <tr>
@@ -707,7 +707,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                                 <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                                 <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
                                 <dd>5.当期奖励未分完，则剩余奖励加入下期活动。</dd>
-                                <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则第一类的中奖ID分享所有奖励，否则，第二类中奖ID分享5000GXC，第一类中奖ID分享500GXC，如果没用第二类中奖，则第一类ID如果小于12个，则每个ID独享500GXC，如果大于等于12个，则所有ID共同分享5500GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
+                                <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享5000GXC，第一类中奖ID分享500GXC，如果没用第二类中奖，则第一类ID如果小于12个，则每个ID独享500GXC，如果大于等于12个，则所有ID共同分享5500GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
             <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
                 <div class="g-popwp">
                     <div class="g-pop-main">

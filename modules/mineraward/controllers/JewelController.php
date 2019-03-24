@@ -585,27 +585,29 @@ class JewelController extends SiteController {
                 $filecache = Yii::$app->redisCache;
 
                 $date = date("Y-m-d");
-//
-//                $key     = __METHOD__ . "_reback0318_" . $userid;
-//                $voucher = $filecache->get($key);
-//                if (!$voucher) {
-//                    $voucher['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
-//                    $filecache->set($key, $voucher, 30 * 24 * 60 * 60);
-//                    $list = [
-//                        68361 => 2357.59, 65966 => 817.26, 76147 => 447.42, 66323 => 441.15,
-//                        82282 => 399.54, 82601 => 236.77, 67005 => 190.47, 73241 => 155.485, 77181 => 143.60,
-//                        69560 => 101, 92066 => 41.11, 67243 => 31.97, 75824 => 23.06, 68253 => 16.80, 73326 => 14.89, 89854 => 12.63,
-//                        92225 => 12.13, 91902 => 10, 73861 => 9.99, 86835 => 7.57, 66038 => 5,
-//                        83189 => 3.06, 92269 => 3, 76534 => 2.91, 85008 => 1.88, 91062 => 1.78,
-//                        92296 => 1.71, 70143 => 1.18, 91416 => 1, 80105 => 0.5,
-//                    ];
-//                    if (isset($list[$userid])) {
-//                        $crystalAsset = CrystalAsset::getInstance();
-//                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $list[$userid]);
-//                        $ret          = ['r' => 100, 'rd' => "3月18日至19日凌晨多次出现网络异常，经排查为后台服务器网络异常导致，给各位玩家带来了不好的体验，实在抱歉！现决定对今日上午10点至暂停维护阶段有亏损的玩家进行回滚补偿，经统计，应补偿您{$list[$userid]}GXC，点击确定查收"];
-//                        return $ret;
-//                    }
-//                }
+
+                $key     = __METHOD__ . "_reback0322_" . $userid;
+                $voucher = $filecache->get($key);
+                if (!$voucher) {
+                    $voucher['expire'] = strtotime(date("Y-m-d") . " 00:00:00");
+                    $filecache->set($key, $voucher, 30 * 24 * 60 * 60);
+                    $list              = [
+                        86983 => 1231.34, 68970 => 545.82, 82282 => 520.54, 66136 => 506.09, 73824 => 327.34, 66957 => 300.716, 92225 => 260.35,
+                        89664 => 200.01, 66293 => 190.594, 92030 => 172.579, 77181 => 132.219, 67483 => 115.22, 90049 => 95.384, 67005 => 92.996,
+                        86835 => 56.427, 66160 => 52.321, 65966 => 51.5, 69912 => 43, 67243 => 41.99, 71771 => 40.308, 91458 => 34.83, 71754 => 26,
+                        89854 => 22.91, 90007 => 22.191, 66114 => 20, 84168 => 19.955, 91294 => 19, 90174 => 17.18, 68253 => 16.807, 67242 => 13.666,
+                        73068 => 10.646, 91115 => 10.331, 85008 => 10.012, 73861 => 10, 89655 => 9.702, 92452 => 8.665, 92496 => 7.92, 90423 => 5.5,
+                        92552 => 2.56, 67564 => 1.5, 86904 => 1.27, 79774 => 1, 90961 => 1, 68267 => 1, 90894 => 0.8, 87806 => 0.5, 91259 => 0.03
+                    ];
+                    if (isset($list[$userid])) {
+                        $cost         = floor($list[$userid] * 100) / 100;
+                        $crystalAsset = CrystalAsset::getInstance();
+                        $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
+                        $ret          = ['r'  => 100, 'rd' => "由于用户鉴权接口对接布洛克城的连接'网络异常'频繁发生，时常无法连接布洛克城用户态验证服务器，导致用户经常被踢出去需要重新授权，甚至经常授权无法通过，对游戏体验造成了非常不好的影响。
+经过连续两天加班加点的寻找方法策略，目前已经应用了新的权限验证机制，由于该问题造成的影响，深表歉意！同时，由于20日之前发生频率较低，而20日频率突然升高，权衡利弊决定对3月20日所有有亏损的玩家进行回滚补偿，经统计，应补偿您{$cost}GXC，点击确定查收"];
+                        return $ret;
+                    }
+                }
 
                 $comresult = TGuessJewelRound::getLastRound();
 
@@ -1301,7 +1303,10 @@ class JewelController extends SiteController {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $ret    = [];
+            $ret    = array(
+                'r'  => 0,
+                'rd' => 'ok',
+            );
             $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
             $crypto = floor($crypto * 1000) / 1000;
             if ($crypto < 1) {
@@ -1336,7 +1341,10 @@ class JewelController extends SiteController {
     public function actionGetUserinfo() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $ret    = [];
+            $ret    = array(
+                'r'  => 0,
+                'rd' => 'ok',
+            );
             $userid = $this->get_user_id();
             $result = TGameUser::getDetailInfo($userid);
             if ($result) {
@@ -1350,7 +1358,10 @@ class JewelController extends SiteController {
     public function actionGetCode() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
-            $ret    = [];
+            $ret    = array(
+                'r'  => 0,
+                'rd' => 'ok',
+            );
             $userid = $this->get_user_id();
             $code   = TGameUser::getSharedCodeByUserid($userid);
             if ($code) {
