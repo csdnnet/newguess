@@ -112,6 +112,7 @@
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
+            activeId: null,
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -185,6 +186,7 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isShowActPop: false,
+            isShowActListPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -244,6 +246,7 @@
             this.getNewBlockId();
 
             this.getAwardStatus();
+            this.getWeekWorking();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -971,8 +974,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.activeId = 1;
                                     self.getAward();
                                 } else {
+                                    if(self.activeId === 1) self.activeId = null;
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1052,6 +1057,9 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
+                            if(self.activeId === 2) self.activeId = null;
+                        } else {
+                            self.activeId = 2;
                         }
                     },
                         function (err) {

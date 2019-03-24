@@ -429,12 +429,25 @@ html, body { height: 100%; }
 .g-pop-rank th { color: #666666; }
 .g-pop-rank td { color: #333333; }
 .g-pop-rank .row-cell-x { height: 60px; line-height: 60px; position: relative; width: 300px; word-wrap: break-word; }
-.g-pop-rank-title { position: relative; height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; border-radius: 10px 10px 0 0; }
+.g-pop-rank-title { position: relative; height: 88px; color: #ffffff; background-color: #4e92f7; line-height: 88px; font-size: 34px; width: 100%; text-align: center; }
 .g-pop-rank-con { background-color: #ffffff; text-align: center; font-size: 26px; }
 .g-pop-rank-con p { height: auto; word-wrap: break-word; word-break: break-all; overflow: hidden; line-height: 50px; padding: 0 5px; }
 .g-pop-rank-con p:nth-child(n) { background-color: #f2f4f7; }
 .g-pop-rank-con p:nth-child(2n) { background-color: #ffffff; }
 .color-4E92F7 { color: #4e92f7!important; }
+
+/** .g-pop-actlist **/
+.g-pop-actlist { width: 690px; height: 350px; font-size: 22px; background-color: #e4eaeb; }
+.g-pop-actlist ul { width: 100%; margin-top: 20px; }
+.g-pop-actlist li { height: 100px; font-size: 22px; color: #000; line-height: 100px; padding: 0 30px; position: relative; box-shadow: 0px 6px 10px #b0b5b6; background-color: #fff; margin: 0 0 20px 0; }
+.g-pop-actlist li .act-list-mark { display: none;}
+.g-pop-actlist li.active .act-list-mark { display: block;}
+.g-pop-actlist li.active .act-list-mark i { display: inline-block; position: absolute; left: 0; width: 70px; height: 70px; background: url(/img/public/mark_red.png) no-repeat left; background-size: 100% 100%;  }
+.g-pop-actlist li.active .act-list-mark span { display: inline-block; position: absolute; left: 0;  transform: rotate(-45deg); color: #fff; font-size: 14px; width: 60px; height: 40px; line-height: 40px; }
+
+.g-pop-actlist li span{ font-size: 26px; }
+.g-pop-actlist li a { float:right; display: inline-block; background-color: #4e92f7; width: 120px; height: 70px;  line-height: 70px; text-align: center; color: #fff; margin: 15px 0; border-radius: 5px; }
+
 /*wzk*/
 .configScroll::-webkit-scrollbar { width: 4px; height: 4px; }
 .configScroll::-webkit-scrollbar-thumb { border-radius: 5px; box-shadow: inset 0 0 5px rgba(0,0,0,.2); background: rgba(21,73,61,.7); }
