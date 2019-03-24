@@ -465,7 +465,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     }
 
     public function settelment($id) {
-        $gamename = TGuessJewelRound::GAME_NAME;
         $dateid   = $id;
         $status   = self::STATUS_SETTLEMENT;
 
@@ -476,16 +475,15 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $r       = $command->execute();
 
         if ($r) {
-            $guessjewelconfig = TGameConfig::getConfig($gamename);
+            $guessjewelconfig = TGameConfig::getConfig();
             $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
 
             $award_total = floatval($pool * self::AWARD_TOTAL_SCALE / 100 * 1000) / 1000;
 
             try {
                 $transaction = TGameConfig::getDb()->beginTransaction();
-                $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total} WHERE trim(name)=:gamename";
+                $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total}";
                 $command     = TGameConfig::getDb()->createCommand($sql);
-                $command->bindParam(":gamename", $gamename);
                 $command->execute();
                 $transaction->commit();
             } catch (Exception $ex) {

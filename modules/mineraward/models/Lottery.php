@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\mineraward\models\weekend;
+namespace app\modules\mineraward\models;
 
 use Yii;
 use yii\base\Exception;
@@ -105,7 +105,7 @@ class Lottery extends \yii\db\ActiveRecord {
                 }
 
                 $sql = "select * from " . CollectRecord::tableName()
-                        . " where ctime>={$start_time} and ctime<={$end_time} and type=" . CrystalAsset::HAVEST_TYPE_PUT . ($bgorderid ? " and orderid>'{$bgorderid}'" : "");
+                        . " where ctime>={$start_time} and ctime<={$end_time} and amount>=1 and type=" . CrystalAsset::HAVEST_TYPE_PUT . ($bgorderid ? " and orderid>'{$bgorderid}'" : "");
                 $all = CollectRecord::getDb()->createCommand($sql)->queryAll();
                 foreach ($all as $value) {
                     $orderid = $value['orderid'];

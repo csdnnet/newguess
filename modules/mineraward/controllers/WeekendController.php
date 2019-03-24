@@ -13,8 +13,8 @@ use app\models\CUtil;
 use Yii;
 use app\modules\mineraward\components\CFrequency;
 use yii\data\Pagination;
-use app\modules\mineraward\models\weekend\Lottery;
-use app\modules\mineraward\models\weekend\LotteryList;
+use app\modules\mineraward\models\Lottery;
+use app\modules\mineraward\models\LotteryList;
 
 class WeekendController extends \app\modules\mineraward\controllers\SiteController {
 

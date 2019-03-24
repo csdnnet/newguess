@@ -59,7 +59,7 @@ class Notice extends \yii\db\ActiveRecord {
                 $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                 $str      .= $nickname . "[{$value}]    ";
             }
-            $cache->set(__METHOD__, $str, 60);
+            $cache->set(__METHOD__, $str, 24*60*60*60);
         }
         return $str;
     }

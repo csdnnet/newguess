@@ -810,9 +810,10 @@ class MinerawardController extends Controller {
                 unset($crystalassetinstance);
             }
 
-            $lottery = new \app\modules\mineraward\models\weekend\LotteryList();
+            $lottery = new \app\modules\mineraward\models\LotteryList();
             $lottery->settlement();
-
+            unset($lottery);
+            
             $service = new GXCBlockService();
             $service->getFreshBlockId(true);
 
@@ -937,8 +938,9 @@ class MinerawardController extends Controller {
     private function runEndExt($roundid, $turnid) {
         try {
             $topawardmodel = TGuessJewelTopAward::model();
-            $topawardmodel->setToplist();
+            $topawardmodel->setToplist();            
             unset($topawardmodel);
+            
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'runEndExt Exception:' . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
@@ -1017,7 +1019,7 @@ class MinerawardController extends Controller {
             $turnid      = $turn['turnid'];
             $resultmul   = $turn['resultmul'];
             $resultboxid = $turn['resultboxid'];
-            $sql         = "select * from " . TGuessJewel::tableName() . " where roundid={$roundid} and turnid={$turnid} and income<(box{$resultboxid}*{$resultmul}*0.9)";
+            $sql         = "select * from " . TGuessJewel::tableName() . " where roundid={$roundid} and turnid={$turnid} and income>(box{$resultboxid}*{$resultmul}*1.01)";
             $alldata     = TGuessJewel::getDb()->createCommand($sql)->queryAll();
             foreach ($alldata as $value) {
                 echo "{$roundid}-{$turnid}\t {$value['userid']}\n";

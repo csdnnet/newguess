@@ -702,12 +702,18 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                             <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                             <dl>
                                 <dt>活动介绍：</dt>
-                                <dd>1.幸运周日活动，每周日0:00点至23:59，总奖励额度5500GXC。</dd>
-                                <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                                <dd>1.幸运周日活动，每周日0:00点至23:59，每期投放奖励额度5500GXC。</dd>
+                                <dd>2.每次投入不小于1GXC都会获得一个唯一的ID字符串(投入时的时间与平台流水自增ID拼接而成的字符串)，我们将此ID进行CRC16运算得到幸运值L。</dd>
                                 <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                                 <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
-                                <dd>5.当期奖励未分完，则剩余奖励加入下期活动。</dd>
-                                <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享5000GXC，第一类中奖ID分享500GXC，如果没用第二类中奖，则第一类ID如果小于12个，则每个ID独享500GXC，如果大于等于12个，则所有ID共同分享5500GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
+                                <dd>5.当期奖励未分完或流奖，则剩余奖励加入下期活动。</dd>
+                                <dd>奖励分配方式：每次投入N都会获得一个ID，1GXC<=N<10GXC的ID为第一类，10GXC<=N<100GXC为第二类，N=100GXC为第三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享总奖励额度的10/11，第一类中奖ID分享总奖励额度的1/11，如果没有第二类中奖，则第一类ID如果小于12个，则每个ID独享总奖励额度的1/11，否则，则所有ID共同分享所有奖励；</dd> 
+                            </dl> 
+                        </div> 
+                    </div> 
+                </div>
+            </div> <!--文字-->
+
             <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
                 <div class="g-popwp">
                     <div class="g-pop-main">
@@ -744,7 +750,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                 // 初始化
                 var vConsole = new VConsole();
             </script>
-            <?php }
+        <?php }
         ?>
         <script type="text/javascript" src="//js.users.51.la/19833469.js"></script>
     </body>

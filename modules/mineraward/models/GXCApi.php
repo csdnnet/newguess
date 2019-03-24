@@ -47,8 +47,10 @@ class GXCApi {
                 $http_code = $curl->getInfo(CURLINFO_HTTP_CODE);
                 if ($http_code == 200 && $info) {
                     $info = json_decode($info, true);
-                    $cache->set($key, $info, 10);
-                    return $info;
+                    if ($info) {
+                        $cache->set($key, $info, 10);
+                        return $info;
+                    }
                 }
             }
         }

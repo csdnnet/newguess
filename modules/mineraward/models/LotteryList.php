@@ -1,6 +1,6 @@
 <?php
 
-namespace app\modules\mineraward\models\weekend;
+namespace app\modules\mineraward\models;
 
 use Yii;
 use yii\base\Exception;
@@ -224,11 +224,19 @@ class LotteryList extends \yii\db\ActiveRecord {
             $ret = $this->getNewItem(TRUE);
             if ($ret && isset($ret['status']) && $ret['status'] == self::LOTTERY_STATUS_SETTLEMENTING && time() > strtotime($ret['end_time'])) {
                 $total_award = $ret['total_award'];
-                $status      = self::LOTTERY_STATUS_SETTLEMENTEND;
-                $sql         = "update " . self::tableName() . " set status=:status  where status=" . self::LOTTERY_STATUS_SETTLEMENTING . "  and date=" . $ret['date'];
-                $command     = self::getDb()->createCommand($sql);
-                $command->bindParam(":status", $status);
-                $r           = $command->execute();
+                $r           = FALSE;
+                try {
+                    $transaction = TGameConfig::getDb()->beginTransaction();
+                    $status      = self::LOTTERY_STATUS_SETTLEMENTEND;
+                    $sql         = "update " . self::tableName() . " set status=:status  where status=" . self::LOTTERY_STATUS_SETTLEMENTING . "  and date=" . $ret['date'];
+                    $command     = self::getDb()->createCommand($sql);
+                    $command->bindParam(":status", $status);
+                    $r           = $command->execute();
+                    $transaction->commit();
+                } catch (Exception $ex) {
+                    return false;
+                }
+
                 if (!!$r) {
                     $awardlist            = json_decode($ret['awardlist'], TRUE);
                     $crystalassetinstance = CrystalAsset::getInstance();
@@ -248,6 +256,22 @@ class LotteryList extends \yii\db\ActiveRecord {
                             $settlementlist[] = $item;
                         }
                     }
+
+                    try {
+                        $transaction = TGameConfig::getDb()->beginTransaction();
+                        $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$total_amount}";
+                        $command     = TGameConfig::getDb()->createCommand($sql);
+                        $command->execute();
+                        $transaction->commit();
+                    } catch (\Exception $ex) {
+                        if ($transaction) {
+                            $transaction->rollback();
+                        }
+                        \app\models\CUtil::writeLog(__FUNCTION__, 0, "排行榜奖励结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                        throw new \Exception("排行榜奖励结算失败");
+                    }
+
+
                     $left_award = $total_award - $total_amount;
 
                     $sql     = "select sum(left_award) as left from " . self::tableName() . " where status=" . self::LOTTERY_STATUS_SETTLEMENTEND;

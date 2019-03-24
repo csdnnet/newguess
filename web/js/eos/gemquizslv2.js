@@ -554,7 +554,6 @@
                         }
                         self.getPep();
                         self.setTurnDefault();
-                        console.log(res);
                     }).catch(err => {
                         self.betLock = false;
                         console.log(err);
