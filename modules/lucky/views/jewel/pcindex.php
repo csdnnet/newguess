@@ -6,12 +6,14 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 $bundler->css[] = 'css/lucky/publicpc.css';
+$bundler->css[] = 'css/lib/pagination.css';
 $bundler->css[] = 'css/lucky/gemquizpc.css';
 
 $bundler->js[]  = 'js/lib/vue.min.js';
 $bundler->js[]  = 'js/lib/vue-resource.min.js';
+$bundler->js[]  = 'js/lib/pagination.js';
 $bundler->js[]  = 'js/lucky/gemquizpc.js';
-?>
+?> 
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
 <html>
@@ -131,7 +133,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-                <img class="header-rank" :class="((rankStatus==1||rankStatus==2)?'active':'')" src="/img/lucky/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+                <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
 
             <div class="gamebox">
@@ -168,7 +170,7 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
 	                    <i class="notice-icon" @click="showNoticePop" ></i>
 	                    <i class="reddot" v-show="isShowNoticeRedDot"></i>
 	                </div>
-                	<i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
+                <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
@@ -735,6 +737,28 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
         </div>
 
         <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActListPop">
+            <div class="g-popwp">
+                <div class="g-pop-actlist">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
+                    <ul>
+                        <li :class="activeId===1?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>龙虎榜</span>
+                            <a @click="showRankPop">进入</a>
+                        </li>
+                        <li :class="activeId===2?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>幸运周日</span>
+                            <a @click="showActPop">进入</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
@@ -838,8 +862,8 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <p v-html="weekList.length>0?'用户流水':''"></p>
-                        <table v-show="weekList.length>0">
+                        <p v-html="(weekList.length>0?'用户流水':'')"></p>
+                        <table v-show="(weekList.length>0)">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
