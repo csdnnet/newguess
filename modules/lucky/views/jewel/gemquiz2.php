@@ -60,7 +60,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-                <img class="header-rank" :class="((rankStatus==1||rankStatus==2)?'active':'')" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+                <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
 
             </div>
             <div class="gamebox">
@@ -85,7 +85,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                     <i class="notice-icon" @click="showNoticePop" ></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
+                <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -572,6 +572,29 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 </div>
             </div>
         </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActListPop">
+            <div class="g-popwp">
+                <div class="g-pop-actlist">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
+                    <ul>
+                        <li :class="activeIdList[1]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>龙虎榜</span>
+                            <a @click="showRankPop">进入</a>
+                        </li>
+                        <li :class="activeIdList[2]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>幸运周日</span>
+                            <a @click="showActPop">进入</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
             <div class="g-popwp">

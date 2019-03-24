@@ -112,6 +112,7 @@
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
+            activeIdList: {},
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -185,6 +186,7 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isShowActPop: false,
+            isShowActListPop: false,
 
             /** [game text] */
             textPoptip: '',
@@ -244,6 +246,7 @@
             this.getNewBlockId();
 
             this.getAwardStatus();
+            this.getWeekWorking();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -297,6 +300,12 @@
                 } else {
                     return '敬请期待';
                 }
+            },
+            isHaveActiveAct: function(){
+                if(this.activeIdList[1] || this.activeIdList[2]){
+                    return true;
+                }
+                return false;
             }
         },
         watch: {
@@ -971,8 +980,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1052,6 +1063,9 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
+                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                        } else {
+                            self.$set(self.activeIdList, 2, true);
                         }
                     },
                         function (err) {
