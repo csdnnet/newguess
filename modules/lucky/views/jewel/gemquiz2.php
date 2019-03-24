@@ -60,7 +60,7 @@ $bundler->js[]  = 'js/lucky/gemquiz.js';
                 <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-                <img class="header-rank" :class="((activeId)?'active':'')" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+                <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
 
             </div>
             <div class="gamebox">

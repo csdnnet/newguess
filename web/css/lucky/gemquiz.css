@@ -150,7 +150,7 @@ html, body { height: 100%; }
 .account-num span { float: left; height: 100%; width: 100%; font-size: 22px; text-align: center; color: rgba(78, 146, 247, 1); }
 /*.account-num span:nth-child(2){ float: right; }*/
 .account-pay { float: right; width: 140px; height: 70px; line-height: 70px; outline: none; border: 1px solid rgba(78, 146, 247, 1); background-color: transparent; font-size: 22px; color: #ffffff; }
-.account-rule-box { position: absolute; top: 290px; right: 30px; width: 44px; height: 44px; font-size: 22px; text-align: right; color: #ffffff; }
+.account-rule-box { position: absolute; top: 230px; right: 30px; width: 44px; height: 44px; font-size: 22px; text-align: right; color: #ffffff; }
 .account-rule-box .rule-icon { position: absolute; left: 0; width: 100%; height: 100%; background: url(/img/jewel/gemquiz/rule.png?v=2) no-repeat; background-size: 100%; }
 .ticket-icon { position: absolute; right: 30px; top: 110px; width: 44px; height: 44px; background: url(/img/jewel/gemquiz/ticket.png?v=2) no-repeat center; background-size: 100%; }
 .notice-box { position: absolute; right: 30px; top: 170px; }

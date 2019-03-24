@@ -97,7 +97,7 @@
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
-            activeId: null,
+            activeIdList: {},
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -288,6 +288,12 @@
                 } else {
                     return '敬请期待';
                 }
+            },
+            isHaveActiveAct: function(){
+                if(this.activeIdList[1] || this.activeIdList[2]){
+                    return true;
+                }
+                return false;
             }
         },
         watch: {
@@ -1002,10 +1008,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
-                                    self.activeId = 1;
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                    if(self.activeId === 1) self.activeId = null;
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1085,9 +1091,9 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
-                            if(self.activeId === 2) self.activeId = null;
+                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
-                            self.activeId = 2;
+                            self.$set(self.activeIdList, 2, true);
                         }
                     },
                         function (err) {

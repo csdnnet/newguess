@@ -59,7 +59,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                     <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                     <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
                     <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
-                <img class="header-rank" :class="((activeId)?'active':'')" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+                    <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
                 </div>
                 <div class="gamebox">
                     <!-- 开矿倒数时间 -->
@@ -84,7 +84,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                         <i class="notice-icon" @click="showNoticePop"></i>
                         <i class="reddot" v-show="isShowNoticeRedDot"></i>
                     </div>
-                    <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
+                    <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                     <!--                <ul class="gamelist"></ul>-->
 
                 </div>
@@ -583,12 +583,12 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                     <div class="g-pop-rank-title">活动</div>
                     <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
                     <ul>
-                        <li :class="activeId===1?'active':''">
+                        <li :class="activeIdList[1]?'active':''">
                             <div class="act-list-mark"><i></i><span>进行中</span></div>
                             <span>龙虎榜</span>
                             <a @click="showRankPop">进入</a>
                         </li>
-                        <li :class="activeId===2?'active':''">
+                        <li :class="activeIdList[2]?'active':''">
                             <div class="act-list-mark"><i></i><span>进行中</span></div>
                             <span>幸运周日</span>
                             <a @click="showActPop">进入</a>
