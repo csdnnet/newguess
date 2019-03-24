@@ -164,10 +164,10 @@ html, body { height: 100%; }
 .account-num span { float: left; height: 100%; width: 100%; font-size: 14px; text-align: center; color: rgba(78, 146, 247, 1); }
 /*.account-num span:nth-child(2){ float: right; }*/
 .account-pay { float: right; width: 140px; height: 70px; line-height: 70px; outline: none; border: 1px solid rgba(78, 146, 247, 1); background-color: transparent; font-size: 30px; color: #ffffff; }
-.account-rule-box { position: absolute; top: 140px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #ffffff; }
+.account-rule-box { position: absolute; top: 100px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #ffffff; }
 .account-rule-box .rule-icon { position: absolute; left: 0; width: 100%; height: 100%; background: url(/img/miner/gemquiz/rule.png?v=2) no-repeat; background-size: 100%; cursor: pointer; }
 
-.sound-box { position: absolute; top: 180px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #ffffff; cursor: pointer; }
+.sound-box { position: absolute; top: 140px; right: 20px; width: 28px; height: 28px; font-size: 30px; text-align: right; color: #ffffff; cursor: pointer; }
 .sound-open-icon { display: inline-block; background: url(/img/eos/gemquiz/sound_open.png?v=2) no-repeat; background-size: 100% 100%; width: 100%; height: 100%; }
 .sound-close-icon { display: inline-block; background: url(/img/eos/gemquiz/sound_close.png?v=2) no-repeat; background-size: 100% 100%; width: 100%; height: 100%; }
 
