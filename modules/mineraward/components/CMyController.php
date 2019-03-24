@@ -113,7 +113,7 @@ class CMyController extends Controller {
         $info = $cache->get($key);
 
         if ($access_token && !$agent && $info && $info['userId'] == $user_id) {
-            return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+            return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $info['userId']);
         }
 
         if ($access_token && $agent) {
