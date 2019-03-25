@@ -61,6 +61,7 @@ html, body { height: 100%; }
 .gamebox { position: relative; width: 600px; }
 .gameview { position: relative; width: 100%; height: 272px; background: url(/img/gxc/gemquiz/bg2.png?v=2) no-repeat; background-size: 100% 100%; }
 .i-kuanggong { position: absolute; top: 26px; left: 220px; display: block; width: 190px; height: 224px; background-repeat: no-repeat; background-size: 100%; }
+#canvas { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 260px; background-repeat: no-repeat; background-size: 100%; }
 .cutstone { width: 100%; height: 60px; }
 .countDown { padding: 0 20px; color: #ffffff; font-size: 26px; text-align: center; line-height: 60px; }
 /*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/

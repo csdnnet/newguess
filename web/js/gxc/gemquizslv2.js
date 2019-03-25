@@ -218,6 +218,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
@@ -511,7 +512,7 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '0.01 GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 

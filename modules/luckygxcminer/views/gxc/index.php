@@ -2,11 +2,8 @@
 
 use app\assets\AppAssetN;
 use yii\helpers\Html;
-use aki\vue\Vue;
 
-// aki\vue\VueAsset::register($this);
 
-aki\vue\AxiosAsset::register($this);
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 // $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
@@ -33,9 +30,6 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
     <title>
         <?php echo Yii::t("app", "Lucky Miner", [], $lang) ?>
     </title>
-    <script src="https://cdn.jsdelivr.net/npm/eosjs@16.0.9/lib/eos.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-core.min.js"></script>
-    <script src="https://cdn.scattercdn.com/file/scatter-cdn/js/latest/scatterjs-plugin-eosjs.min.js"></script>
     <style></style>
     <script type="text/javascript">
         <?php
@@ -64,6 +58,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
         echo "var lang_betsuc='" . Yii::t("app", "Invest successfully", [], $lang) . "';";
         echo "var lang_repsuc='" . Yii::t("app", "Replication success", [], $lang) . "';";
         echo "var lang_betfail2='" . Yii::t("app", "Bet Fail", [], $lang) . "';";
+        echo "var lang_wechatid='" . Yii::t("app", "Customer Service WeChat ID", [], $lang) . "';";
         echo "var lang='" . $lang . "';";
 
         ?>
@@ -72,12 +67,6 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
 </head>
 
 <body>
-    <?php
- //        Vue::begin([
-    //            'id' => "app",
-    //        ]);
-    //        Vue::end();
-    ?>
     <div id="guess" class="bg" style="height: 100%;">
         <audio loop="loop" style="display: none;" ref="music"></audio>
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
@@ -161,7 +150,8 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                     </div>
                     <div>
-                        <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+                    <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                    <canvas id="canvas" width='260' height='260'></canvas>
                     </div>
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
@@ -581,28 +571,9 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
         </div>
 
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
-            <div class="g-popwp">
-                <div class="g-pop-main g-pop-share">
-                    <div>
-                        <p class="ctr g-pop-share-title">
-                            <?php echo Yii::t("app", "Your Invitation Code", [], $lang) ?>
-                        </p>
-                        <p class="ctr g-pop-share-code" style="margin: 44px 0 0 0;">¥
-                            <?php  ?>¥</p>
 
-                    </div>
 
-                    <div class="g-popbtn g-margin-30">
-                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开，马上瓜分GXC奖池吧 ¥<?php  ?>¥" id="btn_copyshare" onclick="">点击复制</a>
-                    </div>
 
-                    <div class="g-pop-txt">
-                        <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
-                    </div>
-                    <a class="g-close" @click="hideSharePop"></a>
-                </div>
-            </div>
         </div>
 
         <!-- loading -->

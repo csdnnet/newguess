@@ -103,7 +103,7 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.20,
+            turnDefault: 0.01,
             turnMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
@@ -514,7 +514,7 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '0.01 GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
@@ -818,7 +818,6 @@
                                 self.roundId = data.roundid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
-
 
 
                                 self.thisround = data.thisround;

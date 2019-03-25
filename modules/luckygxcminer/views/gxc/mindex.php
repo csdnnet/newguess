@@ -24,7 +24,10 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
     <meta name="format-detection" content="telephone=no, address=no, email=no" />
     <meta name="description" content="" />
     <meta name="keywords" content="" />
-    <title>幸运矿工</title>
+    <meta name="robots" content="noarchive">
+    <title>
+        <?php echo Yii::t("app", "Lucky Miner", [], $lang) ?>
+    </title>
     <style></style>
     <script type="text/javascript">
         <?php
@@ -109,7 +112,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                 </div>
                 <div>
                     <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
-                    <canvas id="canvas" width='260' height='308'></canvas>
+                    <canvas id="canvas" width='260' height='260'></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
@@ -527,7 +530,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" @click="hideRecharge">取消</a>
-                        <a class="btn btn-1" @click="showPaypop">充值</a>
+                        // <a class="btn btn-1" @click="showPaypop">充值</a>
                     </div>
                     <a class="g-close" @click="hideRecharge"></a>
                 </div>
