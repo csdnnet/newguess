@@ -2,7 +2,7 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-        gamename = 'luckygxc',
+        gamename = 'luckygxcminer',
         islogin = false,
         gscatter,
         gxc;

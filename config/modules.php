@@ -16,7 +16,7 @@ return [
     'v1'            => [
         'class' => 'app\modules\eoschain\EoschainModule',
     ],
-    'luckygxc'      => [
+    'luckygxcminer'      => [
         'class' => 'app\modules\luckygxc\LuckyGxcMinerModule',
     ],
     'luckyln'         => [

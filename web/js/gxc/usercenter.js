@@ -1,6 +1,6 @@
 (function () {
     /*配置信息*/
-    var gamename = 'luckygxc';
+    var gamename = 'luckygxcminer';
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var config = {
         getUserInfo: "/" + gamename + "/gxc/get-userinfo" + interfaceDebug, //用户信息

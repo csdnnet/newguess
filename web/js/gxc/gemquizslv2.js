@@ -2,7 +2,7 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-        gamename = 'luckygxc',
+        gamename = 'luckygxcminer',
         islogin = false,
         gscatter,
         gxc;
@@ -1422,9 +1422,9 @@
             },
             changelang: function () {
                 if (lang == 'en') {
-                    location.href = '/luckygxc/gxc/index?lang=zh-CN';
+                    location.href = '/luckygxcminer/gxc/index?lang=zh-CN';
                 } else {
-                    location.href = '/luckygxc/gxc/index?lang=en';
+                    location.href = '/luckygxcminer/gxc/index?lang=en';
                 }
             },
             filterRankIndex: function (index) {

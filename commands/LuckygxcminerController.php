@@ -12,16 +12,16 @@ namespace app\commands;
 use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
-use app\modules\luckygxc\models\TGameConfig;
-use app\modules\luckygxc\models\TGuessJewelRound;
-use app\modules\luckygxc\models\TGameGuessJewelTotal;
-use app\modules\luckygxc\models\TGuessJewel;
-use app\modules\luckygxc\models\TGameJewelFollow;
-use app\modules\luckygxc\models\TGuessJewelRoundTotal;
-use app\modules\luckygxc\models\CrystalAsset;
-use app\modules\luckygxc\models\TGameUser;
+use app\modules\luckygxcminer\models\TGameConfig;
+use app\modules\luckygxcminer\models\TGuessJewelRound;
+use app\modules\luckygxcminer\models\TGameGuessJewelTotal;
+use app\modules\luckygxcminer\models\TGuessJewel;
+use app\modules\luckygxcminer\models\TGameJewelFollow;
+use app\modules\luckygxcminer\models\TGuessJewelRoundTotal;
+use app\modules\luckygxcminer\models\CrystalAsset;
+use app\modules\luckygxcminer\models\TGameUser;
 use app\models\GXCBlockService;
-use app\modules\luckygxc\models\TGuessJewelTopAward;
+use app\modules\luckygxcminer\models\TGuessJewelTopAward;
 
 class LuckygxcminerController extends Controller {
 
@@ -84,7 +84,7 @@ class LuckygxcminerController extends Controller {
         $time    = time();
         $pid     = getmypid();
         $logfile = ($this->isWin() ? Yii::getAlias("@runtime") : "/data" ) . "/logs/" . self::GAME_NAME . "_collectBet_" . date("Ymd") . ".log";
-        $console = system('ps -ef|grep php|grep -w luckygxc/collect-bet | wc -l');
+        $console = system('ps -ef|grep php|grep -w luckygxcminer/collect-bet | wc -l');
         $count   = intval($console);
         if ($count > 2) {
             //最多100个任务同时进行,
@@ -169,7 +169,7 @@ class LuckygxcminerController extends Controller {
     }
 
     public function actionRun() {
-        $console = system('ps -ef|grep php|grep -w luckygxc/run | wc -l');
+        $console = system('ps -ef|grep php|grep -w luckygxcminer/run | wc -l');
         $count   = intval($console);
         if ($count > 2) {
             //当只有一个任务执行时，$count = 3,
@@ -325,7 +325,7 @@ class LuckygxcminerController extends Controller {
                                 $settlement_block = json_encode($blockinfo);
                                 if (!$settlement_block) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\luckygxc\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    \app\modules\luckygxcminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $sql     = "update " . TGuessJewelRound::getTableName()
@@ -394,7 +394,7 @@ class LuckygxcminerController extends Controller {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\luckygxc\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__ . "结算超时1分钟，请关注。。。。。。");
+                                        \app\modules\luckygxcminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__ . "结算超时1分钟，请关注。。。。。。");
                                         TGameConfig::endGame();
                                         throw new Exception(__METHOD__ . "结算请求发送失败，服务器异常。。。。。");
                                     }
