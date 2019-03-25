@@ -129,7 +129,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\lucky\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-                <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
+                <img class="header-rank" style="display: none;" :class="(isHaveActiveAct)?'active':''" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="isShowActListPop=true;" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
 
             <div class="gamebox">
