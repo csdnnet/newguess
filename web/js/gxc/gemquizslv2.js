@@ -517,7 +517,7 @@
                         console.log(`transfer success`, res);
 
                         self.betLock = false;
-                        if (res.processed.block_num > self.lockBlockNum) {
+                        if (res[0].block_num > self.lockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
