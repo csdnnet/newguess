@@ -376,8 +376,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                             <th class="row-cell-x">
                                 <?php echo Yii::t("app", "Result", [], $lang) ?>
                             </th>
-                            <!--                                 <th class="row-cell-x">开始区块</th> 
-                                <th class="row-cell-x">结束区块</th>  -->
                             <th class="row-cell-x">
                                 <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>
                             </th>
@@ -393,8 +391,6 @@ $bundler->js[]  = 'js/lucky/gemquizpc.js';
                         <tr v-for="value,index in history">
                             <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                             <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
-                            <!--                                 <td class="row-cell-x" v-html="value.start_block_id"></td>
-                                <td class="row-cell-x" v-html="value.end_block_id"></td> -->
                             <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                             <td class="row-cell-x" v-html="value.resultmul"> </td>
                             <td class="row-cell-x" @click="varHistory(value)"><a>
