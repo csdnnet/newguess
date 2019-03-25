@@ -1565,9 +1565,10 @@
             }
             account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
             mainCon.identity = account;
-            document.cookie = "account=" + mainCon.identity.name;
+            var accountobj = await gxc.getAccount(mainCon.identity.name);
+            var accountid = accountobj.id;
+            document.cookie = "account=" + accountid;
             islogin = true;
-
             mainCon.getPep();
         });
     })();
