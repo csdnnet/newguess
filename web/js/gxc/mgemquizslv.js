@@ -29,6 +29,9 @@
         getNotice: "/" + gamename + "/gxc/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/gxc/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/gxc/read-notice" + interfaceDebug, //标记已读公告
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var GXC_CONFIG = {
@@ -186,7 +189,8 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isNoSupportWs: false,
-
+            isShowActPop: false,
+            isShowActListPop: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -550,40 +554,7 @@
                         self.betLock = false;
                         console.error(error);
                     });
-                    // window.gxcClient.transaction(
-                    //     {
-                    //         actions: [
-                    //             {
-                    //                 account: 'gxcio.token',
-                    //                 name: 'transfer',
-                    //                 authorization: [{
-                    //                     actor: self.identity.name,
-                    //                     permission: self.identity.authority,
-                    //                 }],
-                    //                 data: {
-                    //                     from: self.identity.name,
-                    //                     to: GXC_CONFIG.gxcTo,
-                    //                     quantity: memo[1] + ' GXC',
-                    //                     // quantity: self.turncost.toFixed(4) + ' GXC',
-                    //                     memo: memo[0] + ',#' + self.openBlockNum,
-                    //                 }
-                    //             }
-                    //         ]
-                    //     },
-                    //     { broadcast: true, sign: true }
-                    // ).then(res => {
-                    //     self.betLock = false;
-                    //     if (res.processed.block_num > self.lockBlockNum) {
-                    //         self.popTip(lang_betfail2);
-                    //     } else {
-                    //         self.popTip(lang_betsuc);
-                    //     }
-                    //     self.getPep();
-                    //     self.setTurnDefault();
-                    // }).catch(err => {
-                    //     self.betLock = false;
-                    //     console.log(err);
-                    // });
+
                 } else {
                     self.popTip('请登录');
                 }
@@ -1122,8 +1093,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1188,6 +1161,62 @@
                                 self.noticeNotice = data.data.notice;
                                 self.noticeTime = data.data.time;
                                 self.noticeTitle = data.data.title;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekWorking: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekWorking, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.weekStatus = ret.body.r;
+                        if (self.weekStatus !== 0) {
+                            self.getWeekAwardList();
+                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                        } else {
+                            self.$set(self.activeIdList, 2, true);
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekList: function (page) {
+                var self = this;
+                self.$http.post(oInterface.getWeekList, {
+                    page: (page - 1),
+                    size: self.pagedisplay,
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekList = data.list || [];
+                                // self.pagetotal = parseInt(data.count);
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekAwardTime = data.date;
+                                self.weekAwardList = data.list || [];
+                                self.weekAwardBlockInfo = data.block_info;
+                                if (data.block_info) {
+                                    self.weekHaveAward = true;
+                                }
                                 break;
                             default:
                         }
@@ -1474,6 +1503,11 @@
                         clearTimeout(id);
                     };
                 }
+            },
+            showActPop: function () {
+                this.isShowActPop = true;
+                this.getWeekWorking();
+                this.getWeekList(this.pagecurrent);
             },
             crc16: function (val) {
                 var crc_table = [

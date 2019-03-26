@@ -65,7 +65,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 </head>
 
 <body>
-    <div id="guess" style="height: 100%;">
+    <div id="guess" style="height: 100%; background: rgba(51, 50, 62, 1);">
         <div style="display: ; " class="quiz-pop" v-show="isShowLoadingDiv">
             <div style="position: absolute;top: 0;left: 0; width: 100%;height: 100%; background-color: #f5f5f5;opacity:0.5;z-index: 1000;"></div>
             <div style="position: absolute;top: 50%; left: 50%; width: 32px; height: 32px; margin-top: -16px; margin-left: -16px;  z-index: 1001;text-align:center;"><img src="/img/jewel/gemquiz/loading.gif" /></div>
@@ -690,17 +690,35 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
             </div>
         </div>
         <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActListPop">
+            <div class="g-popwp">
+                <div class="g-pop-actlist">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
+                    <ul>
+                        <li :class="activeIdList[1]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>龙虎榜</span>
+                            <a @click="showRankPop">进入</a>
+                        </li>
+                        <li :class="activeIdList[2]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>幸运周日</span>
+                            <a @click="showActPop">进入</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">公告</div>
                     <a class="cun-pop-close" @click="isShowNoticePop=!isShowNoticePop"></a>
-                    <div class="g-pop-rank-con" v-show="(noticeList.length>0)">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
+                        <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"></p>
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -727,19 +745,17 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                 <div class="g-pop-rank">
                     <div class="g-pop-rank-title">龙虎榜</div>
                     <a class="cun-pop-close" @click="isShowRankPop=!isShowRankPop"></a>
-                    <div class="g-pop-rank-con">
+                    <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="rankT1">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="'我的收益指数：'+(rankMy||0)"></p>
+                        <p v-html="'我的指数：'+(rankMy||0)"></p>
                         <p v-html="rankTime"></p>
-                    </div>
-                    <div class="g-pop-rank-list">
                         <table>
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">排名</th>
-                                    <th class="row-cell-x">贡献指数</th>
+                                    <th class="row-cell-x">指数</th>
                                     <th class="row-cell-x">昵称</th>
-                                    <th class="row-cell-x">奖励额度</th>
+                                    <th class="row-cell-x" v-html="(rankStatus==1||rankStatus==2)?'预计奖励额度':'奖励额度'"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -763,6 +779,70 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
             </div>
         </div>
 
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
+            <div class="g-popwp">
+                <div class="g-pop-rank">
+                    <div class="g-pop-rank-title">幸运周日</div>
+                    <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
+                    <div class="g-pop-rank-con g-pop-rank-list">
+                        <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                        <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                        <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
+                        <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
+                        <table v-show="weekAwardList.length>0">
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">昵称</th>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">奖励</th>
+                                    <th class="row-cell-x">幸运值</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in weekAwardList">
+                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="value['award']"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p v-html="(weekList.length>0?'用户流水':'')"></p>
+                        <table v-show="(weekList.length>0)">
+                            <thead>
+                                <tr>
+                                    <th class="row-cell-x">ID</th>
+                                    <th class="row-cell-x">数量</th>
+                                    <th class="row-cell-x">时间</th>
+                                    <th class="row-cell-x">幸运值</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="value,index in weekList">
+                                    <td class="row-cell-x" v-html="value['orderid']"></td>
+                                    <td class="row-cell-x" v-html="value['amount']"></td>
+                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
+                        <dl>
+                            <dt>活动介绍：</dt>
+                            <dd>1.幸运周日活动，每周日10点至22点。</dd>
+                            <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                            <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
+                            <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10USDT的ID为一类，10USDT<=N<100USDT为二类，N=100USDT为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50USDT，第二类分享500USDT；</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--文字-->
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">

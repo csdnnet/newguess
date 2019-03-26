@@ -29,6 +29,9 @@
         getNotice: "/" + gamename + "/gxc/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/gxc/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/gxc/read-notice" + interfaceDebug, //标记已读公告
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var GXC_CONFIG = {
@@ -248,6 +251,16 @@
 
             Vue.http.options.timeout = 5000;
             // Vue.http.options.xhr = { withCredentials: true }
+        },
+	mounted: function () {
+            var isOpenSound = getCookie('isOpenSound');
+            this.$refs.music.src = '/audio/bg.mp3';
+            if (isOpenSound === 'true') {
+                this.isOpenSound = true;
+                this.$refs.music.play();
+            } else {
+                this.isOpenSound = false;
+            }
         },
         computed: {
             reverseround: function () {
@@ -552,40 +565,6 @@
                         console.error(error);
                     });
 
-                    // window.gxcClient.transaction(
-                    //     {
-                    //         actions: [
-                    //             {
-                    //                 account: 'gxcio.token',
-                    //                 name: 'transfer',
-                    //                 authorization: [{
-                    //                     actor: self.identity.name,
-                    //                     permission: self.identity.authority,
-                    //                 }],
-                    //                 data: {
-                    //                     from: self.identity.name,
-                    //                     to: GXC_CONFIG.gxcTo,
-                    //                     quantity: memo[1] + ' GXC',
-                    //                     // quantity: self.turncost.toFixed(4) + ' GXC',
-                    //                     memo: memo[0] + ',#' + self.openBlockNum,
-                    //                 }
-                    //             }
-                    //         ]
-                    //     },
-                    //     { broadcast: true, sign: true }
-                    // ).then(res => {
-                    //     self.betLock = false;
-                    //     if (res.processed.block_num > self.lockBlockNum) {
-                    //         self.popTip(lang_betfail2);
-                    //     } else {
-                    //         self.popTip(lang_betsuc);
-                    //     }
-                    //     self.getPep();
-                    //     self.setTurnDefault();
-                    // }).catch(err => {
-                    //     self.betLock = false;
-                    //     console.log(err);
-                    // });
                 } else {
                     self.popTip('请登录');
                 }

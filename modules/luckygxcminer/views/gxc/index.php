@@ -775,7 +775,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                                     <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
                                     <td class="row-cell-x" v-html="value['bet']"></td>
                                     <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'USDT'"></td>
+                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
                                 </tr>
                             </tbody>
                         </table>
