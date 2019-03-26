@@ -832,7 +832,6 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                                 </tr>
                             </tbody>
                         </table>
-                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
                             <dd>1.幸运周日活动，每周日10点至22点。</dd>
