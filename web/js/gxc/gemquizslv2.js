@@ -614,7 +614,7 @@
                 var self = this;
                 if(islogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
-                    self.crypto = account && account[0] && (account[0].amount / 100000 || 0);
+                    self.crypto = (account && account[0] && account[0].amount / 100000) || 0;
                 }
 
 
