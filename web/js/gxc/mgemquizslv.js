@@ -110,6 +110,7 @@
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
+            activeIdList: {},
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -134,6 +135,13 @@
             rankId: null, //排行榜日期
             rankList: [],
             nrankList: [],
+            /** [game week] */
+            weekList: [],
+            weekStatus: null,
+            weekHaveAward: false,
+            weekAwardTime: null,
+            weekAwardList: [],
+            weekAwardBlockInfo: null,
             /** [game notice] */
             noticeList: [],
             noticeNotice: null,
@@ -253,6 +261,9 @@
                 return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(2) + '万 ');
             },
             countDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
@@ -288,6 +299,12 @@
                 } else {
                     return '敬请期待';
                 }
+            },
+            isHaveActiveAct: function(){
+                if(this.activeIdList[1] || this.activeIdList[2]){
+                    return true;
+                }
+                return false;
             }
         },
         watch: {
