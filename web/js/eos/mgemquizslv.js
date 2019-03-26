@@ -30,12 +30,14 @@
         getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
+        getResultByHash: "/" + gamename + "/result" + interfaceDebug, //根据区块hash获得开奖结果
     };
 
     var EOS_CONFIG = {
         eosOptions: {},
         eosTo: "luckyminers1",
         getInfo: "/v1/chain/get_info",
+        getHashByBlockid: "/v1/chain/get_block", //根据区块num获取区块hash
     };
 
     var ConfigNodePool = [
@@ -97,6 +99,7 @@
             typeId: 1,
             sta: 0,
             result: 1,
+            resultDist: {},
             crypto: 0,
             my: 0,
             pool: 0,
@@ -210,6 +213,12 @@
                 2: lang_Silver,
                 3: lang_Gold,
                 4: lang_Dimond,
+            },
+            timesConfig: {
+                1: 2,
+                2: 3,
+                3: 6,
+                4: 50,
             },
             defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
             defaultTurnCostArr: [0, 0, 0, 0],
@@ -645,6 +654,15 @@
                         !nodePoolConfirm && self.colReqTime(reqStime);
                         console.log(nodePoolConfirm);
                         self.curBlockNum = res.body.head_block_num;
+                        self.curBlockId = res.body.head_block_id;
+
+			            //当前区块大于开奖区块 也就是开奖阶段
+                        if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
+                            //如果当前没有开过奖
+                            if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                self.getHashByBlockId(self.openBlockNum);
+	                        }
+	                    }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
                         console.log('request newblockid err');
@@ -759,9 +777,9 @@
                                 }
                                 self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
                                 self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
-                                self.result = data.chess;
+                                // self.result = data.chess;
                                 self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
-                                self.my = data.my || 0;
+                                // self.my = data.my || 0;
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
@@ -777,9 +795,7 @@
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                         self.isShowWaitCut = false;
                                         oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-                                        // self.timeLft = data.left;
                                         self.isTimeDown = true;
-                                        // self.timeDown(data.left);
                                         self.initGem();
                                         //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
                                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
@@ -808,7 +824,6 @@
                                             }
                                             self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
-                                            self.gem();
                                             if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
                                             } else {
@@ -1216,8 +1231,6 @@
                         this.isShowCountDown = true;
                         break;
                     case 1:
-                        this.isShowGetGemPop = false;
-                        this.isShowNGetGemPop = false;
                         this.isShowCountDown = false;
                         break;
                     case 2:
@@ -1510,6 +1523,46 @@
                 }
                 return crc;
             },
+            getResult(blockid) {
+                var self = this;
+                self.$http.get(oInterface.getResultByHash, {
+                    hash: blockid
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                console.log(data);
+                                setResult(data);
+                                break;
+                            default:
+                        }
+                    },
+                    function (err) {
+                });
+            },
+            setResult(result){
+                self.resultDist[self.roundId + '_' + self.turnId] = result;
+                self.result = result;
+                self.my = self.getMy();
+                self.gem();
+            },
+            getHashByBlockId(blockNum) {
+                var self = this;
+                blockNum = blockNum || 1;
+                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getHashByBlockid, {
+                    block_num_or_id: blockNum
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        console.log(ret)
+                        self.getResult(ret.id);
+                    },
+                    function (err) {
+                });
+            },
+            getMy() {
+                return (this.myturn[this.result + ''] * this.timesConfig[this.result]) || 0;
+            }
         }
     });
 

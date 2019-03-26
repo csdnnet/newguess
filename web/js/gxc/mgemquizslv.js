@@ -32,10 +32,12 @@
         getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
+        getResultByHash: "/" + gamename + "/result" + interfaceDebug, //根据区块hash获得开奖结果
     };
 
     var GXC_CONFIG = {
         gxcTo: "gxclucky001",
+        getHashByBlockid: "https://block.gxb.io/api/block/", //根据区块id获取区块hash
     };
 
     const network = {
@@ -98,6 +100,9 @@
             typeId: 1,
             sta: 0,
             result: 1,
+            resultDist: {},
+
+
             crypto: 0,
             my: 0,
             pool: 0,
@@ -212,6 +217,12 @@
                 3: lang_Gold,
                 4: lang_Dimond,
             },
+            timesConfig: {
+                1: 2,
+                2: 3,
+                3: 6,
+                4: 50,
+            },
             defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
             defaultTurnCostArr: [0, 0, 0, 0],
             /***wzk */
@@ -248,7 +259,7 @@
             // this.getNewBlockId();
 
             this.initGxcNodeWss();
-
+            // this.getHashByBlockId(18376868);
             Vue.http.options.timeout = 5000;
             // Vue.http.options.xhr = { withCredentials: true }
         },
@@ -648,6 +659,18 @@
                         data = {};
                     }
                     self.curBlockNum = data.result.head_block_number;
+
+                    //当前区块大于开奖区块 也就是开奖阶段
+                    if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
+                        //如果当前没有开过奖
+                        if (!self.resultDist[self.roundid + '_' + self.turnid]) {
+                            var result = self.getResult(self.openBlockNum);
+                            self.resultDist[self.roundid + '_' + self.turnid] = result;
+                            self.result = result;
+                            self.my = self.getMy();
+                            self.gem();
+                        }
+                    }
                 };
 
                 ws.onclose = function () {
@@ -798,9 +821,9 @@
                                 }
                                 self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
                                 self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
-                                self.result = data.chess;
+                                // self.result = data.chess;
                                 self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
-                                self.my = data.my || 0;
+                                // self.my = data.my || 0;
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
@@ -815,9 +838,7 @@
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                         self.isShowWaitCut = false;
                                         oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-                                        // self.timeLft = data.left;
                                         self.isTimeDown = true;
-                                        // self.timeDown(data.left);
                                         self.initGem();
                                         //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
                                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
@@ -846,7 +867,6 @@
                                             }
                                             self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
-                                            self.gem();
                                             if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
                                             } else {
@@ -862,7 +882,6 @@
                                             }, 3 * 1000);
                                         } else {
                                             oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
-
                                         }
                                         break;
                                     case - 1:
@@ -1254,8 +1273,6 @@
                         this.isShowCountDown = true;
                         break;
                     case 1:
-                        this.isShowGetGemPop = false;
-                        this.isShowNGetGemPop = false;
                         this.isShowCountDown = false;
                         break;
                     case 2:
@@ -1549,6 +1566,42 @@
                 }
                 return crc;
             },
+            getResult(blockId) {
+                // var self = this;
+                // var blockhash = self.getHashByBlockId(blockId);
+                // self.$http.get(oInterface.getResultByHash, {
+                //     hash: blockhash
+                // }, { emulateJSON: true })
+                //     .then(function (ret) {
+                //         var data = ret.body.data;
+                //         switch (ret.body.r) {
+                //             case 0:
+                //                 console.log(data);
+                //                 break;
+                //             default:
+                //         }
+                //     },
+                //         function (err) {
+                //         });
+
+                return 1;
+            },
+            // getHashByBlockId(blockId) {
+            //     var self = this;
+            //     blockId = blockId || 1;
+            //     self.$http.get(GXC_CONFIG.getHashByBlockid + blockId, {
+            //     }, { emulateJSON: true })
+            //         .then(function (ret) {
+            //             console.log(ret)
+            //         },
+            //             function (err) {
+            //             });
+
+            //     return blockId;
+            // },
+            getMy() {
+                return (this.myturn[this.result + ''] * this.timesConfig[this.result]) || 0;
+            }
         }
     });
 
