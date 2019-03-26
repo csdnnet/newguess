@@ -109,7 +109,10 @@ class LuckygxcminerController extends Controller {
                 $status        = $round['status'];
                 $ctime         = time();
                 $data          = $instance->getRealBet($start_block, $start_block + $wait_block_no);
-                $list          = FALSE;
+                if (!$data || $data['r'] != 0) {
+                    $data = $instance->getRealBet($start_block, $start_block + $wait_block_no);
+                }
+                $list = FALSE;
                 if ($data && $data['r'] == 0) {
                     $list  = $data['data'];
                     $count = count($list);
@@ -394,7 +397,7 @@ class LuckygxcminerController extends Controller {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\luckygxcminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__ . "结算超时1分钟，请关注。。。。。。");
+                                        \app\modules\luckygxcminer\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", __METHOD__ . "结算超时1分钟，请关注。。。。。。" . json_encode($ret));
                                         TGameConfig::endGame();
                                         throw new Exception(__METHOD__ . "结算请求发送失败，服务器异常。。。。。");
                                     }
@@ -648,17 +651,7 @@ class LuckygxcminerController extends Controller {
      */
     private function getResultId2(array $lastroundconfig, $blockhash) {
         if (!$lastroundconfig['resultboxid']) {
-            $crc16 = \app\models\CUtil::genCRC($blockhash);
-            $rand  = $crc16 / 65536;
-            if ($rand <= $lastroundconfig['box1chance']) {
-                $resultboxid = 1;
-            } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'])) {
-                $resultboxid = 2;
-            } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'])) {
-                $resultboxid = 3;
-            } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'] + $lastroundconfig['box4chance'])) {
-                $resultboxid = 4;
-            }
+            $resultboxid = TGameConfig::instance()->getResult($blockhash);
         } else {
             $resultboxid = intval($lastroundconfig['resultboxid']);
         }

@@ -656,7 +656,7 @@ class JewelController extends SiteController {
                         $cost         = floor($list[$userid] * 100) / 100;
                         $crystalAsset = CrystalAsset::getInstance();
                         $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_SHARED_AWARD, $cost);
-                        $ret          = ['r'  => 100, 'rd' => "3月24日，用户授权系统依然频繁出问题，经排查，为程序逻辑考虑不周，在特殊情况下频繁请求布洛克城用户权限验证引起，由于该问题造成的影响，深表歉意！决定对3月24日10:30-23:00所有有亏损的玩家进行回滚补偿，经统计，应补偿您{$cost}GXC，点击确定查收"];
+                        $ret          = ['r' => 100, 'rd' => "3月24日，用户授权系统依然频繁出问题，经排查，为程序逻辑考虑不周，在特殊情况下频繁请求布洛克城用户权限验证引起，由于该问题造成的影响，深表歉意！决定对3月24日10:30-23:00所有有亏损的玩家进行回滚补偿，经统计，应补偿您{$cost}GXC，点击确定查收"];
                         return $ret;
                     }
                 }
@@ -1666,6 +1666,20 @@ class JewelController extends SiteController {
     public function actionNotice() {
         $notice = new Notice();
         $data   = $notice->noticeData();
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' => $data
+        ];
+    }
+
+    /**
+     * 获取开奖结果
+     * @return type
+     */
+    public function actionResult() {
+        $blockhash = $this->getRequestParam('default', 'hash', null);
+        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
         return [
             'r'    => 0,
             'rd'   => "OK",

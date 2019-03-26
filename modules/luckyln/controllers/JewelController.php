@@ -1082,8 +1082,8 @@ class JewelController extends SiteController {
                 return $ret;
             }
             try {
-                $ret['r']  = 0;
-                $ret['rd'] = "ok";
+                $ret['r']   = 0;
+                $ret['rd']  = "ok";
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();
@@ -1422,6 +1422,20 @@ class JewelController extends SiteController {
     public function actionNotice() {
         $notice = new Notice();
         $data   = $notice->noticeData();
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' => $data
+        ];
+    }
+
+    /**
+     * 获取开奖结果
+     * @return type
+     */
+    public function actionResult() {
+        $blockhash = $this->getRequestParam('default', 'hash', null);
+        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
         return [
             'r'    => 0,
             'rd'   => "OK",

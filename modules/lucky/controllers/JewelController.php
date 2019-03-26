@@ -1425,6 +1425,20 @@ class JewelController extends SiteController {
     }
 
     /**
+     * 获取开奖结果
+     * @return type
+     */
+    public function actionResult() {
+        $blockhash = $this->getRequestParam('default', 'hash', null);
+        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
+        return [
+            'r'    => 0,
+            'rd'   => "OK",
+            'data' => $data
+        ];
+    }
+
+    /**
      * CRC16算法
      * @return type
      */

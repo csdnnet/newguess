@@ -106,7 +106,7 @@ abstract class BlockService {
         $idkey     = $this->blockLastKey();
         $lastinfo  = $this->getCache($idkey);
         $deltatime = $this->deltaBlockTime();
-        if (!$fresh || ($lastinfo && time() - $lastinfo['blockTime'] < 0.8 * $deltatime)) {
+        if (($lastinfo && !$fresh) || ($lastinfo && time() - $lastinfo['blockTime'] < 0.8 * $deltatime)) {
             return $lastinfo['blockId'];
         }
         return $this->setFreshBlockId();

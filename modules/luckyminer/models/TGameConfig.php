@@ -78,4 +78,21 @@ class TGameConfig extends ActiveRecord {
         }
         return $guessjewelconfig;
     }
+
+    public function getResult($blockhash) {
+        $lastroundconfig = self::getConfig();
+        $crc16           = \app\models\CUtil::genCRC($blockhash);
+        $rand            = $crc16 / 65536;
+        if ($rand <= $lastroundconfig['box1chance']) {
+            $resultboxid = 1;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'])) {
+            $resultboxid = 2;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'])) {
+            $resultboxid = 3;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'] + $lastroundconfig['box4chance'])) {
+            $resultboxid = 4;
+        }
+        return $resultboxid;
+    }
+
 }

@@ -591,7 +591,7 @@ class LuckyController extends Controller {
         date_default_timezone_set('Asia/Shanghai');
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid} begin\n";
         while (true) {
-            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $crystalassetinstance = CrystalAsset::getInstance();
 
             $status = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
             $sql    = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status and pid=0 limit 100";

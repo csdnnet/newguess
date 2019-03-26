@@ -13,7 +13,6 @@ use app\modules\luckyeosminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyeosminer\components\CFrequency;
 use app\modules\luckyeosminer\models\CrystalAsset;
 use app\modules\luckyeosminer\models\TGameJewelFollow;
-use app\modules\luckyeosminer\models\GXCApi;
 use app\modules\luckyeosminer\models\TGameUser;
 use app\components\CDevice;
 use app\modules\luckyeosminer\models\TGuessJewelTopAward;
@@ -40,7 +39,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
             return $this->render('index', ['lang' => $lang, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
-
 
     //个人中心
     public function actionUsercenter() {
@@ -157,21 +155,11 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         }
                         return $ret;
                     } else {
-                        $lastsult = $comresult;
-                        if ($status < TGuessJewelRound::STATUS_GUESSING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
-                            $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
-                            $r = $comresult['turnid'] == 1 ? ($comresult['roundid'] - 1) : $comresult['roundid'];
-
-                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid=:roundid AND turnid=:turnid";
-                            $command  = TGuessJewelRound::getDb()->createCommand($sql);
-                            $command->bindParam(":roundid", $r);
-                            $command->bindParam(":turnid", $t);
-                            $lastsult = $command->queryOne();
-                        }
-                        $status = intval($lastsult['status']);
-                        $tid    = $lastsult['turnid'];
-                        $rid    = $lastsult['roundid'];
-                        $ret    = array(
+                        $lastsult = TGuessJewelRound::getLastResultRound();
+                        $status   = intval($lastsult['status']);
+                        $tid      = $lastsult['turnid'];
+                        $rid      = $lastsult['roundid'];
+                        $ret      = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
@@ -189,7 +177,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                         $command->bindParam(":account", $account);
                         $myresult = $command->queryOne();
                         //我的得奖
-                        if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                        if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
                             $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
                             $command  = TGuessJewel::getDb()->createCommand($sql);
                             $roundid  = $lastsult['roundid'];
@@ -202,15 +190,6 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 10000) / 10000;
-
-                            if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
-                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid=:roundid AND turnid=:turnid AND account=:account AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $command = TGuessJewel::getDb()->createCommand($sql);
-                                $command->bindParam(":roundid", $rid);
-                                $command->bindParam(":turnid", $tid);
-                                $command->bindParam(":account", $account);
-                                $command->execute();
-                            }
                         }
                         $myturn        = $myresult ?
                                 [
@@ -1026,6 +1005,16 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
     public function actionNotice() {
         $notice = new Notice();
         $data   = $notice->noticeData();
+        return $this->returnJson(0, "OK", $data);
+    }
+
+    /**
+     * 获取开奖结果
+     * @return type
+     */
+    public function actionResult() {
+        $blockhash = $this->getRequestParam('default', 'hash', null);
+        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
         return $this->returnJson(0, "OK", $data);
     }
 

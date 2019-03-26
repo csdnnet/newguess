@@ -39,7 +39,6 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         }
     }
 
-
     //个人中心
     public function actionUsercenter() {
         $account      = $this->get_account();
@@ -155,21 +154,11 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         }
                         return $ret;
                     } else {
-                        $lastsult = $comresult;
-                        if ($status < TGuessJewelRound::STATUS_GUESSING || $status > TGuessJewelRound::STATUS_GAME_STATISED) {
-                            $t = $comresult['turnid'] == 1 ? TGuessJewelRound::MAXROUNDID : ($comresult['turnid'] - 1);
-                            $r = $comresult['turnid'] == 1 ? ($comresult['roundid'] - 1) : $comresult['roundid'];
-
-                            $sql      = "select * from " . TGuessJewelRound::getTableName() . "  where roundid=:roundid AND turnid=:turnid";
-                            $command  = TGuessJewelRound::getDb()->createCommand($sql);
-                            $command->bindParam(":roundid", $r);
-                            $command->bindParam(":turnid", $t);
-                            $lastsult = $command->queryOne();
-                        }
-                        $status = intval($lastsult['status']);
-                        $tid    = $lastsult['turnid'];
-                        $rid    = $lastsult['roundid'];
-                        $ret    = array(
+                        $lastsult = TGuessJewelRound::getLastResultRound();
+                        $status   = intval($lastsult['status']);
+                        $tid      = $lastsult['turnid'];
+                        $rid      = $lastsult['roundid'];
+                        $ret      = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
@@ -187,7 +176,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $command->bindParam(":account", $account);
                         $myresult = $command->queryOne();
                         //我的得奖
-                        if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                        if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
                             $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
                             $command  = TGuessJewel::getDb()->createCommand($sql);
                             $roundid  = $lastsult['roundid'];
@@ -200,15 +189,6 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 10000) / 10000;
-
-                            if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
-                                $sql     = "update  " . TGuessJewel::getTableName() . " set status=" . TGuessJewel::STATUS_GAME_OVER . " where roundid=:roundid AND turnid=:turnid AND account=:account AND status=" . TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $command = TGuessJewel::getDb()->createCommand($sql);
-                                $command->bindParam(":roundid", $rid);
-                                $command->bindParam(":turnid", $tid);
-                                $command->bindParam(":account", $account);
-                                $command->execute();
-                            }
                         }
                         $myturn        = $myresult ?
                                 [
@@ -268,6 +248,26 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         return $this->returnJson($code, $message, $ret);
     }
 
+    /**
+     * 获取开奖结果
+     * @return type
+     */
+    public function actionResult() {
+        $ret['r']      = 0;
+        $ret['rd']     = "OK";
+        $blockhash     = $this->getRequestParam('default', 'hash', null);
+        $ret['result'] = TGameConfig::instance()->getResult($blockhash);
+        $code          = isset($ret['r']) ? $ret['r'] : 0;
+        $message       = isset($ret['rd']) ? $ret['rd'] : "OK";
+        unset($ret['r']);
+        unset($ret['rd']);
+        return $this->returnJson($code, $message, $ret);
+    }
+
+    /**
+     * 获取最新区块
+     * @return type
+     */
     public function actionBlockId() {
         $service        = new \app\models\EOSBlockService();
         $bldid          = $service->getFreshBlockIdFrond();

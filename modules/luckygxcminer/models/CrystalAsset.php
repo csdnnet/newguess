@@ -227,6 +227,8 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }elseif ($result && isset($result['code'])) {
+                        return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
             }
@@ -266,6 +268,8 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }elseif ($result && isset($result['code'])) {
+                        return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
             }
@@ -347,6 +351,8 @@ FwIDAQAB
                     if ($result && isset($result['code']) && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    } elseif ($result && isset($result['code'])) {
+                        return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
             }
@@ -381,6 +387,8 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    }elseif ($result && isset($result['code'])) {
+                        return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
             }
@@ -392,12 +400,16 @@ FwIDAQAB
         }
     }
 
+    private function getPoolKey($roundid, $turnid) {
+        return __METHOD__ . "_pool" . "_" . $roundid . "_" . $turnid;
+    }
+
     public function getPool() {
         $filecache = Yii::$app->redisCache;
         $round     = TGuessJewelRound::getLastResultRound();
         $rid       = $round['roundid'];
         $tid       = $round['turnid'];
-        $key       = __METHOD__ . "_pool";
+        $key       = $this->getPoolKey($rid, $tid);
         $pool      = $filecache->get($key);
         if (!$pool) {
             $t    = $tid;
@@ -407,24 +419,24 @@ FwIDAQAB
                 $data       = $info['data'];
                 $settleInfo = $data['settleInfo'];
                 $pool       = $settleInfo['rewardPool'];
-                $filecache->set($key, $pool, 5);
+                $filecache->set($key, $pool, 180);
             } else {
                 $t    = $tid == 1 ? TGuessJewelRound::MAXROUNDID : ($tid - 1);
                 $r    = $tid == 1 ? ($rid - 1) : $rid;
-                $info = $this->getSettleInfo($r, $t);
-                if ($info && $info['r'] == 0) {
-                    $data       = $info['data'];
-                    $settleInfo = $data['settleInfo'];
-                    $pool       = $settleInfo['rewardPool'];
-                    $filecache->set($key, $pool, 5);
+                $key  = $this->getPoolKey($r, $t);
+                $pool = $filecache->get($key);
+                if (!$pool) {
+                    $info = $this->getSettleInfo($r, $t);
+                    if ($info && $info['r'] == 0) {
+                        $data       = $info['data'];
+                        $settleInfo = $data['settleInfo'];
+                        $pool       = $settleInfo['rewardPool'];
+                        $filecache->set($key, $pool, 180);
+                    }
                 }
             }
         }
         return $pool ? $pool : 0;
-    }
-
-    public function getAssertByUserid($userid, $crypto = "GXC") {
-        return array('r' => 0, 'rd' => 'OK', 'crypto' => 1000);
     }
 
 }
