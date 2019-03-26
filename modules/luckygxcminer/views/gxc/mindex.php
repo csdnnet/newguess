@@ -560,7 +560,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
-                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>
+                            <?php echo Yii::t("app", "Predict Earnings", [], $lang) ?>：<em v-text="floatMy"></em>
                             GXC
                         </h2>
 
@@ -836,54 +836,48 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                             <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
                             <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                             <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
-                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50GXC，第二类分享500GXC；</dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textPoptip"></p>
-                    </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="hidePoptip">
-                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
-                    </div>
-                    <a class="g-close err-hide" @click="hidePoptip"></a>
-                </div>
-            </div>
-        </div>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50GXC，第二类分享500GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="hidePoptip">
+                                                        <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hidePoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
 
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
-                    </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="useVoucher">
-                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
-                    </div>
-                    <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
-                </div>
-            </div>
-        </div>
+                                    <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="useVoucher">
+                                                        <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
 
-    </div>
-    <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($account == "luckyminerio")) { ?>
-    <script>
-        // 初始化
-        var vConsole = new VConsole();
-    </script>
-    <?php 
-} ?>
-    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
+                    </div>
+                    <?php $this->endBody() ?>
+                    <?php if (YII_DEBUG || ($account == "luckyminerio")) { ?>
+                    <script>
+                        // 初始化
+                        var vConsole = new VConsole();
+                    </script>
+                    <?php 
+                } ?>
+                    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
 </body>
 
 </html>

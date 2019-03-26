@@ -618,7 +618,7 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/eos/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
-                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>EOS</h2>
+                            <?php echo Yii::t("app", "Predict Earnings", [], $lang) ?>：<em v-text="floatMy"></em>EOS</h2>
 
                         <p style="font-size: 14px;">(
                             <?php echo Yii::t("app", "EOS will automatically be credited around 3s", [], $lang) ?>)</p>
