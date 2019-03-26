@@ -10,6 +10,7 @@ html, body { height: 100%; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
 .header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
+.header-rank.active { -webkit-animation: aniActicon 1s linear infinite; }
 .header-own-list { position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/jewel/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
 .header-own-list a { color: rgba(255, 255, 255, 1); }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 22px; text-align: center; margin-left: 30px; }
@@ -51,7 +52,7 @@ html, body { height: 100%; }
 .gamebox { width: 100%; height: 280px; background: url(/img/jewel/gemquiz/bg2.png?v=2) no-repeat; background-size: 100% 340px; }
 .i-kuanggong { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 308px; background-repeat: no-repeat; background-size: 100%; }
 
-#canvas { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 308px; background-repeat: no-repeat; background-size: 100%; }
+#canvas { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 260px; background-repeat: no-repeat; background-size: 100%; }
 
 .cutstone { width: 100%; height: 60px; }
 .countDown { padding: 0 20px; color: #ffffff; font-size: 18px; text-align: center; line-height: 60px; }

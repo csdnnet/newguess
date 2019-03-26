@@ -29,6 +29,9 @@
         getNotice: "/" + gamename + "/gxc/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/gxc/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/gxc/read-notice" + interfaceDebug, //标记已读公告
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var GXC_CONFIG = {
@@ -103,13 +106,14 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.20,
+            turnDefault: 0.01,
             turnMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
+            activeIdList: {},
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -134,6 +138,13 @@
             rankId: null, //排行榜日期
             rankList: [],
             nrankList: [],
+            /** [game week] */
+            weekList: [],
+            weekStatus: null,
+            weekHaveAward: false,
+            weekAwardTime: null,
+            weekAwardList: [],
+            weekAwardBlockInfo: null,
             /** [game notice] */
             noticeList: [],
             noticeNotice: null,
@@ -178,7 +189,8 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isNoSupportWs: false,
-
+            isShowActPop: false,
+            isShowActListPop: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -253,6 +265,9 @@
                 return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(2) + '万 ');
             },
             countDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
@@ -288,6 +303,12 @@
                 } else {
                     return '敬请期待';
                 }
+            },
+            isHaveActiveAct: function(){
+                if(this.activeIdList[1] || this.activeIdList[2]){
+                    return true;
+                }
+                return false;
             }
         },
         watch: {
@@ -514,12 +535,12 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, '0.01 GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
                         self.betLock = false;
-                        if (res.processed.block_num > self.lockBlockNum) {
+                        if (res[0].block_num > self.lockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
@@ -533,40 +554,7 @@
                         self.betLock = false;
                         console.error(error);
                     });
-                    // window.gxcClient.transaction(
-                    //     {
-                    //         actions: [
-                    //             {
-                    //                 account: 'gxcio.token',
-                    //                 name: 'transfer',
-                    //                 authorization: [{
-                    //                     actor: self.identity.name,
-                    //                     permission: self.identity.authority,
-                    //                 }],
-                    //                 data: {
-                    //                     from: self.identity.name,
-                    //                     to: GXC_CONFIG.gxcTo,
-                    //                     quantity: memo[1] + ' GXC',
-                    //                     // quantity: self.turncost.toFixed(4) + ' GXC',
-                    //                     memo: memo[0] + ',#' + self.openBlockNum,
-                    //                 }
-                    //             }
-                    //         ]
-                    //     },
-                    //     { broadcast: true, sign: true }
-                    // ).then(res => {
-                    //     self.betLock = false;
-                    //     if (res.processed.block_num > self.lockBlockNum) {
-                    //         self.popTip(lang_betfail2);
-                    //     } else {
-                    //         self.popTip(lang_betsuc);
-                    //     }
-                    //     self.getPep();
-                    //     self.setTurnDefault();
-                    // }).catch(err => {
-                    //     self.betLock = false;
-                    //     console.log(err);
-                    // });
+
                 } else {
                     self.popTip('请登录');
                 }
@@ -614,7 +602,7 @@
             getPep: async function () {
                 var self = this;
                 if (islogin) {
-                    var account = await gxc.getAccountBalances('wangguanwen5');
+                    var account = await gxc.getAccountBalances(this.identity.name);
                     self.crypto = account && account[0] && (account[0].amount / 100000 || 0);
                 }
 
@@ -818,7 +806,6 @@
                                 self.roundId = data.roundid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
-
 
 
                                 self.thisround = data.thisround;
@@ -1106,8 +1093,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1172,6 +1161,62 @@
                                 self.noticeNotice = data.data.notice;
                                 self.noticeTime = data.data.time;
                                 self.noticeTitle = data.data.title;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekWorking: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekWorking, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.weekStatus = ret.body.r;
+                        if (self.weekStatus !== 0) {
+                            self.getWeekAwardList();
+                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                        } else {
+                            self.$set(self.activeIdList, 2, true);
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekList: function (page) {
+                var self = this;
+                self.$http.post(oInterface.getWeekList, {
+                    page: (page - 1),
+                    size: self.pagedisplay,
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekList = data.list || [];
+                                // self.pagetotal = parseInt(data.count);
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekAwardTime = data.date;
+                                self.weekAwardList = data.list || [];
+                                self.weekAwardBlockInfo = data.block_info;
+                                if (data.block_info) {
+                                    self.weekHaveAward = true;
+                                }
                                 break;
                             default:
                         }
@@ -1459,6 +1504,11 @@
                     };
                 }
             },
+            showActPop: function () {
+                this.isShowActPop = true;
+                this.getWeekWorking();
+                this.getWeekList(this.pagecurrent);
+            },
             crc16: function (val) {
                 var crc_table = [
                     0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
@@ -1566,9 +1616,10 @@
             }
             account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
             mainCon.identity = account;
-            document.cookie = "account=" + mainCon.identity.name;
+            var accountobj = await gxc.getAccount(mainCon.identity.name);
+            var accountid = accountobj.id;
+            document.cookie = "account=" + accountid;
             islogin = true;
-
             mainCon.getPep();
         });
     })();

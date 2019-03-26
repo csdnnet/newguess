@@ -27,6 +27,9 @@
         getNotice: "/" + gamename + "/eos/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/eos/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/eos/read-notice" + interfaceDebug, //标记已读公告
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
+        getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
 
     var EOS_CONFIG = {
@@ -109,6 +112,7 @@
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
+            activeIdList: {},
 
             curBlockNum: 0,
             lockBlockNum: 0,
@@ -133,6 +137,13 @@
             rankId: null, //排行榜日期
             rankList: [],
             nrankList: [],
+            /** [game week] */
+            weekList: [],
+            weekStatus: null,
+            weekHaveAward: false,
+            weekAwardTime: null,
+            weekAwardList: [],
+            weekAwardBlockInfo: null,
             /** [game notice] */
             noticeList: [],
             noticeNotice: null,
@@ -176,6 +187,9 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
+            isNoSupportWs: false,
+            isShowActPop: false,
+            isShowActListPop: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -217,6 +231,7 @@
         created: function () {
             this.isShowMain = true;
             this.isShowLoadingDiv = false;
+            this.initRequestAni();
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
@@ -248,6 +263,9 @@
                 return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(2) + '万 ');
             },
             countDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
@@ -283,6 +301,12 @@
                 } else {
                     return '敬请期待';
                 }
+            },
+            isHaveActiveAct: function(){
+                if(this.activeIdList[1] || this.activeIdList[2]){
+                    return true;
+                }
+                return false;
             }
         },
         watch: {
@@ -1031,8 +1055,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1097,6 +1123,62 @@
                                 self.noticeNotice = data.data.notice;
                                 self.noticeTime = data.data.time;
                                 self.noticeTitle = data.data.title;
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekWorking: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekWorking, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        self.weekStatus = ret.body.r;
+                        if (self.weekStatus !== 0) {
+                            self.getWeekAwardList();
+                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                        } else {
+                            self.$set(self.activeIdList, 2, true);
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekList: function (page) {
+                var self = this;
+                self.$http.post(oInterface.getWeekList, {
+                    page: (page - 1),
+                    size: self.pagedisplay,
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekList = data.list || [];
+                                // self.pagetotal = parseInt(data.count);
+                                break;
+                            default:
+                        }
+                    },
+                        function (err) {
+                        });
+            },
+            getWeekAwardList: function () {
+                var self = this;
+                self.$http.post(oInterface.getWeekAwardList, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.weekAwardTime = data.date;
+                                self.weekAwardList = data.list || [];
+                                self.weekAwardBlockInfo = data.block_info;
+                                if (data.block_info) {
+                                    self.weekHaveAward = true;
+                                }
                                 break;
                             default:
                         }
@@ -1256,7 +1338,8 @@
                 }
 
                 loadImage(imgArr, function (newimgArr) {
-                    animation(document.getElementById('i-kuanggong'), newimgArr);
+                    animation(document.getElementById('canvas'), newimgArr);
+                    // animation(document.getElementById('i-kuanggong'), newimgArr);
                 });
             },
             hideRechargePop: function () {
@@ -1363,6 +1446,70 @@
                 this.setReadNotice();
                 this.getNotice();
             },
+            initRequestAni: function () {
+                if (!window.requestAnimationFrame) {
+                    var lastTime = 0;
+                    window.requestAnimationFrame = function (callback) {
+                        var currTime = new Date().getTime();
+                        var timeToCall = Math.max(0, 16.7 - (currTime - lastTime));
+                        var id = window.setTimeout(function () {
+                            callback(currTime + timeToCall);
+                        }, timeToCall);
+                        lastTime = currTime + timeToCall;
+                        return id;
+                    }
+                }
+                if (!window.cancelAnimationFrame) {
+                    window.cancelAnimationFrame = function (id) {
+                        clearTimeout(id);
+                    };
+                }
+            },
+            showActPop: function () {
+                this.isShowActPop = true;
+                this.getWeekWorking();
+                this.getWeekList(this.pagecurrent);
+            },
+            crc16: function (val) {
+                var crc_table = [
+                    0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
+                    0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
+                    0x1231, 0x210, 0x3273, 0x2252, 0x52b5, 0x4294, 0x72f7, 0x62d6,
+                    0x9339, 0x8318, 0xb37b, 0xa35a, 0xd3bd, 0xc39c, 0xf3ff, 0xe3de,
+                    0x2462, 0x3443, 0x420, 0x1401, 0x64e6, 0x74c7, 0x44a4, 0x5485,
+                    0xa56a, 0xb54b, 0x8528, 0x9509, 0xe5ee, 0xf5cf, 0xc5ac, 0xd58d,
+                    0x3653, 0x2672, 0x1611, 0x630, 0x76d7, 0x66f6, 0x5695, 0x46b4,
+                    0xb75b, 0xa77a, 0x9719, 0x8738, 0xf7df, 0xe7fe, 0xd79d, 0xc7bc,
+                    0x48c4, 0x58e5, 0x6886, 0x78a7, 0x840, 0x1861, 0x2802, 0x3823,
+                    0xc9cc, 0xd9ed, 0xe98e, 0xf9af, 0x8948, 0x9969, 0xa90a, 0xb92b,
+                    0x5af5, 0x4ad4, 0x7ab7, 0x6a96, 0x1a71, 0xa50, 0x3a33, 0x2a12,
+                    0xdbfd, 0xcbdc, 0xfbbf, 0xeb9e, 0x9b79, 0x8b58, 0xbb3b, 0xab1a,
+                    0x6ca6, 0x7c87, 0x4ce4, 0x5cc5, 0x2c22, 0x3c03, 0xc60, 0x1c41,
+                    0xedae, 0xfd8f, 0xcdec, 0xddcd, 0xad2a, 0xbd0b, 0x8d68, 0x9d49,
+                    0x7e97, 0x6eb6, 0x5ed5, 0x4ef4, 0x3e13, 0x2e32, 0x1e51, 0xe70,
+                    0xff9f, 0xefbe, 0xdfdd, 0xcffc, 0xbf1b, 0xaf3a, 0x9f59, 0x8f78,
+                    0x9188, 0x81a9, 0xb1ca, 0xa1eb, 0xd10c, 0xc12d, 0xf14e, 0xe16f,
+                    0x1080, 0xa1, 0x30c2, 0x20e3, 0x5004, 0x4025, 0x7046, 0x6067,
+                    0x83b9, 0x9398, 0xa3fb, 0xb3da, 0xc33d, 0xd31c, 0xe37f, 0xf35e,
+                    0x2b1, 0x1290, 0x22f3, 0x32d2, 0x4235, 0x5214, 0x6277, 0x7256,
+                    0xb5ea, 0xa5cb, 0x95a8, 0x8589, 0xf56e, 0xe54f, 0xd52c, 0xc50d,
+                    0x34e2, 0x24c3, 0x14a0, 0x481, 0x7466, 0x6447, 0x5424, 0x4405,
+                    0xa7db, 0xb7fa, 0x8799, 0x97b8, 0xe75f, 0xf77e, 0xc71d, 0xd73c,
+                    0x26d3, 0x36f2, 0x691, 0x16b0, 0x6657, 0x7676, 0x4615, 0x5634,
+                    0xd94c, 0xc96d, 0xf90e, 0xe92f, 0x99c8, 0x89e9, 0xb98a, 0xa9ab,
+                    0x5844, 0x4865, 0x7806, 0x6827, 0x18c0, 0x8e1, 0x3882, 0x28a3,
+                    0xcb7d, 0xdb5c, 0xeb3f, 0xfb1e, 0x8bf9, 0x9bd8, 0xabbb, 0xbb9a,
+                    0x4a75, 0x5a54, 0x6a37, 0x7a16, 0xaf1, 0x1ad0, 0x2ab3, 0x3a92,
+                    0xfd2e, 0xed0f, 0xdd6c, 0xcd4d, 0xbdaa, 0xad8b, 0x9de8, 0x8dc9,
+                    0x7c26, 0x6c07, 0x5c64, 0x4c45, 0x3ca2, 0x2c83, 0x1ce0, 0xcc1,
+                    0xef1f, 0xff3e, 0xcf5d, 0xdf7c, 0xaf9b, 0xbfba, 0x8fd9, 0x9ff8,
+                    0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93, 0x3eb2, 0xed1, 0x1ef0];
+                var crc = 0x0000;
+                for (var i = 0; i < val.length; i++) {
+                    crc = crc_table[((crc >> 8) ^ val[i].charCodeAt())] ^ ((crc << 8) & 0x00FFFF);
+                }
+                return crc;
+            },
         }
     });
 
@@ -1440,15 +1587,28 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var orun = null;
+        var fps = 30;
+        var now;
+        var then = Date.now();
+        var interval = 1000 / fps;
+        var delta;
+        var canvas = document.getElementById('canvas');
+        var ctx = canvas.getContext("2d");
         (function run() {
-            clearTimeout(orun);
-            ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
+            window.requestAnimationFrame(run);
+
+            now = Date.now();
+            delta = now - then;
+            if (delta > interval) {
+                then = now - (delta % interval);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(imgArr[index], 0, 0);
+                // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
             index++;
             if (index >= imgsLen) {
                 index = 0;
+                }
             }
-            orun = setTimeout(run, 40);
         })();
     }
 
