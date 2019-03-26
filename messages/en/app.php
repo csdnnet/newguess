@@ -74,6 +74,7 @@ return [
     "send share code"                                                      => "Click copy and send to others, others will copy the invitation code and open the Blockcity to complete the invitation (the invitee can get the reward every time, the platform gives 0.2% of the reward amount to the invite)",
     "You Won"                                                              => "You Won",
     "My Earnings"                                                          => "My Earnings",
+    "Predict Earnings"                                                     => "Predict Earnings",
     "EOS will automatically be credited around 3s"                         => "EOS will automatically be credited around 3s",
     "GXC will automatically be credited around 3s"                         => "GXC will automatically be credited around 3s",
     "Take a break"                                                         => "Take a break",

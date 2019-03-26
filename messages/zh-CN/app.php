@@ -74,6 +74,7 @@ return [
     "send share code"                                                      => "点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)",
     "You Won"                                                              => "恭喜您，中奖啦",
     "My Earnings"                                                          => "我的收益",
+    "Predict Earnings"                                                     => "预计收益",
     "GXC will automatically be credited around 3s"                         => "GXC链上处理将在3s左右自动入账",
     "EOS will automatically be credited around 3s"                         => "EOS链上处理将在3s左右自动入账",
     "Take a break"                                                         => "休息一下",
