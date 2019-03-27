@@ -152,8 +152,8 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                     </div>
                     <div>
-                    <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
-                    <canvas id="canvas" width='220' height='264'></canvas>
+                        <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                        <canvas id="canvas" width='220' height='264'></canvas>
                     </div>
                     <p class="account-rule-box" @click="showHelpHint">
                         <i class="rule-icon"></i>
@@ -163,8 +163,8 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                         <i class="sound-close-icon" @click="changeSound" v-show="!isOpenSound"></i>
                     </p>
                     <a class="ticket-icon" href='/luckygxcminer/gxc/coupon<?php
-                                                                        echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
-                                                                        ?>' style="display: none;"></a>
+                                                                            echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : ""
+                                                                            ?>' style="display: none;"></a>
                     <div class="notice-box">
                         <i class="notice-icon" @click="showNoticePop"></i>
                         <i class="reddot" v-show="isShowNoticeRedDot"></i>
@@ -597,7 +597,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gxc/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>
-                            <?php echo Yii::t("app", "My Earnings", [], $lang) ?>：<em v-text="floatMy"></em>GXC</h2>
+                            <?php echo Yii::t("app", "Predict Earnings", [], $lang) ?>：<em v-text="floatMy"></em>GXC</h2>
 
                         <p style="font-size: 14px;">(
                             <?php echo Yii::t("app", "GXC will automatically be credited around 3s", [], $lang) ?>)</p>
@@ -730,7 +730,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                     <div class="g-pop-rank-con g-pop-rank-list">
                         <p v-html="noticeTitle"></p>
                         <p v-html="'公告时间：'+ formatDateTime(noticeTime*1000)"></p>
-                        <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"  ></p>
+                        <p v-html="noticeNotice" style="text-align: left;white-space: pre-wrap;"></p>
                         <table>
                             <thead v-show="(noticeList.length>0)">
                                 <tr>
@@ -850,77 +850,71 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
                             <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                             <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
-                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50GXC，第二类分享500GXC；</dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textPoptip"></p>
-                    </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="hidePoptip">
-                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
-                    </div>
-                    <a class="g-close err-hide" @click="hidePoptip"></a>
-                </div>
-            </div>
-        </div>
+                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10GXC的ID为一类，10GXC<=N<100GXC为二类，N=100GXC为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50GXC，第二类分享500GXC；</dd> </dl> </div> </div> </div> </div> <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="hidePoptip">
+                                                        <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hidePoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
 
-        <!--文字-->
-        <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
-            <div class="g-popwp">
-                <div class="g-pop-main">
-                    <div class="g-pop-txt">
-                        <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
+                                    <!--文字-->
+                                    <div class="quiz-pop" style="display:none;" v-show="isUseVoucherPoptip">
+                                        <div class="g-popwp">
+                                            <div class="g-pop-main">
+                                                <div class="g-pop-txt">
+                                                    <p class="text_cent ctr" v-text="textUseVoucherPoptip"></p>
+                                                </div>
+                                                <div class="g-popbtn">
+                                                    <a class="err-hide btn btn-1" @click="useVoucher">
+                                                        <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
+                                                </div>
+                                                <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
+                                            </div>
+                                        </div>
+                                    </div>
                     </div>
-                    <div class="g-popbtn">
-                        <a class="err-hide btn btn-1" @click="useVoucher">
-                            <?php echo Yii::t("app", "Sure", [], $lang) ?></a>
-                    </div>
-                    <a class="g-close err-hide" @click="hideUseVoucherPoptip"></a>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
-    <?php $this->endBody() ?>
+                    <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
+                    <?php $this->endBody() ?>
 
-    <?php if (YII_DEBUG) { ?>
-    <script>
-        // 初始化
-        var vConsole = new VConsole();
-    </script>
-    <?php 
-} ?>
-    <script>
-        (function(documents, windows) {
-            var domElement = documents.documentElement,
-                resizeEvt = 'orientationchange' in window ? 'orientationchange' : 'resize',
-                setRem = function() {
-                    var clientWidth = domElement.clientWidth;
-                    if (!clientWidth)
-                        return;
-                    if (clientWidth >= 750) {
-                        domElement.style.fontSize = '100px';
-                    } else {
-                        domElement.style.fontSize = 100 * (clientWidth / 750) + 'px';
-                    }
-                };
+                    <?php if (YII_DEBUG) { ?>
+                    <script>
+                        // 初始化
+                        var vConsole = new VConsole();
+                    </script>
+                    <?php 
+                } ?>
+                    <script>
+                        (function(documents, windows) {
+                            var domElement = documents.documentElement,
+                                resizeEvt = 'orientationchange' in window ? 'orientationchange' : 'resize',
+                                setRem = function() {
+                                    var clientWidth = domElement.clientWidth;
+                                    if (!clientWidth)
+                                        return;
+                                    if (clientWidth >= 750) {
+                                        domElement.style.fontSize = '100px';
+                                    } else {
+                                        domElement.style.fontSize = 100 * (clientWidth / 750) + 'px';
+                                    }
+                                };
 
-            if (!documents.addEventListener)
-                return;
-            setRem();
-            windows.addEventListener(resizeEvt, setRem, false);
-            documents.addEventListener('DOMContentLoaded', setRem, false);
-        })(document, window);
-    </script>
+                            if (!documents.addEventListener)
+                                return;
+                            setRem();
+                            windows.addEventListener(resizeEvt, setRem, false);
+                            documents.addEventListener('DOMContentLoaded', setRem, false);
+                        })(document, window);
+                    </script>
 </body>
 
 </html>
