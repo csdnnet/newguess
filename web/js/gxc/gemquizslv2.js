@@ -102,7 +102,7 @@
             resultDist: {},
             beforelockBlockNum: 2,
             waitCut: false,
-            myturnCookieKey: 'mluckygxcminer_turn',
+            myturnCookieKey: 'luckygxcminer_turn',
             crypto: 0,
             my: 0,
             pool: 0,
