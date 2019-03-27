@@ -249,7 +249,7 @@ class VoucherController extends \app\modules\lucky\controllers\SiteController {
             if (!$can_use) {
                 $time    = time();
                 $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and status=0 and expire>" . $time;
-                $history = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+            	$history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                 if ($history && count($history) > 0) {
                     $can_use = 1;
                 }

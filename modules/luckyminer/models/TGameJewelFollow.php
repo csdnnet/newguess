@@ -48,7 +48,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'des'     => 'text CHARACTER SET utf8 ',
                     'ctime'   => 'int(11) default 0',
                     'orderid' => 'varchar(64) default "" ',
-                    'extint'  => 'int(11) default 0',
+                    'shared'  => 'varchar(64) default ""',
                 ))->execute();
             }
         }
@@ -86,7 +86,7 @@ class TGameJewelFollow extends CGameActiveRecord {
         self::TYPE_AWARD_SHARED => '邀请奖励',
     );
 
-    public static function saveFollow($roundid, $turnid, $userid, $crypto, $number, $type = 0, $orderid = -1, $extint = 0) {
+    public static function saveFollow($roundid, $turnid, $userid, $crypto, $number, $type = 0, $orderid = -1, $shared = 0) {
         $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
@@ -102,7 +102,7 @@ class TGameJewelFollow extends CGameActiveRecord {
             $tablename  = self::tableName();
             $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid,userid,crypto,type, cost,des,ctime,orderid,extint)VALUE (:roundid, :turnid, :userid, :crypto,:type,:cost,:des,:ctime,:orderid,:extint)";
+            $sql        = "insert into {$tablename}(roundid, turnid,userid,crypto,type, cost,des,ctime,orderid,shared)VALUE (:roundid, :turnid, :userid, :crypto,:type,:cost,:des,:ctime,:orderid,:shared)";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);
@@ -113,7 +113,7 @@ class TGameJewelFollow extends CGameActiveRecord {
             $cmd->bindParam(":des", $description);
             $cmd->bindParam(":ctime", $time);
             $cmd->bindParam(":orderid", $orderid);
-            $cmd->bindParam(":extint", $extint); //邀请人奖励
+            $cmd->bindParam(":shared", $shared); //邀请人奖励
             $cmd->execute();
             return array('r' => 0, 'rd' => 'OK');
         } catch (Exception $ex) {

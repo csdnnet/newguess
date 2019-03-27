@@ -12,6 +12,7 @@ namespace app\commands;
 use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
+use yii\base\Exception;
 use app\modules\lucky\models\TGameConfig;
 use app\modules\lucky\models\TGuessJewelRound;
 use app\modules\lucky\models\TGameGuessJewelTotal;
@@ -22,6 +23,8 @@ use app\modules\lucky\models\CrystalAsset;
 use app\modules\lucky\models\TGameUser;
 use app\modules\lucky\models\TGuessJewelTopAward;
 use app\models\EOSBlockService;
+use app\modules\lucky\models\TSendmail;
+use app\modules\lucky\models\LotteryList;
 
 class LuckyController extends Controller {
 
@@ -241,7 +244,7 @@ class LuckyController extends Controller {
                                 $blockinfo = $this->getHash($opbid);
                                 if (!$blockinfo || !$blockinfo['blockHash']) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $blockhash   = $blockinfo['blockHash'];
@@ -250,7 +253,7 @@ class LuckyController extends Controller {
                                 $settlement_block = json_encode($blockinfo);
                                 if (!$settlement_block) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                    \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                     TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $sql     = "update " . TGuessJewelRound::getTableName()
@@ -325,7 +328,7 @@ class LuckyController extends Controller {
                                         break;
                                     }
                                     if (time() - $bgtime > 120) {
-                                        \app\modules\lucky\models\TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
+                                        TSendmail::sendWarningMailNow(["546427000@qq.com"], "warning", "结算超时1分钟，请关注。。。。。。");
                                     }
                                     $this->log(date('H:i:s') . " \t" . ($step) . "还有{$usercount['cnt']}用户未结算完...等待...\n");
                                     usleep(500000);
@@ -694,7 +697,7 @@ class LuckyController extends Controller {
                 unset($crystalassetinstance);
             }
 
-            $lottery = new \app\modules\lucky\models\LotteryList();
+            $lottery = new LotteryList();
             $lottery->settlement();
 
             $endtime  = time();
@@ -751,9 +754,7 @@ class LuckyController extends Controller {
     private function beforeSettlement($roundid, $turnid) {
         //PC版数据更新
         try {
-//            if (class_exists('TGuessJewelPC')) {
-//                TGuessJewelPC::model()->ready4Balance($roundid, $turnid);
-//            }
+            
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "beforeSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }
@@ -762,9 +763,7 @@ class LuckyController extends Controller {
     private function afterSettlement($roundid, $turnid, $resultboxid) {
         //PC版数据结算
         try {
-            if (class_exists('TGuessJewel')) {
-                TGuessJewel::extfunc($roundid, $turnid, $resultboxid);
-            }
+            TGuessJewel::extfunc($roundid, $turnid, $resultboxid);
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "afterSettlement异常！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
         }

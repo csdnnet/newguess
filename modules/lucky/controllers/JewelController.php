@@ -321,16 +321,19 @@ class JewelController extends SiteController {
         $id2   = floatval($this->getRequestParam('default', 'click2', 0));
         $id3   = floatval($this->getRequestParam('default', 'click3', 0));
         $id4   = floatval($this->getRequestParam('default', 'click4', 0));
-        if (($id1 > 0 && $id1 < 0.5) || ($id2 > 0 && $id2 < 0.5) || ($id3 > 0 && $id3 < 0.5) || ($id4 > 0 && $id4 < 0.5)) {
+        $minBet = TGuessJewelRound::MIN_BET;
+        $maxBet = TGuessJewelRound::MAX_BET;
+
+        if ($id1 < $minBet || $id2 < $minBet || $id3 < $minBet || $id4 < $minBet) {
             return $ret = [
                 'r'  => -1,
-                'rd' => '投入最低为0.5'
+                'rd' => '投入最低为' . $minBet
             ];
         }
-        if (($id1 > 100) || ($id2 > 100) || ($id3 > 100) || ($id4 > 100)) {
+        if (($id1 > $maxBet ) || ($id2 > $maxBet ) || ($id3 > $maxBet ) || ($id4 > $maxBet )) {
             return $ret = [
                 'r'  => -1,
-                'rd' => '最高投入为100'
+                'rd' => '最高投入为' . $maxBet
             ];
         }
 
@@ -598,9 +601,16 @@ class JewelController extends SiteController {
                     $tid    = $comresult['turnid'];
                     $rid    = $comresult['roundid'];
 
-                    $guessjewelconfig = TGameConfig::getConfig(self::GAME_NAME);
-                    if ($status < TGuessJewelRound::STATUS_GUESSING && (!$guessjewelconfig || !$guessjewelconfig['status'])) {
-                        $ret = ['r' => -2, 'rd' => "系统正在维护"];
+                    $guessjewelconfig = TGameConfig::getConfig();
+
+                    if ($status == TGuessJewelRound::STATUS_GAME_OVER) {
+                        if (!$guessjewelconfig || !$guessjewelconfig['status']) {
+                            $ret['r']  = -2;
+                            $ret['rd'] = "系统正在维护";
+                        } else {
+                            $ret['r']  = -2;
+                            $ret['rd'] = "游戏暂时停止，请等待...";
+                        }
                         return $ret;
                     } else {
                         $lastsult = $comresult;
@@ -646,9 +656,7 @@ class JewelController extends SiteController {
                                 ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
                         $ret['myturn'] = $myturn;
 
-                        //   $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
-                            //      'blockid'               => $bldid,
                             'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
                             'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
                             'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
@@ -680,8 +688,7 @@ class JewelController extends SiteController {
      * @return type
      */
     public function actionBlockId() {
-        $service        = new \app\models\EOSBlockService();
-        $bldid          = $service->getFreshBlockIdFrond();
+        $bldid          = $this->getBlockId();
         $ret['r']       = 0;
         $ret['rd']      = "OK";
         $ret['blockid'] = $bldid;
@@ -1005,7 +1012,8 @@ class JewelController extends SiteController {
                         $status   = 1; //活动进行中
                     }
                 } else {
-                    $award = $filecache->get(self::GAME_NAME . 'lastawardlist');
+                    $key   = self::GAME_NAME . 'lastawardlist';
+                    $award = $filecache->get($key);
                     if (!$award || $lastrecord['id'] != $award['id'] || $lastrecord['status'] != $award['status']) {
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
@@ -1026,7 +1034,7 @@ class JewelController extends SiteController {
                         $award['id']     = $toplist['id'];
                         $award['top']    = $top;
                         $award['status'] = $lastrecord['status'];
-                        $filecache->set(self::GAME_NAME . 'lastawardlist', $award, 60);
+                        $filecache->set($key, $award, 60);
                     }
                     $left     = $working ? 0 : $awardmodel->awardLefttime();
                     $lefttime = ($left && isset($left['left'])) ? intval($left['left']) : 0;
@@ -1034,13 +1042,14 @@ class JewelController extends SiteController {
                 }
 
                 $dbcache = Yii::$app->redisCache;
-                $my      = $dbcache->get(self::GAME_NAME . "_{$userid}_my");
+                $key     = self::GAME_NAME . "_{$userid}_my";
+                $my      = $dbcache->get($key);
                 if (!$my || !isset($my[$award['id']])) {
                     $bet = $awardmodel->getUserBet($userid, $award['id']);
                     $mye = intval($this->exchangeFunc(floatval($bet)));
                     if ($mye > 0) {
                         $my[$award['id']] = $mye;
-                        $dbcache->set(self::GAME_NAME . "_{$userid}_my", $my, $working ? 30 : 3600);
+                        $dbcache->set($key, $my, $working ? 30 : 3600);
                     } else {
                         $my[$award['id']] = 0;
                     }
@@ -1088,7 +1097,8 @@ class JewelController extends SiteController {
                     $filecache->set(self::GAME_NAME . 'lastrecord', $lastrecord, 60);
                 }
                 if ($last) {
-                    $lastaward = $filecache->get(self::GAME_NAME . 'lastawardlist');
+                    $key       = self::GAME_NAME . '_lastawardlist';
+                    $lastaward = $filecache->get($key);
                     if (!$lastaward || $lastrecord['id'] != $lastaward['id'] || $lastrecord['status'] != $lastaward['status']) {
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
@@ -1109,13 +1119,14 @@ class JewelController extends SiteController {
                         $lastaward['id']     = $toplist['id'];
                         $lastaward['top']    = $top;
                         $lastaward['status'] = $lastrecord['status'];
-                        $filecache->set(self::GAME_NAME . 'lastawardlist', $lastaward, 60);
+                        $filecache->set($key, $lastaward, 60);
                     }
                 }
 
                 if (!$last && ($awardmodel->awardWorking() || ($lastrecord['status'] > TGuessJewelTopAward::STATUS_PREPARE && $lastrecord['status'] < TGuessJewelTopAward::STATUS_OVER) )) {
                     $lastround = TGuessJewelRound::getLastResultRound();
-                    $award     = $filecache->get(self::GAME_NAME . 'awardlist');
+                    $key       = self::GAME_NAME . '_awardlist';
+                    $award     = $filecache->get($key);
                     if ($award || $lastround['roundid'] != $award['roundid'] || $lastround['turnid'] != $award['turnid']) {
                         $toplist = $awardmodel->getToplist($last);
                         $top     = array();
@@ -1141,7 +1152,7 @@ class JewelController extends SiteController {
                         $award['id']      = $id;
                         $award['roundid'] = $lastround['roundid'];
                         $award['turnid']  = $lastround['turnid'];
-                        $filecache->set(self::GAME_NAME . 'awardlist', $award, 60);
+                        $filecache->set($key, $award, 60);
                     }
                     $id         = isset($award['id']) ? $award['id'] : date("Ymd");
                     $ret['id']  = $id;
@@ -1208,7 +1219,8 @@ class JewelController extends SiteController {
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
             $filecache  = Yii::$app->redisCache;
-            $lastrecord = $filecache->get(__METHOD__ . $userid);
+            $key        = __METHOD__ . $userid;
+            $lastrecord = $filecache->get($key);
             if (!$lastrecord) {
                 $sql        = "select u.roundid as roundid,u.turnid as turnid,u.box1 as box1,u.box2 as box2,u.box3 as box3,u.box4 as box4,"
                         . "u.status as status,u.ctime as ctime,u.income as income,t.start_block as start_block_id,(t.start_block+t.expire_block_no) as end_block_id,"
@@ -1223,7 +1235,7 @@ class JewelController extends SiteController {
                         }
                     }
                 }
-                $filecache->set(__METHOD__ . $userid, $lastrecord, 30);
+                $filecache->set($key, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
@@ -1238,7 +1250,8 @@ class JewelController extends SiteController {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $filecache  = Yii::$app->redisCache;
-            $lastrecord = $filecache->get(__METHOD__);
+            $key        = __METHOD;
+            $lastrecord = $filecache->get($key);
             if (!$lastrecord) {
                 $sql        = "select roundid,turnid,start_block as start_block_id,start_block+expire_block_no as end_block_id,"
                         . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
@@ -1252,7 +1265,7 @@ class JewelController extends SiteController {
                         }
                     }
                 }
-                $filecache->set(__METHOD__, $lastrecord, 30);
+                $filecache->set($key, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
@@ -1269,7 +1282,8 @@ class JewelController extends SiteController {
         if (($ret['r'] == 0)) {
             $userid     = $this->get_user_id();
             $filecache  = Yii::$app->redisCache;
-            $lastrecord = $filecache->get(__METHOD__ . $userid);
+            $key        = __METHOD__ . $userid;
+            $lastrecord = $filecache->get($key);
             if (!$lastrecord) {
                 $time   = time();
                 $sql    = "select shared as userid,sum(cost) as sharedaward,ctime from " . TGameJewelFollow::tableName($time) . " where userid={$userid} and cost>0 group by shared";
@@ -1302,7 +1316,7 @@ class JewelController extends SiteController {
                         $lastrecord[]       = $rst;
                     }
                 }
-                $filecache->set(__METHOD__ . $userid, $lastrecord, 30);
+                $filecache->set($key, $lastrecord, 30);
             }
             return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
         }
@@ -1320,7 +1334,8 @@ class JewelController extends SiteController {
             if ($shareid) {
                 $userid     = $this->get_user_id();
                 $filecache  = Yii::$app->redisCache;
-                $lastrecord = $filecache->get(__METHOD__ . $userid . $shareid);
+                $key        = __METHOD__ . $userid . $shareid;
+                $lastrecord = $filecache->get($key);
                 if (!$lastrecord) {
                     $time       = time();
                     $sql        = "select roundid,turnid,cost,shared as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and shared={$shareid} order by ctime desc limit 30";
@@ -1329,12 +1344,12 @@ class JewelController extends SiteController {
                     $time    = strtotime("-1 month", time());
                     $sql     = "select roundid,turnid,cost,shared as userid,ctime from " . TGameJewelFollow::getTableName($time) . " where userid={$userid} and shared={$shareid} order by ctime desc limit 30";
                     $lrecord = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                    if ($lrecord) {
+                    if ($lrecord && count($lrecord)) {
                         foreach ($lrecord as $id => $value) {
                             $lastrecord[] = $value;
                         }
                     }
-                    $filecache->set(__METHOD__ . $userid . $shareid, $lastrecord, 60);
+                    $filecache->set($key, $lastrecord, 60);
                 }
                 return ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
             }

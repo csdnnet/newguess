@@ -22,8 +22,6 @@ use yii\base\Exception;
  */
 class TGameConfig extends ActiveRecord {
 
-    const GAME_NAME = "luckyminer";
-
     /**
      * @return string the associated database table name
      */
@@ -53,8 +51,8 @@ class TGameConfig extends ActiveRecord {
                 'dot'       => 'int(11) default 0  COMMENT "机器人数"'
             ))->execute();
             $command->addPrimaryKey($tableName . "_key", $tableName, array('name'))->execute();
-            $name    = self::GAME_NAME;
-            $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":15,"settleexpire":5,"nextturn":2}';
+            $name    = TGuessJewelRound::GAME_NAME;
+            $config  = '{"box1chance":0.495,"box2chance":0.329,"box3chance":0.1595,"box4chance":0.0165,"mul1":2,"mul2":3,"mul3":6,"mul4":50,"expire":90,"settleexpire":5,"nextturn":4}';
             $db->createCommand("insert into {$tableName}(name,config)value(:name,:config)")
                     ->bindParam(":name", $name)->bindParam(":config", $config)->execute();
         }
@@ -67,16 +65,30 @@ class TGameConfig extends ActiveRecord {
 
     public static function getConfig() {
         $filecache        = \Yii::$app->redisCache;
-        $guessjewelconfig = $filecache->get(self::GAME_NAME . 'config');
+        $guessjewelconfig = $filecache->get(TGuessJewelRound::GAME_NAME . 'config');
         if (!$guessjewelconfig) {
-            $gamename         = self::GAME_NAME;
+            $gamename         = TGuessJewelRound::GAME_NAME;
             $sql              = "select * from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
             $command          = TGameConfig::getDb()->createCommand($sql);
             $command->bindParam(":gamename", $gamename);
             $guessjewelconfig = $command->queryOne();
-            $filecache->set(self::GAME_NAME . 'config', $guessjewelconfig, 1);
+            $filecache->set(TGuessJewelRound::GAME_NAME . 'config', $guessjewelconfig, 1);
         }
         return $guessjewelconfig;
+    }
+
+    public static function beginGame($gamename) {
+        $sql     = "update " . TGameConfig::tableName() . " set status=1 WHERE trim(name)=:gamename";
+        $command = TGameConfig::getDb()->createCommand($sql);
+        $command->bindParam(":gamename", $gamename);
+        $command->execute();
+    }
+
+    public static function endGame($gamename) {
+        $sql     = "update " . TGameConfig::tableName() . " set status=0 WHERE trim(name)=:gamename";
+        $command = TGameConfig::getDb()->createCommand($sql);
+        $command->bindParam(":gamename", $gamename);
+        $command->execute();
     }
 
     public function getResult($blockhash) {

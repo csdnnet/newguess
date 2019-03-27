@@ -14,7 +14,7 @@ use app\models\CUtil;
 use app\modules\luckyminer\models\CollectRecord;
 use yii\base\Exception;
 use app\modules\luckyminer\models\TSendmail;
-use app\models\GXCBlockService;
+use app\modules\luckyminer\components\AopClient;
 
 class CrystalAsset extends CollectRecord {
 
@@ -25,9 +25,15 @@ class CrystalAsset extends CollectRecord {
     /**
      * issues rooted in history
      */
-    const GAME_GUESS_GEWEL_AWARD = CollectRecord::GAME_GUESS_GEWEL_AWARD; //猜宝石奖励
-    const GAME_GUESS_GEWEL_COST  = CollectRecord::GAME_GUESS_GEWEL_COST; //猜宝石消费
-    const GAME_GUESS_GEWEL_BACK  = CollectRecord::GAME_GUESS_GEWEL_BACK; //猜宝石押注返还
+    const GAME_GUESS_GEWEL_AWARD   = CollectRecord::GAME_GUESS_GEWEL_AWARD; //猜宝石奖励
+    const GAME_GUESS_GEWEL_COST    = CollectRecord::GAME_GUESS_GEWEL_COST; //猜宝石消费
+    const GAME_GUESS_GEWEL_BACK    = CollectRecord::GAME_GUESS_GEWEL_BACK; //猜宝石押注返还
+    const HAVEST_TYPE_PAY          = 1;
+    const HAVEST_TYPE_WITHDRAW     = 2;
+    const HAVEST_TYPE_PUT          = 3;
+    const HAVEST_TYPE_GET          = 4;
+    const HAVEST_TYPE_SHARED_AWARD = 5;
+    const HAVEST_TYPE_RETURN_AWARD = 6;
 
     /**
      * type of the action (games)
@@ -86,78 +92,56 @@ zKXbKK7kG6D7gNx+hZIw5JZZTuq6bUcWG2zAY/Bhu7aCyOwyGvXynVdaLN432o2i
 5QbC/1lrxsGXkNHELnYGecpge2gE+GcB68EFGwSm/PXZv6iLJd6zuyrNdPLODEoW
 CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
 3wIDAQAB
------END PUBLIC KEY-----"
-
-    ;
-
-    /**
-     * pay type
-     */
-    const OSS_CRYSTAL_PAY_CRYSTAL = 1; //pay crystal
-
-    /**
-     *
-     * settlement action by pay type
-     */
-
-    public static $OSS_CRYSTAL_SETTLEMENT_ACTION = 'crystal/add';
-
-    /**
-     *
-     * query typy by pay type
-     */
-    public static $OSS_CRYSTAL_QUERY_ACTION = 'crystal/query';
+-----END PUBLIC KEY-----";
 
     /**
      *
      * OSS domain
      */
-    public $oss_domain;
+    private $oss_domain;
 
     /**
      *
      * action id ,every game or other action ,you can get an action id from OSS SERVER (lujing)
      */
-    public $appid = "gxcminer";
+    private $appid = null;
 
     /**
      *
      * private key ,every game or other action ,you can get a private key from OSS SERVER (lujing)
      */
-    public $private_key = null;
-    public $public_key  = null;
-
-    /**
-     * type id
-     */
-    public $typeid = -1;
+    private $private_key = null;
+    private $public_key  = null;
 
     /**
      *
      * action pay type 
      */
-    public $pay_type         = null;
-    private static $instance = null;
+    private static $instance = false;
+    private $aop;
 
     /**
      * @param Int game type 1： jewel guess
      * 默认水晶支付、查询
      */
     public static function getInstance() {
-        if (!isset(self::$instance)) {
+        if (!self::$instance) {
             $instance              = new CrystalAsset();
-            $instance->appid       = self::$OSS_CRYSTAL_ACTION;
-            $instance->private_key = self::$OSS_CRYSTAL_PRIVATE_KEY;
-            $instance->public_key  = self::$OSS_CRYSTAL_PRIVATE_KEY;
-            $domain                = Yii::$app->params['gxc_pay_domain'];
+            $instance->appid       = self::OSS_CRYSTAL_ACTION;
+            $instance->private_key = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->public_key  = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $domain                = Yii::$app->params['eos_pay_domain'];
             $domains               = [];
             if (!is_array($domain)) {
                 $domains[] = $domain;
             } else {
                 $domains = $domain;
             }
-            $instance->oss_domain = $domains;
-            self::$instance       = $instance;
+            $instance->oss_domain         = $domains;
+            $instance->aop                = new AopClient();
+            $instance->aop->rsaPrivateKey = self::OSS_CRYSTAL_PRIVATE_KEY;
+            $instance->aop->appId         = self::OSS_CRYSTAL_ACTION;
+            self::$instance               = $instance;
         }
         return self::$instance;
     }
@@ -193,6 +177,10 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         throw new Exception("OSS CRYSTAL Action Id or Private Key is undefined!");
     }
 
+    public function getAssetyCacheKey($userid, $crypto) {
+        return "user_asset_" . $userid . "_" . $crypto;
+    }
+
     /**
      * //主键id
       private Integer id;
@@ -222,7 +210,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
      */
     public function getAssertByUserid($userid, $crypto = "GXC") {
         try {
-            $aop                = new \app\modules\luckyminer\components\AopClient();
+            $aop                = new AopClient();
             $aop->rsaPrivateKey = $this->private_key;
             $aop->appId         = $this->appid;
             $result             = null;
@@ -260,13 +248,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         }
         return 0;
     }
-
-    const HAVEST_TYPE_PAY          = 1;
-    const HAVEST_TYPE_WITHDRAW     = 2;
-    const HAVEST_TYPE_PUT          = 3;
-    const HAVEST_TYPE_GET          = 4;
-    const HAVEST_TYPE_SHARED_AWARD = 5;
-    const HAVEST_TYPE_RETURN_AWARD = 6;
 
     /**
      * 
@@ -340,7 +321,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                     return array('r' => -1, 'rd' => $result['message']);
                 }
             }
-            throw new Exception(" OSS 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . json_encode($result));
+            throw new Exception(" 结算超时异常Userid：{$userid},{$crypto}:{$amount},Type:{$type},Param:" . json_encode($params) . " result:" . ($result));
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
             $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), " harvest 异常");
@@ -376,81 +357,6 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }
-    }
-
-    public function getBlock($blockNum = false) {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . strval($blockNum);
-        $info  = $cache->get($key);
-        if (!$info) {
-            $curl = new \linslin\yii2\curl\Curl();
-            $curl->setOption(CURLOPT_TIMEOUT, 3);
-            $curl->setOption(CURLOPT_CONNECTTIMEOUT, 3);
-            for ($i = 0; $i < 5; $i++) {
-                foreach ($this->oss_domain as $item) {
-                    $url = "{$item}/blockcity/blockInfo?blockNum={$blockNum}";
-                    $ret = $curl->get($url);
-                    if ($ret) {
-                        $ret = json_decode($ret, true);
-                        if ($ret && isset($ret['headBlockNum']) && $ret['headBlockNum'] && $ret['headBlockId'] && $ret['timestamp'] && strlen($ret['headBlockId']) > 10) {
-                            $time = strtotime($ret['timestamp']) + 8 * 60 * 60;
-                            $info = ['blockId' => $ret['headBlockNum'], 'blockHash' => $ret['headBlockId'], 'blockTime' => $time];
-                            $cache->set($key, $info, 1);
-                            break;
-                        }
-                    }
-                }
-                if ($info) {
-                    break;
-                }
-            }
-        }
-        if (!$blockNum && (time() - ($info['blockTime'])) > 2) {
-            $gxc     = new GXCBlockService();
-            $blockid = $gxc->getFreshBlockId();
-            $gxcinfo = $gxc->getBlockInfo($blockid);
-            $info    = ['blockId' => $gxcinfo['blockId'], 'blockHash' => $gxcinfo['blockHash'], 'blockTime' => $gxcinfo['blockTime']];
-            $cache->set($key, $info, 1);
-        }
-        return $info;
-    }
-
-    /**
-     * 获取Block number Hash info
-     * @param type $blockNum
-     * @return boolean
-     */
-    public function getHash($blockNum = false) {
-        for ($i = 0; $i < 20; $i++) {
-            $ret = $this->getBlock($blockNum);
-            if ($ret) {
-                return $ret;
-            }
-            sleep(1);
-        }
-        return false;
-    }
-
-    /**
-     * 获取最新区块
-     * @return type
-     * @throws \Exception
-     */
-    public function getNowBlock() {
-        $cache = Yii::$app->redisCache;
-        $key   = __METHOD__ . "blockinfo";
-        $binfo = $cache->get($key);
-        if (!$binfo) {
-            for ($i = 0; $i < 10; $i++) {
-                $binfo = $this->getBlock();
-                if ($binfo) {
-                    $cache->set($key, $binfo, 1);
-                    return $binfo;
-                }
-            }
-            throw new \Exception("Get Block Num error!");
-        }
-        return $binfo;
     }
 
 }

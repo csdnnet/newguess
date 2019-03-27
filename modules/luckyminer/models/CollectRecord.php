@@ -94,7 +94,6 @@ class CollectRecord extends \yii\db\ActiveRecord {
         try {
             $userid  = intval($userid);
             $type    = intval($type) | 0;
-            $amount  = floatval($amount) | 0;
             $status  = intval($status) | 0;
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();

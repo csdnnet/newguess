@@ -18,7 +18,7 @@ use app\modules\luckyminer\models\TGameUser;
 
 class SiteController extends \app\modules\luckyminer\components\CMyController {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     public function afterAction($action, $result) {
         if (is_array($result) && isset($result['r']) && isset($result['rd'])) {
@@ -180,8 +180,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                 if ($toplist && count($toplist)) {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                            $info             = TGameUser::getDetailInfo($item['userid']);
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
@@ -211,8 +211,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                 if ($topresult && count($topresult) > 0) {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
-                            $info             = GXCApi::getUserInfo($item['userid']);
-                            $nickname         = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+                            $info             = TGameUser::getDetailInfo($item['userid']);
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
                             $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
@@ -227,8 +227,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = GXCApi::getUserInfo($userid);
-            $nickname = isset($info['data']['nickname']) ? $info['data']['nickname'] : 'unknown';
+            $info     = TGameUser::getDetailInfo($item['userid']);
+            $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
 
             foreach ($top['minerid'] as $id => $value) {
                 if ($value == $nickname) {

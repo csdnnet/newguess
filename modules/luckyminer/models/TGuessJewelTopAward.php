@@ -29,7 +29,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     const STATUS_SETTLEMENTING = 2;
     const STATUS_SETTLEMENT    = 3;
     const STATUS_OVER          = 4;
-    const START_HOUR           = 20;
+    const START_HOUR           = 10;
     const END_HOUR             = 22;
     const TOP_COUNT            = 10;
     const AWARD_TOTAL_SCALE    = 5; //奖励总奖池百分比例
@@ -110,10 +110,10 @@ class TGuessJewelTopAward extends CGameActiveRecord {
             $sql = "select id,status from " . self::getTableName() . "  order by id desc limit 1";
             $row = self::getDb()->createCommand($sql)->queryOne();
             if ($row) {
-                return array(
+                return [
                     'id'     => $row['id'],
-                    'status' => $row['status'],
-                );
+                    'status' => $row['status']
+                ];
             }
         } catch (Exception $ex) {
             CUtil::writeLog(__FUNCTION__, 0, "获取排名列表发生错误！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);

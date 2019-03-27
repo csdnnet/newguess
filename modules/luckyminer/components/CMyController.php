@@ -19,11 +19,37 @@ use app\modules\luckyminer\models\CrystalAsset;
  */
 class CMyController extends Controller {
 
-    protected $gxcservice;
+    protected $service;
 
-    public function __construct($id, $module, $config = []) {
-        $this->gxcservice = new \app\models\GXCBlockService();
-        parent::__construct($id, $module, $config);
+    public function init() {
+        $this->service = new \app\models\EOSBlockService();
+        $lang             = $this->getRequestParam("default", "lang", false);
+        if ($lang) {
+            if (in_array($lang, ['zh-CN', 'en'])) {
+                Yii::$app->language = $lang;
+            } else {
+                $lang               = 'zh-CN';
+                Yii::$app->language = $lang;
+            }
+            Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                'name'     => "lang",
+                'value'    => $lang,
+                'path'     => '/',
+                'domain'   => Yii::$app->params['root_domain'],
+                'expire'   => time() + 3600 * 24 * 7,
+                'httpOnly' => FALSE,
+                'secure'   => YII_ENV == "prod" ? true : false
+            ]));
+        } else {
+            $lang = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
+            if ($lang) {
+                $lang = strtolower(str_replace('-', '_', $lang[0]));
+                if (!in_array($lang, ['zh-CN', 'en'])) {
+                    $lang = FALSE;
+                }
+            }
+            Yii::$app->language = $lang ? $lang : "zh-CN";
+        }
     }
 
     /**
@@ -135,7 +161,7 @@ class CMyController extends Controller {
                 'secure'   => YII_ENV == "prod" ? true : false
             ]));
         }
-        return $this->access = array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
+        return $this->access = ['r' => 0, 'rd' => 'ok', 'user_id' => $user_id]; //array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
     protected function authCheck($gamename = null) {
@@ -170,11 +196,11 @@ class CMyController extends Controller {
      * @return boolean
      */
     protected function getHash($blockNum) {
-        return $this->gxcservice->getBlockInfo($blockNum);
+        return $this->service->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        return $this->gxcservice->getFreshBlockId();
+        return $this->service->getFreshBlockId();
     }
 
 }

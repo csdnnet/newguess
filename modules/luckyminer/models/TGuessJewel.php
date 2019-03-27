@@ -23,7 +23,7 @@ use yii\base\Exception;
  */
 class TGuessJewel extends CGameActiveRecord {
 
-    const GAME_NAME                   = TGameConfig::GAME_NAME;
+    const GAME_NAME                   = TGuessJewelRound::GAME_NAME;
     const STATUS_GUESSING             = 0;
     const STATUS_LOCKED_SETTLEMENTING = 1;
     const STATUS_UNREAD_BY_USER       = 2;
@@ -79,11 +79,45 @@ class TGuessJewel extends CGameActiveRecord {
         return self::$tablename = $tableName;
     }
 
+    /**
+     * 获取某局统计下注汇总
+     * @param type $roundid
+     * @param type $turnid
+     * @param type $cache
+     * @return type
+     */
+    public static function getTurn($roundid, $turnid, $crypto, $cache = true) {
+        $filecache = Yii::$app->redisCache;
+        $key       = self::GAME_NAME . '_turn_' . $roundid . "_" . $turnid;
+        if ($cache) {
+            $turn = $filecache->get($key);
+        } else {
+            $turn = FALSE;
+        }
+
+        if (!$turn || !$cache) {
+            $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
+                    . "from " . TGuessJewel::tableName()
+                    . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
+            $command = TGuessJewel::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $roundid);
+            $command->bindParam(":turnid", $turnid);
+            $command->bindParam(":turnidcrypto, $crypto);
+            $result  = $command->queryOne();
+
+            $turn = $result ?
+                    ['1' => floatval($result['box1sum']), '2' => floatval($result['box2sum']), '3' => floatval($result['box3sum']), '4' => floatval($result['box4sum'])] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+            $filecache->set($key, $turn, 2); //两秒刷新一次本轮结果
+        }
+        return $turn;
+    }
+
+
     public static function extfunc($roundid, $turnid, $resultboxid) {
         $sql = "select userid,crypto,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid} group by userid,crypto";
         $all = self::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $value) {
-            dividend\TDividend::updateDividend($value['userid'], $value["total_push"]);
+            dividend\TDividend::updateDividend($value['userid'],$value['crypto'], $value["total_push"]);
         }
     }
 
