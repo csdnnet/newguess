@@ -30,7 +30,7 @@
         getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
-        getResultByHash: "/" + gamename + "/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getResultByHash: "/" + gamename + "/eos/result" + interfaceDebug, //根据区块hash获得开奖结果
     };
 
     var EOS_CONFIG = {
@@ -100,6 +100,7 @@
             sta: 0,
             result: 1,
             resultDist: {},
+            beforelockBlockNum: 2,
             crypto: 0,
             my: 0,
             pool: 0,
@@ -783,7 +784,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                self.lockBlockNum = data.block_info.end_block;
+                                self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
 
@@ -1525,7 +1526,7 @@
             },
             getResult(blockid) {
                 var self = this;
-                self.$http.get(oInterface.getResultByHash, {
+                self.$http.post(oInterface.getResultByHash, {
                     hash: blockid
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -1533,7 +1534,7 @@
                         switch (ret.body.r) {
                             case 0:
                                 console.log(data);
-                                setResult(data);
+                                self.setResult(data.result);
                                 break;
                             default:
                         }
@@ -1542,10 +1543,10 @@
                 });
             },
             setResult(result){
-                self.resultDist[self.roundId + '_' + self.turnId] = result;
-                self.result = result;
-                self.my = self.getMy();
-                self.gem();
+                this.resultDist[this.roundId + '_' + this.turnId] = result;
+                this.result = result;
+                this.my = this.getMy();
+                this.gem();
             },
             getHashByBlockId(blockNum) {
                 var self = this;

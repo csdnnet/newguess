@@ -32,7 +32,7 @@
         getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
-        getResultByHash: "/" + gamename + "/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getResultByHash: "/" + gamename + "/gxc/result" + interfaceDebug, //根据区块hash获得开奖结果
     };
 
     var GXC_CONFIG = {
@@ -101,7 +101,7 @@
             sta: 0,
             result: 1,
             resultDist: {},
-
+            beforelockBlockNum: 2,
 
             crypto: 0,
             my: 0,
@@ -259,9 +259,8 @@
             // this.getNewBlockId();
 
             this.initGxcNodeWss();
-            // this.getHashByBlockId(18376868);
+
             Vue.http.options.timeout = 5000;
-            // Vue.http.options.xhr = { withCredentials: true }
         },
         computed: {
             reverseround: function () {
@@ -648,6 +647,7 @@
                 var _curNodePoolIndex = curNodePoolIndex;
                 var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
+                    ws.send('{ "method":"call", "params":[1,"database",[]], "id":3}')
                     ws.sendMsg();
                 };
 
@@ -658,18 +658,22 @@
                     } catch (e) {
                         data = {};
                     }
-                    self.curBlockNum = data.result.head_block_number;
+                    switch (data.id) {
+                        case 1:
+                            self.curBlockNum = data.result.head_block_number;
 
-                    //当前区块大于开奖区块 也就是开奖阶段
-                    if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
-                        //如果当前没有开过奖
-                        if (!self.resultDist[self.roundid + '_' + self.turnid]) {
-                            var result = self.getResult(self.openBlockNum);
-                            self.resultDist[self.roundid + '_' + self.turnid] = result;
-                            self.result = result;
-                            self.my = self.getMy();
-                            self.gem();
-                        }
+                            //当前区块大于开奖区块 也就是开奖阶段
+                            if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
+                                //如果当前没有开过奖
+                                if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                    ws.getblockId(self.openBlockNum);
+                                }
+                            }
+                            break;
+                        //根据blocknum 获得blockinfo
+                        case 7:
+                            self.getResult(data.result.block_id);
+                            break;
                     }
                 };
 
@@ -693,7 +697,21 @@
                     }
                     clearTimeout(oTimeout.initGxcNodeWss);
                     oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+
                     ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
+                }
+
+                ws.getblockId = function (blocknum) {
+                    if (document.visibilityState == 'hidden') {
+                        return;
+                    }
+                    blocknum = blocknum || 1;
+                    var data = {
+                        id: 7,
+                        method: "call",
+                        params: [3, "get_block", [blocknum]]
+                    }
+                    ws.send(JSON.stringify(data))
                 }
             },
             getNewBlockId: function () {
@@ -827,7 +845,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-                                self.lockBlockNum = data.block_info.end_block;
+                                self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
 
@@ -1567,38 +1585,29 @@
                 return crc;
             },
             getResult(blockId) {
-                // var self = this;
-                // var blockhash = self.getHashByBlockId(blockId);
-                // self.$http.get(oInterface.getResultByHash, {
-                //     hash: blockhash
-                // }, { emulateJSON: true })
-                //     .then(function (ret) {
-                //         var data = ret.body.data;
-                //         switch (ret.body.r) {
-                //             case 0:
-                //                 console.log(data);
-                //                 break;
-                //             default:
-                //         }
-                //     },
-                //         function (err) {
-                //         });
-
-                return 1;
+                var self = this;
+                self.$http.post(oInterface.getResultByHash, {
+                    hash: blockId
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                console.log(data);
+                                self.setResult(data.result);
+                                break;
+                            default:
+                        }
+                    },
+                    function (err) {
+                });
             },
-            // getHashByBlockId(blockId) {
-            //     var self = this;
-            //     blockId = blockId || 1;
-            //     self.$http.get(GXC_CONFIG.getHashByBlockid + blockId, {
-            //     }, { emulateJSON: true })
-            //         .then(function (ret) {
-            //             console.log(ret)
-            //         },
-            //             function (err) {
-            //             });
-
-            //     return blockId;
-            // },
+            setResult(result){
+                this.resultDist[this.roundId + '_' + this.turnId] = result;
+                this.result = result;
+                this.my = this.getMy();
+                this.gem();
+            },
             getMy() {
                 return (this.myturn[this.result + ''] * this.timesConfig[this.result]) || 0;
             }
