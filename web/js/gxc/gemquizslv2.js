@@ -764,7 +764,11 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                self.getHashByBlockId(self.openBlockNum);
+                                    if (self.waitCut) {
+                                        return;
+                                    }
+                                    self.waitCut = true;
+                                self.getResult(self.openBlockNum);
                             }
                         }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);

@@ -37,7 +37,6 @@
         eosOptions: {},
         eosTo: "luckyminers1",
         getInfo: "/v1/chain/get_info",
-        getIdByBlockNum: "/v1/chain/get_block", //根据区块num获取区块id
     };
 
     var ConfigNodePool = [
@@ -84,7 +83,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -111,7 +110,7 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.20,
+            turnDefault: 0.01,
             turnMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
@@ -193,7 +192,6 @@
             isShowRankPop: false,
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
-            isNoSupportWs: false,
             isShowActPop: false,
             isShowActListPop: false,
             /** [game text] */
@@ -301,7 +299,7 @@
                         return '结算中...';
                     case 3:
                         return '上期获奖名单';
-            }
+                }
             },
             rankTime: function () {
                 if (this.rankId) {
@@ -314,8 +312,8 @@
                     return '敬请期待';
                 }
             },
-            isHaveActiveAct: function(){
-                if(this.activeIdList[1] || this.activeIdList[2]){
+            isHaveActiveAct: function () {
+                if (this.activeIdList[1] || this.activeIdList[2]) {
                     return true;
                 }
                 return false;
@@ -683,7 +681,7 @@
                         self.curBlockNum = res.body.head_block_num;
                         self.curBlockId = res.body.head_block_id;
 
-			//当前区块大于开奖区块 也就是开奖阶段
+                        //当前区块大于开奖区块 也就是开奖阶段
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
@@ -692,8 +690,8 @@
                                 }
                                 self.waitCut = true;
                                 self.getIdByBlockNum(self.openBlockNum);
-	                        }
-	                    }
+                            }
+                        }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
                         console.log('request newblockid err');
@@ -1104,7 +1102,7 @@
                                     self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
+                                    if (self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1184,7 +1182,7 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
-                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                            if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
                             self.$set(self.activeIdList, 2, true);
                         }
@@ -1485,7 +1483,7 @@
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1569,12 +1567,12 @@
                         }
                         self.waitCut = false;
                     },
-                    function (err) {
-                        self.waitCut = false;
-                    }
-                );
+                        function (err) {
+                            self.waitCut = false;
+                        }
+                    );
             },
-            setResult(result){
+            setResult(result) {
                 this.resultDist[this.roundId + '_' + this.turnId] = result;
                 this.result = result;
                 this.my = this.getMy();
@@ -1583,17 +1581,12 @@
             getIdByBlockNum(blockNum) {
                 var self = this;
                 blockNum = blockNum || 1;
-                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getIdByBlockNum, {
-                    block_num_or_id: blockNum
-                }, { emulateJSON: true })
-                    .then(function (ret) {
-                        console.log(ret)
-                        self.getResult(ret.id);
-                    },
-                    function (err) {
-                        self.waitCut = true;
-                    }
-                );
+                islogin && window.eosClient.getBlock(blockNum).then(ret => {
+                    self.getResult(ret.id);
+                }).catch(error => {
+                    self.waitCut = true;
+                    console.error(error)
+                });
             },
             getMy() {
                 return (this.myturn[this.result] * this.timesConfig[this.result]) || 0;
@@ -1692,9 +1685,9 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(imgArr[index], 0, 0);
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
                 }
             }
         })();
