@@ -13,7 +13,6 @@ use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
 use yii\base\Exception;
-use app\modules\luckyminer\components\CGameActiveRecord;
 use app\modules\luckyminer\models\TGameConfig;
 use app\modules\luckyminer\models\TGuessJewelRound;
 use app\modules\luckyminer\models\TGameGuessJewelTotal;
@@ -242,7 +241,7 @@ class LuckyminerController extends Controller {
                                 $status      = TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING;
                                 $start_block = $lastguessJewel['start_block'];
 
-                                $opbid       = $start_block + $lastguessJewel['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM;
+                                $opbid     = $start_block + $lastguessJewel['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息\n");
                                 $this->waitBlock($opbid);
                                 $blockinfo = $this->getHash($opbid);
@@ -257,7 +256,7 @@ class LuckyminerController extends Controller {
                                 $settlement_block = json_encode($blockinfo);
                                 if (!$settlement_block) {
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 获取开奖区块{$opbid}信息失败！\n");
-                                     TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
+                                    TSendmail::sendWarningMailNow(["546427000@qq.com"], "error...", "获取开奖区块{$opbid}信息失败，请关注。。。。。。");
                                     break;
                                 }
                                 $sql     = "update " . TGuessJewelRound::getTableName()
@@ -668,7 +667,7 @@ class LuckyminerController extends Controller {
                 }
                 unset($crystalassetinstance);
             }
-            $lottery = new  LotteryList();
+            $lottery = new LotteryList();
             $lottery->settlement();
 
             $endtime  = time();

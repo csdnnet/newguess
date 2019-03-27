@@ -102,7 +102,7 @@ class TGuessJewel extends CGameActiveRecord {
             $command = TGuessJewel::getDb()->createCommand($sql);
             $command->bindParam(":roundid", $roundid);
             $command->bindParam(":turnid", $turnid);
-            $command->bindParam(":turnidcrypto, $crypto);
+            $command->bindParam(":crypto", $crypto);
             $result  = $command->queryOne();
 
             $turn = $result ?
@@ -112,12 +112,11 @@ class TGuessJewel extends CGameActiveRecord {
         return $turn;
     }
 
-
     public static function extfunc($roundid, $turnid, $resultboxid) {
         $sql = "select userid,crypto,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid} group by userid,crypto";
         $all = self::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $value) {
-            dividend\TDividend::updateDividend($value['userid'],$value['crypto'], $value["total_push"]);
+            dividend\TDividend::updateDividend($value['userid'], $value['crypto'], $value["total_push"]);
         }
     }
 
