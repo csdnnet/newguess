@@ -12,6 +12,7 @@ namespace app\commands;
 use Yii;
 use app\models\CUtil;
 use yii\console\Controller;
+use yii\base\Exception;
 use app\modules\luckyminer\components\CGameActiveRecord;
 use app\modules\luckyminer\models\TGameConfig;
 use app\modules\luckyminer\models\TGuessJewelRound;
