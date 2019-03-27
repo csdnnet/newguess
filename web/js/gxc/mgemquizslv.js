@@ -46,6 +46,7 @@
         port: 443,
         chainId: '4f7d07969c446f8342033acb3ab2ae5044cbe0fde93db02de75bd17fa8fd84b8'
     }
+
     var ConfigNodePool = [
         {
             protocol: "https",
@@ -762,7 +763,7 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                self.getHashByBlockId(self.openBlockNum);
+                                self.getResult(self.openBlockNum);
                             }
                         }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
