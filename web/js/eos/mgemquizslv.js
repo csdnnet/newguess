@@ -101,6 +101,7 @@
             result: 1,
             resultDist: {},
             beforelockBlockNum: 2,
+            waitCut: false,
             crypto: 0,
             my: 0,
             pool: 0,
@@ -657,7 +658,7 @@
                         self.curBlockNum = res.body.head_block_num;
                         self.curBlockId = res.body.head_block_id;
 
-			            //当前区块大于开奖区块 也就是开奖阶段
+			//当前区块大于开奖区块 也就是开奖阶段
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
@@ -1538,9 +1539,12 @@
                                 break;
                             default:
                         }
+                        self.waitCut = false;
                     },
                     function (err) {
-                });
+                        self.waitCut = false;
+                    }
+                );
             },
             setResult(result){
                 this.resultDist[this.roundId + '_' + this.turnId] = result;

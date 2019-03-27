@@ -102,6 +102,7 @@
             result: 1,
             resultDist: {},
             beforelockBlockNum: 2,
+            waitCut: false,
 
             crypto: 0,
             my: 0,
@@ -666,6 +667,10 @@
                             if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                                 //如果当前没有开过奖
                                 if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                    if (self.waitCut) {
+                                        return;
+                                    }
+                                    self.waitCut = true;
                                     ws.getblockId(self.openBlockNum);
                                 }
                             }
@@ -724,8 +729,17 @@
                 self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', { "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }, { timeout: 1000 })
                     .then(function (res) {
                         !nodePoolConfirm && self.colReqTime(reqStime);
+                        console.log(nodePoolConfirm);
                         self.curBlockNum = res.body.result.head_block_number;
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
+                        self.curBlockId = res.body.result.head_block_id;
+                        //当前区块大于开奖区块 也就是开奖阶段
+                        if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
+                            //如果当前没有开过奖
+                            if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                self.getHashByBlockId(self.openBlockNum);
+                            }
+                        }
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
                         console.log('request newblockid err');
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
@@ -1593,16 +1607,18 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                console.log(data);
                                 self.setResult(data.result);
                                 break;
                             default:
                         }
+                        self.waitCut = false;
                     },
                     function (err) {
-                });
+                        self.waitCut = false;
+                    }
+                );
             },
-            setResult(result){
+            setResult(result) {
                 this.resultDist[this.roundId + '_' + this.turnId] = result;
                 this.result = result;
                 this.my = this.getMy();
