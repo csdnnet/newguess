@@ -14,6 +14,7 @@ use app\models\CUtil;
 use app\modules\luckyminer\models\CollectRecord;
 use yii\base\Exception;
 use app\modules\luckyminer\models\TSendmail;
+use app\models\GXCBlockService;
 
 class CrystalAsset extends CollectRecord {
 
