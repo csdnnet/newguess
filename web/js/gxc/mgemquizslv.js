@@ -37,7 +37,6 @@
 
     var GXC_CONFIG = {
         gxcTo: "gxclucky001",
-        getHashByBlockid: "https://block.gxb.io/api/block/", //根据区块id获取区块hash
     };
 
     const network = {
@@ -103,6 +102,8 @@
             resultDist: {},
             beforelockBlockNum: 2,
             waitCut: false,
+            myturnCookieKey: 'mluckygxcminer_turn',
+
 
             crypto: 0,
             my: 0,
@@ -320,7 +321,7 @@
                     return true;
                 }
                 return false;
-            }
+            },
         },
         watch: {
             sta: function () {
@@ -340,6 +341,8 @@
                 if (this.isShowRankPop) {
                     this.getAwardStatus();
                 }
+
+                this.renderMyturn();
             },
             rankTimeLeft: function () {
                 this.rankLeft = this.rankTimeLeft;
@@ -555,6 +558,7 @@
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
+                            self.mergeTurnCost();
                         }
                         self.getPep();
                         self.setTurnDefault();
@@ -568,6 +572,28 @@
 
                 } else {
                     self.popTip('请登录');
+                }
+            },
+            mergeTurnCost: function () {
+                for (var i = 0; i < this.turncostArr.length; i++) {
+                    this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                }
+                var data = { roundId: this.roundId, turnId: this.turnId };
+                data.myturn = this.myturn;
+                setCookie(this.myturnCookieKey, JSON.stringify(data));
+            },
+            renderMyturn: function () {
+                var myturnCookie = getCookie(this.myturnCookieKey);
+                var myturnData;
+                try {
+                    myturnData = JSON.parse(myturnCookie);
+                } catch{
+                    myturnData = {};
+                }
+                if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
+                    this.myturn = myturnData.myturn;
+                } else {
+                    this.myturn = { 1: 0, 2: 0, 3: 0, 4: 0 };
                 }
             },
             getMemo: function () {
@@ -739,7 +765,7 @@
                                 self.getHashByBlockId(self.openBlockNum);
                             }
                         }
-                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
                     }, function (err) {
                         console.log('request newblockid err');
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
@@ -852,7 +878,8 @@
                                     self.isRe = true;
                                 }
                                 self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
-                                self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                // self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+
                                 // self.result = data.chess;
                                 self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
                                 // self.my = data.my || 0;
@@ -1613,10 +1640,10 @@
                         }
                         self.waitCut = false;
                     },
-                    function (err) {
-                        self.waitCut = false;
-                    }
-                );
+                        function (err) {
+                            self.waitCut = false;
+                        }
+                    );
             },
             setResult(result) {
                 this.resultDist[this.roundId + '_' + this.turnId] = result;
@@ -1625,7 +1652,7 @@
                 this.gem();
             },
             getMy() {
-                return (this.myturn[this.result + ''] * this.timesConfig[this.result]) || 0;
+                return (this.myturn[this.result] * this.timesConfig[this.result]) || 0;
             }
         }
     });
