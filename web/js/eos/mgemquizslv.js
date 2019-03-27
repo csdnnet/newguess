@@ -99,7 +99,7 @@
             sta: 0,
             result: 1,
             resultDist: {},
-            beforelockBlockNum: 2,
+            beforelockBlockNum: 5,
             waitCut: false,
             myturnCookieKey: 'mluckyeosminer_turn',
             crypto: 0,
@@ -566,7 +566,7 @@
                         { broadcast: true, sign: true }
                     ).then(res => {
                         self.betLock = false;
-                        if (res.processed.block_num > self.lockBlockNum) {
+                        if (res.processed.block_num > self.lockBlockNum + self.beforelockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
