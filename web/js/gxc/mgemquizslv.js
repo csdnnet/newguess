@@ -763,6 +763,10 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                    if (self.waitCut) {
+                                        return;
+                                    }
+                                    self.waitCut = true;
                                 self.getResult(self.openBlockNum);
                             }
                         }

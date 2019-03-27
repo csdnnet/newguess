@@ -37,7 +37,7 @@
         eosOptions: {},
         eosTo: "luckyminers1",
         getInfo: "/v1/chain/get_info",
-        getHashByBlockid: "/v1/chain/get_block", //根据区块num获取区块hash
+        getIdByBlockNum: "/v1/chain/get_block", //根据区块num获取区块id
     };
 
     var ConfigNodePool = [
@@ -102,6 +102,7 @@
             resultDist: {},
             beforelockBlockNum: 2,
             waitCut: false,
+            myturnCookieKey: 'mluckyeosminer_turn',
             crypto: 0,
             my: 0,
             pool: 0,
@@ -318,7 +319,7 @@
                     return true;
                 }
                 return false;
-            }
+            },
         },
         watch: {
             sta: function () {
@@ -338,6 +339,7 @@
                 if (this.isShowRankPop) {
                     this.getAwardStatus();
                 }
+                this.renderMyturn();
             },
             rankTimeLeft: function () {
                 this.rankLeft = this.rankTimeLeft;
@@ -570,6 +572,7 @@
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
+                            self.mergeTurnCost();
                         }
                         self.getPep();
                         self.setTurnDefault();
@@ -579,6 +582,28 @@
                     });
                 } else {
                     self.popTip('请登录');
+                }
+            },
+            mergeTurnCost: function () {
+                for (var i = 0; i < this.turncostArr.length; i++) {
+                    this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                }
+                var data = { roundId: this.roundId, turnId: this.turnId };
+                data.myturn = this.myturn;
+                setCookie(this.myturnCookieKey, JSON.stringify(data));
+            },
+            renderMyturn: function () {
+                var myturnCookie = getCookie(this.myturnCookieKey);
+                var myturnData;
+                try {
+                    myturnData = JSON.parse(myturnCookie);
+                } catch{
+                    myturnData = {};
+                }
+                if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
+                    this.myturn = myturnData.myturn;
+                } else {
+                    this.myturn = { 1: 0, 2: 0, 3: 0, 4: 0 };
                 }
             },
             getMemo: function () {
@@ -662,7 +687,11 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                self.getHashByBlockId(self.openBlockNum);
+                                if (self.waitCut) {
+                                    return;
+                                }
+                                self.waitCut = true;
+                                self.getIdByBlockNum(self.openBlockNum);
 	                        }
 	                    }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
@@ -778,7 +807,7 @@
                                     self.isRe = true;
                                 }
                                 self.sta = parseInt(data.status);   //-1等待开始 0允许投入 1锁定等待结算 2结算完成等待后续清理工作 3准备新一局环境 4本局结束
-                                self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
+                                // self.myturn = data.myturn || { 1: 0, 2: 0, 3: 0, 4: 0 };
                                 // self.result = data.chess;
                                 self.turn = data.turn || { 1: 0, 2: 0, 3: 0, 4: 0 };
                                 // self.my = data.my || 0;
@@ -1534,7 +1563,6 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                console.log(data);
                                 self.setResult(data.result);
                                 break;
                             default:
@@ -1552,10 +1580,10 @@
                 this.my = this.getMy();
                 this.gem();
             },
-            getHashByBlockId(blockNum) {
+            getIdByBlockNum(blockNum) {
                 var self = this;
                 blockNum = blockNum || 1;
-                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getHashByBlockid, {
+                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getIdByBlockNum, {
                     block_num_or_id: blockNum
                 }, { emulateJSON: true })
                     .then(function (ret) {
@@ -1563,10 +1591,12 @@
                         self.getResult(ret.id);
                     },
                     function (err) {
-                });
+                        self.waitCut = true;
+                    }
+                );
             },
             getMy() {
-                return (this.myturn[this.result + ''] * this.timesConfig[this.result]) || 0;
+                return (this.myturn[this.result] * this.timesConfig[this.result]) || 0;
             }
         }
     });
