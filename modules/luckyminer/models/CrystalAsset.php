@@ -238,7 +238,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
                         $datalist = $result['data'];
                         foreach ($datalist as $value) {
                             if ($value['assetCode'] == $crypto) {
-                                return array('r' => 0, 'rd' => 'OK', 'crypto' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
+                                return array('r' => 0, 'rd' => 'OK', 'crypto' => $crypto, 'amount' => floor(floatval($value['avalibleAmount']) * 1000) / 1000);
                             }
                         }
                     }
@@ -255,7 +255,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     public function getAmountByUserid($userid, $crypto = "GXC") {
         $r = $this->getAssertByUserid($userid, $crypto);
         if ($r['r'] == 0) {
-            return $r['crypto'];
+            return $r['amount'];
         }
         return 0;
     }
@@ -371,7 +371,7 @@ CSCjk8yFgeUTAO6EdSIja6RgI5PEkn8itlRdjuknAEuRpc7YP1G2icM4oX78T24m
     protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
+            TSendmail::sendWarningMailNow(['546427000@qq.com'], $title, $msg);
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }

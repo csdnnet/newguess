@@ -39,6 +39,7 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
                     'box2'       => "decimal(20,8) DEFAULT 0 COMMENT 'box2押注汇总'",
                     'box3'       => "decimal(20,8) DEFAULT 0 COMMENT 'box3押注汇总'",
                     'box4'       => "decimal(20,8) DEFAULT 0 COMMENT 'box4押注汇总'",
+                    'utime'      => "int(11) DEFAULT NULL COMMENT 'update time'",
                     'extint1'    => "int(11) DEFAULT NULL COMMENT '扩展字段5位'",
                     'extint2'    => "int(11) DEFAULT NULL COMMENT '扩展字段11位'",
                     'extstr1'    => "varchar(64) CHARACTER SET utf8 DEFAULT NULL COMMENT '扩展字段string1,64位'",

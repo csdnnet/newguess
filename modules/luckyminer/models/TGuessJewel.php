@@ -31,6 +31,12 @@ class TGuessJewel extends CGameActiveRecord {
     const MAX_CLICK                   = 400;
     const SUPER_MULTI                 = 40;
     const SUPER_STEP                  = 10000;
+    //默认支持币种
+    const DEFAULT_SUPPORT_CRYPTO      = "USDT";
+
+    public static function supportCryptoList() {
+        return ["USDT", "EOS"];
+    }
 
     public static function tableName() {
         return self::getTableName();

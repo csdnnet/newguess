@@ -1356,6 +1356,8 @@ class JewelController extends SiteController {
                 case 0:
                     CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
                     return $ret;
+                case 99:
+                    $ret = array('r' => -2, 'rd' => "连接布洛克城充值超时，请勿连续操作，以防误充值，如有账户对不上，请联系客服协助解决");
                 case 104:
                     $ret = array('r' => -2, 'rd' => "余额不足");
                     break;
@@ -1679,7 +1681,7 @@ class JewelController extends SiteController {
      */
     public function actionResult() {
         $blockhash = $this->getRequestParam('default', 'hash', null);
-        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
+        $data      = ['result' => TGuessJewelRound::getResult($blockhash)];
         return [
             'r'    => 0,
             'rd'   => "OK",

@@ -271,7 +271,6 @@ class LotteryList extends \yii\db\ActiveRecord {
                         throw new \Exception("排行榜奖励结算失败");
                     }
 
-
                     $left_award = $total_award - $total_amount;
 
                     $sql     = "select sum(left_award) as left from " . self::tableName() . " where status=" . self::LOTTERY_STATUS_SETTLEMENTEND;
@@ -283,10 +282,12 @@ class LotteryList extends \yii\db\ActiveRecord {
                     $history_left = $leftone['left'];
 
                     $left_award = $left_award + $history_left;
-
-                    $sql     = "update " . self::tableName() . " set  settlementlist=:settlementlist,left_award=:left_award where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
-                    $command = self::getDb()->createCommand($sql);
-                    $slist   = json_encode($settlementlist);
+                    
+                    $left_award = floor($left_award * 100) / 100;
+                    
+                    $sql        = "update " . self::tableName() . " set  settlementlist=:settlementlist,left_award=:left_award where status=" . self::LOTTERY_STATUS_SETTLEMENTEND . "  and date=" . $ret['date'];
+                    $command    = self::getDb()->createCommand($sql);
+                    $slist      = json_encode($settlementlist);
                     $command->bindParam(":settlementlist", $slist);
                     $command->bindParam(":left_award", $left_award);
                     $command->execute();

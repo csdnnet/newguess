@@ -481,9 +481,8 @@ class TGuessJewelTopAward extends CGameActiveRecord {
     }
 
     public function settelment($id) {
-        $gamename = TGuessJewelRound::GAME_NAME;
-        $dateid   = $id;
-        $status   = self::STATUS_SETTLEMENT;
+        $dateid = $id;
+        $status = self::STATUS_SETTLEMENT;
 
         $sql     = "update " . self::getTableName() . " set status=:status where id=:id and status=" . self::STATUS_SETTLEMENTING;
         $command = self::getDb()->createCommand($sql);
@@ -492,27 +491,6 @@ class TGuessJewelTopAward extends CGameActiveRecord {
         $r       = $command->execute();
 
         if ($r) {
-            $guessjewelconfig = TGameConfig::getConfig($gamename);
-            $pool             = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
-
-            $award_total = floatval($pool * self::AWARD_TOTAL_SCALE / 100 * 1000) / 1000;
-
-            try {
-                $transaction = TGameConfig::getDb()->beginTransaction();
-                $sql         = "update " . TGameConfig::tableName() . " set  income=income-{$award_total} WHERE trim(name)=:gamename";
-                $command     = TGameConfig::getDb()->createCommand($sql);
-                $command->bindParam(":gamename", $gamename);
-                $command->execute();
-                $transaction->commit();
-            } catch (Exception $ex) {
-                if ($transaction) {
-                    $transaction->rollback();
-                }
-                CUtil::writeLog(__FUNCTION__, 0, "排行榜奖励结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
-                throw new Exception("排行榜奖励结算失败");
-            }
-
-
             $sql       = "select status,toplist from " . self::tableName() . " where id={$id}";
             $otherrow  = self::getDb()->createCommand($sql)->queryOne();
             $luckusers = array();
@@ -541,9 +519,38 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $toplist[$crypto] = $list;
             }
 
+            $filecache = Yii::$app->redisCache;
             foreach ($toplist as $crypto => $list) {
-                $result               = array_slice($list, 0, 10);
-                $totalcost            = 0;
+                $result    = array_slice($list, 0, 10);
+                $totalcost = 0;
+
+                $key         = __METHOD__ . '_settle_' . $dateid . "_" . $crypto;
+                $redis_cache = new \app\components\CRedis(1);
+                $nu          = $redis_cache->incr($key);
+                if ($nu < 2) {
+                    $incomeconfig = TGameIncome::getIncome($crypto);
+                    $pool         = $incomeconfig ? $incomeconfig['income'] : 0;
+
+                    $award_total = floatval($pool * self::AWARD_TOTAL_SCALE / 100 * 1000) / 1000;
+
+                    try {
+                        $transaction = TGameIncome::getDb()->beginTransaction();
+                        $sql         = "update " . TGameIncome::tableName() . " set  income=income-{$award_total} WHERE crypto=:crypto";
+                        $command     = TGameIncome::getDb()->createCommand($sql);
+                        $command->bindParam(":crypto", $crypto);
+                        $command->execute();
+                        $transaction->commit();
+                    } catch (Exception $ex) {
+                        if ($transaction) {
+                            $transaction->rollback();
+                        }
+                        $redis_cache->decr($key);
+                        CUtil::writeLog(__FUNCTION__, 0, "排行榜奖励结算失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                        throw new Exception("排行榜奖励结算失败");
+                    }
+                }
+
+
                 $crystalassetinstance = CrystalAsset::getInstance();
                 if ($result && count($result)) {
                     foreach ($result as $rank => $user) {

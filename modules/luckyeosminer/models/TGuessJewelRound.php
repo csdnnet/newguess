@@ -17,7 +17,7 @@ use yii\base\Exception;
  */
 class TGuessJewelRound extends CGameActiveRecord {
 
-    const GAME_NAME                   = "luckyeosminer";
+    const GAME_NAME = "luckyeosminer";
 
     /**
      * @return string the associated database table name
@@ -32,8 +32,8 @@ class TGuessJewelRound extends CGameActiveRecord {
     const DEALTA_SELETEMENT_BLOCK_NUM = 5;
     const REWARD_SCALE                = 0.97; //返奖比例，0.03为平台收入
     const REWARD_SHARED_SCALE         = 0.002; //邀请奖励比例，0.002发给邀请人
-    const MIN_BET = 0.2;
-    CONST MAX_BET = 100;
+    const MIN_BET                     = 0.2;
+    CONST MAX_BET                     = 100;
 
     public static function tableName() {
         return self::getTableName();
@@ -255,7 +255,7 @@ class TGuessJewelRound extends CGameActiveRecord {
      */
     public static function getRound($roundid, $turnid) {
         $filecache = Yii::$app->redisCache;
-        $key       = __METHOD__ ."_". $roundid ."_". $turnid;
+        $key       = __METHOD__ . "_" . $roundid . "_" . $turnid;
         $comresult = $filecache->get($key);
         if (!$comresult) {
             $sql       = "select * from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} and turnid={$turnid}";
@@ -264,6 +264,22 @@ class TGuessJewelRound extends CGameActiveRecord {
             $filecache->set($key, $comresult, ($comresult && $comresult['status'] == self::STATUS_GAME_OVER) ? 60 : 1);
         }
         return $comresult;
+    }
+
+    public static function getResult($blockhash) {
+        $lastroundconfig = self::getLastRound();
+        $crc16           = \app\models\CUtil::genCRC($blockhash);
+        $rand            = $crc16 / 65536;
+        if ($rand <= $lastroundconfig['box1chance']) {
+            $resultboxid = 1;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'])) {
+            $resultboxid = 2;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'])) {
+            $resultboxid = 3;
+        } elseif ($rand <= ($lastroundconfig['box1chance'] + $lastroundconfig['box2chance'] + $lastroundconfig['box3chance'] + $lastroundconfig['box4chance'])) {
+            $resultboxid = 4;
+        }
+        return $resultboxid;
     }
 
 }

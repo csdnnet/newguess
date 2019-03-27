@@ -358,7 +358,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
     protected function sendWarning($msg, $title) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
-            TSendmail::sendWarningMailNow(['546427000@qq.com'], $msg, $title);
+            TSendmail::sendWarningMailNow(['546427000@qq.com'], $title, $msg);
         } catch (Exception $exc) {
             CUtil::writeLog(__FUNCTION__, 0, 'Email Exception:' . json_encode($exc->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
         }

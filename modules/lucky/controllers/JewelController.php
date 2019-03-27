@@ -1430,7 +1430,7 @@ class JewelController extends SiteController {
      */
     public function actionResult() {
         $blockhash = $this->getRequestParam('default', 'hash', null);
-        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
+        $data      = ['result' => TGuessJewelRound::getResult($blockhash)];
         return [
             'r'    => 0,
             'rd'   => "OK",

@@ -21,6 +21,7 @@ use app\modules\luckyminer\models\TGameJewelFollow;
 use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\models\CrystalAsset;
 use app\modules\luckyminer\models\TGameUser;
+use app\modules\luckyminer\models\TGameIncome;
 
 class LuckyminerController extends Controller {
 
@@ -408,36 +409,43 @@ class LuckyminerController extends Controller {
                                 //结算
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 统计本局返奖倍数上限\n");
 
-                                $sql        = "select sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}  AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-                                $allcost    = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-                                $targetcose = $allcost['sumbox'] * $lastguessJewel["mul{$resultboxid}"]; //返奖总额
+                                $sql       = "select crypto,sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}  AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " group by crypto";
+                                $allcost   = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                                $resultmul = [];
+                                foreach ($allcost as $value) {
+                                    $crypto       = $value['crypto'];
+                                    $sumbox       = $value['sumbox'];
+                                    $targetcose   = $sumbox * $lastguessJewel["mul{$resultboxid}"]; //返奖总额
+                                    $in           = \app\modules\luckyminer\models\TGameIncome::getIncome($crypto);
+                                    $systemincome = $in && isset($in['income']) ? $in['income'] : 0;
 
-                                $sql          = "select  income  from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-                                $cg           = TGameConfig::getDb()->createCommand($sql)->queryOne();
-                                $systemincome = $cg['income']; //奖池额度
-                                //统计本局结果汇总
-                                $sql          = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(userid) as usercount 
-                                  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
-                                $boxall       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                                    //统计本局结果汇总
+                                    $sql    = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(userid) as usercount 
+                                  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND crypto='{$crypto}' AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                    $boxall = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
-                                $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
+                                    $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
 
-                                $systemincome += $willincome; //奖池总额
+                                    $systemincome += $willincome; //奖池总额
 
-                                $mul = $lastguessJewel["mul{$resultboxid}"]; //设定返奖倍数
-                                if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {//返奖达到80%上限
-                                    $mul = ($systemincome * 0.8) / $allcost['sumbox']; //调整返奖倍数
+                                    $mul = $lastguessJewel["mul{$resultboxid}"]; //设定返奖倍数
+                                    if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {//返奖达到80%上限
+                                        $mul = ($systemincome * 0.8) / $allcost['sumbox']; //调整返奖倍数
+                                    }
+                                    $mul                = round($mul, 4);
+                                    $this->log(date('H:i:s') . " \t" . ($step++) . " 设定{$crypto}返奖倍数{$mul}\n");
+                                    $resultmul[$crypto] = $mul;
                                 }
-                                $mul = round($mul, 4);
-                                $this->log(date('H:i:s') . " \t" . ($step++) . " 设定返奖倍数{$mul}\n");
-
-                                $sql = "update " . TGuessJewelRound::getTableName() . " set resultmul={$mul} WHERE roundid={$roundid} AND turnid={$turnid}";
-                                TGuessJewelRound::getDb()->createCommand($sql)->execute();
+                                $resultmullist = json_encode($resultmul);
+                                $sql           = "update " . TGuessJewelRound::getTableName() . " set resultmul=:resultmul WHERE roundid={$roundid} AND turnid={$turnid}";
+                                $command       = TGuessJewelRound::getDb()->createCommand($sql);
+                                $command->bindParam(":resultmul", $resultmullist);
+                                $command->execute();
 //结算
                                 //更新未中奖用户状态
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 更新未中奖用户状态\n");
-                                $st  = TGuessJewel::STATUS_UNREAD_BY_USER;
-                                $sql = "update " . TGuessJewel::getTableName()
+                                $st            = TGuessJewel::STATUS_UNREAD_BY_USER;
+                                $sql           = "update " . TGuessJewel::getTableName()
                                         . " set status={$st} WHERE roundid={$roundid} AND turnid={$turnid} and status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . "  and box{$resultboxid}<0.01;";
                                 TGuessJewel::getDb()->createCommand($sql)->execute();
 
@@ -478,74 +486,85 @@ class LuckyminerController extends Controller {
 
 /////////////////////////////////////////////////////////////////////////////////
                             if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
-                                $roundid     = $lastguessJewel['roundid'];
-                                $turnid      = $lastguessJewel['turnid'];
-                                $resultboxid = $lastguessJewel['resultboxid'];
-                                //统计本局结果
-                                $sql         = "select SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,
-                                    COUNT(userid) as usercount  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                $boxsum      = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                                $roundid       = $lastguessJewel['roundid'];
+                                $turnid        = $lastguessJewel['turnid'];
+                                $resultboxid   = $lastguessJewel['resultboxid'];
+                                $resultmul     = $lastguessJewel['resultmul'];
+                                $resultmullist = json_decode($resultmul, true);
 
-                                list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']), floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])] : [0, 0, 0, 0];
-                                if ($boxsum && count($boxsum)) {
-                                    //保存本局结果
-                                    $sql = "update " . TGuessJewelRound::getTableName() . " set box1={$box1in},box2={$box2in},box3={$box3in},box4={$box4in}"
-                                            . " WHERE roundid={$roundid} AND turnid={$turnid}";
-                                    TGuessJewelRound::getDb()->createCommand($sql)->execute();
-
-                                    $income    = $box1in + $box2in + $box3in + $box4in;
-                                    $cost      = $boxsum["box{$resultboxid}num"] * $lastguessJewel['resultmul'];
-                                    $usercount = $boxsum['usercount'];
-                                    $statusrd  = TGuessJewelRound::STATUS_GAME_OVER;
-                                    $endtime   = time();
-//获取头奖
-                                    $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
-                                    $max       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
-
-                                    $maxid = floatval($max['max']);
-                                    unset($max);
-
-                                    $sql       = "select userid,box{$resultboxid} box from " . TGuessJewel::getTableName()
-                                            . " where box{$resultboxid} ={$maxid}  AND roundid={$roundid} AND turnid={$turnid}";
-                                    $topresult = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-                                    $topresult = $topresult && count($topresult) ? $topresult : [];
-                                    $top       = strval(@json_encode($topresult));
-                                    unset($topresult);
-
-                                    $sql = "update " . TGameGuessJewelTotal::getTableName()
-                                            . " set resultid={$resultboxid},box1in={$box1in},box2in={$box2in},box3in={$box3in},box4in={$box4in},"
-                                            . "income={$income},cost={$cost},usercount={$usercount},status={$statusrd},endtime={$endtime},toplist='{$top}' 
-					    WHERE roundid={$roundid} AND turnid={$turnid}";
-                                    TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
-
-                                    try {
-                                        $this->log(date('H:i:s') . " \t" . ($step++) . " 系统收支入账....\n");
-                                        $transaction = TGameConfig::getDb()->beginTransaction();
-
-                                        $sql              = "select status,minusers,income,outmax,maxloss from " . TGameConfig::tableName() . " WHERE trim(name)='{$gamename}'";
-                                        $guessjewelconfig = TGameConfig::getDb()->createCommand($sql)->queryOne();
-
-                                        $sysincome = ($income - $cost);
-                                        $outmax    = floatval($guessjewelconfig['outmax']);
-                                        if ((floatval($guessjewelconfig['income']) + $sysincome) < floatval($guessjewelconfig['maxloss'])) {
-                                            $outmax = 1;
-                                        } elseif (floatval($guessjewelconfig['outmax']) && (floatval($guessjewelconfig['income']) + $sysincome) > floatval($guessjewelconfig['maxloss'])) {
-                                            $outmax = 0;
-                                        }
-                                        $sql = "update " . TGameConfig::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE trim(name)='{$gamename}'";
-                                        TGameConfig::getDb()->createCommand($sql)->execute();
-                                        $transaction->commit();
-                                    } catch (Exception $ex) {
-                                        if ($transaction) {
-                                            $transaction->rollback();
-                                        }
-                                        $this->log("在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()) . "\n");
-                                        CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                $support_list = TGuessJewel::supportCryptoList();
+                                if ($support_list) {
+                                    foreach ($support_list as $crypto) {
+                                        $sql = "insert into " . TGuessJewelRoundTotal::getTableName() . "(roundid,crypto)value({$roundid},'{$crypto}') ON DUPLICATE KEY UPDATE set utime=" . time();
+                                        TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
                                     }
-                                    unset($transaction);
                                 }
-                                unset($boxsum);
 
+                                //统计本局结果
+                                $sql       = "select crypto,SUM(box1) as box1num,SUM(box2) as box2num,SUM(box3) as box3num,SUM(box4) as box4num,
+                                    COUNT(userid) as usercount  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} group by crypto";
+                                $boxsumAll = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+
+                                foreach ($boxsumAll as $boxsum) {
+                                    $crypto = $boxsum['crypto'];
+                                    $mul    = $resultmullist[$crypto];
+                                    list($box1in, $box2in, $box3in, $box4in) = $boxsum && count($boxsum) ? [floatval($boxsum['box1num']), floatval($boxsum['box2num']), floatval($boxsum['box3num']), floatval($boxsum['box4num'])] : [0, 0, 0, 0];
+                                    if ($boxsum && count($boxsum)) {
+                                        //保存本局结果
+                                        $income    = $box1in + $box2in + $box3in + $box4in;
+                                        $cost      = $boxsum["box{$resultboxid}num"] * $mul;
+                                        $usercount = $boxsum['usercount'];
+                                        $statusrd  = TGuessJewelRound::STATUS_GAME_OVER;
+                                        $endtime   = time();
+//获取头奖
+                                        $sql       = "select MAX(box{$resultboxid}) max from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} and crypto='{$crypto}'";
+                                        $max       = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+
+                                        $maxid = floatval($max['max']);
+                                        unset($max);
+
+                                        $sql       = "select userid,box{$resultboxid} box from " . TGuessJewel::getTableName()
+                                                . " where box{$resultboxid} ={$maxid}  AND roundid={$roundid} AND turnid={$turnid} and crypto='{$crypto}'";
+                                        $topresult = TGuessJewel::getDb()->createCommand($sql)->queryAll();
+                                        $topresult = $topresult && count($topresult) ? $topresult : [];
+                                        $top       = strval(@json_encode($topresult));
+                                        unset($topresult);
+
+                                        $sql = "update " . TGameGuessJewelTotal::getTableName()
+                                                . " set resultid={$resultboxid},box1in={$box1in},box2in={$box2in},box3in={$box3in},box4in={$box4in},"
+                                                . "income={$income},cost={$cost},usercount={$usercount},status={$statusrd},endtime={$endtime},toplist='{$top}' 
+					    WHERE roundid={$roundid} AND turnid={$turnid} and crypto='{$crypto}'";
+                                        TGameGuessJewelTotal::getDb()->createCommand($sql)->execute();
+
+                                        try {
+                                            $this->log(date('H:i:s') . " \t" . ($step++) . " 系统收支入账....\n");
+                                            $transaction = TGameIncome::getDb()->beginTransaction();
+
+                                            $guessjewelconfig = TGameIncome::getIncome($crypto);
+
+                                            $sysincome = ($income - $cost);
+                                            $outmax    = floatval($guessjewelconfig['outmax']);
+                                            if ((floatval($guessjewelconfig['income']) + $sysincome) < floatval($guessjewelconfig['maxloss'])) {
+                                                $outmax = 1;
+                                            } elseif (floatval($guessjewelconfig['outmax']) && (floatval($guessjewelconfig['income']) + $sysincome) > floatval($guessjewelconfig['maxloss'])) {
+                                                $outmax = 0;
+                                            }
+                                            $sql = "update " . TGameIncome::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE crypto='{$crypto}'";
+                                            TGameIncome::getDb()->createCommand($sql)->execute();
+                                            $transaction->commit();
+                                        } catch (Exception $ex) {
+                                            if ($transaction) {
+                                                $transaction->rollback();
+                                            }
+                                            $this->log("在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}{$crypto}失败！缘由：" . json_encode($ex->getMessage()) . "\n");
+                                            CUtil::writeLog(__FUNCTION__, 0, "在第{$roundid}轮第{$turnid}局系统盈亏核算，应收入{$sysincome}{$crypto}失败！缘由：" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
+                                        }
+
+                                        $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set turnid={$turnid},box1=box1+{$box1in},box2=box2+{$box2in},box3=box3+{$box3in},box4=box4+{$box4in} where roundid={$roundid} and crypto='{$crypto}'";
+                                        TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
+                                    }
+                                }
+                                unset($boxsumAll);
                                 //结算已经结束，进入返奖、统计、准备下局环境过程
                                 $str        = date('H:i:s') . " \t" . ($step++) . " 本轮统计\n";
                                 //轮统计
@@ -568,11 +587,7 @@ class LuckyminerController extends Controller {
                                     }
                                     $resultlist  = $resultlist . strval($resultboxid);
                                     $transaction = TGuessJewelRoundTotal::getDb()->beginTransaction();
-                                    if (!$roundtotal) {
-                                        $sql = "insert into " . TGuessJewelRoundTotal::getTableName() . "(roundid,resultlist,turnid,box1,box2,box3,box4)value({$roundid},'{$resultlist}',{$turnid},{$box1in},{$box2in},{$box3in},{$box4in})";
-                                    } else {
-                                        $sql = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}',turnid={$turnid},box1=box1+{$box1in},box2=box2+{$box2in},box3=box3+{$box3in},box4=box4+{$box4in} where roundid={$roundid}";
-                                    }
+                                    $sql         = "update " . TGuessJewelRoundTotal::getTableName() . " set resultlist='{$resultlist}',turnid={$turnid}  where roundid={$roundid}";
                                     TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
                                     $transaction->commit();
                                 } catch (Exception $ex) {
@@ -683,7 +698,7 @@ class LuckyminerController extends Controller {
         date_default_timezone_set('Asia/Shanghai');
         echo "\n[" . date("Y-m-d H:i:s") . "] Game:Lucky Miner Settlement PID：{$pid} begin\n";
         while (true) {
-            $crystalassetinstance = CrystalAsset::getInstance(CrystalAsset::OSS_CRYSTAL_GAME_JEWEL_GUESS);
+            $crystalassetinstance = CrystalAsset::getInstance();
 
             $status = TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
             $sql    = "update " . TGuessJewel::getTableName() . " set pid=:pid where status=:status and pid=0 limit 100";
@@ -714,8 +729,9 @@ class LuckyminerController extends Controller {
                             $sql   = "select resultmul,resultboxid from " . TGuessJewelRound::getTableName() . " WHERE roundid={$roundid} AND turnid={$turnid}";
                             $round = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                             if ($round && isset($round['resultboxid']) && isset($round['resultmul'])) {
-                                if ($round['resultboxid'] * $round['resultmul']) {
-                                    $cache->set($key, json_encode($round), 10);
+                                $resultmullist = json_decode($round['resultmul'], true);
+                                if ($round['resultboxid'] > 0 && $resultmullist && isset($resultmullist[$crypto]) && $resultmullist['crypto'] > 0) {
+                                    $cache->set($key, $round, 10);
                                     break;
                                 }
                             }
@@ -723,17 +739,14 @@ class LuckyminerController extends Controller {
                             $str = "pid:{$pid}[{$roundid}-{$turnid}]...";
                             $this->log($str, $logfile);
                         }
-                    } else {
-                        $round = json_decode($round, TRUE);
-                        if (!$round) {
-                            continue;
-                        }
                     }
-                    $resultboxid = $round['resultboxid'];
-                    $mul         = $round['resultmul'];
-                    $shared_id   = TGameUser::getSharedByUserId($item['userid']);
-                    $cost        = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
-                    $cost        = floor($cost * 1000) / 1000;
+
+                    $resultboxid   = $round['resultboxid'];
+                    $resultmullist = json_decode($round['resultmul'], true);
+                    $mul           = $resultmullist[$crypto];
+                    $shared_id     = TGameUser::getSharedByUserId($item['userid']);
+                    $cost          = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
+                    $cost          = floor($cost * 1000) / 1000;
                     if ($cost > 0) {
                         $r = $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost, $crypto);
                         if ($r['r'] == 0) {

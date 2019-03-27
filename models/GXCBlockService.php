@@ -154,4 +154,49 @@ class GXCBlockService extends \app\models\BlockService {
         return FALSE;
     }
 
+    public function getAccountInfo($account) {
+        $idkey = $this->blockInfoKey($account);
+        $info  = $this->getCache($idkey);
+        if (!$info) {
+            $urls = $this->getBlockInfoUrl();
+            foreach ($urls as $method => $url) {
+                if ($method == 'rpc') {
+                    $curl = $this->curl;
+                    $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
+                    $data = [
+                        'jsonrpc' => '2.0',
+                        'method'  => 'get_block',
+                        'id'      => 1,
+                        'params'  => [$blockNum]
+                    ];
+                    $curl->setRequestBody(json_encode($data));
+                    for ($i = 0; $i < 3; $i++) {//尝试3次
+                        $info = $curl->post($url);
+                        $info = json_decode($info, true);
+                        if ($info && isset($info['result']) && isset($info['result']['block_id'])) {
+                            $info = $this->formatBlockInfo($blockNum, $info['result']);
+                            if ($info && isset($info['blockId'])) {
+                                $this->setCache($idkey, $info, 60);
+                                break;
+                            }
+                        }
+                    }
+                    if ($info && isset($info['blockId'])) {
+                        break;
+                    }
+                } elseif ($method == 'get') {
+                    $info = $this->curl->get($url . "/" . $blockNum);
+                    if ($info) {
+                        $info = $this->formatBlockInfo($blockNum, $info);
+                        if ($info) {
+                            $this->setCache($idkey, $info, 60);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        return $info;
+    }
+
 }

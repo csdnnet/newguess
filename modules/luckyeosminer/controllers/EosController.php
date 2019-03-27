@@ -1014,7 +1014,7 @@ class EosController extends \app\modules\luckyeosminer\components\CMyController 
      */
     public function actionResult() {
         $blockhash = $this->getRequestParam('default', 'hash', null);
-        $data      = ['result' => TGameConfig::instance()->getResult($blockhash)];
+        $data      = ['result' => TGuessJewelRound::getResult($blockhash)];
         return $this->returnJson(0, "OK", $data);
     }
 

@@ -256,7 +256,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         $ret['r']      = 0;
         $ret['rd']     = "OK";
         $blockhash     = $this->getRequestParam('default', 'hash', null);
-        $ret['result'] = TGameConfig::instance()->getResult($blockhash);
+        $ret['result'] = TGuessJewelRound::getResult($blockhash);
         $code          = isset($ret['r']) ? $ret['r'] : 0;
         $message       = isset($ret['rd']) ? $ret['rd'] : "OK";
         unset($ret['r']);
