@@ -18,27 +18,30 @@ use app\modules\mineraward\models\TGameUser;
  */
 class TestController extends Controller {
 
-    public function actionTest() {
-        $service = new \app\modules\mineraward\models\GXCBlockService();
-        while (true) {
-            $id = $service->getFreshBlockId(true);
+    public function actionTest()
+    {
+        $service = new \app\models\GXCBlockService();
+        while(true) {
+            $id = $service->getAccountInfo("1.2.1119602");
             echo $id . "\t";
             usleep(500000);
         }
     }
 
-    public function actionTest1() {
+    public function actionTest1()
+    {
         $service = new \app\modules\luckyeosminer\models\EOSBlockService();
-        while (true) {
+        while(true) {
             $id = $service->getFreshBlockId(true);
             echo $id . "\t";
         }
     }
 
-    public function runResult($cmd, $roundid, $turnid) {
+    public function runResult($cmd, $roundid, $turnid)
+    {
         $bgtime    = time();
         $blockinfo = $this->getHash(); //尝试三次获取区块信息
-        while (!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
+        while(!$blockinfo || !isset($blockinfo['blockId']) || !$blockinfo['blockId']) {
             echo date('H:i:s') . " \t" . ($step) . " 再次尝试获取锁定时区块信息 \n";
             $blockinfo = $this->getHash();
             if (time() - $bgtime > 120) {
@@ -55,7 +58,7 @@ class TestController extends Controller {
         //计算中奖结果（得到中奖盒子ID）
         $blockhash    = null;
         echo date('H:i:s') . " \t" . ($step++) . " 获取结算区（{$blockid}+1）块信息 \n";
-        while (true) {
+        while(true) {
             $blockinfo = $this->getHash($blockid + 1);
             if ($blockinfo && isset($blockinfo['blockHash'])) {
                 $settlement_block = json_encode($blockinfo);
