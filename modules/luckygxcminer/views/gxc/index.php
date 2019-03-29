@@ -527,6 +527,9 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                     </h1>
                     <ul class="quiz-help-list">
                         <li>
+                            <?php echo Yii::t("app", "description0", [], $lang) ?>
+                        </li>
+                        <li>
                             <?php echo Yii::t("app", "description1", [], $lang) ?>
                         </li>
                         <li>
