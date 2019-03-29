@@ -101,6 +101,8 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     </p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
                         <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                        <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
+                            <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                 </div>
                 <div class="blockinfo">
                     <p>

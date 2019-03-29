@@ -122,6 +122,7 @@
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+            showWaitCutId: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -689,6 +690,7 @@
                                     return;
                                 }
                                 self.waitCut = true;
+                                self.isShowWaitCut = false;
                                 self.getIdByBlockNum(self.openBlockNum);
                             }
                         }
@@ -833,7 +835,10 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        self.isShowWaitCut = true;
+                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                            self.showWaitCutId = self.turnId;
+                                            self.isShowWaitCut = true;
+                                        }
                                         /*循环状态直到状态2*/
                                         oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         break;

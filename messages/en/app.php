@@ -8,6 +8,7 @@ return [
     "Start betting"                                                        => "Start betting",
     "left from the lottery block"                                          => "left from the lottery block",
     "Waiting for mining"                                                   => "Waiting for mining",
+    "Waiting for the next game to begin"                                   => "Waiting for the next game to begin",
     "Current Block"                                                        => "Current Block",
     "Locking Block"                                                        => "Locking Block",
     "Lottery Block"                                                        => "Lottery Block",
