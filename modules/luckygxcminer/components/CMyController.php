@@ -148,7 +148,7 @@ class CMyController extends Controller {
         return $this->access = array('r' => 0, 'rd' => 'ok', 'account' => $account);
     }
 
-    protected function authCheck($gamename = null) {
+    protected function authCheck() {
         return $this->checkAccess();
     }
 

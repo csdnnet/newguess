@@ -7,7 +7,7 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 // $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
-$bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || $userid == 66655 || $userid == 65976) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/public.css';
 $bundler->css[] = 'css/gxc/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -531,7 +531,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <?php echo Yii::t("app", "description2", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description3 GXC", [], $lang) ?>
+                            <?php echo Yii::t("app", "description3 GXChain", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description4", [], $lang) ?>
@@ -540,7 +540,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <?php echo Yii::t("app", "description5", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description5 GXC detail", [], $lang) ?>
+                            <?php echo Yii::t("app", "description5 GXChain detail", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description5 note", [], $lang) ?>
@@ -886,7 +886,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                     <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
                     <?php $this->endBody() ?>
 
-                    <?php if (YII_DEBUG) { ?>
+                    <?php if (YII_DEBUG  || $userid == 66655 || $userid == 65976 ) { ?>
                     <script>
                         // 初始化
                         var vConsole = new VConsole();

@@ -496,7 +496,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                             <?php echo Yii::t("app", "description2", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description3 GXC", [], $lang) ?>
+                            <?php echo Yii::t("app", "description3 GXChain", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description4", [], $lang) ?>
@@ -505,7 +505,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                             <?php echo Yii::t("app", "description5", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description5 GXC detail", [], $lang) ?>
+                            <?php echo Yii::t("app", "description5 GXChain detail", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description5 note", [], $lang) ?>

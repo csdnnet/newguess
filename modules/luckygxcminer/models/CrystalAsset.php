@@ -227,7 +227,7 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
@@ -268,7 +268,7 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
@@ -387,7 +387,43 @@ FwIDAQAB
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
+                        return array('r' => $result['code'], 'rd' => $result['message']);
+                    }
+                }
+            }
+            throw new Exception(" OSS 获取区块信息异常：" . 'param:' . json_encode($params) . ' result:' . json_encode($result));
+        } catch (Exception $ex) {
+            CUtil::writeLog(__FUNCTION__, 0, 'Exception:' . json_encode($ex->getMessage()), 1, 'error', __METHOD__);
+            $this->sendWarning(date('Y-m-d H:i:s') . " Msg:" . $ex->getMessage(), "getBlock  异常");
+            return array('r' => 99, 'rd' => '系统错误:' . $ex->getMessage());
+        }
+    }
+
+    /**
+     * 
+     * @param type $blockNum
+     * @return array 
+     * @throws Exception
+     */
+    public function getRewardPool($startBlockNum, $endBlockNum) {
+        try {
+            $aop    = $this->aop;
+            $result = null;
+            $params = [];
+            foreach ($this->oss_domain as $item) {
+                for ($t = 0; $t < 2; $t++) {//every domain try 2 times
+                    $aop->gatewayUrl         = "{$item}/gxc/realBet";
+                    //组装系统参数
+                    $params["appId"]         = $this->appid;
+                    $params["timestamp"]     = time();
+                    $params["startBlockNum"] = $startBlockNum;
+                    $params["endBlockNum"]   = $endBlockNum;
+                    $result                  = $aop->execute([], $params);
+                    if ($result && $result['code'] == "100") {
+                        $data = $result['data'];
+                        return array('r' => 0, 'rd' => 'OK', 'data' => $data);
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }

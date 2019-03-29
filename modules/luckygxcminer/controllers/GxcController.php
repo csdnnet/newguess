@@ -22,8 +22,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
     const GAME_NAME      = TGuessJewelRound::GAME_NAME;
     const GAME_RANK_OPEN = true;
 
-    public function actionIndex()
-    {
+    public function actionIndex() {
         $account      = $this->get_account();
         $this->layout = false;
         $server       = new CFrequency();
@@ -41,8 +40,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
     }
 
     //个人中心
-    public function actionUsercenter()
-    {
+    public function actionUsercenter() {
         $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -54,8 +52,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
     }
 
     //代金券展示页
-    public function actionCoupon()
-    {
+    public function actionCoupon() {
         $account      = $this->get_account();
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -66,8 +63,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         }
     }
 
-    public function getRoundList($rid, $status)
-    {
+    public function getRoundList($rid, $status) {
         $filecache = Yii::$app->redisCache;
         $key       = __METHOD__ . "_" . $rid;
         $result    = $filecache->get($key);
@@ -94,7 +90,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 $command     = TGuessJewelRound::getDb()->createCommand($sql);
                 $resultarray = $command->queryAll();
                 if ($resultarray && count($resultarray)) {
-                    foreach($resultarray as $i => $item) {
+                    foreach ($resultarray as $i => $item) {
                         $resultlist = $item['resultboxid'] . $resultlist;
                     }
                 }
@@ -106,7 +102,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                     $resultarray = $command->queryAll();
                     $resultlist2 = '';
                     if ($resultarray && count($resultarray)) {
-                        foreach($resultarray as $i => $item) {
+                        foreach ($resultarray as $i => $item) {
                             $resultlist2 = $item['resultboxid'] . $resultlist2;
                         }
                     }
@@ -125,10 +121,9 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取最新一局状态信息
      * @throws CHttpException
      */
-    public function actionInfo()
-    {
+    public function actionInfo() {
         $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
+        $ret   = $this->authCheck();
         if ($ret['r'] == 0) {
             $ret       = array();
             $account   = $this->get_account();
@@ -173,45 +168,38 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                             'status'    => $status,
                             'chess'     => intval($lastsult['resultboxid'])
                         );
-
-                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
-                        $command  = TGuessJewel::getDb()->createCommand($sql);
-                        $command->bindParam(":roundid", $rid);
-                        $command->bindParam(":turnid", $tid);
-                        $command->bindParam(":account", $account);
-                        $myresult = $command->queryOne();
-                        //我的得奖
-                        if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                        $key      = __METHOD__ . "_mydata_" . $account;
+                        $mydata   = $filecache->get($key);
+                        if (!$mydata) {
                             $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
                             $command  = TGuessJewel::getDb()->createCommand($sql);
-                            $roundid  = $lastsult['roundid'];
-                            $turnid   = $lastsult['turnid'];
-                            $command->bindParam(":roundid", $roundid);
-                            $command->bindParam(":turnid", $turnid);
+                            $command->bindParam(":roundid", $rid);
+                            $command->bindParam(":turnid", $tid);
                             $command->bindParam(":account", $account);
                             $myresult = $command->queryOne();
-
-                            $myget     = ($myresult && $lastsult['resultboxid']) ?
-                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
-                            $ret['my'] = floor($myget * 10000) / 10000;
+                            //我的得奖
+                            if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                                $myget        = ($myresult && $lastsult['resultboxid']) ?
+                                        floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
+                                $mydata['my'] = floor($myget * 10000) / 10000;
+                            }
+                            $myturn           = $myresult ?
+                                    [
+                                '1' => floatval($myresult['box1']),
+                                '2' => floatval($myresult['box2']),
+                                '3' => floatval($myresult['box3']),
+                                '4' => floatval($myresult['box4'])
+                                    ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                            $mydata['myturn'] = $myturn;
+                            $filecache->set($key, $mydata, 1);
                         }
-                        $myturn        = $myresult ?
-                                [
-                            '1' => floatval($myresult['box1']),
-                            '2' => floatval($myresult['box2']),
-                            '3' => floatval($myresult['box3']),
-                            '4' => floatval($myresult['box4'])
-                                ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
-                        $ret['myturn'] = $myturn;
+                        $ret['my']     = $mydata['my'];
+                        $ret['myturn'] = $mydata['myturn'];
 
-                        //    $bldid             = $this->getBlockId();
                         $ret['block_info'] = [
-                            //       'blockid'               => $bldid,
                             'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,
-                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'])
-                                : 0,
-                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM)
-                                : 0,
+                            'end_block'             => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no']) : 0,
+                            'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
                             'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
 
@@ -223,20 +211,15 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 } else {
                     $ret['r']  = 99;
                     $ret['rd'] = "网络异常，请稍候再试";
-                    CUtil::writeLog(__FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!",
-                                                                               microtime(true) - $start, 'error',
-                                                                                         __METHOD__);
+                    CUtil::writeLog(__FUNCTION__, 0, "DB Error:" . json_encode($ret) . " \t No roundid or turnid data!", microtime(true) - $start, 'error', __METHOD__);
                 }
-            } catch(Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()),
-                                                                                 microtime(true) - $start, 'error',
-                                                                                           __METHOD__);
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         if ($ret['r'] != 0 || (microtime(true) - $start) > 2000) {
-            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning',
-                                                                                         __METHOD__);
+            CUtil::writeLog(__FUNCTION__, 0, "back data:" . json_encode($ret), microtime(true) - $start, 'warning', __METHOD__);
         }
         $code    = isset($ret['r']) ? $ret['r'] : 0;
         $message = isset($ret['rd']) ? $ret['rd'] : "OK";
@@ -249,8 +232,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取奖池
      * @return type
      */
-    public function actionPool()
-    {
+    public function actionPool() {
         $ret['r']    = 0;
         $ret['rd']   = "OK";
         $ret['pool'] = CrystalAsset::getInstance()->getPool();
@@ -265,8 +247,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取开奖结果
      * @return type
      */
-    public function actionResult()
-    {
+    public function actionResult() {
         $ret['r']      = 0;
         $ret['rd']     = "OK";
         $blockhash     = $this->getRequestParam('default', 'hash', null);
@@ -282,8 +263,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取最新区块
      * @return type
      */
-    public function actionBlockId()
-    {
+    public function actionBlockId() {
         $service        = new \app\models\EOSBlockService();
         $bldid          = $service->getFreshBlockIdFrond();
         $ret['r']       = 0;
@@ -303,8 +283,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @param type $cache
      * @return type
      */
-    protected function getTurn($roundid, $turnid, $cache = true)
-    {
+    protected function getTurn($roundid, $turnid, $cache = true) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'turn_' . $roundid . $turnid;
         if ($cache) {
@@ -336,8 +315,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @param type $roundid
      * @return int
      */
-    protected function getRoundResultStatic($roundid)
-    {
+    protected function getRoundResultStatic($roundid) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . 'round_statis_' . $roundid;
         $result    = $filecache->get($key);
@@ -363,7 +341,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 $command         = TGuessJewelRound::getDb()->createCommand($sql);
                 $lastroundresult = $command->queryAll();
                 if ($lastroundresult && count($lastroundresult) > 0) {
-                    foreach($lastroundresult as $i => $item) {
+                    foreach ($lastroundresult as $i => $item) {
                         if (isset($lastround["{$item['resultboxid']}"])) {
                             $lastround["{$item['resultboxid']}"] += 1;
                         }
@@ -383,8 +361,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取最后一轮配置信息……每秒刷新一次
      * @return type
      */
-    protected function getLastResultRound()
-    {
+    protected function getLastResultRound() {
         $filecache = Yii::$app->redisCache;
         $comresult = $filecache->get(self::GAME_NAME . 'lastresultround');
         if (!$comresult) {
@@ -405,8 +382,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @param type $num
      * @return type
      */
-    protected function getToplist($account, $roundid, $turnid, $num = 2)
-    {
+    protected function getToplist($account, $roundid, $turnid, $num = 2) {
         $top   = [];
         $round = TGuessJewelRound::getRound($roundid, $turnid);
         if ($round['status'] > TGuessJewelRound::STATUS_GAME_SETTLEMENTED) {
@@ -427,7 +403,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
             if ($topresult && isset($topresult['toplist'])) {
                 $toplist = json_decode($topresult['toplist'], true);
                 if ($toplist && count($toplist)) {
-                    foreach($toplist as $key => $item) {
+                    foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
                             $accountid        = $item['account'];
                             $info             = $this->blockservice->getAccountInfo($accountid);
@@ -452,7 +428,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 $command   = TGuessJewel::getDb()->createCommand($sql);
                 $topresult = $command->queryAll();
                 if ($topresult && count($topresult) > 0) {
-                    foreach($topresult as $key => $item) {
+                    foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
 
                             $accountid        = $item['account'];
@@ -472,7 +448,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            foreach($top['minerid'] as $id => $value) {
+            foreach ($top['minerid'] as $id => $value) {
                 if ($value == $account) {
                     $tmp                 = $top['minerid'][0];
                     $top['minerid'][0]   = $value;
@@ -489,18 +465,14 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @param type $inparam
      * @return int
      */
-    protected function exchangeFunc($inparam)
-    {
+    protected function exchangeFunc($inparam) {
         $param = floatval($inparam);
         if ($param < 1)
             return 0;
-        return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2,
-                                                                                     log($param, 2) - log($param, 7) - log($param,
-                                                                                                                           8)) + 3000);
+        return intval(pow(3, log($param, 2) - log($param, 7) - log($param, 8)) - pow(2, log($param, 2) - log($param, 7) - log($param, 8)) + 3000);
     }
 
-    public function actionAwardstatus()
-    {
+    public function actionAwardstatus() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -542,10 +514,8 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                     $ret['status'] = -1; //活动未开始
                 }
                 $ret['id'] = $id;
-            } catch(Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()),
-                                                                                 microtime(true) - $start, 'error',
-                                                                                           __METHOD__);
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -556,8 +526,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取最新的排行榜列表
      * @return int
      */
-    public function actionAwardlist()
-    {
+    public function actionAwardlist() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0 || $ret['r'] == -100) {
@@ -585,10 +554,9 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $toplist = $awardmodel->getToplist(false);
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'],
-                                                                                                      true);
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
-                                foreach($list as $rank => $user) {
+                                foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
 
                                         $accountid = $user['account'];
@@ -624,10 +592,9 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'],
-                                                                                                      true);
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
-                                foreach($list as $rank => $user) {
+                                foreach ($list as $rank => $user) {
 
                                     $accountid = $user['account'];
                                     $info      = $this->blockservice->getAccountInfo($accountid);
@@ -672,10 +639,8 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                     'status' => $status,
                     'left'   => $lefttime
                 );
-            } catch(Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()),
-                                                                                 microtime(true) - $start, 'error',
-                                                                                           __METHOD__);
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
@@ -686,8 +651,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @param last 非0：获取最后一轮活动结果列表，0：获取正在进行中的结果列表，如果没有进行，则返回未到活动时间
      * @return string
      */
-    public function actionAward()
-    {
+    public function actionAward() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
@@ -712,10 +676,9 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $toplist = $awardmodel->getSettlementlist();
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'],
-                                                                                                      true);
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
-                                foreach($list as $rank => $user) {
+                                foreach ($list as $rank => $user) {
 
                                     $accountid = $user['account'];
                                     $info      = $this->blockservice->getAccountInfo($accountid);
@@ -743,10 +706,9 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $toplist = $awardmodel->getToplist($last);
                         $top     = array();
                         if ($toplist && isset($toplist['toplist'])) {
-                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'],
-                                                                                                      true);
+                            $list = is_array($toplist['toplist']) ? $toplist['toplist'] : json_decode($toplist['toplist'], true);
                             if ($list && is_array($list) && count($list)) {
-                                foreach($list as $rank => $user) {
+                                foreach ($list as $rank => $user) {
                                     if (!isset($user['luck']) || $user['luck'] == 0) {
 
                                         $accountid = $user['account'];
@@ -799,22 +761,18 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 } else {
                     $working   = $awardmodel->awardWorking();
                     $left      = $working ? 0 : $awardmodel->awardLefttime();
-                    $ret       = array('r'    => -1, 'rd'   => '未到活动时间', 'left' => ($left && isset($left['left']) ? intval($left['left'])
-                            : 0));
+                    $ret       = array('r' => -1, 'rd' => '未到活动时间', 'left' => ($left && isset($left['left']) ? intval($left['left']) : 0));
                     $ret['id'] = date('Ymd');
                 }
-            } catch(Exception $ex) {
-                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()),
-                                                                                 microtime(TRUE) - $start, 'error',
-                                                                                           __METHOD__);
+            } catch (Exception $ex) {
+                CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(TRUE) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
             }
         }
         return $ret;
     }
 
-    public function actionGetCode()
-    {
+    public function actionGetCode() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account = $this->get_account();
@@ -835,8 +793,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取历史投返记录
      * @return type
      */
-    public function actionUserHistory()
-    {
+    public function actionUserHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account    = $this->get_account();
@@ -847,7 +804,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 $r     = $asset->getBetPage($account);
                 if ($r && isset($r['data'])) {
                     $data = $r['data'];
-                    foreach($data as $i => $value) {
+                    foreach ($data as $i => $value) {
                         $periodNum                      = $value['periodNum'];
                         $uinfo['roundid']               = floor($periodNum / 1000);
                         $uinfo['turnid']                = $periodNum % 1000;
@@ -855,8 +812,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         $uinfo['box2']                  = $value['silver'];
                         $uinfo['box3']                  = $value['gold'];
                         $uinfo['box4']                  = $value['diamond'];
-                        $uinfo['status']                = ($value['payStatus'] > 1 && $value['payStatus'] < 4) ? TGuessJewel::STATUS_LOCKED_SETTLEMENTING
-                                    : TGuessJewel::STATUS_GAME_OVER;
+                        $uinfo['status']                = ($value['payStatus'] > 1 && $value['payStatus'] < 4) ? TGuessJewel::STATUS_LOCKED_SETTLEMENTING : TGuessJewel::STATUS_GAME_OVER;
                         $uinfo['ctime']                 = floor($value['rewardTime'] / 1000);
                         $uinfo['income']                = $value['rewardAmount'];
                         $round                          = TGuessJewelRound::getRound($uinfo['roundid'], $uinfo['turnid']);
@@ -892,8 +848,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取历史投返记录
      * @return type
      */
-    public function actionHistory()
-    {
+    public function actionHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $begin = floatval($this->getRequestParam('default', 'begin', 0));
@@ -906,7 +861,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         . "start_block+expire_block_no+" . TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM . " as settlement_block_id,settlement_block as settlement_block_info,resultboxid,status,resultmul from "
                         . TGuessJewelRound::getTableName() . " where status>" . TGuessJewelRound::STATUS_LOCKED_SETTLEMENTING . " order by ctime desc limit 100";
                 $lastrecord = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-                foreach($lastrecord as $i => $value) {
+                foreach ($lastrecord as $i => $value) {
                     if (isset($value['settlement_block_info'])) {
                         $info = json_decode($value['settlement_block_info'], true);
                         if (isset($info['blockHash'])) {
@@ -930,8 +885,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取邀请人奖励记录
      * @return type
      */
-    public function actionSharedHistory()
-    {
+    public function actionSharedHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $account    = $this->get_account();
@@ -945,7 +899,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
 
                 if ($result) {
 
-                    foreach($result as $i => $value) {
+                    foreach ($result as $i => $value) {
 
                         $accountid = $value['account'];
                         $info      = $this->blockservice->getAccountInfo($accountid);
@@ -962,7 +916,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                 $command->bindParam(":account", $account);
                 $result  = $command->queryAll();
                 if ($result) {
-                    foreach($result as $i => $value) {
+                    foreach ($result as $i => $value) {
 
                         $accountid = $value['account'];
                         $info      = $this->blockservice->getAccountInfo($accountid);
@@ -988,8 +942,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * 获取邀请人奖励对应某一个被邀请人记录详细
      * @return type
      */
-    public function actionSharedDetailHistory()
-    {
+    public function actionSharedDetailHistory() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $shared = strval($this->getRequestParam('default', 'account', 0));
@@ -1013,7 +966,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                     $command->bindParam(":shared", $shared);
                     $lrecord = $command->queryAll();
                     if ($lrecord) {
-                        foreach($lrecord as $id => $value) {
+                        foreach ($lrecord as $id => $value) {
                             $lastrecord[] = $value;
                         }
                     }
@@ -1034,8 +987,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * CRC16算法
      * @return type
      */
-    public function actionCrc16()
-    {
+    public function actionCrc16() {
         $ret = $this->authCheck(self::GAME_NAME);
         if (($ret['r'] == 0)) {
             $ip        = Yii::$app->request->userIP;
@@ -1060,8 +1012,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * Notice
      * @return type
      */
-    public function actionNewNotice()
-    {
+    public function actionNewNotice() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $ret    = [];
@@ -1078,8 +1029,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * Notice
      * @return type
      */
-    public function actionReadNotice()
-    {
+    public function actionReadNotice() {
         $ret = $this->authCheck(self::GAME_NAME);
         if ($ret['r'] == 0) {
             $ret    = [];
@@ -1095,8 +1045,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * Notice内容
      * @return type
      */
-    public function actionNotice()
-    {
+    public function actionNotice() {
         $notice = new Notice();
         $data   = $notice->noticeData();
         return $this->returnJson(0, "OK", $data);
@@ -1106,8 +1055,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * CRC16算法
      * @return type
      */
-    public function actionList()
-    {
+    public function actionList() {
         $cache = Yii::$app->cache;
         /**
           'roundid' => "int(11) NOT NULL",
