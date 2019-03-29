@@ -57,6 +57,7 @@ return [
     "note6"                                                                => "6. If you have any questions or doubts about the above instructions, you can contact customer service for detailed answers",
     "Note detail"                                                          => "Note: Turn on automatic betting, be sure to stay on the betting page, otherwise it will stop; automatic betting is risky, please participate carefully and bear the loss yourself",
     "Game Description"                                                     => "Game Description",
+    "description0"                                                         => "login by G-Scatter plug-in or Token-G wallet or other GXChain wallet.(no GXChain account?Login on Blockcity App or use GXChain wallet to get a GXChain account)",
     "description1"                                                         => "1. The miners will mine four types of ore: iron, silver, gold and diamonds",
     "description2"                                                         => "2. Click and guess the type of ore",
     "description3 GXC"                                                     => "3. Bet needs to spend GXC, guess and get the reward",
