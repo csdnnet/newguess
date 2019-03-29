@@ -90,7 +90,7 @@
         ranktimeDown: null,
         rankRefresh: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -129,6 +129,7 @@
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+            showWaitCutId: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -328,8 +329,8 @@
                     return '敬请期待';
                 }
             },
-            isHaveActiveAct: function(){
-                if(this.activeIdList[1] || this.activeIdList[2]){
+            isHaveActiveAct: function () {
+                if (this.activeIdList[1] || this.activeIdList[2]) {
                     return true;
                 }
                 return false;
@@ -704,6 +705,7 @@
                                     return;
                                 }
                                 self.waitCut = true;
+                                self.isShowWaitCut = false;
                                 self.getIdByBlockNum(self.openBlockNum);
                             }
                         }
@@ -831,7 +833,6 @@
                                 self.openBlockNum = data.block_info.settlement_block;
 
 
-
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
@@ -848,7 +849,10 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
+                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                            self.showWaitCutId = self.turnId;
                                         self.isShowWaitCut = true;
+                                        }
                                         /*循环状态直到状态2*/
                                         oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         break;
@@ -1117,7 +1121,7 @@
                                     self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
+                                    if (self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1197,7 +1201,7 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
-                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                            if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
                             self.$set(self.activeIdList, 2, true);
                         }
@@ -1498,14 +1502,14 @@
             filterRankIndex: function (index) {
                 if (index < 3) {
                     return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
-            }
+                }
                 return (index + 1)
             },
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1707,9 +1711,9 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(imgArr[index], 0, 0);
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
                 }
             }
         })();

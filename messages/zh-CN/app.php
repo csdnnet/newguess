@@ -8,6 +8,7 @@ return [
     "Start betting"                                                        => "开始投入，距下次矿石开采还剩",
     "left from the lottery block"                                          => "区块",
     "Waiting for mining"                                                   => "等待开矿中",
+    "Waiting for the next game to begin"                                   => "等待下局开始",
     "Current Block"                                                        => "当前区块",
     "Locking Block"                                                        => "锁定区块",
     "Lottery Block"                                                        => "开奖区块",

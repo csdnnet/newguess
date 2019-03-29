@@ -127,6 +127,7 @@
             lockBlockNum: 0,
             openBlockNum: 0,
             realLockBlockNum: 0,
+            showWaitCutId: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -166,6 +167,7 @@
             isGemHint: false,
             lsround: false,
             isTimeDown: false,
+            isShowWaitBegin: false,
             ischarging: false,
             isOpenSound: true,
             lockGetVoucher: false,
@@ -677,7 +679,6 @@
                 var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
                     ws.send('{ "method":"call", "params":[1,"database",[]], "id":3}')
-                    ws.send('{ "method":"call", "params":[3,"get_full_accounts",[["1.2.1080397"], true]], "id":10}')
                     ws.sendMsg();
                 };
 
@@ -700,6 +701,8 @@
                                         return;
                                     }
                                     self.waitCut = true;
+                                    self.isShowWaitCut = false;
+                                    self.isShowWaitBegin = true;
                                     ws.getblockId(self.openBlockNum);
                                 }
                             }
@@ -903,7 +906,8 @@
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
-                                        // self.isShowWaitCut = false;
+                                        self.isShowWaitCut = false;
+                                        self.isShowWaitBegin = false;
                                         oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         self.isTimeDown = true;
                                         self.initGem();
@@ -914,7 +918,10 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        // self.isShowWaitCut = true;
+                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                            self.showWaitCutId = self.turnId;
+                                        self.isShowWaitCut = true;
+                                        }
                                         /*循环状态直到状态2*/
                                         oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         break;
@@ -932,7 +939,7 @@
                                             } else {
                                                 _useridList = userid[0] || "";
                                             }
-                                            // self.isShowWaitCut = false;
+                                            self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
                                             if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
