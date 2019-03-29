@@ -106,7 +106,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     <p>
                         <?php echo Yii::t("app", "Current Block", [], $lang) ?>：<span v-html="curBlockNum"></span></p>
                     <p>
-                        <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="lockBlockNum"></span></p>
+                        <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="realLockBlockNum"></span></p>
                     <p>
                         <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                 </div>

@@ -126,6 +126,7 @@
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+            realLockBlockNum: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -676,6 +677,7 @@
                 var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
                     ws.send('{ "method":"call", "params":[1,"database",[]], "id":3}')
+                    ws.send('{ "method":"call", "params":[3,"get_full_accounts",[["1.2.1080397"], true]], "id":10}')
                     ws.sendMsg();
                 };
 
@@ -891,6 +893,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 

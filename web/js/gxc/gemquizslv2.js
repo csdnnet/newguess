@@ -123,7 +123,8 @@
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
-
+            realLockBlockNum: 0,
+            
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             turn: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -891,9 +892,9 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
-
 
 
                                 self.thisround = data.thisround;
