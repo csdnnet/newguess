@@ -84,7 +84,7 @@
         rankRefresh: null,
         initGxcNodeWss: null,
     };
-    
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -111,7 +111,7 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.01,
+            turnDefault: 0.20,
             turnMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
@@ -198,7 +198,8 @@
             isNoSupportWs: false,
             isShowActPop: false,
             isShowActListPop: false,
-	    
+            isShowLockCountDown: false,
+
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -265,7 +266,7 @@
 
             Vue.http.options.timeout = 5000;
         },
-	mounted: function () {
+        mounted: function () {
             var isOpenSound = getCookie('isOpenSound');
             this.$refs.music.src = '/audio/bg.mp3';
             if (isOpenSound === 'true') {
@@ -292,6 +293,12 @@
                     return 0;
                 }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
+            },
+            lockDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
+                return (this.realLockBlockNum - this.curBlockNum > 0 ? this.realLockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
                 return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
@@ -327,8 +334,8 @@
                     return '敬请期待';
                 }
             },
-            isHaveActiveAct: function(){
-                if(this.activeIdList[1] || this.activeIdList[2]){
+            isHaveActiveAct: function () {
+                if (this.activeIdList[1] || this.activeIdList[2]) {
                     return true;
                 }
                 return false;
@@ -395,6 +402,17 @@
                     }
                 }
             },
+            curBlockNum: function () {
+                if (this.status === 0) {
+                    if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                        this.isShowLockCountDown = true;
+                        this.isShowCountDown = false;
+                    } else {
+                        this.isShowLockCountDown = false;
+                        this.isShowCountDown = true;
+                    }
+                }
+            }
         },
         filters: {
         },
@@ -620,7 +638,7 @@
                 // islogin && window.gxcClient.getAccount(GXC_CONFIG.gxcTo).then(res => {
                 //     self.pool = parseFloat(res.core_liquid_balance);
                 // });
-                
+
                 // if(islogin) var account = await gxc.getAccount('wangguanwen5')
             },
             useVoucherReq: function (typeId, code) {
@@ -649,7 +667,7 @@
             /*获得用户余额*/
             getPep: async function () {
                 var self = this;
-                if(islogin) {
+                if (islogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
                     self.crypto = (account && account[0] && account[0].amount / 100000) || 0;
                 }
@@ -698,7 +716,7 @@
                     }
                     switch (data.id) {
                         case 1:
-                    self.curBlockNum = data.result.head_block_number;
+                            self.curBlockNum = data.result.head_block_number;
                             //当前区块大于开奖区块 也就是开奖阶段
                             if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                                 //如果当前没有开过奖
@@ -708,6 +726,8 @@
                                     }
                                     self.waitCut = true;
                                     self.isShowWaitCut = false;
+                                    self.isShowCountDown = false;
+                                    self.isShowLockCountDown = false;
                                     self.isShowWaitBegin = true;
                                     ws.getblockId(self.openBlockNum);
                                 }
@@ -769,10 +789,10 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                    if (self.waitCut) {
-                                        return;
-                                    }
-                                    self.waitCut = true;
+                                if (self.waitCut) {
+                                    return;
+                                }
+                                self.waitCut = true;
                                 self.getResult(self.openBlockNum);
                             }
                         }
@@ -918,7 +938,7 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                        if (!self.isShowWaitCut && self.showWaitCutId != self.turnId) {
                                             self.showWaitCutId = self.turnId;
                                             self.isShowWaitCut = true;
                                         }
@@ -1190,7 +1210,7 @@
                                     self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
+                                    if (self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1270,7 +1290,7 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
-                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                            if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
                             self.$set(self.activeIdList, 2, true);
                         }
@@ -1345,13 +1365,21 @@
                         // this.getPep();
                         this.isShowGetGemPop = false;
                         this.isShowNGetGemPop = false;
-                        this.isShowCountDown = true;
+                        if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                            this.isShowLockCountDown = true;
+                            this.isShowCountDown = false;
+                        } else {
+                            this.isShowCountDown = true;
+                            this.isShowLockCountDown = false;
+                        }
                         break;
                     case 1:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                     case 2:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                 }
             },
@@ -1571,14 +1599,14 @@
             filterRankIndex: function (index) {
                 if (index < 3) {
                     return '<i class="i-quiz-rank i-quiz-rank-' + (index + 1) + '"></i>';
-            }
+                }
                 return (index + 1)
             },
             showRankPop: function () {
                 this.isShowRankPop = true;
                 this.getAwardStatus();
             },
-            showNoticePop: function(){
+            showNoticePop: function () {
                 this.isShowNoticePop = true;
                 this.setReadNotice();
                 this.getNotice();
@@ -1781,9 +1809,9 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(imgArr[index], 0, 0);
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
-            index++;
-            if (index >= imgsLen) {
-                index = 0;
+                index++;
+                if (index >= imgsLen) {
+                    index = 0;
                 }
             }
         })();

@@ -96,11 +96,15 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
                     <p class="countDown" v-show="isShowCountDown">
-                        <?php echo Yii::t("app", "Start betting", [], $lang) ?> <em v-text="countDownBlock">-</em>
+                            <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
                         <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
                     </p>
+                        <p class="countDown" v-show="isShowLockCountDown">
+                            <?php echo Yii::t("app", "Lock in", [], $lang) ?> <em v-text="lockDownBlock">-</em>
+                            <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
+                        </p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                        <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                                <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
                             <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                 </div>
