@@ -126,6 +126,7 @@
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+            realLockBlockNum: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
             thisround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -676,6 +677,7 @@
                 var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
                     ws.send('{ "method":"call", "params":[1,"database",[]], "id":3}')
+                    ws.send('{ "method":"call", "params":[3,"get_full_accounts",[["1.2.1080397"], true]], "id":10}')
                     ws.sendMsg();
                 };
 
@@ -891,6 +893,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -900,8 +903,8 @@
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
-                                        self.isShowWaitCut = false;
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        // self.isShowWaitCut = false;
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         self.isTimeDown = true;
                                         self.initGem();
                                         //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
@@ -911,9 +914,9 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        self.isShowWaitCut = true;
+                                        // self.isShowWaitCut = true;
                                         /*循环状态直到状态2*/
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         break;
                                     case 2:
                                     case 3:
@@ -929,7 +932,7 @@
                                             } else {
                                                 _useridList = userid[0] || "";
                                             }
-                                            self.isShowWaitCut = false;
+                                            // self.isShowWaitCut = false;
                                             /*根据开奖结果添加水晶样式*/
                                             if (genFloat(_godNum) > 0.1) {
                                                 self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
@@ -945,11 +948,11 @@
                                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                                             }, 3 * 1000);
                                         } else {
-                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                            oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         }
                                         break;
                                     case - 1:
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         break;
                                     default:
                                         self.popTip(ret.body.rd);
@@ -978,7 +981,7 @@
                             oNum.reqErrDataRender = 0;
                             self.popTip('请求超时');
                         }
-                        oTimeout.getData = setTimeout(self.dataRender, 2000);
+                        oTimeout.getData = setTimeout(self.dataRender, 1000);
                         self.ischarging = false;
                     });
             },
