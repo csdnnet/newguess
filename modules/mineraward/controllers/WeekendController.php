@@ -45,23 +45,28 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             $key   = __METHOD__ . "_{$userid}_{$page}_{$size}";
             $data  = $cache->get($key);
             if (!$data) {
-                $query      = Lottery::find()->where("userid={$userid}")->orderBy('orderid desc');
+                $ret = LotteryList::model()->getNewItem();
+                if ($ret) {
+                    $start_time = strtotime($ret['start_time']);
+                    $end_time   = strtotime($ret['end_time']);
+                    $query      = Lottery::find()->where("userid={$userid} and ctime>{$start_time} and ctime<{$end_time}")->orderBy('orderid desc');
 // 得到总数（但是还没有从数据库取数据）
-                $count      = $query->count();
+                    $count      = $query->count();
 // 使用总数来创建一个分页对象
-                $pagination = new Pagination(['totalCount' => $count]);
-                $pagination->setPageSize($size);
-                $pagination->setPage($page);
+                    $pagination = new Pagination(['totalCount' => $count]);
+                    $pagination->setPageSize($size);
+                    $pagination->setPage($page);
 // 使用分页对象来填充 limit 子句并取得文章数据
-                $retlist    = $query->offset($pagination->getOffset())
-                        ->limit($pagination->getLimit())
-                        ->all();
-                $list       = [];
-                foreach ($retlist as $value) {
-                    $list[] = ['orderid' => $value['orderid'], 'amount' => $value['amount'], 'ctime' => $value['ctime']];
+                    $retlist    = $query->offset($pagination->getOffset())
+                            ->limit($pagination->getLimit())
+                            ->all();
+                    $list       = [];
+                    foreach ($retlist as $value) {
+                        $list[] = ['orderid' => $value['orderid'], 'amount' => $value['amount'], 'ctime' => $value['ctime']];
+                    }
+                    $data = ['list' => $list, 'page' => $page, 'size' => $size, 'count' => $count];
+                    $cache->set($key, $data, 5);
                 }
-                $data = ['list' => $list, 'page' => $page, 'size' => $size, 'count' => $count];
-                $cache->set($key, $data, 5);
             }
 
             $ret = ['r' => 0, 'rd' => 'OK', 'data' => $data];
