@@ -1090,7 +1090,7 @@
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         self.weekStatus = ret.body.r;
-                        self.weekAward = data.award || 0;
+                        self.weekAward = ret.body.data.award || 0;
 
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
