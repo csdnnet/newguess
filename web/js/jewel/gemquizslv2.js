@@ -129,7 +129,6 @@
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
-            weekAward: 0,
             weekAwardTime: null,
             weekAwardList: [],
             weekAwardBlockInfo: null,
@@ -1091,6 +1090,8 @@
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         self.weekStatus = ret.body.r;
+                        self.weekAward = data.award || 0;
+
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
                             if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
@@ -1111,7 +1112,6 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.weekAward = data.award || 0;
                                 self.weekList = data.list || [];
                                 self.pagetotal = parseInt(data.count);
                                 break;
