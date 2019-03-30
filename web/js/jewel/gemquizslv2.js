@@ -1094,8 +1094,14 @@
 
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
+                            self.weekList = [];
+                            self.pagetotal = 0;
                             if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
+                            self.weekAwardTime = null;
+                            self.weekAwardList = [];
+                            self.weekAwardBlockInfo = null;
+                            self.weekHaveAward = false;
                             self.$set(self.activeIdList, 2, true);
                         }
                     },
