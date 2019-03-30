@@ -138,6 +138,7 @@
             nrankList: [],
 
             /** [game week] */
+            weekAward: 0,
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
@@ -1090,6 +1091,7 @@
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         self.weekStatus = ret.body.r;
+                        self.weekAward = ret.body.data.award || 0;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
                             if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
