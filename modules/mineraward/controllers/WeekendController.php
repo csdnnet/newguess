@@ -88,7 +88,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             $cache = Yii::$app->redisCache;
             $key   = __METHOD__ . "_award_amount";
             $award = $cache->get($key);
-            if (!$data) {
+            if (!$award) {
                 $award = LotteryList::getDb()->createCommand("select total_award from " . LotteryList::tableName()
                                 . " where status<" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
                 if ($award) {
@@ -130,7 +130,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             }
             $key   = __METHOD__ . "_award_amount";
             $award = $cache->get($key);
-            if (!$data) {
+            if (!$award) {
                 $award = LotteryList::getDb()->createCommand("select total_award from " . LotteryList::tableName()
                                 . " where status<" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
                 if ($award) {
