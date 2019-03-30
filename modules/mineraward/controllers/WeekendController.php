@@ -85,6 +85,7 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
+            $cache = Yii::$app->redisCache;
             $key   = __METHOD__ . "_award_amount";
             $award = $cache->get($key);
             if (!$data) {
