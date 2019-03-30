@@ -125,6 +125,7 @@
             nrankList: [],
 
             /** [game week] */
+            weekAward: 0,
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
@@ -176,8 +177,8 @@
             isShowNoticeRedDot: false,
             isShowActPop: false,
             isNoSupportWs: false,
-	          isShowActListPop: false,
-	    
+            isShowActListPop: false,
+
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -290,8 +291,8 @@
                     return '敬请期待';
                 }
             },
-            isHaveActiveAct: function(){
-                if(this.activeIdList[1] || this.activeIdList[2]){
+            isHaveActiveAct: function () {
+                if (this.activeIdList[1] || this.activeIdList[2]) {
                     return true;
                 }
                 return false;
@@ -538,7 +539,7 @@
                         console.log(err);
                     });
             },
-	    gxcNodeWss: function () {
+            gxcNodeWss: function () {
                 var self = this;
                 if ("WebSocket" in window) {
                     // 打开一个 web socket
@@ -1012,7 +1013,7 @@
                                     self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
+                                    if (self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
@@ -1092,7 +1093,7 @@
                         self.weekStatus = ret.body.r;
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
-                            if(self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
+                            if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
                             self.$set(self.activeIdList, 2, true);
                         }
@@ -1110,6 +1111,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
+                                self.weekAward = data.award || 0;
                                 self.weekList = data.list || [];
                                 self.pagetotal = parseInt(data.count);
                                 break;
@@ -1418,7 +1420,7 @@
                 this.getWeekWorking();
                 this.getWeekList(this.pagecurrent);
             },
-            crc16: function(val){
+            crc16: function (val) {
                 var crc_table = [
                     0x0, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7,
                     0x8108, 0x9129, 0xa14a, 0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef,
@@ -1495,7 +1497,7 @@
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
                 if (mainCon.isNoSupportWs) {
-                	mainCon.getNewBlockId();
+                    mainCon.getNewBlockId();
                 } else {
                     mainCon.initGxcNodeWss();
                 }

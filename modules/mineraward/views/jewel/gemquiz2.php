@@ -676,7 +676,7 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                         <div class="g-pop-rank-title">幸运周日</div>
                         <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                         <div class="g-pop-rank-con g-pop-rank-list">
-                            <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                            <p v-html="weekStatus==0?'正在进行中 奖励已达：' + weekAward + 'GXC' :'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
                             <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
                             <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
                             <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
