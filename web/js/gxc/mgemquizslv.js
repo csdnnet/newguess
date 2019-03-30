@@ -114,7 +114,7 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.01,
+            turnDefault: 0.20,
             turnMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
@@ -202,6 +202,7 @@
             isNoSupportWs: false,
             isShowActPop: false,
             isShowActListPop: false,
+            isShowLockCountDown: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -285,6 +286,12 @@
                     return 0;
                 }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
+            },
+            lockDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
+                return (this.realLockBlockNum - this.curBlockNum > 0 ? this.realLockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
                 return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
@@ -389,6 +396,17 @@
                     }
                 }
             },
+            curBlockNum: function () {
+                if (this.status === 0) {
+                    if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                        this.isShowLockCountDown = true;
+                        this.isShowCountDown = false;
+                    } else {
+                        this.isShowLockCountDown = false;
+                        this.isShowCountDown = true;
+                    }
+                }
+            }
         },
         filters: {
         },
@@ -547,13 +565,17 @@
                         return;
                     }
 
-                    if (self.betLock) {
-                        self.popTip('等待上次投注完成');
-                        return;
-                    }
+                    // if (self.betLock) {
+                    //     self.popTip('等待上次投注完成');
+                    //     return;
+                    // }
                     self.betLock = true;
-
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, parseFloat(memo[1]) + ' GXC', true).then(res => {
+                    
+                    console.log(312323)
+                    const requiredFields = {
+                        personal: ['firstname', 'lastname', 'email', 'birthdate']
+                    };
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true, {requiredFields}).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
@@ -567,13 +589,14 @@
                         self.getPep();
                         self.setTurnDefault();
                     }).catch(error => {
+                        console.log(33333)
                         if (error.code === 432) {
                             alert('you don\'t authorize identity!')
                         }
                         self.betLock = false;
                         console.error(error);
                     });
-
+                    console.log(44444)
                 } else {
                     self.popTip('请登录');
                 }
@@ -591,12 +614,12 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch{
+                }catch{
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
                     this.myturn = myturnData.myturn;
-                } else {
+                }else {
                     this.myturn = { 1: 0, 2: 0, 3: 0, 4: 0 };
                 }
             },
@@ -702,6 +725,8 @@
                                     }
                                     self.waitCut = true;
                                     self.isShowWaitCut = false;
+                                    self.isShowCountDown = false;
+                                    self.isShowLockCountDown = false;
                                     self.isShowWaitBegin = true;
                                     ws.getblockId(self.openBlockNum);
                                 }
@@ -1344,13 +1369,21 @@
                         // this.getPep();
                         this.isShowGetGemPop = false;
                         this.isShowNGetGemPop = false;
+                        if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                            this.isShowLockCountDown = true;
+                            this.isShowCountDown = false;
+                        } else {
                         this.isShowCountDown = true;
+                            this.isShowLockCountDown = false;
+                        }
                         break;
                     case 1:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                     case 2:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                 }
             },
@@ -1729,7 +1762,7 @@
             }
 
             try {
-                await gscatter.getIdentity({ accounts: [network] })
+                await gscatter.getIdentity({ accounts: [network],personal:['firstname','email'] })
             } catch (err) {
                 console.error(err)
                 return;
