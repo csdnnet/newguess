@@ -122,13 +122,13 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
      * @throws CHttpException
      */
     public function actionInfo() {
-        $start = microtime(true);
-        $ret   = $this->authCheck();
+        $start   = microtime(true);
+        $ret     = $this->authCheck();
+        $account = $this->get_account();
         if ($ret['r'] == 0) {
             $ret       = array();
-            $account   = $this->get_account();
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $account);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, Yii::$app->request->userIP);
             if (!$frequency) {
                 return $this->returnJson(4403, "访问过于频繁，请稍后再试");
             }
@@ -168,33 +168,35 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                             'status'    => $status,
                             'chess'     => intval($lastsult['resultboxid'])
                         );
-                        $key      = __METHOD__ . "_mydata_" . $account;
-                        $mydata   = $filecache->get($key);
-                        if (!$mydata) {
-                            $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
-                            $command  = TGuessJewel::getDb()->createCommand($sql);
-                            $command->bindParam(":roundid", $rid);
-                            $command->bindParam(":turnid", $tid);
-                            $command->bindParam(":account", $account);
-                            $myresult = $command->queryOne();
-                            //我的得奖
-                            if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
-                                $myget        = ($myresult && $lastsult['resultboxid']) ?
-                                        floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
-                                $mydata['my'] = floor($myget * 10000) / 10000;
+                        if ($account) {
+                            $key    = __METHOD__ . "_mydata_" . $account;
+                            $mydata = $filecache->get($key);
+                            if (!$mydata) {
+                                $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where roundid=:roundid and turnid=:turnid and account=:account";
+                                $command  = TGuessJewel::getDb()->createCommand($sql);
+                                $command->bindParam(":roundid", $rid);
+                                $command->bindParam(":turnid", $tid);
+                                $command->bindParam(":account", $account);
+                                $myresult = $command->queryOne();
+                                //我的得奖
+                                if ($status >= TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                                    $myget        = ($myresult && $lastsult['resultboxid']) ?
+                                            floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
+                                    $mydata['my'] = floor($myget * 10000) / 10000;
+                                }
+                                $myturn           = $myresult ?
+                                        [
+                                    '1' => floatval($myresult['box1']),
+                                    '2' => floatval($myresult['box2']),
+                                    '3' => floatval($myresult['box3']),
+                                    '4' => floatval($myresult['box4'])
+                                        ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
+                                $mydata['myturn'] = $myturn;
+                                $filecache->set($key, $mydata, 1);
                             }
-                            $myturn           = $myresult ?
-                                    [
-                                '1' => floatval($myresult['box1']),
-                                '2' => floatval($myresult['box2']),
-                                '3' => floatval($myresult['box3']),
-                                '4' => floatval($myresult['box4'])
-                                    ] : ['1' => 0, '2' => 0, '3' => 0, '4' => 0];
-                            $mydata['myturn'] = $myturn;
-                            $filecache->set($key, $mydata, 1);
+                            $ret['my']     = isset($mydata['my']) ? $mydata['my'] : 0;
+                            $ret['myturn'] = $mydata['myturn'];
                         }
-                        $ret['my']     = $mydata['my'];
-                        $ret['myturn'] = $mydata['myturn'];
 
                         $ret['block_info'] = [
                             'start_blockid'         => $lastsult['start_block'] ? intval($lastsult['start_block']) : 0,

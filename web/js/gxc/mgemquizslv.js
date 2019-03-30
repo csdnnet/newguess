@@ -553,7 +553,7 @@
                     }
                     self.betLock = true;
 
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, parseFloat(memo[1]) + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 

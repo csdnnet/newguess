@@ -128,6 +128,7 @@
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
+            weekAward: 0,
             weekAwardTime: null,
             weekAwardList: [],
             weekAwardBlockInfo: null,

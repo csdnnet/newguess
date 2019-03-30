@@ -117,9 +117,19 @@ class WeekendController extends \app\modules\mineraward\controllers\SiteControll
                     $cache->set($key, $data, YII_ENV_DEV ? 3 : 60);
                 }
             }
+            $key   = __METHOD__ . "_award_amount";
+            $award = $cache->get($key);
+            if (!$data) {
+                $award = LotteryList::getDb()->createCommand("select total_award from " . LotteryList::tableName()
+                                . " where status<" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
+                if ($award) {
+                    $cache->set($key, $award, YII_ENV_DEV ? 3 : 60);
+                }
+            }
+
             $list       = json_decode($data['settlementlist'], TRUE);
             $block_info = json_decode($data['block_info'], TRUE);
-            $ret        = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => isset($data['end_time']) ? $data['end_time'] : null, 'list' => $list ? $list : null, 'block_info' => $block_info ? $block_info : null]];
+            $ret        = ['r' => 0, 'rd' => 'OK', 'data' => ['date' => isset($data['end_time']) ? $data['end_time'] : null, 'award' => isset($award['total_award']) ? $award['total_award'] : 0, 'list' => $list ? $list : null, 'block_info' => $block_info ? $block_info : null]];
         }
         return $ret;
     }

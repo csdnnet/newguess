@@ -24,31 +24,7 @@ class VoucherController extends SiteController {
 
     public function actionIndex() {
         $this->layout = false;
-        $agent        = $this->getRequestParam('get', 'agent', null);
-        $shared       = $this->getRequestParam('get', 'shared', null);
-        if ($shared) {
-            Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                'name'     => "shared",
-                'value'    => $shared,
-                'path'     => '/',
-                'domain'   => Yii::$app->params['root_domain'],
-                'expire'   => time() + 3600 * 24 * 7,
-                'httpOnly' => FALSE,
-                'secure'   => YII_ENV == "prod" ? true : false
-            ]));
-        }
-        $account = $this->get_account();
-
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $account);
-        if (!$frequency) {
-            return $this->returnJson(4403, "访问过于频繁，请稍后再试");
-        }
-
-        if ($shared)
-            $_COOKIE["shared"] = $shared;
-        $code              = TGameUser::getSharedCodeByAccount($account);
-        return $this->render('index', ['agent' => $agent, 'code' => $code]);
+        return $this->render('index');
     }
 
     /**

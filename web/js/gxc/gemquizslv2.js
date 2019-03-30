@@ -89,6 +89,7 @@
         reqErrDataRender: 0,
     };
 
+
     var mainCon = new Vue({
         el: '#guess',
         data: {
@@ -515,26 +516,7 @@
                     self.isShowLoading = false;
                     return;
                 }
-
-                /*投入请求*/
-                // var reqData = {
-                //     clickid: _typeid,
-                //     roundid: self.roundId,
-                //     turnid: self.turnId,
-                //     crypto: self.turncost,
-                // };
-
-                // if (!self.isShowLoading) {
-                //     self.isShowLoading = true;
-                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                //         .then(function (ret) {
-                //             self.isShowLoading = false;
-                //             self.updateGameInfo(ret);
-                //         }, function (err) {
-                //             self.isShowLoading = false;
-                //             self.popTip(lang_networknotgood);
-                //         });
-                // }
+ 
                 if (islogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
@@ -558,7 +540,8 @@
                         return;
                     }
                     self.betLock = true;
-
+                    
+                    self.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC');
                     gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
@@ -584,6 +567,30 @@
                     self.popTip('请登录');
                 }
             },
+            transfer:async function(to,memo,content){
+                    // On pc browser, if doesn't unlock, it would display unlock prompt; if doesn't login, it would display authorize prompt; if already login, it would display operation confirm prompt
+                     gxc.
+                    gxc.transfer(to, memo, content, true).then(res => {
+                        // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
+                        console.log(`transfer success`, res);
+
+                        this.betLock = false;
+                        if (res[0].block_num > this.lockBlockNum + this.beforelockBlockNum) {
+                            this.popTip(lang_betfail2);
+                        } else {
+                            this.popTip(lang_betsuc);
+                            this.mergeTurnCost();
+                        }
+                        this.getPep();
+                        this.setTurnDefault();
+                    }).catch(error => {
+                        if (error.code === 432) {
+                            alert('you don\'t authorize identity!')
+                        }
+                        this.betLock = false;
+                        console.error(error);
+                    });
+                }
             mergeTurnCost: function () {
                 for (var i = 0; i < this.turncostArr.length; i++) {
                     this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
@@ -1682,28 +1689,6 @@
     (function initHtml() {
         var zoomH = window.innerHeight * 0.8 / 1334,
             zoomW = window.innerWidth / 750;
-
-        // /*缩放*/
-        // $('div.quiz,div.g-popwp').css({
-        //     "-webkit-transform-origin": "top left",
-        //     "-webkit-transform": "scale(" + zoomW + ")",
-        //     "height": 1334,
-        //     "width": 750,
-        // });
-
-        // for (var j = 0, quiz = document.getElementsByClassName('quiz'), quizLen = quiz.length; j < quizLen; j++) {
-        //     quiz[j].style.transformOrigin = "top left";
-        //     quiz[j].style.transform = "scale(" + zoomW + ")";
-        //     quiz[j].style.height = '1334px';
-        //     quiz[j].style.width = '750px';
-        // }
-
-        // for (var k = 0, popwp = document.getElementsByClassName('g-popwp'), popwpLen = popwp.length; k < popwpLen; k++) {
-        //     popwp[k].style.transformOrigin = "top left";
-        //     popwp[k].style.transform = "scale(" + zoomW + ")";
-        //     popwp[k].style.height = '1334px';
-        //     popwp[k].style.width = '750px';
-        // }
 
         for (var i = 0, a = document.getElementsByTagName('a'), aLen = a.length; i < aLen; i++) {
             a[i].addEventListener('touchstart', function () { }, false);
