@@ -7,13 +7,12 @@ use yii\helpers\Html;
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
 // $bundler->js[]  = "js/lib/blockcity-js-sdk.min.js";
-(YII_DEBUG || $account == 66655 || $account == 65976) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || $account == "cornivy-love" || $account == "lucky-miner987") && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/public.css';
 $bundler->css[] = 'css/gxc/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 $bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
 $bundler->js[]  = 'js/lib/vue.min.js';
-$bundler->js[]  = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -895,7 +894,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                     <script type="text/javascript" src="//js.users.51.la/19905417.js"></script>
                     <?php $this->endBody() ?>
 
-                    <?php if (YII_DEBUG  || $account == 66655 || $account == 65976 ) { ?>
+                    <?php if (YII_DEBUG || $account == "cornivy-love" || $account == "lucky-miner987") { ?>
                     <script>
                         // 初始化
                         var vConsole = new VConsole();

@@ -570,12 +570,12 @@
                     //     return;
                     // }
                     self.betLock = true;
+                    
                     console.log(312323)
                     const requiredFields = {
                         personal: ['firstname', 'lastname', 'email', 'birthdate']
                     };
                     gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true, {requiredFields}).then(res => {
-                        console.log(22222)
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
@@ -614,12 +614,12 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch{
+                }catch{
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
                     this.myturn = myturnData.myturn;
-                } else {
+                }else {
                     this.myturn = { 1: 0, 2: 0, 3: 0, 4: 0 };
                 }
             },

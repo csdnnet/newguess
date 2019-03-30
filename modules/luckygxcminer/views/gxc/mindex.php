@@ -11,7 +11,6 @@ $bundler->css[] = 'css/gxc/mgemquizslv.css';
 // $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 $bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
 $bundler->js[] = 'js/lib/vue.min.js';
-$bundler->js[]  = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 ?>
 <?php $this->beginPage() ?>
