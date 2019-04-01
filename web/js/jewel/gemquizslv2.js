@@ -2,7 +2,8 @@
     'use strict';
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
-        gamename = 'mineraward';
+        gamename = 'mineraward',
+        ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/jewel/reset" + interfaceDebug, //重置下注接口
@@ -99,6 +100,7 @@
             autoTapturnMin: 0,
             activeIdList: {},
 
+            startBlockNum: 0,
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
@@ -552,7 +554,7 @@
             initGxcNodeWss: function () {
                 var self = this;
                 var _curNodePoolIndex = curNodePoolIndex;
-                var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
+                ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
                     ws.sendMsg();
                 };
@@ -586,7 +588,7 @@
                         return;
                     }
                     clearTimeout(oTimeout.initGxcNodeWss);
-                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 1000);
                     ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
                 }
             },
@@ -721,10 +723,12 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.startBlockNum = data.block_info.start_blockid;
                                 self.lockBlockNum = data.block_info.end_block;
                                 self.openBlockNum = data.block_info.settlement_block;
 
                                 self.thisround = data.thisround;
+                                self.isErrorCurBlockNum();
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
@@ -813,6 +817,12 @@
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
+            },
+            isErrorCurBlockNum() {
+                //如果当前区块号小于开始区块号 则刷新当前区块号
+                if (this.curBlockNum < this.startBlockNum) {
+                    ws.sendMsg();
+                }
             },
             getVoucher: function () {
                 var self = this;
@@ -1094,8 +1104,14 @@
 
                         if (self.weekStatus !== 0) {
                             self.getWeekAwardList();
+                            self.weekList = [];
+                            self.pagetotal = 0;
                             if (self.activeIdList[2]) self.$set(self.activeIdList, 2, null);
                         } else {
+                            self.weekAwardTime = null;
+                            self.weekAwardList = [];
+                            self.weekAwardBlockInfo = null;
+                            self.weekHaveAward = false;
                             self.$set(self.activeIdList, 2, true);
                         }
                     },

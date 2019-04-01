@@ -565,22 +565,18 @@
                         return;
                     }
 
-                    // if (self.betLock) {
-                    //     self.popTip('等待上次投注完成');
-                    //     return;
-                    // }
+                    if (self.betLock) {
+                        self.popTip('等待上次投注完成');
+                        return;
+                    }
                     self.betLock = true;
-                    
-                    console.log(312323)
-                    const requiredFields = {
-                        personal: ['firstname', 'lastname', 'email', 'birthdate']
-                    };
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true, {requiredFields}).then(res => {
+
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',B' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
-
                         self.betLock = false;
-                        if (res[0].block_num > self.lockBlockNum + self.beforelockBlockNum) {
+                        var blocknum = res.block_num || res[0].block_num || 0;  //兼容tokeng和gscatter
+                        if (blocknum > self.lockBlockNum + self.beforelockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
@@ -589,14 +585,13 @@
                         self.getPep();
                         self.setTurnDefault();
                     }).catch(error => {
-                        console.log(33333)
                         if (error.code === 432) {
                             alert('you don\'t authorize identity!')
                         }
                         self.betLock = false;
                         console.error(error);
                     });
-                    console.log(44444)
+
                 } else {
                     self.popTip('请登录');
                 }
@@ -604,6 +599,7 @@
             mergeTurnCost: function () {
                 for (var i = 0; i < this.turncostArr.length; i++) {
                     this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                    this.myturn[i + 1] = genFloat(this.myturn[i + 1]);
                 }
                 var data = { roundId: this.roundId, turnId: this.turnId };
                 data.myturn = this.myturn;
@@ -614,12 +610,12 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                }catch{
+                } catch{
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
                     this.myturn = myturnData.myturn;
-                }else {
+                } else {
                     this.myturn = { 1: 0, 2: 0, 3: 0, 4: 0 };
                 }
             },
@@ -667,9 +663,17 @@
                 var self = this;
                 if (islogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
-                    self.crypto = (account && account[0] && account[0].amount / 100000) || 0;
+                    console.log(account);
+                    if (account) {
+                        for (var i = 0; i < account.length; i++) {
+                            if (account[i].asset_id == '1.3.1') {
+                                self.crypto = (account[i].amount / 100000) || 0;
+                                return;
+                            }
+                        }
+                    }
+                    self.crypto = 0;
                 }
-
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
                 //     .then(function (ret) {
@@ -793,10 +797,10 @@
                         if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
                             //如果当前没有开过奖
                             if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                    if (self.waitCut) {
-                                        return;
-                                    }
-                                    self.waitCut = true;
+                                if (self.waitCut) {
+                                    return;
+                                }
+                                self.waitCut = true;
                                 self.getResult(self.openBlockNum);
                             }
                         }
@@ -943,9 +947,9 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                        if (!self.isShowWaitCut && self.showWaitCutId != self.turnId) {
                                             self.showWaitCutId = self.turnId;
-                                        self.isShowWaitCut = true;
+                                            self.isShowWaitCut = true;
                                         }
                                         /*循环状态直到状态2*/
                                         oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
@@ -1373,7 +1377,7 @@
                             this.isShowLockCountDown = true;
                             this.isShowCountDown = false;
                         } else {
-                        this.isShowCountDown = true;
+                            this.isShowCountDown = true;
                             this.isShowLockCountDown = false;
                         }
                         break;
@@ -1762,7 +1766,7 @@
             }
 
             try {
-                await gscatter.getIdentity({ accounts: [network],personal:['firstname','email'] })
+                await gscatter.getIdentity({ accounts: [network] })
             } catch (err) {
                 console.error(err)
                 return;

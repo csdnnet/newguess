@@ -13,6 +13,7 @@ $bundler->css[] = 'css/gxc/gemquizslv.css';
 //$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 $bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
 $bundler->js[]  = 'js/lib/vue.min.js';
+$bundler->js[] = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/gemquizslv2.js';
 ?>
 <?php $this->beginPage() ?>
@@ -139,12 +140,11 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
                             <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
                         </p>
-                        <p class="countDown" v-show="isShowLockCountDown">
-                            <?php echo Yii::t("app", "Lock in", [], $lang) ?> <em v-text="lockDownBlock">-</em>
-                            <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
+                        <p class="waitCut" v-show="isShowLockCountDown">
+                            <?php echo Yii::t("app", "Lock in", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
                         </p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                                <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                            <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
                             <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                     </div>

@@ -8,9 +8,10 @@ $bundler->js[]  = 'js/lib/clipboard.min.js';
 (YII_DEBUG || ($account == "luckyminerio")) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/mpublic.css';
 $bundler->css[] = 'css/gxc/mgemquizslv.css';
-// $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
+$bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
 $bundler->js[]  = 'js/lib/gscatterjs-core.min.js';
-$bundler->js[] = 'js/lib/vue.min.js';
+// $bundler->js[] = 'js/lib/vue.min.js';
+$bundler->js[] = 'js/lib/vue-resource.min.js';
 $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 ?>
 <?php $this->beginPage() ?>
@@ -95,17 +96,18 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
                     <p class="countDown" v-show="isShowCountDown">
-                            <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
+                        <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
                         <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
                     </p>
-                        <p class="countDown" v-show="isShowLockCountDown">
-                            <?php echo Yii::t("app", "Lock in", [], $lang) ?> <em v-text="lockDownBlock">-</em>
-                            <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
-                        </p>
+                    <p class="waitCut" v-show="isShowLockCountDown">
+                        <?php echo Yii::t("app", "Lock in", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                                <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
-                        <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
-                            <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                        <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
+                    <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
+                        <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
                 </div>
                 <div class="blockinfo">
                     <p>
@@ -493,7 +495,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     <h1>
                         <?php echo Yii::t("app", "Game Description", [], $lang) ?>
                     </h1>
-                    <ul class="quiz-help-list">                        
+                    <ul class="quiz-help-list">
                         <li>
                             <?php echo Yii::t("app", "description0", [], $lang) ?>
                         </li>
@@ -659,7 +661,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
                     </h1>
                     <ul class="">
-                        <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                        <!-- <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
                         <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
                         <li v-html="lang_Dimond + '：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
                         <li v-html="lang_Gold + '：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
@@ -670,7 +672,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
-                        <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
+                        <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li> -->
                     </ul>
                 </div>
             </div>
@@ -685,14 +687,14 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
                     </h1>
                     <ul class="">
-                        <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
+                        <!-- <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
                         <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
-                        <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
+                        <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li> -->
                     </ul>
                 </div>
             </div>

@@ -559,13 +559,13 @@
                     }
                     self.betLock = true;
                     
-      //              self.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC');
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',B' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
                         self.betLock = false;
-                        if (res[0].block_num > self.lockBlockNum + self.beforelockBlockNum) {
+                        var blocknum = res.block_num || res[0].block_num || 0;  //兼容tokeng和gscatter
+                        if (blocknum > self.lockBlockNum + self.beforelockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
@@ -585,33 +585,10 @@
                     self.popTip('请登录');
                 }
             },
-//            transfer:async function(to,memo,content){
-//                    // On pc browser, if doesn't unlock, it would display unlock prompt; if doesn't login, it would display authorize prompt; if already login, it would display operation confirm prompt
-//                     gxc.
-//                    gxc.transfer(to, memo, content, true).then(res => {
-//                        // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
-//                        console.log(`transfer success`, res);
-//
-//                        this.betLock = false;
-//                        if (res[0].block_num > this.lockBlockNum + this.beforelockBlockNum) {
-//                            this.popTip(lang_betfail2);
-//                        } else {
-//                            this.popTip(lang_betsuc);
-//                            this.mergeTurnCost();
-//                        }
-//                        this.getPep();
-//                        this.setTurnDefault();
-//                    }).catch(error => {
-//                        if (error.code === 432) {
-//                            alert('you don\'t authorize identity!')
-//                        }
-//                        this.betLock = false;
-//                        console.error(error);
-//                    });
-//            },
             mergeTurnCost: function () {
                 for (var i = 0; i < this.turncostArr.length; i++) {
                     this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                    this.myturn[i + 1] = genFloat(this.myturn[i + 1]);
                 }
                 var data = { roundId: this.roundId, turnId: this.turnId };
                 data.myturn = this.myturn;
@@ -677,7 +654,16 @@
                 var self = this;
                 if (islogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
-                    self.crypto = (account && account[0] && account[0].amount / 100000) || 0;
+                    console.log(account);
+                    if (account) {
+                        for (var i = 0; i < account.length; i++) {
+                            if (account[i].asset_id == '1.3.1') {
+                                self.crypto = (account[i].amount / 100000) || 0;
+                                return;
+                            }
+                        }
+                    }
+                    self.crypto = 0;
                 }
 
 
