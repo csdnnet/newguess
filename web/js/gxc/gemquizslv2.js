@@ -5,7 +5,8 @@
         gamename = 'luckygxcminer',
         islogin = false,
         gscatter,
-        gxc;
+        gxc,
+	ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/gxc/reset" + interfaceDebug, //重置下注接口
@@ -121,6 +122,7 @@
             autoTapturnMin: 0,
             activeIdList: {},
 
+            startBlockNum: 0,
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
@@ -147,6 +149,7 @@
             rankList: [],
             nrankList: [],
             /** [game week] */
+            weekAward: 0,
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
@@ -696,7 +699,7 @@
             initGxcNodeWss: function () {
                 var self = this;
                 var _curNodePoolIndex = curNodePoolIndex;
-                var ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
+                ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
                 ws.onopen = function () {
                     ws.send('{ "method":"call", "params":[1,"database",[]], "id":3}')
                     ws.sendMsg();
@@ -750,7 +753,7 @@
                         return;
                     }
                     clearTimeout(oTimeout.initGxcNodeWss);
-                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 2000);
+                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 1000);
                     ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
                 }
                 ws.getblockId = function (blocknum) {
@@ -916,6 +919,7 @@
 
 
                                 self.thisround = data.thisround;
+                                self.isErrorCurBlockNum();
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
@@ -1006,6 +1010,12 @@
                         oTimeout.getData = setTimeout(self.dataRender, 1000);
                         self.ischarging = false;
                     });
+            },
+            isErrorCurBlockNum() {
+                //如果当前区块号小于开始区块号 则刷新当前区块号
+                if (this.curBlockNum < this.startBlockNum) {
+                    ws.sendMsg();
+                }
             },
             getVoucher: function () {
                 var self = this;
