@@ -22,6 +22,7 @@ class CFrequency {
     const CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL    = 4015; //接口调用频率限制 game guess  info api
     const CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL = 4016; //接口调用频率限制 game guess  info api
     CONST CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL = 4017;
+    CONST CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW     = 4018;
 
     /**
      * 获取频率限制的配置信息
@@ -130,6 +131,16 @@ class CFrequency {
                         'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
                     ];
                 }
+            case self::CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW: {//CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL
+                    return [
+                        'fix'       => 'func_' . $cmd . "_", //前缀名
+                        'time'      => 60, //时间，秒
+                        'count'     => 1, //限制次数
+                        'lock_fix'  => 'lock_func_' . $cmd . "_", //锁定前缀名
+                        'lock_time' => 0, //锁定时间，分钟 若为0，表示不锁定
+                    ];
+                }
+
             default:
                 return FALSE;
                 break;

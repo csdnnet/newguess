@@ -46,6 +46,35 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
         return $this->devtype ? $this->devtype : GANDROID_ID;
     }
 
+    public function actionGetChecktoken() {
+        $filecache   = Yii::$app->redisCache;
+        $account     = strval($this->getRequestParam('default', 'account', false));
+        $check_token = md5(microtime(TRUE) . $account);
+        $check_memo  = rand(100000, 999999);
+        $data        = ['check_token' => $check_token, 'check_memo' => $check_memo];
+        $key         = TGameUser::CHECK_TOKEN_CACHE_PRE . $account;
+        $filecache->set($key, $data, 60);
+        return $this->returnJson(0, 'OK', $data);
+    }
+
+    public function actionLogin() {
+        $filecache   = Yii::$app->redisCache;
+        $account     = strval($this->getRequestParam('default', 'account', false));
+        $check_token = strval($this->getRequestParam('default', 'check_token', false));
+        $txid        = strval($this->getRequestParam('default', 'txid', false));
+        $key         = TGameUser::CHECK_TOKEN_CACHE_PRE . $account;
+        $data        = $filecache->get($key);
+        if (!$data) {
+            return $this->returnJson(-1, 'check token time out');
+        }
+        if ($data['check_token'] != $check_token) {
+            return $this->returnJson(-1, 'check token error');
+        }
+        
+        
+        return $this->returnJson(0, 'OK', ['check_token' => $check_token]);
+    }
+
     /**
      * 获取某局统计下注汇总
      * @param type $roundid

@@ -31,6 +31,12 @@ class TGuessJewel extends CGameActiveRecord {
     const MAX_CLICK                   = 400;
     const SUPER_MULTI                 = 40;
     const SUPER_STEP                  = 10000;
+    //默认支持币种
+    const DEFAULT_SUPPORT_CRYPTO      = "USDT";
+
+    public static function supportCryptoList() {
+        return ["USDT", "EOS"];
+    }
 
     public static function tableName() {
         return self::getTableName();
@@ -52,6 +58,7 @@ class TGuessJewel extends CGameActiveRecord {
                     'roundid' => "int(11) NOT NULL",
                     'turnid'  => "int(11) NOT NULL",
                     'userid'  => "int(11) NOT NULL",
+                    'crypto'  => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'box1'    => "decimal(20,8) DEFAULT 0  COMMENT 'First box click number'",
                     'box2'    => "decimal(20,8) DEFAULT 0 COMMENT 'Second box click number'",
                     'box3'    => "decimal(20,8) DEFAULT 0 COMMENT 'Third box click number'",
@@ -65,7 +72,7 @@ class TGuessJewel extends CGameActiveRecord {
                     'extstr'  => "varchar(11) COLLATE utf8_bin DEFAULT '0'",
                     'pid'     => "int(11) DEFAULT '0' COMMENT ''",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'userid', 'crypto'))->execute();
                 $command->createIndex("index_userid", $tableName, array('userid'))->execute();
             }
         }
@@ -79,7 +86,7 @@ class TGuessJewel extends CGameActiveRecord {
      * @param type $cache
      * @return type
      */
-    public static function getTurn($roundid, $turnid, $cache = true) {
+    public static function getTurn($roundid, $turnid, $crypto, $cache = true) {
         $filecache = Yii::$app->redisCache;
         $key       = self::GAME_NAME . '_turn_' . $roundid . "_" . $turnid;
         if ($cache) {
@@ -91,10 +98,11 @@ class TGuessJewel extends CGameActiveRecord {
         if (!$turn || !$cache) {
             $sql     = "select SUM(box1) AS box1sum, SUM(box2)  AS box2sum , SUM(box3) AS box3sum, SUM(box4) AS box4sum "
                     . "from " . TGuessJewel::tableName()
-                    . " where roundid=:roundid AND turnid=:turnid";
+                    . " where roundid=:roundid AND turnid=:turnid and crypto=:crypto";
             $command = TGuessJewel::getDb()->createCommand($sql);
             $command->bindParam(":roundid", $roundid);
             $command->bindParam(":turnid", $turnid);
+            $command->bindParam(":crypto", $crypto);
             $result  = $command->queryOne();
 
             $turn = $result ?
@@ -104,15 +112,11 @@ class TGuessJewel extends CGameActiveRecord {
         return $turn;
     }
 
-    public function transformBoxData($boxdata) {
-        return floor(intval($boxdata) / self::SUPER_STEP) * self::SUPER_MULTI + intval($boxdata) % self::SUPER_STEP;
-    }
-
     public static function extfunc($roundid, $turnid, $resultboxid) {
-        $sql = "select userid,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid}";
+        $sql = "select userid,crypto,(box1+box2+box3+box4)as total_push from " . self::tableName() . " where roundid={$roundid} and turnid={$turnid} group by userid,crypto";
         $all = self::getDb()->createCommand($sql)->queryAll();
         foreach ($all as $value) {
-            dividend\TDividend::updateDividend($value['userid'], $value["total_push"]);
+            dividend\TDividend::updateDividend($value['userid'], $value['crypto'], $value["total_push"]);
         }
     }
 

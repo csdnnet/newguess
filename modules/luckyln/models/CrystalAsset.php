@@ -14,6 +14,7 @@ use app\models\CUtil;
 use app\modules\luckyln\models\CollectRecord;
 use yii\base\Exception;
 use app\modules\luckyln\models\TSendmail;
+use app\modules\luckyln\components\AopClient;
 
 class CrystalAsset extends CollectRecord {
 
@@ -138,7 +139,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                 $domains = $domain;
             }
             $instance->oss_domain         = $domains;
-            $instance->aop                = new \app\modules\luckyln\components\AopClient();
+            $instance->aop                = new AopClient();
             $instance->aop->rsaPrivateKey = self::OSS_CRYSTAL_PRIVATE_KEY;
             $instance->aop->appId         = self::OSS_CRYSTAL_ACTION;
             self::$instance               = $instance;

@@ -68,6 +68,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
                 'id'      => 'pk',
                 'userid'  => "int(11)",
                 'type'    => "tinyint(4)  DEFAULT '0' COMMENT 'remarks type'",
+                'crypto'  => "varchar(8) COLLATE utf8_bin NOT NULL",
                 'amount'  => "decimal(20,8)  DEFAULT '0' COMMENT 'amount of withdraw or deposits'",
                 'orderid' => "varchar(64)  DEFAULT NULL",
                 'status'  => "tinyint(4)  DEFAULT '0' ",
@@ -88,7 +89,7 @@ class CollectRecord extends \yii\db\ActiveRecord {
      * @param $type
      * @throws CDbException
      */
-    public static function KeepAccount($userid, $type, $amount, $orderid, $status = 0, $ctime = 0) {
+    public static function KeepAccount($userid, $type, $crypto, $amount, $orderid, $status = 0, $ctime = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $userid  = intval($userid);
@@ -96,16 +97,9 @@ class CollectRecord extends \yii\db\ActiveRecord {
             $status  = intval($status) | 0;
             $orderid = strval($orderid);
             $ctime   = $ctime > 0 ? $ctime : time();
-            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, type,amount,orderid,status,ctime)
-                     value(:userid, :type,:amount,:orderid,:status,:ctime)";
-            $command = self::getDb()->createCommand($sql);
-            $command->bindParam(":userid", $userid);
-            $command->bindParam(":type", $type);
-            $command->bindParam(":amount", $amount);
-            $command->bindParam(":orderid", $orderid);
-            $command->bindParam(":status", $status);
-            $command->bindParam(":ctime", $ctime);
-            $command->execute();
+            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, type,crypto,amount,orderid,status,ctime)
+                     value({$userid}, {$type}, '{$crypto}',{$amount},{$orderid},'{$status}','{$ctime}')";
+            self::getDb()->createCommand($sql)->execute();
             return true;
         } catch (\yii\db\Exception $exc) {
             CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);

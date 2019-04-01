@@ -19,8 +19,7 @@ class GXCBlockService extends \app\models\BlockService {
 
     public $code = "GXC";
 
-    public function formatBlockInfo($blockNum, $info)
-    {
+    public function formatBlockInfo($blockNum, $info) {
         if ($info && isset($info['block_id']) && strlen($info['block_id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
             $time = strtotime($info['timestamp']) + 8 * 60 * 60;
             return ['blockId' => $blockNum, 'blockHash' => $info['block_id'], 'blockTime' => $time];
@@ -28,13 +27,11 @@ class GXCBlockService extends \app\models\BlockService {
         return false;
     }
 
-    public function getCryptoCode()
-    {
+    public function getCryptoCode() {
         return "GXC";
     }
 
-    public function getBlockInfoUrl($blockNum = '')
-    {
+    public function getBlockInfoUrl($blockNum = '') {
         return [
             "rpc" => "https://node17.gxb.io/rpc",
             "rpc" => "https://node16.gxb.io/rpc",
@@ -46,15 +43,13 @@ class GXCBlockService extends \app\models\BlockService {
         ];
     }
 
-    public function deltaBlockTime()
-    {
+    public function deltaBlockTime() {
         return 3;
     }
 
-    public function getInitBlockId()
-    {
+    public function getInitBlockId() {
         $urls = $this->getBlockInfoUrl();
-        foreach($urls as $method => $url) {
+        foreach ($urls as $method => $url) {
             if ($method == 'rpc') {
                 $curl = $this->curl;
                 $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
@@ -80,8 +75,7 @@ class GXCBlockService extends \app\models\BlockService {
      * @param type $blockNum
      * @return boolean
      */
-    public function getBlockInfo($blockNum)
-    {
+    public function getBlockInfo($blockNum) {
         if (!is_int($blockNum) || $blockNum < 1) {
             return FALSE;
         }
@@ -89,7 +83,7 @@ class GXCBlockService extends \app\models\BlockService {
         $info  = $this->getCache($idkey);
         if (!$info) {
             $urls = $this->getBlockInfoUrl();
-            foreach($urls as $method => $url) {
+            foreach ($urls as $method => $url) {
                 if ($method == 'rpc') {
                     $curl = $this->curl;
                     $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
@@ -100,7 +94,7 @@ class GXCBlockService extends \app\models\BlockService {
                         'params'  => [$blockNum]
                     ];
                     $curl->setRequestBody(json_encode($data));
-                    for($i = 0; $i < 3; $i++) {//尝试3次
+                    for ($i = 0; $i < 3; $i++) {//尝试3次
                         $info = $curl->post($url);
                         $info = json_decode($info, true);
                         if ($info && isset($info['result']) && isset($info['result']['block_id'])) {
@@ -133,9 +127,8 @@ class GXCBlockService extends \app\models\BlockService {
      * 获取最新区块信息，优先从EOSPARK获取，其次从超级节点获取  3bab306696b697fbedc6ae87d0235ec9
      * @return type
      */
-    public function getLatestBlock()
-    {
-        for($i = 0; $i < 10; $i++) {
+    public function getLatestBlock() {
+        for ($i = 0; $i < 10; $i++) {
             $id   = $this->getInitBlockId();
             $info = $this->getBlockInfo($id);
             if ($info) {
@@ -150,8 +143,7 @@ class GXCBlockService extends \app\models\BlockService {
      * 获取最新Block ID
      * @return type
      */
-    public function setFreshBlockId()
-    {
+    public function setFreshBlockId() {
         $idkey    = $this->blockLastKey();
         $lastinfo = $this->getLatestBlock();
         if ($lastinfo) {
@@ -167,13 +159,12 @@ class GXCBlockService extends \app\models\BlockService {
      * @param type $accountid
      * @return type
      */
-    public function getAccountInfo($accountid)
-    {
+    public function getAccountInfo($accountid) {
         $idkey = $this->blockInfoKey($accountid);
         $info  = $this->getCache($idkey);
         if (!$info) {
             $urls = $this->getBlockInfoUrl();
-            foreach($urls as $method => $url) {
+            foreach ($urls as $method => $url) {
                 if ($method == 'rpc') {
                     $curl = $this->curl;
                     $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
@@ -184,10 +175,56 @@ class GXCBlockService extends \app\models\BlockService {
                         'params'  => [[$accountid], true]
                     ];
                     $curl->setRequestBody(json_encode($data));
-                    for($i = 0; $i < 3; $i++) {//尝试3次
+                    for ($i = 0; $i < 3; $i++) {//尝试3次
                         $curlinfo = $curl->post($url);
                         $curlinfo = json_decode($curlinfo, true);
                         // print_r($info['result'][0]['name']);
+                        //    print_r($info['result'][0][1]['account']['name']);
+                        if ($curlinfo && isset($curlinfo['result']) && count($curlinfo['result']) > 0) {
+                            $info = $curlinfo['result'][0];
+                            if ($info && isset($info['name'])) {
+                                $this->setCache($idkey, $info);
+                                break;
+                            }
+                        }
+                    }
+                    if ($info && isset($info['name'])) {
+                        break;
+                    }
+                }
+            }
+        }
+        return $info;
+    }
+
+    /**
+     * 根据account id获取账户相关信息
+     * @param type $accountid
+     * @return type
+     */
+    public function getExchange($account) {
+        $idkey = $this->blockInfoKey($account);
+        $info  = $this->getCache($idkey);
+        if (!$info) {
+            $urls = $this->getBlockInfoUrl();
+            foreach ($urls as $method => $url) {
+                if ($method == 'rpc') {
+                    $curl = $this->curl;
+                    $curl->setOption(CURLOPT_HTTPHEADER, ["Content-Type: application/json-rpc"]);
+                    $data = [
+                        'jsonrpc' => '2.0',
+                        'method'  => 'get_account_history_by_operations',
+                        'id'      => 1,
+                        'params'  => [$account,[], 1, 10]
+                    ];
+                    var_dump($data);
+                    $curl->setRequestBody(json_encode($data));
+                    for ($i = 0; $i < 3; $i++) {//尝试3次
+                        $curlinfo = $curl->post($url);
+                        $curlinfo = json_decode($curlinfo, true);
+                        
+                         print_r($curlinfo);
+                         exit;
                         //    print_r($info['result'][0][1]['account']['name']);
                         if ($curlinfo && isset($curlinfo['result']) && count($curlinfo['result']) > 0) {
                             $info = $curlinfo['result'][0];

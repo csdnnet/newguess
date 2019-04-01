@@ -20,6 +20,8 @@ use app\modules\luckyln\models\GXCApi;
  */
 class TGameUser extends CGameActiveRecord {
 
+    const CHECK_TOKEN_CACHE_PRE = "luck_miner_game_user_check_token_";
+
     public static function tableName() {
         return self::getTableName();
     }
@@ -31,18 +33,19 @@ class TGameUser extends CGameActiveRecord {
             $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
         } catch (Exception $e) {
             $command      = $db->createCommand();
-            $tableOptions = "  CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
+            $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($tableName, array(
-                'userid'   => 'varchar(64) NOT NULL',
-                'status'   => "int(11) DEFAULT '1'",
-                'nickname' => "varchar(64)  default '' COMMENT 'nickname'",
-                'ctime'    => 'int(11) default 0',
-                'utime'    => 'int(11) default 0',
-                'shared'   => 'varchar(64) default ""',
-                'code'     => 'varchar(32) default ""'
+                'id'         => 'pk',
+                'account'    => 'varchar(64) NOT NULL',
+                'token'      => 'varchar(64) NOT NULL',
+                'status'     => "int(11) DEFAULT '1'",
+                'ctime'      => 'int(11) default 0',
+                'sharedcode' => "varchar(64) default NULL COMMENT 'share code'",
+                'shared'     => "varchar(64) default ''",
                     ), $tableOptions)->execute();
-            $command->addPrimaryKey($tableName . "_key", $tableName, array('userid'))->execute();
-            $command->createIndex("index_code", $tableName, array('code'))->execute();
+//            $command->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('account'))->execute();
+            $command->createIndex("index_account", $tableName, array('account'), true)->execute();
+            $command->createIndex("index_token", $tableName, array('token'), true)->execute();
         }
         return $tableName;
     }

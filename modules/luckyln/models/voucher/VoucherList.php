@@ -42,6 +42,7 @@ class VoucherList extends \yii\db\ActiveRecord {
                 $command->createTable($tableName, array(
                     'date'   => "int(11)  NOT NULL DEFAULT '0' COMMENT 'create date'",
                     'code'   => "varchar(16) NOT NULL",
+                    'crypto' => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'userid' => "int(11) NOT NULL default 0",
                     'amount' => "float(5,2)  NOT NULL DEFAULT 0  COMMENT 'voucher amount 0.5-2'",
                     'status' => "int(3) NOT NULL DEFAULT '0' COMMENT 'Status 0:valid 1:used,2:expired'",
@@ -58,7 +59,7 @@ class VoucherList extends \yii\db\ActiveRecord {
     }
 
     public static function getDb() {
-        return Yii::$app->db_luckyln;
+        return Yii::$app->db_luckyminer;
     }
 
     private static $instance = null;
@@ -82,26 +83,28 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getListByUserId($userid, $begin_date = false) {
+    public static function getListByUserId($userid, $crypto, $begin_date = false) {
         $time   = time();
         $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
 
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date>:date and userid=:userid order by date desc";
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where crypto=:crypto date>:date and userid=:userid order by date desc";
         $cmd = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":userid", $userid);
         $all = $cmd->queryAll();
         return $all;
     }
 
-    public static function updateVCodeForUse($userid, $code) {
+    public static function updateVCodeForUse($userid, $crypto, $code) {
         try {
             $time   = time();
             $status = 1;
 
             $cnn = self::getDb()->beginTransaction();
-            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where userid=:userid and code=:code and status=0 and expire>:time ";
+            $sql = "update " . self::tableName() . " set utime=:utime,status=:status where  crypto=:crypto and userid=:userid and code=:code and status=0 and expire>:time ";
             $cmd = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":crypto", $crypto);
             $cmd->bindParam(":utime", $time);
             $cmd->bindParam(":time", $time);
             $cmd->bindParam(":status", $status);
@@ -124,12 +127,13 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param type $code
      * @return type
      */
-    public static function dateUsed($user_id, $date = false) {
+    public static function dateUsed($user_id, $crypto, $date = false) {
         $date  = $date ? $date : date("Ymd");
         $stime = strtotime($date);
         $etime = $stime + 24 * 60 * 60;
-        $sql   = "select * from " . self::tableName() . " where userid=:userid and utime>0 and  utime>:utime and utime<:etime";
+        $sql   = "select * from " . self::tableName() . " where crypto=:crypto and userid=:userid and utime>0 and  utime>:utime and utime<:etime";
         $cmd   = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":userid", $user_id);
         $cmd->bindParam(":utime", $stime);
         $cmd->bindParam(":etime", $etime);
@@ -143,10 +147,11 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param type $code
      * @return type
      */
-    public static function isUsed($user_id, $code) {
+    public static function isUsed($user_id, $crypto, $code) {
         $time = time();
-        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where userid=:userid and code=:code order by date desc";
+        $sql  = "select date,code,amount,expire,status from " . self::tableName() . " where crypto=:crypto and userid=:userid and code=:code order by date desc";
         $cmd  = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":code", $code);
         $cmd->bindParam(":userid", $user_id);
         $all  = $cmd->queryOne();
@@ -159,12 +164,13 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucherByUserId($userid, $date = false) {
+    public static function getVoucherByUserId($userid, $crypto, $date = false) {
         $time   = time();
         $bgdate = $date ? $date : date("Ymd");
 
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where date=:date and userid=:userid order by date desc";
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where crypto=:crypto and date=:date and userid=:userid order by date desc";
         $cmd = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":date", $bgdate);
         $cmd->bindParam(":userid", $userid);
         $all = $cmd->queryOne();
@@ -177,13 +183,14 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucher($userid) {
+    public static function getVoucher($userid, $crypto) {
         $time   = time();
         $bgdate = date("Ymd");
         $expire = $time + 3 * 60 * 60 * 24;
 
-        $sql = "update " . self::tableName() . " set userid=:userid where date=:date and userid=0 and 0 in  (select t.cnt from (select count(*) as cnt from " . self::tableName() . " where date=:date and userid=:userid ) t) limit 1";
+        $sql = "update " . self::tableName() . " set userid=:userid where  crypto=:crypto and date=:date and userid=0 and 0 in  (select t.cnt from (select count(*) as cnt from " . self::tableName() . " where date=:date and userid=:userid ) t) limit 1";
         $cmd = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":userid", $userid);
         $cmd->bindParam(":date", $bgdate);
         return $cmd->execute();
@@ -195,10 +202,11 @@ class VoucherList extends \yii\db\ActiveRecord {
      * @param string $begin_date like "20190101"
      * @return type
      */
-    public static function getVoucherByCode($code, $expire = false) {
+    public static function getVoucherByCode($crypto, $code, $expire = false) {
         $expire = $expire ? $expire : time();
-        $sql    = "select * from " . self::tableName() . " where code=:code and expire>:expire";
+        $sql    = "select * from " . self::tableName() . " where  crypto=:crypto and code=:code and expire>:expire";
         $cmd    = self::getDb()->createCommand($sql);
+        $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":code", $code);
         $cmd->bindParam(":expire", $expire);
         return $cmd->queryOne();

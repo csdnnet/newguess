@@ -28,7 +28,7 @@ use app\modules\luckyminer\models\LotteryList;
 
 class LuckyminerController extends Controller {
 
-    const GAME_NAME = TGameConfig::GAME_NAME;
+    const GAME_NAME = TGuessJewelRound::GAME_NAME;
 
     private $eosservice = null;
 
@@ -132,7 +132,7 @@ class LuckyminerController extends Controller {
     }
 
     private function getConfig() {
-        return TGameConfig::getConfig(self::GAME_NAME);
+        return TGameConfig::getConfig();
     }
 
     private function getRoundConfig($roundid, $turnid) {
@@ -144,6 +144,7 @@ class LuckyminerController extends Controller {
     }
 
     public function createNextRound($roundid, $turnid) {
+        $start     = microtime(TRUE);
         $new_round = $turnid >= TGuessJewelRound::MAXROUNDID;
         list($nextroundid, $nextturnid) = $new_round ? [$roundid + 1, 1] : [$roundid, $turnid + 1];
         $r         = $this->createTurn($nextroundid, $nextturnid);
@@ -166,6 +167,21 @@ class LuckyminerController extends Controller {
         $command->bindParam(":turnid", $turnid);
         $command->execute();
     }
+    
+    public function gameWaiting($lastRoundConfig, &$step) {
+        $bid         = $this->getBlockId();
+        $this->log(date('H:i:s') . " \t" . ($step++) . " 准备2个区块时间\n");
+        $this->waitBlock($bid + 2);
+        $start_block = $this->getBlockId();
+        $this->log(date('H:i:s') . " \t" . ($step++) . " 准备{$start_block}区块开始 \n");
+
+        $roundid = $lastRoundConfig['roundid'];
+        $turnid  = $lastRoundConfig['turnid'];
+
+        $sql = "update " . TGuessJewelRound::getTableName()
+                . " set start_block={$start_block},status=" . TGuessJewelRound::STATUS_GUESSING . ' where roundid=' . $roundid . ' AND turnid=' . $turnid;
+        TGuessJewelRound::getDb()->createCommand($sql)->execute();
+    }
 
     public function getCommand() {
         $start    = microtime(true);
@@ -187,7 +203,6 @@ class LuckyminerController extends Controller {
                 $this->log(date('H:i:s') . " \t" . ($step++) . " 允许开始! \n");
                 try {
                     $lastguessJewel = $this->getLastRoundConfig();
-
                     if ($lastguessJewel && ( $lastguessJewel['roundid'] != 1 || $lastguessJewel['turnid'] != 1)) { //非首轮首局（首轮首局是）
                         if ($lastguessJewel['status'] == TGuessJewelRound::STATUS_GAME_OVER) {
                             $this->log(date('H:i:s') . " \t" . ($step++) . " 上一局已经结束，新一局环境未准备好，准备新一局环境中... \n");
@@ -349,7 +364,7 @@ class LuckyminerController extends Controller {
 
 
                                 $nbid                 = $this->getBlockId();
-                                $settle_wait_block_id = $start_block + $lastguessJewel['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM + $lastroundconfig['settle_block_no'];
+                                $settle_wait_block_id = $start_block + $lastguessJewel['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM + $lastguessJewel['settle_block_no'];
                                 $delta_block          = $settle_wait_block_id - $nbid;
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算间隔区块{$delta_block} \n");
                                 $this->waitBlock($settle_wait_block_id);
@@ -379,7 +394,7 @@ class LuckyminerController extends Controller {
                                 $support_list = TGuessJewel::supportCryptoList();
                                 if ($support_list) {
                                     foreach ($support_list as $crypto) {
-                                        $sql = "insert into " . TGuessJewelRoundTotal::getTableName() . "(roundid,crypto)value({$roundid},'{$crypto}') ON DUPLICATE KEY UPDATE set utime=" . time();
+                                        $sql = "insert into " . TGuessJewelRoundTotal::getTableName() . "(roundid,crypto)value({$roundid},'{$crypto}') ON DUPLICATE KEY UPDATE utime=" . time();
                                         TGuessJewelRoundTotal::getDb()->createCommand($sql)->execute();
                                     }
                                 }
@@ -540,7 +555,7 @@ class LuckyminerController extends Controller {
                     unset($sql);
                     unset($guessjewelconfig);
                     unset($lastguessJewel);
-                } catch (Exception $ex) {
+                } catch (\Exception $ex) {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                     $str = date('H:i:s') . " \t" . ($step++) . '游戏异常退出' . json_encode($ex->getMessage());
                     $this->log($str);
@@ -741,7 +756,7 @@ class LuckyminerController extends Controller {
 
     private function runEndExt($roundid, $turnid) {
         try {
-            $topawardmodel = TGuessJewelTopAward::model();
+            $topawardmodel = \app\modules\luckyminer\models\TGuessJewelTopAward::model();
             $topawardmodel->setToplist();
             unset($topawardmodel);
         } catch (Exception $ex) {

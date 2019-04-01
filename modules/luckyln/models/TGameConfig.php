@@ -65,14 +65,12 @@ class TGameConfig extends ActiveRecord {
 
     public static function getConfig() {
         $filecache        = \Yii::$app->redisCache;
-        $guessjewelconfig = $filecache->get(TGuessJewelRound::GAME_NAME . 'config');
+        $guessjewelconfig = $filecache->get(__METHOD__ . 'config');
         if (!$guessjewelconfig) {
-            $gamename         = TGuessJewelRound::GAME_NAME;
-            $sql              = "select * from " . TGameConfig::tableName() . " WHERE trim(name)=:gamename";
+            $sql              = "select * from " . TGameConfig::tableName() . "";
             $command          = TGameConfig::getDb()->createCommand($sql);
-            $command->bindParam(":gamename", $gamename);
             $guessjewelconfig = $command->queryOne();
-            $filecache->set(TGuessJewelRound::GAME_NAME . 'config', $guessjewelconfig, 1);
+            $filecache->set(__METHOD__ . 'config', $guessjewelconfig, 1);
         }
         return $guessjewelconfig;
     }

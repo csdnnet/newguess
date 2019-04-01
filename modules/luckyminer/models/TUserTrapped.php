@@ -1,12 +1,12 @@
 <?php
 
-namespace app\modules\lucky\models;
+namespace app\modules\luckyminer\models;
 
 use Yii;
 use \PDO;
 use \Exception;
-use app\modules\lucky\models\TGameJewelFollow;
-use app\modules\lucky\models\TGameUser;
+use app\modules\luckyminer\models\TGameJewelFollow;
+use app\modules\luckyminer\models\TGameUser;
 
 /**
  * 整个MIU的Action ID记录

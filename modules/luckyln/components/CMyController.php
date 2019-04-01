@@ -19,11 +19,11 @@ use app\modules\luckyln\models\CrystalAsset;
  */
 class CMyController extends Controller {
 
-    protected $eosservice;
+    protected $service;
 
     public function init() {
-        $this->eosservice = new \app\models\EOSBlockService();
-        $lang             = $this->getRequestParam("default", "lang", false);
+        $this->service = new \app\models\EOSBlockService();
+        $lang          = $this->getRequestParam("default", "lang", false);
         if ($lang) {
             if (in_array($lang, ['zh-CN', 'en'])) {
                 Yii::$app->language = $lang;
@@ -169,6 +169,11 @@ class CMyController extends Controller {
         return $this->access ? $this->access["user_id"] : false;
     }
 
+    public function returnJson($code, $message, $data = []) {
+        $ret = ['r' => $code, 'rd' => $message, 'data' => $data];
+        return json_encode($ret);
+    }
+
     /**
      * 
      * @param type $action
@@ -190,11 +195,11 @@ class CMyController extends Controller {
      * @return boolean
      */
     protected function getHash($blockNum) {
-        return $this->eosservice->getBlockInfo($blockNum);
+        return $this->service->getBlockInfo($blockNum);
     }
 
     protected function getBlockId() {
-        return $this->eosservice->getFreshBlockIdFrond();
+        return $this->service->getFreshBlockId();
     }
 
 }

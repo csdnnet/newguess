@@ -57,10 +57,6 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'box2chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box2 概率'",
                     'box3chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box3 概率'",
                     'box4chance'         => "float(8,4) DEFAULT '0.0000' COMMENT 'box4 概率'",
-                    'box1'               => "decimal(20,8) DEFAULT 0",
-                    'box2'               => "decimal(20,8) DEFAULT 0",
-                    'box3'               => "decimal(20,8) DEFAULT 0",
-                    'box4'               => "decimal(20,8) DEFAULT 0",
                     'mul1'               => "int(11) DEFAULT NULL",
                     'mul2'               => "int(11) DEFAULT NULL",
                     'mul3'               => "int(11) DEFAULT NULL",
@@ -76,7 +72,7 @@ class TGuessJewelRound extends CGameActiveRecord {
                     'nextround_block_no' => "int(11) DEFAULT '0' COMMENT '结束后休眠区块数'",
                     'status'             => "int(3) DEFAULT '0' COMMENT '本次状态'",
                     'cost'               => "decimal(20,8) DEFAULT 0",
-                    'resultmul'          => "float(8,4) DEFAULT '0.0000' COMMENT '结算倍率'",
+                    'resultmul'          => "text COMMENT '结算倍率'",
                         ), $tableOptions)->execute();
                 $db->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
                 $db->createCommand()->createIndex("index_start_block", $tableName, array('start_block'))->execute();
@@ -199,10 +195,10 @@ class TGuessJewelRound extends CGameActiveRecord {
             $cmd->bindParam(":resultboxid", $resultboxid);
             $cmd->bindParam(":nextround_block_no", $nextround_block_no);
             $cmd->execute();
-
-            $sql = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
-                    "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
-                  value({$roundid},{$turnid},0,0,0,0,0,{$ctime},0,0,0,0)";
+            $crypto_default = TGuessJewel::supportCryptoList()[0];
+            $sql            = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
+                    "(roundid,turnid,crypto,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
+                  value({$roundid},{$turnid},'{$crypto_default}',0,0,0,0,0,{$ctime},0,0,0,0)";
             $connection->createCommand($sql)->execute();
             $transaction->commit();
             return array('r' => 0, 'rd' => 'OK');

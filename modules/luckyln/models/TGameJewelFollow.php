@@ -42,6 +42,7 @@ class TGameJewelFollow extends CGameActiveRecord {
                     'roundid' => 'int(11) NOT NULL ',
                     'turnid'  => 'int(11) NOT NULL',
                     'userid'  => 'int(11) NOT NULL ',
+                    'crypto'  => "varchar(8) COLLATE utf8_bin NOT NULL",
                     'type'    => "int(11) DEFAULT '1'",
                     'cost'    => 'decimal(20,8) default 0',
                     'des'     => 'text CHARACTER SET utf8 ',
@@ -85,7 +86,7 @@ class TGameJewelFollow extends CGameActiveRecord {
         self::TYPE_AWARD_SHARED => '邀请奖励',
     );
 
-    public static function saveFollow($roundid, $turnid, $userid, $number, $type = 0, $orderid = -1, $shared = 0) {
+    public static function saveFollow($roundid, $turnid, $userid, $crypto, $number, $type = 0, $orderid = -1, $shared = 0) {
         $cost = floatval($number);
         if ($cost == 0) {
             return array('r' => 0, 'rd' => 'OK');
@@ -101,11 +102,12 @@ class TGameJewelFollow extends CGameActiveRecord {
             $tablename  = self::tableName();
             $uid        = intval($userid);
             $time       = time();
-            $sql        = "insert into {$tablename}(roundid, turnid,userid,type, cost,des,ctime,orderid,shared)VALUE (:roundid, :turnid, :userid, :type,:cost,:des,:ctime,:orderid,:shared)";
+            $sql        = "insert into {$tablename}(roundid, turnid,userid,crypto,type, cost,des,ctime,orderid,shared)VALUE (:roundid, :turnid, :userid, :crypto,:type,:cost,:des,:ctime,:orderid,:shared)";
             $cmd        = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);
             $cmd->bindParam(":userid", $uid);
+            $cmd->bindParam(":crypto", $crypto);
             $cmd->bindParam(":type", $type);
             $cmd->bindParam(":cost", $cost);
             $cmd->bindParam(":des", $description);
@@ -120,14 +122,16 @@ class TGameJewelFollow extends CGameActiveRecord {
         }
     }
 
-    public function getMaxIncome() {
+    public function getMaxIncome($crypto) {
         $redisCache = Yii::$app->redisCache;
         $maxincome  = $redisCache->get(__CLASS__ . __FUNCTION__ . "income");
         if (!$maxincome) {
             $tablename  = self::tableName();
-            $sql        = "select userid,sum(cost) income from {$tablename} where cost>0  group by userid order by income desc limit 1";
-            $incomelist = self::getDb()->createCommand($sql)->queryAll();
-            foreach ($incomelist as $key => $value) {
+            $sql        = "select userid,sum(cost) income from {$tablename} where cost>0 and crypto=:crypto  group by userid order by income desc limit 1";
+            $cmd        = self::getDb()->createCommand($sql);
+            $cmd->bindParam(":crypto", $crypto);
+            $incomelist = $cmd->queryAll();
+            foreach ($incomelist as $value) {
                 if ($value) {
                     $maxincome = $value;
                     break;

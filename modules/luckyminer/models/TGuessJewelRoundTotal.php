@@ -30,9 +30,10 @@ class TGuessJewelRoundTotal extends CGameActiveRecord {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
             } catch (Exception $e) {
                 $command = $db->createCommand();
+                $crypto_default = TGuessJewel::supportCryptoList()[0];
                 $command->createTable($tableName, array(
                     'roundid'    => "int(11) NOT NULL",
-                    'crypto'     => "varchar(8) COLLATE utf8_bin NOT NULL",
+                    'crypto'     => "varchar(8) COLLATE utf8_bin default '{$crypto_default}'",
                     'resultlist' => "text CHARACTER SET utf8 COMMENT '本轮开奖结果列表'",
                     'turnid'     => "int(11) DEFAULT NULL COMMENT '当前turnid'",
                     'box1'       => "decimal(20,8) DEFAULT 0 COMMENT 'box1押注汇总'",

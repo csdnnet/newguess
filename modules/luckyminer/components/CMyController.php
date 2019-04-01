@@ -23,7 +23,7 @@ class CMyController extends Controller {
 
     public function init() {
         $this->service = new \app\models\EOSBlockService();
-        $lang             = $this->getRequestParam("default", "lang", false);
+        $lang          = $this->getRequestParam("default", "lang", false);
         if ($lang) {
             if (in_array($lang, ['zh-CN', 'en'])) {
                 Yii::$app->language = $lang;
@@ -173,6 +173,11 @@ class CMyController extends Controller {
             $this->authCheck();
         }
         return $this->access ? $this->access["user_id"] : false;
+    }
+
+    public function returnJson($code, $message, $data = []) {
+        $ret = ['r' => $code, 'rd' => $message, 'data' => $data];
+        return json_encode($ret);
     }
 
     /**

@@ -5,6 +5,7 @@ namespace app\modules\luckyminer\models;
 use Yii;
 use app\modules\luckyminer\components\CGameActiveRecord;
 use yii\base\Exception;
+use app\models\CUtil;
 
 /**
  * This is the model class for table "t_game_luckyminer_round".
@@ -17,7 +18,7 @@ use yii\base\Exception;
  */
 class TGuessJewelRound extends CGameActiveRecord {
 
-    const GAME_NAME = "luckyminer";
+    const GAME_NAME          = "luckyminer";
     const SUPPORT_BLOCKCHAIN = "EOS";
 
     /**
@@ -162,7 +163,6 @@ class TGuessJewelRound extends CGameActiveRecord {
         list($expire_block_no, $settle_block_no, $nextround_block_no) = [$config['expire_block_no'], $config['settle_block_no'], $config['nextround_block_no']];
 
         unset($config);
-
         $ctime       = time();
         $status      = TGuessJewelRound::STATUS_GAME_WAITING;
         $resultboxid = 0;
@@ -171,10 +171,10 @@ class TGuessJewelRound extends CGameActiveRecord {
         $settle_time = 0;
         $transaction = $connection->beginTransaction();
         try {
-            $sql = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
+            $sql            = "insert HIGH_PRIORITY into " . TGuessJewelRound::getTableName() .
                     "(roundid,turnid,box1chance,box2chance,box3chance,box4chance,mul1,mul2,mul3,mul4,status,ctime,start_block,expire_block_no,settle_block_no,settle_time,endtime,resultboxid,nextround_block_no)
                 value(:roundid,:turnid,:box1chance,:box2chance,:box3chance,:box4chance,:mul1,:mul2,:mul3,:mul4,:status,:ctime,:start_block,:expire_block_no,:settle_block_no,:settle_time,:endtime,:resultboxid,:nextround_block_no) ";
-            $cmd = $connection->createCommand($sql);
+            $cmd            = $connection->createCommand($sql);
             $cmd->bindParam(":roundid", $roundid);
             $cmd->bindParam(":turnid", $turnid);
             $cmd->bindParam(":box1chance", $box1chance);
@@ -195,10 +195,10 @@ class TGuessJewelRound extends CGameActiveRecord {
             $cmd->bindParam(":resultboxid", $resultboxid);
             $cmd->bindParam(":nextround_block_no", $nextround_block_no);
             $cmd->execute();
-
-            $sql = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
-                    "(roundid,turnid,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
-                  value({$roundid},{$turnid},0,0,0,0,0,{$ctime},0,0,0,0)";
+            $crypto_default = TGuessJewel::supportCryptoList()[0];
+            $sql            = "insert HIGH_PRIORITY into " . TGameGuessJewelTotal::getTableName() .
+                    "(roundid,turnid,crypto,box1in,box2in,box3in,box4in,status,ctime,endtime,resultid,usercount,income)
+                  value({$roundid},{$turnid},'{$crypto_default}',0,0,0,0,0,{$ctime},0,0,0,0)";
             $connection->createCommand($sql)->execute();
             $transaction->commit();
             return array('r' => 0, 'rd' => 'OK');

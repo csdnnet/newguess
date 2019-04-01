@@ -44,9 +44,11 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
                 $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
             } catch (Exception $e) {
                 $command = $db->createCommand();
+                $crypto_default = TGuessJewel::supportCryptoList()[0];
                 $command->createTable($tableName, array(
                     'roundid'   => "int(11) NOT NULL COMMENT '轮次'",
                     'turnid'    => "int(11) NOT NULL COMMENT '局次'",
+                    'crypto'    => "varchar(8) COLLATE utf8_bin NOT NULL default '{$crypto_default}'",
                     'box1in'    => "decimal(20,8) DEFAULT 0 COMMENT '1号收入'",
                     'box2in'    => "decimal(20,8) DEFAULT 0 COMMENT '2号收入'",
                     'box3in'    => "decimal(20,8) DEFAULT 0 COMMENT '3号收入'",
@@ -64,7 +66,7 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
                     'extstr1'   => "varchar(64) COLLATE utf8_bin DEFAULT NULL",
                     'extstr2'   => "varchar(255) COLLATE utf8_bin DEFAULT NULL",
                 ))->execute();
-                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid'))->execute();
+                $command->addPrimaryKey($tableName . "_key", $tableName, array('roundid', 'turnid', 'crypto'))->execute();
             }
         }
 
@@ -86,9 +88,12 @@ class TGameGuessJewelTotal extends CGameActiveRecord {
         return self::$instance;
     }
 
-    public static function getRecord($roundid, $turnid) {
-        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
+    public static function getRecord($roundid, $turnid, $crypto) {
+        $sql       = "select toplist,resultid from " . self::getTableName() . " where roundid=:roundid AND turnid=:turnid AND crypto=:crypto";
         $command   = self::getDb()->createCommand($sql);
+        $command->bindParam(":roundid", $roundid);
+        $command->bindParam(":turnid", $turnid);
+        $command->bindParam(":crypto", $crypto);
         $topresult = $command->queryOne();
         return $topresult;
     }

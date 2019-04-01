@@ -39,7 +39,7 @@ class MinerController extends SiteController {
         return parent::afterAction($action, $r);
     }
 
-    public function actionGemquiz() {
+    public function actionIndex() {
 
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
@@ -552,8 +552,9 @@ class MinerController extends SiteController {
         $result    = $filecache->get($key);
         if (!$result || $result['status'] != $status) {
             $resultlist  = '';
-            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid={$rid}";
+            $sql         = "select resultlist from " . TGuessJewelRoundTotal::getTableName() . " where roundid=:roundid";
             $command     = TGuessJewelRoundTotal::getDb()->createCommand($sql);
+            $command->bindParam(":roundid", $rid);
             $resultarray = $command->queryOne();
             if ($resultarray && count($resultarray)) {
                 $resultlist = strval($resultarray['resultlist']);
@@ -820,8 +821,8 @@ class MinerController extends SiteController {
     }
 
     /**
-     * 
-     * @return string|int
+     * 获取最新的排行榜列表
+     * @return int
      */
     public function actionAwardlist() {
         $start = microtime(true);
@@ -950,6 +951,10 @@ class MinerController extends SiteController {
         return $ret;
     }
 
+    /**
+     * @param last 非0：获取最后一轮活动结果列表，0：获取正在进行中的结果列表，如果没有进行，则返回未到活动时间
+     * @return string
+     */
     public function actionAward() {
         $start = microtime(true);
         $ret   = $this->authCheck(self::GAME_NAME);

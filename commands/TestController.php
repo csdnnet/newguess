@@ -22,7 +22,7 @@ class TestController extends Controller {
     {
         $service = new \app\models\GXCBlockService();
         while(true) {
-            $id = $service->getAccountInfo("1.2.1119602");
+            $id = $service->getExchange("1.2.3054");
             echo $id . "\t";
             usleep(500000);
         }
