@@ -7,7 +7,7 @@ return [
     "Amount of prize pool"                                                 => "奖池金额",
     "Start betting"                                                        => "开始投入，距下次矿石开采还剩",
     "Allow input"                                                          => "允许投入，距锁定还剩",
-    "Lock in"                                                              => "锁定中，距矿石开采还剩",
+    "Lock in"                                                              => "锁定中",
     "left from the lottery block"                                          => "区块",
     "Waiting for mining"                                                   => "等待开矿中",
     "Locked, waiting for ore mining"                                       => "已锁定，等待矿石开采",

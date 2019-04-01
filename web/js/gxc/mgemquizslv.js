@@ -585,14 +585,13 @@
                         self.getPep();
                         self.setTurnDefault();
                     }).catch(error => {
-                        console.log(33333)
                         if (error.code === 432) {
                             alert('you don\'t authorize identity!')
                         }
                         self.betLock = false;
                         console.error(error);
                     });
-                    console.log(44444)
+
                 } else {
                     self.popTip('请登录');
                 }
@@ -600,6 +599,7 @@
             mergeTurnCost: function () {
                 for (var i = 0; i < this.turncostArr.length; i++) {
                     this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                    this.myturn[i + 1] = genFloat(this.myturn[i + 1]);
                 }
                 var data = { roundId: this.roundId, turnId: this.turnId };
                 data.myturn = this.myturn;
@@ -674,7 +674,6 @@
                     }
                     self.crypto = 0;
                 }
-
                 // this.$http.post(oInterface.getPep, {
                 // }, { emulateJSON: true })
                 //     .then(function (ret) {
