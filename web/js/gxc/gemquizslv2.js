@@ -676,7 +676,16 @@
                 var self = this;
                 if (islogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
-                    self.crypto = (account && account[0] && account[0].amount / 100000) || 0;
+                    console.log(account);
+                    if (account) {
+                        for (var i = 0; i < account.length; i++) {
+                            if (account[i].asset_id == '1.3.1') {
+                                self.crypto = (account[i].amount / 100000) || 0;
+                                return;
+                            }
+                        }
+                    }
+                    self.crypto = 0;
                 }
 
 
