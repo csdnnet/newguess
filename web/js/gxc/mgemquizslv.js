@@ -574,9 +574,9 @@
                     gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',B' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
-
                         self.betLock = false;
-                        if (res[0].block_num > self.lockBlockNum + self.beforelockBlockNum) {
+                        var blocknum = res.block_num || res[0].block_num || 0;  //兼容tokeng和gscatter
+                        if (blocknum > self.lockBlockNum + self.beforelockBlockNum) {
                             self.popTip(lang_betfail2);
                         } else {
                             self.popTip(lang_betsuc);
