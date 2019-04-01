@@ -565,17 +565,13 @@
                         return;
                     }
 
-                    // if (self.betLock) {
-                    //     self.popTip('等待上次投注完成');
-                    //     return;
-                    // }
+                    if (self.betLock) {
+                        self.popTip('等待上次投注完成');
+                        return;
+                    }
                     self.betLock = true;
                     
-                    console.log(312323)
-                    const requiredFields = {
-                        personal: ['firstname', 'lastname', 'email', 'birthdate']
-                    };
-                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true, {requiredFields}).then(res => {
+                    gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',B' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
 
@@ -1762,7 +1758,7 @@
             }
 
             try {
-                await gscatter.getIdentity({ accounts: [network],personal:['firstname','email'] })
+                await gscatter.getIdentity({ accounts: [network] })
             } catch (err) {
                 console.error(err)
                 return;
