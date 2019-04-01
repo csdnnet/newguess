@@ -728,7 +728,6 @@
                                 self.openBlockNum = data.block_info.settlement_block;
 
                                 self.thisround = data.thisround;
-                                self.isErrorCurBlockNum();
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
@@ -793,6 +792,7 @@
                                 if (self.sta <= 1 || self.sta >= 3) {
                                     self.pool = data.pool || 0;
                                 }
+                                self.isErrorCurBlockNum();
                                 break;
                             case - 501:
                             case 403: // useid失效
