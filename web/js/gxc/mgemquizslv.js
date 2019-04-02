@@ -1774,7 +1774,7 @@
                 console.error(err)
                 return;
             }
-
+ yi
             try {
                 await gscatter.getIdentity({ accounts: [network] })
             } catch (err) {

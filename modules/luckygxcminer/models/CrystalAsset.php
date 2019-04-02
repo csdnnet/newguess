@@ -287,7 +287,7 @@ FwIDAQAB
      * @return array 
      * @throws Exception
      */
-    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $lotteryBlockNum, $luckyNum, $upperLimit = 100, $lowerLimit = 0.1) {
+    public function getDoSettle($roundid, $turnid, $startBlockNum, $endBlockNum, $lotteryBlockNum, $luckyNum, $upperLimit = 200, $lowerLimit = 1) {
         try {
             $aop       = $this->aop;
             $result    = null;

@@ -392,7 +392,8 @@ class LuckygxcminerController extends Controller {
 
                                 $instance = CrystalAsset::getInstance();
                                 while (true) {
-                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'], $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM, $resultboxid, 100, 0.1);
+                                    $ret = $instance->getDoSettle($roundid, $turnid, $start_block, $start_block + $lastroundconfig['expire_block_no'],
+                                            $start_block + $lastroundconfig['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM, $resultboxid, TGuessJewelRound::MAX_BET, TGuessJewelRound::MIN_BET);
                                     if ($ret && $ret['r'] == 0) {
                                         break;
                                     }

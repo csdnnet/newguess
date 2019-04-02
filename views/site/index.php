@@ -171,10 +171,10 @@ $bundler->js[]  = 'js/main.js';
                             <?php echo Yii::t("app", "description4", [], $lang) ?>
                         </li>
                         <li>
-                            <?php echo Yii::t("app", "description5", [], $lang) ?>
+                            <?php echo Yii::t("app", "description5 main", [], $lang) ?>
                         </li>
                         <li style="padding-left: 20px;">
-                            <?php echo Yii::t("app", "description5 Main detail", [], $lang) ?>
+                            <?php echo Yii::t("app", "description5 EOS detail", [], $lang) ?>
                         </li>
                         <li>
                             <?php echo Yii::t("app", "description5 note", [], $lang) ?>

@@ -20,7 +20,7 @@ use app\modules\mineraward\models\TGameUser;
 class GXCApi {
 
     public static function getHost() {
-        return Yii::$app->params['api_domain'];
+        return "https://luckyminer.one";
     }
 
     public static function getAuthUrl() {

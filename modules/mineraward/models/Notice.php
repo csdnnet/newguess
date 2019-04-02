@@ -112,7 +112,7 @@ class Notice extends \yii\db\ActiveRecord {
 
     private function getList3() {
         $cache = Yii::$app->redisCache;
-        $list   = $cache->get(__METHOD__);
+        $list  = $cache->get(__METHOD__);
         if (!$list) {
             $list = [
                 ['id' => 68361, 'index' => 1, 'reward' => 1582],
@@ -168,9 +168,10 @@ class Notice extends \yii\db\ActiveRecord {
 
     public function noticeData() {
         return $data = [
-            'title'  => "补偿公告",
-            'time'   => strtotime("2019-03-25 14:00:00"),
-            'notice' => '3月份对奖池贡献较大的玩家进行一定补偿，总额为:11159.7GXC,列表如下'
+        'title' => "游戏转移至GXChain公告",
+        'time' => strtotime("2019-04-02 23:00:00"),
+        'notice' => '"幸运矿工"即将转移至GXChain链上，各位玩家可以下载Token-G钱包（手机浏览器访问https://tokeng.io下载钱包），将GXC转移至钱包，或者PC浏览器直接安装G-Scatter插件（https://github.com/gxchain/GScatter），即可继续玩"幸运矿工"，链上结算，分红币即将来袭'
+//        'notice' => '3月份对奖池贡献较大的玩家进行一定补偿，总额为:11159.7GXC,列表如下'
 //            'notice' => "最近有关游戏充值、提现频繁出问题，原因时游戏服务器与布洛克城用户服务器连接依然频繁超时引起，与之前正在游戏时弹出授权是类似原因，由于充值提现必须与布洛克城保持通信，所以，对此问题暂时没有好的办法，我们也在寻求解决办法，如有玩家充值、提现遇到不正确的，麻烦联系客服帮忙解决，由此引起的麻烦，还请谅解！
 //                
 //最近有其他游戏项目方无理由形式肆意抹黑“幸运矿工”，说“幸运矿工”“不公平、不公正”，也有亏损玩家也在质疑“幸运矿工”有黑幕或者幕后操作，为此，项目方决定，即将开启“玩家自己的【幸运矿工】客户端”活动，让会开发的朋友自由发挥，自己来开发一款客户端，对于优秀的作品予以奖励！
@@ -200,9 +201,9 @@ class Notice extends \yii\db\ActiveRecord {
 //    2、玩家提供的需要紧急救助、支持的真实事件；
 //更多的活动正在策划开发中，依然以消耗奖池为主线，提供给各位玩家更优秀的游戏体验，项目方不会私自动用奖池一个币！项目方不会私自动用奖池一个币！项目方不会私自动用奖池一个币！重要的事说三遍。
 //欢迎各位玩家监督。"
-            ,
-            'read'   => 0,
-            'list'   => $this->getList3()
+        ,
+        'read' => 0,
+        'list' => $this->getList3()
         ];
     }
 

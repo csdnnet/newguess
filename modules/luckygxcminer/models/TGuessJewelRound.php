@@ -32,8 +32,8 @@ class TGuessJewelRound extends CGameActiveRecord {
     const DEALTA_SELETEMENT_BLOCK_NUM = 1;
     const REWARD_SCALE                = 0.97; //返奖比例，0.03为平台收入
     const REWARD_SHARED_SCALE         = 0.002; //邀请奖励比例，0.002发给邀请人
-    const MIN_BET                     = 0.5;
-    CONST MAX_BET                     = 100;
+    const MIN_BET                     = 1;
+    CONST MAX_BET                     = 200;
 
     public static function tableName() {
         return self::getTableName();
