@@ -112,15 +112,15 @@
             pool: 0,
             timeLft: 0,
             supmul: 40,
-            turncost: 0.20,
-            changecost: 0.2,
+            turncost: 1.00,
+            changecost: 1.00,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.20,
-            turnMax: 100.00,
-            turnMin: 0.1,
+            turnDefault: 1.00,
+            turnMax: 200.00,
+            turnMin: 1.00,
             // turnMin: 0.50,
             updateCrytoTid: null,
-            autoTapturnMax: 0.5,
+            autoTapturnMax: 1.00,
             autoTapturnMin: 0,
             activeIdList: {},
 
@@ -233,7 +233,7 @@
                 3: 6,
                 4: 50,
             },
-            defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
+            defaultAutoTapCnf: { '1': 1.0, '1': 0, '2': 0, '3': 0, '4': 0 },
             defaultTurnCostArr: [0, 0, 0, 0],
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
@@ -241,7 +241,7 @@
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: { 1: 0.20, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autoturn: { 1: 1.0, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
             betLock: false,
