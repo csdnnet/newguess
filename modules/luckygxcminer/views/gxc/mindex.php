@@ -85,9 +85,9 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
                     </li>
                 </ul>
-                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                <div class="header-account">
-                    <span v-show="!isLogin" v-text="'登录'" @click="logingScatter" style="font-size: 32px;"></span>
+                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" style="display: none;" />
+                <div class="header-account" @click="ShowOwnList" >
+                    <span v-show="!isLogin" v-text="'登录'"></span>
                     <span v-show="isLogin" v-text="identity.name"></span>
                 </div>
                 <p>

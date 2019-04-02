@@ -1720,11 +1720,9 @@
             logingScatter() {
                 var self = this;
                 GScatterJS.gscatter.connect('app').then(async connected => {
-                    console.log('登陆中')
                     if (!connected) return false;
                     let account;
                     gscatter = GScatterJS.gscatter;
-                    console.log('登陆2')
 
                     gxc = gscatter.gxc(network);
 
@@ -1749,7 +1747,14 @@
                     self.isLogin = true;
                     self.getPep();
                 });
-            }
+            },
+            ShowOwnList(){
+                if(!this.isLogin){
+                    this.logingScatter();
+                    return;
+                }
+                this.isShowOwnList=!this.isShowOwnList;
+            },
         }
     });
 
