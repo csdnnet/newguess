@@ -131,9 +131,9 @@ $bundler->js[]  = 'js/eos/main.js';
                     <h1><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></h1>
                     <ul>
                         <!-- <li class="entry-blockcity"><?php //echo Yii::t("app", "Block city", [], $lang) ?></li> -->
-                        <li class="entry-blockcity">GXC链上结算</li>
-                        <li class="entry-lbank"><a href="/lucky/jewel/gemquiz">LBank</a></li>
-                        <li class="entry-eoschain"><?php echo Yii::t("app", "EOS Chain settlement", [], $lang) ?></li>
+                        <li class="entry-blockcity"><a href="/luckygxcminer/gxc/index" style="color:#fff;">GXC链上结算</a></li>
+                        <li class="entry-lbank"><a href="https://www.lbank.info/games.html" style="color:#fff;">LBank</a></li>
+                        <li class="entry-eoschain"><a href="/luckyeosminer/eos/index" style="color:#fff;"><?php echo Yii::t("app", "EOS Chain settlement", [], $lang) ?></a></li>
                     </ul>
                 </div>
             </div>
