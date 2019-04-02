@@ -390,7 +390,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                         <tr v-for="value,index in history">
                             <td class="row-cell-x" v-html="value.roundid + '-' +value.turnid"></td>
                             <td class="row-cell-x" v-html="resultConfig[value.resultboxid]+'(CRC16:'+value.crc16+')'"></td>
-                            <td class="row-cell-x" v-html="'<a target=_blank  href=https://eospark.com/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
+                            <td class="row-cell-x" v-html="'<a target=_blank  href=https://block.gxb.io/?from=singlemessage&isappinstalled=1#/block/' + value.settlement_block_id + '>' + value.settlement_block_id + '</a>'"></td>
                             <td class="row-cell-x" v-html="value.resultmul"> </td>
                             <td class="row-cell-x" @click="varHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
