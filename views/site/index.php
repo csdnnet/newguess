@@ -92,25 +92,32 @@ $bundler->js[]  = 'js/main.js';
                 <h1><?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?></h1>
                 <div class="swiper-container">
                     <ul class="swiper-wrapper">
+                        <!-- <li class="swiper-slide">
+                            <div>
+                                <p class="pool-title"><?php //echo Yii::t("app", "Block city", [], $lang) ?></p>
+                                <p class="pool-num">13123123</p>
+                                <p class="pool-coin">GXC</p>
+                            </div>
+                        </li> -->
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
-                                <p class="pool-num">13123123</p>
+                                <p class="pool-title">GXC链上结算</p>
+                                <p class="pool-num">0</p>
                                 <p class="pool-coin">GXC</p>
                             </div>
                         </li>
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
-                                <p class="pool-num">13123123</p>
-                                <p class="pool-coin">GXC</p>
+                                <p class="pool-title"><?php echo Yii::t("app", "LBank", [], $lang) ?></p>
+                                <p class="pool-num">0</p>
+                                <p class="pool-coin">USDT</p>
                             </div>
                         </li>
                         <li class="swiper-slide">
                             <div>
-                                <p class="pool-title"><?php echo Yii::t("app", "Block city", [], $lang) ?></p>
-                                <p class="pool-num">13123123</p>
-                                <p class="pool-coin">GXC</p>
+                                <p class="pool-title"><?php echo Yii::t("app", "EOS链上结算", [], $lang) ?></p>
+                                <p class="pool-num">0</p>
+                                <p class="pool-coin">EOS</p>
                             </div>
                         </li>
                     </ul>
@@ -123,8 +130,9 @@ $bundler->js[]  = 'js/main.js';
                 <div class="entry-box">
                     <h1><?php echo Yii::t("app", "Play the entrance", [], $lang) ?></h1>
                     <ul>
-                        <li class="entry-blockcity"><?php echo Yii::t("app", "Block city", [], $lang) ?></li>
-                        <li class="entry-lbank">LBank</li>
+                        <!-- <li class="entry-blockcity"><?php //echo Yii::t("app", "Block city", [], $lang) ?></li> -->
+                        <li class="entry-blockcity">GXC链上结算</li>
+                        <li class="entry-lbank"><a href="/lucky/jewel/gemquiz">LBank</a></li>
                         <li class="entry-eoschain"><?php echo Yii::t("app", "EOS Chain settlement", [], $lang) ?></li>
                     </ul>
                 </div>
