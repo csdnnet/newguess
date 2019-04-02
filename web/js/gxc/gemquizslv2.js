@@ -913,13 +913,13 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+				self.startBlockNum = data.block_info.start_blockid;
                                 self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
 
                                 self.thisround = data.thisround;
-                                self.isErrorCurBlockNum();
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
@@ -986,6 +986,7 @@
                                 if (self.sta <= 1 || self.sta >= 3) {
                                     self.pool = data.pool || 0;
                                 }
+                                self.isErrorCurBlockNum();
                                 break;
                             case - 501:
                             case 403: // useid失效
