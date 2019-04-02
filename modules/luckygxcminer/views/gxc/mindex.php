@@ -85,7 +85,11 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
                     </li>
                 </ul>
-                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" style="display: none;" />
+                <div class="header-account" @click="ShowOwnList" >
+                    <span v-show="!isLogin" v-text="'登录'"></span>
+                    <span v-show="isLogin" v-text="identity.name"></span>
+                </div>
                 <p>
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckygxcminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>

@@ -3,10 +3,9 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckygxcminer',
-        islogin = false,
         gscatter,
         gxc,
-	ws;
+        ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/gxc/reset" + interfaceDebug, //重置下注接口
@@ -94,6 +93,7 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            isLogin: false,
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -112,15 +112,15 @@
             pool: 0,
             timeLft: 0,
             supmul: 40,
-            turncost: 0.20,
-            changecost: 0.2,
+            turncost: 1.00,
+            changecost: 1.00,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.20,
-            turnMax: 100.00,
-            turnMin: 0.1,
+            turnDefault: 1.00,
+            turnMax: 200.00,
+            turnMin: 1.00,
             // turnMin: 0.50,
             updateCrytoTid: null,
-            autoTapturnMax: 0.5,
+            autoTapturnMax: 1.00,
             autoTapturnMin: 0,
             activeIdList: {},
 
@@ -233,7 +233,7 @@
                 3: 6,
                 4: 50,
             },
-            defaultAutoTapCnf: { '1': 0.5, '1': 0, '2': 0, '3': 0, '4': 0 },
+            defaultAutoTapCnf: { '1': 1.0, '1': 0, '2': 0, '3': 0, '4': 0 },
             defaultTurnCostArr: [0, 0, 0, 0],
             /***wzk */
             dividends: 0, //控制分红显示的tab切换
@@ -241,7 +241,7 @@
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: { 1: 0.20, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autoturn: { 1: 1.0, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
             autotimes: 1.00.toFixed(2), //倍投倍率
             autoBetLock: false,
             betLock: false,
@@ -550,7 +550,7 @@
                 //             self.popTip(lang_networknotgood);
                 //         });
                 // }
-                if (islogin) {
+                if (self.isLogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
                     if (self.curBlockNum >= self.lockBlockNum) {
@@ -664,7 +664,7 @@
             /*获得用户余额*/
             getPep: async function () {
                 var self = this;
-                if (islogin) {
+                if (self.isLogin) {
                     var account = await gxc.getAccountBalances(this.identity.name);
                     console.log(account);
                     if (account) {
@@ -928,13 +928,13 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.startBlockNum = data.block_info.start_blockid;
                                 self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
 
                                 self.thisround = data.thisround;
-                                self.isErrorCurBlockNum();
                                 self.changeStatus(self.sta);
                                 switch (self.sta) {
                                     case 0:
@@ -1000,6 +1000,7 @@
                                 if (self.sta <= 1 || self.sta >= 3) {
                                     self.pool = data.pool || 0;
                                 }
+                                self.isErrorCurBlockNum();
                                 break;
                             case - 501:
                             case 403: // useid失效
@@ -1715,7 +1716,45 @@
             },
             getMy() {
                 return (this.myturn[this.result] * this.timesConfig[this.result]) || 0;
-            }
+            },
+            logingScatter() {
+                var self = this;
+                GScatterJS.gscatter.connect('app').then(async connected => {
+                    if (!connected) return false;
+                    let account;
+                    gscatter = GScatterJS.gscatter;
+
+                    gxc = gscatter.gxc(network);
+
+                    try {
+                        await gscatter.suggestNetwork(network);
+                    } catch (err) {
+                        console.error(err)
+                        return;
+                    }
+
+                    try {
+                        await gscatter.getIdentity({ accounts: [network] })
+                    } catch (err) {
+                        console.error(err)
+                        return;
+                    }
+                    account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
+                    self.identity = account;
+                    var accountobj = await gxc.getAccount(self.identity.name);
+                    var accountid = accountobj.id;
+                    document.cookie = "account=" + accountid;
+                    self.isLogin = true;
+                    self.getPep();
+                });
+            },
+            ShowOwnList(){
+                if(!this.isLogin){
+                    this.logingScatter();
+                    return;
+                }
+                this.isShowOwnList=!this.isShowOwnList;
+            },
         }
     });
 
@@ -1761,34 +1800,7 @@
             }
         });
 
-        GScatterJS.gscatter.connect('app').then(async connected => {
-            if (!connected) return false;
-            let account
-            gscatter = GScatterJS.gscatter;
-
-            gxc = gscatter.gxc(network);
-
-            try {
-                await gscatter.suggestNetwork(network);
-            } catch (err) {
-                console.error(err)
-                return;
-            }
- yi
-            try {
-                await gscatter.getIdentity({ accounts: [network] })
-            } catch (err) {
-                console.error(err)
-                return;
-            }
-            account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
-            mainCon.identity = account;
-            var accountobj = await gxc.getAccount(mainCon.identity.name);
-            var accountid = accountobj.id;
-            document.cookie = "account=" + accountid;
-            islogin = true;
-            mainCon.getPep();
-        });
+        mainCon.logingScatter();
     })();
 
     function genFloat(number) {

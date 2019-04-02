@@ -27,6 +27,7 @@ html, body { height: 100%; }
 .header-own-list-lang { font-size: 14px; color: #ffffff; line-height: 60px; width: 100px; text-align: center; float: right; position: relative; z-index: 1000; cursor: pointer; }
 .header-own-list-lang-cn::after { display: inline-block; content: url(/img/gxc/gemquiz/lang_arrow.png); position: relative; font-size: 20px; left: 2px; top: -2px; }
 .header-own-list-lang-en { position: relative; top: -15px; background: url(/img/gxc/gemquiz/bg_lang_en.png) no-repeat; background-size: 100% 100%; font-size: 14px; color: #ffffff; line-height: 60px; width: 100px; text-align: center; float: right; }
+.header-account { position: absolute; text-align: left; }
 .contactus p { display: block; margin: 10px 0 5px 0; position: absolute; float: left; width: 750px; height: 62px; font-size: 32px; color: #ffffff; text-align: center; line-height: 62px; }
 
 .prize { position: absolute; right: 4px; top: 0; z-index: 100; } /*20160317*/
