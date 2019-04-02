@@ -613,7 +613,7 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch{
+                } catch(e){
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
