@@ -94,7 +94,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckygxcminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
-		        <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 <img class="header-rank" style="display: none;" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
             <div class="gamebox">
@@ -555,22 +555,29 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
                 <div class="g-popwp">
                     <div class="g-pop-main g-pop-share">
-                        
-                        <div class="g-popbtn g-margin-30">
+                        <div>
+                            <p class="ctr g-pop-share-title" style="font-size: 36px;">个人专属分享链接</p>
+                        </div>
+
+
+                        <div>
+                            <p class="ctr">布洛克城版：</p>
+                        </div>
+                        <div class="g-popbtn">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
                             复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
                         </div>
                         
                         <div>
-                            <p class="ctr g-pop-share-title">亦可点击下方按钮直接进入</p>
+                            <p class="ctr">GXC链上：</p>
                         </div>
                         
-                        <div class="g-popbtn g-margin-30">
-                            <a href="https://luckyminers.io/luckygxcminer/gxc/index" class="btn btn-1"  onclick="">立即前往</a>
+                        <div class="g-popbtn">
+                            <a href="https://luckyminers.io/luckygxcminer/gxc/index" class="btn btn-1"  onclick="">复制告诉小伙伴</a>
                         </div>
                         
                         <div>
-                            <?php echo Yii::t("app", "send share code", [], $lang) ?>
+                        <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "send share code", [], $lang) ?></p>
                         </div>
                         
                         <a class="g-close" @click="hideSharePop"></a>
