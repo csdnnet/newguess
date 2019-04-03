@@ -127,12 +127,13 @@ class CMyController extends Controller {
      */
     protected function checkAccess() {
 //        $access_token = CUtil::getRequestParam('cookie', 'token', '');
+        $agent        = $this->getRequestParam('get', 'agent', null);
         $account = CUtil::getRequestParam('cookie', 'account', 0);
         $shared  = CUtil::getRequestParam('cookie', 'shared', "");
         $shared  = !$shared ? $shared : CUtil::getRequestParam('default', 'shared', "");
         $info    = TGameUser::getGameUserInfoByAccount($account);
         if (!$info && $account) {
-            TGameUser::updateGameUser($account, $shared);
+            TGameUser::updateGameUser($account, $shared,$agent);
         }
         if (!$info && !$account && $shared) {
             Yii::$app->response->cookies->add(new \yii\web\Cookie([
