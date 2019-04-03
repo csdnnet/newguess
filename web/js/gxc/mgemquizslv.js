@@ -50,7 +50,7 @@
     var ConfigNodePool = [
         {
             protocol: "https",
-            host: "node1.gxb.io",
+            host: "node5.gxb.io",
             port: 443,
         },
         {
@@ -531,25 +531,7 @@
                     return;
                 }
 
-                /*投入请求*/
-                // var reqData = {
-                //     clickid: _typeid,
-                //     roundid: self.roundId,
-                //     turnid: self.turnId,
-                //     crypto: self.turncost,
-                // };
 
-                // if (!self.isShowLoading) {
-                //     self.isShowLoading = true;
-                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                //         .then(function (ret) {
-                //             self.isShowLoading = false;
-                //             self.updateGameInfo(ret);
-                //         }, function (err) {
-                //             self.isShowLoading = false;
-                //             self.popTip(lang_networknotgood);
-                //         });
-                // }
                 if (self.isLogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易

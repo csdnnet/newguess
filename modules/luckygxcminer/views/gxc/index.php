@@ -121,6 +121,10 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
             <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
+        <div class="header-account" @click="ShowOwnList" >
+            <span v-show="!isLogin" v-text="'登录'"></span>
+            <span v-show="isLogin" v-text="identity.name"></span>
+        </div>
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
