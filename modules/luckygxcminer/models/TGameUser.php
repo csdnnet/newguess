@@ -73,7 +73,7 @@ class TGameUser extends CGameActiveRecord {
 
     public static function updateGameUser($account, $shared = "", $agent = '') {
         $start   = microtime(true);
-        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $code    = $this->getShareCode($account); //substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
         $utime   = $ctime;
         $sql     = "insert into " . self::tableName() . "(account,ctime,shared,code,agent)value(:account,:ctime,:shared,:code,:agent)ON DUPLICATE KEY UPDATE utime=:utime";
@@ -95,12 +95,40 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
+    public static function getShareCode($account) {
+        $curl       = new \linslin\yii2\curl\Curl();
+        $url        = "https://luckyminer.one/blockcity/blockCode";
+        $postFields = [
+            "title"   => "幸运矿工",
+            "content" => "猜对区块链挖矿矿工赢大奖",
+            "url"     => "https://luckyminers.io/luckygxcminer/gxc/index?agent=blockcity&shared=" . $account
+        ];
+        $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
+                ->setOption(CURLOPT_SSL_VERIFYPEER, false)
+                ->setOption(CURLOPT_POST, true)->setRequestBody(json_encode($postFields))
+                ->setHeaders([
+                    'Content-Type'   => 'application/json',
+                    'Content-Length' => strlen(json_encode($postFields))
+                ])
+                ->post($url);
+        if ($response) {
+            $info = json_decode($response, true);
+            if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
+                return $result['data'];
+            }
+        }
+        return substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+    }
+
     public static function getSharedCodeByAccount($account) {
+        if (!$account) {
+            return false;
+        }
         $r = self::getGameUserInfoByAccount($account);
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $code    = $this->getShareCode($account); //substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $sql     = "update " . self::tableName() . " set code=:code where account=:account ";
         $command = self::getDb()->createCommand($sql);
         $command->bindParam(":code", $code);

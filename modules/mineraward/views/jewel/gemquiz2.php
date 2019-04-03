@@ -429,20 +429,24 @@ echo "var isDev=" . (YII_DEBUG || ($userid == 66655 || $userid == 65976) ? "true
                 <div class="g-popwp">
                     <div class="g-pop-main g-pop-share">
                         <div>
-                            <p class="ctr g-pop-share-title">您的邀请码</p>
-                            <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥
-                                <?php echo $code; ?>¥</p>
-
+                            <p class="ctr g-pop-share-title">幸运矿工已转移至GXChain钱包</p>
+                            请小伙伴尽快提币，提币截止日期：2019/04/08
+                            下载Token-G钱包，加入幸运矿工
                         </div>
 
                         <div class="g-popbtn g-margin-30">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
+                        </div>
+                        
+                        <div>
+                            <p class="ctr g-pop-share-title">亦可点击下方按钮直接进入</p>
                         </div>
 
-                        <div class="g-pop-txt">
-                            <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
+                        <div class="g-popbtn g-margin-30">
+                            <a href="https://luckyminers.io/luckygxcminer/gxc/index" class="btn btn-1"  onclick="">立即前往</a>
                         </div>
+
                         <a class="g-close" @click="hideSharePop"></a>
                     </div>
                 </div>

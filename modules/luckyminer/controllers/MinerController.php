@@ -130,7 +130,7 @@ class MinerController extends SiteController {
             $money   = floatval($this->getRequestParam('default', 'amount', 0));
             $minBet  = TGuessJewelRound::MIN_BET;
             $maxBet  = TGuessJewelRound::MAX_BET;
-	    
+
             $userid = $this->get_user_id();
             if ($money < $minBet) {
                 return $ret = [
@@ -643,10 +643,10 @@ class MinerController extends SiteController {
                         if ($status < TGuessJewelRound::STATUS_GUESSING) {
                             $lastsult = TGuessJewelRound::getLastResultRound();
                         }
-                        $status   = intval($lastsult['status']);
-                        $tid      = $lastsult['turnid'];
-                        $rid      = $lastsult['roundid'];
-                        $ret      = array(
+                        $status = intval($lastsult['status']);
+                        $tid    = $lastsult['turnid'];
+                        $rid    = $lastsult['roundid'];
+                        $ret    = array(
                             'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
                             'thisround' => $this->getRoundResultStatic(intval($rid)),
                             'roundid'   => $rid,
@@ -866,7 +866,7 @@ class MinerController extends SiteController {
                                                 'nickname' => $user['nickname'],
                                                 'userid'   => $user['userid'],
                                                 'bet'      => floatval($this->exchangeFunc($user['bet'])),
-                                            	'will'     => floor($user['will'] * 1000) / 1000,
+                                                'will'     => floor($user['will'] * 1000) / 1000,
                                             );
                                         }
                                     }
@@ -966,8 +966,8 @@ class MinerController extends SiteController {
                 return $ret;
             }
             try {
-                $ret['r']   = 0;
-                $ret['rd']  = "ok";
+                $ret['r']  = 0;
+                $ret['rd'] = "ok";
 
                 $crypto     = CUtil::getRequestParam('default', 'crypto', 0);
                 $last       = intval($this->getRequestParam('default', 'last', 0));
@@ -1028,7 +1028,7 @@ class MinerController extends SiteController {
                                                 "userid"   => $user['userid'],
                                                 'nickname' => $user['nickname'],
                                                 'bet'      => intval($this->exchangeFunc($user['bet'])),
-                                            	'will'     => floor($user['will'] * 1000) / 1000,
+                                                'will'     => floor($user['will'] * 1000) / 1000,
                                             );
                                         }
                                     }
@@ -1333,6 +1333,15 @@ class MinerController extends SiteController {
             return ['r' => 0, 'rd' => "OK", 'history' => []];
         }
         return $ret;
+    }
+
+    /**
+     * CRC16算法
+     * @return type
+     */
+    public function actionCryptoList() {
+        $r = TGuessJewel::supportCryptoList();
+        return ['r' => 0, 'rd' => "OK", 'data' => ['list' => $r]];
     }
 
     /**

@@ -85,7 +85,7 @@ class GXCApi {
         $postFields = [
             "title"   => "幸运矿工",
             "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => self::getHost() . "/mineraward/jewel/gemquiz?agent=blockcity&shared=" . $userid
+            "url"     => "https://luckyminers.io/luckygxcminer/gxc/index?agent=blockcity&shared=" . $userid
         ];
         $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
                 ->setOption(CURLOPT_SSL_VERIFYPEER, false)

@@ -1264,6 +1264,15 @@ class JewelController extends SiteController {
     }
 
     /**
+     * 支持币种列表
+     * @return type
+     */
+    public function actionCryptoList() {
+        $r = TGuessJewel::supportCryptoList();
+        return ['r' => 0, 'rd' => "OK", 'data' => ['list' => $r]];
+    }
+
+    /**
      * CRC16算法
      * @return type
      */
