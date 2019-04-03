@@ -80,6 +80,7 @@ return [
     "Copy this message, open Blockcity, and immediately divide EOS"        => "Copy this message, open Blockcity, and immediately divide EOS",
     "Copy this message, open Blockcity, and immediately divide GXC"        => "Copy this message, open Blockcity, and immediately divide GXC",
     "send share code"                                                      => "Click copy and send to others, others will copy the invitation code and open the Blockcity to complete the invitation (the invitee can get the reward every time, the platform gives 0.2% of the reward amount to the invite)",
+    "send share code com"                                                  => "Click copy and send to others, others will copy the invitation code and entry the game to complete the invitation (the invitee can get the reward every time, the platform gives 0.2% of the reward amount to the invite)",
     "You Won"                                                              => "You Won",
     "My Earnings"                                                          => "My Earnings",
     "Predict Earnings"                                                     => "Predict Earnings",

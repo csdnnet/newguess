@@ -577,7 +577,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         </div>
                         
                         <div>
-                        <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "send share code", [], $lang) ?></p>
+                        <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "send share code com", [], $lang) ?></p>
                         </div>
                         
                         <a class="g-close" @click="hideSharePop"></a>
