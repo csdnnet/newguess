@@ -28,14 +28,15 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         $server       = new CFrequency();
         $lang         = Yii::$app->language; //$this->getRequestParam('get', 'lang', 'zh-CN');
         $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
+        $isDebug        = $this->getRequestParam('get', '_debug', null);
         if (!$frequency) {
             return $this->returnJson(4403, "访问过于频繁，请稍后再试", []);
         }
         $code = TGameUser::getSharedCodeByAccount($account);
         if (CDevice::isMobile()) {
-            return $this->render('mindex', ['lang' => $lang, 'code' => $code, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('mindex', ['lang' => $lang, 'code' => $code, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN, 'isDebug' => $isDebug]);
         } else {
-            return $this->render('index', ['lang' => $lang, 'code' => $code, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('index', ['lang' => $lang, 'code' => $code, 'account' => $account, 'openrank' => self::GAME_RANK_OPEN, 'isDebug' => $isDebug]);
         }
     }
 

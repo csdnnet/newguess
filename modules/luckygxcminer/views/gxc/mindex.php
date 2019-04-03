@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($account == "luckyminerio")) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || $isDebug) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/mpublic.css';
 $bundler->css[] = 'css/gxc/mgemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -94,6 +94,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckygxcminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
+		        <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 <img class="header-rank" style="display: none;" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
             <div class="gamebox">
@@ -552,8 +553,30 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
         </div>
 
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
-
-        </div>
+                <div class="g-popwp">
+                    <div class="g-pop-main g-pop-share">
+                        
+                        <div class="g-popbtn g-margin-30">
+                            <a class="btn btn-1" data-clipboard-text="#幸运矿工#
+                            复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
+                        </div>
+                        
+                        <div>
+                            <p class="ctr g-pop-share-title">亦可点击下方按钮直接进入</p>
+                        </div>
+                        
+                        <div class="g-popbtn g-margin-30">
+                            <a href="https://luckyminers.io/luckygxcminer/gxc/index" class="btn btn-1"  onclick="">立即前往</a>
+                        </div>
+                        
+                        <div>
+                            <?php echo Yii::t("app", "send share code", [], $lang) ?>
+                        </div>
+                        
+                        <a class="g-close" @click="hideSharePop"></a>
+                    </div>
+                </div>
+            </div>
 
         <!-- loading -->
         <div class="quiz-pop-scroll pop-loading" style="display:none;" v-show="isShowLoading">
@@ -884,7 +907,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 
                     </div>
                     <?php $this->endBody() ?>
-                    <?php if (YII_DEBUG || ($account == "luckyminerio")) { ?>
+                    <?php if (YII_DEBUG || $isDebug) { ?>
                     <script>
                         // 初始化
                         var vConsole = new VConsole();
