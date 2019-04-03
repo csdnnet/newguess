@@ -561,7 +561,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 
 
                         <div>
-                            <p class="ctr">布洛克城版：</p>
+                            <p class="ctr" style="font-size: 24px;">布洛克城版：</p>
                         </div>
                         <div class="g-popbtn">
                             <a class="btn btn-1" data-clipboard-text="#幸运矿工#
@@ -569,7 +569,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         </div>
                         
                         <div>
-                            <p class="ctr">GXC链上：</p>
+                            <p class="ctr" style="font-size: 24px;">GXC链上：</p>
                         </div>
                         
                         <div class="g-popbtn">
