@@ -1794,7 +1794,7 @@
     })();
 
     function genFloat(number) {
-        return Math.floor(parseFloat(number) * 10000) / 10000;
+        return Math.floor(parseFloat(number) * 100) / 100;
     }
 
     function animation(ele, imgArr) {
