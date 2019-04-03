@@ -63,11 +63,11 @@
             host: "node16.gxb.io",
             port: 443,
         },
-        // {
-        //     protocol: "https",
-        //     host: "node11.gxb.io",
-        //     port: 443,
-        // },
+         {
+             protocol: "https",
+             host: "node1.gxb.io",
+             port: 443,
+         },
     ];
 
     var NodePool = ConfigNodePool.concat();
@@ -117,6 +117,7 @@
             turncostArr: [0, 0, 0, 0],
             turnDefault: 1.00,
             turnMax: 200.00,
+            turnRoundMax: 200.00,
             turnMin: 1.00,
             // turnMin: 0.50,
             updateCrytoTid: null,
@@ -550,6 +551,13 @@
                         return;
                     }
 
+                    for (var i = 0; i < self.turncostArr.length; i++) {
+                        if ((self.turncostArr[i] + self.myturn[i + 1]) > self.turnRoundMax) {
+                            self.popTip('每局单个矿石最多投入' + self.turnRoundMax);
+                            return
+                        }
+                    }
+
                     if (self.betLock) {
                         self.popTip('等待上次投注完成');
                         return;
@@ -595,7 +603,7 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch(e){
+                } catch (e) {
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
@@ -1730,12 +1738,12 @@
                     self.getPep();
                 });
             },
-            ShowOwnList(){
-                if(!this.isLogin){
+            ShowOwnList() {
+                if (!this.isLogin) {
                     this.logingScatter();
                     return;
                 }
-                this.isShowOwnList=!this.isShowOwnList;
+                this.isShowOwnList = !this.isShowOwnList;
             },
         }
     });
