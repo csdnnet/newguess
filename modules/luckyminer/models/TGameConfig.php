@@ -90,7 +90,7 @@ class TGameConfig extends ActiveRecord {
     }
 
     public function getResult($blockhash) {
-        $lastroundconfig = self::getConfig();
+        $lastroundconfig = TGuessJewelRound::getLastResultRound();
         $crc16           = \app\models\CUtil::genCRC($blockhash);
         $rand            = $crc16 / 65536;
         if ($rand <= $lastroundconfig['box1chance']) {
