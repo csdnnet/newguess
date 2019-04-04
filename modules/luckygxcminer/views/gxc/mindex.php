@@ -561,11 +561,10 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 
 
                     <div>
-                        <p class="ctr" style="font-size: 24px;">布洛克城版：</p>
+                        <p class="ctr" style="font-size: 24px;">布洛克城入口：</p>
                     </div>
                     <div class="g-popbtn">
-                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工#
-                            复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥' + shareCode + '¥'" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥' + shareCode + '¥'" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
                     </div>
 
                     <div>
