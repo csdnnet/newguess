@@ -665,7 +665,7 @@ class LuckygxcminerController extends Controller {
      */
     private function getResultId2(array $lastroundconfig, $blockhash) {
         if (!$lastroundconfig['resultboxid']) {
-            $resultboxid = TGuessJewelRound::instance()->getResult($blockhash);
+            $resultboxid = TGuessJewelRound::getResult($blockhash);
         } else {
             $resultboxid = intval($lastroundconfig['resultboxid']);
         }
