@@ -33,6 +33,7 @@
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
         getResultByHash: "/" + gamename + "/gxc/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getShareCode: "/" + gamename + "/gxc/get-code" + interfaceDebug, //获得分享码
     };
 
     var GXC_CONFIG = {
@@ -63,11 +64,11 @@
             host: "node16.gxb.io",
             port: 443,
         },
-         {
-             protocol: "https",
-             host: "node1.gxb.io",
-             port: 443,
-         },
+        {
+            protocol: "https",
+            host: "node1.gxb.io",
+            port: 443,
+        },
     ];
 
     var NodePool = ConfigNodePool.concat();
@@ -106,7 +107,7 @@
             waitCut: false,
             myturnCookieKey: 'mluckygxcminer_turn',
 
-
+            shareCode: '',
             crypto: 0,
             my: 0,
             pool: 0,
@@ -1145,6 +1146,22 @@
                         }
                     });
             },
+            getShareCode: function () {
+                var self = this;
+                if (this.shareCode) {
+                    return;
+                }
+                self.$http.post(oInterface.getShareCode, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.shareCode = ret.body.code;
+                                break;
+                            default:
+                        }
+                    });
+            },
             setReadNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.setReadNotice, {
@@ -1539,6 +1556,7 @@
             },
             showSharePop: function () {
                 this.isShowSharePop = true;
+                this.getShareCode();
             },
             hideSharePop: function () {
                 this.isShowSharePop = false;
