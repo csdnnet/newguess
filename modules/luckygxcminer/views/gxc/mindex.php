@@ -703,7 +703,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="copyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
@@ -725,7 +725,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="hcopyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>

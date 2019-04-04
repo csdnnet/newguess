@@ -248,6 +248,18 @@
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
+
+            lang_roundboard: lang_roundboard,
+            lang_Iron: lang_Iron,
+            lang_Dimond: lang_Dimond,
+            lang_Gold: lang_Gold,
+            lang_Silver: lang_Silver,
+            lang_startblock: lang_startblock,
+            lang_lockblock: lang_lockblock,
+            lang_lotteryblock: lang_lotteryblock,
+            lang_lotteryhash: lang_lotteryhash,
+            lang_time: lang_time,
+            lang_result: lang_result,
         },
         created: function () {
             this.isShowMain = true;
