@@ -571,8 +571,12 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <p class="ctr" style="font-size: 24px;">GXC链上：</p>
                     </div>
 
+                    <div>
+                        <p class="ctr" style="font-size: 24px;" v-html="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode"></p>
+                    </div>
+
                     <div class="g-popbtn">
-                        <a v-bind:href="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode" class="btn btn-1" onclick="">复制告诉小伙伴</a>
+                        <a v-bind:data-clipboard-text="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode" class="btn btn-1" onclick="" id="btn_copyshare2">复制告诉小伙伴</a>
                     </div>
 
                     <div>

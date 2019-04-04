@@ -274,6 +274,7 @@
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
+            this.initClipboard2();
             this.initHashClipboard();
             this.dataRender();
 
@@ -1520,6 +1521,15 @@
             initClipboard: function () {
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare');
+                clipboard.on('success', function (e) {
+                    self.popTip(lang_repsuc);
+                    self.isShowSharePop = false;
+                });
+            },
+            //初始化剪切板
+            initClipboard2: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyshare2');
                 clipboard.on('success', function (e) {
                     self.popTip(lang_repsuc);
                     self.isShowSharePop = false;
