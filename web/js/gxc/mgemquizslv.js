@@ -1295,10 +1295,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-                                self.noticeList = data.data.list;
-                                self.noticeNotice = data.data.notice;
-                                self.noticeTime = data.data.time;
-                                self.noticeTitle = data.data.title;
+                                self.noticeList = data.list;
+                                self.noticeNotice = data.notice;
+                                self.noticeTime = data.time;
+                                self.noticeTitle = data.title;
                                 break;
                             default:
                         }
