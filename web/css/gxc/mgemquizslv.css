@@ -8,7 +8,7 @@ html, body { height: 100%; }
 .header-notice p { float: left; width: calc(100%); height: 88px; font-size: 32px; color: #ffffff; line-height: 88px; text-align: center; }
 .header-notice p span { font-size: 28px; color: #ff0000; }
 .header-center { float: left; width: 44px; height: 34px; margin-top: 28px; margin-left: 28px; }
-.header-share { float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
+.header-share { position: absolute; right: 0; float: right; width: 32px; height: 34px; margin-top: 28px; margin-right: 28px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
 .header-rank.active { -webkit-animation: aniActicon 1s linear infinite; }
 .header-own-list { position: absolute; left: 9px; top: 76px; width: 249px; background: url(/img/jewel/gemquiz/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(255, 255, 255, 1); }
@@ -16,7 +16,7 @@ html, body { height: 100%; }
 .header-own-list li { height: 95px; width: 230px; line-height: 95px; font-size: 22px; text-align: center; margin-left: 30px; }
 .header-own-list .header-own-list-user { background: url(/img/jewel/gemquiz/icon_user.png?v=2) no-repeat left center; }
 .header-own-list .header-own-list-contact { background: url(/img/jewel/gemquiz/icon_contact.png?v=2) no-repeat left center; }
-.header-account { position: absolute; width: 190px; height: 44px; line-height: 44px; color: #fff; text-align: center; font-size: 24px; background-color: rgba(78, 146, 245, 1); border-radius: 0 22px 22px 0; top: 22px; }
+.header-account { position: absolute; width: 190px; height: 44px; line-height: 44px; color: #ffffff; text-align: center; font-size: 24px; background-color: rgba(78, 146, 245, 1); border-radius: 0 22px 22px 0; top: 22px; }
 .contactus p { display: block; margin: 10px 0 5px 0; position: absolute; float: left; width: 750px; height: 62px; font-size: 24px; color: #ffffff; text-align: center; line-height: 62px; }
 
 .prize { position: absolute; right: 4px; top: 0; z-index: 100; } /*20160317*/
@@ -375,8 +375,8 @@ html, body { height: 100%; }
 .cun-btn { display: block; width: 323px; height: 103px; background: url(/img/jewel/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close { position: absolute; background: url(/img/jewel/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 30px; height: 30px; right: 30px; top: 28px; }
 
-.quiz-pop .g-pop-share { height: 500px; width: 540px; }
-.g-pop-share-title { font-size: 26px; color: rgba(51, 51, 51, 1); margin-top: 52px; }
+.quiz-pop .g-pop-share { height: 600px; width: 540px; }
+.g-pop-share-title { font-size: 26px; color: rgba(51, 51, 51, 1); margin: 40px 0; }
 .g-pop-share-code { font-size: 30px; color: rgba(78, 146, 247, 1); }
 .g-pop-share .btn { font-size: 22px; width: 230px; height: 70px; line-height: 70px; }
 

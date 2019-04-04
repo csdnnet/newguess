@@ -33,6 +33,7 @@
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
         getResultByHash: "/" + gamename + "/gxc/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getShareCode: "/" + gamename + "/gxc/get-code" + interfaceDebug, //获得分享码
     };
 
     var GXC_CONFIG = {
@@ -63,11 +64,11 @@
             host: "node16.gxb.io",
             port: 443,
         },
-        // {
-        //     protocol: "https",
-        //     host: "node11.gxb.io",
-        //     port: 443,
-        // },
+         {
+             protocol: "https",
+             host: "node1.gxb.io",
+             port: 443,
+         },
     ];
     var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
@@ -105,6 +106,7 @@
             beforelockBlockNum: 2,
             waitCut: false,
             myturnCookieKey: 'luckygxcminer_turn',
+            shareCode: '',
             crypto: 0,
             my: 0,
             pool: 0,
@@ -115,6 +117,7 @@
             turncostArr: [0, 0, 0, 0],
             turnDefault: 1.00,
             turnMax: 200.00,
+            turnRoundMax: 200.00,
             turnMin: 1.00,
             // turnMin: 0.50,
             updateCrytoTid: null,
@@ -247,6 +250,21 @@
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
+
+            lang_roundboard: lang_roundboard,
+            lang_Iron: lang_Iron,
+            lang_Dimond: lang_Dimond,
+            lang_Gold: lang_Gold,
+            lang_Silver: lang_Silver,
+            lang_startblock: lang_startblock,
+            lang_lockblock: lang_lockblock,
+            lang_lotteryblock: lang_lotteryblock,
+            lang_lotteryhash: lang_lotteryhash,
+            lang_time: lang_time,
+            lang_result: lang_result,
+            lang_Awarded: lang_Awarded,
+            lang_inthedraw: lang_inthedraw,
+            lang_tobeawarded: lang_tobeawarded,
         },
         created: function () {
             this.isShowMain = true;
@@ -255,6 +273,7 @@
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
+            this.initClipboard2();
             this.initHashClipboard();
             this.dataRender();
 
@@ -556,6 +575,12 @@
                         return;
                     }
 
+                    for (var i = 0; i < self.turncostArr.length; i++) {
+                        if ((self.turncostArr[i] + self.myturn[i + 1]) > self.turnRoundMax) {
+                            self.popTip('每局单个矿石最多投入' + self.turnRoundMax);
+                            return
+                        }
+                    }
                     if (self.betLock) {
                         self.popTip('等待上次投注完成');
                         return;
@@ -921,6 +946,22 @@
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
+                                if (self.isRe) {
+                                    _topData = data.top || {};
+                                    var userid = _topData.minerid || "";
+                                    _godNum = _topData.god || 0;
+                                    if (userid.length > 1) {
+                                        _useridList = userid[0] + '等' + userid.length + '人';
+                                    } else {
+                                        _useridList = userid[0] || "";
+                                    }
+                                    /*根据开奖结果添加水晶样式*/
+                                    if (genFloat(_godNum) > 0.1) {
+                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                    } else {
+                                        self.textNotice = lang_lsgamenotguess;
+                                    }
+                                }
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -949,21 +990,7 @@
                                     case - 2:
                                         self.isTimeDown = false;
                                         if (self.isRe) {
-                                            _topData = data.top || {};
-                                            var userid = _topData.minerid || "";
-                                            _godNum = _topData.god || 0;
-                                            if (userid.length > 1) {
-                                                _useridList = userid[0] + '等' + userid.length + '人';
-                                            } else {
-                                                _useridList = userid[0] || "";
-                                            }
                                             self.isShowWaitCut = false;
-                                            /*根据开奖结果添加水晶样式*/
-                                            if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
-                                            } else {
-                                                self.textNotice = lang_lsgamenotguess;
-                                            }
                                             self.isRe = false;
                                         }
                                         /*判断是否系统维护中*/
@@ -1123,6 +1150,22 @@
                         }
                     });
             },
+            getShareCode: function () {
+                var self = this;
+                if (this.shareCode) {
+                    return;
+                }
+                self.$http.post(oInterface.getShareCode, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.shareCode = ret.body.data.code;
+                                break;
+                            default:
+                        }
+                    });
+            },
             setReadNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.setReadNotice, {
@@ -1276,10 +1319,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-                                self.noticeList = data.data.list;
-                                self.noticeNotice = data.data.notice;
-                                self.noticeTime = data.data.time;
-                                self.noticeTitle = data.data.title;
+                                self.noticeList = data.list;
+                                self.noticeNotice = data.notice;
+                                self.noticeTime = data.time;
+                                self.noticeTitle = data.title;
                                 break;
                             default:
                         }
@@ -1482,6 +1525,23 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare');
                 clipboard.on('success', function (e) {
+                    if (!self.shareCode) {
+                        self.popTip('您的专属邀请码生成中，请稍后再试');
+                        return;
+                    }
+                    self.popTip(lang_repsuc);
+                    self.isShowSharePop = false;
+                });
+            },
+            //初始化剪切板
+            initClipboard2: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyshare2');
+                clipboard.on('success', function (e) {
+                    if (!self.shareCode) {
+                        self.popTip('您的专属邀请码生成中，请稍后再试');
+                        return;
+                    }
                     self.popTip(lang_repsuc);
                     self.isShowSharePop = false;
                 });
@@ -1517,6 +1577,7 @@
             },
             showSharePop: function () {
                 this.isShowSharePop = true;
+                this.getShareCode();
             },
             hideSharePop: function () {
                 this.isShowSharePop = false;
@@ -1780,7 +1841,7 @@
     })();
 
     function genFloat(number) {
-        return Math.floor(parseFloat(number) * 10000) / 10000;
+        return Math.floor(parseFloat(number) * 100) / 100;
     }
 
     function animation(ele, imgArr) {

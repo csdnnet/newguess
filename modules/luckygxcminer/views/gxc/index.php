@@ -120,11 +120,10 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
             <li class="header-own-list-contact" @click="showContact" style="display: none;">
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
-            <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
-        <div class="header-account" @click="ShowOwnList" >
-            <span v-show="!isLogin" v-text="'登录'"></span>
-            <span v-show="isLogin" v-text="identity.name"></span>
-        </div>
+            <div class="header-account" @click="ShowOwnList">
+                <span v-show="!isLogin" v-text="'登录'"></span>
+                <span v-show="isLogin" v-text="identity.name"></span>
+            </div>
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -178,6 +177,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                         <i class="notice-icon" @click="showNoticePop"></i>
                         <i class="reddot" v-show="isShowNoticeRedDot"></i>
                     </div>
+                    <img class="header-share" src="/img/lucky/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: ;">
                 </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="jewelsum">
@@ -439,7 +439,7 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income || 0).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
@@ -585,9 +585,39 @@ $bundler->js[]  = 'js/gxc/gemquizslv2.js';
         </div>
 
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
+            <div class="g-popwp">
+                <div class="g-pop-main g-pop-share">
+                    <div>
+                        <p class="ctr g-pop-share-title" style="font-size: 36px;">个人专属分享链接</p>
+                    </div>
 
 
+                    <div>
+                        <p class="ctr" style="font-size: 24px; margin: 20px 0;">布洛克城入口：</p>
+                    </div>
+                    <div class="g-popbtn">
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥' + shareCode + '¥'" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
+                    </div>
 
+                    <div>
+                        <p class="ctr" style="font-size: 24px; margin: 20px 0;">GXC链上：</p>
+                    </div>
+
+                    <div>
+                        <p class="ctr" style="font-size: 20px; margin: 20px 0px; text-align: center; padding: 0 10px;" v-html="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode"></p>
+                    </div>
+
+                    <div class="g-popbtn">
+                        <a v-bind:data-clipboard-text="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode" class="btn btn-1" onclick="" id="btn_copyshare2">复制告诉小伙伴</a>
+                    </div>
+
+                    <div>
+                        <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "send share code com", [], $lang) ?></p>
+                    </div>
+
+                    <a class="g-close" @click="hideSharePop"></a>
+                </div>
+            </div>
         </div>
 
         <!-- loading -->

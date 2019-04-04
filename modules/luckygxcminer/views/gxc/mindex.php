@@ -5,7 +5,7 @@ use yii\helpers\Html;
 
 $bundler        = AppAssetN::register($this);
 $bundler->js[]  = 'js/lib/clipboard.min.js';
-(YII_DEBUG || ($account == "luckyminerio")) && $bundler->js[]  = 'js/lib/vconsole.min.js';
+(YII_DEBUG || $isDebug) && $bundler->js[]  = 'js/lib/vconsole.min.js';
 $bundler->css[] = 'css/gxc/mpublic.css';
 $bundler->css[] = 'css/gxc/mgemquizslv.css';
 $bundler->js[]  = 'https://cdn.jsdelivr.net/npm/vue@2.5.21/dist/vue.js';
@@ -86,7 +86,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     </li>
                 </ul>
                 <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" style="display: none;" />
-                <div class="header-account" @click="ShowOwnList" >
+                <div class="header-account" @click="ShowOwnList">
                     <span v-show="!isLogin" v-text="'登录'"></span>
                     <span v-show="isLogin" v-text="identity.name"></span>
                 </div>
@@ -94,6 +94,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckygxcminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
                 </p>
+                <img class="header-share" src="/img/jewel/gemquiz/share.png?v=2" v-on:click="showSharePop">
                 <img class="header-rank" style="display: none;" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
             <div class="gamebox">
@@ -391,7 +392,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income || 0).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
@@ -552,7 +553,39 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
         </div>
 
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
+            <div class="g-popwp">
+                <div class="g-pop-main g-pop-share">
+                    <div>
+                        <p class="ctr g-pop-share-title" style="font-size: 36px;">个人专属分享链接</p>
+                    </div>
 
+
+                    <div>
+                        <p class="ctr" style="font-size: 24px;">布洛克城入口：</p>
+                    </div>
+                    <div class="g-popbtn">
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥' + shareCode + '¥'" id="btn_copyshare" onclick="">复制告诉小伙伴</a>
+                    </div>
+
+                    <div>
+                        <p class="ctr" style="font-size: 24px;">GXC链上：</p>
+                    </div>
+
+                    <div>
+                        <p class="ctr" style="font-size: 24px;" v-html="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode"></p>
+                    </div>
+
+                    <div class="g-popbtn">
+                        <a v-bind:data-clipboard-text="'https://luckyminers.io/luckygxcminer/gxc/index?shared='+ shareCode" class="btn btn-1" onclick="" id="btn_copyshare2">复制告诉小伙伴</a>
+                    </div>
+
+                    <div>
+                        <p class="ctr g-pop-share-title"><?php echo Yii::t("app", "send share code com", [], $lang) ?></p>
+                    </div>
+
+                    <a class="g-close" @click="hideSharePop"></a>
+                </div>
+            </div>
         </div>
 
         <!-- loading -->
@@ -665,7 +698,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
                     </h1>
                     <ul class="">
-                        <!-- <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
+                        <li v-html="lang_roundboard + '：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
                         <li v-html="lang_Iron + '：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
                         <li v-html="lang_Dimond + '：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
                         <li v-html="lang_Gold + '：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
@@ -673,10 +706,10 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="copyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
-                        <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li> -->
+                        <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
                     </ul>
                 </div>
             </div>
@@ -691,14 +724,14 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                         <?php echo Yii::t("app", "The process is completely transparent and the results are verifiable", [], $lang) ?>
                     </h1>
                     <ul class="">
-                        <!-- <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
+                        <li v-html="lang_roundboard + '：'+curVarHistory['roundid']+'-'+curVarHistory['turnid']"></li>
                         <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="hcopyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
-                        <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li> -->
+                        <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
                     </ul>
                 </div>
             </div>
@@ -884,7 +917,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
 
                     </div>
                     <?php $this->endBody() ?>
-                    <?php if (YII_DEBUG || ($account == "luckyminerio")) { ?>
+                    <?php if (YII_DEBUG || $isDebug) { ?>
                     <script>
                         // 初始化
                         var vConsole = new VConsole();
