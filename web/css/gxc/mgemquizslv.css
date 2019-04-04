@@ -375,7 +375,7 @@ html, body { height: 100%; }
 .cun-btn { display: block; width: 323px; height: 103px; background: url(/img/jewel/gemquiz/get_now_btn.png?v=2) no-repeat; outline: none; border: 0; margin: 30px auto; }
 .cun-pop-close { position: absolute; background: url(/img/jewel/gemquiz/pop_close.png?v=2) no-repeat; background-size: 100%; width: 30px; height: 30px; right: 30px; top: 28px; }
 
-.quiz-pop .g-pop-share { height: 590px; width: 540px; }
+.quiz-pop .g-pop-share { height: 600px; width: 540px; }
 .g-pop-share-title { font-size: 26px; color: rgba(51, 51, 51, 1); margin: 40px 0; }
 .g-pop-share-code { font-size: 30px; color: rgba(78, 146, 247, 1); }
 .g-pop-share .btn { font-size: 22px; width: 230px; height: 70px; line-height: 70px; }
