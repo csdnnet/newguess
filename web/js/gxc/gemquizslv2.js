@@ -1525,6 +1525,10 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare');
                 clipboard.on('success', function (e) {
+                    if (!self.shareCode) {
+                        self.popTip('您的专属邀请码生成中，请稍后再试');
+                        return;
+                    }
                     self.popTip(lang_repsuc);
                     self.isShowSharePop = false;
                 });
@@ -1534,6 +1538,10 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare2');
                 clipboard.on('success', function (e) {
+                    if (!self.shareCode) {
+                        self.popTip('您的专属邀请码生成中，请稍后再试');
+                        return;
+                    }
                     self.popTip(lang_repsuc);
                     self.isShowSharePop = false;
                 });
