@@ -33,6 +33,7 @@
         getWeekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getWeekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
         getResultByHash: "/" + gamename + "/gxc/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getShareCode: "/" + gamename + "/gxc/get-code" + interfaceDebug, //获得分享码
     };
 
     var GXC_CONFIG = {
@@ -105,6 +106,7 @@
             beforelockBlockNum: 2,
             waitCut: false,
             myturnCookieKey: 'luckygxcminer_turn',
+            shareCode: '',
             crypto: 0,
             my: 0,
             pool: 0,
@@ -271,6 +273,7 @@
             this.initAnimate();
             // this.getPep();
             this.initClipboard();
+            this.initClipboard2();
             this.initHashClipboard();
             this.dataRender();
 
@@ -1147,6 +1150,22 @@
                         }
                     });
             },
+            getShareCode: function () {
+                var self = this;
+                if (this.shareCode) {
+                    return;
+                }
+                self.$http.post(oInterface.getShareCode, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.shareCode = ret.body.data.code;
+                                break;
+                            default:
+                        }
+                    });
+            },
             setReadNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.setReadNotice, {
@@ -1510,6 +1529,15 @@
                     self.isShowSharePop = false;
                 });
             },
+            //初始化剪切板
+            initClipboard2: function () {
+                var self = this;
+                var clipboard = new ClipboardJS('#btn_copyshare2');
+                clipboard.on('success', function (e) {
+                    self.popTip(lang_repsuc);
+                    self.isShowSharePop = false;
+                });
+            },
             initHashClipboard: function () {
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyhash');
@@ -1541,6 +1569,7 @@
             },
             showSharePop: function () {
                 this.isShowSharePop = true;
+                this.getShareCode();
             },
             hideSharePop: function () {
                 this.isShowSharePop = false;
