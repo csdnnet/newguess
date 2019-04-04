@@ -262,6 +262,9 @@
             lang_lotteryhash: lang_lotteryhash,
             lang_time: lang_time,
             lang_result: lang_result,
+            lang_Awarded: lang_Awarded,
+            lang_inthedraw: lang_inthedraw,
+            lang_tobeawarded: lang_tobeawarded,
         },
         created: function () {
             this.isShowMain = true;

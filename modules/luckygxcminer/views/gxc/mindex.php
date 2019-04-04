@@ -392,7 +392,7 @@ $bundler->js[]  = 'js/gxc/mgemquizslv.js';
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income || 0).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
