@@ -73,7 +73,7 @@ class TGameUser extends CGameActiveRecord {
 
     public static function updateGameUser($account, $shared = "", $agent = '') {
         $start   = microtime(true);
-        $code    = $this->getShareCode($account); //substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $code    = self::getShareCode($account); //substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
         $ctime   = time();
         $utime   = $ctime;
         $sql     = "insert into " . self::tableName() . "(account,ctime,shared,code,agent)value(:account,:ctime,:shared,:code,:agent)ON DUPLICATE KEY UPDATE utime=:utime";
@@ -112,7 +112,7 @@ class TGameUser extends CGameActiveRecord {
                 ])
                 ->post($url);
         if ($response) {
-            $info = json_decode($response, true);
+            $result = json_decode($response, true);
             if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
                 return $result['data'];
             }

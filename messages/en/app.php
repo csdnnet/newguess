@@ -16,7 +16,7 @@ return [
     "Locking Block"                                                        => "Locking Block",
     "Lottery Block"                                                        => "Lottery Block",
     "The yield on a diamond is 50 times earnings"                          => "The yield on a diamond is 50 times earnings",
-    "The total bet of this round"                                          => "The total bet of this round",
+    "The total bet of this turn"                                          => "The total bet of this round",
     "Guess earn"                                                           => "earn ",
     "times"                                                                => "times",
     "Account Balance"                                                      => "Account Balance",

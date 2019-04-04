@@ -40,7 +40,7 @@ class JewelController extends SiteController {
     }
 
     public function actionGemquiz() {
-
+        $this->redirect("https://luckyminers.io/luckygxcminer/gxc/index");
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $shared       = $this->getRequestParam('get', 'shared', null);

@@ -227,7 +227,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
@@ -268,7 +268,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }
@@ -293,7 +293,9 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
             $result    = null;
             $params    = [];
             $periodNum = $roundid * 1000 + $turnid;
-
+            if (YII_ENV_DEV) {
+                return array('r' => 0, 'rd' => 'OK');
+            }
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl           = "{$item}/eos/doSettle";
@@ -387,7 +389,7 @@ UILxsTuy1mLcA88m3laYVuhAPqsB254Xm3D9KzWH24oKRCwFQFGhmmFNfDxNTxIY
                     if ($result && $result['code'] == "100") {
                         $data = $result['data'];
                         return array('r' => 0, 'rd' => 'OK', 'data' => $data);
-                    }elseif ($result && isset($result['code'])) {
+                    } elseif ($result && isset($result['code'])) {
                         return array('r' => $result['code'], 'rd' => $result['message']);
                     }
                 }

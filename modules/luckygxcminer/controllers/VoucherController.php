@@ -9,16 +9,14 @@
 
 namespace app\modules\luckygxcminer\controllers;
 
-use app\models\CUtil;
 use Yii;
-use app\modules\luckygxcminer\components\CMyController;
+use app\models\CUtil;
 use app\modules\luckygxcminer\models\TGuessJewel;
-use app\modules\luckygxcminer\models\GXCApi;
 use app\modules\luckygxcminer\models\voucher\VoucherList;
 use app\modules\luckygxcminer\components\CFrequency;
 use app\modules\luckygxcminer\models\TGuessJewelRound;
-use app\modules\luckygxcminer\models\TGameUser;
 use app\modules\luckygxcminer\models\CrystalAsset;
+use app\modules\luckygxcminer\models\TGameConfig;
 
 class VoucherController extends SiteController {
 

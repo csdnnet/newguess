@@ -206,7 +206,13 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
-                        $ret['pool'] = CrystalAsset::getInstance()->getPool();
+                        $key         = __METHOD__ . "_pool";
+                        $pool        = $filecache->get($key);
+                        if (!$pool) {
+                            $pool = CrystalAsset::getInstance()->getPool();
+                            $filecache->set($key, $pool, 30);
+                        }
+                        $ret['pool'] = $pool;
                         $ret['r']    = 0;
                         $ret['rd']   = "OK";
                     }
