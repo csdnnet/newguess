@@ -293,7 +293,9 @@ FwIDAQAB
             $result    = null;
             $params    = [];
             $periodNum = $roundid * 1000 + $turnid;
-
+            if(YII_ENV_DEV){
+                        return array('r' => 0, 'rd' => 'OK');
+            }
             foreach ($this->oss_domain as $item) {
                 for ($t = 0; $t < 2; $t++) {//every domain try 2 times
                     $aop->gatewayUrl           = "{$item}/gxc/doSettle";

@@ -17,7 +17,7 @@ return [
         'class' => 'app\modules\eoschain\EoschainModule',
     ],
     'luckygxcminer'      => [
-        'class' => 'app\modules\luckygxc\LuckyGxcMinerModule',
+        'class' => 'app\modules\luckygxcminer\LuckyGxcMinerModule',
     ],
     'luckyln'         => [
         'class' => 'app\modules\luckyln\LuckylnModule',

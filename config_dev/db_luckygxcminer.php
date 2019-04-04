@@ -3,7 +3,6 @@
 return [
     'class'        => 'yii\db\Connection',
     'charset'      => 'utf8',
-    'tablePrefix'  => 'test_',
     'masters'      => [//主库列表  配置单项
         ['dsn' => 'mysql:host=127.0.0.1;dbname=luckygxcminer_main',],
     ],
