@@ -1156,7 +1156,7 @@
                     .then(function (ret) {
                         switch (ret.body.r) {
                             case 0:
-                                self.shareCode = ret.body.code;
+                                self.shareCode = ret.body.data.code;
                                 break;
                             default:
                         }
