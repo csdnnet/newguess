@@ -17,6 +17,7 @@ $config = [
         'db_luckyminer'    => require(__DIR__ . '/db_luckyminer.php'),
         'db_luckyeosminer' => require(__DIR__ . '/db_luckyeosminer.php'),
         'db_luckygxcminer' => require(__DIR__ . '/db_luckygxcminer.php'),
+        'db_luckygxcminer_data' => require(__DIR__ . '/db_luckygxcminer_data.php'),
         'db_mineraward'    => require(__DIR__ . '/db_mineraward.php'),
         'db_statis'        => require(__DIR__ . '/db_statis.php'),
         'db_log'           => require(__DIR__ . '/db_log.php'),

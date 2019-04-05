@@ -4,18 +4,20 @@ namespace app\modules\luckygxcminer\controllers;
 
 use Yii;
 use app\models\CUtil;
+use app\components\CDevice;
+use app\modules\luckygxcminer\models\Notice;
 use app\modules\luckygxcminer\models\TGameConfig;
+use app\modules\luckygxcminer\models\TGuessJewel;
 use app\modules\luckygxcminer\models\TGuessJewelRound;
 use app\modules\luckygxcminer\models\TGameGuessJewelTotal;
-use app\modules\luckygxcminer\models\TGuessJewel;
 use app\modules\luckygxcminer\models\TGuessJewelRoundTotal;
 use app\modules\luckygxcminer\components\CFrequency;
 use app\modules\luckygxcminer\models\CrystalAsset;
+use app\modules\luckygxcminer\models\data\TSettleInfo;
+use app\modules\luckygxcminer\models\data\TRoundBet;
 use app\modules\luckygxcminer\models\TGameJewelFollow;
 use app\modules\luckygxcminer\models\TGameUser;
-use app\components\CDevice;
 use app\modules\luckygxcminer\models\TGuessJewelTopAward;
-use app\modules\luckygxcminer\models\Notice;
 
 class GxcController extends \app\modules\luckygxcminer\components\CMyController {
 
@@ -28,7 +30,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
         $server       = new CFrequency();
         $lang         = Yii::$app->language; //$this->getRequestParam('get', 'lang', 'zh-CN');
         $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, 111);
-        $isDebug        = $this->getRequestParam('get', '_debug', null);
+        $isDebug      = $this->getRequestParam('get', '_debug', null);
         if (!$frequency) {
             return $this->returnJson(4403, "访问过于频繁，请稍后再试", []);
         }
@@ -207,13 +209,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
                         ];
 
                         $ret['turn'] = $this->getTurn($rid, $tid, true); //本轮所有人投入情况
-                        $key         = __METHOD__ . "_pool";
-                        $pool        = $filecache->get($key);
-                        if (!$pool) {
-                            $pool = CrystalAsset::getInstance()->getPool();
-                            $filecache->set($key, $pool, 30);
-                        }
-                        $ret['pool'] = $pool;
+                        $ret['pool'] = TSettleInfo::instance()->getPool();
                         $ret['r']    = 0;
                         $ret['rd']   = "OK";
                     }
@@ -244,7 +240,7 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
     public function actionPool() {
         $ret['r']    = 0;
         $ret['rd']   = "OK";
-        $ret['pool'] = CrystalAsset::getInstance()->getPool();
+        $ret['pool'] = TSettleInfo::instance()->getPool();
         $code        = isset($ret['r']) ? $ret['r'] : 0;
         $message     = isset($ret['rd']) ? $ret['rd'] : "OK";
         unset($ret['r']);
@@ -809,36 +805,45 @@ class GxcController extends \app\modules\luckygxcminer\components\CMyController 
             $filecache  = Yii::$app->redisCache;
             $lastrecord = $filecache->get(__METHOD__ . $account);
             if (!$lastrecord) {
-                $asset = CrystalAsset::getInstance();
-                $r     = $asset->getBetPage($account);
-                if ($r && isset($r['data'])) {
-                    $data = $r['data'];
-                    foreach ($data as $i => $value) {
-                        $periodNum                      = $value['periodNum'];
-                        $uinfo['roundid']               = floor($periodNum / 1000);
-                        $uinfo['turnid']                = $periodNum % 1000;
-                        $uinfo['box1']                  = $value['iron'];
-                        $uinfo['box2']                  = $value['silver'];
-                        $uinfo['box3']                  = $value['gold'];
-                        $uinfo['box4']                  = $value['diamond'];
-                        $uinfo['status']                = ($value['payStatus'] > 1 && $value['payStatus'] < 4) ? TGuessJewel::STATUS_LOCKED_SETTLEMENTING : TGuessJewel::STATUS_GAME_OVER;
-                        $uinfo['ctime']                 = floor($value['rewardTime'] / 1000);
-                        $uinfo['income']                = $value['rewardAmount'];
-                        $round                          = TGuessJewelRound::getRound($uinfo['roundid'], $uinfo['turnid']);
-                        $uinfo['start_block_id']        = $value['startBlockNum'];
-                        $uinfo['end_block_id']          = $value['endBlockNum'];
-                        $uinfo['settlement_block_id']   = intval($round['start_block'] + $round['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM);
-                        $uinfo['settlement_block_info'] = $round['settlement_block'];
-                        $uinfo['resultboxid']           = $value['luckyNum'];
+                $page       = $this->getRequestParam('default', 'page', 0);
+                $size       = $this->getRequestParam('default', 'size', 100);
+                $size       = $size > 100 || $size < 5 ? 100 : $size;
+                $query      = TRoundBet::find()->where("bet_account=:account", [":account" => $account])->orderBy('id desc');
+// 得到总数（但是还没有从数据库取数据）
+                $count      = $query->count();
+// 使用总数来创建一个分页对象
+                $pagination = new Pagination(['totalCount' => $count]);
+                $pagination->setPageSize($size);
+                $pagination->setPage($page);
+// 使用分页对象来填充 limit 子句并取得文章数据
+                $retlist    = $query->offset($pagination->getOffset())
+                        ->limit($pagination->getLimit())
+                        ->all();
+                foreach ($retlist as $i => $value) {
+                    $periodNum                      = $value['periodNum'];
+                    $uinfo['roundid']               = floor($periodNum / 1000);
+                    $uinfo['turnid']                = $periodNum % 1000;
+                    $uinfo['box1']                  = $value['iron'];
+                    $uinfo['box2']                  = $value['silver'];
+                    $uinfo['box3']                  = $value['gold'];
+                    $uinfo['box4']                  = $value['diamond'];
+                    $uinfo['status']                = ($value['payStatus'] > 1 && $value['payStatus'] < 4) ? TGuessJewel::STATUS_LOCKED_SETTLEMENTING : TGuessJewel::STATUS_GAME_OVER;
+                    $uinfo['ctime']                 = floor($value['rewardTime'] / 1000);
+                    $uinfo['income']                = $value['rewardAmount'];
+                    $round                          = TGuessJewelRound::getRound($uinfo['roundid'], $uinfo['turnid']);
+                    $uinfo['start_block_id']        = $value['startBlockNum'];
+                    $uinfo['end_block_id']          = $value['endBlockNum'];
+                    $uinfo['settlement_block_id']   = intval($round['start_block'] + $round['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM);
+                    $uinfo['settlement_block_info'] = $round['settlement_block'];
+                    $uinfo['resultboxid']           = $value['luckyNum'];
 
-                        $info = json_decode($round['settlement_block'], true);
-                        if (isset($info['blockHash'])) {
-                            $uinfo['crc16'] = CUtil::genCRC($info['blockHash']);
-                        }
-                        $lastrecord[$i] = $uinfo;
+                    $info = json_decode($round['settlement_block'], true);
+                    if (isset($info['blockHash'])) {
+                        $uinfo['crc16'] = CUtil::genCRC($info['blockHash']);
                     }
-                    $filecache->set(__METHOD__ . $account, $lastrecord, 30);
+                    $lastrecord[$i] = $uinfo;
                 }
+                $filecache->set(__METHOD__ . $account, $lastrecord, 30);
             }
             if ($lastrecord) {
                 $ret = ['r' => 0, 'rd' => "OK", 'history' => $lastrecord];
