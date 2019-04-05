@@ -45,8 +45,8 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
         </div>
 
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" style="display: none;" v-show="isShowMain">
-            <div class="header-notice">
+        <div class="quiz" style="display: none;  background:linear-gradient(0deg,rgba(80,166,255,1),rgba(114,86,255,1));" v-show="isShowMain">
+            <div class="header-top">
                 <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                     <li class="header-own-list-user">
                         <a href='/luckyln/jewel/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
@@ -56,12 +56,16 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                     <!-- <li  @click="dividendsShow=true">分红</li> -->
                     <li class="header-own-list-contact" @click="showContact">联系我们</li>
                 </ul>
-                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
-                <p> 奖池金额已达 <span class="header-pool-num" v-text="getPool">0</span>
-                    <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>
-                </p>
-                <img class="header-rank" src="/img/jewel/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
-
+                <div class="header-notice">                
+                    <img src="/img/gem/icon_notice.png?v=2"  />
+                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
+                </div>
+                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-center" src="/img/gem/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <img class="header-rank" src="/img/luckyln/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? 'none' : 'none'; ?>">
+            </div>
+            <div class="header-pool">
+                <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -69,13 +73,12 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                     <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
-                <div class="blockinfo">
-                    <p>当前区块：<span v-html="curBlockNum"></span></p>
-                    <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                    <p>开矿区块：<span v-html="openBlockNum"></span></p>
-                </div>
-                <div>
-                    <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+
+                <div class="gamebgbox">
+                    <div>
+                        <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                        <canvas id="canvas" width='260' height='260'></canvas>
+                    </div>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
@@ -85,23 +88,14 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                     <i class="notice-icon" @click="showNoticePop" ></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i>
+                    <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                 <!--                <ul class="gamelist"></ul>-->
-
-            </div>
-            <!-- 滚动消息 -->
-            <div class="header-msg">
-                <img src="/img/luckyln/gemquiz/icon_notice.png?v=2" />
-                <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
-                <div class="jewelsum">
-                    <p>本局投入总额：</p>
-                    <ul class="wbox">
-                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
-                    </ul>
+                <div class="blockinfo">
+                    <div><p>当前区块</p><p v-html="curBlockNum"></p></div>
+                    <div><p>锁定区块</p><p v-html="lockBlockNum"></p></div>
+                    <div><p>开矿区块</p><p v-html="openBlockNum"></p></div>
                 </div>
+
             </div>
             <!-- 分界线 -->
             <div class="icon-box">
@@ -112,6 +106,19 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                     </li>
                 </ul>
             </div>
+            <!-- 滚动消息 -->
+            <div class="header-roundturn">
+                <div class="jewelsum">
+                    <p>本局投入总额：</p>
+                    <ul class="wbox">
+                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
+                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
+                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
+                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
+                    </ul>
+                </div>
+            </div>
+
 
             <!-- 图标猜测区 -->
             <div class="handler">
@@ -148,53 +155,50 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                         </div>
                     </li>
                 </ul>
-            </div>
-
-            <!-- 按钮 -->
-            <div class="bet-btn-box">
-                <div class="btn-box btn-box-top">
-                    <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
-                    <button class="btn-reduce" @click="setTurnReduce"></button>
-                    <div class="btn-num-wrap"><span v-text="turncost">1.00</span>
-                        <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>
+                <!-- 按钮 -->
+                <div class="bet-btn-box">
+                    <div class="btn-box btn-box-top">
+                        <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
+                        <button class="btn-reduce" @click="setTurnReduce"></button>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <button class="btn-add" @click="setTurnAdd"></button>
+                        <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
-                    <button class="btn-add" @click="setTurnAdd"></button>
-                    <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
-                </div>
-                <div class="btn-box btn-box-bot">
-                    <button class="btn-reset" @click="setTurnReset"> 重置 </button>
-                    <div class="account-box">
-                        <p class="account-num-txt">账户余额</p>
-                        <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;
-                                <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
-                    </div>
-                    <button class="btn-max" @click="setTurnMax"> MAX </button>
-                    <!-- <button class="account-pay" @click="showPaypop">充值</button> -->
-                    <div class="payarea">
-                        <div>自动投入
-                            &nbsp;
-                            <div class="totast" v-show="hasauotoTap">
-                                <div class="title">
-                                    <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:
-                                        <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                    <div class="btn-box btn-box-bot">
+                        <button class="btn-max" @click="setTurnMax"> MAX </button>
+                        <div class="account-box">
+                            <p class="account-num-txt">账户余额</p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                        </div>
+                        <button class="btn-reset" @click="setTurnReset"> 重置 </button>
+                        <div style="margin-top: 10px; display: inline-block;">
+                            <div class="payarea">
+                                <div>
+                                    <div style="line-height: 60px;">自动投入</div>
+                                    <div class="totast" v-show="hasauotoTap">
+                                        <div class="title">
+                                            <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="minercell-value">
+                                        <label class="minerswitch">
+                                            <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer">
+                                            <span class="minerswitch-core"></span>
+                                            <div class="minerswitch-label"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
                                 </div>
                             </div>
-                        </div>
-                        <div>
-                            <div class="minercell-value">
-                                <label class="minerswitch">
-                                    <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer">
-                                    <span class="minerswitch-core"></span>
-                                    <div class="minerswitch-label"></div>
-                                </label>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)"> 投入 </button>
+                            <button class="btn-pay" style="" @click="gemTap(typeId, true)"> 投入 </button>
                         </div>
                     </div>
                 </div>
             </div>
+
 
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">
@@ -326,8 +330,7 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p>您确定花费
-                            <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>猜矿石种类？<br /></p>
+                        <p>您确定花费GXC猜矿石种类？<br /></p>
 
                         <p class="g-lblbox">
                             <input type="checkbox" />
@@ -348,8 +351,7 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                 <div class="g-pop-main-big-tit">
                     <h1>自动投入确认</h1>
                     <div class="settings">
-                        <p>自动投入信息：(单位
-                            <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>)</p>
+                        <p>自动投入信息：(单位GXC)</p>
                         <div class="vals">
                             <div>
                                 <span>铁矿</span>
@@ -402,7 +404,7 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                        <li>3.每次投入需要花费，猜中矿工开采出来的矿石即可获得相应奖励。</li>
+                        <li>3.每次投入需要花费代币，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
                         <li>每局玩家投入时间为90个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待开奖区块(截至区块之后第五个区块)的产生（EOS每0.5s产生一个区块，故需要等待3秒左右），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
@@ -433,7 +435,26 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
         </div>
 
         <div class="quiz-pop" style="display:none;" v-show="isShowSharePop">
+            <div class="g-popwp">
+                <div class="g-pop-main g-pop-share">
+                    <div>
+                        <p class="ctr g-pop-share-title">您的邀请码</p>
+                        <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥
+                            <?php echo $code; ?>¥</p>
 
+                    </div>
+
+                    <div class="g-popbtn g-margin-30">
+                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#
+                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                    </div>
+
+                    <div class="g-pop-txt">
+                        <p class="ltr f28">点击复制发送给对方,对方复制了邀请码后打开布洛克城即可完成邀请(被邀请人每次返奖，平台给予返奖额度的0.2%奖励邀请人)</p>
+                    </div>
+                    <a class="g-close" @click="hideSharePop"></a>
+                </div>
+            </div>
         </div>
 
         <!-- loading -->
@@ -453,9 +474,7 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                         <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/jewel/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
-                        <h2>我的收益：<em v-text="floatMy"></em>
-                            <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>
-                        </h2>
+                        <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
                         <p>(EOS链上处理将在3s左右自动入账)</p>
 
@@ -495,13 +514,11 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                 <!-- 选项 -->
                 <div class="pay-type-box">
                     <p class="pay-name">支付类型</p>
-                    <p class="pay-select">
-                        <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>
-                    </p>
+                    <p class="pay-select">GXC</p>
                 </div>
                 <!-- 数 -->
                 <div class="pay-num-box">
-                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的<?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?>数量" style="text-indent:10px;" ref="paynumber" /></div>
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量" style="text-indent:10px;" ref="paynumber" /></div>
                 </div>
                 <!-- 按钮 -->
                 <button class="pay-btn" @click="recharge">立即充值</button>
@@ -513,8 +530,7 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                 <a class="cun-pop-close" @click="hideCouponPop"></a>
                 <div class="cun-pop-intro">
                     <p>代金券限量抢</p>
-                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;
-                            <?php echo \app\modules\luckyln\models\CrystalAsset::SUPPORT_CRYPTO; ?></span></p>
+                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
                     <p class="cou-pop-time">有效期：3日</p>
                     <p class="cou-pop-limit">每人限领一张</p>
                 </div>
@@ -564,6 +580,28 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                         <li><span v-html="'开矿HASH：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">复制</a></li>
                         <li v-html="'时间：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="'结果：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActListPop">
+            <div class="g-popwp">
+                <div class="g-pop-actlist">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
+                    <ul>
+                        <li :class="activeIdList[1]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>龙虎榜</span>
+                            <a @click="showRankPop">进入</a>
+                        </li>
+                        <li :class="activeIdList[2]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>幸运周日</span>
+                            <a @click="showActPop">进入</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -628,10 +666,10 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                         </table>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周六10点至22点。</dd>
+                                <dd>1.龙虎榜活动时间为每周六10点至22点。</dd>
                             <dd>2.活动时间内参与游戏，选取投入指数排名1-10名和1名幸运用户（玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.活动时间截止，完成最后一局游戏后开始进行龙虎榜结算，系统按最终排名发放奖励（自动入账）。</dd>
-                            <dd>4.分配比例，前三名分别为总奖励额度的30%、20%、10%，四至是十名及幸运奖为5%。</dd>
+                                <dd>3.活动时间截止，完成最后一局游戏后开始进行龙虎榜结算，系统按最终排名发放奖励（自动入账）。</dd>
+                                <dd>4.分配比例，前三名分别为总奖励额度的36%、18%、9%，四至是十名及幸运奖为8%、7%、6%、5%、4%、3%、2%、2%。</dd>
                             <dd>注：投入指数是指活动期间的投入加权指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
@@ -643,36 +681,36 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
         <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
-                    <div class="g-pop-rank-title">幸运周日</div>
+                        <div class="g-pop-rank-title">幸运周日</div>
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
-                    <div class="g-pop-rank-con g-pop-rank-list">
-                        <p v-html="weekStatus==0?'正在进行中':'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
-                        <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
-                        <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
-                        <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
-                        <table v-show="weekAwardList.length>0">
-                            <thead>
-                                <tr>
-                                    <th class="row-cell-x">昵称</th>
-                                    <th class="row-cell-x">ID</th>
-                                    <th class="row-cell-x">数量</th>
-                                    <th class="row-cell-x">奖励</th>
-                                    <th class="row-cell-x">幸运值</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="value,index in weekAwardList">
-                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['orderid']"></td>
-                                    <td class="row-cell-x" v-html="value['amount']"></td>
-                                    <td class="row-cell-x" v-html="value['award']"> </td>
-                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p v-html="(weekList.length>0?'用户流水':'')"></p>
-                        <table v-show="(weekList.length>0)">
+                        <div class="g-pop-rank-con g-pop-rank-list">
+                            <p v-html="weekStatus==0?'正在进行中 奖励已达：' + weekAward + 'GXC' :'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                            <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                            <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                            <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
+                            <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
+                            <table v-show="weekAwardList.length>0">
+                                <thead>
+                                    <tr>
+                                        <th class="row-cell-x">昵称</th>
+                                        <th class="row-cell-x">ID</th>
+                                        <th class="row-cell-x">数量</th>
+                                        <th class="row-cell-x">奖励</th>
+                                        <th class="row-cell-x">幸运值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="value,index in weekAwardList">
+                                        <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                        <td class="row-cell-x" v-html="value['orderid']"></td>
+                                        <td class="row-cell-x" v-html="value['amount']"></td>
+                                        <td class="row-cell-x" v-html="value['award']"> </td>
+                                        <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p v-html="weekList.length>0?'流水记录':''"></p>
+                            <table v-show="weekList.length>0">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
@@ -682,28 +720,29 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in weekList">
-                                    <td class="row-cell-x" v-html="value['orderid']"></td>
-                                    <td class="row-cell-x" v-html="value['amount']"></td>
-                                    <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
-                                    <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                    <tr v-for="value,index in weekList">
+                                        <td class="row-cell-x" v-html="value['orderid']"></td>
+                                        <td class="row-cell-x" v-html="value['amount']"></td>
+                                        <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                        <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
+                            <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.幸运周日活动，每周日10点至22点。</dd>
-                            <dd>2.每次投入都会获得一个唯一的ID字符串，我们将此ID进行CRC16运算得到幸运值L。</dd>
-                            <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
-                            <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
-                            <dd>奖励分配方式：每次投入N都会获得一个ID，N<10USDT的ID为一类，10USDT<=N<100USDT为二类，N=100USDT为三类，如果第三类ID刚好为中奖，则这一类的中奖ID独享所有奖励，否则，第一类ID的分享50USDT，第二类分享500USDT；</dd>
+                                <dd>1.幸运周日活动，每周日0:00点至23:59，每期投放奖励额度5500GXC。</dd>
+                                <dd>2.每次投入不小于1GXC都会获得一个唯一的ID字符串(投入时的时间与平台流水自增ID拼接而成的字符串)，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                                <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
+                                <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
+                                <dd>5.当期奖励未分完或流奖，则剩余奖励加入下期活动。</dd>
+                                <dd>奖励分配方式：每次投入N都会获得一个ID，1GXC<=N<10GXC的ID为第一类，10GXC<=N<100GXC为第二类，N=100GXC为第三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享总奖励额度的10/11，第一类中奖ID分享总奖励额度的1/11，如果没有第二类中奖，则第一类ID如果小于12个，则每个ID独享总奖励额度的1/11，否则，则所有ID共同分享所有奖励；</dd> 
                         </dl>
                     </div>
                 </div>
             </div>
-        </div>
-        <!--文字-->
+            </div> <!--文字-->
+
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">
                 <div class="g-pop-main">
@@ -732,10 +771,9 @@ $bundler->js[]  = 'js/luckyln/gemquiz.js';
                 </div>
             </div>
         </div>
-
     </div>
     <?php $this->endBody() ?>
-    <?php if (YII_DEBUG || ($userid == 117740 || $userid == 117933)) { ?>
+    <?php if (YII_DEBUG) { ?>
     <script>
         // 初始化
         var vConsole = new VConsole();

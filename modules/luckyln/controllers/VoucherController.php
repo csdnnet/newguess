@@ -249,7 +249,7 @@ class VoucherController extends \app\modules\luckyln\controllers\SiteController 
             }
             $crypto  = CUtil::getRequestParam('default', 'crypto', 0);
             $list    = VoucherList::getListByUserId($user_id, $crypto);
-            $can_use = VoucherList::dateUsed($user_id) ? 0 : 1;
+            $can_use = VoucherList::dateUsed($user_id,$crypto) ? 0 : 1;
             if (!$can_use) {
             	$time    = time();
             	$sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and crypto='{$crypto}' and status=0 and expire>" . $time;

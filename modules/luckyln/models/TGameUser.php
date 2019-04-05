@@ -38,10 +38,10 @@ class TGameUser extends CGameActiveRecord {
                 'id'         => 'pk',
                 'account'    => 'varchar(64) NOT NULL',
                 'token'      => 'varchar(64) NOT NULL',
-                'status'     => "int(11) DEFAULT '1'",
-                'ctime'      => 'int(11) default 0',
-                'sharedcode' => "varchar(64) default NULL COMMENT 'share code'",
-                'shared'     => "varchar(64) default ''",
+                'status'  => "int(11) DEFAULT '1'",
+                'ctime'   => 'int(11) default 0',
+                'code'    => "varchar(64) default NULL COMMENT 'share code'",
+                'shared'  => "varchar(64) default ''",
                     ), $tableOptions)->execute();
 //            $command->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('account'))->execute();
             $command->createIndex("index_account", $tableName, array('account'), true)->execute();

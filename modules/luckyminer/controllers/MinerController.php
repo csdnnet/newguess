@@ -1337,7 +1337,7 @@ class MinerController extends SiteController {
     }
 
     /**
-     * CRC16算法
+     * 支持币种列表
      * @return type
      */
     public function actionCryptoList() {
