@@ -87,7 +87,7 @@ class VoucherList extends \yii\db\ActiveRecord {
         $time   = time();
         $bgdate = $begin_date ? $begin_date : date("Ymd", $time - 10 * 24 * 60 * 60);
 
-        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where crypto=:crypto date>:date and userid=:userid order by date desc";
+        $sql = "select date,code,amount,expire,status from " . self::tableName() . " where crypto=:crypto and date>:date and userid=:userid order by date desc";
         $cmd = self::getDb()->createCommand($sql);
         $cmd->bindParam(":crypto", $crypto);
         $cmd->bindParam(":date", $bgdate);
