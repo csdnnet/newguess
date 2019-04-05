@@ -45,8 +45,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         </div>
 
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
-        <div class="quiz" style="display: none;" v-show="isShowMain">
-            <div class="header-notice">
+        <div class="quiz" style="display: none;  background:linear-gradient(0deg,rgba(80,166,255,1),rgba(114,86,255,1));" v-show="isShowMain">
+            <div class="header-top">
                 <ul class="header-own-list" v-show="isShowOwnList" style="display: none;" @click="isShowOwnList=false;">
                     <li class="header-own-list-user">
                         <a href='/luckyminer/miner/usercenter<?php echo YII_ENV_DEV && YII_DEBUG ? "?debug=1" : "" ?>'>
@@ -56,10 +56,16 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <!-- <li  @click="dividendsShow=true">分红</li> -->
                     <li class="header-own-list-contact" @click="showContact">联系我们</li>
                 </ul>
-                <img class="header-center" src="/img/miner/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <div class="header-notice">                
+                    <img src="/img/gem/icon_notice.png?v=2"  />
+                    <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
+                </div>
+                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-center" src="/img/gem/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? 'none' : 'none'; ?>">
+            </div>
+            <div class="header-pool">
                 <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
-                <img class="header-share" src="/img/miner/gemquiz/share.png?v=2" v-on:click="showSharePop">
-                <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>">
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -67,14 +73,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <p class="countDown" v-show="isShowCountDown">开始投入，距下次矿石开采还剩 <em v-text="countDownBlock">-</em> 区块</p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut"> 等待开矿中 <span>.</span><span>.</span><span>.</span></p>
                 </div>
-                <div class="blockinfo">
-                    <p>当前区块：<span v-html="curBlockNum"></span></p>
-                    <p>锁定区块：<span v-html="lockBlockNum"></span></p>
-                    <p>开矿区块：<span v-html="openBlockNum"></span></p>
-                </div>
-                <div>
+
+                <div class="gamebgbox">
+                    <div>
                         <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
                         <canvas id="canvas" width='260' height='260'></canvas>
+                    </div>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
@@ -86,21 +90,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 </div>
                     <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                 <!--                <ul class="gamelist"></ul>-->
-
-            </div>
-            <!-- 滚动消息 -->
-            <div class="header-msg">
-                <img src="/img/miner/gemquiz/icon_notice.png?v=2" />
-                <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
-                <div class="jewelsum">
-                    <p>本局投入总额：</p>
-                    <ul class="wbox">
-                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
-                    </ul>
+                <div class="blockinfo">
+                    <div><p>当前区块</p><p v-html="curBlockNum"></p></div>
+                    <div><p>锁定区块</p><p v-html="lockBlockNum"></p></div>
+                    <div><p>开矿区块</p><p v-html="openBlockNum"></p></div>
                 </div>
+
             </div>
             <!-- 分界线 -->
             <div class="icon-box">
@@ -111,6 +106,19 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     </li>
                 </ul>
             </div>
+            <!-- 滚动消息 -->
+            <div class="header-roundturn">
+                <div class="jewelsum">
+                    <p>本局投入总额：</p>
+                    <ul class="wbox">
+                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
+                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
+                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
+                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
+                    </ul>
+                </div>
+            </div>
+
 
             <!-- 图标猜测区 -->
             <div class="handler">
@@ -147,49 +155,50 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         </div>
                     </li>
                 </ul>
-            </div>
-
-            <!-- 按钮 -->
-            <div class="bet-btn-box">
-                <div class="btn-box btn-box-top">
-                    <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
-                    <button class="btn-reduce" @click="setTurnReduce"></button>
-                    <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
-                    <button class="btn-add" @click="setTurnAdd"></button>
-                    <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
-                </div>
-                <div class="btn-box btn-box-bot">
-                    <button class="btn-max" @click="setTurnMax"> MAX </button>
-                    <button class="btn-reset" @click="setTurnReset"> 重置 </button>
-                    <div class="account-box">
-                        <p class="account-num-txt">账户余额</p>
-                        <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                <!-- 按钮 -->
+                <div class="bet-btn-box">
+                    <div class="btn-box btn-box-top">
+                        <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
+                        <button class="btn-reduce" @click="setTurnReduce"></button>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <button class="btn-add" @click="setTurnAdd"></button>
+                        <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
-                    <button class="account-pay" @click="showPaypop">充值</button>
-                    <div class="payarea">
-                        <div>自动投入
-                            &nbsp;
-                            <div class="totast" v-show="hasauotoTap">
-                                <div class="title">
-                                    <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p>
+                    <div class="btn-box btn-box-bot">
+                        <button class="btn-max" @click="setTurnMax"> MAX </button>
+                        <div class="account-box">
+                            <p class="account-num-txt">账户余额</p>
+                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                        </div>
+                        <button class="btn-reset" @click="setTurnReset"> 重置 </button>
+                        <div style="margin-top: 10px; display: inline-block;">
+                            <div class="payarea">
+                                <div>
+                                    <div style="line-height: 60px;">自动投入</div>
+                                    <div class="totast" v-show="hasauotoTap">
+                                        <div class="title">
+                                            <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="minercell-value">
+                                        <label class="minerswitch">
+                                            <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer">
+                                            <span class="minerswitch-core"></span>
+                                            <div class="minerswitch-label"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
                                 </div>
                             </div>
-                        </div>
-                        <div>
-                            <div class="minercell-value">
-                                <label class="minerswitch">
-                                    <input type="checkbox" class="minerswitch-input" ref="minerswitch" @click="useAutominer">
-                                    <span class="minerswitch-core"></span>
-                                    <div class="minerswitch-label"></div>
-                                </label>
-                            </div>
-                        </div>
-                        <div>
-                            <button class="btn-pay" style="width: 100%;" @click="gemTap(typeId, true)"> 投入 </button>
+                            <button class="btn-pay" style="" @click="gemTap(typeId, true)"> 投入 </button>
                         </div>
                     </div>
                 </div>
             </div>
+
 
             <!-- 统计 -->
             <div class="cale-box" style="display: ;">

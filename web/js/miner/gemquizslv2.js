@@ -226,7 +226,7 @@
             this.getPep();
             this.initClipboard();
             this.initHashClipboard();
-            this.dataRender();
+            // this.dataRender();
 
             this.getHistory();
             // this.showRankPop();
@@ -1302,8 +1302,8 @@
             //初始化矿工动画
             initAnimate: function () {
                 var imgArr = [];
-                for (var i = 0, imgLen = 13; i < imgLen; i++) {
-                    imgArr.push('/img/kcv3/gemquiz/animate/' + i + '.png');
+                for (var i = 1, imgLen = 21; i < imgLen; i++) {
+                    imgArr.push('/img/gem/ani_' + i + '.png');
                 }
 
                 loadImage(imgArr, function (newimgArr) {
@@ -1507,18 +1507,18 @@
         }
 
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
-            if (document.visibilityState != 'hidden') { //状态判断
-                mainCon.showLoading();
-                if (mainCon.isNoSupportWs) {
-                mainCon.getNewBlockId();
-                } else {
-                    mainCon.initGxcNodeWss();
-                }
-            }
+            // if (document.visibilityState != 'hidden') { //状态判断
+            //     mainCon.showLoading();
+            //     if (mainCon.isNoSupportWs) {
+            //         mainCon.getNewBlockId();
+            //     } else {
+            //         mainCon.initGxcNodeWss();
+            //     }
+            // }
         });
 
 
-        mainCon.dataRender(mainCon.completeLoading);
+        // mainCon.dataRender(mainCon.completeLoading);
         mainCon.isShowSharePop = false;
     })();
 
