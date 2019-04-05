@@ -1,10 +1,24 @@
 <?php
 
 return [
-    'class'      => 'yii\db\Connection',
-    'dsn'        => 'mysql:host=luckyinstance.cb5yoejwguye.ap-southeast-1.rds.amazonaws.com;dbname=luckygxcminer_main',
-    'username'   => 'aws_root',//aws_root
-    'password'   => 'userdUsGXCn198p',//userdUsGXCn198p
-    'charset'    => 'utf8',
-    'attributes' => [PDO::ATTR_PERSISTENT => false], //长连接
+    'class'        => 'yii\db\Connection',
+    'charset'      => 'utf8',
+    'masters'      => [//主库列表  配置单项
+        [
+            'dsn' => 'mysql:host=luckyinstance.cb5yoejwguye.ap-southeast-1.rds.amazonaws.com;dbname=luckygxcminer_main',
+        ],
+    ],
+    'masterConfig' => [//主库通用配置
+        'username'   => 'aws_root',
+        'password'   => 'userdUsGXCn198p',
+        'attributes' => [PDO::ATTR_PERSISTENT => false]
+    ],
+    'slaves'       => [//从库列表  配置单项
+        ['dsn' => 'mysql:host=luckyinstance-ap-southeast-1a.cb5yoejwguye.ap-southeast-1.rds.amazonaws.com;dbname=luckygxcminer_main',],
+    ],
+    'slaveConfig'  => [//从库通用配置
+        'username'   => 'aws_root',
+        'password'   => 'userdUsGXCn198p',
+        'attributes' => [PDO::ATTR_PERSISTENT => false]
+    ],
 ];
