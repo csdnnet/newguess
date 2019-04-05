@@ -59,17 +59,17 @@ html, body { height: 100%; }
 .calc .i-jewel-purple { background-image: url(/img/gem/icon_guess4.png?v=2); }
 
 /* game box */
-.gamebox { width: calc(100% - 60px); margin: 0 auto; border-radius: 10px; }
-.gamebgbox { width: 100%; height: 280px; background: url(/img/miner/gemquiz/bg2.png?v=2) no-repeat; background-size: 100% 340px; }
+.gamebox { width: calc(100% - 60px); margin: 0 auto; }
+.gamebgbox { width: 100%; height: 320px; background: url(/img/miner/gemquiz/bg2.png?v=2) no-repeat; background-size: 100% 340px; border-radius: 10px 10px 0 0; }
 .i-kuanggong { display: block; margin-left: 250px; margin-top: -50px; width: 260px; height: 308px; background-repeat: no-repeat; background-size: 100%; }
-#canvas { position: relative; display: block; left: 250px; width: 260px; height: 260px; background-repeat: no-repeat; background-size: 100%; }
+#canvas { position: relative; display: block; top: 57px; left: 240px; width: 160px; height: 240px; }
 .cutstone { position: absolute; width: 100%; height: 60px; }
 .countDown { padding: 0 20px; color: #ffffff; font-size: 26px; text-align: center; line-height: 60px; }
 /*.cutstone .i-jewel{ position:absolute; left:0; top:0; width:210px; height:210px; background-size:50%;}*/
 .cutstone p { height: 100%; line-height: 60px; font-size: 26px; text-align: center; color: #ffffff; }
 .cutstone p em { margin-right: 6px; color: #ea9026; }
 
-.blockinfo { width: 100%; font-size: 20px; text-align: center; background-color: rgba(255, 255, 255, 0.2);  }
+.blockinfo { width: 100%; font-size: 20px; text-align: center; background-color: rgba(255, 255, 255, 0.2); border-radius: 0 0 10px 10px; }
 .blockinfo div { display: inline-block; height: 80px; width: 220px; line-height: 40px;  }
 
 .blockinfo div p:nth-child(1) { color: rgba(255, 255, 255, 0.6) }
@@ -104,19 +104,21 @@ html, body { height: 100%; }
 /* 猜中赚part */
 .handler { position: relative; width: calc(100% - 60px); height: 480px; margin: 20px auto; background-color: rgba(255, 255, 255, 1); border-radius: 10px; }
 .handler-list { font-size: 30px; height: 200px; text-align: center; color: rgba(102, 102, 102, 1); margin: 0 20px; }
-.handler-list li { position: relative; -webkit-box-flex: 1; width: 158px; border-radius: 6px; margin: 0 10px; }
+.handler-list li { position: relative; -webkit-box-flex: 1; width: 158px; border-radius: 6px; margin: 10px 10px; }
 /* 金银铜矿 图标*/
-.handler-list li.jewelbg-on { background-color: rgba(78, 146, 247, 1); }
-.handler-list .i-jewel { width: 80px; height: 80px; margin: 0 auto; }
+.handler-list li.jewelbg-on .jewelbg{ border: 1px solid rgba(116, 146, 255, 1); }
+.handler-list .i-jewel { width: 80px; height: 80px; margin: 25px auto 0; }
 .handler-list .i-jewel-red { background-image: url(/img/gem/icon_guess1.png?v=2); }
 .handler-list .i-jewel-green { background-image: url(/img/gem/icon_guess2.png?v=2); }
 .handler-list .i-jewel-blue { background-image: url(/img/gem/icon_guess3.png?v=2); }
 .handler-list .i-jewel-purple { background-image: url(/img/gem/icon_guess4.png?v=2); }
 .handler-list p { margin-top: 5px; width: 100%; height: 35px; font-size: 22px; }
-.bet-num { box-sizing: border-box; width: 100%; height: 40px; line-height: 40px; font-size: 26px; color: rgba(102, 102, 102, 1); text-align: center; }
+.handler-list .inturn { color: rgba(255, 255, 255, 1); background-color: rgba(116, 146, 255, 1); }
+.bet-num { box-sizing: border-box; min-width: 60px; height: 26px; line-height: 26px; font-size: 20px; color: rgba(102, 102, 102, 1); text-align: center; background:rgba(243,243,243,1); border-radius:13px; position: relative; top: 13px; display: inline-block; padding: 0 10px;  }
 .actived .bet-num { color: #4fe5f7; }
 
-.jewelbg { display: block; width: 100%; margin: 20px 0; }
+.jewelbg { display: block; margin: 0px auto; width:120px; height:120px; background:rgba(243,243,243,1); border-radius:50%; }
+.jewelbg .i-jewel-bg { display: inline-block; background-image: url(/img/gem/bg_1.png?v=2); width: 46px; height: 18px; background-size: 100%; background-position: center; background-repeat: no-repeat; margin: 0 auto; position: relative; top: -18px; }
 .i-jewel { display: inline-block; vertical-align: middle; width: 100%; height: 100%; background-repeat: no-repeat; background-position: center center; background-size: 100%; -webkit-transform: translateZ(0); }
 
 
@@ -132,8 +134,8 @@ html, body { height: 100%; }
 .btn-num-wrap { float: left; width: 258px; font-size: 30px; color: rgba(102, 102, 102, 1); text-align: center; }
 .btn-num-wrap input { float: left; height: 60px; width: 200px; color: rgba(102, 102, 102, 1); background-color: #3c4243; font-size: 28px; text-indent: 40px; line-height: 60px; }
 .btn-double { float: right; width: 130px; background-color: transparent; }
-.btn-add { float: left; margin-top: 7px; height: 50px; width: 50px; padding: 0; background-color: rgba(116, 146, 255, 1); background-image: url(/img/miner/gemquiz/icon_add.png?v=2); background-repeat: no-repeat; background-position: center; background-size: 20px 20px; border-radius: 4px; }
-.btn-reduce { float: left; margin-top: 7px; height: 50px; width: 50px; padding: 0; background-color: rgba(116, 146, 255, 1); background-image: url(/img/miner/gemquiz/icon_reduce.png?v=2); background-repeat: no-repeat; background-size: 20px 20px; background-position: center; border-radius: 4px; }
+.btn-add { float: left; margin-top: 5px; height: 50px; width: 50px; padding: 0; background-color: rgba(116, 146, 255, 1); background-image: url(/img/miner/gemquiz/icon_add.png?v=2); background-repeat: no-repeat; background-position: center; background-size: 20px 20px; border-radius: 4px; }
+.btn-reduce { float: left; margin-top: 5px; height: 50px; width: 50px; padding: 0; background-color: rgba(116, 146, 255, 1); background-image: url(/img/miner/gemquiz/icon_reduce.png?v=2); background-repeat: no-repeat; background-size: 20px 20px; background-position: center; border-radius: 4px; }
 .btn-max { float: left; width: 180px; border-radius: 0 10px 10px 0; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
 .btn-reset { height: 60px; line-height: 60px; width: 180px; float: left; margin-left: 18px; background-color: transparent; border: 1px solid rgba(78, 146, 247, 1); }
 .btn-box-bot .btn-pay { height: 80px; width: 386px; background-color: rgba(116, 146, 255, 1); border: none; color: rgba(255, 255, 255, 1); font-size: 34px; float: right; }
@@ -272,15 +274,21 @@ html, body { height: 100%; }
 .quiz-pop .g-pop-main-mid-var ul { color: #ffffff; padding: 0 20px; }
 .quiz-pop .g-pop-main-mid-var li { width: 100%; line-height: 65px; font-size: 26px; border-bottom: 1px solid #ffffff; text-overflow: ellipsis; word-break: break-all; }
 .quiz-pop-result { position: relative; height: 100%; font-size: 22px; color: rgba(254, 254, 254, 1); text-align: center; }
-.quiz-pop-result .imgbox-3, .quiz-pop-result .imgbox-4 { width: 395px; height: 260px; }
-.quiz-pop-result h1 { margin-bottom: 20px; padding-top: 25px; height: 66px; font-size: 40px; color: rgba(254, 254, 254, 1); }
-.quiz-pop-result h2 { margin-top: 20px; margin-bottom: 30px; font-size: 30px; }
+
+.imgbox-3, .imgbox-4 { position: relative; margin: 0 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; width: 160px; height: 160px; border-radius: 160px; }
+.imgbox-3 { background-color: #fff; }
+.imgbox-4 { background-color: #fff; }
+.miyinpic { display: block; margin: 5px auto 0; width: 100%; height: 100%; background: url(/img/miner/public/crystal.png?v=1) no-repeat; background-size: 100px; background-position: center; }
+.pitypic { display: block; margin: 5px auto 0; width: 100%; height: 100%; background: url(/img/miner/public/emo_pity.png?v=1) no-repeat; background-size: 100px; background-position: center; }
+
+.g-pop-main-help h1 { background: url(/img/gem/bg_2.png?v=1) no-repeat center 100%; }
+
+
+.quiz-pop-result h1 { margin-bottom: 20px; margin-top: 74px; height: 40px; font-size: 26px; color: rgba(254, 254, 254, 1); }
+.quiz-pop-result h2 { margin-top: 30px; margin-bottom: 30px; font-size: 30px; }
 .quiz-pop-result h2 em { color: rgba(255, 255, 255, 1); margin-right: 10px; font-size: 40px; }
-.quiz-pop-result .imgbox-4 + h2 { margin-top: 20px; color: rgba(254, 254, 254, 1); }
-.quiz-nextgame { position: absolute; left: 0; right: 0; bottom: 25px; font-size: 26px; color: rgba(254, 254, 254, 1); }
-.quiz-nextgame span:nth-child(1) { -webkit-animation: loadingdot 1.5s linear infinite both; }
-.quiz-nextgame span:nth-child(2) { -webkit-animation: loadingdot2 1.5s linear infinite both; }
-.quiz-nextgame span:nth-child(3) { -webkit-animation: loadingdot3 1.5s linear infinite both; }
+.quiz-pop-result .imgbox-4 + h2 { margin-top: 70px; margin-bottom: 60px; color: rgba(254, 254, 254, 1); }
+.quiz-nextgame { width: 300px; height: 80px; margin: 40px auto 0; font-size: 30px; color: rgba(254, 254, 254, 1); background-color: rgba(62, 137, 235, 1); border-radius: 40px; line-height: 80px;  }
 @-webkit-keyframes loadingdot { 0%, 75% { opacity: 1; }
 	76%, 100% { opacity: 0; } }
 @-webkit-keyframes loadingdot2 { 0%, 25%, 76%, 100% { opacity: 0; }
