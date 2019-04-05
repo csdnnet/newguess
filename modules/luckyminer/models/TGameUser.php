@@ -71,7 +71,7 @@ class TGameUser extends CGameActiveRecord {
         $userinfo = $redis->get(__METHOD__ . $userid);
         if (!$userinfo) {
             $sql      = "select * from " . self::tableName() . " where id=:userid ";
-            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":userid", $userid)->queryOne();
             if ($userinfo && isset($userinfo['id'])) {
                 $redis->set(__METHOD__ . $userid, $userinfo, 3 * 60);
                 return $userinfo;
