@@ -35,13 +35,13 @@ class TGameUser extends CGameActiveRecord {
             $command      = $db->createCommand();
             $tableOptions = "AUTO_INCREMENT=65956 CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($tableName, array(
-                'id'         => 'pk',
-                'account'    => 'varchar(64) NOT NULL',
-                'token'      => 'varchar(64) NOT NULL',
-                'status'     => "int(11) DEFAULT '1'",
-                'ctime'      => 'int(11) default 0',
-                'sharedcode' => "varchar(64) default NULL COMMENT 'share code'",
-                'shared'     => "varchar(64) default ''",
+                'id'      => 'pk',
+                'account' => 'varchar(64) NOT NULL',
+                'token'   => 'varchar(64) NOT NULL',
+                'status'  => "int(11) DEFAULT '1'",
+                'ctime'   => 'int(11) default 0',
+                'code'    => "varchar(64) default NULL COMMENT 'share code'",
+                'shared'  => "varchar(64) default ''",
                     ), $tableOptions)->execute();
 //            $command->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('account'))->execute();
             $command->createIndex("index_account", $tableName, array('account'), true)->execute();
@@ -58,6 +58,22 @@ class TGameUser extends CGameActiveRecord {
             $userinfo = self::getDb()->createCommand($sql)->bindParam(":account", $account)->queryOne();
             if ($userinfo && isset($userinfo['id'])) {
                 $redis->set(__METHOD__ . $account, $userinfo, 3 * 60);
+                return $userinfo;
+            }
+            return false;
+        } else {
+            return $userinfo;
+        }
+    }
+
+    public static function getGameUserInfoByUserid($userid) {
+        $redis    = Yii::$app->redisCache;
+        $userinfo = $redis->get(__METHOD__ . $userid);
+        if (!$userinfo) {
+            $sql      = "select * from " . self::tableName() . " where id=:userid ";
+            $userinfo = self::getDb()->createCommand($sql)->bindParam(":id", $userid)->queryOne();
+            if ($userinfo && isset($userinfo['id'])) {
+                $redis->set(__METHOD__ . $userid, $userinfo, 3 * 60);
                 return $userinfo;
             }
             return false;
@@ -108,18 +124,18 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
-    public static function getSharedCodeByUserid($user_id) {
-        $r = self::getGameUserInfoByUserid($user_id);
+    public static function getSharedCodeByUserid($userid) {
+        $r = self::getGameUserInfoByUserid($userid);
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $result = GXCApi::getShareCode($user_id);
+        $result = GXCApi::getShareCode($userid);
         if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
             $code    = $result['data'];
             $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
             $command = self::getDb()->createCommand($sql);
             $command->bindParam(":code", $code);
-            $command->bindParam(":id", $user_id);
+            $command->bindParam(":id", $userid);
             $command->execute();
             return $code;
         }
