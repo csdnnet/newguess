@@ -618,6 +618,7 @@ class MinerController extends SiteController {
             }
             try {
 
+                $crypto    = floatval($this->getRequestParam('default', 'crypto', 0));
                 $filecache = Yii::$app->redisCache;
 
                 $date      = date("Y-m-d");
@@ -647,11 +648,11 @@ class MinerController extends SiteController {
                         $tid    = $lastsult['turnid'];
                         $rid    = $lastsult['roundid'];
                         $ret    = array(
-                            'lastround' => $this->getRoundResultStatic(intval($rid) - 1),
-                            'thisround' => $this->getRoundResultStatic(intval($rid)),
+                            'lastround' => $this->getRoundResultStatic(intval($rid) - 1, $crypto),
+                            'thisround' => $this->getRoundResultStatic(intval($rid), $crypto),
                             'roundid'   => $rid,
                             'turnid'    => $tid,
-                            'top'       => $this->getToplist($userid, $rid, $tid, $status, 2),
+                            'top'       => $this->getToplist($userid, $rid, $tid, $crypto, $status, 2),
                             'round'     => $this->getRoundList($rid, $status),
                             'status'    => $status,
                             'chess'     => intval($lastsult['resultboxid'])
