@@ -51,7 +51,7 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 .g-pop-main-big-th { width: 467px; height: 604px; background-image: url(/img/miner/public/pop_bg.png?v=1); }
 .g-pop-main-big-th h1 { height: 60px; font-weight: bold; line-height: 60px; font-size: 30px; text-align: center; color: #ffffff; letter-spacing: 2px; color: #555147; }
 .g-pop-main-big-th h1 span { font-weight: normal; font-size: 24px; }
-.g-popbtn { position: relative; text-align: center; margin: 20px 0; }
+.g-popbtn { position: relative; text-align: center; margin: 40px 0; }
 .g-close { position: absolute; top: 26px; right: 26px; width: 30px; height: 30px; overflow: hidden; background: url(/img/miner/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
 
 .g-pop-txt { position: relative; box-sizing: border-box; padding: 20px 20px 10px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; min-height: 190px; word-break: break-all; }
@@ -71,7 +71,7 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 	51%, 75% { opacity: 1; } }
 .g-pop-text { position: relative; box-sizing: border-box; padding: 20px 50px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; height: 100%; word-break: break-all; }
 
-.btn { display: inline-block; vertical-align: middle; margin: 0 10px; border-radius: 6px; width: 150px; height: 54px; background-color: rgba(78, 146, 247, 1); line-height: 54px; font-size: 22px; color: #ffffff; text-align: center; letter-spacing: 2px; }
+.btn { display: inline-block; vertical-align: middle; margin: 0 10px; border-radius: 4px; width: 230px; height: 70px; background-color: rgba(116, 146, 255, 1); line-height: 70px; font-size: 30px; color: #ffffff; text-align: center; letter-spacing: 2px; }
 .btn-1 { background-position: 0 -250px; }
 .btn-1:active { background-position: 0 -325px; }
 .btn-2 { background-position: 0 -400px; }

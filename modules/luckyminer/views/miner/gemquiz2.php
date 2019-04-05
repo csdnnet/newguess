@@ -360,8 +360,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <!--自动下注弹窗-->
         <div class="quiz-pop autoinfopop" style="display:none;" v-show="showAutoInfo">
             <div class="g-popwp">
-                <div class="g-pop-main-big-tit">
-                    <h1>自动投入确认</h1>
+                <div class="g-pop-main-big-tit g-pop-main-autoturn">
+                    <h1>自动投注</h1>
                     <div class="settings">
                         <p>自动投入信息：(单位GXC)</p>
                         <div class="vals">
@@ -394,7 +394,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             </label>
                         </div>
                     </div>
-                    <ul class="quiz-help-list">
+                    <ul class="help-list">
                         <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
                         <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
                         <li>3.自动投入开启后，优惠券将无法使用。 </li>
@@ -451,7 +451,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main g-pop-share">
                     <div>
                         <p class="ctr g-pop-share-title">您的邀请码</p>
-                        <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥
+                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;">¥
                             <?php echo $code; ?>¥</p>
 
                     </div>
