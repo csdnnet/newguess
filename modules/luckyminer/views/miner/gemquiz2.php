@@ -73,7 +73,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <p>开矿区块：<span v-html="openBlockNum"></span></p>
                 </div>
                 <div>
-                    <i class="i-kuanggong" style="display: ;" id="i-kuanggong"></i>
+                        <i class="i-kuanggong" style="display: none;" id="i-kuanggong"></i>
+                        <canvas id="canvas" width='260' height='260'></canvas>
                 </div>
                 <p class="account-rule-box" @click="showHelpHint">
                     <i class="rule-icon"></i>
@@ -83,7 +84,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                <i class="act-icon" @click="showActPop"></i>
+                    <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
                 <!--                <ul class="gamelist"></ul>-->
 
             </div>
@@ -576,6 +577,27 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         </div>
 
         <!--文字浮层-->
+        <div class="quiz-pop" style="display:none;" v-show="isShowActListPop">
+            <div class="g-popwp">
+                <div class="g-pop-actlist">
+                    <div class="g-pop-rank-title">活动</div>
+                    <a class="cun-pop-close" @click="isShowActListPop=false;"></a>
+                    <ul>
+                        <li :class="activeIdList[1]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>龙虎榜</span>
+                            <a @click="showRankPop">进入</a>
+                        </li>
+                        <li :class="activeIdList[2]?'active':''">
+                            <div class="act-list-mark"><i></i><span>进行中</span></div>
+                            <span>幸运周日</span>
+                            <a @click="showActPop">进入</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!--文字浮层-->
         <div class="quiz-pop" style="display:none;" v-show="isShowNoticePop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
@@ -636,9 +658,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         </table>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
+                                <dd>1.龙虎榜活动时间为每周六10点至22点。</dd>
                             <dd>2.活动时间内参与游戏，选取投入指数排名1-10名和1名幸运用户（玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.活动结束后系统按最终排名发放奖励（自动入账）。</dd>
+                                <dd>3.活动时间截止，完成最后一局游戏后开始进行龙虎榜结算，系统按最终排名发放奖励（自动入账）。</dd>
+                                <dd>4.分配比例，前三名分别为总奖励额度的36%、18%、9%，四至是十名及幸运奖为8%、7%、6%、5%、4%、3%、2%、2%。</dd>
                             <dd>注：投入指数是指活动期间的投入加权指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
                         </dl>
                     </div>
@@ -650,48 +673,68 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <div class="quiz-pop" style="display:none;" v-show="isShowActPop">
             <div class="g-popwp">
                 <div class="g-pop-rank">
-                    <div class="g-pop-rank-title">活动</div>
+                        <div class="g-pop-rank-title">幸运周日</div>
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
-                    <div class="g-pop-rank-con">
-                        <p>上期获奖名单</p><!-- <p>当前排名</p> -->
-                        <p></p>
-                        <p></p>
-                    </div>
-                    <div class="g-pop-rank-list">
-                        <table>
+                        <div class="g-pop-rank-con g-pop-rank-list">
+                            <p v-html="weekStatus==0?'正在进行中 奖励已达：' + weekAward + 'GXC' :'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                            <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
+                            <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
+                            <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
+                            <p v-html="(weekHaveAward?(weekAwardList.length>0?'获奖列表':'本期无人中奖'):'')"></p>
+                            <table v-show="weekAwardList.length>0">
+                                <thead>
+                                    <tr>
+                                        <th class="row-cell-x">昵称</th>
+                                        <th class="row-cell-x">ID</th>
+                                        <th class="row-cell-x">数量</th>
+                                        <th class="row-cell-x">奖励</th>
+                                        <th class="row-cell-x">幸运值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="value,index in weekAwardList">
+                                        <td class="row-cell-x" v-html="value['nickname']"> </td>
+                                        <td class="row-cell-x" v-html="value['orderid']"></td>
+                                        <td class="row-cell-x" v-html="value['amount']"></td>
+                                        <td class="row-cell-x" v-html="value['award']"> </td>
+                                        <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p v-html="weekList.length>0?'流水记录':''"></p>
+                            <table v-show="weekList.length>0">
                             <thead>
                                 <tr>
                                     <th class="row-cell-x">ID</th>
-                                    <th class="row-cell-x">类型</th>
                                     <th class="row-cell-x">数量</th>
-                                    <th class="row-cell-x">状态</th>
                                     <th class="row-cell-x">时间</th>
+                                        <th class="row-cell-x">幸运值</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="value,index in nrankList">
-                                    <td class="row-cell-x" v-html="value['rank']==0?'幸运奖':filterRankIndex(index)"></td>
-                                    <td class="row-cell-x" v-html="value['bet']"></td>
-                                    <td class="row-cell-x" v-html="value['nickname']"> </td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
-                                    <td class="row-cell-x" v-html="value['will']?value['will']:value['award'] + 'GXC'"></td>
+                                    <tr v-for="value,index in weekList">
+                                        <td class="row-cell-x" v-html="value['orderid']"></td>
+                                        <td class="row-cell-x" v-html="value['amount']"></td>
+                                        <td class="row-cell-x" v-html="formatDateTime(value['ctime']*1000)"> </td>
+                                        <td class="row-cell-x" v-html="crc16(value['orderid'])"> </td>
                                 </tr>
                             </tbody>
                         </table>
-                        <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange"></v-pagination>
+                            <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
-                            <dd>1.龙虎榜活动时间为每周五10点至22点。</dd>
-                            <dd>2.活动时间内参与游戏且投入指数排名1-10名和1名幸运用户（活动时间内玩游戏10局以上的用户中随机抽取）将获得一定的奖励（从奖池中提取5%，按排名分配）。</dd>
-                            <dd>3.系统会根据活动结束后最终排名发放奖励（自动入账）。</dd>
-                            <dd>注：投入指数是指活动期间的投入指数。指数相同情况下，系统根据用户活跃度自动排名（即不会有并列名次）。</dd>
+                                <dd>1.幸运周日活动，每周日0:00点至23:59，每期投放奖励额度5500GXC。</dd>
+                                <dd>2.每次投入不小于1GXC都会获得一个唯一的ID字符串(投入时的时间与平台流水自增ID拼接而成的字符串)，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                                <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
+                                <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
+                                <dd>5.当期奖励未分完或流奖，则剩余奖励加入下期活动。</dd>
+                                <dd>奖励分配方式：每次投入N都会获得一个ID，1GXC<=N<10GXC的ID为第一类，10GXC<=N<100GXC为第二类，N=100GXC为第三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享总奖励额度的10/11，第一类中奖ID分享总奖励额度的1/11，如果没有第二类中奖，则第一类ID如果小于12个，则每个ID独享总奖励额度的1/11，否则，则所有ID共同分享所有奖励；</dd> 
                         </dl>
                     </div>
                 </div>
             </div>
-        </div>
+            </div> <!--文字-->
 
-        <!--文字-->
         <div class="quiz-pop" style="display:none;" v-show="isShowPoptip">
             <div class="g-popwp">
                 <div class="g-pop-main">
