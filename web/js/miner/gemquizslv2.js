@@ -727,7 +727,7 @@
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                         self.isShowWaitCut = false;
-                                        // oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         // self.timeLft = data.left;
                                         self.isTimeDown = true;
                                         // self.timeDown(data.left);
@@ -741,7 +741,7 @@
                                         self.isTimeDown = false;
                                         self.isShowWaitCut = true;
                                         /*循环状态直到状态2*/
-                                        // oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         break;
                                     case 2:
                                     case 3:
@@ -778,7 +778,7 @@
                                         }
                                         break;
                                     case - 1:
-                                        // oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
                                         break;
                                     default:
                                         self.popTip(ret.body.rd);
@@ -1521,7 +1521,7 @@
         });
 
 
-        // mainCon.dataRender(mainCon.completeLoading);
+        mainCon.dataRender(mainCon.completeLoading);
         mainCon.isShowSharePop = false;
     })();
 
