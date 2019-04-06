@@ -213,18 +213,18 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 /** 充值 **/
 .quiz-pay-page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; top: 0; width: 750px; height: 100%; background-color: rgba(0, 0, 0, .5); }
 .quiz-pay-page p { color: #000000; }
-.pay-pop-box { position: absolute; top: 40%; left: 50%; width: 620px; height: 440px; -webkit-transform: translate(-50%,-50%); background-color: #ffffff; border-radius: 10px; }
-.pay-title { width: 100%; height: 80px; background-color: #f5f5f5; border-radius: 20px 20px 0 0; }
-.pay-title p { width: 100%; height: 100%; font-size: 36px; text-align: center; line-height: 80px; }
-.pay-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
-.pay-type-box { padding: 0 20px; width: calc(100% - 40px); height: 80px; border-bottom: 1px solid #ebebeb; font-size: 32px; }
-.pay-name { float: left; width: 160px; height: 80px; line-height: 80px; }
-.pay-select { float: left; width: calc(100% - 160px); height: 80px; line-height: 80px; text-align: right; }
-.pay-num-box { width: calc(100% - 40px); height: 80px; padding: 0 20px; margin-top: 20px; }
-.pay-num-box p { font-size: 36px; text-align: center; line-height: 80px; }
-.num-box { height: 68px; float: left; }
-.num-pay { width: 100%; border: 1px solid #ee5b18; }
-.num-add { width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.num-pay input { display: inline-block; height: 100%; width: 100%; font-size: 32px; }
-.num-jian { width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.pay-btn { margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 80px; background-color: tomato; border: none; outline: none; color: #ffffff; font-size: 36px; border-radius: 20px; }
+.quiz-pay-page .pay-pop-box { position: absolute; top: 40%; left: 50%; width: 620px; height: 440px; -webkit-transform: translate(-50%,-50%); background-color: #ffffff; border-radius: 10px; }
+.quiz-pay-page .pay-title { width: 100%; height: 80px; background-color: #f5f5f5; border-radius: 20px 20px 0 0; }
+.quiz-pay-page .pay-title p { width: 100%; height: 100%; font-size: 36px; text-align: center; line-height: 80px; }
+.quiz-pay-page .pay-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
+.quiz-pay-page .pay-type-box { padding: 0 20px; width: calc(100% - 40px); height: 80px; border-bottom: 1px solid #ebebeb; font-size: 32px; }
+.quiz-pay-page .pay-name { float: left; width: 160px; height: 80px; line-height: 80px; }
+.quiz-pay-page .pay-select { float: left; width: calc(100% - 160px); height: 80px; line-height: 80px; text-align: right; }
+.quiz-pay-page .pay-num-box { width: calc(100% - 40px); height: 80px; padding: 0 20px; margin-top: 20px; }
+.quiz-pay-page .pay-num-box p { font-size: 36px; text-align: center; line-height: 80px; }
+.quiz-pay-page .num-box { height: 68px; float: left; }
+.quiz-pay-page .num-pay { height: 80px; border-radius: 4px; border: 1px solid rgba(204, 204, 204, 1); width: 100%; }
+.quiz-pay-page .num-add { width: calc(12% - 2px); border: 1px solid #ee5b18; }
+.quiz-pay-page .num-pay input { display: inline-block; height: 100%; width: 100%; font-size: 32px; }
+.quiz-pay-page .num-jian { width: calc(12% - 2px); border: 1px solid #ee5b18; }
+.quiz-pay-page .pay-btn { height: 80px; border-radius: 4px; border: 1px solid rgba(204, 204, 204, 1); background-color: rgba(116, 146, 255, 1); margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 80px; outline: none; color: #ffffff; font-size: 36px; }

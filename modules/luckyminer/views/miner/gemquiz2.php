@@ -483,6 +483,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid">
                     <div class="quiz-pop-result">
+                        <div class="title gtitle"></div>
+
                         <h1>开奖结果</h1>
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
@@ -503,6 +505,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid g-pop-main-mid-noget ">
                     <div class="quiz-pop-result">
+                        <div class="title ntitle"></div>
+
                         <h1>开奖结果</h1>
 
                         <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>

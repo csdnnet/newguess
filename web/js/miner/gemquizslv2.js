@@ -153,7 +153,7 @@
             isShowLoading: false,
             isShowHelpHint: false,
             isShowGetGemPop: false,
-            isShowNGetGemPop: false,
+            isShowNGetGemPop: true,
             isShowWaitCut: false,
             isShowCountDown: false,
             isShowPoptip: false,
@@ -1181,12 +1181,12 @@
                     case 0:
                         // this.getPep();
                         this.isShowGetGemPop = false;
-                        this.isShowNGetGemPop = false;
+                        // this.isShowNGetGemPop = false;
                         this.isShowCountDown = true;
                         break;
                     case 1:
                         this.isShowGetGemPop = false;
-                        this.isShowNGetGemPop = false;
+                        // this.isShowNGetGemPop = false;
                         this.isShowCountDown = false;
                         break;
                     case 2:
@@ -1529,7 +1529,7 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var fps = 30;
+        var fps = 15;
         var now;
         var then = Date.now();
         var interval = 1000 / fps;
