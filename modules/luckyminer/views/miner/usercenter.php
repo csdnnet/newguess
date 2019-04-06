@@ -45,14 +45,15 @@ if (YII_ENV_DEV) {
             .quiz{ width:750px; height:100%; overflow-y:auto; display: block; background-size:100%;}
             .quiz-pop{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:1002;}
             .quiz-center{ background-color: rgba(244, 244, 244, 1); }
-            .quiz-center-avatar{ width: 750px; height: 334px; background-color: #fff; }
-            .quiz-avatar-box{width: 100%;height: 100%;}
-            .quiz-avatar-box .quiz-avatar{width: 137px;height: 137px;padding-top: 68px;margin: 0 auto;}
+            .quiz-center-avatar{ width: 750px; height: 390px; background-color: #fff; }
+            .quiz-center-avatar .title { font-size: 30px; color: rgba(255, 255, 255, 1); position: absolute; width: 100%; text-align: center; top: 40px; }
+            .quiz-avatar-box{width: 100%;height: 100%; background: url(/img/gem/bg_3.png?v=2) no-repeat; background-size: 100%; }
+            .quiz-avatar-box .quiz-avatar{width: 200px;height: 200px;padding-top: 95px; margin: 0 auto;}
             .quiz-name{text-align: center;height: 100px;margin-top: 20px;font-size: 30px;color: #000;}
             .quiz-per-box{ margin-top: 30px; width: 750px; height: 331px; background-color: #fff; }
             .quiz-per-ul{ width: calc(100% );height: 100%;}
             .quiz-per-ul li{ width: calc(100% - 40px); height: 110px; border-bottom: 1px solid #9aa2a9; padding: 0 20px; }
-            .quiz-per-ul li span{position: relative;top: -20px;left: 80px;font-size: 36px;}
+            .quiz-per-ul li span{position: relative; top: -20px; left: 80px;font-size: 30px; color: rgba(51, 51, 51, 1)}
             .quiz-img-icon{position: relative;left: 10px;top: 30px;height: 50px;width: 50px;}
             .quiz-per-ul li:nth-child(5){ border-bottom: none; }
             .quiz-arrow {display: inline-block;float: right;background-image: url(/img/miner/usercenter/per_jt.png);margin-right: 20px;margin-top: -5px;background-size:100%;height: 30px;width: 30px;}
@@ -139,6 +140,7 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
             <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
             <div class="quiz quiz-center" id='per-center' style="display: none;" v-show="isShowPerCenter">
                 <div class="quiz-center-avatar">
+                    <div class="title">个人中心</div>
                     <div class="quiz-avatar-box">
                         <img class="quiz-avatar" id="avator" v-bind:src="avator" />
                         <p class="quiz-name" id="nickname" v-html="nickname">用户名</p>
@@ -156,28 +158,28 @@ echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
                         </li>-->
                         <li id="btn_openver" @click="isShowVerPop=true">
                             <a>
-                                <img class="quiz-img-icon" src="/img/miner/usercenter/per_ver.png" />
+                                <img class="quiz-img-icon" src="/img/gem/per_ver.png" />
                                 <span>算法验证</span>
                                 <i class="quiz-arrow"></i>
                             </a>
                         </li>
 <!--                        <li id="btn_openmy" @click="showUserHistoryPop">
                             <a >
-                                <img class="quiz-img-icon" src="/img/miner/usercenter/per_account.png" />
+                                <img class="quiz-img-icon" src="/img/gem/per_account.png" />
                                 <span>参与详情</span>
                                 <i class="quiz-arrow"></i>
                             </a>
                         </li>-->
                         <li id="btn_openshare" @click="showSharedPop">
                             <a >
-                                <img class="quiz-img-icon" src="/img/miner/usercenter/per_invite.png" />
+                                <img class="quiz-img-icon" src="/img/gem/per_invite.png" />
                                 <span>我的邀请</span>
                                 <i class="quiz-arrow"></i>
                             </a>
                         </li>
                         <li id="btn_openwithdrawpop" @click="isShowWithdrawPop = true">
                             <a >
-                                <img class="quiz-img-icon" src="/img/miner/usercenter/per_withdraw.png" />
+                                <img class="quiz-img-icon" src="/img/gem/per_withdraw.png" />
                                 <span>提现</span>
                                 <i class="quiz-arrow"></i>
                             </a>
