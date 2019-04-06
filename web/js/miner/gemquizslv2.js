@@ -99,6 +99,7 @@
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
             activeIdList: {},
+            isJoin: false,
 
             startBlockNum: 0,
             curBlockNum: 0,
@@ -153,7 +154,7 @@
             isShowLoading: false,
             isShowHelpHint: false,
             isShowGetGemPop: false,
-            isShowNGetGemPop: true,
+            isShowNGetGemPop: false,
             isShowWaitCut: false,
             isShowCountDown: false,
             isShowPoptip: false,
@@ -1181,12 +1182,12 @@
                     case 0:
                         // this.getPep();
                         this.isShowGetGemPop = false;
-                        // this.isShowNGetGemPop = false;
+                        this.isShowNGetGemPop = false;
                         this.isShowCountDown = true;
                         break;
                     case 1:
                         this.isShowGetGemPop = false;
-                        // this.isShowNGetGemPop = false;
+                        this.isShowNGetGemPop = false;
                         this.isShowCountDown = false;
                         break;
                     case 2:
@@ -1206,8 +1207,10 @@
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
+                        this.isJoin = true;
                     } else {
                         this.textTipResult = '真可惜，您没有参与本局游戏';
+                        this.isJoin = false;
                     }
                     this.isShowNGetGemPop = true;
                     this.isShowGetGemPop = false;

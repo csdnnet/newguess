@@ -483,7 +483,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid">
                     <div class="quiz-pop-result">
-                        <div class="title gtitle"></div>
+                        <div class="title gtitle">恭喜</div>
 
                         <h1>开奖结果</h1>
 
@@ -505,7 +505,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid g-pop-main-mid-noget ">
                     <div class="quiz-pop-result">
-                        <div class="title ntitle"></div>
+                        <div class="title ntitle" v-text="isJoin?'谢谢参与':'没有参与'">谢谢参与</div>
 
                         <h1>开奖结果</h1>
 
