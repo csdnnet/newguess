@@ -85,7 +85,7 @@ class WeekendController extends SiteController {
         $ret    = ['r' => -99, 'rd' => 'failed'];
         if ($userid) {
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
@@ -120,7 +120,7 @@ class WeekendController extends SiteController {
         $ret    = ['r' => -99, 'rd' => 'failed'];
         if ($userid) {
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
