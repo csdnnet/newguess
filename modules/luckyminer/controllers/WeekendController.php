@@ -89,11 +89,22 @@ class WeekendController extends \app\modules\lucky\controllers\SiteController {
             if (!$frequency) {
                 return ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             }
+            $cache = Yii::$app->redisCache;
+            $key   = __METHOD__ . "_award_amount";
+            $award = $cache->get($key);
+            if (!$award) {
+                $award = LotteryList::getDb()->createCommand("select total_award from " . LotteryList::tableName()
+                                . " where status<" . LotteryList::LOTTERY_STATUS_SETTLEMENTEND . " order by date desc limit 1")->queryOne();
+                if ($award) {
+                    $cache->set($key, $award, YII_ENV_DEV ? 3 : 60);
+                }
+            }
+
             $r = LotteryList::isWorking();
             if (!$r) {
-                return ['r' => -1, 'rd' => '活动未开始'];
+                return ['r' => -1, 'rd' => '活动未开始', 'data' => ['award' => $award['total_award']]];
             }
-            return ['r' => 0, 'rd' => 'OK'];
+            return ['r' => 0, 'rd' => 'OK', 'data' => ['award' => $award['total_award']]];
         }
         return $ret;
     }
