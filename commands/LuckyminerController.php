@@ -74,7 +74,7 @@ class LuckyminerController extends Controller {
      * @return boolean
      */
     public function getBlockId() {
-        return $this->eosservice->setFreshBlockId();
+        return $this->eosservice->getFreshBlockId();
     }
 
     /**
