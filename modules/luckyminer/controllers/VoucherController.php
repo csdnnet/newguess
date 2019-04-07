@@ -218,7 +218,7 @@ class VoucherController extends SiteController {
         $ret    = ['r' => -99, 'rd' => 'failed'];
         if ($userid) {
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
@@ -227,7 +227,7 @@ class VoucherController extends SiteController {
             if (!$r) {
                 return ['r' => -1, 'rd' => '活动未开始'];
             }
-            $has = VoucherList::getVoucherByUserId($user_id, $crypto);
+            $has = VoucherList::getVoucherByUserId($userid, $crypto);
             if (!$has) {
                 return ['r' => 0, 'rd' => 'OK'];
             }
@@ -247,17 +247,16 @@ class VoucherController extends SiteController {
         $ret    = ['r' => -99, 'rd' => 'failed'];
         if ($userid) {
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $crypto  = CUtil::getRequestParam('default', 'crypto', 0);
-            $list    = VoucherList::getListByUserId($user_id, $crypto);
+            $list    = VoucherList::getListByUserId($userid, $crypto);
             $can_use = VoucherList::dateUsed($user_id, $crypto) ? 0 : 1;
             if (!$can_use) {
                 $time    = time();
-                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and crypto='{$crypto}' and status=0 and expire>" . $time;
+                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$userid} and crypto='{$crypto}' and status=0 and expire>" . $time;
                 $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                 if ($history && count($history) > 0) {
                     $can_use = 1;
@@ -279,14 +278,13 @@ class VoucherController extends SiteController {
         $ret    = ['r' => -99, 'rd' => 'failed'];
         if ($userid) {
             $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
+            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $crypto = CUtil::getRequestParam('default', 'crypto', 0);
-            $result = VoucherList::getVoucher($user_id, $crypto);
-            $has    = VoucherList::getVoucherByUserId($user_id, $crypto);
+            $result = VoucherList::getVoucher($userid, $crypto);
+            $has    = VoucherList::getVoucherByUserId($userid, $crypto);
             if ($result) {
                 return ['r' => 0, 'rd' => 'OK', 'voucher' => $has];
             } else {
