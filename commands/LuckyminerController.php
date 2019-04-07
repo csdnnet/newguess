@@ -301,6 +301,14 @@ class LuckyminerController extends Controller {
                                 $sql       = "select crypto,sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}   group by crypto";
                                 $allcost   = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                                 $resultmul = [];
+
+                                $support_list = TGuessJewel::supportCryptoList();
+                                if ($support_list) {
+                                    foreach ($support_list as $crypto) {
+                                        $resultmul[$crypto] = $lastguessJewel["mul{$resultboxid}"];
+                                    }
+                                }
+
                                 foreach ($allcost as $value) {
                                     $crypto       = $value['crypto'];
                                     $sumbox       = $value['sumbox'];
