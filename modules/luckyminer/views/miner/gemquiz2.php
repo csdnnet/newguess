@@ -125,31 +125,43 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <ul class="handler-list wbox" style="display: ;">
                     <li class="redgem" :class="{ actived: (myturn[1] !== 0), 'jewelbg-on': (typeId === 1) }" @click="chooseGems(1)">
                         <!-- icon -->
-                        <a class="jewelbg"><i class="i-jewel i-jewel-red"></i></a>
-                        <p>猜中赚<span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
                         <div class="bet-num" v-text="myturn[1]"></div>
+                        <a class="jewelbg">
+                            <i class="i-jewel i-jewel-red"></i>
+                            <i class="i-jewel-bg"></i>
+                        </a>
+                        <p>猜中赚<span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
 
                         <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
                     <li class="greengem" :class="{ actived: (myturn[2] !== 0), 'jewelbg-on': (typeId === 2) }" @click="chooseGems(2)">
-                        <a class="jewelbg"><i class="i-jewel i-jewel-green"></i></a>
-                        <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
                         <div class="bet-num" v-text="myturn[2]"></div>
+                        <a class="jewelbg">
+                            <i class="i-jewel i-jewel-green"></i>
+                            <i class="i-jewel-bg"></i>
+                        </a>
+                        <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
 
                         <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                         </div>
                     </li>
                     <li class="bluegem" :class="{ actived: (myturn[3] !== 0), 'jewelbg-on': (typeId === 3) }" @click="chooseGems(3)">
-                        <a class="jewelbg"><i class="i-jewel i-jewel-blue"></i></a>
-                        <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
                         <div class="bet-num" v-text="myturn[3]"></div>
+                        <a class="jewelbg">
+                            <i class="i-jewel i-jewel-blue"></i>
+                            <i class="i-jewel-bg"></i>
+                        </a>
+                        <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
 
                         <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                     </li>
                     <li class="purplegem" :class="{ actived: (myturn[4] !== 0), 'jewelbg-on': (typeId === 4) }" @click="chooseGems(4)">
-                        <a class="jewelbg"><i class="i-jewel i-jewel-purple"></i></a>
-                        <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
                         <div class="bet-num" v-text="myturn[4]"></div>
+                        <a class="jewelbg">
+                            <i class="i-jewel i-jewel-purple"></i>
+                            <i class="i-jewel-bg"></i>
+                        </a>
+                        <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
 
                         <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
                         </div>
@@ -348,8 +360,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <!--自动下注弹窗-->
         <div class="quiz-pop autoinfopop" style="display:none;" v-show="showAutoInfo">
             <div class="g-popwp">
-                <div class="g-pop-main-big-tit">
-                    <h1>自动投入确认</h1>
+                <div class="g-pop-main-big-tit g-pop-main-autoturn">
+                    <h1>自动投注</h1>
                     <div class="settings">
                         <p>自动投入信息：(单位GXC)</p>
                         <div class="vals">
@@ -382,7 +394,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             </label>
                         </div>
                     </div>
-                    <ul class="quiz-help-list">
+                    <ul class="help-list">
                         <li>1.单项设置最低投入0.5，最高100，请慎重设置。 </li>
                         <li>2.单项超过最高限制，则按最高限额处理，请注意。 </li>
                         <li>3.自动投入开启后，优惠券将无法使用。 </li>
@@ -399,8 +411,8 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <!--帮助-->
         <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
             <div class="g-popwp">
-                <div class="g-pop-main-big-tit">
-                    <h1>玩法说明</h1>
+                <div class="g-pop-main-big-tit g-pop-main-help">
+                    <h1>投注说明</h1>
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
@@ -439,7 +451,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main g-pop-share">
                     <div>
                         <p class="ctr g-pop-share-title">您的邀请码</p>
-                        <p class="ctr g-pop-share-code" style="margin: 25px 0;">¥
+                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;">¥
                             <?php echo $code; ?>¥</p>
 
                     </div>
@@ -471,16 +483,18 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid">
                     <div class="quiz-pop-result">
-                        <h1>恭喜您，中奖啦<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                        <div class="title gtitle">恭喜</div>
 
-                        <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                        <h1>开奖结果</h1>
+
+                        <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
 
-                        <p>(GXC链上处理将在3s左右自动入账)</p>
+                        <p style="color: rgba(255, 255, 255, 0.7)">(GXC链上处理将在3s左右自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
-                        <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
+                        <p class="quiz-nextgame" @click="hideGetGemPop">下一局马上开始 ></p>
                     </div>
                 </div>
             </div>
@@ -491,14 +505,16 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main-mid g-pop-main-mid-noget ">
                     <div class="quiz-pop-result">
-                        <h1>本局结果<span class="close-btn" @click="hideGetGemPop">×</span></h1>
+                        <div class="title ntitle" v-text="isJoin?'谢谢参与':'没有参与'">谢谢参与</div>
 
-                        <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/miner/gemquiz/icon_guess' + result + '.png?v=2)'}"></i></div>
+                        <h1>开奖结果</h1>
+
+                        <div class="imgbox-4"><i class="pitypic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2 v-text="textTipResult">很遗憾，您没有获得收益</h2>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
-                        <p class="quiz-nextgame">下一局马上开始<span>.</span><span>.</span><span>.</span></p>
+                        <p class="quiz-nextgame" @click="hideGetGemPop">下一局马上开始 ></p>
                     </div>
                 </div>
             </div>

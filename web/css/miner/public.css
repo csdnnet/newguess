@@ -34,25 +34,24 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 
 .g-pop, .g-alpha-pop { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000; }
 .g-pop { background-color: rgba(0,0,0,.6); -webkit-transform: translateZ(0); }
-.g-popwp { margin: 0 auto; width: 750px; }
+.g-popwp { margin: 0 auto; width: 750px; background-color: rgba(0, 0, 0, 0.3);  }
 
 .g-pop-iframe { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1000; }
 .pay-iframe { display: block; width: 100%; height: 100%; }
 
 .g-pop-main, .g-pop-main-big, .g-pop-main-big-tit, .g-pop-main-mid, .g-pop-main-mid-var, .g-pop-main-mid-tit, .g-pop-main-big-th, .g-pop-rank { position: absolute; left: 50%; top: 50%; -webkit-transform: translate(-50%,-50%); font-size: 24px; background-repeat: no-repeat; background-size: 100%; }
 .g-pop-main { min-width: 500px; min-height: 280px; background-color: rgba(255, 255, 255, 1); }
-.g-pop-main-mid { width: 480px; height: 562px; background: linear-gradient(225deg,rgba(252,215,208,1),rgba(181,33,233,1),rgba(85,39,200,1)); border-radius: 26px; }
-.g-pop-main-mid-noget { background: linear-gradient(225deg,rgba(252,215,208,1),rgba(153,153,153,1),rgba(102,102,102,1)); }
+.g-pop-main-mid { width:490px; height:580px; background:linear-gradient(0deg,rgba(80,166,255,1),rgba(114,86,255,1)); border-radius:20px; }
 .g-pop-main-mid-tit { width: 445px; height: 457px; background-image: url(/img/miner/public/pop_midtitbg.png?v=1); }
 .g-pop-main-mid-var { width: 540px; height: 860px; background-color: #999999; border-radius: 20px; }
 .g-pop-main-mid-var-h { width: 540px; height: 600px; }
 .g-pop-main-big { width: 473px; height: 588px; background-image: url(/img/miner/public/pop_bigtxtbg.png?v=1); }
-.g-pop-main-big-tit { width: 650px; height: 1000px; background-color: rgba(255, 255, 255, 1); }
-.g-pop-main-big-tit h1, .g-pop-main-mid-tit h1, .g-pop-main-mid-var h1 { height: 70px; line-height: 70px; font-size: 34px; text-align: center; color: rgba(78, 146, 247, 1); }
+.g-pop-main-big-tit { width: 650px; height: 1000px; background-color: rgba(255, 255, 255, 1); border-radius: 20px; }
+.g-pop-main-big-tit h1, .g-pop-main-mid-tit h1, .g-pop-main-mid-var h1 { height: 70px; line-height: 70px; font-size: 30px; text-align: center; color: rgba(255, 255, 255, 1); }
 .g-pop-main-big-th { width: 467px; height: 604px; background-image: url(/img/miner/public/pop_bg.png?v=1); }
 .g-pop-main-big-th h1 { height: 60px; font-weight: bold; line-height: 60px; font-size: 30px; text-align: center; color: #ffffff; letter-spacing: 2px; color: #555147; }
 .g-pop-main-big-th h1 span { font-weight: normal; font-size: 24px; }
-.g-popbtn { position: relative; text-align: center; margin: 20px 0; }
+.g-popbtn { position: relative; text-align: center; margin: 40px 0; }
 .g-close { position: absolute; top: 26px; right: 26px; width: 30px; height: 30px; overflow: hidden; background: url(/img/miner/gemquiz/pop_close2.png?v=1) no-repeat; background-size: 100%; }
 
 .g-pop-txt { position: relative; box-sizing: border-box; padding: 20px 20px 10px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; min-height: 190px; word-break: break-all; }
@@ -72,7 +71,7 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 	51%, 75% { opacity: 1; } }
 .g-pop-text { position: relative; box-sizing: border-box; padding: 20px 50px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; height: 100%; word-break: break-all; }
 
-.btn { display: inline-block; vertical-align: middle; margin: 0 10px; border-radius: 6px; width: 150px; height: 54px; background-color: rgba(78, 146, 247, 1); line-height: 54px; font-size: 22px; color: #ffffff; text-align: center; letter-spacing: 2px; }
+.btn { display: inline-block; vertical-align: middle; margin: 0 10px; border-radius: 4px; width: 230px; height: 70px; background-color: rgba(116, 146, 255, 1); line-height: 70px; font-size: 30px; color: #ffffff; text-align: center; letter-spacing: 2px; }
 .btn-1 { background-position: 0 -250px; }
 .btn-1:active { background-position: 0 -325px; }
 .btn-2 { background-position: 0 -400px; }
@@ -92,12 +91,8 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 .i-crystal { background-position: -163px -338px; }
 .i-miyin { background-position: -163px -500px; }
 
-.imgbox-3, .imgbox-4 { position: relative; margin: 0 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; width: 444px; height: 289px; }
-.imgbox-3 { background: url(/img/miner/public/bg_pitybox.png?v=1) no-repeat; background-size: 100%; }
-.imgbox-4 { background: url(/img/miner/public/bg_pitybox.png?v=1) no-repeat; background-size: 100%; }
-.crystalpic, .miyinpic { display: block; margin: 0 auto; width: 100%; height: 100%; background: url(/img/miner/public/crystal.png?v=1) no-repeat; background-size: 100px; background-position: center; }
+
 .miyinpic { background-image: url(/img/miner/gemquiz/icon_guess1.png?v=1); }
-.pitypic { display: block; margin: 0 auto; width: 100%; height: 100%; background: url(/img/miner/public/emo_pity.png?v=1) no-repeat; background-size: 100px; background-position: center; }
 
 .g-pop-bigtxt { position: absolute; left: 50%; top: 50%; -webkit-transform: translate(-50%,-50%); box-sizing: border-box; padding: 20px; width: 461px; height: 589px; background: url(/img/miner/public/popbg_bigtxt.png?v=1) no-repeat; background-size: 100%; }
 .g-pop-bigtxt .g-close { right: 26px; top: 26px; }
@@ -218,18 +213,18 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 /** 充值 **/
 .quiz-pay-page { position: absolute; left: 0; right: 0; top: 0; bottom: 0; top: 0; width: 750px; height: 100%; background-color: rgba(0, 0, 0, .5); }
 .quiz-pay-page p { color: #000000; }
-.pay-pop-box { position: absolute; top: 40%; left: 50%; width: 620px; height: 440px; -webkit-transform: translate(-50%,-50%); background-color: #ffffff; border-radius: 10px; }
-.pay-title { width: 100%; height: 80px; background-color: #f5f5f5; border-radius: 20px 20px 0 0; }
-.pay-title p { width: 100%; height: 100%; font-size: 36px; text-align: center; line-height: 80px; }
-.pay-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
-.pay-type-box { padding: 0 20px; width: calc(100% - 40px); height: 80px; border-bottom: 1px solid #ebebeb; font-size: 32px; }
-.pay-name { float: left; width: 160px; height: 80px; line-height: 80px; }
-.pay-select { float: left; width: calc(100% - 160px); height: 80px; line-height: 80px; text-align: right; }
-.pay-num-box { width: calc(100% - 40px); height: 80px; padding: 0 20px; margin-top: 20px; }
-.pay-num-box p { font-size: 36px; text-align: center; line-height: 80px; }
-.num-box { height: 68px; float: left; }
-.num-pay { width: 100%; border: 1px solid #ee5b18; }
-.num-add { width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.num-pay input { display: inline-block; height: 100%; width: 100%; font-size: 32px; }
-.num-jian { width: calc(12% - 2px); border: 1px solid #ee5b18; }
-.pay-btn { margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 80px; background-color: tomato; border: none; outline: none; color: #ffffff; font-size: 36px; border-radius: 20px; }
+.quiz-pay-page .pay-pop-box { position: absolute; top: 40%; left: 50%; width: 620px; height: 440px; -webkit-transform: translate(-50%,-50%); background-color: #ffffff; border-radius: 4px; }
+.quiz-pay-page .pay-title { width: 100%; height: 80px; background-color: #f5f5f5; border-radius: 20px 20px 0 0; }
+.quiz-pay-page .pay-title p { width: 100%; height: 100%; font-size: 36px; text-align: center; line-height: 80px; }
+.quiz-pay-page .pay-title i { position: absolute; right: 0; top: 0; width: 80px; height: 80px; font-size: 36px; line-height: 80px; text-align: center; }
+.quiz-pay-page .pay-type-box { padding: 0 20px; width: calc(100% - 40px); height: 80px; border-bottom: 1px solid #ebebeb; font-size: 32px; }
+.quiz-pay-page .pay-name { float: left; width: 160px; height: 80px; line-height: 80px; }
+.quiz-pay-page .pay-select { float: left; width: calc(100% - 160px); height: 80px; line-height: 80px; text-align: right; }
+.quiz-pay-page .pay-num-box { width: calc(100% - 40px); height: 80px; padding: 0 20px; margin-top: 20px; }
+.quiz-pay-page .pay-num-box p { font-size: 36px; text-align: center; line-height: 80px; }
+.quiz-pay-page .num-box { height: 68px; float: left; }
+.quiz-pay-page .num-pay { height: 80px; border-radius: 4px; border: 1px solid rgba(204, 204, 204, 1); width: 100%; }
+.quiz-pay-page .num-add { width: calc(12% - 2px); border: 1px solid #ee5b18; }
+.quiz-pay-page .num-pay input { display: inline-block; height: 100%; width: 100%; font-size: 32px; }
+.quiz-pay-page .num-jian { width: calc(12% - 2px); border: 1px solid #ee5b18; }
+.quiz-pay-page .pay-btn { height: 80px; border-radius: 4px; border: 1px solid rgba(204, 204, 204, 1); background-color: rgba(116, 146, 255, 1); margin-top: 40px; margin-left: 20px; width: calc(100% - 40px); height: 80px; outline: none; color: #ffffff; font-size: 36px; }

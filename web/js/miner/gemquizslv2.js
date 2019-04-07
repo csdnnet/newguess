@@ -99,6 +99,7 @@
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
             activeIdList: {},
+            isJoin: false,
 
             startBlockNum: 0,
             curBlockNum: 0,
@@ -226,7 +227,7 @@
             this.getPep();
             this.initClipboard();
             this.initHashClipboard();
-            // this.dataRender();
+            this.dataRender();
 
             this.getHistory();
             // this.showRankPop();
@@ -1206,8 +1207,10 @@
                 if (genFloat(this.my) < 0.01) {
                     if (this.myturn[1] > 0.01 || this.myturn[2] > 0.01 || this.myturn[3] > 0.01 || this.myturn[4] > 0.01) {
                         this.textTipResult = '很遗憾，您没有获得收益';
+                        this.isJoin = true;
                     } else {
                         this.textTipResult = '真可惜，您没有参与本局游戏';
+                        this.isJoin = false;
                     }
                     this.isShowNGetGemPop = true;
                     this.isShowGetGemPop = false;
@@ -1518,7 +1521,7 @@
         });
 
 
-        // mainCon.dataRender(mainCon.completeLoading);
+        mainCon.dataRender(mainCon.completeLoading);
         mainCon.isShowSharePop = false;
     })();
 
@@ -1529,7 +1532,7 @@
     function animation(ele, imgArr) {
         var index = 0;
         var imgsLen = imgArr.length;
-        var fps = 30;
+        var fps = 15;
         var now;
         var then = Date.now();
         var interval = 1000 / fps;
@@ -1544,7 +1547,7 @@
             if (delta > interval) {
                 then = now - (delta % interval);
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(imgArr[index], 0, 0);
+                ctx.drawImage(imgArr[index], 0, 0, canvas.width, canvas.height);
                 // ele.style.backgroundImage = 'url(' + imgArr[index].src + ')';
                 index++;
                 if (index >= imgsLen) {
