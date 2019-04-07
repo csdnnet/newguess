@@ -319,7 +319,7 @@ class LuckyminerController extends Controller {
 
                                     $mul = $lastguessJewel["mul{$resultboxid}"]; //设定返奖倍数
                                     if ($targetcose > 0 && $targetcose > ( $systemincome * 0.8)) {//返奖达到80%上限
-                                        $mul = ($systemincome * 0.8) / $allcost['sumbox']; //调整返奖倍数
+                                        $mul = ($systemincome * 0.8) / $targetcose; //调整返奖倍数
                                     }
                                     $mul                = round($mul, 4);
                                     $this->log(date('H:i:s') . " \t" . ($step++) . " 设定{$crypto}返奖倍数{$mul}\n");
