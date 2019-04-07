@@ -178,7 +178,7 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function result($token, $crypto, $tx_id, $total_amount) {
+    public static function result($token, $crypto, $total_amount) {
         if (YII_ENV_DEV) {
             return [
                 'r'    => 0,
@@ -189,6 +189,7 @@ class PlatformApi {
                 ]
             ];
         }
+        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/result";
@@ -210,7 +211,8 @@ class PlatformApi {
             $info = json_decode($info, true);
             if (isset($info['status_code']) && $info['status_code'] == 0) {
                 $data = [
-                    'balance' => $info['balance']
+                    'balance' => $info['balance'],
+                    'tx_id'   => $tx_id
                 ];
             }
             return [
@@ -277,7 +279,7 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function refund($token, $crypto, $tx_id) {
+    public static function refund($token, $crypto) {
         if (YII_ENV_DEV) {
             return [
                 'r'    => 0,
@@ -288,6 +290,7 @@ class PlatformApi {
                 ]
             ];
         }
+        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/getUserBalance";
@@ -306,7 +309,8 @@ class PlatformApi {
             $info = json_decode($info, true);
             if (isset($info['status_code']) && $info['status_code'] == 0) {
                 $data = [
-                    'balance' => $info['balance']
+                    'balance' => $info['balance'],
+                    'tx_id'   => $tx_id
                 ];
             }
             return [
@@ -342,6 +346,7 @@ class PlatformApi {
                 ]
             ];
         }
+        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/bonusaward";
@@ -365,7 +370,8 @@ class PlatformApi {
             $info = json_decode($info, true);
             if (isset($info['status_code']) && $info['status_code'] == 0) {
                 $data = [
-                    'balance' => $info['balance']
+                    'balance' => $info['balance'],
+                    'tx_id'   => $tx_id
                 ];
             }
             return [
