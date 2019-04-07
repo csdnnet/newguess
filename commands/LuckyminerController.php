@@ -590,7 +590,7 @@ class LuckyminerController extends Controller {
         $startmem = memory_get_usage();
         $time     = time();
         $pid      = getmypid();
-        $logfile  = "/data/logs/" . self::GAME_NAME . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
+        $logfile  = "/data/logs/" . basename(__FILE__) . "_settlement_" . date("Ymd") . "_" . $pid . ".log";
 
         $console = system('ps -ef|grep php|grep -w luckyminer/settlement|wc -l');
         $count   = intval($console);
