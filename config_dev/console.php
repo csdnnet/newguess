@@ -36,7 +36,7 @@ $config = [
 //            'redis' => 'redis'
 //        ),
         'log'              => [
-            'traceLevel'    => YII_DEBUG ? 3 : 0,
+            'traceLevel'    => 3,
             'flushInterval' => 10,
             'targets'       => [
                 [

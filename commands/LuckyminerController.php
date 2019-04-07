@@ -560,6 +560,7 @@ class LuckyminerController extends Controller {
                     CUtil::writeLog(__FUNCTION__, 99, '游戏出现异常：' . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                     $str = date('H:i:s') . " \t" . ($step++) . '游戏异常退出' . json_encode($ex->getMessage());
                     $this->log($str);
+                    throw $ex;
                     break;
                 }
             } else {
