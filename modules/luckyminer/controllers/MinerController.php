@@ -49,9 +49,9 @@ class MinerController extends SiteController {
         if ($access_token) {
             $info = PlatformApi::authorization($access_token, $crypto);
             if ($info && $info['r'] == 0) {
-                $user = TGameUser::getGameUserInfoByAccount($info['user_id']);
+                $user = TGameUser::getGameUserInfoByAccount($info['data']['user_id']);
                 if (!$user) {
-                    TGameUser::updateGameUser($info['user_id'], $shared);
+                    TGameUser::updateGameUser($info['data']['user_id'], $shared);
                 }
                 $cache->set($access_token, $info['data'], 7 * 24 * 60 * 60);
                 Yii::$app->response->cookies->add(new \yii\web\Cookie([
