@@ -31,29 +31,51 @@
         getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getweekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getweekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
+        getResultByHash: "/" + gamename + "/miner/result" + interfaceDebug, //根据区块hash获得开奖结果
+    };
+
+    var EOS_CONFIG = {
+        eosOptions: {},
+        eosTo: "luckyminers1",
+        getInfo: "/v1/chain/get_info",
     };
 
     var ConfigNodePool = [
         {
             protocol: "https",
-            host: "node1.gxb.io",
+            blockchain: "eos",
+            host: "www.eosbeijing.one",
             port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
         {
             protocol: "https",
-            host: "node15.gxb.io",
+            blockchain: "eos",
+            host: "mainnet.meet.one",
             port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
         {
             protocol: "https",
-            host: "node16.gxb.io",
+            blockchain: "eos",
+            host: "mainnet.eoscannon.io",
             port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
         },
-                // {
-                //     protocol: "https",
-                //     host: "node11.gxb.io",
-                //     port: 443,
-                // },
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "api-mainnet.starteos.io",
+            port: 80,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
+        {
+            protocol: "https",
+            blockchain: "eos",
+            host: "mainnet.eosio.sg",
+            port: 443,
+            chainId: "aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906",
+        },
     ];
     var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
@@ -67,7 +89,7 @@
         getNewBlockId: null,
         ranktimeDown: null,
         rankRefresh: null,
-        initGxcNodeWss: null,
+        initNodeWss: null,
     };
     var oNum = {
         reqErrDataRender: 0,
@@ -239,7 +261,7 @@
 
             this.getAwardStatus();
             this.getWeekWorking();
-            this.initGxcNodeWss();
+            this.initNodeWss();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -437,7 +459,7 @@
                     if (self.amount < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
-                        self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
+                        self.popTip('余额不足以支持下次自动投入');
                         return;
                     }
                     self.hasTapNum_auto = self.turnId;
@@ -544,18 +566,18 @@
                         console.log(err);
                     });
             },
-            gxcNodeWss: function () {
+            NodeWss: function () {
                 var self = this;
                 if ("WebSocket" in window) {
                     // 打开一个 web socket
-                    self.initGxcNodeWss();
+                    self.initNodeWss();
                 } else {
                     // 浏览器不支持 WebSocket
                     this.isNoSupportWs = true;
                     this.getNewBlockId();
                 }
             },
-            initGxcNodeWss: function () {
+            initNodeWss: function () {
                 var self = this;
                 var _curNodePoolIndex = curNodePoolIndex;
                 ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
@@ -572,23 +594,23 @@
                     self.curBlockNum = data.result.head_block_number;
                 };
                 ws.onclose = function () {
-                    self.catchGxcNodeErr();
+                    self.catchNodeErr();
                     if (_curNodePoolIndex != curNodePoolIndex) {
-                        self.initGxcNodeWss();
+                        self.initNodeWss();
                     }
                 };
                 ws.onerror = function () {
-                    self.catchGxcNodeErr();
+                    self.catchNodeErr();
                     if (_curNodePoolIndex != curNodePoolIndex) {
-                        self.initGxcNodeWss();
+                        self.initNodeWss();
                     }
                 }
                 ws.sendMsg = function () {
                     if (document.visibilityState == 'hidden') {
                         return;
                     }
-                    clearTimeout(oTimeout.initGxcNodeWss);
-                    oTimeout.initGxcNodeWss = setTimeout(ws.sendMsg, 1000);
+                    clearTimeout(oTimeout.initNodeWss);
+                    oTimeout.initNodeWss = setTimeout(ws.sendMsg, 1000);
                     ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
                 }
             },
@@ -599,15 +621,29 @@
                     return;
                 }
                 var reqStime = (new Date()).getTime();
-                self.$http.post(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + '/rpc', {"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1}, {timeout: 1000})
+                self.$http.get(NodePool[curNodePoolIndex].protocol + '://' + NodePool[curNodePoolIndex].host + EOS_CONFIG.getInfo, {}, { emulateJSON: true, timeout: 500 })
                     .then(function (res) {
-                            !nodePoolConfirm && self.colReqTime(reqStime);
-                            self.curBlockNum = res.body.result.head_block_number;
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
+                        !nodePoolConfirm && self.colReqTime(reqStime);
+                        console.log(nodePoolConfirm);
+                        self.curBlockNum = res.body.head_block_num;
+                        self.curBlockId = res.body.head_block_id;
+                        //当前区块大于开奖区块 也就是开奖阶段
+                        if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
+                            //如果当前没有开过奖
+                            if (!self.resultDist[self.roundId + '_' + self.turnId]) {
+                                if (self.waitCut) {
+                                    return;
+                                }
+                                self.waitCut = true;
+                                self.isShowWaitCut = false;
+                                self.getIdByBlockNum(self.openBlockNum);
+                            }
+                        }
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
-                            console.log('request newblockid err');
-                            oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 1000);
-                            self.catchGxcNodeErr();
+                        console.log('request newblockid err');
+                        oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
+                        self.catchEosNodeErr();
                     });
             },
             colReqTime(reqStime) {
@@ -639,14 +675,13 @@
                 nodePoolReqTime = [];
                 return resIndex;
             },
-            catchGxcNodeErr() {
+            catchEosNodeErr() {
                 curNodePoolErrNum++;
                 if (curNodePoolErrNum >= nodePoolErrMax) {
                     nodePoolConfirm = false;
                     curNodePoolErrNum = 0;
                     NodePool.splice(curNodePoolIndex, 1);
-                    if (NodePool.length === 0)
-                        NodePool = ConfigNodePool.concat();
+                    if (NodePool.length === 0) NodePool = ConfigNodePool.concat();
                     curNodePoolIndex = 0;
                 }
             },
@@ -669,8 +704,8 @@
                                             BlockCity.choosePay({
                                                 tradeNo: trade_no,
                                                 success: function () {
-                                                    self.getPep();  //支付成功刷新gxc数量
-                                                    self.popTip('充值' + value + 'GXC成功，链上处理可能会有3s延迟');
+                                                    self.getPep();  //支付成功刷新EOS数量
+                                                    self.popTip('充值' + value + 'EOS成功，链上处理可能会有3-6s延迟');
                                                     self.isShowRechargePop = false;
                                                     self.ischarging = false;
                                                 },
@@ -769,7 +804,7 @@
                                             /*根据开奖结果添加水晶样式*/
                                             self.gem();
                                             if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>GXC';
+                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>';
                                             } else {
                                                 self.textNotice = '上局无人猜中';
                                             }
@@ -839,7 +874,7 @@
                             var data = ret.body.data;
                             switch (ret.body.r) {
                                 case 0:
-                                    self.popTip('领取' + data.voucher.amount + 'GXC代金券成功，请到代金券列表查看');
+                                    self.popTip('领取' + data.voucher.amount + '代金券成功，请到代金券列表查看');
                                     self.getVoucherList();
                                     self.isShowCouponPop = false;
                                     break;
@@ -1010,7 +1045,7 @@
                 for (var i = 0; i < this.voucherList.length; i++) {
                     if (this.voucherList[i].status == 0) {
                         this.canUseVoucherCode = this.voucherList[i].code;
-                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + 'GXC代金券代替本次投入么？';
+                        this.textUseVoucherPoptip = '您确定使用' + this.voucherList[i].amount + '代金券代替本次投入么？';
                         return;
                     }
                 }
@@ -1495,8 +1530,44 @@
                 var crc = 0x0000;
                 for (var i = 0; i < val.length; i++) {
                     crc = crc_table[((crc >> 8) ^ val[i].charCodeAt())] ^ ((crc << 8) & 0x00FFFF);
-            }
+                }
                 return crc;
+            },
+            getResult(blockid) {
+                var self = this;
+                self.$http.post(oInterface.getResultByHash, {
+                    hash: blockid
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.setResult(data.result);
+                                break;
+                            default:
+                        }
+                        self.waitCut = false;
+                    },
+                        function (err) {
+                            self.waitCut = false;
+                        }
+                    );
+            },
+            setResult(result) {
+                this.resultDist[this.roundId + '_' + this.turnId] = result;
+                this.result = result;
+                this.my = this.getMy();
+                this.gem();
+            },
+            getIdByBlockNum(blockNum) {
+                var self = this;
+                blockNum = blockNum || 1;
+                islogin && window.eosClient.getBlock(blockNum).then(ret => {
+                    self.getResult(ret.id);
+                }).catch(error => {
+                    self.waitCut = true;
+                    console.error(error)
+                });
             },
         }
     });
@@ -1537,7 +1608,7 @@
             //     if (mainCon.isNoSupportWs) {
             //         mainCon.getNewBlockId();
             //     } else {
-            //         mainCon.initGxcNodeWss();
+            //         mainCon.initNodeWss();
             //     }
             // }
         });

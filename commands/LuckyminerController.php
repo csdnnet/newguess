@@ -167,7 +167,7 @@ class LuckyminerController extends Controller {
         $command->bindParam(":turnid", $turnid);
         $command->execute();
     }
-    
+
     public function gameWaiting($lastRoundConfig, &$step) {
         $bid         = $this->getBlockId();
         $this->log(date('H:i:s') . " \t" . ($step++) . " 准备2个区块时间\n");
@@ -304,7 +304,7 @@ class LuckyminerController extends Controller {
                                     $crypto       = $value['crypto'];
                                     $sumbox       = $value['sumbox'];
                                     $targetcose   = $sumbox * $lastguessJewel["mul{$resultboxid}"]; //返奖总额
-                                    $in           = \app\modules\luckyminer\models\TGameIncome::getIncome($crypto);
+                                    $in           = TGameIncome::getIncome($crypto);
                                     $systemincome = $in && isset($in['income']) ? $in['income'] : 0;
 
                                     //统计本局结果汇总
