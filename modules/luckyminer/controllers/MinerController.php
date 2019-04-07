@@ -65,8 +65,18 @@ class MinerController extends SiteController {
                     'httpOnly' => FALSE,
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
+                Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                    'name'     => "userId",
+                    'value'    => $user_id,
+                    'path'     => '/',
+                    'domain'   => Yii::$app->params['root_domain'],
+                    'expire'   => time() + 3600 * 24 * 7,
+                    'httpOnly' => FALSE,
+                    'secure'   => YII_ENV == "prod" ? true : false
+                ]));
                 $this->redirect("/luckyminer/miner/index");
             }
+            die("非法访问");
         }
         $user_id = $this->get_user_id();
         $code    = $user_id ? TGameUser::getSharedCodeByUserid($user_id) : false;
