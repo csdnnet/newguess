@@ -441,7 +441,7 @@ class LuckyminerController extends Controller {
                                             $sysincome    = ($income - $cost);
                                             if (!$cryptoincome) {
                                                 $sql = "insert into " . TGameIncome::tableName() . " (crypto,income,maxloss,outmax)value(:crypto,:income,0,0);";
-                                                TGameIncome::getDb()->createCommand($sql)->bindValues([':crypto' => $crypto, ':income' => $systemincome])->execute();
+                                                TGameIncome::getDb()->createCommand($sql)->bindValues([':crypto' => $crypto, ':income' => $sysincome])->execute();
                                             } else {
                                                 $outmax = floatval($cryptoincome['outmax']);
                                                 if ((floatval($cryptoincome['income']) + $sysincome) < floatval($cryptoincome['maxloss'])) {
