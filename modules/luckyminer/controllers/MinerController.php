@@ -376,7 +376,7 @@ class MinerController extends SiteController {
 
                     $consumeresult = PlatformApi::bet($token, $crypto, $money);
                     if ($consumeresult['r'] == 0) {
-                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['data']['tx_id']) ? $consumeresult['tx_id'] : '');
+                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['data']['tx_id']) ? $consumeresult['data']['tx_id'] : '');
                         if (!!$comresult) {
                             $comresult["box1"] = floatval($comresult["box1"]) + $id1;
                             $comresult["box2"] = floatval($comresult["box2"]) + $id2;
@@ -741,7 +741,7 @@ class MinerController extends SiteController {
                     'r'      => 0,
                     'rd'     => 'ok',
                     'crypto' => $crypto,
-                    'amount' => floor(floatval($asset['amount']) * 100) / 100
+                    'amount' => floor(floatval($asset['data']['balance']) * 100) / 100
                         ) : array('r' => -1, 'rd' => 'get failed！', 'amount' => 0, 'crypto' => $crypto);
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
