@@ -1668,7 +1668,6 @@
                 NodePool[curNodePoolIndex].protocol
             );
 
-
             scatter.getIdentity({
                 accounts: [NodePool[curNodePoolIndex]]
             }).then((res) => {

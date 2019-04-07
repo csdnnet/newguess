@@ -78,19 +78,21 @@
         },
     ];
     var NodePool = ConfigNodePool.concat();
+
     var nodePoolReqTime = [];
     var curNodePoolIndex = 0;
     var curNodePoolErrNum = 0;
     var nodePoolErrMax = 3;
     var nodePoolConfirm = false;
+
     var oTimeout = {
         getData: null,
         timeDown: null,
         getNewBlockId: null,
         ranktimeDown: null,
         rankRefresh: null,
-        initNodeWss: null,
     };
+
     var oNum = {
         reqErrDataRender: 0,
     };
@@ -98,10 +100,9 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
-            pagetotal: 0, // 记录总条数
-            pagedisplay: 20, // 每页显示条数
-            pagecurrent: 1, // 当前的页数
-
+            pagetotal: 0,     // 记录总条数
+            pagedisplay: 20,   // 每页显示条数
+            pagecurrent: 1,   // 当前的页数
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -199,7 +200,6 @@
             isShowNoticePop: false,
             isShowNoticeRedDot: false,
             isShowActPop: false,
-            isNoSupportWs: false,
             isShowActListPop: false,
 
             /** [game text] */
@@ -257,11 +257,10 @@
             this.getVoucherInfo();
             this.getVoucherList();
             this.getIsThereNotice();
-            // this.getNewBlockId();
+            this.getNewBlockId();
 
             this.getAwardStatus();
             this.getWeekWorking();
-            this.initNodeWss();
             Vue.http.options.timeout = 5000;
         },
         computed: {
@@ -277,6 +276,9 @@
                 return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
             },
             countDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
@@ -566,52 +568,11 @@
                         console.log(err);
                     });
             },
-            NodeWss: function () {
-                var self = this;
-                if ("WebSocket" in window) {
-                    // 打开一个 web socket
-                    self.initNodeWss();
+            quitPage() {
+                if (window.tfbody) {
+                    window.tfbody && window.tfbody.quit();
                 } else {
-                    // 浏览器不支持 WebSocket
-                    this.isNoSupportWs = true;
-                    this.getNewBlockId();
-                }
-            },
-            initNodeWss: function () {
-                var self = this;
-                var _curNodePoolIndex = curNodePoolIndex;
-                ws = new WebSocket("wss://" + NodePool[_curNodePoolIndex].host);
-                ws.onopen = function () {
-                    ws.sendMsg();
-                };
-                ws.onmessage = function (evt) {
-                    var data;
-                    try {
-                        data = JSON.parse(evt.data);
-                    } catch (e) {
-                        data = {};
-                    }
-                    self.curBlockNum = data.result.head_block_number;
-                };
-                ws.onclose = function () {
-                    self.catchNodeErr();
-                    if (_curNodePoolIndex != curNodePoolIndex) {
-                        self.initNodeWss();
-                    }
-                };
-                ws.onerror = function () {
-                    self.catchNodeErr();
-                    if (_curNodePoolIndex != curNodePoolIndex) {
-                        self.initNodeWss();
-                    }
-                }
-                ws.sendMsg = function () {
-                    if (document.visibilityState == 'hidden') {
-                        return;
-                    }
-                    clearTimeout(oTimeout.initNodeWss);
-                    oTimeout.initNodeWss = setTimeout(ws.sendMsg, 1000);
-                    ws.send('{ "jsonrpc": "2.0", "method": "get_dynamic_global_properties", "id": 1 }');
+                    window.webkit && messageHandlers.tfbody.postMessage("Back");
                 }
             },
             getNewBlockId: function () {
@@ -705,7 +666,7 @@
                                                 tradeNo: trade_no,
                                                 success: function () {
                                                     self.getPep();  //支付成功刷新EOS数量
-                                                    self.popTip('充值' + value + 'EOS成功，链上处理可能会有3-6s延迟');
+                                                    self.popTip('充值' + value + '成功，链上处理可能会有3-6s延迟');
                                                     self.isShowRechargePop = false;
                                                     self.ischarging = false;
                                                 },
@@ -766,6 +727,22 @@
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
+
+                                if (self.isRe) {
+                                    _topData = data.top || {};
+                                    var userid = _topData.minerid || "";
+                                    _godNum = _topData.god || 0;
+                                    if (userid.length > 1) {
+                                        _useridList = userid[0] + '等' + userid.length + '人';
+                                    } else {
+                                        _useridList = userid[0] || "";
+                                    }
+                                    if (genFloat(_godNum) > 0.1) {
+                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
+                                    } else {
+                                        self.textNotice = '上局无人猜中';
+                                    }
+                                }
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
@@ -832,22 +809,19 @@
                                     self.isErrorCurBlockNum();
                                 break;
                             case - 501:
-                            case 403: // useid失效
+                            case 403:   // 操作频繁
                             case 4403: // userid失效
-                            case 132: // sessionid失效
-                            case 133: // origin失效
-                                if (typeof BlockCity !== "undefined" && typeof auth_url !== "undefined")
-                                    window.location.href = auth_url;
+                            case 132:
+                            case 133:
+                                self.popTip('登录态失效，请刷新页面重试', self.quitPage);
                                 break;
                             default:
                                 self.popTip(ret.body.rd);
                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                         }
-                            if (typeof callback === "function")
-                                callback();
+                        if (typeof callback === "function") callback();
                     }, function (err) {
-                            if (typeof callback === "function")
-                                callback();
+                        if (typeof callback === "function") callback();
                         oNum.reqErrDataRender++;
                         if (oNum.reqErrDataRender >= 3) {
                             oNum.reqErrDataRender = 0;
@@ -856,12 +830,6 @@
                         oTimeout.getData = setTimeout(self.dataRender, 2000);
                         self.ischarging = false;
                     });
-            },
-            isErrorCurBlockNum() {
-                //如果当前区块号小于开始区块号 则刷新当前区块号
-                if (this.curBlockNum < this.startBlockNum) {
-                    ws.sendMsg();
-                }
             },
             getVoucher: function () {
                 var self = this;
@@ -1032,7 +1000,8 @@
                             self.autoTap = false;
                             self.popTip('余额不足自动关闭自动投入');
                         }
-                        self.isShowRecharge = true;
+                        self.popTip('余额不足');
+                        // self.isShowRecharge = true;
                         break;
                     default:
                         if (self.hasauotoTap && (self.hasTapNum_auto != self.turnId)) {
@@ -1066,11 +1035,10 @@
                                 self.rankStatus = data.status;
                                 self.rankMy = data.my;
                                 if (self.rankStatus === 1 || self.rankStatus === 2) {
-                                        self.$set(self.activeIdList, 1, true);
+                                    self.$set(self.activeIdList, 1, true);
                                     self.getAward();
                                 } else {
-                                        if (self.activeIdList[1])
-                                            self.$set(self.activeIdList, 1, null);
+                                    if(self.activeIdList[1]) self.$set(self.activeIdList, 1, null);
                                     self.getAwardList();
                                 }
                                 self.rankId = data.id;
