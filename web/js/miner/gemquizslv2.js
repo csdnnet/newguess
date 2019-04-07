@@ -28,7 +28,7 @@
         getNotice: "/" + gamename + "/miner/notice" + interfaceDebug, //获得公告
         getIsThereNotice: "/" + gamename + "/miner/new-notice" + interfaceDebug, //是否有未读公告
         setReadNotice: "/" + gamename + "/miner/read-notice" + interfaceDebug, //标记已读公告
-        getweekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
+        getWeekWorking: "/" + gamename + "/weekend/working" + interfaceDebug, //week是否进行中
         getweekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getweekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
     };
