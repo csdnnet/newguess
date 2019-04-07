@@ -69,7 +69,7 @@ class TGameIncome extends ActiveRecord {
 
     public static function getIncome($crypto) {
         $incomeconfig = self::income($crypto);
-        return $incomeconfig ? $incomeconfig[income] : 0;
+        return $incomeconfig ? $incomeconfig['income'] : 0;
     }
 
 }
