@@ -140,20 +140,20 @@ class EOSBlockService extends \app\models\BlockService {
         $key  = __METHOD__ . "_get_info";
         $data = $this->getCache($key);
         if ($data || (microtime(TRUE) - $data['cache_time'] > 0.4)) {
-            $data      = FALSE;
-            $apikey    = \Yii::$app->params['eospark_api_key'];
-            $url       = "https://api.eospark.com/v1/chain/get_info?apikey={$apikey}";
-            $info_base = $this->curl->get($url);
-            if ($info_base) {
-                $info = json_decode($info_base, true);
-                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
-                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
-                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
-                        $data = $info;
-                    }
-                }
-            }
-            $data = $data ? $data : $this->getNewBlockInfoFromSuperPeer();
+//            $data      = FALSE;
+//            $apikey    = \Yii::$app->params['eospark_api_key'];
+//            $url       = "https://api.eospark.com/v1/chain/get_info?apikey={$apikey}";
+//            $info_base = $this->curl->get($url);
+//            if ($info_base) {
+//                $info = json_decode($info_base, true);
+//                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
+//                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
+//                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
+//                        $data = $info;
+//                    }
+//                }
+//            }
+            $data =  $this->getNewBlockInfoFromSuperPeer();
             if ($data) {
                 $data['cache_time'] = microtime(TRUE);
                 $this->setCache($key, $data, 3);

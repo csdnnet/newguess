@@ -655,15 +655,14 @@ class MinerController extends SiteController {
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-                        $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::tableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
-                        $command   = TGuessJewel::getDb()->createCommand($sql);
+                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::tableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
+                        $command  = TGuessJewel::getDb()->createCommand($sql);
                         $command->bindParam(':roundid', $rid);
                         $command->bindParam(':turnid', $tid);
                         $command->bindParam(':userid', $userid);
                         $command->bindParam(':crypto', $crypto);
-                        $myresult  = $command->queryOne();
-                        $sql       = "select box1,box2,box3,box4,status from " . TGuessJewel::tableName() . " where   roundid={$rid} AND turnid={$tid} AND userid={$userid} and crypto='{$crypto}' ";
-                        $myresult2 = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                        $myresult = $command->queryOne();
+
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
