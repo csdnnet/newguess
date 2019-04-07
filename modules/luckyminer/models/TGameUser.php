@@ -37,7 +37,6 @@ class TGameUser extends CGameActiveRecord {
             $command->createTable($tableName, array(
                 'id'      => 'pk',
                 'account' => 'varchar(64) NOT NULL',
-                'token'   => 'varchar(64) NOT NULL',
                 'status'  => "int(11) DEFAULT '1'",
                 'ctime'   => 'int(11) default 0',
                 'utime'   => 'int(11) default 0',
@@ -46,7 +45,7 @@ class TGameUser extends CGameActiveRecord {
                     ), $tableOptions)->execute();
 //            $command->createCommand()->addPrimaryKey($tableName . "_key", $tableName, array('account'))->execute();
             $command->createIndex("index_account", $tableName, array('account'), true)->execute();
-            $command->createIndex("index_token", $tableName, array('token'), true)->execute();
+            $command->createIndex("index_code", $tableName, array('code'), true)->execute();
         }
         return $tableName;
     }
