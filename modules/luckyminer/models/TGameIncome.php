@@ -53,7 +53,7 @@ class TGameIncome extends ActiveRecord {
         return Yii::$app->db_luckyminer;
     }
 
-    public static function getIncome($crypto) {
+    public static function income($crypto) {
         $filecache    = \Yii::$app->redisCache;
         $key          = __METHOD__ . '_income_' . $crypto;
         $incomeconfig = $filecache->get($key);
@@ -65,6 +65,11 @@ class TGameIncome extends ActiveRecord {
             $filecache->set($key, $incomeconfig, 1);
         }
         return $incomeconfig;
+    }
+
+    public static function getIncome($crypto) {
+        $incomeconfig = self::income($crypto);
+        return $incomeconfig ? $incomeconfig[income] : 0;
     }
 
 }

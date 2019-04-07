@@ -17,6 +17,7 @@ use app\modules\luckyminer\models\TGameUser;
 use app\components\CDevice;
 use app\modules\luckyminer\models\TGuessJewelTopAward;
 use app\modules\luckyminer\models\Notice;
+use app\modules\luckyminer\models\TGameIncome;
 
 class MinerController extends SiteController {
 
@@ -691,7 +692,7 @@ class MinerController extends SiteController {
                             'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
                         $ret['turn']       = TGuessJewel::getTurn($rid, $tid, $crypto, true); //本轮所有人投入情况
-                        $ret['pool']       = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
+                        $ret['pool']       = TGameIncome::getIncome($crypto); // $guessjewelconfig ? $guessjewelconfig['income'] : 0;
                         $ret['r']          = 0;
                         $ret['rd']         = "OK";
                     }

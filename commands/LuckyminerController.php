@@ -437,17 +437,21 @@ class LuckyminerController extends Controller {
                                             $this->log(date('H:i:s') . " \t" . ($step++) . " 系统收支入账....\n");
                                             $transaction = TGameIncome::getDb()->beginTransaction();
 
-                                            $cryptoincome = TGameIncome::getIncome($crypto);
-
-                                            $sysincome = ($income - $cost);
-                                            $outmax    = floatval($cryptoincome['outmax']);
-                                            if ((floatval($cryptoincome['income']) + $sysincome) < floatval($cryptoincome['maxloss'])) {
-                                                $outmax = 1;
-                                            } elseif (floatval($cryptoincome['outmax']) && (floatval($cryptoincome['income']) + $sysincome) > floatval($cryptoincome['maxloss'])) {
-                                                $outmax = 0;
+                                            $cryptoincome = TGameIncome::income($crypto);
+                                            $sysincome    = ($income - $cost);
+                                            if (!$cryptoincome) {
+                                                $sql = "insert into " . TGameIncome::tableName() . " (crypto,income,maxloss,outmax)value(:crypto,:income,0,0);";
+                                                TGameIncome::getDb()->createCommand($sql)->bindValues([':crypto' => $crypto, ':income' => $systemincome])->execute();
+                                            } else {
+                                                $outmax = floatval($cryptoincome['outmax']);
+                                                if ((floatval($cryptoincome['income']) + $sysincome) < floatval($cryptoincome['maxloss'])) {
+                                                    $outmax = 1;
+                                                } elseif (floatval($cryptoincome['outmax']) && (floatval($cryptoincome['income']) + $sysincome) > floatval($cryptoincome['maxloss'])) {
+                                                    $outmax = 0;
+                                                }
+                                                $sql = "update " . TGameIncome::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE crypto='{$crypto}'";
+                                                TGameIncome::getDb()->createCommand($sql)->execute();
                                             }
-                                            $sql = "update " . TGameIncome::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE crypto='{$crypto}'";
-                                            TGameIncome::getDb()->createCommand($sql)->execute();
                                             $transaction->commit();
                                         } catch (Exception $ex) {
                                             if ($transaction) {
