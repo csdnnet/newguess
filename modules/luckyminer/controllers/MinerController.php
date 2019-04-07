@@ -273,7 +273,7 @@ class MinerController extends SiteController {
                     }
 
                     if ($ret['r'] === 0) {
-                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
+                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, $crypto, false); //turn
                         $asset       = PlatformApi::balance($token, $crypto);
                         if ($asset && $asset['r'] == 0) {
                             $ret['amount'] = floor(floatval($asset['data']['balance']) * 1000) / 1000;
@@ -495,7 +495,7 @@ class MinerController extends SiteController {
                     }
 
                     if ($ret['r'] === 0) {
-                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
+                        $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, $crypto, false); //turn
                         $asset       = PlatformApi::balance($token, $crypto); // $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['amount'] = floor(floatval($asset['balance']) * 1000) / 1000;
@@ -654,14 +654,14 @@ class MinerController extends SiteController {
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::tableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
-                        $command  = TGuessJewel::getDb()->createCommand($sql);
+                        $sql       = 'select box1,box2,box3,box4,status from ' . TGuessJewel::tableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
+                        $command   = TGuessJewel::getDb()->createCommand($sql);
                         $command->bindParam(':roundid', $rid);
                         $command->bindParam(':turnid', $tid);
                         $command->bindParam(':userid', $userid);
                         $command->bindParam(':crypto', $crypto);
-                        $myresult = $command->queryOne();
-                        $sql      = "select box1,box2,box3,box4,status from " . TGuessJewel::tableName() . " where   roundid={$rid} AND turnid={$tid} AND userid={$userid} and crypto='{$crypto}' ";
+                        $myresult  = $command->queryOne();
+                        $sql       = "select box1,box2,box3,box4,status from " . TGuessJewel::tableName() . " where   roundid={$rid} AND turnid={$tid} AND userid={$userid} and crypto='{$crypto}' ";
                         $myresult2 = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
@@ -690,7 +690,7 @@ class MinerController extends SiteController {
                             'settlement_block'      => $lastsult['start_block'] ? intval($lastsult['start_block'] + $lastsult['expire_block_no'] + TGuessJewelRound::DEALTA_SELETEMENT_BLOCK_NUM) : 0,
                             'settlement_block_info' => ($lastsult['settlement_block']),
                         ];
-                        $ret['turn']       = TGuessJewel::getTurn($rid, $tid, true); //本轮所有人投入情况
+                        $ret['turn']       = TGuessJewel::getTurn($rid, $tid, $crypto, true); //本轮所有人投入情况
                         $ret['pool']       = $guessjewelconfig ? $guessjewelconfig['income'] : 0;
                         $ret['r']          = 0;
                         $ret['rd']         = "OK";
