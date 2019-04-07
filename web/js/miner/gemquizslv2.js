@@ -10,7 +10,7 @@
         gemTap: "/" + gamename + "/miner/click" + interfaceDebug, //下注接口
         gemTaps: "/" + gamename + "/miner/clicks" + interfaceDebug, //自动下注接口
         getData: "/" + gamename + "/miner/info" + interfaceDebug, //获得各种信息接口
-        getPep: "/" + gamename + "/miner/crypto" + interfaceDebug, //单独获取用户资产
+        getPep: "/" + gamename + "/miner/amount" + interfaceDebug, //单独获取用户资产
         getPay: "/" + gamename + "/miner/pay" + interfaceDebug, //充值
         getWithdraw: "/" + gamename + "/miner/withdraw" + interfaceDebug, //提现
         getUserinfo: "/" + gamename + "/miner/get-userinfo" + interfaceDebug, //获取用户信息
