@@ -615,8 +615,6 @@ class MinerController extends SiteController {
                 return $ret;
             }
             try {
-
-                $crypto    = floatval($this->getRequestParam('default', 'crypto', 0));
                 $filecache = Yii::$app->redisCache;
 
                 $date      = date("Y-m-d");
@@ -656,25 +654,17 @@ class MinerController extends SiteController {
                             'chess'     => intval($lastsult['resultboxid'])
                         );
 
-                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::getTableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
+                        $sql      = 'select box1,box2,box3,box4,status from ' . TGuessJewel::tableName() . " where   roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto ";
                         $command  = TGuessJewel::getDb()->createCommand($sql);
                         $command->bindParam(':roundid', $rid);
                         $command->bindParam(':turnid', $tid);
                         $command->bindParam(':userid', $userid);
                         $command->bindParam(':crypto', $crypto);
                         $myresult = $command->queryOne();
+                        $sql      = "select box1,box2,box3,box4,status from " . TGuessJewel::tableName() . " where   roundid={$rid} AND turnid={$tid} AND userid={$userid} and crypto='{$crypto}' ";
+                        $myresult2 = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
-                            $roundid  = $lastsult['roundid'];
-                            $turnid   = $lastsult['turnid'];
-                            $sql      = "select box1,box2,box3,box4,status from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto";
-                            $command  = TGuessJewel::getDb()->createCommand($sql);
-                            $command->bindParam(':roundid', $roundid);
-                            $command->bindParam(':turnid', $turnid);
-                            $command->bindParam(':userid', $userid);
-                            $command->bindParam(':crypto', $crypto);
-                            $myresult = $command->queryOne();
-
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
                                     floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;

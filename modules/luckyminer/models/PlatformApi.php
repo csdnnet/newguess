@@ -53,7 +53,7 @@ class PlatformApi {
     const USER_TOKEN_CHECK_CACHE_PRE = "user_toke_check_cache_pre_";
 
     public static function getHost() {
-        return Yii::$app->params['api_domain'];
+        return "http://47.56.43.220:190/gameApi/coinGameApi";// Yii::$app->params['api_domain'];
     }
 
     /**
