@@ -120,7 +120,6 @@ class MinerController extends SiteController {
         if ($userid && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
-            $crypto  = floatval($this->getRequestParam('default', 'crypto', 0));
             $money   = floatval($this->getRequestParam('default', 'amount', 0));
             $minBet  = TGuessJewelRound::MIN_BET;
             $maxBet  = TGuessJewelRound::MAX_BET;
