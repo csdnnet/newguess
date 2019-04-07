@@ -16,7 +16,7 @@ use yii\data\Pagination;
 use app\modules\luckyminer\models\Lottery;
 use app\modules\luckyminer\models\LotteryList;
 
-class WeekendController extends \app\modules\lucky\controllers\SiteController {
+class WeekendController extends SiteController {
 
     public function afterAction($action, $result) {
         return parent::afterAction($action, $result);
