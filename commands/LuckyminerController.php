@@ -439,13 +439,13 @@ class LuckyminerController extends Controller {
                                             $this->log(date('H:i:s') . " \t" . ($step++) . " 系统收支入账....\n");
                                             $transaction = TGameIncome::getDb()->beginTransaction();
 
-                                            $guessjewelconfig = TGameIncome::getIncome($crypto);
+                                            $cryptoincome = TGameIncome::getIncome($crypto);
 
                                             $sysincome = ($income - $cost);
-                                            $outmax    = floatval($guessjewelconfig['outmax']);
-                                            if ((floatval($guessjewelconfig['income']) + $sysincome) < floatval($guessjewelconfig['maxloss'])) {
+                                            $outmax    = floatval($cryptoincome['outmax']);
+                                            if ((floatval($cryptoincome['income']) + $sysincome) < floatval($cryptoincome['maxloss'])) {
                                                 $outmax = 1;
-                                            } elseif (floatval($guessjewelconfig['outmax']) && (floatval($guessjewelconfig['income']) + $sysincome) > floatval($guessjewelconfig['maxloss'])) {
+                                            } elseif (floatval($cryptoincome['outmax']) && (floatval($cryptoincome['income']) + $sysincome) > floatval($cryptoincome['maxloss'])) {
                                                 $outmax = 0;
                                             }
                                             $sql = "update " . TGameIncome::tableName() . " set outmax={$outmax},income=income+{$sysincome} WHERE crypto='{$crypto}'";
