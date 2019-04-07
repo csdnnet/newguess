@@ -30,7 +30,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
     <style></style>
     <script type="text/javascript">
         <?php
-        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\GXCApi::getAuthUrl()) . "';";
+        echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\PlatformApi::getAuthUrl()) . "';";
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
         ?>
     </script>

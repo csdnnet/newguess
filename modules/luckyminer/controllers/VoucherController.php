@@ -13,7 +13,7 @@ use app\models\CUtil;
 use Yii;
 use app\modules\luckyminer\components\CMyController;
 use app\modules\luckyminer\models\TGuessJewel;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\PlatformApi;
 use app\modules\luckyminer\models\voucher\VoucherList;
 use app\modules\luckyminer\components\CFrequency;
 use app\modules\luckyminer\models\TGuessJewelRound;
@@ -29,10 +29,12 @@ class VoucherController extends SiteController {
     public function actionClick() {
         $start  = microtime(true);
         $time   = time();
-        $ret    = $this->authCheck(self::GAME_NAME);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
         $id     = intval($this->getRequestParam('default', 'clickid', 0));
-        $crypto = CUtil::getRequestParam('default', 'crypto', 0);
-        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
+        if ($userid && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $vcode   = strval($this->getRequestParam('default', 'v_code', 0));
@@ -159,7 +161,7 @@ class VoucherController extends SiteController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid);
+                        $asset       = PlatformApi::balance($token, $crypto); // $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
                             $ret['crypto'] = floor(floatval($asset['crypto']) * 1000) / 1000;
                         } else {
@@ -210,16 +212,17 @@ class VoucherController extends SiteController {
      * @return int
      */
     public function actionWorking() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
                 $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
                 return $ret;
             }
-            $crypto = CUtil::getRequestParam('default', 'crypto', 0);
             $r      = VoucherList::isWorking();
             if (!$r) {
                 return ['r' => -1, 'rd' => '活动未开始'];
@@ -238,9 +241,11 @@ class VoucherController extends SiteController {
      * @return string
      */
     public function actionList() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
@@ -249,11 +254,11 @@ class VoucherController extends SiteController {
             }
             $crypto  = CUtil::getRequestParam('default', 'crypto', 0);
             $list    = VoucherList::getListByUserId($user_id, $crypto);
-            $can_use = VoucherList::dateUsed($user_id,$crypto) ? 0 : 1;
+            $can_use = VoucherList::dateUsed($user_id, $crypto) ? 0 : 1;
             if (!$can_use) {
-            	$time    = time();
-            	$sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and crypto='{$crypto}' and status=0 and expire>" . $time;
-            	$history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
+                $time    = time();
+                $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$user_id} and crypto='{$crypto}' and status=0 and expire>" . $time;
+                $history = TGuessJewel::getDb()->createCommand($sql)->queryOne();
                 if ($history && count($history) > 0) {
                     $can_use = 1;
                 }
@@ -268,9 +273,11 @@ class VoucherController extends SiteController {
      * @return string
      */
     public function actionGet() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {

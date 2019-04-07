@@ -11,9 +11,8 @@ use app\modules\luckyminer\models\TGameGuessJewelTotal;
 use app\modules\luckyminer\models\TGuessJewel;
 use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\components\CFrequency;
-use app\modules\luckyminer\models\CrystalAsset;
 use app\modules\luckyminer\models\TGameJewelFollow;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\PlatformApi;
 use app\modules\luckyminer\models\TGameUser;
 use app\components\CDevice;
 use app\modules\luckyminer\models\TGuessJewelTopAward;
@@ -40,90 +39,82 @@ class MinerController extends SiteController {
     }
 
     public function actionIndex() {
-
+        $cache        = Yii::$app->redisCache;
         $this->layout = false;
         $agent        = $this->getRequestParam('get', 'agent', null);
         $shared       = $this->getRequestParam('get', 'shared', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            if ($shared) {
+        $access_token = $this->getRequestParam('get', 'access_token', false);
+        $crypto       = $this->getRequestParam('get', 'coin_name', false);
+        $game_id      = $this->getRequestParam('get', 'game_id', false);
+        if ($access_token) {
+            $info = PlatformApi::authorization($access_token, $crypto);
+            if ($info && $info['r'] == 0) {
+                $user = TGameUser::getGameUserInfoByAccount($info['user_id']);
+                if (!$user) {
+                    TGameUser::updateGameUser($info['user_id'], $shared);
+                }
+                $cache->set($access_token, $info['data'], 7 * 24 * 60 * 60);
                 Yii::$app->response->cookies->add(new \yii\web\Cookie([
-                    'name'     => "shared",
-                    'value'    => $shared,
+                    'name'     => "access_token",
+                    'value'    => $access_token,
                     'path'     => '/',
                     'domain'   => Yii::$app->params['root_domain'],
                     'expire'   => time() + 3600 * 24 * 7,
                     'httpOnly' => FALSE,
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
+                $this->redirect("/luckyminer/miner/index");
             }
-            return $this->redirect(GXCApi::getAuthUrl());
-        }
-        $user_id = $this->get_user_id();
-
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
-        if (!$frequency) {
-            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-            return $ret;
         }
 
-        if ($shared)
-            $_COOKIE["shared"] = $shared;
-        $code              = TGameUser::getSharedCodeByUserid($user_id);
         if (CDevice::isMobile()) {
-            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'openrank' => self::GAME_RANK_OPEN]);
         } else {
-            return $this->render('pcindex', ["lang" => Yii::$app->language, 'agent' => $agent, 'code' => $code, 'userid' => $user_id, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('pcindex', ["lang" => Yii::$app->language, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
 
     //个人中心
     public function actionUsercenter() {
         $this->layout = false;
-        $agent        = $this->getRequestParam('get', 'agent', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            return $this->redirect(GXCApi::getAuthUrl());
-        }
-
-        $user_id   = $this->get_user_id();
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        $account      = $this->get_account();
+        $token        = $this->get_access_token();
+        $crypto       = $this->get_crypto();
+        $server       = new CFrequency();
+        $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $account);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             return $ret;
         }
 
-        return $this->render('usercenter', ["lang" => Yii::$app->language, 'agent' => $agent]);
+        return $this->render('usercenter', ["lang" => Yii::$app->language, 'userid' => $userid]);
     }
 
     //代金券展示页
     public function actionCoupon() {
         $this->layout = false;
-        $agent        = $this->getRequestParam('get', 'agent', null);
-        $ret          = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 403) {
-            return $this->redirect(GXCApi::getAuthUrl());
-        }
-
-        $user_id   = $this->get_user_id();
-        $server    = new CFrequency();
-        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $user_id);
+        $userid       = $this->get_user_id();
+        $token        = $this->get_access_token();
+        $crypto       = $this->get_crypto();
+        $server       = new CFrequency();
+        $frequency    = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WEB1_CALL, $userid);
         if (!$frequency) {
             $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
             return $ret;
         }
 
-        return $this->render('coupon', ["lang" => Yii::$app->language, 'agent' => $agent, 'userid' => $user_id]);
+        return $this->render('coupon', ["lang" => Yii::$app->language, 'userid' => $userid]);
     }
 
     public function actionClick() {
-        $start = microtime(true);
-        $time  = time();
-        $ret   = $this->authCheck(self::GAME_NAME);
-        $id    = intval($this->getRequestParam('default', 'clickid', 0));
-        if (($ret['r'] == 0 || $ret['r'] == -100 ) && in_array($id, array(1, 2, 3, 4))) {
+        $start  = microtime(true);
+        $time   = time();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $id     = intval($this->getRequestParam('default', 'clickid', 0));
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid && in_array($id, array(1, 2, 3, 4))) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
             $crypto  = floatval($this->getRequestParam('default', 'crypto', 0));
@@ -131,7 +122,6 @@ class MinerController extends SiteController {
             $minBet  = TGuessJewelRound::MIN_BET;
             $maxBet  = TGuessJewelRound::MAX_BET;
 
-            $userid = $this->get_user_id();
             if ($money < $minBet) {
                 return $ret = [
                     'r'  => -1,
@@ -149,7 +139,6 @@ class MinerController extends SiteController {
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND userid=:userid AND crypto=:crypto";
@@ -171,12 +160,12 @@ class MinerController extends SiteController {
                         }
                     }
 
-                    $consumeresult = $crystalAsset->harvest($userid, $crypto, CrystalAsset::HAVEST_TYPE_PUT, $money);
+                    $consumeresult = PlatformApi::bet($token, $crypto, $money); // $crystalAsset->harvest($userid, $crypto, CrystalAsset::HAVEST_TYPE_PUT, $money);
                     if ($consumeresult['r'] == 0) {
-                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
+                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['data']['tx_id']) ? $consumeresult['data']['tx_id'] : '');
                         if (!!$comresult && $comresult['status'] == $status) {
                             $comresult["box{$id}"] = floatval($comresult["box{$id}"]) + $money;
-                            $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid}";
+                            $sql                   = "update " . TGuessJewel::getTableName() . " set box{$id}=box{$id}+{$money}  where roundid={$roundid} AND turnid={$turnid} AND userid={$userid} and crypto='{$crypto}'";
                             $command               = TGuessJewel::getDb()->createCommand($sql);
                             $result                = $command->execute();
                             if ($result) {
@@ -265,22 +254,17 @@ class MinerController extends SiteController {
                             }
                         }
                     } else {
-                        switch ($consumeresult['r']) {
-                            case 104:
-                                return array('r' => -2, 'rd' => "余额不足");
-                            case 105:
-                                return array('r' => -3, 'rd' => "提现异常，请联系客服");
-                            case 106:
-                                return array('r' => -4, 'rd' => "资产更新异常，请联系客服");
-                        }
-                        $ret = array('r' => -5, 'rd' => '操作失败:' . $consumeresult['rd']);
+                        return [
+                            'r'  => $consumeresult['r'],
+                            'rd' => $consumeresult['rd']
+                        ];
                     }
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid, $crypto);
+                        $asset       = PlatformApi::balance($token, $crypto);
                         if ($asset && $asset['r'] == 0) {
-                            $ret['amount'] = floor(floatval($asset['amount']) * 1000) / 1000;
+                            $ret['amount'] = floor(floatval($asset['data']['balance']) * 1000) / 1000;
                         } else {
                             $ret['amount'] = 0;
                         }
@@ -327,8 +311,9 @@ class MinerController extends SiteController {
     public function actionClicks() {
         $start  = microtime(true);
         $time   = time();
-        $ret    = $this->authCheck(self::GAME_NAME);
-        $crypto = floatval($this->getRequestParam('default', 'crypto', 0));
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
         $id1    = floatval($this->getRequestParam('default', 'click1', 0));
         $id2    = floatval($this->getRequestParam('default', 'click2', 0));
         $id3    = floatval($this->getRequestParam('default', 'click3', 0));
@@ -348,20 +333,19 @@ class MinerController extends SiteController {
                 'rd' => '最高投入为' . $maxBet
             ];
         }
-
-        if ($ret['r'] == 0) {
+        $ret = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $roundid = intval($this->getRequestParam('default', 'roundid', 0));
             $turnid  = intval($this->getRequestParam('default', 'turnid', 0));
 
             try {
-                $userid     = $this->get_user_id();
+                $userid     = $this->get_account();
                 $sql        = "select status,start_block,expire_block_no from " . TGuessJewelRound::getTableName() . " where roundid={$roundid} AND turnid={$turnid}";
                 $command    = TGuessJewelRound::getDb()->createCommand($sql);
                 $guessJewel = $command->queryOne();
 
                 $bldid = $this->getBlockId();
 
-                $crystalAsset = CrystalAsset::getInstance();
                 if ($guessJewel && ($guessJewel['start_block'] + $guessJewel['expire_block_no']) > $bldid && $guessJewel['status'] == TGuessJewelRound::STATUS_GUESSING) {
                     $status    = TGuessJewel::STATUS_GUESSING;
                     $sql       = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND userid=:userid and crypto=:crypto";
@@ -389,9 +373,9 @@ class MinerController extends SiteController {
                         }
                     }
 
-                    $consumeresult = $crystalAsset->harvest($userid, CrystalAsset::HAVEST_TYPE_PUT, $money);
+                    $consumeresult = PlatformApi::bet($token, $crypto, $money);
                     if ($consumeresult['r'] == 0) {
-                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['orderid']) ? $consumeresult['orderid'] : '');
+                        TGameJewelFollow::saveFollow($roundid, $turnid, $userid, $crypto, $cost, TGameJewelFollow::TYPE_BET, isset($consumeresult['data']['tx_id']) ? $consumeresult['tx_id'] : '');
                         if (!!$comresult) {
                             $comresult["box1"] = floatval($comresult["box1"]) + $id1;
                             $comresult["box2"] = floatval($comresult["box2"]) + $id2;
@@ -500,9 +484,9 @@ class MinerController extends SiteController {
 
                     if ($ret['r'] === 0) {
                         $ret['turn'] = TGuessJewel::getTurn($roundid, $turnid, false); //turn
-                        $asset       = $crystalAsset->getAssertByUserid($userid);
+                        $asset       = PlatformApi::balance($token, $crypto); // $crystalAsset->getAssertByUserid($userid);
                         if ($asset && $asset['r'] == 0) {
-                            $ret['amount'] = floor(floatval($asset['amount']) * 1000) / 1000;
+                            $ret['amount'] = floor(floatval($asset['balance']) * 1000) / 1000;
                         } else {
                             $ret['amount'] = 0;
                         }
@@ -605,11 +589,13 @@ class MinerController extends SiteController {
      * @throws CHttpException
      */
     public function actionInfo() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
+        $start  = microtime(true);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $ret       = array();
-            $userid    = $this->get_user_id();
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid);
             if (!$frequency) {
@@ -732,28 +718,30 @@ class MinerController extends SiteController {
     }
 
     public function actionAmount() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $userid = $this->get_user_id();
+        $start  = microtime(true);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_INFO_CALL, $userid)) {
                 $ret = array('r' => 403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
-                $crypto = CUtil::getRequestParam('default', 'crypto', 0);
-                $cache  = Yii::$app->redisCache;
-                $asset  = $cache->get(__FUNCTION__ . $userid);
+                $cache = Yii::$app->redisCache;
+                $asset = $cache->get(__FUNCTION__ . $userid);
                 if (!$asset) {
-                    $asset = CrystalAsset::getInstance()->getAssertByUserid($userid, $crypto);
+                    $asset = PlatformApi::balance($token, $crypto); // CrystalAsset::getInstance()->getAssertByUserid($userid, $crypto);
                     $cache->set(__FUNCTION__ . $userid, $asset, 1);
                 }
                 $ret = ($asset && $asset['r'] == 0) ? array(
+                    'r'      => 0,
+                    'rd'     => 'ok',
                     'crypto' => $crypto,
-                    'amount' => floor(floatval($asset['amount']) * 100) / 100, 'r'      => 0,
-                    'rd'     => 'ok'
-                        ) : array('amount' => 0, 'crypto' => $crypto, 'r' => -1, 'rd' => 'get failed！');
+                    'amount' => floor(floatval($asset['amount']) * 100) / 100
+                        ) : array('r' => -1, 'rd' => 'get failed！', 'amount' => 0, 'crypto' => $crypto);
             } catch (Exception $ex) {
                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), microtime(true) - $start, 'error', __METHOD__);
                 $ret = array('r' => 99, 'rd' => '网络异常，请稍候再试');
@@ -770,17 +758,18 @@ class MinerController extends SiteController {
      * @return string
      */
     public function actionAwardstatus() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $userid = $this->get_user_id();
+        $start  = microtime(true);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
-                $crypto     = CUtil::getRequestParam('default', 'crypto', 0);
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
@@ -826,17 +815,18 @@ class MinerController extends SiteController {
      * @return int
      */
     public function actionAwardlist() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0 || $ret['r'] == -100) {
-            $userid = $this->get_user_id();
+        $start  = microtime(true);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
                 return $ret;
             }
             try {
-                $crypto     = CUtil::getRequestParam('default', 'crypto', 0);
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();
                 $lastrecord = $filecache->get(self::GAME_NAME . 'lastrecord');
@@ -957,10 +947,12 @@ class MinerController extends SiteController {
      * @return string
      */
     public function actionAward() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $userid = $this->get_user_id();
+        $start  = microtime(true);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server = new CFrequency();
             if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_JEWEL_AWARD_CALL, $userid)) {
                 $ret = array('r' => 4403, 'rd' => '访问过于频繁，请稍后再试');
@@ -970,7 +962,6 @@ class MinerController extends SiteController {
                 $ret['r']  = 0;
                 $ret['rd'] = "ok";
 
-                $crypto     = CUtil::getRequestParam('default', 'crypto', 0);
                 $last       = intval($this->getRequestParam('default', 'last', 0));
                 $filecache  = Yii::$app->redisCache;
                 $awardmodel = TGuessJewelTopAward::model();
@@ -1086,85 +1077,15 @@ class MinerController extends SiteController {
         return $ret;
     }
 
-    public function actionPay() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid = $this->get_user_id();
-            $crypto = $this->getRequestParam('default', 'crypto', 0);
-            $amount = floatval($this->getRequestParam('default', 'amount', 0));
-            $amount = floor($amount * 1000) / 1000;
-            if ($amount < 1) {
-                return array('r' => -2, 'rd' => "充值额度至少1GXC");
-            }
-
-            $ret = CrystalAsset::getInstance()->harvest($userid, CrystalAsset::HAVEST_TYPE_PAY, $amount, $crypto);
-            switch ($ret['r']) {
-                case 0:
-                    CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'info', __METHOD__);
-                    return $ret;
-                case 104:
-                    $ret = array('r' => -2, 'rd' => "余额不足");
-                    break;
-                case 105:
-                    $ret = array('r' => -2, 'rd' => "提现异常，请联系客服");
-                    break;
-                case 106:
-                    $ret = array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-                    break;
-                default :
-                    $ret = array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-                    break;
-            }
-            CUtil::writeLog(__FUNCTION__, 0, "Pay:" . json_encode($ret), microtime(TRUE) - $start, 'error', __METHOD__);
-            return $ret;
-        }
-        return $ret;
-    }
-
-    public function actionWithdraw() {
-        $start = microtime(true);
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0 || $ret['r'] == -100)) {
-            $crypto = $this->getRequestParam('default', 'crypto', 0);
-            $amount = floatval($this->getRequestParam('default', 'amount', 0));
-            $amount = floor($amount * 1000) / 1000;
-            if ($amount < 1) {
-                return array('r' => -2, 'rd' => "提现额小于1，无法提现");
-            }
-            $userid = $this->get_user_id();
-
-            $server = new CFrequency();
-            if (!$server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_WITHDRAW, $userid)) {
-                $ret = array('r' => 403, 'rd' => '提现每分钟只允许操作1次');
-                return $ret;
-            }
-
-
-            $ca  = CrystalAsset::getInstance();
-            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $amount, $crypto);
-            switch ($ret['r']) {
-                case 0:
-                    return array('r' => 0, 'rd' => "OK");
-                case 104:
-                    return array('r' => -2, 'rd' => "余额不足");
-                case 105:
-                    return array('r' => -2, 'rd' => "提现异常，请联系客服");
-                case 106:
-                    return array('r' => -2, 'rd' => "资产更新异常，请联系客服");
-            }
-            return array('r' => -2, 'rd' => '操作失败:' . $ret['rd']);
-        }
-        return $ret;
-    }
-
     public function actionGetUserinfo() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid = $this->get_user_id();
-            $result = TGameUser::getDetailInfo($userid);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
+            $result = TGameUser::getDetailInfo($token);
             if ($result) {
-                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['nickname'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
+                return ['r' => 0, 'rd' => "OK", 'nickname' => $result['user_id'], 'headimg' => isset($result['headimg']) ? $result['headimg'] : ''];
             }
             return ['r' => -1, 'rd' => "Get user info failed"];
         }
@@ -1172,10 +1093,12 @@ class MinerController extends SiteController {
     }
 
     public function actionGetCode() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid = $this->get_user_id();
-            $code   = TGameUser::getSharedCodeByUserid($userid);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
+            $code = TGameUser::getSharedCodeByUserid($userid);
             if ($code) {
                 return ['r' => 0, 'rd' => "OK", 'code' => $code];
             }
@@ -1189,10 +1112,11 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionUserHistory() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid     = $this->get_user_id();
-            $crypto     = $this->getRequestParam('default', 'crypto', 0);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $filecache  = Yii::$app->redisCache;
             $key        = __METHOD__ . $userid . "_" . $crypto;
             $lastrecord = $filecache->get($key);
@@ -1222,9 +1146,11 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionHistory() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $crypto     = $this->getRequestParam('default', 'crypto', 0);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $filecache  = Yii::$app->redisCache;
             $key        = __METHOD__ . "_" . $crypto;
             $lastrecord = $filecache->get($key);
@@ -1254,10 +1180,11 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionSharedHistory() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $userid     = $this->get_user_id();
-            $crypto     = $this->getRequestParam('default', 'crypto', 0);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $filecache  = Yii::$app->redisCache;
             $key        = __METHOD__ . $userid . "_" . $crypto;
             $lastrecord = $filecache->get($key);
@@ -1305,12 +1232,13 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionSharedDetailHistory() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $crypto  = $this->getRequestParam('default', 'crypto', 0);
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $shareid = floatval($this->getRequestParam('default', 'userid', 0));
             if ($shareid) {
-                $userid     = $this->get_user_id();
                 $filecache  = Yii::$app->redisCache;
                 $key        = __METHOD__ . $userid . $shareid . "_" . $crypto;
                 $lastrecord = $filecache->get($key);
@@ -1350,21 +1278,17 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionCrc16() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if (($ret['r'] == 0)) {
-            $ip        = Yii::$app->request->userIP;
-            $server    = new CFrequency();
-            $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
-            if (!$frequency) {
-                $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
-                return $ret;
-            }
-
-            $hash = strval($this->getRequestParam('default', 'hash', ""));
-            $r    = CUtil::genCRC($hash);
-            return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
+        $ip        = Yii::$app->request->userIP;
+        $server    = new CFrequency();
+        $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_EXTINFO_CALL, $ip);
+        if (!$frequency) {
+            $ret = ['r' => 4403, 'rd' => '访问过于频繁，请稍后再试'];
+            return $ret;
         }
-        return $ret;
+
+        $hash = strval($this->getRequestParam('default', 'hash', ""));
+        $r    = CUtil::genCRC($hash);
+        return ['r' => 0, 'rd' => "OK", 'data' => ['crc16' => $r]];
     }
 
     /**
@@ -1372,10 +1296,11 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionNewNotice() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $ret    = [];
-            $userid = $this->get_user_id();
+        $account = $this->get_account();
+        $userid  = TGameUser::getUseridByAccount($account);
+        $token   = $this->get_access_token();
+        $crypto  = $this->get_crypto();
+        if ($userid) {
             $notice = new Notice();
             if ($notice->isReadNotice($userid)) {
                 return [
@@ -1395,10 +1320,11 @@ class MinerController extends SiteController {
      * @return type
      */
     public function actionReadNotice() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $ret    = [];
-            $userid = $this->get_user_id();
+        $account = $this->get_account();
+        $userid  = TGameUser::getUseridByAccount($account);
+        $token   = $this->get_access_token();
+        $crypto  = $this->get_crypto();
+        if ($userid) {
             $notice = new Notice();
             $notice->ReadNotice($userid);
             return [

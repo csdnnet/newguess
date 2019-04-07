@@ -13,7 +13,7 @@ use app\modules\luckyminer\models\TGuessJewelRoundTotal;
 use app\modules\luckyminer\components\CFrequency;
 use app\modules\luckyminer\models\CrystalAsset;
 use app\modules\luckyminer\models\TGameJewelFollow;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\PlatformApi;
 use app\modules\luckyminer\models\TGameUser;
 
 class SiteController extends \app\modules\luckyminer\components\CMyController {
@@ -70,8 +70,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
         if ($data['check_token'] != $check_token) {
             return $this->returnJson(-1, 'check token error');
         }
-        
-        
+
         return $this->returnJson(0, 'OK', ['check_token' => $check_token]);
     }
 

@@ -5,7 +5,7 @@ namespace app\modules\luckyminer\models;
 use Yii;
 use app\modules\luckyminer\components\CGameActiveRecord;
 use yii\base\Exception;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\PlatformApi;
 
 /**
  * This is the model class for table "t_game_jewel_follow".
@@ -40,6 +40,7 @@ class TGameUser extends CGameActiveRecord {
                 'token'   => 'varchar(64) NOT NULL',
                 'status'  => "int(11) DEFAULT '1'",
                 'ctime'   => 'int(11) default 0',
+                'utime'   => 'int(11) default 0',
                 'code'    => "varchar(64) default NULL COMMENT 'share code'",
                 'shared'  => "varchar(64) default ''",
                     ), $tableOptions)->execute();
@@ -82,6 +83,14 @@ class TGameUser extends CGameActiveRecord {
         }
     }
 
+    public static function getUseridByAccount($account) {
+        $r = self::getGameUserInfoByAccount($account);
+        if ($r) {
+            return $r['id'];
+        }
+        return false;
+    }
+
     public static function getSharedByAccount($account) {
         $r = self::getGameUserInfoByAccount($account);
         if ($r) {
@@ -101,27 +110,29 @@ class TGameUser extends CGameActiveRecord {
         $command->bindParam(":ctime", $ctime);
         $r       = $command->execute();
         if ($r) {
-            $userid = self::getUserIdByUID($UID);
+            $userid = self::getUseridByAccount($account);
             $code   = self::getSharedCodeByUserid($userid);
-            \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$account},{$shared},{$ctime}", microtime(TRUE) - $start, 'info', __METHOD__);
-            return true;
+            if ($userid && $code) {
+                \app\models\CUtil::writeLog(__FUNCTION__, 99, "new user enter the game:{$account},{$shared},{$ctime}", microtime(TRUE) - $start, 'info', __METHOD__);
+                return true;
+            }
         }
         return false;
     }
 
-    public static function getDetailInfo($account) {
+    public static function getDetailInfo($access_token) {
         $redis    = Yii::$app->redisCache;
-        $userinfo = $redis->get(__METHOD__ . $account);
+        $userinfo = $redis->get(__METHOD__ . $access_token);
         if (!$userinfo) {
-            $r = GXCApi::getUserInfo($userid);
-            if ($r['code'] == "success" || $r['code'] == 100) {
-                $redis->set(__METHOD__ . $account, $r['data'], 3 * 60);
-                return $r['data'];
+            $filecache = Yii::$app->redisCache;
+            $info      = $filecache->get($access_token);
+            if ($info && isset($info['user_id'])) {
+                $redis->set(__METHOD__ . $access_token, $info, 3 * 60);
+                return $info;
             }
             return false;
-        } else {
-            return $userinfo;
         }
+        return $userinfo;
     }
 
     public static function getSharedCodeByUserid($userid) {
@@ -129,7 +140,7 @@ class TGameUser extends CGameActiveRecord {
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $result = GXCApi::getShareCode($userid);
+        $result = PlatformApi::getShareCode($userid);
         if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
             $code    = $result['data'];
             $sql     = "update " . self::tableName() . " set code=:code where id=:id ";

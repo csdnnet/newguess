@@ -11,7 +11,7 @@ use yii\web\Controller;
 use app\models\CUtil;
 use Yii;
 use app\modules\luckyminer\models\TGameUser;
-use app\modules\luckyminer\models\GXCApi;
+use app\modules\luckyminer\models\PlatformApi;
 use app\modules\luckyminer\models\CrystalAsset;
 
 /**
@@ -125,33 +125,33 @@ class CMyController extends Controller {
     protected function checkAccess() {
         $access_token = CUtil::getRequestParam('cookie', 'token', '');
         $debug        = CUtil::getRequestParam('get', 'debug', 0);
-//        if (YII_ENV_DEV && $debug) {
-//            $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
-//        } else {
-//            if (!$access_token) {
-//                return ['r' => 403, 'rd' => '请登录'];
-//            }
-//            $info = GXCApi::getCheckToken($access_token);
-//            if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
-//                return ['r' => 403, 'rd' => '登录态失效'];
-//            }
-//        }
-//
-//        $uid  = $info["data"]["userId"];
-//        $uuid = $info["data"]["uuid"];
-//        if (!$uid) {
-//            return ['r' => 403, 'rd' => '登录态失效'];
-//        }
-//
-//        $user_id = TGameUser::getUserIdByUID($uid);
-//        if (!$user_id) {
-//            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
-//            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
-//            TGameUser::updateGameUser($uid, $uuid, $shared);
-//            $user_id = TGameUser::getUserIdByUID($uid);
-//        }
-//        
-        $user_id=10000;
+        if (YII_ENV_DEV && $debug) {
+            $info = ['r' => 0, 'rd' => 'ok', 'data' => ['userId' => '1078126035549499393', 'uuid' => '3wduUqSK29DgvgDwr2y076515654']];
+        } else {
+            if (!$access_token) {
+                return ['r' => 403, 'rd' => '请登录'];
+            }
+            $info = PlatformApi::authorization($access_token);
+            if (!$info || !($info["code"] == 100 || $info["code"] == "success")) {
+                return ['r' => 403, 'rd' => '登录态失效'];
+            }
+        }
+
+        $uid  = $info["data"]["userId"];
+        $uuid = $info["data"]["uuid"];
+        if (!$uid) {
+            return ['r' => 403, 'rd' => '登录态失效'];
+        }
+
+        $user_id = TGameUser::getUserIdByUID($uid);
+        if (!$user_id) {
+            $shared  = CUtil::getRequestParam('cookie', 'shared', 0);
+            $shared  = $shared != 0 ? $shared : CUtil::getRequestParam('default', 'shared', 0);
+            TGameUser::updateGameUser($uid, $uuid, $shared);
+            $user_id = TGameUser::getUserIdByUID($uid);
+        }
+
+        $user_id = 10000;
         if ($user_id != CUtil::getRequestParam('cookie', 'userId', 0)) {
             Yii::$app->response->cookies->add(new \yii\web\Cookie([
                 'name'     => "userId",
@@ -166,15 +166,37 @@ class CMyController extends Controller {
         return $this->access = ['r' => 0, 'rd' => 'ok', 'user_id' => $user_id]; //array('r' => 0, 'rd' => 'ok', 'user_id' => $user_id, 'uuid' => $uuid);
     }
 
-    protected function authCheck($gamename = null) {
+    protected function authCheck() {
         return $this->checkAccess();
     }
 
-    public function get_user_id() {
-        if (!$this->access) {
-            $this->authCheck();
+    public function get_access_token() {
+        $access_token = $this->getRequestParam('cookie', 'access_token', false);
+        return $access_token;
+    }
+
+    public function get_crypto() {
+        $crypto = $this->getRequestParam('default', 'crypto', false);
+        return $crypto;
+    }
+
+    public function get_account() {
+        $access_token = $this->getRequestParam('cookie', 'access_token', false);
+        if ($access_token) {
+            $filecache = Yii::$app->redisCache;
+            $info      = $filecache->get($access_token);
+            if ($info && isset($info['user_id'])) {
+                return $info['user_id'];
+            }
         }
-        return $this->access ? $this->access["user_id"] : false;
+        return false;
+    }
+
+    public function get_user_id() {
+        $account = $this->get_account();
+        if ($account) {
+            return TGameUser::getUseridByAccount($account);
+        }
     }
 
     public function returnJson($code, $message, $data = []) {

@@ -28,11 +28,13 @@ class WeekendController extends \app\modules\lucky\controllers\SiteController {
     }
 
     public function actionList() {
-        $start = microtime(true);
-        $time  = time();
-        $ret   = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $userid    = $this->get_user_id();
+        $start  = microtime(true);
+        $time   = time();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $userid);
             if (!$frequency) {
@@ -77,9 +79,11 @@ class WeekendController extends \app\modules\lucky\controllers\SiteController {
      * @return int
      */
     public function actionWorking() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
@@ -99,9 +103,11 @@ class WeekendController extends \app\modules\lucky\controllers\SiteController {
      * @return int
      */
     public function actionAwardList() {
-        $ret = $this->authCheck(self::GAME_NAME);
-        if ($ret['r'] == 0) {
-            $user_id   = $this->get_user_id();
+        $userid = $this->get_user_id();
+        $token  = $this->get_access_token();
+        $crypto = $this->get_crypto();
+        $ret    = ['r' => -99, 'rd' => 'failed'];
+        if ($userid) {
             $server    = new CFrequency();
             $frequency = $server->check(CFrequency::CMD_CHECK_FUNC_GAME_GUESS_VOUCHER_CALL, $user_id);
             if (!$frequency) {
