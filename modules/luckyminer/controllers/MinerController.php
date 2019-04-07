@@ -665,8 +665,13 @@ class MinerController extends SiteController {
 
 //我的得奖
                         if ($status > TGuessJewelRound::STATUS_GAME_SETTLEMENTED || $status < TGuessJewelRound::STATUS_GUESSING) {
+                            $resultlist = json_decode($lastsult["resultmul"], TRUE);
+                            $mul        = 0;
+                            if (isset($resultlist[$crypto])) {
+                                $mul = $resultlist[$crypto];
+                            }
                             $myget     = ($myresult && $lastsult['resultboxid']) ?
-                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $lastsult["resultmul"] : 0;
+                                    floatval($myresult["box{$lastsult['resultboxid']}"]) * $mul : 0;
                             $ret['my'] = floor($myget * 1000) / 1000;
 
                             if ($myresult['status'] == TGuessJewel::STATUS_UNREAD_BY_USER) {
@@ -1166,6 +1171,12 @@ class MinerController extends SiteController {
                         $info = json_decode($value['settlement_block_info'], true);
                         if (isset($info['blockHash'])) {
                             $lastrecord[$i]['crc16'] = CUtil::genCRC($info['blockHash']);
+                        }
+                        $resultlist = json_decode($value['resultmul'], TRUE);
+                        if (isset($resultlist[$crypto])) {
+                            $lastrecord[$i]['resultmul'] = $resultlist[$crypto];
+                        } else {
+                            $lastrecord[$i]['resultmul'] = 0;
                         }
                     }
                 }
