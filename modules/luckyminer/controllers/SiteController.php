@@ -211,7 +211,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                             $info             = TGameUser::getDetailInfo($item['userid']);
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
-                            $top['god']       = floor(floatval($item["box"]) * floatval($round["resultmul"]) * 1000) / 1000;
+                            $resullist        = json_decode($round["resultmul"], true);
+                            $top['god']       = floor(floatval($item["box"]) * floatval($resullist[$crypto]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
@@ -243,7 +244,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                             $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
-                            $top['god']       = floor(floatval($count) * floatval($round["resultmul"]) * 1000) / 1000;
+                            $resullist        = json_decode($round["resultmul"], true);
+                            $top['god']       = floor(floatval($count) * floatval($resullist[$crypto]) * 1000) / 1000;
                             if (count($top['minerid']) > $num - 1) {
                                 break;
                             }
