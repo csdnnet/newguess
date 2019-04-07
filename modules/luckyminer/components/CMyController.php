@@ -229,7 +229,7 @@ class CMyController extends Controller {
     }
 
     protected function getBlockId() {
-        return $this->service->getFreshBlockId();
+        return $this->service->getFreshBlockIdFrond();
     }
 
 }

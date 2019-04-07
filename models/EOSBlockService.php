@@ -19,6 +19,12 @@ class EOSBlockService extends \app\models\BlockService {
 
     public $code = "EOS";
 
+    public function __construct() {
+        parent::__construct();
+        $this->curl->setOption(CURLOPT_TIMEOUT, 1);
+        $this->curl->setOption(CURLOPT_CONNECTTIMEOUT, 1);
+    }
+
     public function formatBlockInfo($blockNum, $info) {
         $info = is_array($info) ? $info : json_decode($info, true);
         if ($info && isset($info['id']) && strlen($info['id']) > 10 && isset($info['timestamp']) && $info['timestamp']) {
@@ -140,20 +146,20 @@ class EOSBlockService extends \app\models\BlockService {
         $key  = __METHOD__ . "_get_info";
         $data = $this->getCache($key);
         if ($data || (microtime(TRUE) - $data['cache_time'] > 0.4)) {
-//            $data      = FALSE;
-//            $apikey    = \Yii::$app->params['eospark_api_key'];
-//            $url       = "https://api.eospark.com/v1/chain/get_info?apikey={$apikey}";
-//            $info_base = $this->curl->get($url);
-//            if ($info_base) {
-//                $info = json_decode($info_base, true);
-//                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
-//                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
-//                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
-//                        $data = $info;
-//                    }
-//                }
-//            }
-            $data = $this->getNewBlockInfoFromSuperPeer();
+            $data      = FALSE;
+            $apikey    = \Yii::$app->params['eospark_api_key'];
+            $url       = "https://api.eospark.com/v1/chain/get_info?apikey={$apikey}";
+            $info_base = $this->curl->get($url);
+            if ($info_base) {
+                $info = json_decode($info_base, true);
+                if ($info && isset($info['head_block_time']) && $info['head_block_time'] && strlen($info['head_block_id']) > 10) {
+                    $time = $this->get_date_format($info['head_block_time']); //$info['block_num']
+                    if (microtime(TRUE) - $time < $this->deltaBlockTime()) {
+                        $data = $info;
+                    }
+                }
+            }
+            $data = $data ? $data : $this->getNewBlockInfoFromSuperPeer();
             if ($data) {
                 $data['cache_time'] = microtime(TRUE);
                 $this->setCache($key, $data, 3);
@@ -217,7 +223,7 @@ class EOSBlockService extends \app\models\BlockService {
             $deltatime  = $this->deltaBlockTime();
             $cache_time = $lastinfo['cache_time'];
             $delta      = microtime(true) - $cache_time;
-            if (!$fresh && $lastinfo && $delta < 0.7) {
+            if (!$fresh && $lastinfo && $delta < 0.5) {
                 return $lastinfo['blockId'];
             }
         }
