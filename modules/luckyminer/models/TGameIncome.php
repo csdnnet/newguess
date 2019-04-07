@@ -58,7 +58,6 @@ class TGameIncome extends ActiveRecord {
         $key          = __METHOD__ . '_income_' . $crypto;
         $incomeconfig = $filecache->get($key);
         if (!$incomeconfig) {
-            $gamename     = self::GAME_NAME;
             $sql          = "select * from " . TGameConfig::tableName() . " WHERE crypto=:crypto";
             $command      = self::getDb()->createCommand($sql);
             $command->bindParam(":crypto", $crypto);

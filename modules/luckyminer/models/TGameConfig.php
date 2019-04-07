@@ -75,17 +75,15 @@ class TGameConfig extends ActiveRecord {
         return $guessjewelconfig;
     }
 
-    public static function beginGame($gamename) {
-        $sql     = "update " . TGameConfig::tableName() . " set status=1 WHERE trim(name)=:gamename";
+    public static function beginGame() {
+        $sql     = "update " . TGameConfig::tableName() . " set status=1 ";
         $command = TGameConfig::getDb()->createCommand($sql);
-        $command->bindParam(":gamename", $gamename);
         $command->execute();
     }
 
-    public static function endGame($gamename) {
-        $sql     = "update " . TGameConfig::tableName() . " set status=0 WHERE trim(name)=:gamename";
+    public static function endGame() {
+        $sql     = "update " . TGameConfig::tableName() . " set status=0";
         $command = TGameConfig::getDb()->createCommand($sql);
-        $command->bindParam(":gamename", $gamename);
         $command->execute();
     }
 
