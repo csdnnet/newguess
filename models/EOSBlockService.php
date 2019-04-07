@@ -153,7 +153,7 @@ class EOSBlockService extends \app\models\BlockService {
 //                    }
 //                }
 //            }
-            $data =  $this->getNewBlockInfoFromSuperPeer();
+            $data = $this->getNewBlockInfoFromSuperPeer();
             if ($data) {
                 $data['cache_time'] = microtime(TRUE);
                 $this->setCache($key, $data, 3);
@@ -217,7 +217,7 @@ class EOSBlockService extends \app\models\BlockService {
             $deltatime  = $this->deltaBlockTime();
             $cache_time = $lastinfo['cache_time'];
             $delta      = microtime(true) - $cache_time;
-            if (!$fresh && $lastinfo && $delta < 0.3) {
+            if (!$fresh && $lastinfo && $delta < 0.7) {
                 return $lastinfo['blockId'];
             }
         }
