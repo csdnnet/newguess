@@ -1327,7 +1327,7 @@
             //初始化矿工动画
             initAnimate: function () {
                 var imgArr = [];
-                for (var i = 1, imgLen = 21; i < imgLen; i++) {
+                for (var i = 1, imgLen = 10; i < imgLen; i++) {
                     imgArr.push('/img/gem/ani_' + i + '.png');
                 }
 
