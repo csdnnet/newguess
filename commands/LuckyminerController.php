@@ -298,7 +298,7 @@ class LuckyminerController extends Controller {
                                 //结算
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 统计本局返奖倍数上限\n");
 
-                                $sql       = "select crypto,sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}  AND status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING . " group by crypto";
+                                $sql       = "select crypto,sum(box{$resultboxid}) as sumbox from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid}   group by crypto";
                                 $allcost   = TGuessJewel::getDb()->createCommand($sql)->queryAll();
                                 $resultmul = [];
                                 foreach ($allcost as $value) {
@@ -310,7 +310,7 @@ class LuckyminerController extends Controller {
 
                                     //统计本局结果汇总
                                     $sql    = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(userid) as usercount 
-                                  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND crypto='{$crypto}' AND  status=" . TGuessJewel::STATUS_LOCKED_SETTLEMENTING;
+                                  from " . TGuessJewel::getTableName() . " where roundid={$roundid} AND turnid={$turnid} AND crypto='{$crypto}'";
                                     $boxall = TGuessJewel::getDb()->createCommand($sql)->queryOne();
 
                                     $willincome = $boxall ? floatval($boxall['box1num']) + floatval($boxall['box2num']) + floatval($boxall['box3num']) + floatval($boxall['box4num']) : 0;
@@ -359,9 +359,6 @@ class LuckyminerController extends Controller {
                                 }
 
                                 $this->log(date('H:i:s') . " \t" . ($step++) . " 结算完成....\n");
-
-
-
 
 
                                 $nbid                 = $this->getBlockId();
