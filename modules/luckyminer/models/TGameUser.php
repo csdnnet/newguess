@@ -98,6 +98,14 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
+    public static function getSharedByUserid($userid) {
+        $r = self::getGameUserInfoByUserid($userid);
+        if ($r) {
+            return $r['shared'];
+        }
+        return false;
+    }
+
     public static function updateGameUser($account, $shared = 0) {
         $start   = microtime(true);
         $code    = 0;

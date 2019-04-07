@@ -639,7 +639,7 @@ class LuckyminerController extends Controller {
                     $resultboxid   = $round['resultboxid'];
                     $resultmullist = json_decode($round['resultmul'], true);
                     $mul           = $resultmullist[$crypto];
-                    $shared_id     = TGameUser::getSharedByUserId($item['userid']);
+                    $shared_id     = TGameUser::getSharedByUserid($item['userid']);
                     $cost          = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                     $cost          = floor($cost * 1000) / 1000;
                     if ($cost > 0) {
