@@ -69,7 +69,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
@@ -123,7 +123,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
@@ -184,7 +184,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
@@ -237,7 +237,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
@@ -285,7 +285,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
@@ -341,7 +341,7 @@ class PlatformApi {
                 'r'    => 0,
                 'rd'   => "OK",
                 'data' => [
-                    'user_id' => 100000,
+                    'user_id' => 65956,
                     'balance' => 100
                 ]
             ];
