@@ -209,7 +209,7 @@ class MinerController extends SiteController {
                             $comresult = $command->execute();
                             if ($comresult) {
                                 $status  = TGuessJewel::STATUS_GUESSING;
-                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=turnid AND userid=userid AND crypto=:crypto";
+                                $sql     = "select * from " . TGuessJewel::getTableName() . " where roundid=:roundid AND turnid=:turnid AND userid=:userid AND crypto=:crypto";
                                 $command = TGuessJewel::getDb()->createCommand($sql);
                                 $command->bindParam(":roundid", $roundid);
                                 $command->bindParam(":turnid", $turnid);
