@@ -253,7 +253,7 @@ class VoucherController extends SiteController {
                 return $ret;
             }
             $list    = VoucherList::getListByUserId($userid, $crypto);
-            $can_use = VoucherList::dateUsed($user_id, $crypto) ? 0 : 1;
+            $can_use = VoucherList::dateUsed($userid, $crypto) ? 0 : 1;
             if (!$can_use) {
                 $time    = time();
                 $sql     = "select * from " . TGuessJewel::tableName() . " where userid={$userid} and crypto='{$crypto}' and status=0 and expire>" . $time;
