@@ -180,7 +180,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(crypto < 1000000 ? (crypto) : (crypto / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                            <p class="account-num"><span><em v-text="(amount < 1000000 ? (amount) : (amount / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
                         </div>
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div style="margin-top: 10px; display: inline-block;">

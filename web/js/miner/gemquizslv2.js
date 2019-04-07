@@ -3,6 +3,7 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckyminer',
+        crypto='EOS',
             ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
@@ -86,7 +87,7 @@
             typeId: 1,
             sta: 0,
             result: 1,
-            crypto: 0,
+            amount: 0,
             my: 0,
             pool: 0,
             timeLft: 0,
@@ -427,12 +428,13 @@
                     var reqData = {
                         roundid: self.roundId,
                         turnid: self.turnId,
+                        crypto:crypto
                     };
                     reqData.click1 = genFloat(self.autoturn['1']) > 100 ? 100 : genFloat(self.autoturn['1']);
                     reqData.click2 = genFloat(self.autoturn['2']) > 100 ? 100 : genFloat(self.autoturn['2']);
                     reqData.click3 = genFloat(self.autoturn['3']) > 100 ? 100 : genFloat(self.autoturn['3']);
                     reqData.click4 = genFloat(self.autoturn['4']) > 100 ? 100 : genFloat(self.autoturn['4']);
-                    if (self.crypto < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
+                    if (self.amount < (reqData.click1 + reqData.click2 + reqData.click3 + reqData.click4)) {
                         self.autoTap = false;
                         self.isShowLoading = false;
                         self.popTip('余额不足以支持下次自动投入，请先去充值后再来');
@@ -478,7 +480,8 @@
                     clickid: _typeid,
                     roundid: self.roundId,
                     turnid: self.turnId,
-                    crypto: self.turncost,
+                    amount: self.turncost,
+                    crypto: crypto
                 };
 
                 if (!self.betLock) {
@@ -507,6 +510,7 @@
                     roundid: self.roundId,
                     turnid: self.turnId,
                     v_code: code,
+                    crypto: crypto
                 };
                 self.$http.post(oInterface.useVoucher, reqData, { emulateJSON: true })
                     .then(function (ret) {
@@ -522,14 +526,16 @@
             },
             /*获得用户余额*/
             getPep: function () {
-                var self = this;
-                this.$http.post(oInterface.getPep, {
-                }, { emulateJSON: true })
+                var self = this;               
+                var reqData = {
+                    crypto: crypto
+                };
+                this.$http.post(oInterface.getPep, reqData, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.crypto = data.crypto;
+                                self.amount = data.amount;
                                 break;
                             default:
                                 console.log(ret.body.rd);
@@ -651,7 +657,8 @@
                     if (!this.ischarging && (this.ischarging = true)) {
                         var self = this;
                         self.$http.post(oInterface.getPay, {
-                            crypto: value
+                            amount: value,
+                            crypto:crypto
                         }, { emulateJSON: true })
                             .then(function (ret) {
                                 var data = ret.body.data;
@@ -697,6 +704,7 @@
                     return;
                 }
                 this.$http.post(oInterface.getData, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         oNum.reqErrDataRender = 0;
@@ -825,6 +833,7 @@
                 if (!self.lockGetVoucher) {
                     self.lockGetVoucher = true;
                     this.$http.post(oInterface.getVoucher, {
+                        crypto: crypto
                     }, { emulateJSON: true })
                         .then(function (ret) {
                             var data = ret.body.data;
@@ -847,6 +856,7 @@
             getVoucherInfo: function () {
                 var self = this;
                 this.$http.post(oInterface.getVoucherInfo, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -864,6 +874,7 @@
             getVoucherList: function () {
                 var self = this;
                 this.$http.post(oInterface.getVoucherList, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -884,6 +895,7 @@
             getHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getHistory, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -899,6 +911,7 @@
             getUserHistory: function () {
                 var self = this;
                 self.$http.post(oInterface.getUserHistory, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -916,6 +929,7 @@
                 var self = this;
                 self.isShowNoticeRedDot = false;
                 self.$http.post(oInterface.getIsThereNotice, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         switch (ret.body.r) {
@@ -929,6 +943,7 @@
             setReadNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.setReadNotice, {
+                        crypto: crypto
                 }, { emulateJSON: true }).then(function () {
                     self.isShowNoticeRedDot = false;
                 });
@@ -939,7 +954,7 @@
                 switch (ret.body.r) {
                     case 0:
                         self.turn = data.turn;
-                        self.crypto = data.crypto;
+                        self.amount = data.amount;
                         self.myturn = data.myturn;
                         if (self.hasauotoTap) {
                             /*执行成功后更新autoturn */
@@ -1007,6 +1022,7 @@
             getAwardStatus: function () {
                 var self = this;
                 self.$http.post(oInterface.getAwardStatus, {
+                        crypto:crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1034,6 +1050,7 @@
             getAward: function () {
                 var self = this;
                 self.$http.post(oInterface.getAward, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1054,6 +1071,7 @@
             getAwardList: function () {
                 var self = this;
                 self.$http.post(oInterface.getAwardList, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1074,6 +1092,7 @@
             getNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.getNotice, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1094,6 +1113,7 @@
             getWeekWorking: function () {
                 var self = this;
                 self.$http.post(oInterface.getWeekWorking, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                             self.weekStatus = ret.body.r;
@@ -1121,6 +1141,7 @@
                 self.$http.post(oInterface.getWeekList, {
                     page: (page - 1),
                     size: self.pagedisplay,
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1138,6 +1159,7 @@
             getWeekAwardList: function () {
                 var self = this;
                 self.$http.post(oInterface.getWeekAwardList, {
+                        crypto: crypto
                 }, { emulateJSON: true })
                     .then(function (ret) {
                         var data = ret.body.data;
@@ -1259,8 +1281,8 @@
             },
             setTurnMax: function () {
                 this.turncost = genFloat(this.turnMax);
-                if (this.turncost > this.crypto)
-                    this.turncost = this.crypto;
+                if (this.turncost > this.amount)
+                    this.turncost = this.amount;
                 this.turncost = genFloat(this.turncost).toFixed(2);
             },
             setTurnHalve: function () {
@@ -1339,7 +1361,7 @@
             },
             useAutominer: function () {
                 //                let allval = this.autoturn['1'] + this.autoturn['2'] + this.autoturn['3'] + this.autoturn['4']
-                //                if (this.$refs.minerswitch.checked && (this.crypto < allval)) {
+                //                if (this.$refs.minerswitch.checked && (this.amount < allval)) {
                 //                    this.$refs.minerswitch.checked = false;
                 //                    this.autoTap = false;
                 //                    this.popTip('余额不足以支持下次自动投入，请先去充值后再来');
