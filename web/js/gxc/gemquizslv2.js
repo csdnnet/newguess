@@ -103,6 +103,7 @@
             sta: 0,
             result: 1,
             resultDist: {},
+            defaultGas: 0.05,
             beforelockBlockNum: 2,
             waitCut: false,
             myturnCookieKey: 'luckygxcminer_turn',
@@ -570,7 +571,7 @@
                         return;
                     }
 
-                    if (memo[1] > self.crypto) {
+                    if (memo[1] > self.crypto - self.defaultGas) {
                         self.popTip('余额不足');
                         return;
                     }
@@ -1494,7 +1495,7 @@
             setTurnMax: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] = genFloat(this.turnMax));
                 if (this.turncostArr[this.typeId - 1] > this.crypto)
-                    this.turncostArr[this.typeId - 1] = this.crypto;
+                    this.turncostArr[this.typeId - 1] = this.crypto - this.defaultGas;
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnHalve: function () {
