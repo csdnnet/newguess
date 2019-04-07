@@ -589,17 +589,6 @@
                         self.curBlockNum = res.body.head_block_num;
                         self.curBlockId = res.body.head_block_id;
                         //当前区块大于开奖区块 也就是开奖阶段
-                        if (self.curBlockNum >= self.openBlockNum && (self.openBlockNum !== 0)) {
-                            //如果当前没有开过奖
-                            if (!self.resultDist[self.roundId + '_' + self.turnId]) {
-                                if (self.waitCut) {
-                                    return;
-                                }
-                                self.waitCut = true;
-                                self.isShowWaitCut = false;
-                                self.getIdByBlockNum(self.openBlockNum);
-                            }
-                        }
                         oTimeout.getNewBlockId = setTimeout(self.getNewBlockId, 500);
                     }, function (err) {
                         console.log('request newblockid err');
