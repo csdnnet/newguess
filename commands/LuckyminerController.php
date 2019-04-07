@@ -625,7 +625,7 @@ class LuckyminerController extends Controller {
                             $round = TGuessJewelRound::getDb()->createCommand($sql)->queryOne();
                             if ($round && isset($round['resultboxid']) && isset($round['resultmul'])) {
                                 $resultmullist = json_decode($round['resultmul'], true);
-                                if ($round['resultboxid'] > 0 && $resultmullist && isset($resultmullist[$crypto]) && $resultmullist['crypto'] > 0) {
+                                if ($round['resultboxid'] > 0 && $resultmullist && isset($resultmullist[$crypto]) && $resultmullist[$crypto] > 0) {
                                     $cache->set($key, $round, 10);
                                     break;
                                 }
