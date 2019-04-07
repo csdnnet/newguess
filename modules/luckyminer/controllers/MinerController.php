@@ -66,11 +66,12 @@ class MinerController extends SiteController {
                 $this->redirect("/luckyminer/miner/index");
             }
         }
-
+        $user_id = $this->get_user_id();
+        $code    = $user_id ? TGameUser::getSharedCodeByUserid($user_id) : false;
         if (CDevice::isMobile()) {
-            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('gemquiz2', ["lang" => Yii::$app->language, 'code' => $code, 'openrank' => self::GAME_RANK_OPEN]);
         } else {
-            return $this->render('pcindex', ["lang" => Yii::$app->language, 'openrank' => self::GAME_RANK_OPEN]);
+            return $this->render('pcindex', ["lang" => Yii::$app->language, 'code' => $code, 'openrank' => self::GAME_RANK_OPEN]);
         }
     }
 
