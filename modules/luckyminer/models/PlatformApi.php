@@ -116,7 +116,7 @@ class PlatformApi {
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
-        $postFiled = [
+        $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
@@ -167,7 +167,7 @@ class PlatformApi {
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
-        $postFiled = [
+        $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
@@ -209,7 +209,7 @@ class PlatformApi {
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
-        $postFiled = [
+        $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
@@ -248,7 +248,7 @@ class PlatformApi {
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
-        $postFiled = [
+        $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
@@ -285,7 +285,7 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function bonusaward($token, $crypto, $tx_id, $amount, $bonus_type) {
+    public static function bonusaward($token, $crypto, $bonus_id, $amount, $bonus_type) {
         $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
@@ -294,7 +294,7 @@ class PlatformApi {
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
-        $postFiled = [
+        $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
