@@ -60,7 +60,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <img src="/img/gem/icon_notice.png?v=2"  />
                     <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                 </div>
-                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop" style="display: none;">
                 <img class="header-center" src="/img/gem/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? 'none' : 'none'; ?>">
             </div>
