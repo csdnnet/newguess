@@ -147,17 +147,13 @@ class TGameUser extends CGameActiveRecord {
         if ($r && $r['code']) {
             return $r['code'];
         }
-        $result = PlatformApi::getShareCode($userid);
-        if ($result && isset($result['code']) && ($result['code'] == "success" || $result['code'] == 100)) {
-            $code    = $result['data'];
-            $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
-            $command = self::getDb()->createCommand($sql);
-            $command->bindParam(":code", $code);
-            $command->bindParam(":id", $userid);
-            $command->execute();
-            return $code;
-        }
-        return false;
+        $code    = substr(md5(\app\components\CRedis::getUniqueNumber()), 0, 8);
+        $sql     = "update " . self::tableName() . " set code=:code where id=:id ";
+        $command = self::getDb()->createCommand($sql);
+        $command->bindParam(":code", $code);
+        $command->bindParam(":id", $userid);
+        $command->execute();
+        return $code;
     }
 
     public static function isFresh($userid, $date) {
