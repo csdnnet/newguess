@@ -457,14 +457,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main g-pop-share">
                     <div>
                         <p class="ctr g-pop-share-title">您的邀请码</p>
-                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;">¥
-                            <?php echo $code; ?>¥</p>
+                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;" v-text="'¥'+shareCode+'¥'"></p>
 
                     </div>
 
                     <div class="g-popbtn g-margin-30">
-                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息,打开链能,马上瓜分GXC奖池吧¥'+shareCode+'¥'" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
 
                     <div class="g-pop-txt">

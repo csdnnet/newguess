@@ -31,6 +31,7 @@
         getweekList: "/" + gamename + "/weekend/list" + interfaceDebug, //week投入记录
         getweekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
         getResultByHash: "/" + gamename + "/miner/result" + interfaceDebug, //根据区块hash获得开奖结果
+        getShareCode: "/" + gamename + "/miner/get-code" + interfaceDebug, //获得分享码
     };
 
     var EOS_CONFIG = {
@@ -125,6 +126,7 @@
             isJoin: false,
             crypto:'USDT',
             cryptoList: ['USDT','GXC','EOS'],
+            shareCode: '',
 
             startBlockNum: 0,
             curBlockNum: 0,
@@ -934,6 +936,23 @@
                         }
                     });
             },
+            getShareCode: function () {
+                var self = this;
+                if (this.shareCode) {
+                    return;
+                }
+                console.log(3123)
+                self.$http.post(oInterface.getShareCode, {
+                }, { emulateJSON: true })
+                    .then(function (ret) {
+                        switch (ret.body.r) {
+                            case 0:
+                                self.shareCode = ret.body.data.code;
+                                break;
+                            default:
+                        }
+                    });
+            },
             setReadNotice: function () {
                 var self = this;
                 self.$http.post(oInterface.setReadNotice, {
@@ -1307,6 +1326,10 @@
                 var self = this;
                 var clipboard = new ClipboardJS('#btn_copyshare');
                 clipboard.on('success', function (e) {
+                    if (!self.shareCode) {
+                        self.popTip('您的专属邀请码生成中，请稍后再试');
+                        return;
+                    }
                     self.popTip('复制成功');
                     self.isShowSharePop = false;
                 });
@@ -1342,6 +1365,7 @@
             },
             showSharePop: function () {
                 this.isShowSharePop = true;
+                this.getShareCode();
             },
             hideSharePop: function () {
                 this.isShowSharePop = false;
