@@ -3,7 +3,7 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckyminer',
-        crypto='EOS',
+        crypto='USDT',
             ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
@@ -727,7 +727,7 @@
                                         _useridList = userid[0] || "";
                                     }
                                     if (genFloat(_godNum) > 0.1) {
-                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto_code;
+                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>' + crypto;
                                     } else {
                                         self.textNotice = '上局无人猜中';
                                     }
