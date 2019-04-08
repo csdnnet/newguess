@@ -76,8 +76,9 @@ class MinerController extends SiteController {
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
                 $this->redirect("/luckyminer/miner/index");
+            } else {
+                die("非法访问");
             }
-            die("非法访问");
         }
         $user_id = $this->get_user_id();
         $code    = $user_id ? TGameUser::getSharedCodeByUserid($user_id) : false;
