@@ -1563,11 +1563,10 @@
             if (document.visibilityState != 'hidden') { //状态判断
                 mainCon.showLoading();
                 mainCon.getNewBlockId();
+                mainCon.dataRender(mainCon.completeLoading);
             }
         });
 
-
-        mainCon.dataRender(mainCon.completeLoading);
         mainCon.isShowSharePop = false;
     })();
 
