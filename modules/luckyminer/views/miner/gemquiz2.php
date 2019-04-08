@@ -94,7 +94,9 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                    <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
+                <div>
+                    <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/gem/rank.png?v=2" v-on:click="isShowActListPop=true;" style="display: ''; ?>">
+                </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="blockinfo">
                     <div><p>当前区块</p><p v-html="curBlockNum"></p></div>
