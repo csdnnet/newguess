@@ -67,6 +67,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="header-pool">
                 <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
             </div>
+            <div class="header-choosecrypto">
+                <div v-html="crypto" @click="isShowCryptoList=!isShowCryptoList"></div>
+                <ul  v-show="isShowCryptoList">
+                    <li v-for="value,index in cryptoList" v-text="value" @click="chooseCrypto(index)"></li>
+                </ul>
+            </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">

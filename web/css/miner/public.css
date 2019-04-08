@@ -43,11 +43,11 @@ input[type='checkbox']:checked + .g-lbltip::after { background-position: -150px 
 .g-pop-main { min-width: 500px; min-height: 280px; background-color: rgba(255, 255, 255, 1); }
 .g-pop-main-mid { width:490px; height:580px; background:linear-gradient(0deg,rgba(80,166,255,1),rgba(114,86,255,1)); border-radius:20px; }
 .g-pop-main-mid-tit { width: 445px; height: 457px; background-image: url(/img/miner/public/pop_midtitbg.png?v=1); }
-.g-pop-main-mid-var { width: 540px; height: 860px; background-color: #999999; border-radius: 20px; }
-.g-pop-main-mid-var-h { width: 540px; height: 600px; }
+.g-pop-main-mid-var { width: 540px; background-color: #999999; border-radius: 20px; }
+.g-pop-main-mid-var-h { width: 540px; }
 .g-pop-main-big { width: 473px; height: 588px; background-image: url(/img/miner/public/pop_bigtxtbg.png?v=1); }
 .g-pop-main-big-tit { width: 650px; height: 1000px; background-color: rgba(255, 255, 255, 1); border-radius: 20px; }
-.g-pop-main-big-tit h1, .g-pop-main-mid-tit h1, .g-pop-main-mid-var h1 { height: 70px; line-height: 70px; font-size: 30px; text-align: center; color: rgba(255, 255, 255, 1); }
+.g-pop-main-big-tit h1, .g-pop-main-mid-tit h1, .g-pop-main-mid-var h1 { height: 88px; line-height: 88px; font-size: 34px; text-align: center; color: rgba(255, 255, 255, 1); }
 .g-pop-main-big-th { width: 467px; height: 604px; background-image: url(/img/miner/public/pop_bg.png?v=1); }
 .g-pop-main-big-th h1 { height: 60px; font-weight: bold; line-height: 60px; font-size: 30px; text-align: center; color: #ffffff; letter-spacing: 2px; color: #555147; }
 .g-pop-main-big-th h1 span { font-weight: normal; font-size: 24px; }
