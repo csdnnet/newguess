@@ -75,7 +75,7 @@ class PlatformApi {
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-        $curl->setRequestBody(json_encode($postfiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
 
         if ($info) {
@@ -124,7 +124,7 @@ class PlatformApi {
             'subgame_id'   => 1,
             'total_bet'    => $total_amount
         ];
-        $curl->setRequestBody(json_encode($postFiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
         if ($info) {
             $info = json_decode($info, true);
@@ -175,7 +175,7 @@ class PlatformApi {
             'subgame_id'   => 1,
             'total_win'    => $total_amount
         ];
-        $curl->setRequestBody(json_encode($postFiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
         if ($info) {
             $info = json_decode($info, true);
@@ -213,7 +213,7 @@ class PlatformApi {
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-        $curl->setRequestBody(json_encode($postFiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
         if ($info) {
             $info = json_decode($info, true);
@@ -253,7 +253,7 @@ class PlatformApi {
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
         ];
-        $curl->setRequestBody(json_encode($postFiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
         if ($info) {
             $info = json_decode($info, true);
@@ -304,7 +304,7 @@ class PlatformApi {
             'game_id'      => 1,
             'subgame_id'   => 1,
         ];
-        $curl->setRequestBody(json_encode($postFiled));
+        $curl->setPostParams($postfiled);
         $info      = $curl->post($url);
         if ($info) {
             $info = json_decode($info, true);
