@@ -88,7 +88,7 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
@@ -140,7 +140,7 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
@@ -187,7 +187,7 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
@@ -224,7 +224,7 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
@@ -265,7 +265,7 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
@@ -316,36 +316,11 @@ class PlatformApi {
             }
             return [
                 'r'    => $info['status_code'],
-                'rd'   => self::$status[$info['status_code']],
+                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
                 'data' => $data
             ];
         }
         return FALSE;
     }
 
-    public static function getShareCode($userid) {
-        $curl       = new \linslin\yii2\curl\Curl();
-        $url        = self::getHost() . "/blockcity/blockCode";
-        $postFields = [
-            "title"   => "幸运矿工",
-            "content" => "猜对区块链挖矿矿工赢大奖",
-            "url"     => self::getHost() . "/luckyminer/miner/gemquiz?shared=" . $userid
-        ];
-        $response   = $curl->setOption(CURLOPT_TIMEOUT, 3)
-                ->setOption(CURLOPT_SSL_VERIFYPEER, false)
-                ->setOption(CURLOPT_POST, true)->setRequestBody(json_encode($postFields))
-                ->setHeaders([
-                    'Content-Type'   => 'application/json',
-                    'Content-Length' => strlen(json_encode($postFields))
-                ])
-                ->post($url);
-        if ($response) {
-            return $info = json_decode($response, true);
-        }
-        return false;
-    }
-
-    /**
-      #幸运矿工#复制这条信息，打开布洛克城，即可和你朋友一起[幸运矿工] ¥wehHK45hkoa¥
-     */
 }
