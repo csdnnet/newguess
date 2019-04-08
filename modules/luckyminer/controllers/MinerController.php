@@ -45,7 +45,7 @@ class MinerController extends SiteController {
         $agent        = $this->getRequestParam('get', 'agent', null);
         $shared       = $this->getRequestParam('get', 'shared', null);
         $access_token = $this->getRequestParam('get', 'access_token', false);
-        $crypto       = $this->getRequestParam('get', 'coin_name', false);
+        $crypto       = $this->getRequestParam('get', 'coin_name', "USDT");
         $game_id      = $this->getRequestParam('get', 'game_id', false);
         if ($access_token) {
             $info = PlatformApi::authorization($access_token, $crypto);
