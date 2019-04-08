@@ -1560,14 +1560,10 @@
         }
 
         document.addEventListener('visibilitychange', function () { //浏览器切换事件
-            // if (document.visibilityState != 'hidden') { //状态判断
-            //     mainCon.showLoading();
-            //     if (mainCon.isNoSupportWs) {
-            //         mainCon.getNewBlockId();
-            //     } else {
-            //         mainCon.initNodeWss();
-            //     }
-            // }
+            if (document.visibilityState != 'hidden') { //状态判断
+                mainCon.showLoading();
+                mainCon.getNewBlockId();
+            }
         });
 
 

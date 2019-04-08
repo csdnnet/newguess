@@ -939,11 +939,10 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-				self.startBlockNum = data.block_info.start_blockid;
+				                self.startBlockNum = data.block_info.start_blockid;
                                 self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
-
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
