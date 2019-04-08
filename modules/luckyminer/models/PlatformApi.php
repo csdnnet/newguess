@@ -52,8 +52,9 @@ class PlatformApi {
 
     const USER_TOKEN_CHECK_CACHE_PRE = "user_toke_check_cache_pre_";
 
-    public static function getHost() {
-        return "http://47.56.43.220:190/gameApi/coinGameApi";// Yii::$app->params['api_domain'];
+    public static function getHost()
+    {
+        return YII_ENV_DEV ? "http://47.75.31.125:81/gameApi/minerGameApi" : ""; // Yii::$app->params['api_domain'];
     }
 
     /**
@@ -63,17 +64,8 @@ class PlatformApi {
      * @param type $crypto
      * @return boolean
      */
-    public static function authorization($token, $crypto) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function authorization($token, $crypto)
+    {
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/authorization";
@@ -117,17 +109,8 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function bet($token, $crypto, $total_amount) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function bet($token, $crypto, $total_amount)
+    {
         $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
@@ -178,17 +161,8 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function result($token, $crypto, $total_amount) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function result($token, $crypto, $total_amount)
+    {
         $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
@@ -231,17 +205,8 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function balance($token, $crypto) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function balance($token, $crypto)
+    {
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/getUserBalance";
@@ -279,17 +244,8 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function refund($token, $crypto) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function refund($token, $crypto)
+    {
         $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
@@ -335,17 +291,8 @@ class PlatformApi {
      * @param type $userid
      * @return boolean
      */
-    public static function bonusaward($token, $crypto, $tx_id, $amount, $bonus_type) {
-        if (YII_ENV_DEV) {
-            return [
-                'r'    => 0,
-                'rd'   => "OK",
-                'data' => [
-                    'user_id' => 65956,
-                    'balance' => 100
-                ]
-            ];
-        }
+    public static function bonusaward($token, $crypto, $tx_id, $amount, $bonus_type)
+    {
         $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $data      = [];
         $curl      = new \linslin\yii2\curl\Curl();
@@ -383,7 +330,8 @@ class PlatformApi {
         return FALSE;
     }
 
-    public static function getShareCode($userid) {
+    public static function getShareCode($userid)
+    {
         $curl       = new \linslin\yii2\curl\Curl();
         $url        = self::getHost() . "/blockcity/blockCode";
         $postFields = [
