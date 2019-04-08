@@ -1505,7 +1505,7 @@
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReset: function () {
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(2));
+                this.$set(this.turncostArr, this.typeId - 1, 0);
             },
             //充值
             showPaypop: function () {
