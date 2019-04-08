@@ -25,7 +25,7 @@ html, body { height: 100%; }
 .header-share { float: right; width: 60px; height: 60px; margin-top: 12px; margin-right: 25px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
 .header-rank.active { -webkit-animation: aniActicon 1s linear infinite; }
-.header-own-list { position: absolute; right: 82px; top: 76px; width: 217px; background: url(/img/gem/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(116, 146, 255, 1); }
+.header-own-list { position: absolute; right: 2px; top: 76px; width: 217px; background: url(/img/gem/bg3.png?v=2) no-repeat; z-index: 100; background-size: 100% 100%; color: rgba(116, 146, 255, 1); }
 .header-own-list a { color: rgba(116, 146, 255, 1); font-size: 30px; }
 .header-own-list li { height: 95px; width: 217px; line-height: 95px; font-size: 30px; text-align: center; }
 /*.header-own-list .header-own-list-user { background: url(/img/miner/gemquiz/icon_user.png?v=2) no-repeat left center; }
