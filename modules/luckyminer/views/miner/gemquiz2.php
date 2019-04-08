@@ -60,12 +60,18 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <img src="/img/gem/icon_notice.png?v=2"  />
                     <p v-html="textNotice" class="header-p">开出钻石可获得高额50倍收益哦！</p>
                 </div>
-                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop">
+                <img class="header-share" src="/img/gem/share.png?v=2" v-on:click="showSharePop" style="display: none;">
                 <img class="header-center" src="/img/gem/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
                 <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? 'none' : 'none'; ?>">
             </div>
             <div class="header-pool">
                 <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+            </div>
+            <div class="header-choosecrypto">
+                <div v-html="crypto" @click="isShowCryptoList=!isShowCryptoList"></div>
+                <ul  v-show="isShowCryptoList">
+                    <li v-for="value,index in cryptoList" v-text="value" @click="chooseCrypto(index)"></li>
+                </ul>
             </div>
             <div class="gamebox">
                 <!-- 开矿倒数时间 -->
@@ -88,7 +94,9 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <i class="notice-icon" @click="showNoticePop"></i>
                     <i class="reddot" v-show="isShowNoticeRedDot"></i>
                 </div>
-                    <!-- <i class="act-icon" :class="(weekStatus==0?'active':'')" @click="showActPop"></i> -->
+                <div>
+                    <img class="header-rank" :class="(isHaveActiveAct)?'active':''" src="/img/gem/rank.png?v=2" v-on:click="isShowActListPop=true;" style="display: ''; ?>">
+                </div>
                 <!--                <ul class="gamelist"></ul>-->
                 <div class="blockinfo">
                     <div><p>当前区块</p><p v-html="curBlockNum"></p></div>
@@ -451,14 +459,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main g-pop-share">
                     <div>
                         <p class="ctr g-pop-share-title">您的邀请码</p>
-                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;">¥
-                            <?php echo $code; ?>¥</p>
+                        <p class="ctr g-pop-share-code" style="margin: 50px 0px 10px;" v-text="'¥'+shareCode+'¥'"></p>
 
                     </div>
 
                     <div class="g-popbtn g-margin-30">
-                        <a class="btn btn-1" data-clipboard-text="#幸运矿工#
-                               复制这条信息，打开布洛克城，马上瓜分GXC奖池吧 ¥<?php echo $code; ?>¥" id="btn_copyshare" onclick="">点击复制</a>
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息,打开链能,马上瓜分GXC奖池吧¥'+shareCode+'¥'" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
 
                     <div class="g-pop-txt">
