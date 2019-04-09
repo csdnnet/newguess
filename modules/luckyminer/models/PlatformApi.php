@@ -64,24 +64,30 @@ class PlatformApi {
         $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
         $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $curl->setPostParams($postfiled);
-        $info               = $curl->post($url);
         $ret                = false;
         $status             = 99;
-        if ($info) {
-            $info = json_decode($info, true);
-            if ($info && isset($info['status_code'])) {
-                $status        = $info['status_code'];
-                $ret           = [
-                    'r'  => $info['status_code'],
-                    'rd' => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed'
-                ];
-                unset($info['status_code']);
-                unset($info['status_message']);
-                $info['tx_id'] = $tx_id;
-                $ret['data']   = $info;
+        $result             = '';
+        try {
+            $result = $curl->post($url);
+            if ($result) {
+                $info = json_decode($result, true);
+                if ($info && isset($info['status_code'])) {
+                    $status        = $info['status_code'];
+                    $ret           = [
+                        'r'  => $info['status_code'],
+                        'rd' => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed'
+                    ];
+                    unset($info['status_code']);
+                    unset($info['status_message']);
+                    $info['tx_id'] = $tx_id;
+                    $ret['data']   = $info;
+                }
             }
+        } catch (Exception $ex) {
+            
         }
-        PlatformRecord::KeepRecord($account, $url, $postfiled, $info, $tx_id, $status);
+
+        PlatformRecord::KeepRecord($account, $url, $postfiled, $result, $tx_id, $status);
         return $ret;
     }
 
@@ -98,8 +104,8 @@ class PlatformApi {
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-       // $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = 0;// $userinfo['user_id'];
+        // $userinfo  = TGameUser::getUserinfoByToken($token);
+        $account   = 0; // $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 
@@ -125,7 +131,7 @@ class PlatformApi {
             'total_bet'    => $total_amount
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = $userinfo['user_id'];
+        $account   = $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 
@@ -150,7 +156,7 @@ class PlatformApi {
             'total_win'    => $total_amount
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = $userinfo['user_id'];
+        $account   = $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 
@@ -168,7 +174,7 @@ class PlatformApi {
             'coin_name'    => $crypto,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = $userinfo['user_id'];
+        $account   = $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 
@@ -187,7 +193,7 @@ class PlatformApi {
             'coin_name'    => $crypto,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = $userinfo['user_id'];
+        $account   = $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 
@@ -216,7 +222,7 @@ class PlatformApi {
             'subgame_id'   => 1,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $account    = $userinfo['user_id'];
+        $account   = $userinfo['user_id'];
         return self::run($account, $url, $postfiled);
     }
 

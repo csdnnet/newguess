@@ -26,16 +26,18 @@ class PlatformRecord extends \yii\db\ActiveRecord {
     /**
      * @return string the associated database table name
      */
-    public static function tableName() {
-        return self::getTableName();
+    public static function tableName($time = 0) {
+        return self::getTableName($time);
     }
 
     public static function getDb() {
-        return Yii::$app->db_luckyminer;
+        return Yii::$app->db_logcenter;
     }
 
-    public static function getTableName() {
+    public static function getTableName($time = 0) {
         $tableName = 't_platform_record';
+        $date      = date('_Ym', $time ? $time : time());
+        $tableName = $tableName . $date;
         $db        = self::getDb();
         try {
             $db->createCommand("SHOW FULL COLUMNS FROM  $tableName")->queryAll();
@@ -43,15 +45,15 @@ class PlatformRecord extends \yii\db\ActiveRecord {
             $command      = $db->createCommand();
             $tableOptions = " CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($tableName, array(
-                'id'     => 'pk',
+                'id'      => 'pk',
                 'account' => "int(11)",
-                'url'    => "varchar(63) DEFAULT NULL",
-                'crc32'  => 'varchar(63) DEFAULT NULL',
-                'params' => "varchar(512)  DEFAULT NULL",
-                'result' => "varchar(512)  DEFAULT NULL",
-                'tx_id'  => "varchar(64)  DEFAULT NULL",
-                'status' => "int(6)  DEFAULT '0' ",
-                'ctime'  => 'int(11)',
+                'url'     => "varchar(63) DEFAULT NULL",
+                'crc32'   => 'varchar(63) DEFAULT NULL',
+                'params'  => "varchar(512)  DEFAULT NULL",
+                'result'  => "varchar(512)  DEFAULT NULL",
+                'tx_id'   => "varchar(64)  DEFAULT NULL",
+                'status'  => "int(6)  DEFAULT '0' ",
+                'ctime'   => 'int(11)',
                     ), $tableOptions)->execute();
             $command->createIndex("index_account", $tableName, array('account'))->execute();
             $command->createIndex("index_crc32", $tableName, array('crc32'))->execute();
