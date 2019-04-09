@@ -53,8 +53,8 @@ class PlatformRecord extends \yii\db\ActiveRecord {
                 'status' => "int(6)  DEFAULT '0' ",
                 'ctime'  => 'int(11)',
                     ), $tableOptions)->execute();
-            $command->createIndex("index_userid", $tableName, array('userid'), true)->execute();
-            $command->createIndex("index_crc32", $tableName, array('crc32'), true)->execute();
+            $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+            $command->createIndex("index_crc32", $tableName, array('crc32'))->execute();
         }
 
         return $tableName;
