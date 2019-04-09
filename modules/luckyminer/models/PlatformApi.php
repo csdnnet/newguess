@@ -86,7 +86,8 @@ class PlatformApi {
         } catch (Exception $ex) {
             
         }
-
+        if (isset($postfiled['access_token']))
+            unset($postfiled['access_token']);
         PlatformRecord::KeepRecord($account, $url, $postfiled, $result, $tx_id, $status);
         return $ret;
     }
