@@ -57,7 +57,7 @@ class PlatformApi {
 
     public static function run($account, $url, $postfiled) {
         $tx_id              = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-        $postfiled['tx_id'] = $tx_id;
+        $postfiled['txn_id'] = $tx_id;
         $curl               = new \linslin\yii2\curl\Curl();
         $curl->setOption(CURLOPT_TIMEOUT, 5);
         $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
