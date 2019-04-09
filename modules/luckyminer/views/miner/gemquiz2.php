@@ -32,6 +32,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <?php
         echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\PlatformApi::getAuthUrl()) . "';";
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
+        echo "var crypto='" . $crypto. "';";
         ?>
     </script>
     <?php $this->head() ?>
@@ -419,25 +420,25 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <!--帮助-->
         <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
             <div class="g-popwp">
-                <div class="g-pop-main-big-tit g-pop-main-help">
-                    <h1>投注说明</h1>
+                <div class="g-pop-main-big-tit">
+                    <h1>玩法说明</h1>
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
                         <li>2.点击矿石种类即选择矿工可能即将开采出的矿石种类</li>
-                        <li>3.每次投入需要花费GXC，猜中矿工开采出来的矿石即可获得相应收益</li>
-                        <li>4.每局矿工开采出矿石，矿场都会自动发放收益，100局为一轮。</li>
+                        <li>3.每次投入需要花费代币，猜中矿工开采出来的矿石即可获得相应奖励。</li>
+                        <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
-                        <li>每局玩家投入时间为15个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待下一个区块的产生（GXChain每3s产生一个区块，故需要等待0-3秒），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64456即为金矿，t&ge;64456即为钻石；该CRC16算法公开给玩家；
+                        <li>每局玩家投入时间为90个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待开奖区块(截至区块之后第五个区块)的产生（EOS每0.5s产生一个区块，故需要等待3秒左右），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64455即为金矿，t&ge;64455即为钻石；该CRC16算法公开给玩家；
                             矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                         </li>
-                        <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取3%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
+                        <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取4%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
                         <li>如有对上述说明有任何疑问和质疑，可以联系客服为您详细解答</li>
                     </ul>
                     <a class="g-close helpHintBtn" @click="hideHelpHint"></a>
                 </div>
             </div>
         </div>
-
+        
         <!--文字-->
         <div class="g-pop" style="display:none;" v-show="isShowRecharge">
             <div class="g-popwp">
@@ -464,7 +465,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     </div>
 
                     <div class="g-popbtn g-margin-30">
-                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息,打开链能,马上瓜分GXC奖池吧¥'+shareCode+'¥'" id="btn_copyshare" onclick="">点击复制</a>
+                        <a class="btn btn-1" v-bind:data-clipboard-text="'#幸运矿工# 复制这条信息,打开链能,马上瓜分奖池吧¥'+shareCode+'¥'" id="btn_copyshare" onclick="">点击复制</a>
                     </div>
 
                     <div class="g-pop-txt">
@@ -494,9 +495,9 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <h1>开奖结果</h1>
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
-                        <h2>我的收益：<em v-text="floatMy"></em>GXC</h2>
+                        <h2>我的收益：<em v-text="floatMy"></em></h2>
 
-                        <p style="color: rgba(255, 255, 255, 0.7)">(GXC链上处理将在3s左右自动入账)</p>
+                        <p style="color: rgba(255, 255, 255, 0.7)">(EOS链上处理将在3s左右自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
@@ -536,11 +537,11 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <!-- 选项 -->
                 <div class="pay-type-box">
                     <p class="pay-name">支付类型</p>
-                    <p class="pay-select">GXC</p>
+                    <p class="pay-select">代币</p>
                 </div>
                 <!-- 数 -->
                 <div class="pay-num-box">
-                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的GXC数量" style="text-indent:10px;" ref="paynumber" /></div>
+                    <div class="num-box num-pay"><input type="number" placeholder="请输入您要充值的代币数量" style="text-indent:10px;" ref="paynumber" /></div>
                 </div>
                 <!-- 按钮 -->
                 <button class="pay-btn" @click="recharge">立即充值</button>
@@ -707,7 +708,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <div class="g-pop-rank-title">幸运周日</div>
                     <a class="cun-pop-close" @click="isShowActPop=!isShowActPop"></a>
                         <div class="g-pop-rank-con g-pop-rank-list">
-                            <p v-html="weekStatus==0?'正在进行中 奖励已达：' + weekAward + 'GXC' :'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
+                            <p v-html="weekStatus==0?'正在进行中 奖励已达：' + weekAward + '' :'下期活动未开始'">上期获奖名单</p><!-- <p>当前排名</p> -->
                             <p v-html="weekHaveAward?'开奖时间：' + weekAwardTime:''"></p>
                             <p v-html="weekAwardBlockInfo?'开奖区块ID：'+weekAwardBlockInfo['blockId']:''"></p>
                             <p v-html="weekAwardBlockInfo?'开奖区块Hash：'+weekAwardBlockInfo['blockHash']+'(crc16:'+crc16(weekAwardBlockInfo['blockHash'])+')':''"></p>
@@ -754,12 +755,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <v-pagination :pagetotal="pagetotal" :current-page='pagecurrent' @pagechange="pagechange" v-show="pagetotal>0"></v-pagination>
                         <dl>
                             <dt>活动介绍：</dt>
-                                <dd>1.幸运周日活动，每周日0:00点至23:59，每期投放奖励额度5500GXC。</dd>
-                                <dd>2.每次投入不小于1GXC都会获得一个唯一的ID字符串(投入时的时间与平台流水自增ID拼接而成的字符串)，我们将此ID进行CRC16运算得到幸运值L。</dd>
+                                <dd>1.幸运周日活动，每周日0:00点至23:59，每期投放奖励额度5500。</dd>
+                                <dd>2.每次投入不小于1代币都会获得一个唯一的ID字符串(投入时的时间与平台流水自增ID拼接而成的字符串)，我们将此ID进行CRC16运算得到幸运值L。</dd>
                                 <dd>3.活动截止时，获取截止后开启的第一局开奖区块hash，也对此hash进行CRC16运算，得到幸运周日开奖值M。</dd>
                                 <dd>4.如果玩家获得的幸运值L与M相等，则获奖。</dd>
                                 <dd>5.当期奖励未分完或流奖，则剩余奖励加入下期活动。</dd>
-                                <dd>奖励分配方式：每次投入N都会获得一个ID，1GXC<=N<10GXC的ID为第一类，10GXC<=N<100GXC为第二类，N=100GXC为第三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享总奖励额度的10/11，第一类中奖ID分享总奖励额度的1/11，如果没有第二类中奖，则第一类ID如果小于12个，则每个ID独享总奖励额度的1/11，否则，则所有ID共同分享所有奖励；</dd> 
+                                <dd>奖励分配方式：每次投入N都会获得一个ID，1<=N<10的ID为第一类，10<=N<100为第二类，N=100为第三类，如果第三类ID刚好为中奖，则第三类的中奖ID分享所有奖励，否则，第二类中奖ID分享总奖励额度的10/11，第一类中奖ID分享总奖励额度的1/11，如果没有第二类中奖，则第一类ID如果小于12个，则每个ID独享总奖励额度的1/11，否则，则所有ID共同分享所有奖励；</dd> 
                         </dl>
                     </div>
                 </div>

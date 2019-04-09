@@ -124,7 +124,7 @@
             autoTapturnMin: 0,
             activeIdList: {},
             isJoin: false,
-            crypto:'USDT',
+            crypto:crypto,
             cryptoList: ['USDT','GXC','EOS'],
             shareCode: '',
 
