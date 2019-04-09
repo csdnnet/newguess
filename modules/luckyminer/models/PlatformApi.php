@@ -98,8 +98,8 @@ class PlatformApi {
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-        $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
+       // $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = 0;// $userinfo['user_id'];
         return self::run($userid, $url, $postfiled);
     }
 
