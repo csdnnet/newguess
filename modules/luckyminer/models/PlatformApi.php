@@ -120,7 +120,6 @@ class PlatformApi {
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
-            'txn_id'       => $tx_id,
             'game_id'      => 1,
             'subgame_id'   => 1,
             'total_bet'    => $total_amount
@@ -146,7 +145,6 @@ class PlatformApi {
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
-            'txn_id'       => $tx_id,
             'game_id'      => 1,
             'subgame_id'   => 1,
             'total_win'    => $total_amount
@@ -187,7 +185,6 @@ class PlatformApi {
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
-            'txn_id'       => $tx_id,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
         $userid    = $userinfo['user_id'];
@@ -212,7 +209,6 @@ class PlatformApi {
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
-            'txn_id'       => $tx_id,
             'bonus_id'     => $bonus_id,
             'bonus_reward' => $amount,
             'bonus_type'   => $bonus_type,
