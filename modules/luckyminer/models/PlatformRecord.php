@@ -44,7 +44,7 @@ class PlatformRecord extends \yii\db\ActiveRecord {
             $tableOptions = " CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB";
             $command->createTable($tableName, array(
                 'id'     => 'pk',
-                'userid' => "int(11)",
+                'account' => "int(11)",
                 'url'    => "varchar(63) DEFAULT NULL",
                 'crc32'  => 'varchar(63) DEFAULT NULL',
                 'params' => "varchar(512)  DEFAULT NULL",
@@ -53,7 +53,7 @@ class PlatformRecord extends \yii\db\ActiveRecord {
                 'status' => "int(6)  DEFAULT '0' ",
                 'ctime'  => 'int(11)',
                     ), $tableOptions)->execute();
-            $command->createIndex("index_userid", $tableName, array('userid'))->execute();
+            $command->createIndex("index_account", $tableName, array('account'))->execute();
             $command->createIndex("index_crc32", $tableName, array('crc32'))->execute();
         }
 
@@ -70,17 +70,17 @@ class PlatformRecord extends \yii\db\ActiveRecord {
      * @param $type
      * @throws CDbException
      */
-    public static function KeepRecord($userid, $url, $params, $result, $tx_id, $status = 0) {
+    public static function KeepRecord($account, $url, $params, $result, $tx_id, $status = 0) {
         list($func, $start) = array(__FUNCTION__, microtime(TRUE));
         try {
             $crc32   = crc32($url);
             $parm    = is_array($params) ? json_encode($params) : $params;
             $ret     = is_array($result) ? json_encode($result) : $result;
             $ctime   = time();
-            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid,url,crc32,params,result,tx_id,status,ctime)
-                     value(:userid, :url,:crc32,:params,:result,:tx_id,:status,:ctime)";
+            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(account,url,crc32,params,result,tx_id,status,ctime)
+                     value(:account, :url,:crc32,:params,:result,:tx_id,:status,:ctime)";
             $command = self::getDb()->createCommand($sql);
-            $command->bindParam(':userid', $userid);
+            $command->bindParam(':account', $account);
             $command->bindParam(':url', $url);
             $command->bindParam(':crc32', $crc32);
             $command->bindParam(':params', $parm);

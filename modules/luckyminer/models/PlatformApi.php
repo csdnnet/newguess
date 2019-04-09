@@ -55,7 +55,7 @@ class PlatformApi {
         return YII_ENV_DEV ? "http://47.56.43.220:190/gameApi/minerGameApi" : ""; // Yii::$app->params['api_domain'];
     }
 
-    public static function run($userid, $url, $postfiled) {
+    public static function run($account, $url, $postfiled) {
         $tx_id              = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
         $postfiled['tx_id'] = $tx_id;
         $curl               = new \linslin\yii2\curl\Curl();
@@ -81,7 +81,7 @@ class PlatformApi {
                 $ret['data']   = $info;
             }
         }
-        PlatformRecord::KeepRecord($userid, $url, $postfiled, $info, $tx_id, $status);
+        PlatformRecord::KeepRecord($account, $url, $postfiled, $info, $tx_id, $status);
         return $ret;
     }
 
@@ -99,8 +99,8 @@ class PlatformApi {
             'coin_name'    => $crypto,
         ];
        // $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = 0;// $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = 0;// $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
     /**
@@ -112,7 +112,7 @@ class PlatformApi {
       subgame_id	String	子游戏id(如果没有,可以不填写)
       total_bet	String	下注金额
 
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
     public static function bet($token, $crypto, $total_amount) {
@@ -125,8 +125,8 @@ class PlatformApi {
             'total_bet'    => $total_amount
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
     /**
@@ -137,7 +137,7 @@ class PlatformApi {
       game_id	String	游戏id
       subgame_id	String	子游戏id(如果没有,可以不填写)
       total_win	String	游戏结果, 如果有正数结果视为盈利,会为用户增加余额
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
     public static function result($token, $crypto, $total_amount) {
@@ -150,15 +150,15 @@ class PlatformApi {
             'total_win'    => $total_amount
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
     /**
      * 账户余额查询接口
      * access_token	String	用于认证的token
      * coin_name	String	币种名称
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
     public static function balance($token, $crypto) {
@@ -168,8 +168,8 @@ class PlatformApi {
             'coin_name'    => $crypto,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
     /**
@@ -177,7 +177,7 @@ class PlatformApi {
       access_token	String	用于认证的token
       coin_name	String	币种名称
       txn_id	String	需要返还押注的那笔订单id
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
     public static function refund($token, $crypto) {
@@ -187,8 +187,8 @@ class PlatformApi {
             'coin_name'    => $crypto,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
     /**
@@ -201,7 +201,7 @@ class PlatformApi {
       bonus_type	String	奖励方式
       game_id	String	游戏id
       subgame_id(非必填)	String	子游戏id
-     * @param type $userid
+     * @param type $account
      * @return boolean
      */
     public static function bonusaward($token, $crypto, $bonus_id, $amount, $bonus_type) {
@@ -216,8 +216,8 @@ class PlatformApi {
             'subgame_id'   => 1,
         ];
         $userinfo  = TGameUser::getUserinfoByToken($token);
-        $userid    = $userinfo['user_id'];
-        return self::run($userid, $url, $postfiled);
+        $account    = $userinfo['user_id'];
+        return self::run($account, $url, $postfiled);
     }
 
 }
