@@ -1294,7 +1294,7 @@ class MinerController extends SiteController {
      */
     public function actionCryptoList() {
         $r = TGuessJewel::supportCryptoList();
-        return ['r' => 0, 'rd' => "OK", 'data' => ['list' => $r]];
+        return ['r' => 0, 'rd' => "OK", 'list' => $r];
     }
 
     /**
