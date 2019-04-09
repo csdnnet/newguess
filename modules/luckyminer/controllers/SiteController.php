@@ -209,7 +209,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                     foreach ($toplist as $key => $item) {
                         if ($item["box"] > 0) {
                             $info             = TGameUser::getDetailInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
                             $top['minerid'][] = $nickname;
                             $resullist        = json_decode($round["resultmul"], true);
                             $top['god']       = floor(floatval($item["box"]) * floatval($resullist[$crypto]) * 1000) / 1000;
@@ -241,7 +241,7 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
                     foreach ($topresult as $key => $item) {
                         if ($item["box{$round['resultboxid']}"] > 0) {
                             $info             = TGameUser::getDetailInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
                             $top['minerid'][] = $nickname;
                             $count            = $item["box{$round['resultboxid']}"];
                             $resullist        = json_decode($round["resultmul"], true);
@@ -257,8 +257,8 @@ class SiteController extends \app\modules\luckyminer\components\CMyController {
             $filecache->set($key, $top, 60);
         }
         if (isset($top['minerid']) && count($top['minerid']) > 2) {
-            $info     = TGameUser::getDetailInfo($item['userid']);
-            $nickname = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+            $info     = TGameUser::getDetailInfo($userid);
+            $nickname = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
 
             foreach ($top['minerid'] as $id => $value) {
                 if ($value == $nickname) {

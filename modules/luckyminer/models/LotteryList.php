@@ -152,7 +152,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                             $item['amount']   = $value['amount'];
                             $item['userid']   = $value['userid'];
                             $info             = TGameUser::getDetailInfo($item['userid']);
-                            $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                            $nickname         = isset($info['nickname']) ? $info['nickname'] :$item['userid'];
                             $item['nickname'] = $nickname;
                             $item['ctime']    = $value['ctime'];
                             $item['award']    = $award;
@@ -173,7 +173,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                                 $item['amount']   = $value['amount'];
                                 $item['userid']   = $value['userid'];
                                 $info             = TGameUser::getDetailInfo($item['userid']);
-                                $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $nickname         = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
                                 $item['nickname'] = $nickname;
                                 $item['ctime']    = $value['ctime'];
                                 $item['award']    = $award;
@@ -195,7 +195,7 @@ class LotteryList extends \yii\db\ActiveRecord {
                                 $item['amount']   = $value['amount'];
                                 $item['userid']   = $value['userid'];
                                 $info             = TGameUser::getDetailInfo($item['userid']);
-                                $nickname         = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                $nickname         = isset($info['nickname']) ? $info['nickname'] :$item['userid'];
                                 $item['nickname'] = $nickname;
                                 $item['ctime']    = $value['ctime'];
                                 $item['award']    = $award;

@@ -1224,7 +1224,7 @@ class MinerController extends SiteController {
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['userid'];
                         $info               = TGameUser::getDetailInfo($uid);
-                        $nickname           = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $nickname           = isset($info['nickname']) ? $info['nickname'] : $uid;
                         $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }
@@ -1239,7 +1239,7 @@ class MinerController extends SiteController {
                         $rst['month']       = date("Y-m", $value['ctime']);
                         $uid                = $value['userid'];
                         $info               = TGameUser::getDetailInfo($uid);
-                        $nickname           = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $nickname           = isset($info['nickname']) ? $info['nickname'] : $uid;
                         $rst['nickname']    = $nickname;
                         $lastrecord[]       = $rst;
                     }

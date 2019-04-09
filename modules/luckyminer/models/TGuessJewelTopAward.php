@@ -308,7 +308,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 if ($alluser && count($alluser)) {
                     foreach ($alluser as $key => $user) {
                         $info                = TGameUser::getDetailInfo($user['userid']);
-                        $nickname            = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                        $nickname            = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
                         $crypto              = $user['crypto'];
                         $topusers[$crypto][] = [
                             'userid'   => $user['userid'],
@@ -384,7 +384,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                                     }
                                     if (!$not && $user['count'] > 10) {
                                         $info                = TGameUser::getDetailInfo($user['userid']);
-                                        $nickname            = isset($info['nickname']) ? $info['nickname'] : 'unknown';
+                                        $nickname            = isset($info['nickname']) ? $info['nickname'] : $item['userid'];
                                         $luckuser[$crypto][] = array('userid'   => $user['userid'], 'nickname' => $nickname,
                                             'bet'      => $user['bet']);
                                     }
