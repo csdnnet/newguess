@@ -594,7 +594,7 @@ class LuckyminerController extends Controller {
 
         $console = system('ps -ef|grep php|grep -w luckyminer/settlement|wc -l');
         $count   = intval($console);
-        if ($count > 3) {
+        if ($count > 2) {
             //最多100个任务同时进行,
             //为保证只有一个在执行，故$count>3时，直接返回
             return false;
