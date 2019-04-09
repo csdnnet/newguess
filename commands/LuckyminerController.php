@@ -650,11 +650,11 @@ class LuckyminerController extends Controller {
                     $resultboxid   = $round['resultboxid'];
                     $resultmullist = json_decode($round['resultmul'], true);
                     $mul           = $resultmullist[$crypto];
-                    $shared_id     = TGameUser::getSharedByUserid($item['userid']);
+                   // $shared_id     = TGameUser::getSharedByUserid($item['userid']);
                     $cost          = floatval($item["box{$resultboxid}"]) * $mul * 0.97; //3%作为平台收益
                     $cost          = floor($cost * 1000) / 1000;
                     if ($cost > 0) {
-                        $token = $cache->get(TGameUser::CHECK_TOKEN_CACHE_PRE . $item['userid']);
+                        $token = TGameUser::getTokenByUserid($item['userid']);// $cache->get(TGameUser::CHECK_TOKEN_CACHE_PRE . $item['userid']);
                         $r     = PlatformApi::result($token, $crypto, $cost); // $crystalassetinstance->harvest($item['userid'], CrystalAsset::HAVEST_TYPE_GET, $cost, $crypto);
                         if ($r['r'] == 0) {
                             try {
@@ -662,15 +662,15 @@ class LuckyminerController extends Controller {
                                 $st        = TGuessJewel::STATUS_UNREAD_BY_USER;
                                 $updatesql = "update " . TGuessJewel::getTableName() . " set status={$st},income={$cost}  WHERE roundid={$roundid} AND turnid={$turnid} AND userid={$item['userid']} and crypto='{$crypto}';";
                                 TGuessJewel::getDb()->createCommand($updatesql)->execute();
-                                if ($shared_id) {//邀请人奖励
-                                    $cost = floatval($item["box{$resultboxid}"]) * $mul * TGuessJewelRound::REWARD_SHARED_SCALE; //给予邀请人奖励，0.2%
-                                    $cost = floor($cost * 1000) / 1000;
-                                    $r    = PlatformApi::bonusaward($token, $crypto, $cost, TGameJewelFollow::TYPE_AWARD_SHARED);
-                                    //$r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost, $crypto);
-                                    if ($r['r'] == 0) {
-                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $crypto, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['data']['tx_id']) ? $r['data']['tx_id'] : '', $item['userid']);
-                                    }
-                                }
+//                                if ($shared_id) {//邀请人奖励
+//                                    $cost = floatval($item["box{$resultboxid}"]) * $mul * TGuessJewelRound::REWARD_SHARED_SCALE; //给予邀请人奖励，0.2%
+//                                    $cost = floor($cost * 1000) / 1000;
+//                                    $r    = PlatformApi::bonusaward($token, $crypto, $cost, TGameJewelFollow::TYPE_AWARD_SHARED);
+//                                    //$r    = $crystalassetinstance->harvest($shared_id, CrystalAsset::HAVEST_TYPE_GET, $cost, $crypto);
+//                                    if ($r['r'] == 0) {
+//                                        TGameJewelFollow::saveFollow($roundid, $turnid, $shared_id, $crypto, $cost, TGameJewelFollow::TYPE_AWARD_SHARED, isset($r['data']['tx_id']) ? $r['data']['tx_id'] : '', $item['userid']);
+//                                    }
+//                                }
                             } catch (Exception $ex) {
                                 CUtil::writeLog(__FUNCTION__, 0, "ExceptionError:" . json_encode($ex->getMessage()), 0, 'error', __METHOD__);
                                 $r = PlatformApi::bonusaward($token, $crypto, $cost, TGameJewelFollow::TYPE_AWARD_FAILED); //异常，入库失败，做回退处理
