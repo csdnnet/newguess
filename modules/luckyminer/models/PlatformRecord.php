@@ -77,7 +77,7 @@ class PlatformRecord extends \yii\db\ActiveRecord {
             $parm    = is_array($params) ? json_encode($params) : $params;
             $ret     = is_array($result) ? json_encode($result) : $result;
             $ctime   = time();
-            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid, url,crc32,params,result,tx_id,status,ctime)
+            $sql     = "insert HIGH_PRIORITY into " . self::getTableName() . "(userid,url,crc32,params,result,tx_id,status,ctime)
                      value(:userid, :url,:crc32,:params,:result,:tx_id,:status,:ctime)";
             $command = self::getDb()->createCommand($sql);
             $command->bindParam(':userid', $userid);
@@ -88,7 +88,7 @@ class PlatformRecord extends \yii\db\ActiveRecord {
             $command->bindParam(':tx_id', $tx_id);
             $command->bindParam(':status', $status);
             $command->bindParam(':ctime', $ctime);
-            self::getDb()->createCommand($sql)->execute();
+            $command->execute();
             return true;
         } catch (\yii\db\Exception $exc) {
             CUtil::writeLog($func, 99, 'insert data to ' . self::getTableName() . ' error:' . $exc->getMessage(), microtime(TRUE) - $start, 'error', __METHOD__);
