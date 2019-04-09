@@ -75,6 +75,15 @@ class MinerController extends SiteController {
                     'httpOnly' => FALSE,
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
+                Yii::$app->response->cookies->add(new \yii\web\Cookie([
+                    'name'     => "crypto",
+                    'value'    => $crypto,
+                    'path'     => '/',
+                    'domain'   => Yii::$app->params['root_domain'],
+                    'expire'   => time() + 3600 * 24 * 7,
+                    'httpOnly' => FALSE,
+                    'secure'   => YII_ENV == "prod" ? true : false
+                ]));
                 $this->redirect("/luckyminer/miner/index");
             } else {
                 die("非法访问");
