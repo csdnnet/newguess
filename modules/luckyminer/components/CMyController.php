@@ -183,8 +183,7 @@ class CMyController extends Controller {
     public function get_account() {
         $access_token = $this->getRequestParam('cookie', 'access_token', false);
         if ($access_token) {
-            $filecache = Yii::$app->redisCache;
-            $info      = $filecache->get($access_token);
+            $info = TGameUser::getUserinfoByToken($access_token);
             if ($info && isset($info['user_id'])) {
                 return $info['user_id'];
             }

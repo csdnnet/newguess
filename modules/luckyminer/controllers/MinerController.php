@@ -55,8 +55,8 @@ class MinerController extends SiteController {
                     TGameUser::updateGameUser($info['data']['user_id'], $shared);
                 }
                 $user_id = $user['id'];
-                $cache->set(TGameUser::CHECK_TOKEN_CACHE_PRE . $user_id, $access_token, 7 * 24 * 60 * 60);
-                $cache->set($access_token, $info['data'], 7 * 24 * 60 * 60);
+                TGameUser::setTokenByUserid($user_id, $access_token);
+                TGameUser::setUserInfoByToken($access_token, $info['data']);
                 Yii::$app->response->cookies->add(new \yii\web\Cookie([
                     'name'     => "access_token",
                     'value'    => $access_token,

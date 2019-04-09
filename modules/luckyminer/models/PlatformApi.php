@@ -10,7 +10,6 @@ namespace app\modules\luckyminer\models;
 
 use Yii;
 use app\models\CUtil;
-use app\modules\luckyminer\models\TGameUser;
 
 /**
  * Description of PlatformApi
@@ -56,6 +55,36 @@ class PlatformApi {
         return YII_ENV_DEV ? "http://47.56.43.220:190/gameApi/minerGameApi" : ""; // Yii::$app->params['api_domain'];
     }
 
+    public static function run($userid, $url, $postfiled) {
+        $tx_id              = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
+        $postfiled['tx_id'] = $tx_id;
+        $curl               = new \linslin\yii2\curl\Curl();
+        $curl->setOption(CURLOPT_TIMEOUT, 5);
+        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
+        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
+        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
+        $curl->setPostParams($postfiled);
+        $info               = $curl->post($url);
+        $ret                = false;
+        $status             = 99;
+        if ($info) {
+            $info = json_decode($info, true);
+            if ($info && isset($info['status_code'])) {
+                $status        = $info['status_code'];
+                $ret           = [
+                    'r'  => $info['status_code'],
+                    'rd' => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed'
+                ];
+                unset($info['status_code']);
+                unset($info['status_message']);
+                $info['tx_id'] = $tx_id;
+                $ret['data']   = $info;
+            }
+        }
+        PlatformRecord::KeepRecord($userid, $url, $postfiled, $info, $tx_id, $status);
+        return $ret;
+    }
+
     /**
      * access_token	String	用于认证的token
       coin_name	Stirng	币种名称
@@ -64,35 +93,14 @@ class PlatformApi {
      * @return boolean
      */
     public static function authorization($token, $crypto) {
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/authorization";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'user_id' => $info['user_id'],
-                    'balance' => $info['balance']
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return false;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
     /**
@@ -108,14 +116,7 @@ class PlatformApi {
      * @return boolean
      */
     public static function bet($token, $crypto, $total_amount) {
-        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/bet";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
@@ -124,27 +125,9 @@ class PlatformApi {
             'subgame_id'   => 1,
             'total_bet'    => $total_amount
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'tx_id'   => $tx_id,
-                    'balance' => $info['balance']
-                ];
-            } else {
-                $data = [
-                    'tx_id' => $tx_id
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return FALSE;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
     /**
@@ -159,14 +142,7 @@ class PlatformApi {
      * @return boolean
      */
     public static function result($token, $crypto, $total_amount) {
-        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/result";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
@@ -175,23 +151,9 @@ class PlatformApi {
             'subgame_id'   => 1,
             'total_win'    => $total_amount
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'balance' => $info['balance'],
-                    'tx_id'   => $tx_id
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return FALSE;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
     /**
@@ -202,33 +164,14 @@ class PlatformApi {
      * @return boolean
      */
     public static function balance($token, $crypto) {
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/getUserBalance";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'balance' => $info['balance']
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return FALSE;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
     /**
@@ -240,36 +183,15 @@ class PlatformApi {
      * @return boolean
      */
     public static function refund($token, $crypto) {
-        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/getUserBalance";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
             'txn_id'       => $tx_id,
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'balance' => $info['balance'],
-                    'tx_id'   => $tx_id
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return FALSE;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
     /**
@@ -286,14 +208,7 @@ class PlatformApi {
      * @return boolean
      */
     public static function bonusaward($token, $crypto, $bonus_id, $amount, $bonus_type) {
-        $tx_id     = date("YmdHis") . (100000000 + \app\components\CRedis::getUniqueNumber());
-        $data      = [];
-        $curl      = new \linslin\yii2\curl\Curl();
         $url       = self::getHost() . "/api/bonusaward";
-        $curl->setOption(CURLOPT_TIMEOUT, 5);
-        $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
-        $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
-        $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
         $postfiled = [
             'access_token' => $token,
             'coin_name'    => $crypto,
@@ -304,23 +219,9 @@ class PlatformApi {
             'game_id'      => 1,
             'subgame_id'   => 1,
         ];
-        $curl->setPostParams($postfiled);
-        $info      = $curl->post($url);
-        if ($info) {
-            $info = json_decode($info, true);
-            if (isset($info['status_code']) && $info['status_code'] == 0) {
-                $data = [
-                    'balance' => $info['balance'],
-                    'tx_id'   => $tx_id
-                ];
-            }
-            return [
-                'r'    => $info['status_code'],
-                'rd'   => isset(self::$status[$info['status_code']]) ? self::$status[$info['status_code']] : 'failed',
-                'data' => $data
-            ];
-        }
-        return FALSE;
+        $userinfo  = TGameUser::getUserinfoByToken($token);
+        $userid    = $userinfo['user_id'];
+        return self::run($userid, $url, $postfiled);
     }
 
 }

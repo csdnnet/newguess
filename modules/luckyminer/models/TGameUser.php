@@ -166,4 +166,27 @@ class TGameUser extends CGameActiveRecord {
         return false;
     }
 
+    public static function getUserinfoByToken($access_token) {
+        $filecache = Yii::$app->redisCache;
+        $info      = $filecache->get($access_token);
+        if ($info && isset($info['user_id'])) {
+            return $info;
+        }
+        return false;
+    }
+
+    public static function setUserInfoByToken($access_token, $userinfo) {
+        Yii::$app->redisCache->set($access_token, $userinfo, 7 * 24 * 60 * 60);
+    }
+
+    public static function getTokenByUserid($user_id) {
+        $filecache    = Yii::$app->redisCache;
+        $access_token = $filecache->get(TGameUser::CHECK_TOKEN_CACHE_PRE . $user_id);
+        return $access_token;
+    }
+
+    public static function setTokenByUserid($user_id, $access_token) {
+        Yii::$app->redisCache->set(TGameUser::CHECK_TOKEN_CACHE_PRE . $user_id, $access_token, 7 * 24 * 60 * 60);
+    }
+
 }
