@@ -47,7 +47,7 @@ class PlatformRecord extends \yii\db\ActiveRecord {
                 'userid' => "int(11)",
                 'url'    => "varchar(63) DEFAULT NULL",
                 'crc32'  => 'varchar(63) DEFAULT NULL',
-                'params' => "varchar(127)  DEFAULT NULL",
+                'params' => "varchar(512)  DEFAULT NULL",
                 'result' => "varchar(255)  DEFAULT NULL",
                 'tx_id'  => "varchar(64)  DEFAULT NULL",
                 'status' => "int(6)  DEFAULT '0' ",
