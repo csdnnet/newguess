@@ -84,7 +84,7 @@ class MinerController extends SiteController {
                     'httpOnly' => FALSE,
                     'secure'   => YII_ENV == "prod" ? true : false
                 ]));
-                $this->redirect("/luckyminer/miner/index");
+                $this->redirect("/luckyminer/miner/index?crypto=".$crypto);
             } else {
                 die("非法访问");
             }
