@@ -32,6 +32,7 @@
         getweekAwardList: "/" + gamename + "/weekend/award-list" + interfaceDebug, //已经开奖列表
         getResultByHash: "/" + gamename + "/miner/result" + interfaceDebug, //根据区块hash获得开奖结果
         getShareCode: "/" + gamename + "/miner/get-code" + interfaceDebug, //获得分享码
+        getCryptoList: "/" + gamename + "/miner/crypto-list" + interfaceDebug, //货币列表
     };
 
     var EOS_CONFIG = {
@@ -124,8 +125,8 @@
             autoTapturnMin: 0,
             activeIdList: {},
             isJoin: false,
-            crypto:crypto,
-            cryptoList: ['USDT','GXC','EOS'],
+            crypto: _crypto,
+            cryptoList: [],
             shareCode: '',
 
             startBlockNum: 0,
@@ -255,6 +256,7 @@
             this.initClipboard();
             this.initHashClipboard();
             this.dataRender();
+            this.getCryptoList();
 
             this.getHistory();
             // this.showRankPop();
@@ -564,6 +566,26 @@
                         switch (ret.body.r) {
                             case 0:
                                 self.amount = data.amount;
+                                break;
+                            default:
+                                console.log(ret.body.rd);
+                        }
+                    }, function (err) {
+                        console.log(err);
+                    });
+            },            
+            /*获得货币列表*/
+            getCryptoList: function () {
+                var self = this;               
+                var reqData = {
+                    crypto: self.crypto
+                };
+                this.$http.post(oInterface.getCryptoList, reqData, { emulateJSON: true })
+                    .then(function (ret) {
+                        var data = ret.body.data;
+                        switch (ret.body.r) {
+                            case 0:
+                                self.cryptoList = data.data.list;
                                 break;
                             default:
                                 console.log(ret.body.rd);
@@ -1554,10 +1576,11 @@
             },
             chooseCrypto(index){
                 if(this.cryptoList[index]) {
-                    this.crypto = this.cryptoList[index];
-                    this.isShowCryptoList = false;
-                    this.dataRender();
-                    this.getPep();
+                    // this.crypto = this.cryptoList[index];
+                    // this.isShowCryptoList = false;
+                    // this.dataRender();
+                    // this.getPep();
+                    location.href = setQuery('crypto', this.cryptoList[index]);
                 }
             },
         }
@@ -1665,6 +1688,16 @@
         res += (minutes > 0 ? minutes + "分" : '');
         res += seconds + "秒";
         return res;
+    }
+
+    function setQuery(key, value, url) {
+        var reg = new RegExp(key + '=[^&]*(?=&|$)');
+        var l = url || window.location.href;
+        if (reg.test(l)) {
+            return l.replace(reg, key + '=' + encodeURIComponent(value));
+        } else {
+            return l + (/\?/.test(l) ? '&' : '?') + key + '=' + encodeURIComponent(value);
+        }
     }
 
 })(window);

@@ -32,7 +32,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <?php
         echo "var auth_url='" . (YII_ENV_DEV && YII_DEBUG ? "#" : app\modules\luckyminer\models\PlatformApi::getAuthUrl()) . "';";
         echo "var isDev=" . (YII_ENV_DEV && YII_DEBUG ? "true;" : "false;");
-        echo "var crypto='" . $crypto. "';";
+        echo "var _crypto='" . $crypto. "';";
         ?>
     </script>
     <?php $this->head() ?>
@@ -66,7 +66,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <img class="header-rank" src="/img/miner/gemquiz/prize.png?v=2" v-on:click="showRankPop" style="display: <?php echo $openrank ? 'none' : 'none'; ?>">
             </div>
             <div class="header-pool">
-                <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> GXC</p>
+                <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> <?php echo $crypto;?></p>
             </div>
             <div class="header-choosecrypto">
                 <div v-html="crypto" @click="isShowCryptoList=!isShowCryptoList"></div>
@@ -181,7 +181,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <div class="btn-box btn-box-top">
                         <button class="btn-harf" @click="setTurnHalve"> 1/2 </button>
                         <button class="btn-reduce" @click="setTurnReduce"></button>
-                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> GXC</div>
+                        <div class="btn-num-wrap"><span v-text="turncost">1.00</span> <?php echo $crypto;?></div>
                         <button class="btn-add" @click="setTurnAdd"></button>
                         <button class="btn-double" @click="setTurnDouble"> 2倍 </button>
                     </div>
@@ -189,7 +189,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <button class="btn-max" @click="setTurnMax"> MAX </button>
                         <div class="account-box">
                             <p class="account-num-txt">账户余额</p>
-                            <p class="account-num"><span><em v-text="(amount < 1000000 ? (amount) : (amount / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;GXC</span></p>
+                            <p class="account-num"><span><em v-text="(amount < 1000000 ? (amount) : (amount / 10000).toFixed(4).toString() + '万 ')">-</em> &nbsp;<?php echo $crypto;?></span></p>
                         </div>
                         <button class="btn-reset" @click="setTurnReset"> 重置 </button>
                         <div style="margin-top: 10px; display: inline-block;">
@@ -198,7 +198,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                                     <div style="line-height: 60px;">自动投入</div>
                                     <div class="totast" v-show="hasauotoTap">
                                         <div class="title">
-                                            <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:GXC)</p>
+                                            <p>下局投入 铁矿:{{autoturn['1']}}，银矿:{{autoturn['2']}}，金矿:{{autoturn['3']}}，钻石:{{autoturn['4']}}&nbsp;(单位:<?php echo $crypto;?>)</p>
                                         </div>
                                     </div>
                                 </div>
@@ -351,7 +351,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
             <div class="g-popwp">
                 <div class="g-pop-main">
                     <div class="g-pop-txt">
-                        <p>您确定花费GXC猜矿石种类？<br /></p>
+                        <p>您确定花费<?php echo $crypto;?>猜矿石种类？<br /></p>
 
                         <p class="g-lblbox">
                             <input type="checkbox" />
@@ -372,7 +372,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="g-pop-main-big-tit g-pop-main-autoturn">
                     <h1>自动投注</h1>
                     <div class="settings">
-                        <p>自动投入信息：(单位GXC)</p>
+                        <p>自动投入信息：(单位<?php echo $crypto;?>)</p>
                         <div class="vals">
                             <div>
                                 <span>铁矿</span>
@@ -428,7 +428,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <li>3.每次投入需要花费代币，猜中矿工开采出来的矿石即可获得相应奖励。</li>
                         <li>4.每局矿工开采出矿石，矿场都会自动发放奖励，100局为一轮。</li>
                         <li>5.矿石选定规则如下：</li>
-                        <li>每局玩家投入时间为90个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待开奖区块(截至区块之后第五个区块)的产生（EOS每0.5s产生一个区块，故需要等待3秒左右），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64455即为金矿，t&ge;64455即为钻石；该CRC16算法公开给玩家；
+                        <li>每局玩家投入时间为90个区块，到截止区块时(区块ID在本局开始时已经固定)，锁定所有玩家投入并等待开奖区块(截至区块之后第五个区块)的产生（GXC每2s产生一个区块，故需要等待3秒左右），系统自动获得新的区块hash，并对hash值进行CRC16计算得到CRC值t，t值将在0-65536均匀分布，t&lt;32441即为铁矿，32441&le;t&lt;54002即为银矿，54002&le;t&lt;64455即为金矿，t&ge;64455即为钻石；该CRC16算法公开给玩家；
                             矿石的开采不可预料，请玩家谨慎参与，每次挖出矿石对应区块ID可在游戏历史中查证；
                         </li>
                         <li>注意：奖池余额不够瓜分时，奖池会保留20%作为储备投入下一局奖池，玩家瓜分剩余80%，保证游戏持续运行；每次返奖时，平台收取4%手续费，其他情况平台不收取任何费用，奖池过大时，平台将开展各种活动将奖池返奖给玩家，平台不动用奖池，玩家随时可以监控奖池变动。</li>
@@ -497,7 +497,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
                         <h2>我的收益：<em v-text="floatMy"></em></h2>
 
-                        <p style="color: rgba(255, 255, 255, 0.7)">(EOS链上处理将在3s左右自动入账)</p>
+                        <p style="color: rgba(255, 255, 255, 0.7)">(<?php echo $crypto;?>链上处理将在3s左右自动入账)</p>
 
                         <p class="timecal" style="display: none;">休息一下（<em>90s</em>）</p>
 
@@ -553,7 +553,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <a class="cun-pop-close" @click="hideCouponPop"></a>
                 <div class="cun-pop-intro">
                     <p>代金券限量抢</p>
-                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;GXC</span></p>
+                    <p class="cou-pop-num">0.5-2<span>&nbsp;&nbsp;<?php echo $crypto;?></span></p>
                     <p class="cou-pop-time">有效期：3日</p>
                     <p class="cou-pop-limit">每人限领一张</p>
                 </div>

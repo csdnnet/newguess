@@ -17,10 +17,10 @@ html, body { height: 100%; }
 .header-choosecrypto ul { background-color: rgba(255, 255, 255, 0.2); }
 
 .header-top { background-color: rgba(255, 255, 255, 0.2); height: 80px; width: 100%; border-radius: 0px  0px   40px  40px; }
-.header-top p { float: left; width: calc(100% - 170px); height: 80px; font-size: 24px; color: #ffffff; line-height: 80px; text-align: center; }
+.header-top p { float: left; width: calc(100% - 190px); height: 80px; font-size: 24px; color: #ffffff; line-height: 80px; text-align: center; margin-left: 70px; }
 .header-pool p { width: calc(100%); height: 60px; font-size: 30px; color: #ffffff; line-height: 60px; text-align: center; }
 .header-pool p span { font-size: 30px; color: #ff0000; }
-.header-notice img { display: block; position: absolute; float: left; margin-left: 32px; top: 10px; width: 60px; height: 60px; margin-right: 32px; }
+.header-notice img { display: block; position: absolute; float: left; margin-left: 15px; top: 10px; width: 60px; height: 60px; margin-right: 32px; }
 .header-center { float: right; width: 60px; height: 60px; margin-top: 12px; margin-right: 15px; }
 .header-share { float: right; width: 60px; height: 60px; margin-top: 12px; margin-right: 25px; }
 .header-rank { position: absolute; right: 70px; top: 10px; width: 70px; height: 70px; }
