@@ -528,8 +528,7 @@ class TGuessJewelTopAward extends CGameActiveRecord {
                 $redis_cache = new \app\components\CRedis(1);
                 $nu          = $redis_cache->incr($key);
                 if ($nu < 2) {
-                    $incomeconfig = TGameIncome::getIncome($crypto);
-                    $pool         = $incomeconfig ? $incomeconfig['income'] : 0;
+                    $pool = TGameIncome::getIncome($crypto);
 
                     $award_total = floatval($pool * self::AWARD_TOTAL_SCALE / 100 * 1000) / 1000;
 

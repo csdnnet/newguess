@@ -314,7 +314,7 @@ class LuckyminerController extends Controller {
                                     $sumbox       = $value['sumbox'];
                                     $targetcose   = $sumbox * $lastguessJewel["mul{$resultboxid}"]; //返奖总额
                                     $in           = TGameIncome::getIncome($crypto);
-                                    $systemincome = $in && isset($in['income']) ? $in['income'] : 0;
+                                    $systemincome = $in;
 
                                     //统计本局结果汇总
                                     $sql    = "select SUM(box1) as box1num, SUM(box2) as box2num, SUM(box3) as box3num, SUM(box4) as box4num, COUNT(userid) as usercount 
