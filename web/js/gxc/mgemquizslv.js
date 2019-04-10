@@ -684,20 +684,7 @@
                     }
                     self.crypto = 0;
                 }
-                // this.$http.post(oInterface.getPep, {
-                // }, { emulateJSON: true })
-                //     .then(function (ret) {
-                //         var data = ret.body.data;
-                //         switch (ret.body.r) {
-                //             case 0:
-                //                 // self.crypto = data.crypto;
-                //                 break;
-                //             default:
-                //                 console.log(ret.body.rd);
-                //         }
-                //     }, function (err) {
-                //         console.log(err);
-                //     });
+
             },
             gxcNodeWss: function () {
                 var self = this;

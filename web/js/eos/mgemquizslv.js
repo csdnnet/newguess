@@ -3,8 +3,9 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckyeosminer',
-        eos,
-        scatter;
+        
+        scatter,
+	eos;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
@@ -39,6 +40,14 @@
         eosTo: "luckyminers1",
         getInfo: "/v1/chain/get_info",
     };
+
+    const network = {
+        blockchain: 'eos',
+        protocol: 'https',
+        host: 'www.eosbeijing.one',
+        port: 443,
+        chainId: 'aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906'
+    }
 
     var ConfigNodePool = [
         {
@@ -113,7 +122,7 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.2,
+            turnDefault: 0.02,
             turnMax: 100.00,
             turnRoundMax: 100.00,
             turnMin: 0.1,
@@ -572,7 +581,7 @@
                         return;
                     }
                     self.betLock = true;
-                    window.eosClient.transaction(
+                    eos.transaction(
                         {
                             actions: [
                                 {
@@ -645,7 +654,7 @@
             },
             refreshPool: function () {
                 var self = this;
-                self.islogin && eos.getAccount(EOS_CONFIG.eosTo).then(res => {
+                self.isLogin && eos.getAccount(EOS_CONFIG.eosTo).then(res => {
                     self.pool = parseFloat(res.core_liquid_balance);
                 });
             },
@@ -673,29 +682,15 @@
                     });
             },
             /*获得用户余额*/
-            getPep: function () {
+            getPep: async function () {
                 var self = this;
-                self.islogin && eos.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
+                self.isLogin && eos.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
                     EOSbalance => {
-                        console.log(EOSbalance);
-                        self.crypto = parseFloat(EOSbalance[0]);
+                        self.crypto = parseFloat(EOSbalance[0]) || 0;
                     }
-                );
-
-                // this.$http.post(oInterface.getPep, {
-                // }, { emulateJSON: true })
-                //     .then(function (ret) {
-                //         var data = ret.body.data;
-                //         switch (ret.body.r) {
-                //             case 0:
-                //                 // self.crypto = data.crypto;
-                //                 break;
-                //             default:
-                //                 console.log(ret.body.rd);
-                //         }
-                //     }, function (err) {
-                //         console.log(err);
-                //     });
+                ).catch(e => {
+                    console.log(e);
+                });
             },
             getNewBlockId: function () {
                 var self = this;
@@ -883,7 +878,7 @@
                                         break;
                                     case 1:
                                         self.isTimeDown = false;
-                                        if(!self.isShowWaitCut && self.showWaitCutId != self.turnId){
+                                        if (!self.isShowWaitCut && self.showWaitCutId != self.turnId) {
                                             self.showWaitCutId = self.turnId;
                                             self.isShowWaitCut = true;
                                         }
@@ -1307,7 +1302,7 @@
                             this.isShowLockCountDown = true;
                             this.isShowCountDown = false;
                         } else {
-                        this.isShowCountDown = true;
+                            this.isShowCountDown = true;
                             this.isShowLockCountDown = false;
                         }
                         break;
@@ -1635,7 +1630,7 @@
             getIdByBlockNum(blockNum) {
                 var self = this;
                 blockNum = blockNum || 1;
-                self.islogin && eos.getBlock(blockNum).then(ret => {
+                self.isLogin && eos.getBlock(blockNum).then(ret => {
                     self.getResult(ret.id);
                 }).catch(error => {
                     self.waitCut = true;
@@ -1652,7 +1647,12 @@
                     let account;
                     scatter = ScatterJS.scatter;
 
-                    eos = scatter.eos(network);
+                    eos = scatter.eos(
+                        NodePool[curNodePoolIndex],
+                        Eos,
+                        EOS_CONFIG.eosOptions,
+                        NodePool[curNodePoolIndex].protocol
+                    );
 
                     try {
                         await scatter.suggestNetwork(network);
@@ -1662,16 +1662,15 @@
                     }
 
                     try {
-                        await scatter.getIdentity({ accounts: [network] })
+                        await scatter.getIdentity({ accounts: [network] });
                     } catch (err) {
                         console.error(err)
                         return;
                     }
+
                     account = scatter.identity.accounts.find(x => x.blockchain === 'eos');
                     self.identity = account;
-                    var accountobj = await gxc.getAccount(self.identity.name);
-                    var accountid = accountobj.id;
-                    document.cookie = "account=" + accountid;
+                    document.cookie = "account=" + account.name;
                     self.isLogin = true;
                     self.getPep();
                 });
@@ -1724,33 +1723,8 @@
             }
         });
 
-        // document.addEventListener('scatterLoaded', function () {
-        //     const scatter = window.scatter;
-        //     window.scatter = null;
-        //     window.eosClient = scatter.eos(
-        //         NodePool[curNodePoolIndex],
-        //         Eos,
-        //         EOS_CONFIG.eosOptions,
-        //         NodePool[curNodePoolIndex].protocol
-        //     );
 
-
-        //     scatter.getIdentity({
-        //         accounts: [NodePool[curNodePoolIndex]]
-        //     }).then((res) => {
-        //         if (!res)
-        //             return;
-        //         mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
-        //         document.cookie = "account=" + mainCon.identity.name;
-        //         islogin = true;
-        //         // mainCon.refreshPool();
-        //         console.log(mainCon.identity);
-
-        //         mainCon.getPep();
-        //     }).catch(error => {
-        //         console.error(error)
-        //     });
-        // });
+        mainCon.logingScatter();
     })();
 
     function genFloat(number) {
