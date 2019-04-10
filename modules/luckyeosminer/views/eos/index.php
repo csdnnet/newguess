@@ -122,7 +122,10 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
             <li class="header-own-list-contact" @click="showContact" style="display: none;">
                 <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
             </li>
-            <img class="header-share" src="/img/eos/gemquiz/share.png?v=2" v-on:click="showSharePop" style="display: none;">
+            <div class="header-account" @click="ShowOwnList">
+                <span v-show="!isLogin" v-text="'登录'"></span>
+                <span v-show="isLogin" v-text="identity.name"></span>
+            </div>
         </div>
         <!--尺寸：1080x1781; 用js等比例缩小以适配各屏幕-->
         <div class="quiz" style="display: none;" v-show="isShowMain">
@@ -139,17 +142,22 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
                 <div class="gameview">
                     <div class="cutstone">
                         <p class="countDown" v-show="isShowCountDown">
-                            <?php echo Yii::t("app", "Start betting", [], $lang) ?> <em v-text="countDownBlock">-</em>
+                            <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
                             <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
                         </p>
+                        <p class="waitCut" v-show="isShowLockCountDown">
+                            <?php echo Yii::t("app", "Lock in", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                        </p>
                         <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                            <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                            <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                        <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
+                            <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
                     </div>
                     <div class="blockinfo">
                         <p>
                             <?php echo Yii::t("app", "Current Block", [], $lang) ?>：<span v-html="curBlockNum"></span></p>
                         <p>
-                            <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="lockBlockNum"></span></p>
+                            <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="realLockBlockNum"></span></p>
                         <p>
                             <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                     </div>
@@ -432,7 +440,7 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income || 0).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
@@ -526,6 +534,9 @@ $bundler->js[]  = 'js/eos/gemquizslv2.js';
                         <?php echo Yii::t("app", "Game Description", [], $lang) ?>
                     </h1>
                     <ul class="quiz-help-list">
+                        <li>
+                            <?php echo Yii::t("app", "description0", [], $lang) ?>
+                        </li>
                         <li>
                             <?php echo Yii::t("app", "description1", [], $lang) ?>
                         </li>

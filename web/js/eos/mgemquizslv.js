@@ -3,7 +3,7 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckyeosminer',
-        islogin = false;
+        gscatter;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
@@ -91,6 +91,7 @@
     var mainCon = new Vue({
         el: '#guess',
         data: {
+            isLogin: false,
             /** [game data] */
             roundId: 0,
             turnId: 0,
@@ -99,7 +100,8 @@
             sta: 0,
             result: 1,
             resultDist: {},
-            beforelockBlockNum: 5,
+            defaultGas: 0.01,
+            beforelockBlockNum: 2,
             waitCut: false,
             myturnCookieKey: 'mluckyeosminer_turn',
             crypto: 0,
@@ -110,8 +112,9 @@
             turncost: 0.20,
             changecost: 0.2,
             turncostArr: [0, 0, 0, 0],
-            turnDefault: 0.01,
+            turnDefault: 0.2,
             turnMax: 100.00,
+            turnRoundMax: 100.00,
             turnMin: 0.1,
             // turnMin: 0.50,
             updateCrytoTid: null,
@@ -119,9 +122,11 @@
             autoTapturnMin: 0,
             activeIdList: {},
 
+            startBlockNum: 0,
             curBlockNum: 0,
             lockBlockNum: 0,
             openBlockNum: 0,
+            realLockBlockNum: 0,
             showWaitCutId: 0,
 
             lastround: { 1: 0, 2: 0, 3: 0, 4: 0 },
@@ -144,6 +149,7 @@
             rankList: [],
             nrankList: [],
             /** [game week] */
+            weekAward: 0,
             weekList: [],
             weekStatus: null,
             weekHaveAward: false,
@@ -162,6 +168,7 @@
             isGemHint: false,
             lsround: false,
             isTimeDown: false,
+            isShowWaitBegin: false,
             ischarging: false,
             isOpenSound: true,
             lockGetVoucher: false,
@@ -195,6 +202,7 @@
             isShowNoticeRedDot: false,
             isShowActPop: false,
             isShowActListPop: false,
+            isShowLockCountDown: false,
             /** [game text] */
             textPoptip: '',
             textErrtip: '',
@@ -238,6 +246,20 @@
             winAfterCancell: false,
             showAutoInfo: false, //切换自动下注弹窗显示隐藏
             /***wzk */
+            lang_roundboard: lang_roundboard,
+            lang_Iron: lang_Iron,
+            lang_Dimond: lang_Dimond,
+            lang_Gold: lang_Gold,
+            lang_Silver: lang_Silver,
+            lang_startblock: lang_startblock,
+            lang_lockblock: lang_lockblock,
+            lang_lotteryblock: lang_lotteryblock,
+            lang_lotteryhash: lang_lotteryhash,
+            lang_time: lang_time,
+            lang_result: lang_result,
+            lang_Awarded: lang_Awarded,
+            lang_inthedraw: lang_inthedraw,
+            lang_tobeawarded: lang_tobeawarded,
         },
         created: function () {
             this.isShowMain = true;
@@ -278,6 +300,12 @@
                     return 0;
                 }
                 return (this.lockBlockNum - this.curBlockNum > 0 ? this.lockBlockNum - this.curBlockNum : 0)
+            },
+            lockDownBlock: function () {
+                if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
+                    return 0;
+                }
+                return (this.realLockBlockNum - this.curBlockNum > 0 ? this.realLockBlockNum - this.curBlockNum : 0)
             },
             curVarUserHistoryBlockHash: function () {
                 return JSON.parse(this.curVarUserHistory['settlement_block_info']).blockHash;
@@ -381,6 +409,17 @@
                     }
                 }
             },
+            curBlockNum: function () {
+                if (this.status === 0) {
+                    if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                        this.isShowLockCountDown = true;
+                        this.isShowCountDown = false;
+                    } else {
+                        this.isShowLockCountDown = false;
+                        this.isShowCountDown = true;
+                    }
+                }
+            }
         },
         filters: {
         },
@@ -502,26 +541,8 @@
                     return;
                 }
 
-                /*投入请求*/
-                // var reqData = {
-                //     clickid: _typeid,
-                //     roundid: self.roundId,
-                //     turnid: self.turnId,
-                //     crypto: self.turncost,
-                // };
 
-                // if (!self.isShowLoading) {
-                //     self.isShowLoading = true;
-                //     self.$http.post(oInterface.gemTap, reqData, { emulateJSON: true })
-                //         .then(function (ret) {
-                //             self.isShowLoading = false;
-                //             self.updateGameInfo(ret);
-                //         }, function (err) {
-                //             self.isShowLoading = false;
-                //             self.popTip(lang_networknotgood);
-                //         });
-                // }
-                if (islogin) {
+                if (self.isLogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
                     if (self.curBlockNum >= self.lockBlockNum) {
@@ -534,11 +555,17 @@
                         return;
                     }
 
-                    if (memo[1] > self.crypto) {
+                    if (memo[1] > self.crypto - self.defaultGas) {
                         self.popTip('余额不足');
                         return;
                     }
 
+                    for (var i = 0; i < self.turncostArr.length; i++) {
+                        if ((self.turncostArr[i] + self.myturn[i + 1]) > self.turnRoundMax) {
+                            self.popTip('每局单个矿石最多投入' + self.turnRoundMax);
+                            return
+                        }
+                    }
                     if (self.betLock) {
                         self.popTip('等待上次投注完成');
                         return;
@@ -586,6 +613,7 @@
             mergeTurnCost: function () {
                 for (var i = 0; i < this.turncostArr.length; i++) {
                     this.myturn[i + 1] += parseFloat(this.turncostArr[i]);
+                    this.myturn[i + 1] = genFloat(this.myturn[i + 1]);
                 }
                 var data = { roundId: this.roundId, turnId: this.turnId };
                 data.myturn = this.myturn;
@@ -596,7 +624,7 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch{
+                } catch (e) {
                     myturnData = {};
                 }
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
@@ -814,6 +842,8 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
+                                self.startBlockNum = data.block_info.start_blockid;
+                                self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
 
@@ -821,11 +851,28 @@
 
                                 self.thisround = data.thisround;
                                 self.changeStatus(self.sta);
+                                if (self.isRe) {
+                                    _topData = data.top || {};
+                                    var userid = _topData.minerid || "";
+                                    _godNum = _topData.god || 0;
+                                    if (userid.length > 1) {
+                                        _useridList = userid[0] + '等' + userid.length + '人';
+                                    } else {
+                                        _useridList = userid[0] || "";
+                                    }
+                                    /*根据开奖结果添加水晶样式*/
+                                    if (genFloat(_godNum) > 0.1) {
+                                        self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
+                                    } else {
+                                        self.textNotice = lang_lsgamenotguess;
+                                    }
+                                }
                                 switch (self.sta) {
                                     case 0:
                                         /*给出一个left最小值，保证2个情况，1：状态0的情况下不重复请求数据，2：状态2的情况下跑完全部动画才刷新到状态0*/
                                         self.isShowWaitCut = false;
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        self.isShowWaitBegin = false;
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         self.isTimeDown = true;
                                         self.initGem();
                                         //可投入状态下检查本轮是否已经投入，如未投入，执行自动投入
@@ -840,7 +887,7 @@
                                             self.isShowWaitCut = true;
                                         }
                                         /*循环状态直到状态2*/
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         break;
                                     case 2:
                                     case 3:
@@ -848,21 +895,7 @@
                                     case - 2:
                                         self.isTimeDown = false;
                                         if (self.isRe) {
-                                            _topData = data.top || {};
-                                            var userid = _topData.minerid || "";
-                                            _godNum = _topData.god || 0;
-                                            if (userid.length > 1) {
-                                                _useridList = userid[0] + '等' + userid.length + '人';
-                                            } else {
-                                                _useridList = userid[0] || "";
-                                            }
                                             self.isShowWaitCut = false;
-                                            /*根据开奖结果添加水晶样式*/
-                                            if (genFloat(_godNum) > 0.1) {
-                                                self.textNotice = '恭喜：<em>' + _useridList + '</em>获得本局最高奖励<em>' + genFloat(_godNum) + '' + '</em>EOS';
-                                            } else {
-                                                self.textNotice = lang_lsgamenotguess;
-                                            }
                                             self.isRe = false;
                                         }
                                         /*判断是否系统维护中*/
@@ -872,12 +905,12 @@
                                                 oTimeout.getData = setTimeout(self.dataRender, 5000);
                                             }, 3 * 1000);
                                         } else {
-                                            oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                            oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
 
                                         }
                                         break;
                                     case - 1:
-                                        oTimeout.getData = setTimeout(self.dataRender, 2 * 1000);
+                                        oTimeout.getData = setTimeout(self.dataRender, 1 * 1000);
                                         break;
                                     default:
                                         self.popTip(ret.body.rd);
@@ -885,6 +918,7 @@
                                 if (self.sta <= 1 || self.sta >= 3) {
                                     self.pool = data.pool || 0;
                                 }
+                                self.isErrorCurBlockNum();
                                 break;
                             case - 501:
                             case 403: // useid失效
@@ -906,9 +940,15 @@
                             oNum.reqErrDataRender = 0;
                             self.popTip('请求超时');
                         }
-                        oTimeout.getData = setTimeout(self.dataRender, 2000);
+                        oTimeout.getData = setTimeout(self.dataRender, 1000);
                         self.ischarging = false;
                     });
+            },
+            isErrorCurBlockNum() {
+                //如果当前区块号小于开始区块号 则刷新当前区块号
+                if (this.curBlockNum < this.startBlockNum) {
+                    this.getNewBlockId();
+                }
             },
             getVoucher: function () {
                 var self = this;
@@ -1168,10 +1208,10 @@
                         console.log(data)
                         switch (ret.body.r) {
                             case 0:
-                                self.noticeList = data.data.list;
-                                self.noticeNotice = data.data.notice;
-                                self.noticeTime = data.data.time;
-                                self.noticeTitle = data.data.title;
+                                self.noticeList = data.list;
+                                self.noticeNotice = data.notice;
+                                self.noticeTime = data.time;
+                                self.noticeTitle = data.title;
                                 break;
                             default:
                         }
@@ -1262,13 +1302,21 @@
                         // this.getPep();
                         this.isShowGetGemPop = false;
                         this.isShowNGetGemPop = false;
+                        if (this.curBlockNum > this.lockBlockNum && this.curBlockNum <= this.realLockBlockNum) {
+                            this.isShowLockCountDown = true;
+                            this.isShowCountDown = false;
+                        } else {
                         this.isShowCountDown = true;
+                            this.isShowLockCountDown = false;
+                        }
                         break;
                     case 1:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                     case 2:
                         this.isShowCountDown = false;
+                        this.isShowLockCountDown = false;
                         break;
                 }
             },
@@ -1335,7 +1383,7 @@
             setTurnMax: function () {
                 this.$set(this.turncostArr, this.typeId - 1, this.turncostArr[this.typeId - 1] = genFloat(this.turnMax));
                 if (this.turncostArr[this.typeId - 1] > this.crypto)
-                    this.turncostArr[this.typeId - 1] = this.crypto;
+                    this.turncostArr[this.typeId - 1] = this.crypto - this.defaultGas;
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnHalve: function () {
@@ -1345,7 +1393,7 @@
                 this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turncostArr[this.typeId - 1]).toFixed(2));
             },
             setTurnReset: function () {
-                this.$set(this.turncostArr, this.typeId - 1, genFloat(this.turnDefault).toFixed(2));
+                this.$set(this.turncostArr, this.typeId - 1, 0);
             },
             //充值
             showPaypop: function () {
@@ -1595,7 +1643,45 @@
             },
             getMy() {
                 return (this.myturn[this.result] * this.timesConfig[this.result]) || 0;
-            }
+            },
+            logingScatter() {
+                var self = this;
+                ScatterJS.scatter.connect('app').then(async connected => {
+                    if (!connected) return false;
+                    let account;
+                    gscatter = ScatterJS.scatter;
+
+                    gxc = gscatter.eos(network);
+
+                    try {
+                        await gscatter.suggestNetwork(network);
+                    } catch (err) {
+                        console.error(err)
+                        return;
+                    }
+
+                    try {
+                        await gscatter.getIdentity({ accounts: [network] })
+                    } catch (err) {
+                        console.error(err)
+                        return;
+                    }
+                    account = gscatter.identity.accounts.find(x => x.blockchain === 'eos');
+                    self.identity = account;
+                    var accountobj = await gxc.getAccount(self.identity.name);
+                    var accountid = accountobj.id;
+                    document.cookie = "account=" + accountid;
+                    self.isLogin = true;
+                    self.getPep();
+                });
+            },
+            ShowOwnList() {
+                if (!this.isLogin) {
+                    this.logingScatter();
+                    return;
+                }
+                this.isShowOwnList = !this.isShowOwnList;
+            },
         }
     });
 
@@ -1637,33 +1723,33 @@
             }
         });
 
-        document.addEventListener('scatterLoaded', function () {
-            const scatter = window.scatter;
-            window.scatter = null;
-            window.eosClient = scatter.eos(
-                NodePool[curNodePoolIndex],
-                Eos,
-                EOS_CONFIG.eosOptions,
-                NodePool[curNodePoolIndex].protocol
-            );
+        // document.addEventListener('scatterLoaded', function () {
+        //     const scatter = window.scatter;
+        //     window.scatter = null;
+        //     window.eosClient = scatter.eos(
+        //         NodePool[curNodePoolIndex],
+        //         Eos,
+        //         EOS_CONFIG.eosOptions,
+        //         NodePool[curNodePoolIndex].protocol
+        //     );
 
 
-            scatter.getIdentity({
-                accounts: [NodePool[curNodePoolIndex]]
-            }).then((res) => {
-                if (!res)
-                    return;
-                mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
-                document.cookie = "account=" + mainCon.identity.name;
-                islogin = true;
-                // mainCon.refreshPool();
-                console.log(mainCon.identity);
+        //     scatter.getIdentity({
+        //         accounts: [NodePool[curNodePoolIndex]]
+        //     }).then((res) => {
+        //         if (!res)
+        //             return;
+        //         mainCon.identity = res ? res.accounts.find(account => account.blockchain === 'eos') : undefined;
+        //         document.cookie = "account=" + mainCon.identity.name;
+        //         islogin = true;
+        //         // mainCon.refreshPool();
+        //         console.log(mainCon.identity);
 
-                mainCon.getPep();
-            }).catch(error => {
-                console.error(error)
-            });
-        });
+        //         mainCon.getPep();
+        //     }).catch(error => {
+        //         console.error(error)
+        //     });
+        // });
     })();
 
     function genFloat(number) {

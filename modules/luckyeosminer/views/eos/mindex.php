@@ -87,7 +87,11 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <?php echo Yii::t("app", "Contact Us", [], $lang) ?>
                     </li>
                 </ul>
-                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" @click="isShowOwnList=!isShowOwnList;" />
+                <img class="header-center" src="/img/jewel/gemquiz/own.png?v=2" style="display: none;" />
+                <div class="header-account" @click="ShowOwnList">
+                    <span v-show="!isLogin" v-text="'登录'"></span>
+                    <span v-show="isLogin" v-text="identity.name"></span>
+                </div>
                 <p>
                     <?php echo Yii::t("app", "Amount of prize pool", [], $lang) ?> <span class="header-pool-num" v-text="getPool">0</span>
                     <?php echo \app\modules\luckyeosminer\models\CrystalAsset::SUPPORT_CRYPTO; ?>
@@ -98,17 +102,24 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                 <!-- 开矿倒数时间 -->
                 <div class="cutstone">
                     <p class="countDown" v-show="isShowCountDown">
-                        <?php echo Yii::t("app", "Start betting", [], $lang) ?> <em v-text="countDownBlock">-</em>
+                        <?php echo Yii::t("app", "Allow input", [], $lang) ?> <em v-text="countDownBlock">-</em>
                         <?php echo Yii::t("app", "left from the lottery block", [], $lang) ?>
                     </p>
+                    <p class="waitCut" v-show="isShowLockCountDown">
+                        <?php echo Yii::t("app", "Lock in", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
                     <p class="waitCut" style="display: none;" v-show="isShowWaitCut">
-                        <?php echo Yii::t("app", "Waiting for mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span></p>
+                        <?php echo Yii::t("app", "Locked, waiting for ore mining", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
+                    <p class="waitCut" style="display: none;" v-show="isShowWaitBegin">
+                        <?php echo Yii::t("app", "Waiting for the next game to begin", [], $lang) ?> <span>.</span><span>.</span><span>.</span>
+                    </p>
                 </div>
                 <div class="blockinfo">
                     <p>
                         <?php echo Yii::t("app", "Current Block", [], $lang) ?>：<span v-html="curBlockNum"></span></p>
                     <p>
-                        <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="lockBlockNum"></span></p>
+                        <?php echo Yii::t("app", "Locking Block", [], $lang) ?>：<span v-html="realLockBlockNum"></span></p>
                     <p>
                         <?php echo Yii::t("app", "Lottery Block", [], $lang) ?>：<span v-html="openBlockNum"></span></p>
                 </div>
@@ -382,7 +393,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                             <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
                             <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? lang_Awarded : (value.status == 1 ? lang_inthedraw : lang_tobeawarded))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income || 0).toFixed(2)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>
                                     <?php echo Yii::t("app", "Verify", [], $lang) ?></a></td>
                         </tr>
@@ -492,6 +503,9 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </h1>
                     <ul class="quiz-help-list">
                         <li>
+                            <?php echo Yii::t("app", "description0", [], $lang) ?>
+                        </li>
+                        <li>
                             <?php echo Yii::t("app", "description1", [], $lang) ?>
                         </li>
                         <li>
@@ -532,7 +546,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                     </div>
                     <div class="g-popbtn">
                         <a class="btn btn-2" @click="hideRecharge">取消</a>
-                        <a class="btn btn-1" @click="showPaypop">充值</a>
+                        // <a class="btn btn-1" @click="showPaypop">充值</a>
                     </div>
                     <a class="g-close" @click="hideRecharge"></a>
                 </div>
@@ -661,7 +675,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarUserHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarUserHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="copyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarUserHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="copyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarUserHistory['ctime']*1000)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarUserHistory['resultboxid']] + '(CRC16:'+curVarUserHistory['crc16']+')'"></li>
@@ -683,7 +697,7 @@ $bundler->js[]  = 'js/eos/mgemquizslv.js';
                         <li v-html="lang_startblock + '：' + curVarHistory['start_block_id']"></li>
                         <li v-html="lang_lockblock + '：' + curVarHistory['end_block_id']"></li>
                         <li v-html="lang_lotteryblock + '：' + curVarHistory['settlement_block_id']"></li>
-                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="3123" ref="hcopyhash">
+                        <li><span v-html="lang_lotteryhash + '：' + curVarHistoryBlockHash"></span><a style="float: right; color: rgba(78, 146, 247, 1)" id="btn_copyhash" onclick="" data-clipboard-text="" ref="hcopyhash">
                                 <?php echo Yii::t("app", "Click to copy", [], $lang) ?></a></li>
                         <li v-html="lang_time + '：' + formatDateTime(curVarHistoryBlockTime)"></li>
                         <li v-html="lang_result + '：' + resultConfig[curVarHistory['resultboxid']] + '(CRC16:'+curVarHistory['crc16']+')'"></li>
