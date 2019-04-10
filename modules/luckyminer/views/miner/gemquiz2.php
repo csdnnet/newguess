@@ -63,7 +63,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 </div>
                 <img class="header-share" src="/img/gem/share.png?v=3" v-on:click="showSharePop" style="display: none;">
                 <img class="header-center" src="/img/gem/own.png?v=3" @click="isShowOwnList=!isShowOwnList;" />
-                <div class="header-rank" :class="(isHaveActiveAct)?'active':'active'" v-on:click="showRankPop" style="display: <?php echo $openrank ? '' : 'none'; ?>; ?>"></div>
+                <div class="header-rank" :class="(isHaveActiveAct)?'active':'active'" v-on:click="isShowActListPop=true" style="display: <?php echo $openrank ? '' : 'none'; ?>; ?>"></div>
             </div>
             <div class="header-pool">
                 <p> 奖池已达 <span class="header-pool-num" v-text="getPool">0</span> <?php echo $crypto; ?></p>
