@@ -116,10 +116,10 @@
             pool: 0,
             timeLft: 0,
             supmul: 40,
-            turncost: 1.00,
-            turnDefault: 1.00,
-            turnMax: 100.00,
-            turnMin: 0.50,
+            turncost: 1.0,
+            turnDefault: 1.0,
+            turnMax: 100.0,
+            turnMin: 0.5,
             updateCrytoTid: null,
             autoTapturnMax: 0.5,
             autoTapturnMin: 0,
@@ -235,8 +235,8 @@
             dividendsmodule: 0, //分红页面tab
             autoTap: false, //开启自动下注
             hasauotoTap: false, //已经确认过开启自动下注
-            autoturn: { 1: 0.50, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
-            autotimes: 1.00.toFixed(2), //倍投倍率
+            autoturn: { 1: 0.5, 2: 0, 3: 0, 4: 0 }, //自动投入金额，默认全是0.5 0 0 0
+            autotimes: 1.0.toFixed(1), //倍投倍率
             autoBetLock: false,
             betLock: false,
             hasTapNum_auto: -1, //已经自动下注的局次
@@ -279,7 +279,7 @@
                 return genFloat(this.my || 0);
             },
             getPool: function () {
-                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(2) : (genFloat(this.pool).toFixed(2) / 10000).toFixed(4) + '万 ');
+                return (this.pool < 1000000 ? genFloat(this.pool).toFixed(1) : (genFloat(this.pool).toFixed(1) / 10000).toFixed(1) + '万 ');
             },
             countDownBlock: function () {
                 if (this.lockBlockNum === 0 || this.curBlockNum === 0) {
@@ -350,13 +350,13 @@
             },
             autotimes: function (val, old) {
                 if (val > 2) {
-                    this.autotimes = 2.00;
+                    this.autotimes = 2.0;
                 } else if (val < 1) {
-                    this.autotimes = 1.00;
+                    this.autotimes = 1.0;
                 } else {
                     var array = val.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        val = array[0] + "." + array[1].substr(0, 2);
+                        val = array[0] + "." + array[1].substr(0, 1);
                         this.autotimes = val;
                     }
                 }
@@ -417,22 +417,22 @@
                     if (newName[k] < 0) {
                         newName[k] = 0.0;
                     } else if (newName[k] > 100) {
-                        newName[k] = 100.00;
+                        newName[k] = 100.0;
                     } else {
-                        newName[k] = Math.floor(parseFloat(newName[k]) * 100) / 100;
+                        newName[k] = Math.floor(parseFloat(newName[k]) * 10) / 10;
                     }
                 }
             },
             bluroftimes() {
                 //autotimes
                 if (this.autotimes < 1) {
-                    this.autotimes = 1.00;
+                    this.autotimes = 1.0;
                 } else if (this.autotimes > 2) {
-                    this.autotimes = 2.00;
+                    this.autotimes = 2.0;
                 } else {
                     var array = this.autotimes.split(".");
                     if ((array.length > 1 && array[1].length > 2) || array.length > 2) {
-                        this.autotimes = array[0] + "." + array[1].substr(0, 2);
+                        this.autotimes = array[0] + "." + array[1].substr(0, 1);
                     }
                 }
             },
@@ -1300,34 +1300,34 @@
                 this.turncost = this.turncost * 2;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turncost).toFixed(1);
             },
             setTurnAdd: function () {
                 this.turncost = genFloat(this.turncost) + 1;
                 if (this.turncost > this.turnMax)
                     this.turncost = this.turnMax;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turncost).toFixed(1);
             },
             setTurnReduce: function () {
                 this.turncost = this.turncost - 1;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turncost).toFixed(1);
             },
             setTurnMax: function () {
                 this.turncost = genFloat(this.turnMax);
                 if (this.turncost > this.amount)
                     this.turncost = this.amount;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turncost).toFixed(1);
             },
             setTurnHalve: function () {
                 this.turncost /= 2;
                 if (this.turncost < this.turnMin)
                     this.turncost = this.turnMin;
-                this.turncost = genFloat(this.turncost).toFixed(2);
+                this.turncost = genFloat(this.turncost).toFixed(1);
             },
             setTurnReset: function () {
-                this.turncost = genFloat(this.turnDefault).toFixed(2);
+                this.turncost = genFloat(this.turnDefault).toFixed(1);
             },
             //充值
             showPaypop: function () {
@@ -1629,7 +1629,7 @@
     })();
 
     function genFloat(number) {
-        return Math.floor(parseFloat(number) * 100) / 100;
+        return Math.floor(parseFloat(number) * 10) / 10;
     }
 
     function animation(ele, imgArr) {
