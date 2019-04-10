@@ -585,7 +585,7 @@
                         var data = ret.body.data;
                         switch (ret.body.r) {
                             case 0:
-                                self.cryptoList = data.data.list;
+                                self.cryptoList = data.list;
                                 break;
                             default:
                                 console.log(ret.body.rd);
