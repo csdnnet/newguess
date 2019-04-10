@@ -155,18 +155,13 @@ html, body { height: 100%; }
 /*.ticket-icon { position: absolute; right: 0px; top: 110px; width: 44px; height: 44px; background: url(/img/gem/ticket.png?v=2) no-repeat center; background-size: 100%; }*/
 .notice-box { position: absolute; right: 0; top: 170px; }
 .notice-box .notice-icon { position: absolute; left: -44px; top: 0; width: 44px; height: 44px; background: url(/img/gem/notice.png?v=2) no-repeat; background-size: 100%; }
-.act-icon { position: absolute; right: 0; top: 230px; width: 44px; height: 44px; background: url(/img/gem/act.png?v=2) no-repeat; background-size: 100%; }
+.act-icon { position: absolute; right: 0; top: 230px; width: 54px; height: 55px; background: url(/img/gem/act_active_ani.png?v=2) no-repeat; background-size: 100%; background-position-x: 0; }
 .act-icon.active { -webkit-animation: aniActicon 1s linear infinite; }
-@-webkit-keyframes aniActicon { 0% { -webkit-transform: rotate(0deg); }
-	7% { -webkit-transform: rotate(20deg); }
-	14% { -webkit-transform: rotate(0deg); }
-	21% { -webkit-transform: rotate(-20deg); }
-	28% { -webkit-transform: rotate(0deg); }
-	35% { -webkit-transform: rotate(20deg); }
-	42% { -webkit-transform: rotate(0deg); }
-	49% { -webkit-transform: rotate(-20deg); }
-	56% { -webkit-transform: rotate(0deg); }
-	100% { -webkit-transform: rotate(0deg); } }
+@-webkit-keyframes aniActicon { 0% { background-position-x: 0; }
+	25% { background-position-x: 54px; }
+	50% { background-position-x: 108px; }
+	75% { background-position-x: 54px; }
+	100% { background-position-x: 0; } }
 
 .addnumbox { position: absolute; left: 0; right: 0; top: 0; font-size: 24px; color: #4fe5f7; text-shadow: 1px 1px 1px #000000,-1px 1px 1px #000000,1px -1px 1px #000000,-1px -1px 1px #000000; -webkit-animation: fadeOut .6s linear both; }
 .addnumbox .i-jewel { margin-top: -4px; width: 35px; height: 35px; }
