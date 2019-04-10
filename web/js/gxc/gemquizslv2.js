@@ -5,7 +5,7 @@
         gamename = 'luckygxcminer',
         gscatter,
         gxc,
-	    ws;
+        ws;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/gxc/reset" + interfaceDebug, //重置下注接口
@@ -64,11 +64,11 @@
             host: "node16.gxb.io",
             port: 443,
         },
-         {
-             protocol: "https",
-             host: "node1.gxb.io",
-             port: 443,
-         },
+        {
+            protocol: "https",
+            host: "node1.gxb.io",
+            port: 443,
+        },
     ];
     var NodePool = ConfigNodePool.concat();
     var nodePoolReqTime = [];
@@ -557,7 +557,7 @@
                     self.isShowLoading = false;
                     return;
                 }
- 
+
                 if (self.isLogin) {
                     var memo = self.getMemo();
                     //如果当前区块>锁定区块则取消交易
@@ -587,7 +587,7 @@
                         return;
                     }
                     self.betLock = true;
-                    
+
                     gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',B' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         // gxc.transfer(GXC_CONFIG.gxcTo, memo[0] + ',#' + self.openBlockNum, memo[1] + ' GXC', true).then(res => {
                         console.log(`transfer success`, res);
@@ -628,10 +628,10 @@
                 var myturnData;
                 try {
                     myturnData = JSON.parse(myturnCookie);
-                } catch(e){
+                } catch (e) {
                     myturnData = {};
                 }
-                
+
                 if (this.roundId === myturnData.roundId && this.turnId === myturnData.turnId) {
                     this.myturn = myturnData.myturn;
                 } else {
@@ -939,7 +939,7 @@
                                 self.round = data.round;
                                 self.lastround = data.lastround;
                                 self.roundId = data.roundid;
-				                self.startBlockNum = data.block_info.start_blockid;
+                                self.startBlockNum = data.block_info.start_blockid;
                                 self.realLockBlockNum = data.block_info.end_block;
                                 self.lockBlockNum = data.block_info.end_block - self.beforelockBlockNum;
                                 self.openBlockNum = data.block_info.settlement_block;
@@ -1772,34 +1772,42 @@
             },
             logingScatter() {
                 var self = this;
-                GScatterJS.gscatter.connect('app').then(async connected => {
-                    if (!connected) return false;
-                    let account;
-                    gscatter = GScatterJS.gscatter;
-                    gxc = gscatter.gxc(network);
-                    try {
-                        await gscatter.suggestNetwork(network);
-                    } catch (err) {
-                        console.error(err)
-                        return;
-            }
-                    try {
-                        await gscatter.getIdentity({ accounts: [network] })
-                    } catch (err) {
-                        console.error(err)
-                        return;
+
+                if (!GScatterJS.gscatter.isExtension) {
+                    var flag = confirm('您还未安装gscatter插件，立即前往下载gscatter');
+                    if (flag) {
+                        window.open('https://gxchain.github.io/GScatter/arch/guide/');
                     }
-                    account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
-                    self.identity = account;
-                    var accountobj = await gxc.getAccount(self.identity.name);
-                    var accountid = accountobj.id;
-                    document.cookie = "account=" + accountid;
-                    self.isLogin = true;
-                    self.getPep();
-                });
+                } else {
+                    GScatterJS.gscatter.connect('app').then(async connected => {
+                        if (!connected) return false;
+                        let account;
+                        gscatter = GScatterJS.gscatter;
+                        gxc = gscatter.gxc(network);
+                        try {
+                            await gscatter.suggestNetwork(network);
+                        } catch (err) {
+                            console.error(err)
+                            return;
+                        }
+                        try {
+                            await gscatter.getIdentity({ accounts: [network] })
+                        } catch (err) {
+                            console.error(err)
+                            return;
+                        }
+                        account = gscatter.identity.accounts.find(x => x.blockchain === 'gxc');
+                        self.identity = account;
+                        var accountobj = await gxc.getAccount(self.identity.name);
+                        var accountid = accountobj.id;
+                        document.cookie = "account=" + accountid;
+                        self.isLogin = true;
+                        self.getPep();
+                    });
+                }
             },
-            ShowOwnList(){
-                if(!this.isLogin){
+            ShowOwnList() {
+                if (!this.isLogin) {
                     this.logingScatter();
                     return;
                 }
