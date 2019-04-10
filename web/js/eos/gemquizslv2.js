@@ -1661,7 +1661,7 @@
             },
             logingScatter() {
                 var self = this;
-                if (!ScatterJS.scatter.isExtension) {
+                if (!ScatterJS.scatter) {
                     var flag = confirm('您还未安装scatter插件，立即前往下载scatter');
                     if (flag) {
                         window.open('https://get-scatter.com/');
