@@ -111,7 +111,7 @@
             result: 1,
             resultDist: {},
             defaultGas: 0.01,
-            beforelockBlockNum: 2,
+            beforelockBlockNum: 5,
             waitCut: false,
             myturnCookieKey: 'mluckyeosminer_turn',
             crypto: 0,
