@@ -501,7 +501,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                         <h1>开奖结果</h1>
 
                         <div class="imgbox-3"><i class="miyinpic" v-bind:style="{backgroundImage: 'url(/img/gem/icon_guess' + result + '.png?v=2)'}"></i></div>
-                        <h2>我的收益：<em v-text="floatMy"></em></h2>
+                        <h2>我的收益：<em v-text="floatMy"></em> <?php echo $crypto; ?></h2>
 
                         <p style="color: rgba(255, 255, 255, 0.7)">(<?php echo $crypto; ?>链上处理将在3s左右自动入账)</p>
 
