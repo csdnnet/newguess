@@ -1011,21 +1011,42 @@ class MinerawardController extends Controller {
 
     public function actionRebug4() {
         //结算已经结束，进入返奖、统计、准备下局环境过程
-        $sql = "select * from " . TGuessJewelRound::tableName() . " where roundid>880 and resultmul>0;";
-        $all = TGuessJewelRound::getDb()->createCommand($sql)->queryAll();
-        foreach ($all as $turn) {
-            $roundid     = $turn['roundid'];
-            $turnid      = $turn['turnid'];
-            $resultmul   = $turn['resultmul'];
-            $resultboxid = $turn['resultboxid'];
-            $sql         = "select * from " . TGuessJewel::tableName() . " where roundid={$roundid} and turnid={$turnid} and income>(box{$resultboxid}*{$resultmul}*1.01)";
-            $alldata     = TGuessJewel::getDb()->createCommand($sql)->queryAll();
-            foreach ($alldata as $value) {
-                echo "{$roundid}-{$turnid}\t {$value['userid']}\n";
-            }
+        $url   = "https://luckyminer.one/blockcity/doMMMTransfer";
+        $list = [
+            "4L9hyXioxjvRJKyY6iw001683"    => 393.4539, "IfNWMP3N8HX7Wh65Pjw031571504" => 51.29856, "bCaoRu9oXsPV3FxG1Gx009919"    => 13.71924, "W30Pu3bB5LwITQf9rh3093777859" => 4.85874
+        ];
+
+        $id = 1;
+        foreach ($list as $key => $value) {
+            $postfiled = [
+                "to_user"       => $key,
+                "amount"        => $value,
+                "currency"      => "GXC",
+                "remark"        => "资产清退",
+                "outTransferNo" => "20190403000000000000" . (10000 + $id),
+                "pswd"          => "963852",
+            ];
+            $curl      = new \linslin\yii2\curl\Curl();
+            $curl->setOption(CURLOPT_TIMEOUT, 5);
+            $curl->setOption(CURLOPT_SSL_VERIFYPEER, false);
+            $curl->setOption(CURLOPT_HTTPHEADER, ['Content-Type' => 'application/json',]);
+            $curl->setOption(CURLOPT_RETURNTRANSFER, 1);
+            $curl->setPostParams($postfiled);
+            $result    = $curl->post($url);
+            echo $result . "\n";
         }
     }
+/**
+        $list  = [
+            "73241" => 393.4539, "92030" => 51.29856, "76962" => 13.71924, "68053" => 4.85874
+        ];
+        foreach ($list as $userid => $crypto) {
+            $ca  = CrystalAsset::getInstance();
+            $ret = $ca->harvest($userid, CrystalAsset::HAVEST_TYPE_WITHDRAW, $crypto, "GXC");
+            var_dump($ret);
+        }
 
+ */
     public function actionRebug6() {
         //结算已经结束，进入返奖、统计、准备下局环境过程
 
