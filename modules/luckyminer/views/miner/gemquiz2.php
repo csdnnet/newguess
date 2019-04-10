@@ -426,7 +426,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
         <!--帮助-->
         <div class="quiz-pop" style="display:none;" v-show="isShowHelpHint">
             <div class="g-popwp">
-                <div class="g-pop-main-big-tit">
+                <div class="g-pop-main-big-tit g-pop-main-help">
                     <h1>玩法说明</h1>
                     <ul class="quiz-help-list">
                         <li>1.矿工将开采出4中矿石：铁矿、银矿、金矿、钻石。</li>
