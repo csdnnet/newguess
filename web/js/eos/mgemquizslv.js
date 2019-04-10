@@ -3,7 +3,8 @@
     /*配置信息*/
     var ua = navigator.userAgent.toLowerCase(),
         gamename = 'luckyeosminer',
-        gscatter;
+        eos,
+        scatter;
     var interfaceDebug = (isDev ? '?debug=1' : '');
     var oInterface = {
         reset: "/" + gamename + "/eos/reset" + interfaceDebug, //重置下注接口
@@ -644,7 +645,7 @@
             },
             refreshPool: function () {
                 var self = this;
-                islogin && window.eosClient.getAccount(EOS_CONFIG.eosTo).then(res => {
+                self.islogin && eos.getAccount(EOS_CONFIG.eosTo).then(res => {
                     self.pool = parseFloat(res.core_liquid_balance);
                 });
             },
@@ -674,7 +675,7 @@
             /*获得用户余额*/
             getPep: function () {
                 var self = this;
-                islogin && window.eosClient.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
+                self.islogin && eos.getCurrencyBalance('eosio.token', self.identity.name, 'EOS').then(
                     EOSbalance => {
                         console.log(EOSbalance);
                         self.crypto = parseFloat(EOSbalance[0]);
@@ -1634,7 +1635,7 @@
             getIdByBlockNum(blockNum) {
                 var self = this;
                 blockNum = blockNum || 1;
-                islogin && window.eosClient.getBlock(blockNum).then(ret => {
+                self.islogin && eos.getBlock(blockNum).then(ret => {
                     self.getResult(ret.id);
                 }).catch(error => {
                     self.waitCut = true;
@@ -1649,24 +1650,24 @@
                 ScatterJS.scatter.connect('app').then(async connected => {
                     if (!connected) return false;
                     let account;
-                    gscatter = ScatterJS.scatter;
+                    scatter = ScatterJS.scatter;
 
-                    gxc = gscatter.eos(network);
+                    eos = scatter.eos(network);
 
                     try {
-                        await gscatter.suggestNetwork(network);
+                        await scatter.suggestNetwork(network);
                     } catch (err) {
                         console.error(err)
                         return;
                     }
 
                     try {
-                        await gscatter.getIdentity({ accounts: [network] })
+                        await scatter.getIdentity({ accounts: [network] })
                     } catch (err) {
                         console.error(err)
                         return;
                     }
-                    account = gscatter.identity.accounts.find(x => x.blockchain === 'eos');
+                    account = scatter.identity.accounts.find(x => x.blockchain === 'eos');
                     self.identity = account;
                     var accountobj = await gxc.getAccount(self.identity.name);
                     var accountid = accountobj.id;
