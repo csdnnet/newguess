@@ -126,10 +126,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                 <div class="jewelsum">
                     <p>本局投入总额：</p>
                     <ul class="wbox">
-                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(2) + '万')"></span></li>
-                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(2) + '万')"></span></li>
-                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(2) + '万')"></span></li>
-                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(2) + '万')"></span></li>
+                        <li class="redjewel"><i class="i-jewel i-jewel-red"></i><span v-text="(turn[1] < 1000000 ? turn[1] : turn[1].toFixed(1) + '万')"></span></li>
+                        <li class="greenjewel"><i class="i-jewel i-jewel-green"></i><span v-text="(turn[2] < 1000000 ? turn[2] : turn[2].toFixed(1) + '万')"></span></li>
+                        <li class="bluejewel"><i class="i-jewel i-jewel-blue"></i><span v-text="(turn[3] < 1000000 ? turn[3] : turn[3].toFixed(1) + '万')"></span></li>
+                        <li class="purplejewel"><i class="i-jewel i-jewel-purple"></i><span v-text="(turn[4] < 1000000 ? turn[4] : turn[4].toFixed(1) + '万')"></span></li>
                     </ul>
                 </div>
             </div>
@@ -145,7 +145,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <i class="i-jewel i-jewel-red"></i>
                             <i class="i-jewel-bg"></i>
                         </a>
-                        <p>猜中赚<span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(2) + '万' : (myturn[1] * 2).toFixed(2)) : '2倍')"></span></p>
+                        <p>猜中赚<span v-text="(myturn[1] > 0 ? (myturn[1] > 10000 ? (myturn[1] / 10000 * 2).toFixed(1) + '万' : (myturn[1] * 2).toFixed(1)) : '2倍')"></span></p>
 
                         <div class="addnumbox rednumbox" style="display: none;"><i class="i-jewel i-jewel-red"></i></div>
                     </li>
@@ -155,7 +155,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <i class="i-jewel i-jewel-green"></i>
                             <i class="i-jewel-bg"></i>
                         </a>
-                        <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(2) + '万' : (myturn[2] * 3).toFixed(2)) : '3倍')"></span></p>
+                        <p>猜中赚<span v-text="(myturn[2] > 0 ? (myturn[2] > 10000 ? (myturn[2] / 10000 * 3).toFixed(1) + '万' : (myturn[2] * 3).toFixed(1)) : '3倍')"></span></p>
 
                         <div class="addnumbox greennumbox" style="display: none;"><i class="i-jewel i-jewel-green"></i>
                         </div>
@@ -166,7 +166,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <i class="i-jewel i-jewel-blue"></i>
                             <i class="i-jewel-bg"></i>
                         </a>
-                        <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(2) + '万' : (myturn[3] * 6).toFixed(2)) : '6倍')"></span></p>
+                        <p>猜中赚<span v-text="(myturn[3] > 0 ? (myturn[3] > 10000 ? (myturn[3] / 10000 * 6).toFixed(1) + '万' : (myturn[3] * 6).toFixed(1)) : '6倍')"></span></p>
 
                         <div class="addnumbox bluenumbox" style="display: none;"><i class="i-jewel i-jewel-blue"></i></div>
                     </li>
@@ -176,7 +176,7 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                             <i class="i-jewel i-jewel-purple"></i>
                             <i class="i-jewel-bg"></i>
                         </a>
-                        <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(2) + '万' : (myturn[4] * 50).toFixed(2)) : '50倍')"></span></p>
+                        <p>猜中赚<span v-text="(myturn[4] > 0 ? (myturn[4] > 10000 ? (myturn[4] / 10000 * 50).toFixed(1) + '万' : (myturn[4] * 50).toFixed(1)) : '50倍')"></span></p>
 
                         <div class="addnumbox purplenumbox" style="display: none;"><i class="i-jewel i-jewel-purple"></i>
                         </div>
@@ -321,12 +321,12 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <tbody>
                         <tr v-for="value,index in userHistory">
                             <td class="row-cell" v-text="formatDateTime(parseInt(value.ctime) * 1000)"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.box1).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box2).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box3).toFixed(2)"></td>
-                            <td class="row-cell" v-text="parseFloat(value.box4).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.box1).toFixed(1)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.box2).toFixed(1)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.box3).toFixed(1)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.box4).toFixed(1)"></td>
                             <td class="row-cell" v-text="(value.status >= 2 ? '已开矿' : (value.status == 1 ? '开矿中' : '待开矿'))"> </td>
-                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(2)"></td>
+                            <td class="row-cell" v-text="parseFloat(value.income).toFixed(1)"></td>
                             <td class="row-cell" @click="varUserHistory(value)"><a>验证</a></td>
                         </tr>
                     </tbody>
@@ -580,10 +580,10 @@ $bundler->js[]  = 'js/miner/gemquizslv2.js';
                     <h1>过程全透明，结果可验证</h1>
                     <ul class="">
                         <li v-html="'轮局：'+curVarUserHistory['roundid']+'-'+curVarUserHistory['turnid']"></li>
-                        <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(2)"></li>
-                        <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(2)"></li>
-                        <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(2)"></li>
-                        <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(2)"></li>
+                        <li v-html="'铁矿：' + parseFloat(curVarUserHistory['box1']).toFixed(1)"></li>
+                        <li v-html="'钻石：' + parseFloat(curVarUserHistory['box4']).toFixed(1)"></li>
+                        <li v-html="'金矿：' + parseFloat(curVarUserHistory['box3']).toFixed(1)"></li>
+                        <li v-html="'银矿：' + parseFloat(curVarUserHistory['box2']).toFixed(1)"></li>
                         <li v-html="'开始区块：' + curVarUserHistory['start_block_id']"></li>
                         <li v-html="'锁定区块：' + curVarUserHistory['end_block_id']"></li>
                         <li v-html="'开矿区块：' + curVarUserHistory['settlement_block_id']"></li>
